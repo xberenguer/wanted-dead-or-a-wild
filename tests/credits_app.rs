@@ -325,7 +325,7 @@ fn credit_screens_stay_inside_round_canvas_and_poll_without_mutating_state() {
         let (button_y, button_green) = if screen == Screen::Startup {
             (320, rgb(67, 160, 71))
         } else {
-            (330, rgb(76, 175, 80))
+            (330, rgb(248, 249, 250))
         };
         assert_eq!(output[button_y * W + 110], button_green);
         assert!(output.iter().any(|&p| p == rgb(255, 255, 255)));

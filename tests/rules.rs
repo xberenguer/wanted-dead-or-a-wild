@@ -387,7 +387,7 @@ fn large_left_button_tap_spins_and_hold_toggles_autoplay_without_extra_spin() {
 }
 
 #[test]
-fn volume_screen_has_directional_one_percent_controls_without_hold_to_raise() {
+fn volume_screen_has_directional_hybrid_steps_without_hold_to_raise() {
     let mut a = App::new(1);
     a.volume = 2;
     a.small_button(true, 100);
@@ -414,7 +414,7 @@ fn volume_screen_has_directional_one_percent_controls_without_hold_to_raise() {
     assert_eq!(a.screen, Screen::Volume);
     assert_eq!(a.volume, 100);
     a.large_button(true, 2200);
-    assert_eq!(a.volume, 99);
+    assert_eq!(a.volume, 90);
 }
 
 #[test]

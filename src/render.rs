@@ -1110,19 +1110,46 @@ impl Canvas<'_> {
         let fill = if focused {
             rgb(67, 160, 71)
         } else if primary {
-            rgb(76, 175, 80)
+            rgb(248, 249, 250)
         } else {
             rgb(233, 236, 239)
         };
         self.rect(102, y, 262, 35, fill);
         if focused {
-            self.border(102, y, 262, 35, rgb(0, 0, 0));
+            // A three-pixel black frame and arrows remain unmistakable on
+            // the small round display, independently of green shade changes.
+            for inset in 0..3 {
+                self.border(
+                    102 + inset,
+                    y + inset,
+                    262 - inset * 2,
+                    35 - inset * 2,
+                    rgb(0, 0, 0),
+                );
+            }
+            for row in 0i32..17 {
+                let width = 9 - (row - 8).abs();
+                self.rect(88, y + 9 + row, width, 1, rgb(0, 0, 0));
+                self.rect(378 - width, y + 9 + row, width, 1, rgb(0, 0, 0));
+            }
+        } else {
+            self.border(
+                102,
+                y,
+                262,
+                35,
+                if primary {
+                    rgb(76, 175, 80)
+                } else {
+                    rgb(173, 181, 189)
+                },
+            );
         }
         self.center(
             label,
             y + 10,
             assets::HUD_VALUE,
-            if focused || primary {
+            if focused {
                 rgb(255, 255, 255)
             } else {
                 rgb(0, 0, 0)
@@ -1195,12 +1222,12 @@ impl Canvas<'_> {
         self.center("AMOUNT", 199, assets::HUD, muted);
         poll();
         let mut buffer = [0; 16];
-        let amount = app.credit_editor.amount_ascii(&mut buffer);
+        let amount = app.credit_editor.display_amount_ascii(&mut buffer);
         self.credit_amount(
             amount,
             217,
             Some(app.credit_editor.focus()),
-            app.credit_editor.first_visible_digit(),
+            app.credit_editor.display_first_digit(),
         );
         let mut words_buffer = [0; 128];
         let words = app.credit_editor.amount_words(&mut words_buffer);
@@ -1224,7 +1251,11 @@ impl Canvas<'_> {
                 "BALANCE LIMIT REACHED"
             }
             crate::credits::Notice::AdditionUnavailable => "FINISH CURRENT PLAY",
-            crate::credits::Notice::None => "",
+            crate::credits::Notice::None => match app.credit_editor.focus() {
+                crate::credits::INSERT => "LEFT: INSERT CREDITS",
+                crate::credits::CANCEL => "LEFT: CANCEL",
+                _ => "",
+            },
         };
         self.center(notice, 306, assets::HUD, ink);
         self.credit_button(

@@ -156,6 +156,17 @@ impl Editor {
     /// Exact source amount text, including focused leading zeros. No font widths
     /// are guessed here; the future renderer receives digit indices separately.
     pub fn amount_ascii<'a>(&self, out: &'a mut [u8; 16]) -> &'a str {
+        self.amount_ascii_from(self.first_visible_digit(), out)
+    }
+    /// Wanted device presentation: retain at least four integer digits, even
+    /// when Insert/Cancel is focused. The source editor model stays unchanged.
+    pub fn display_first_digit(&self) -> u8 {
+        self.first_visible_digit().min(3)
+    }
+    pub fn display_amount_ascii<'a>(&self, out: &'a mut [u8; 16]) -> &'a str {
+        self.amount_ascii_from(self.display_first_digit(), out)
+    }
+    fn amount_ascii_from<'a>(&self, first: u8, out: &'a mut [u8; 16]) -> &'a str {
         let mut digits = [b'0'; 9];
         let mut n = self.amount;
         for d in digits.iter_mut().rev() {
@@ -165,7 +176,7 @@ impl Editor {
         let mut at = 0;
         out[at] = b'$';
         at += 1;
-        for i in self.first_visible_digit()..9 {
+        for i in first..9 {
             if i == 7 {
                 out[at] = b'.';
                 at += 1
