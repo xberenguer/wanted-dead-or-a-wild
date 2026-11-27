@@ -2,6 +2,8 @@
 #![cfg_attr(target_arch = "xtensa", feature(optimize_attribute))]
 #![no_main]
 mod asset_source;
+mod boot_identity;
+mod boot_capture;
 mod buttons;
 #[allow(dead_code)]
 mod countup_fonts;
@@ -81,6 +83,9 @@ fn main() -> ! {
     .with_sda(p.GPIO15)
     .with_scl(p.GPIO14);
     let mut power = power::Power::new(bus, amp);
+    // Capture mapped identity before PSRAM or temporary cache mappings.
+    let mut flash = FlashStorage::new(p.FLASH).multicore_auto_park();
+    let boot_facts = boot_capture::capture_flash_xip_before_psram(&mut flash);
     let memory = Psram::new(
         p.PSRAM,
         PsramConfig {
@@ -95,7 +100,6 @@ fn main() -> ! {
         + wanted_round::feature_art::PACK_BYTES
         + wanted_round::feature_intro::PACK_BYTES;
     assert!(len > resident_bytes + PIXELS * 4 + 63);
-    let mut flash = FlashStorage::new(p.FLASH).multicore_auto_park();
     let mut scratch = Scratch([0; 4096]);
     // Only owned, disjoint PSRAM ranges are exposed as slices. Flash reads use
     // internal SRAM staging because ROM operations temporarily disable caches.
@@ -454,8 +458,13 @@ fn main() -> ! {
         power.codec,
         ASSET_BYTES
     );
+    let mut boot_receiver = boot_identity::Receiver::new();
+    sound.pump();
+    esp_println::println!("WANTED_BOOT_CAP {}", boot_facts.capability());
+    sound.pump();
     loop {
         let now = ms();
+        boot_receiver.expire(now);
         let down = [left.is_high(), right.is_low()];
         for event in buttons.update(down, now).into_iter().flatten() {
             match event {
@@ -470,6 +479,16 @@ fn main() -> ! {
         if frame_at.is_none() {
             for _ in 0..16 {
                 let Ok(c) = usb.read_byte() else { break };
+                let c = match boot_receiver.feed(c, now) {
+                    boot_identity::Input::Control(c) => c,
+                    boot_identity::Input::Consumed => continue,
+                    boot_identity::Input::Nonce(nonce) => {
+                        sound.pump();
+                        esp_println::println!("WANTED_BOOT_PROOF {}", boot_facts.proof(&nonce));
+                        sound.pump();
+                        continue;
+                    }
+                };
                 match c {
                     b's' | b' ' => {
                         app.large_button(false, now);

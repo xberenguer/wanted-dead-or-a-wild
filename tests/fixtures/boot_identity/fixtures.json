@@ -1,0 +1,11 @@
+{
+  "generator": "existing planner framing.py and Python zlib; independent of Rust decoder",
+  "frame_bytes": 192,
+  "seed": "0x57424f4f54",
+  "frames": 1000,
+  "sha256": {
+    "frames.bin": "a93840c66c3b3e1c2dfaccad45519213a7ca822154252a150e65c3f7ca4221ca",
+    "nonces.bin": "7645000c0418845e773237f8dc2bb7a136927ec5d78644567b0c4b935c33fd01",
+    "bad-headers.bin": "3958a291848770e4f4d98bd3bb4ec1e4de9412e5eba734c2e147300d61ae47f9"
+  }
+}

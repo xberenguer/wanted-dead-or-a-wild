@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.8 — in development, not flashed
+
+- Add read-only mapped-app/ELF/table boot identity and a nonce response for the separately guarded larger-slot migration. It captures before PSRAM initialization; actual native mapping and migration trials remain pending.
+- Preserve binary USB proof requests as inert traffic for legacy receivers. Ten portable receiver/format/volatile-read tests pass; these do not establish physical slot mapping.
+- Produce explicitly versioned firmware and build receipts. Check selected partition capacity before replacing output, and preserve the generic recovery image. Six artifact-guard tests and a real SDK old-slot rejection pass.
+- Retained reel lifecycle/renderer integration is in progress. The installed build remains v0.2.7.
+
 ## v0.2.7 — installed and smoke-tested
 
 - Compact original image/font/audio residency and retain one checked active background cache. Enable immutable caches for all 25 original sticky frames, preserving pixels, clocks and cell order.
