@@ -2,13 +2,13 @@
 
 A Rust, offline, play-money recreation of **Wanted Dead or a Wild**. The current hardware target is the **Waveshare ESP32-S3-Touch-AMOLED-1.75C**: 466×466 round display, physical buttons, sound and persistent preferences.
 
-**Current version: v0.2.5 development preview.** [Firmware and release assets](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.5) · [Current build and device verification](release/current.json) · [Gameplay and gallery](docs/GAMEPLAY.md). The full-fidelity goal is unfinished.
+**Published version: v0.2.5 development preview.** [Firmware and release assets](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.5) · [Current build and device verification](release/current.json) · [Gameplay and gallery](docs/GAMEPLAY.md). The full-fidelity goal is unfinished.
 
-This local development branch includes the checked **v0.2.6** candidate and ongoing **v0.2.7** memory/renderer integration while the device is unplugged. Firmware size reduction and final checks are in progress. The installed app, published release and captures below remain v0.2.5. [Development status](docs/DEVELOPMENT.md)
+The connected Waveshare now runs **v0.2.7**, with full app readback, saved 1% sound/music-off reboot and all 217,156 startup pixels verified. **410 host tests and 40 standalone firmware tests pass.** Gameplay performance and broader physical acceptance remain pending. GitHub publication and the gallery below remain v0.2.5 until the next scheduled checkpoint. [Current device evidence](release/development-v0.2.7.json)
 
 ## Watch gameplay
 
-These are **silent recordings of the current Rust simulator on the host computer**, sampled at 30 source frames/second and encoded at 352×352. Symbols, wins and multipliers come from the unchanged simulator's seeded RNG and real credit/buy flow; nothing was hand-posed. GIF downscaling/palette conversion is explicit. This is not physical-device FPS or original-casino footage.
+These are **silent recordings of the published v0.2.5 Rust simulator on the host computer**, sampled at 30 source frames/second and encoded at 352×352. Symbols, wins and multipliers come from the unchanged simulator's seeded RNG and real credit/buy flow; nothing was hand-posed. GIF downscaling/palette conversion is explicit. This is not physical-device FPS or original-casino footage.
 
 | Normal paid spins — 12s | Purchased Duel at Dawn — 22s excerpt |
 |---|---|
@@ -46,9 +46,9 @@ The following PNGs are actual native framebuffer captures, separate from the hos
 
 [The feature guide](docs/GAMEPLAY.md) explains controls, bonuses, more captures and the remaining visual gaps. The cabinet and HUD are fitted to the round display; touch control is not enabled.
 
-## Verified device work
+## Published v0.2.5 device checks
 
-The installed **c4d5866b** app is **1,076,544 bytes**, built from code checkpoint **24846fe**, with full app readback verified. **345 host tests and 33 standalone tests pass.** Native checks cover fresh-zero boot, four-zero startup/header/amount formatting and clear credit entry, zero rejection, cancellation, exactly-once addition and a separate first wager. Five UI frames each match all **217,156** host-reference pixels; all nine captures pass source CRC/SHA. The wider HUD matches **9,797** reference pixels, and the real paid-spin capture preserves all **942** original green title pixels. [Current build](release/current.json) · [Native evidence](release/development-credit-start-v0.2.5.json)
+The published **c4d5866b** app is **1,076,544 bytes**, built from code checkpoint **24846fe**, with full app readback verified. **345 host tests and 33 standalone tests pass.** Native checks cover fresh-zero boot, four-zero startup/header/amount formatting and clear credit entry, zero rejection, cancellation, exactly-once addition and a separate first wager. Five UI frames each match all **217,156** host-reference pixels; all nine captures pass source CRC/SHA. The wider HUD matches **9,797** reference pixels, and the real paid-spin capture preserves all **942** original green title pixels. [Current build](release/current.json) · [Native evidence](release/development-credit-start-v0.2.5.json)
 
 Infinite autoplay completes Duel intro → all 10 free spins → Summary → the next paid Base spin; Summary-to-Base measured **1.352 seconds** in this run. With **sound on, music off, volume 1%**, 1,507 panel-motion intervals averaged about **35.40 FPS**; the 254-interval VS subset averaged **28.23 FPS**, worst **78.605 ms**. These samples do not establish a 30 FPS minimum, heavy-Train performance or optical acceptance.
 

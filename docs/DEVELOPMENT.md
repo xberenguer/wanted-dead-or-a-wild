@@ -1,6 +1,6 @@
 # Local development
 
-The latest published and installed release remains [v0.2.5](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.5). Its exact app, native checks and media are recorded in [current.json](../release/current.json). New source development continues while the Waveshare is unplugged. Physical checks and flashing are queued.
+The latest published release remains [v0.2.5](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.5). Its exact app, native checks and media are recorded in [current.json](../release/current.json). The Waveshare has since been connected and updated to v0.2.7. [Current device evidence](../release/development-v0.2.7.json).
 
 ## v0.2.6 — compiled and locally checked, unflashed
 
@@ -17,16 +17,18 @@ The 17 preferences tests use production Store and include 12,000 game updates wi
 
 Full host results, independent source reviews and exact SDK source fingerprints are retained. Release metadata/media continue to name their actual captured build. The publication checker remains a release gate: this development branch must not be published using the older installed v0.2.5 evidence as if it verified v0.2.6. No new device FPS or flash-endurance result is claimed.
 
-## v0.2.7 — local source integration, unflashed
+## v0.2.7 — installed and smoke-tested
 
-The compact asset route is integrated locally with an active original background cache, translated retained images/fonts/audio, explicit original buy/intro packs and matching native rendering adapters. The original flash bank is unchanged. The aligned layout increases planned spare PSRAM from 96,868 to 1,399,800 bytes: a net 1,302,932 bytes after the active cache. This is checked allocation arithmetic, not physical high-water measurement.
+The app is **1,110,944 bytes**, SHA256 **400c3ac84e602a09d6f504ff37b047d5ec56abfa964530ada1a73a1b3b0dc47c**, with 3,168 bytes spare in the unchanged app slot. Full app readback and boot pass. No asset bank, partition or selector migration was performed.
 
-All 39 new portable regression cases pass. They cover 54 diagnostic full-screen fixtures, source title/HUD/counter/credits oracles, real VS/underlay and sticky fallbacks, all backgrounds, and malformed assets. Diagnostic fixtures are simulator regression targets, not 54 original screenshots. A synthetic shifted-background case also preserves the legacy opaque color-key behavior. Audio settings now apply before the first background-loader audio poll; actual Mixer checks cover quiet/muted startup.
+- Compact immutable assets and one active original background cache preserve original converted image/font/audio data.
+- All 25 original sticky frames are resident. Repeated host animation checks need no additional sticky reads/decodes. The selected layout reports 969,272 bytes spare PSRAM; this is not a measured high-water mark.
+- Cold constructor/decoder/warmup size optimization makes the complete build fit while retaining the existing hot rendering/mixer optimization settings and gameplay logic.
+- All **410 host tests**, **40 standalone firmware tests**, three compare-only source replays and five cleanup-safety tests pass. Frozen simulator scene checks, independent original ROI/atlas oracles, malformed-input cases and cache/streaming comparisons have distinct scope.
+- Native reboot retains **volume1%, sound on, music off**, starts at credits0/Startup/auto off, warms25frames and performs no boot preference write. All217,156 startup pixels match the reference UI target. That startup/funding UI is the approved custom device interface; the original mascot/preloader remains unfinished.
 
-The first complete compact SDK prototype built an image of 1,119,376 bytes, exceeding the existing app slot by 5,264 bytes. It is not a flashable candidate. Code-size reduction is in progress with the drawing behavior, assets and partition map preserved. The final full suite and matching SDK proof follow that change.
+The old device journal contained higher audio settings at installation. They were restored to the requested quiet settings and verified after a controlled reset. Native gameplay FPS, optical quality, audible acceptance and runtime mode-transition latency still require further checking. Background I/O is counted separately from render_us but still follows the existing wall-clock model. No authored-clock pause is claimed.
 
-Runtime mode-background loads have separate count/error/total/worst timing fields. Their I/O time is outside render_us but still advances the existing wall-clock model on the next tick. Startup clocks are rebased after loading. Runtime transition latency and its animation effect require native measurement; no authored-clock pause or new FPS result is claimed.
-
-A separate opt-in prototype caches all 25 decoded sticky frames, with no additional sticky reads/decodes in its repeated host drawing tests. It remains isolated pending code-size closure and production integration. Its footprint and checks do not establish native speed.
+The original probabilities and all documented missing presentation features remain open. The latest public/private GitHub release remains v0.2.5; publication checkpoints continue every tenth version.
 
 Future GitHub checkpoints remain every tenth patch version. The [roadmap](../ROADMAP.md) continues through v0.2.30 and beyond.

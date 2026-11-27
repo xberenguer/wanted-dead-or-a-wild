@@ -1,0 +1,25 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40041a79
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10cc
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x30b0
+entry 0x403c88b8
+WANTED Rust boot 0.2.7
+WANTED BUY ready=true bytes=71531
+WANTED INTRO ready=true bytes=267471
+WANTED TE begin gpio=13 target_periods=32 warmup_cycles=2 timeout_us=1000000 amp_muted=true
+WANTED TE samples=32 timeout=false elapsed_us=587625 initial_high=false final_high=true rises=35 falls=34 warmup=2 rejected=0 max_poll_gap_us=16 period_min_us=16857 period_avg_us=16870 period_max_us=16881 high_min_us=626 high_avg_us=627 high_max_us=628 low_min_us=16230 low_avg_us=16243 low_max_us=16253 te_hz_milli=59276 amp_muted=true te_off_sent=true
+WANTED TE periods_us=[16867, 16865, 16866, 16857, 16870, 16863, 16869, 16874, 16873, 16876, 16869, 16872, 16872, 16869, 16870, 16878, 16865, 16865, 16864, 16866, 16873, 16881, 16867, 16867, 16874, 16872, 16872, 16874, 16879, 16876, 16874, 16873]
+WANTED TE highs_us=[626, 627, 628, 627, 626, 627, 626, 626, 626, 628, 627, 628, 628, 626, 627, 628, 628, 626, 627, 627, 628, 628, 627, 626, 627, 628, 628, 626, 626, 628, 627, 626]
+WANTED SESSION fresh=true preferences=true credits=0 history=0
+WANTED FX restored mask=0 active=0 pending=0 frame_center=65535 effect_dt_us=16666 compact=[00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00]
+WANTED COMPACT file=5350420 load=3613172 background=434312 spare_psram=969272
+WANTED FONTS ready bytes=2844714 scratch_sram=2720 atlas_psram=0
+WANTED FX ready arena=490300 spare_psram=969272 sticky_frames=25 line_rows=2 resident=true warm_decodes=25
+WANTED VS ready body_bytes=13138568 psram_arena=1673840 spare_psram=1893904 source_frames=164 clips=10
+WANTED ready codec=true assets=5350420 Rust=bare-metal controls=right-menu,left-spin,hold-left-auto
+WANTED ms=3692 frames=1 mode=Base phase=Ready credits=0 bet=200 win=0 remaining=0 wilds=0 mult=1 audio_samples=8448 underruns=0 codec=true volume=10 sound=true music=true screen=Startup selected=0 auto=0 render_us=29837 push_us=0 motion_frames=0 motion_avg_us=0 motion_worst_us=0 panel_frames=0 panel_motion_count=0 panel_motion_avg_us=0 panel_motion_worst_us=0 vs_count=0 vs_completed=0 vs_source_us=0 vs_rate=1 vs_frames=0 vs_errors=0 store_writes=0 vs_panel_count=0 vs_panel_avg_us=0 vs_panel_worst_us=0 turbo=false vs_body_us=0 vs_numeric_us=0 vs_select_us=0 vs_numeric_pixels=0 fx_errors=0 fx_decodes=25 fx_draws=0 fx_rows=0 fx_mask=0 fx_frame=65535 fx_clock_errors=0 effect_dt_us=16666 qa_sticky_hold=false credit_focus=3 credit_amount=0 panel_last_seq=0 panel_stats_stale=0 panel_motion_total_us=0 vs_panel_total_us=0 store_errors=0 pref_checks=1 pref_attempts=0 pref_stored=0 pref_failed=0 pref_deferred=0 pref_invalid=0 pref_last_invalid=0 pref_gate_total_us=35 pref_gate_worst_us=35 pref_drain_total_us=0 pref_store_total_us=0 pref_pump_total_us=0 pref_accounting_errors=0 bg_loads=1 bg_load_errors=0 bg_load_total_us=116800 bg_load_worst_us=116800 compact_frame_errors=0 compact_last_error=None fx_resident=true fx_resident_lookups=0 pipeline=dual-core Rust

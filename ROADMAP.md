@@ -16,7 +16,7 @@ The measured [native math audit](docs/MATH_AUDIT.md) remains materially differen
 
 ## Next 25 updates
 
-Local progress: **v0.2.6 source and SDK candidate are checked** (362 host and 40 standalone tests); its physical acceptance is queued while the device is unplugged. v0.2.7 memory/renderer integration continues in isolation. The installed/published checkpoint above stays v0.2.5. [Local development evidence](docs/DEVELOPMENT.md)
+Local progress: **v0.2.6 source and SDK candidate are checked** (362 host and 40 standalone tests); its physical acceptance is queued while the device is unplugged. v0.2.7 is now installed with compact assets and all25sticky frames cached; readback, quiet reboot and startup pixels pass. See release/development-v0.2.7.json. The installed/published checkpoint above stays v0.2.5. [Local development evidence](docs/DEVELOPMENT.md)
 
 Original VS body, numeral motion and cue-routing scopes once allocated to v0.2.6–v0.2.8 were completed early in v0.2.4. That is historical work; these new slots cover remaining tasks rather than duplicate VS releases. Existing source proofs, installed assets and prototypes are starting points, not proof that a whole planned screen or transition is finished.
 

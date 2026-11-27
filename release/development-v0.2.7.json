@@ -1,0 +1,68 @@
+{
+  "version": "0.2.7",
+  "status": "installed; full app readback, quiet reboot and startup framebuffer verified; gameplay performance acceptance pending",
+  "source_equivalent_commit": "899e474ca811b5f60616dafe523e748f8ec82631",
+  "firmware": {
+    "filename": "wanted-waveshare-v0.2.7.bin",
+    "sha256": "400c3ac84e602a09d6f504ff37b047d5ec56abfa964530ada1a73a1b3b0dc47c",
+    "bytes": 1110944,
+    "app_limit_bytes": 1114112,
+    "spare_bytes": 3168
+  },
+  "installation": {
+    "installed": true,
+    "readback_verified": true,
+    "restored_previous": false,
+    "installer_journal_written": false,
+    "app_offset": "0xef0000",
+    "selector_or_partition_written": false,
+    "evidence": "release/compact-v0.2.7/install.json"
+  },
+  "checks": {
+    "host_tests": 410,
+    "standalone_tests": 40,
+    "source_replays": 3,
+    "cleanup_safety_tests": 5,
+    "native_smoke_passed": true,
+    "startup_pixels_matching_reference": 217156,
+    "native_gameplay_fps": null
+  },
+  "native_after_reset": {
+    "volume_percent": 1,
+    "sound": true,
+    "music": false,
+    "screen": "Startup",
+    "credits": 0,
+    "auto": 0,
+    "resident_frames_warmed": 25,
+    "preference_writes_on_boot": 0
+  },
+  "memory": {
+    "expanded_fx_arena_bytes": 490300,
+    "active_background_bytes": 434312,
+    "reported_spare_psram_bytes": 969272,
+    "high_water_measured": false
+  },
+  "latest_published_release": "0.2.5",
+  "evidence_sha256": {
+    "release/compact-v0.2.7/build.json": "de3a3678fe234eba951040fddb0aeffb057ba5bd5ff9338a0a31dd10f199a822",
+    "release/compact-v0.2.7/cleanup-safety.log": "c1dffb70dba98c39f6d3160dd8d69611f73e43edb30cec9880171bd2fc48adf8",
+    "release/compact-v0.2.7/code-body-checks.json": "d7f5ec7f700a9fc0b040f2bdab8391f95c93939f2e87125ec730947175bdd340",
+    "release/compact-v0.2.7/host-checks.json": "1ca07b02c1f2b0c968c88e46ada0b738322906c7eb97f83e17f6609d971f1a97",
+    "release/compact-v0.2.7/host.log": "abcb17d6031dc4bbee21db57f742a009eb529b11a1712a19afb457ff5011e867",
+    "release/compact-v0.2.7/install-boot.log": "ad14bf55372735be6898ea1b54a76ba92605840ecc6f8cd0d19d8463fc24ba2e",
+    "release/compact-v0.2.7/install.json": "45e0c6f3113716348bb4088a47cb11f09b1907607eb4b00a1aa29baed4c66dc4",
+    "release/compact-v0.2.7/integration-review.json": "d6612d913a6f92edaf43278a193d6ae984608bd44022e1d2f14ab1d3dae63e25",
+    "release/compact-v0.2.7/integration-review.md": "fe72f5b52188b481981c47e240f36be93a4fd4bc0e5c4286f02fa32f72a2cee6",
+    "release/compact-v0.2.7/native-quiet-boot.log": "5efc61a199fc068beaabed26b49ae92b9603e1c3438a7cc9b8bebaf2d85fa196",
+    "release/compact-v0.2.7/native-smoke.json": "1d07b639e5b658eb00b1431c317902cc762876b997f3d9db20feeab4dcdeeb28",
+    "release/compact-v0.2.7/native-smoke.log": "fefd5329971bceb1acef51155d7eeb960f3bb7e2a8247cd7f6de351a43814242",
+    "release/compact-v0.2.7/standalone-and-source-checks.json": "c0935b04254d6a6757e12b8182a56b97a3edb4a81402d9e873babbdc1600aaf1"
+  },
+  "limits": [
+    "No new native gameplay FPS, optical or physical audio acceptance measurement",
+    "Runtime background loading still uses wall time and may affect visible transition timing",
+    "Proprietary original outcome probabilities remain unavailable; local mathematics unchanged",
+    "Original cinematics, lighting, scene lifecycle and other documented fidelity work remain incomplete"
+  ]
+}

@@ -197,5 +197,13 @@
     "source_seconds": 54,
     "independent_review": "release/host-recordings-v0.2.5/REPORT.md",
     "scope": "Silent continuous recordings of the unchanged Rust port on the host computer. Source clock: 30 FPS; encoded 352x352 with a 255-color GIF palette. This is not physical-device FPS or original casino odds."
+  },
+  "record_role": "Published v0.2.5 release evidence; latest_device identifies a later local device installation without relabelling old captures.",
+  "latest_device": {
+    "version": "0.2.7",
+    "firmware_sha256": "400c3ac84e602a09d6f504ff37b047d5ec56abfa964530ada1a73a1b3b0dc47c",
+    "evidence": "release/development-v0.2.7.json",
+    "installed": true,
+    "readback_verified": true
   }
 }

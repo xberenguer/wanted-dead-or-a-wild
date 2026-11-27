@@ -1,12 +1,12 @@
 # Changelog
 
-## v0.2.7 — local source integration, unflashed
+## v0.2.7 — installed and smoke-tested
 
-- Keep the original flash bank and move retained image/font/audio data into a smaller typed RAM bank with one active original background cache. Planned spare PSRAM increases by 1,302,932 bytes after alignment/cache allocation.
-- Route native Canvas, glyphs, underlays, effects and required buy/intro artwork through checked asset views. Preserve source pixels and full-bank host compatibility.
-- Apply quiet saved audio settings before loader polling; add background-load timing and bounded frame-error diagnostics.
-- All 39 new portable renderer/audio tests pass. Corrected a shifted native-background color-key edge found in independent review.
-- The first compact SDK image exceeds the app slot by 5,264 bytes. Size work and final verification are in progress; no device installation or performance gain is claimed.
+- Compact original image/font/audio residency and retain one checked active background cache. Enable immutable caches for all25original sticky frames, preserving pixels, clocks and cell order.
+- Keep the existing app/asset/partition layout; cold initialization/save-loading size optimization produces a1,110,944-byte app with3,168bytes spare. Reported spare PSRAM after full cache allocation is969,272bytes.
+- Apply explicit saved audio settings before loader polling, add background/resident/error counters, and preserve shifted native-background opacity.
+- All410host tests,40standalone tests, three source replays and five cleanup-safety checks pass. Fix cleanup reporting when its root cache itself is removed.
+- Full app readback and controlled quiet reboot pass: volume1%, sound on, music off, credits0 and no boot preference write. Native startup matches all217,156reference pixels. Gameplay FPS/audio/optical acceptance remains pending.
 
 ## v0.2.6 — local development, unflashed
 

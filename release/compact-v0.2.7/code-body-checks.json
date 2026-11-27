@@ -1,0 +1,26 @@
+{
+  "source_checkpoint": "cabafd721f8c5496237d00500ea8f369492ff255",
+  "files": {
+    "src/app.rs": {
+      "body_unchanged_after_removing_only_selected_attributes": true,
+      "baseline_sha256": "b9db6140b09a9c548d25ce5008986db00bec6c177ecdf3913cb4222d386c54f6",
+      "current_sha256": "a7f3d1039d3bd8c061362aee4259f9749f156f322f826daf501284f8219caa22"
+    },
+    "src/game.rs": {
+      "body_unchanged_after_removing_only_selected_attributes": true,
+      "baseline_sha256": "f0d739bce490231555b9b3d6450512050c4c03ae2f80d20426ae4bb3e721ed05",
+      "current_sha256": "8f56c7211496a93390db66034654a5a92dbb8e1efbd81937e7483193b22ec8ff"
+    },
+    "src/save.rs": {
+      "body_unchanged_after_removing_only_selected_attributes": true,
+      "baseline_sha256": "eb03cf6b4b2b57cecd104e23184238b5cadbe728072c2dc53d836b5fdb036fb1",
+      "current_sha256": "81fd7637cc2ca33354fc459c7ef4f54489f6d8b1a706d49a380125fa7fa3da20"
+    },
+    "src/asset_bank.rs": {
+      "body_unchanged_after_removing_only_selected_attributes": true,
+      "baseline_sha256": "cd22e0e98bab1c5f2f9a1dd9e59f2a27734d227b4458808f025fc0cbddec0fd8",
+      "current_sha256": "47b3c787d31b38c48632404827e6c52e71967147a4f0e036e9417fd51b5e63e0"
+    }
+  },
+  "scope": "Exact text equivalence after removing only the selected cold/inline/optimize attributes; no probability or gameplay logic retune."
+}
