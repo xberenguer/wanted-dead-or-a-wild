@@ -1,0 +1,28 @@
+{
+  "result": "PASS within read-only source/provenance scope; no blocker found",
+  "source_sha256": {
+    "tools/check_current_release.py": "b2d71fbdee7d1bf6d090dbcee1ba00cd3841e58a995610a134abb618b63d41a9",
+    "tools/test_check_current_release.py": "c74424e63b1cfc978e671e0080fc6286c1d335e6a15fb186923df67b8fe1ce65",
+    ".github/workflows/host.yml": "8c8d0da8af1b80176c2318e9679530c0674f01d2fe4f377b864f097a034e552d",
+    "RELEASE_PROCESS.md": "4a6e4cbaa72fbe9c3cd82bf356ba903cf857e608c43ae283040ee5f03c6011af",
+    "release/current.json": "e9b2f1b5c01e64c62cc7a79202bba6a03357cd1ef0affeb5792ebe7c83f6e6ca",
+    "release/development-v0.2.7.json": "d6d9568090be2bd331d6d021027171e8b79acda0300f828dbc138915f5100ad0"
+  },
+  "git_commit": "6a84576be6230ee775b51735865f373d2f25c1c1",
+  "checks": [
+    "default resolves exact recorded source Git blobs and separate recorder snapshot; no current-tree fallback",
+    "publication --match-source adds current package versions and every recorded build-source fingerprint",
+    "latest_device independently binds v7 pointer, source commit/version, build bytes/hash, installation readback, host/standalone/native evidence",
+    "asset/media hashes, GIF timing, trace source clock and continuous captured-frame indices remain required",
+    "require raises explicitly so Python -O does not remove admission checks",
+    "all14 adversarial cases source-read; no duplicate Python test execution",
+    "CI fetch-depth0 supplies historical commits; workflow retains read-only permissions/no flash/publish",
+    "explicit live_device_checked=false and docs separate installed evidence from live performance/optical acceptance"
+  ],
+  "limits": [
+    "Evidence integrity/provenance is verified, not authenticity of original hardware observations",
+    "Optional local firmware is validated when present; matching artifact metadata does not download or contact the device",
+    "Root reports14 tests pass under normal and -O; reviewer did not rerun them"
+  ],
+  "no_mutations": true
+}

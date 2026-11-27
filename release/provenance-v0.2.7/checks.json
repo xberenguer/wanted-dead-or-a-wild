@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "scope": "Historical published/source/media evidence and distinct recorded v7 installation; no live device or firmware changes",
+  "regression_tests": 14,
+  "python_optimized_tests": 14,
+  "default_check": {
+    "version": "0.2.5",
+    "firmware_sha256": "c4d5866babf401951c98cd4167b519e358a56f7ba7d8251f8cbf1880a0a28707",
+    "matching_native_evidence": true,
+    "capture_count": 24,
+    "host_animations": 3,
+    "local_firmware_checked": true,
+    "recorded_source_checked": true,
+    "working_source_checked": false,
+    "recorded_device_version": "0.2.7",
+    "live_device_checked": false
+  },
+  "publication_mismatch_correctly_rejected": true,
+  "publication_rejection": "Publication version mismatch: workingv0.2.7 versus publishedv0.2.5",
+  "source_sha256": {
+    "tools/check_current_release.py": "b2d71fbdee7d1bf6d090dbcee1ba00cd3841e58a995610a134abb618b63d41a9",
+    "tools/test_check_current_release.py": "c74424e63b1cfc978e671e0080fc6286c1d335e6a15fb186923df67b8fe1ce65",
+    ".github/workflows/host.yml": "8c8d0da8af1b80176c2318e9679530c0674f01d2fe4f377b864f097a034e552d",
+    "RELEASE_PROCESS.md": "4a6e4cbaa72fbe9c3cd82bf356ba903cf857e608c43ae283040ee5f03c6011af"
+  }
+}

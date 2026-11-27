@@ -31,4 +31,6 @@ The old device journal contained higher audio settings at installation. They wer
 
 The original probabilities and all documented missing presentation features remain open. The latest public/private GitHub release remains v0.2.5; publication checkpoints continue every tenth version.
 
+Release verification now checks the recorded Git source and recorder snapshots independently of later working code. The default check verifies the published v0.2.5 evidence and separate installed v0.2.7 record; `--match-source` still refuses publication with mismatched working versions or source. Fourteen provenance regression tests pass under normal and optimized Python. An independent read-only review found no blocker. These are tooling checks, separate from firmware/device tests; no additional firmware was flashed. [Checks and review](../release/provenance-v0.2.7/REPORT.md)
+
 Future GitHub checkpoints remain every tenth patch version. The [roadmap](../ROADMAP.md) continues through v0.2.30 and beyond.
