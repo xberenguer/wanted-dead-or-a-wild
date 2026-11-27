@@ -2,8 +2,8 @@
 #![cfg_attr(target_arch = "xtensa", feature(optimize_attribute))]
 #![no_main]
 mod asset_source;
-mod boot_identity;
 mod boot_capture;
+mod boot_identity;
 mod buttons;
 #[allow(dead_code)]
 mod countup_fonts;
@@ -14,6 +14,7 @@ mod panel;
 mod panel_worker;
 mod power;
 mod reel_effects;
+mod reel_owner;
 mod round_panel_layout;
 mod runtime_metrics;
 mod speaker;
@@ -365,6 +366,17 @@ fn main() -> ! {
     let bg_offset = (fx_offset + win_assets::RESIDENT_MEMORY_BYTES + 63) & !63;
     assert!(bg_offset + ACTIVE_565_BYTES <= len);
     let bg_arena = unsafe { core::slice::from_raw_parts_mut(ptr.add(bg_offset), ACTIVE_565_BYTES) };
+    let reel_offset =
+        (bg_offset + ACTIVE_565_BYTES + reel_owner::ALIGNMENT - 1) & !(reel_owner::ALIGNMENT - 1);
+    let used_psram = reel_offset + reel_owner::MEMORY_BYTES;
+    assert!(used_psram <= len);
+    // Exclusive allocation beyond all immutable banks, exchange buffers,
+    // VS/FX arenas and the active background. No aggregate is stack-created.
+    let reel_memory = unsafe {
+        &mut *ptr
+            .add(reel_offset)
+            .cast::<core::mem::MaybeUninit<reel_owner::Arena>>()
+    };
     let mut background = Original565Cache::new(bg_arena).expect("active original background arena");
     let mut bg_reader = vs_assets::FlashReader {
         flash: &flash,
@@ -389,7 +401,7 @@ fn main() -> ! {
         asset_bank::FILE_BYTES,
         asset_bank::LOAD_BYTES,
         ACTIVE_565_BYTES,
-        len - bg_offset - ACTIVE_565_BYTES
+        len - used_psram
     );
     let _fonts = countup_fonts::open(&flash).expect("original countup fonts/header");
     esp_println::println!(
@@ -401,7 +413,7 @@ fn main() -> ! {
         esp_println::println!(
             "WANTED FX ready arena={} spare_psram={} sticky_frames=25 line_rows={} resident={} warm_decodes={}",
             win_assets::RESIDENT_MEMORY_BYTES,
-            len - bg_offset - ACTIVE_565_BYTES,
+            len - used_psram,
             win_assets::LINE_ROW_SLOTS,
             effects.resident_ready(),
             effects.sticky_decodes
@@ -412,11 +424,43 @@ fn main() -> ! {
     let resume_now = ms();
     app.game.since = resume_now;
     app.game.duels.clock_ms = resume_now;
+    let registrations =
+        core::array::from_fn::<_, 17, _>(|kind| wanted_round::reel_objects::Registration {
+            kind: kind as u8,
+            preallocate: 5,
+        });
+    sound.pump();
+    let mut reels = match reel_owner::Owner::initialize(
+        reel_memory,
+        &app,
+        resume_now,
+        &registrations,
+        wanted_round::reel_objects::Provenance::NativePolicy {
+            sha256: reel_owner::POLICY_SHA256,
+        },
+    ) {
+        Ok(owner) => Some(owner),
+        Err(error) => {
+            esp_println::println!(
+                "WANTED REELS init failed {:?}; existing renderer retained",
+                error
+            );
+            None
+        }
+    };
+    sound.pump();
+    esp_println::println!(
+        "WANTED REELS ready={} arena={} objects={} spare_psram={}",
+        reels.as_ref().is_some_and(|owner| owner.usable()),
+        reel_owner::MEMORY_BYTES,
+        reel_owner::OBJECTS,
+        len - used_psram
+    );
     esp_println::println!(
         "WANTED VS ready body_bytes={} psram_arena={} spare_psram={} source_frames=164 clips=10",
         vs_assets::BODY_BYTES,
         vs_assets::MEMORY_BYTES,
-        len - vs_offset - vs_assets::MEMORY_BYTES
+        len - used_psram
     );
     app.volume = app.volume.min(10);
     let mut durable_preferences = DurablePreferences::new(&app, saved.as_ref())
@@ -473,6 +517,9 @@ fn main() -> ! {
                 buttons::Event::RightTap => app.small_button(false, now),
                 buttons::Event::RightHold => app.small_button(true, now),
                 buttons::Event::Reset => esp_hal::system::software_reset(),
+            }
+            if let Some(owner) = reels.as_mut() {
+                owner.observe(&app);
             }
             dirty = true;
         }
@@ -578,6 +625,9 @@ fn main() -> ! {
                                 qa_sticky_hold && app.game.mode == wanted_round::game::Mode::Train
                             };
                             if can_test {
+                                if let Some(owner) = reels.as_mut() {
+                                    owner.invalidate();
+                                }
                                 app.game.sticky = if c == b'T' { 1 << 12 } else { (1 << 25) - 1 };
                                 app.game.grid = [[1, 2, 3, 4, 5]; 5];
                                 for row in 0..5 {
@@ -608,6 +658,9 @@ fn main() -> ! {
                             && app.screen == wanted_round::app::Screen::Game
                             && app.game.spin(now)
                         {
+                            if let Some(owner) = reels.as_mut() {
+                                owner.invalidate();
+                            }
                             app.game.grid = [[1, 2, 3, 4, 5]; 5];
                             app.game.grid[0] = [1; 5];
                             if c == b'K' {
@@ -632,11 +685,17 @@ fn main() -> ! {
                     }
                     _ => {}
                 }
+                if let Some(owner) = reels.as_mut() {
+                    owner.observe(&app);
+                }
             }
         }
         if !qa_sticky_hold || app.game.phase != wanted_round::game::Phase::Ready || app.auto != 0 {
             qa_sticky_hold = false;
             dirty |= app.tick(now);
+        }
+        if let Some(owner) = reels.as_mut() {
+            owner.observe(&app);
         }
         let elapsed = now.wrapping_sub(effect_update_at);
         if elapsed >= 25 {
@@ -646,6 +705,11 @@ fn main() -> ! {
                 dirty |= app.screen == wanted_round::app::Screen::Game && update.frame_changed != 0;
             } else {
                 effect_clock_errors = effect_clock_errors.saturating_add(1);
+            }
+            if let Some(owner) = reels.as_mut() {
+                sound.pump();
+                owner.update(&app, now);
+                sound.pump();
             }
         }
         if dirty || durable_preferences.retry_due(now) {
@@ -774,7 +838,7 @@ fn main() -> ! {
                 };
                 {
                     let mut poll_audio = || sound.pump();
-                    let mut effects =
+                    let mut native_effects =
                         reel_effects::Frame::new(fx.as_mut(), &app, assets, Some(sprites))
                             .with_poll(&mut poll_audio);
                     let mut canvas = Canvas {
@@ -782,21 +846,24 @@ fn main() -> ! {
                         data: assets,
                         sprites: Some(sprites),
                     };
-                    if partial {
-                        canvas.draw_reels_layers_with_effects(
-                            &app,
-                            now,
-                            occluded,
-                            uncovered,
-                            &mut effects,
-                        );
-                        // Source reel effects extend into the adapted footer.
-                        // Restore its foreground labels in both exchange slots.
-                        canvas.draw_hud(&app);
-                    } else if same_game {
-                        canvas.draw_game_with_effects(&app, now, &mut effects)
+                    let mut draw = |effects: &mut dyn wanted_round::render::ReelEffects| {
+                        if partial {
+                            canvas.draw_reels_layers_with_effects(
+                                &app, now, occluded, uncovered, effects,
+                            );
+                            // Restore footer labels over source effect overflow.
+                            canvas.draw_hud(&app);
+                        } else if same_game {
+                            canvas.draw_game_with_effects(&app, now, effects)
+                        } else {
+                            canvas.draw_with_effects(&app, now, effects)
+                        }
+                    };
+                    if let Some(owner) = reels.as_mut() {
+                        let mut effects = owner.frame(assets, Some(sprites), &mut native_effects);
+                        draw(&mut effects);
                     } else {
-                        canvas.draw_with_effects(&app, now, &mut effects)
+                        draw(&mut native_effects);
                     }
                 }
                 if asset_status.good() {
@@ -992,6 +1059,12 @@ fn main() -> ! {
                 compact_last_error,
                 fx.as_ref().is_some_and(|fx| fx.resident_ready()),
                 fx.as_ref().map_or(0, |fx| fx.resident_lookups)
+            );
+            esp_println::println!(
+                "WANTED REELS usable={} faults={} last_error={:?}",
+                reels.as_ref().is_some_and(|owner| owner.usable()),
+                reels.as_ref().map_or(0, |owner| owner.faults),
+                reels.as_ref().and_then(|owner| owner.last_error)
             );
             next_status = now;
         }

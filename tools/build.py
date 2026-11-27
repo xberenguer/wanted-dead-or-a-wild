@@ -55,26 +55,90 @@ def fingerprints(root):
         paths += [path for path in base.rglob('*') if path.is_file()
                   and (path.suffix in ('.rs', '.x', '.ld', '.toml') or path.name == 'Cargo.lock')]
     paths += list(root.glob('assets/**/*.bin'))
+    policy = root / 'assets/native-reel-policy.json'
+    if policy.exists():
+        paths.append(policy)
     paths += [root / path for path in ['Cargo.toml', 'Cargo.lock', 'firmware/Cargo.toml',
                                       'firmware/Cargo.lock', 'firmware/.cargo/config.toml',
                                       'firmware/rust-toolchain.toml', 'firmware/partitions.csv']]
     return {path.relative_to(root).as_posix(): sha(path) for path in sorted(paths)}
 
 
-def promote(candidate, destination, limit, replace=False):
-    """Refuse failed/oversized output and preserve an existing differing artifact."""
+def validate_promotion(candidate, destination, limit, replace=False):
     require(not destination.is_symlink() and not destination.parent.is_symlink(), 'Artifact symlink')
     require(destination.name != 'wanted-waveshare.bin', 'Generic recovery image is protected')
     require(0 < candidate.stat().st_size <= limit, 'Image exceeds selected app slot')
     if destination.exists():
         require(replace or destination.read_bytes() == candidate.read_bytes(),
                 'Versioned image differs; bump the version or explicitly use --replace')
+
+
+def promote(candidate, destination, limit, replace=False):
+    """Refuse failed/oversized output and preserve an existing differing artifact."""
+    validate_promotion(candidate, destination, limit, replace)
     os.replace(candidate, destination)
+
+
+def publish(candidate, staged_receipt, destination, receipt, limit, replace=False):
+    """Commit metadata first, image last. A failed image rename restores metadata.
+
+    The two names are not power-fail atomic: consumers must verify their hashes.
+    Image promotion is the final required mutation, so metadata failure never
+    destroys a retained binary. Recovery metadata is preserved if restoration fails.
+    """
+    validate_promotion(candidate, destination, limit, replace)
+    require(not receipt.is_symlink(), 'Build receipt symlink')
+    backup = None
+    if receipt.exists():
+        with tempfile.NamedTemporaryFile(prefix='.wanted-receipt-recovery-', suffix='.json',
+                                         dir=receipt.parent, delete=False) as saved:
+            backup = Path(saved.name)
+            saved.write(receipt.read_bytes())
+            saved.flush()
+            os.fsync(saved.fileno())
+    try:
+        os.replace(staged_receipt, receipt)
+    except BaseException:
+        if backup is not None:
+            backup.unlink(missing_ok=True)
+        raise
+    try:
+        promote(candidate, destination, limit, replace)
+    except BaseException:
+        try:
+            if backup is None:
+                receipt.unlink()
+            else:
+                os.replace(backup, receipt)
+        except BaseException as error:
+            raise RuntimeError(f'Image promotion failed; metadata restoration failed; retained backup: {backup}') from error
+        raise
+    if backup is not None:
+        # Cleanup is optional once the matching pair is committed.
+        try:
+            backup.unlink(missing_ok=True)
+        except OSError:
+            pass
+
+
+def validate_descriptor(payload, version, project, elf_hash):
+    require(len(payload) >= 0xd0 and payload[0] == 0xe9
+            and int.from_bytes(payload[12:14], 'little') == 9,
+            'Not an ESP32-S3 app image')
+    require(int.from_bytes(payload[0x20:0x24], 'little') == 0xabcd5432,
+            'Invalid application descriptor magic')
+    def text(start):
+        return payload[start:start + 32].split(b'\0', 1)[0].decode()
+    require(text(0x30) == version and text(0x50) == project,
+            'Application descriptor version/project differs from current source')
+    require(payload[0xb0:0xd0] == bytes.fromhex(elf_hash),
+            'Image descriptor does not contain the actual ELF hash')
 
 
 def build(root=ROOT, slot='ota1', replace=False):
     root = Path(root).resolve()
     version = package_version(root)
+    project = tomllib.loads((root / 'firmware/Cargo.toml').read_text())['package']['name']
     offset, limit = slot_geometry(root, slot)
     output = root / 'release'
     require(not output.is_symlink(), 'Release directory must not be a symlink')
@@ -99,8 +163,7 @@ def build(root=ROOT, slot='ota1', replace=False):
         subprocess.run(image_command, check=True)
         require(fingerprints(root) == before, 'Build source changed during compilation')
         elf_hash = sha(elf)
-        require(temporary.read_bytes()[0xb0:0xd0] == bytes.fromhex(elf_hash),
-                'Image descriptor does not contain the actual ELF hash')
+        validate_descriptor(temporary.read_bytes(), version, project, elf_hash)
         record = {'version': version, 'status': 'Compiled only; not flashed or published',
                   'filename': destination.name, 'app_slot': slot, 'app_offset': hex(offset),
                   'maximum_app_bytes': limit, 'bytes': temporary.stat().st_size,
@@ -110,8 +173,7 @@ def build(root=ROOT, slot='ota1', replace=False):
         # Serialize first so a metadata error cannot replace a retained image.
         staged_receipt = Path(scratch) / receipt.name
         staged_receipt.write_text(json.dumps(record, indent=2) + '\n')
-        promote(temporary, destination, limit, replace)
-        os.replace(staged_receipt, receipt)
+        publish(temporary, staged_receipt, destination, receipt, limit, replace)
     return record
 
 

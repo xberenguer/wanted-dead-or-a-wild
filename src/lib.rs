@@ -31,3 +31,6 @@ pub mod win_sequence;
 pub mod asset_bank;
 pub mod asset_view;
 pub mod background;
+
+pub mod reel_objects;
+pub mod reel_producer;

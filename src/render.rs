@@ -26,6 +26,9 @@ pub trait ReelEffects {
     fn handles_sticky_foreground(&self) -> bool {
         false
     }
+    /// Optional complete retained backing pass. false selects the full legacy
+    /// backing path; a partial/incomplete object view must never return true.
+    fn draw_backings(&mut self, _pixels: &mut [u16; PIXELS], _game: &game::Game) -> bool { false }
     fn before_symbols(&mut self, _pixels: &mut [u16; PIXELS], _game: &game::Game) {}
     fn after_symbols(&mut self, _pixels: &mut [u16; PIXELS], _game: &game::Game) {}
 }
@@ -887,6 +890,7 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             self.image_clipped(background, 0, 0, W, W, x, y, w, h);
         }
         effects.before_symbols(self.pixels, g);
+        let retained_backings = effects.draw_backings(self.pixels, g);
         let replaced = effects.replaced_symbols();
         let external_wins = effects.handles_wins();
         let travel = core::array::from_fn::<_, 5, _>(|column| {
@@ -911,7 +915,7 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
                         && g.duels.mask() & (1 << c) == 0;
                     // Draw win effects after every cell background. Their
                     // authored canvas extends past the individual cell.
-                    if replaced & mask == 0
+                    if !retained_backings && replaced & mask == 0
                         && (!won || crate::animation::frame_count(symbol).is_none())
                     {
                         if occluded & mask == 0 {
@@ -963,7 +967,7 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
                 }
             }
         }
-        self.draw_rolling_reels(g, &travel);
+        if !retained_backings { self.draw_rolling_reels(g, &travel); }
         if !external_wins && g.phase == Phase::Award {
             for r in (0..5).rev() {
                 for c in (0..5).rev() {

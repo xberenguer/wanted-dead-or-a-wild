@@ -19,6 +19,7 @@ __pycache__/
 # Firmware images are milestone release attachments, not source history.
 # Keep verification JSON, device timing logs, and previews in the repository.
 /release/*.bin
+/release/.wanted-*
 
 # Recovery images can contain unrelated applications and private device data.
 **/device-before-*.bin

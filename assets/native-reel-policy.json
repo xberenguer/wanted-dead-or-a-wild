@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "scope": "Explicit local native presentation policy; not recovered server strips, registration order, original outcomes or absolute Haxe IDs",
+  "registration_order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "preallocate_per_kind": 5,
+  "bounded_object_capacity": 768,
+  "world_pitch_x": 0.55,
+  "world_pitch_y": 0.5,
+  "animation_z_offset": 0.001,
+  "symbol_z": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "symbol_z_scope": "Local flat backing metadata; unavailable original server zPos is not certified",
+  "keep_symbols_stenciled": false,
+  "strip_contents": "Unchanged local render::reel_symbol virtual/hash contents frozen at actual native spin admission; no outcome RNG consumed",
+  "movement_inputs": "Existing Game.reel_travel curve/stop schedule; local result arrival/target policy remains explicit",
+  "source_algorithms": "Literal cached1.75.1 pool/reset/negative-Y retire/batch/splice/depth/endReel/deferred-stencil algorithms for supplied supported inputs",
+  "identity": "Persistent cloned-object handle and lazy first-use rank; no original absolute UID or invented per-frame identity",
+  "engine_updates": "Admission after each actual App mutation; one retained update per existing >=25ms effect traversal; draws/audio polls do not advance it",
+  "unsupported": [
+    "VS/Duel/Collector/Showdown lifecycles",
+    "native fast-stop since rewrite",
+    "travel gaps >3symbols per actual traversal",
+    "capped/unsupported Award ownership",
+    "capacity/input/callback failures"
+  ],
+  "fallback": "Preserve registry/old callbacks and disable retained pass once per boot; complete existing renderer remains active; no silent reseeding",
+  "not_connected": [
+    "Ordinary source win actor tree/countups/green lines/audio future callbacks",
+    "Full material/Spine/GPU composition",
+    "Original server metadata/probabilities"
+  ],
+  "source_client": {
+    "url": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
+    "sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d"
+  },
+  "controlled_source_fixture_sha256": "6468dcb4740efb6f7723a908a1665e5bb857da2c9dcc3f02f9cbf6872fd19c29"
+}
