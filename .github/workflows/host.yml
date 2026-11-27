@@ -16,6 +16,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          # Release/media checks resolve their exact historical source blobs.
+          fetch-depth: 0
       - name: Install Node.js for portable source fixtures
         uses: actions/setup-node@v6
         with:
@@ -34,7 +36,9 @@ jobs:
       - name: Verify safe build-cache cleanup
         run: python3 tools/test_cleanup_builds.py
       - name: Check current release and capture evidence
-        run: python3 tools/check_current_release.py
+        run: |
+          python3 tools/test_check_current_release.py
+          python3 tools/check_current_release.py
       - name: Build the reproducible host gameplay recorder
         run: cargo +stable build --locked --offline --manifest-path docs/media/recorder/Cargo.toml --target-dir target
       - name: Test panel rotation and framebuffer ownership on the host

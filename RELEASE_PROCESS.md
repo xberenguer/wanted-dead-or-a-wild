@@ -2,11 +2,11 @@
 
 The user requested **publication now**, under `xberenguer/wanted-dead-or-a-wild`. This overrides the earlier plan to wait for v0.2.10 before the first upload. Publish the current coherent **v0.2.5 development** checkpoint with its actual evidence and unfinished scope. Keep the repository **private by default** unless the user chooses otherwise.
 
-Future milestone releases remain **v0.2.10, v0.2.20, v0.2.30, and every tenth patch thereafter**. Intermediate development updates may be pushed without claiming a completed milestone. Version numbers do not establish validation, and publishing does not complete the full-fidelity goal.
+Future GitHub checkpoints remain **v0.2.10, v0.2.20, v0.2.30, and every tenth patch thereafter**. Keep intermediate development versions local unless the user requests an additional upload. Version numbers do not establish validation, and publishing does not complete the full-fidelity goal.
 
 ## Keep the front page current
 
-`release/current.json` is the current-build pointer. Update it in the same checkpoint as changes to the installed build or acceptance status. It must distinguish:
+`release/current.json` records the latest **published** build. Its optional `latest_device` pointer identifies a later local installation through a separate development record. Update that pointer when installation or acceptance changes; preserve published build/media facts. The records must distinguish:
 
 - Current source commit/version and any modifications used for the build.
 - Latest compiled candidate versus actually installed app/asset hashes.
@@ -15,6 +15,10 @@ Future milestone releases remain **v0.2.10, v0.2.20, v0.2.30, and every tenth pa
 - The historical v0.2.4 rollback baseline, separately labelled.
 
 README and the gameplay guide link this pointer. Captures keep their own build/version in `docs/media/manifest.json`; an older picture must not silently acquire a newer capture label. Update current headlines when a new verified screen replaces an old rejected draft. Historical evidence stays historical.
+
+`python3 tools/check_current_release.py` verifies recorded source files against their exact Git commits, asset/evidence hashes, media timing, and the separate recorded device installation. It does not contact the device or establish current physical acceptance. Full Git history is required; CI checks out `fetch-depth: 0`. Exported recorder files use an explicit `recorder_snapshot_commit`; this is the exact later archive of those files, distinct from the recording's earlier `source_commit` base. Existing animation manifests and captures remain unchanged.
+
+Before publication, also run `python3 tools/check_current_release.py --match-source`. This requires both working Cargo versions and every recorded build source file to match the published record being prepared. It intentionally refuses a v0.2.7 working tree while `current.json` still publishes v0.2.5. Passing the default historical-evidence check is not publication admission. Refresh the showcase manifest and recordings for each publication checkpoint; no old GIF is relabelled as a newer build.
 
 `release/wanted-waveshare.bin` currently names the **frozen v0.2.4 rollback image**, SHA256 `12984dbad78d19526146ef2b7cec5b21670e8be51e2614e2064f9c0b00edccd8`. It is not the latest development image. Never select an upload merely by this generic filename. Release attachments need explicit version/build names, hashes and matching metadata.
 

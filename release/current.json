@@ -196,7 +196,9 @@
     "host_animations": 3,
     "source_seconds": 54,
     "independent_review": "release/host-recordings-v0.2.5/REPORT.md",
-    "scope": "Silent continuous recordings of the unchanged Rust port on the host computer. Source clock: 30 FPS; encoded 352x352 with a 255-color GIF palette. This is not physical-device FPS or original casino odds."
+    "scope": "Silent continuous recordings of the unchanged Rust port on the host computer. Source clock: 30 FPS; encoded 352x352 with a 255-color GIF palette. This is not physical-device FPS or original casino odds.",
+    "recorder_snapshot_commit": "7f5ed3e4925b3fe364f5d8bd3752bbff1d8f33bb",
+    "recorder_snapshot_scope": "Exact exported recorder file snapshot; original source_commit fields in the immutable animation manifest identify the earlier recording base."
   },
   "record_role": "Published v0.2.5 release evidence; latest_device identifies a later local device installation without relabelling old captures.",
   "latest_device": {

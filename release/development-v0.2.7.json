@@ -25,7 +25,10 @@
     "cleanup_safety_tests": 5,
     "native_smoke_passed": true,
     "startup_pixels_matching_reference": 217156,
-    "native_gameplay_fps": null
+    "native_gameplay_fps": null,
+    "host_evidence": "release/compact-v0.2.7/host-checks.json",
+    "standalone_evidence": "release/compact-v0.2.7/standalone-and-source-checks.json",
+    "native_evidence": "release/compact-v0.2.7/native-smoke.json"
   },
   "native_after_reset": {
     "volume_percent": 1,
@@ -64,5 +67,9 @@
     "Runtime background loading still uses wall time and may affect visible transition timing",
     "Proprietary original outcome probabilities remain unavailable; local mathematics unchanged",
     "Original cinematics, lighting, scene lifecycle and other documented fidelity work remain incomplete"
-  ]
+  ],
+  "source": {
+    "commit": "899e474ca811b5f60616dafe523e748f8ec82631",
+    "fingerprints": "release/compact-v0.2.7/build.json"
+  }
 }
