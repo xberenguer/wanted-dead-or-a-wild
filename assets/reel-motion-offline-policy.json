@@ -1,0 +1,25 @@
+{
+  "reference": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
+  "authored_motion": "src/reel_motion.rs retains the extracted normal/turbo timings, signed start Bezier, cruise speeds and stop OutBack curve.",
+  "reference_alignment_evidence": {
+    "function": "getStopTarget",
+    "source_character_offset": 1490436,
+    "five_row_padding_symbols": 7,
+    "odd_row_offset_symbols": 0.5,
+    "begin": "rounded strip position plus per-frame velocity",
+    "end": "aligned strip position plus 7 symbols minus the odd-row half-symbol offset",
+    "note": "The client also builds frame-dependent STOPPING frames and waits for results/actions; this is not a universal fixed spin duration."
+  },
+  "offline_policy": {
+    "result_ready": "All five start animations finish before the first local stop request. Results were chosen once at spin start.",
+    "stop_requests": "First at config.all_started_ms(5), then one reference reel_stagger_ms per column.",
+    "bounce_begin": "Exact authored start/cruise position at that request.",
+    "bounce_target": "ceil(bounce_begin_symbols)+7, an integer symbol position so all five result rows land exactly. Seven is local virtual-strip padding; it is not represented as identical to the original circular-strip alignment.",
+    "normal_total_ms_for_this_policy": 2280,
+    "turbo_total_ms_for_this_policy": 1300,
+    "quick_stop": "An explicit player stop resolves the already chosen result immediately, without another debit or RNG draw.",
+    "speed_edits": "Normal/turbo is latched at spin start; a setting edit affects the next spin.",
+    "save_resume": "WANTSV01 extension REELMV01 stores the previous grid and latched speed. Old records load with their chosen grid as visual start; credits, outcome and volume remain intact. A resumed unfinished animation restarts visually without charging again.",
+    "anticipation": "No unverified scatter-attention/result-network timing is fabricated."
+  }
+}

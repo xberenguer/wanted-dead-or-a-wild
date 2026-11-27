@@ -1,0 +1,17 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4209f759
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10cc
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x30b0
+entry 0x403c88b8
+WANTED Rust boot 0.2.1
+WANTED ready codec=true assets=4284984 Rust=bare-metal controls=right-menu,left-spin,hold-left-auto
+WANTED ms=3001 frames=2 mode=Base phase=Ready credits=486780 bet=200 win=40 remaining=0 wilds=0 mult=1 audio_samples=37888 underruns=0 codec=true volume=2 sound=true music=false screen=Game selected=0 render_us=71088 push_us=43036 motion_frames=0 motion_avg_us=0 motion_worst_us=0 panel_frames=2 panel_motion_count=0 panel_motion_avg_us=0 panel_motion_worst_us=0 pipeline=dual-core Rust
+WANTED ms=6017 frames=110 mode=Base phase=Ready credits=486580 bet=200 win=0 remaining=0 wilds=0 mult=1 audio_samples=106240 underruns=0 codec=true volume=2 sound=true music=false screen=Game selected=0 render_us=25940 push_us=21476 motion_frames=103 motion_avg_us=26933 motion_worst_us=30966 panel_frames=109 panel_motion_count=101 panel_motion_avg_us=26789 panel_motion_worst_us=27167 pipeline=dual-core Rust
+WANTED ms=9099 frames=197 mode=Base phase=Award credits=486380 bet=200 win=0 remaining=0 wilds=0 mult=1 audio_samples=173056 underruns=0 codec=true volume=2 sound=true music=false screen=Game selected=0 render_us=29091 push_us=28226 motion_frames=185 motion_avg_us=26942 motion_worst_us=30966 panel_frames=196 panel_motion_count=182 panel_motion_avg_us=26819 panel_motion_worst_us=27167 pipeline=dual-core Rust
+WANTED ms=12125 frames=284 mode=Base phase=Spin credits=486180 bet=200 win=0 remaining=0 wilds=0 mult=1 audio_samples=239616 underruns=0 codec=true volume=2 sound=true music=false screen=Game selected=0 render_us=25403 push_us=24098 motion_frames=268 motion_avg_us=26941 motion_worst_us=31647 panel_frames=283 panel_motion_count=262 panel_motion_avg_us=26809 panel_motion_worst_us=27167 pipeline=dual-core Rust
+WANTED ms=15127 frames=368 mode=Base phase=Spin credits=485980 bet=200 win=0 remaining=0 wilds=0 mult=1 audio_samples=305920 underruns=0 codec=true volume=2 sound=true music=false screen=Game selected=0 render_us=25411 push_us=24125 motion_frames=346 motion_avg_us=26947 motion_worst_us=31647 panel_frames=367 panel_motion_count=338 panel_motion_avg_us=26800 panel_motion_worst_us=27652 pipeline=dual-core Rust

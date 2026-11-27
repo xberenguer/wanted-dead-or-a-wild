@@ -1,0 +1,24 @@
+{
+  "build": "0.2.1",
+  "scope": "Consecutive steady reel-display completions during a short base-game autoplay test; full/scene-transition transfers excluded; not a guarantee for every bonus case.",
+  "panel_motion_samples": 338,
+  "average_interval_us": 26800,
+  "average_fps": 37.31,
+  "worst_interval_us": 27652,
+  "worst_sample_fps_equivalent": 36.16,
+  "audio_underruns": 0,
+  "volume_percent": 2,
+  "controls": {
+    "small_right_hold": "Open menu focused on Volume",
+    "right_tap_in_menu": "Next item",
+    "large_left_tap": "Spin/select; decrease volume on Volume row",
+    "large_left_hold": "Toggle autoplay; increase volume on Volume row"
+  },
+  "assets_sha256": "508b0e472fadad93cf30fc03e161cab5f1d8e4315599b04487a330216ac3eb72",
+  "remaining": [
+    "Full original VS expansion and bonus cinematic playback",
+    "Broader physical bonus-mode performance validation",
+    "Original proprietary reel probabilities unavailable; simulation math remains provisional"
+  ],
+  "volume_menu_verified": "Physical-button handler path exercised through USB: hold-right -> Volume row11; two left selections2%->0%; two left holds restore2%; hold-right returnsGame. Saves preserved."
+}

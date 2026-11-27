@@ -1,0 +1,89 @@
+{
+  "source": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
+  "normal": {
+    "reel_stagger_seconds": 0.16,
+    "start_duration_seconds": 0.4,
+    "present_delay_seconds": 0.25,
+    "configured_stop_duration_seconds": 0.3,
+    "actual_bounce_duration_seconds": 0.6,
+    "speed_symbols_per_second": 18,
+    "attention_speed_factor": 0.62
+  },
+  "turbo": {
+    "reel_stagger_seconds": 0.1,
+    "start_duration_seconds": 0.2,
+    "present_delay_seconds": 0.15,
+    "configured_stop_duration_seconds": 0.15,
+    "actual_bounce_duration_seconds": 0.3,
+    "speed_symbols_per_second": 30,
+    "attention_duration_seconds": 0
+  },
+  "bonus_buy": {
+    "normal_reel_stagger_seconds": 0,
+    "turbo_reel_stagger_seconds": 0,
+    "normal_present_delay_seconds": 0.15
+  },
+  "curves": {
+    "start": "quadratic Bezier [0,-1.3,1]: start(t) = 3.6*t*t - 2.6*t",
+    "stop": "if t<0.12: 0.38*t/0.12; else u=(t-0.12)/0.88, outBack(u)=(u-1)^2*(2.70158*(u-1)+1.70158)+1, result=0.38+0.62*outBack(u)"
+  },
+  "cautions": [
+    "Full fixed spin duration is not specified by these values alone: stopping also depends on result arrival, reel-stop actions, and whole-symbol alignment.",
+    "Actual bounce duration is explicitly assigned 2*config.stopDuration in the client.",
+    "Wanted assigns these custom start/stop curves when values omit a curve; they replace generic cubic/default bounce curves."
+  ],
+  "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "curve_samples": [
+    {
+      "t": 0,
+      "start": 0,
+      "stop": 0
+    },
+    {
+      "t": 0.06,
+      "start": -0.14304,
+      "stop": 0.19
+    },
+    {
+      "t": 0.12,
+      "start": -0.26016,
+      "stop": 0.38
+    },
+    {
+      "t": 0.25,
+      "start": -0.42500000000000004,
+      "stop": 0.729384161418224
+    },
+    {
+      "t": 0.36,
+      "start": -0.46944,
+      "stop": 0.9136860129226146
+    },
+    {
+      "t": 0.5,
+      "start": -0.4,
+      "stop": 1.0333440875046958
+    },
+    {
+      "t": 0.75,
+      "start": 0.07499999999999996,
+      "stop": 1.046740470261434
+    },
+    {
+      "t": 0.9,
+      "start": 0.5760000000000001,
+      "stop": 1.0111653022868143
+    },
+    {
+      "t": 1,
+      "start": 1,
+      "stop": 1
+    }
+  ],
+  "interpretation": {
+    "start_position_symbols": "old_position_symbols + start_curve(progress); reference sets start.begin=old_position+one_symbol, then subtracts (1-start_curve)*one_symbol",
+    "stop_position_symbols": "aligned_begin*(1-stop_curve(progress)) + aligned_end*stop_curve(progress)",
+    "present_delay": "Declared/exposed in SpinValues; a direct ReelBehavior consumer has not been established. Do not add an assumed post-stop wait.",
+    "attention": "Attention slowdown changes phase timing; this module exports the reference parameters but does not fabricate result/anticipation scheduling."
+  }
+}

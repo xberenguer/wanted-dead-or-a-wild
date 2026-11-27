@@ -1,0 +1,16 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4209fb4e
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10cc
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x30b0
+entry 0x403c88b8
+WANTED Rust boot 0.2.1
+WANTED ready codec=true assets=4284984 Rust=bare-metal controls=right-menu,left-spin,hold-left-auto
+WANTED ms=3001 frames=2 mode=Base phase=Ready credits=485980 bet=200 win=0 remaining=0 wilds=0 mult=1 audio_samples=37888 underruns=0 codec=true volume=2 sound=true music=false screen=Game selected=0 render_us=71274 push_us=43149 motion_frames=0 motion_avg_us=0 motion_worst_us=0 panel_frames=2 panel_motion_count=0 panel_motion_avg_us=0 panel_motion_worst_us=0 pipeline=dual-core Rust
+WANTED ms=3319 frames=3 mode=Base phase=Ready credits=485980 bet=200 win=0 remaining=0 wilds=0 mult=1 audio_samples=46080 underruns=0 codec=true volume=2 sound=true music=false screen=Menu selected=11 render_us=51308 push_us=43149 motion_frames=0 motion_avg_us=0 motion_worst_us=0 panel_frames=2 panel_motion_count=0 panel_motion_avg_us=0 panel_motion_worst_us=0 pipeline=dual-core Rust
+WANTED ms=3956 frames=5 mode=Base phase=Ready credits=485980 bet=200 win=0 remaining=0 wilds=0 mult=1 audio_samples=60928 underruns=0 codec=true volume=0 sound=true music=false screen=Menu selected=11 render_us=51228 push_us=43115 motion_frames=0 motion_avg_us=0 motion_worst_us=0 panel_frames=4 panel_motion_count=0 panel_motion_avg_us=0 panel_motion_worst_us=0 pipeline=dual-core Rust
+WANTED ms=4706 frames=6 mode=Base phase=Ready credits=485980 bet=200 win=0 remaining=0 wilds=0 mult=1 audio_samples=77824 underruns=0 codec=true volume=2 sound=true music=false screen=Game selected=11 render_us=70132 push_us=43135 motion_frames=0 motion_avg_us=0 motion_worst_us=0 panel_frames=5 panel_motion_count=0 panel_motion_avg_us=0 panel_motion_worst_us=0 pipeline=dual-core Rust

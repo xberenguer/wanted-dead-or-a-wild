@@ -1,0 +1,17 @@
+{
+  "display_size": 466,
+  "cell_pitch": [61, 55],
+  "grid_origin": [80, 103],
+  "grid_size": [305, 275],
+  "cabinet_center": [233, 224],
+  "static_side": 64,
+  "static_origin_delta": [-1, -5],
+  "win_side": 96,
+  "win_origin_delta": [-17, -21],
+  "client_reference_size": 512,
+  "client_cell_world_units": [0.55, 0.5],
+  "client_cabinet_scale": 1.6,
+  "client_cabinet_y": 0.15,
+  "fit_alpha_threshold": 90,
+  "fit_note": "Complete original cabinet outline, translated upward to use the upper corners; integer cell pitches preserve the reference aspect ratio within pixel rounding."
+}

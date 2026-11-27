@@ -1,0 +1,31 @@
+{
+  "reference_version": "1.75.1",
+  "reference": "https://www.hacksawgaming.com/games/wanted-dead-or-a-wild",
+  "client_source": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "verified_reference_material": {
+    "cabinet": "Original reel_bg.png plus Train/Duel/Dead variants, including wood, logo and reel backdrop.",
+    "symbols": "Original 350x350 atlas trim canvas. Source texture size/512 gives world units; cell dimensions .55x.5.",
+    "regular_win_animation": "All 415 source timeline frames at 35 FPS; palette/RGB565/RLE conversion. Full 96px effect canvas.",
+    "hud_typeface": "Original English HacksawUI regular/bold TTF, identified from live DOM font-face declarations.",
+    "reel_motion": "Original normal/turbo start, speed, stagger and bounce curves. Offline result-readiness schedule separately documented.",
+    "audio": "18 base and 20 additional official mono clips; 22050 Hz G.711 mu-law conversion. Public client cue routes and delays inform the mixer.",
+    "rules": "Public official game information and client presentation code; 15 paylines, payouts, feature lengths/prices, and the 12500x cap.",
+    "autoplay_presentation": "Reference 150 ms round-ready delay, 500 ms post-bet-edit gate, and feature-dialog auto-continuation waits; folded offline phases documented in autoplay-policy.json."
+  },
+  "adaptations": [
+    "Artwork scaled and rasterized for466x466RGB565roundAMOLED; cannot be bit-identical to originalGPUrendering.",
+    "HUD/menu positions and density adapted to circular display withuserauthorization.",
+    "Quiet hardware DAC gain,10percent default/startupcap,1percentvolume steps requestedbyuser.",
+    "Continuous autoplay with no run-count limit was explicitly requested by the user. Active autoplay remains stopped after reboot."
+  ],
+  "known_unmatched_or_unverified": [
+    "Original proprietary outcome probabilities/reelweights unavailable; current weights provisional and RTP not original.",
+    "Exact network-dependent total spin duration unavailable; local scheduling is explicit in reel-motion-offline-policy.json.",
+    "Full VS playback and other bonus cinematics are not integrated; current temporary presentation does not establish1to1fidelity.",
+    "Original continuous Spine animation sampled todeviceframes; palette and binaryalpha conversions differ from GPU rendering.",
+    "Audio mixing limits andeverybonusphase timing still require broader device/reference validation.",
+    "Reported physical topedge tearing not yet isolated; software fixed-row cuts reproduced and corrected, TE not yet measured."
+  ],
+  "release_policy": "First GitHub upload v0.2.10, then every tenth patch. The 25-version roadmap is not a cap."
+}

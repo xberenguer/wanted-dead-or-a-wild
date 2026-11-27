@@ -1,0 +1,16 @@
+[package]
+name = "wanted-round"
+version = "0.2.2"
+edition = "2024"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "preview"
+path = "tools/preview.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+

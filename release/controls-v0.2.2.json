@@ -1,0 +1,14 @@
+{
+  "version": "0.2.2",
+  "port": "/dev/cu.usbmodem101",
+  "initial": "WANTED ms=3001 frames=2 mode=Train phase=Intro credits=472200 bet=200 win=20 remaining=10 wilds=0 mult=1 audio_samples=34304 underruns=0 codec=true volume=3 sound=true music=false screen=Game selected=0 auto=0 render_us=77210 push_us=44270 motion_frames=0 motion_avg_us=0 motion_worst_us=0 panel_frames=2 panel_motion_count=0 panel_motion_avg_us=0 panel_motion_worst_us=0 pipeline=dual-core Rust",
+  "active_autoplay": "WANTED ms=25338 frames=9 mode=Train phase=Intro credits=472200 bet=200 win=20 remaining=10 wilds=0 mult=1 audio_samples=526848 underruns=0 codec=true volume=3 sound=true music=false screen=Game selected=11 auto=65535 render_us=29407 push_us=23130 motion_frames=0 motion_avg_us=0 motion_worst_us=0 panel_frames=9 panel_motion_count=0 panel_motion_avg_us=0 panel_motion_worst_us=0 pipeline=dual-core Rust",
+  "stopped": "WANTED ms=31000 frames=10 mode=Train phase=Intro credits=472200 bet=200 win=20 remaining=10 wilds=0 mult=1 audio_samples=651520 underruns=0 codec=true volume=3 sound=true music=false screen=Game selected=11 auto=0 render_us=30977 push_us=23123 motion_frames=0 motion_avg_us=0 motion_worst_us=0 panel_frames=10 panel_motion_count=0 panel_motion_avg_us=0 panel_motion_worst_us=0 pipeline=dual-core Rust",
+  "volume_preserved": 3,
+  "right_menu_volume_row": true,
+  "left_volume_step_and_restore": true,
+  "infinite_autoplay_20_seconds": true,
+  "manual_hold_stops": true,
+  "audio_underruns": 0,
+  "note": "USB framebuffer is a software capture, not an optical LCD validation. Timings precede snapshot export."
+}

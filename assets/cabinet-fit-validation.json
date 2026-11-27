@@ -1,0 +1,2802 @@
+{
+  "continuous_minimum": [
+    {
+      "threshold": 90,
+      "pitch": [
+        60,
+        55
+      ],
+      "optimal_center": [
+        231.9357939528868,
+        224.62865635874823
+      ],
+      "minimum_possible_radius": 229.8502423276758
+    },
+    {
+      "threshold": 90,
+      "pitch": [
+        61,
+        55
+      ],
+      "optimal_center": [
+        231.9420850245749,
+        224.6015951036852
+      ],
+      "minimum_possible_radius": 231.65688908511487
+    },
+    {
+      "threshold": 90,
+      "pitch": [
+        62,
+        56
+      ],
+      "optimal_center": [
+        231.92218296643762,
+        224.45187075353212
+      ],
+      "minimum_possible_radius": 235.67098041532662
+    },
+    {
+      "threshold": 90,
+      "pitch": [
+        63,
+        57
+      ],
+      "optimal_center": [
+        231.90227655211123,
+        224.30214135871577
+      ],
+      "minimum_possible_radius": 239.6852474343531
+    },
+    {
+      "threshold": 1,
+      "pitch": [
+        60,
+        55
+      ],
+      "optimal_center": [
+        232.48863636363637,
+        225.78125
+      ],
+      "minimum_possible_radius": 231.30206758313568
+    },
+    {
+      "threshold": 1,
+      "pitch": [
+        61,
+        55
+      ],
+      "optimal_center": [
+        232.48011363636363,
+        225.78125
+      ],
+      "minimum_possible_radius": 233.1207313271033
+    },
+    {
+      "threshold": 1,
+      "pitch": [
+        62,
+        56
+      ],
+      "optimal_center": [
+        232.4715909090909,
+        225.65
+      ],
+      "minimum_possible_radius": 237.1601224549592
+    },
+    {
+      "threshold": 1,
+      "pitch": [
+        63,
+        57
+      ],
+      "optimal_center": [
+        232.4630681818182,
+        225.51875
+      ],
+      "minimum_possible_radius": 241.19969032336417
+    }
+  ],
+  "raster": [
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 1,
+      "radius": 232,
+      "outside_pixels": 1,
+      "maximum_raster_radius": 232.20680437919987
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 1,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 232.20680437919987
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 1,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 232.20680437919987
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 90,
+      "radius": 232,
+      "outside_pixels": 1,
+      "maximum_raster_radius": 232.20680437919987
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 90,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 232.20680437919987
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 90,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 232.20680437919987
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 255,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.46706029152398
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 255,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.46706029152398
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 255,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.46706029152398
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 1,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 217.95412361320444
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 1,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 217.95412361320444
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 1,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 217.95412361320444
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 90,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 217.95412361320444
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 90,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 217.95412361320444
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 90,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 217.95412361320444
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 255,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 191.56461051039673
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 255,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 191.56461051039673
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 255,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 191.56461051039673
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 1,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.46706029152398
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 1,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.46706029152398
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 1,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.46706029152398
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 90,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.46706029152398
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 90,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.46706029152398
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 90,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.46706029152398
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 255,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 230.79428069170172
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 255,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 230.79428069170172
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 255,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 230.79428069170172
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 1,
+      "radius": 232,
+      "outside_pixels": 1,
+      "maximum_raster_radius": 232.20680437919987
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 1,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 232.20680437919987
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 1,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 232.20680437919987
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 90,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.53617427952807
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 90,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.53617427952807
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 90,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.53617427952807
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 255,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.46706029152398
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 255,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.46706029152398
+    },
+    {
+      "pitch": [
+        59,
+        54
+      ],
+      "center": [
+        233,
+        233
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 255,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.46706029152398
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 1,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.27689032845456
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 1,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.27689032845456
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 1,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.27689032845456
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 90,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 230.58620947489467
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 90,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 230.58620947489467
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 90,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 230.58620947489467
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 255,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 229.94129685639334
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 255,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 229.94129685639334
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 255,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 229.94129685639334
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 1,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 217.11057090800531
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 1,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 217.11057090800531
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 1,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 217.11057090800531
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 90,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 217.11057090800531
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 90,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 217.11057090800531
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 90,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 217.11057090800531
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 255,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 201.1889659002203
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 255,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 201.1889659002203
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 255,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 201.1889659002203
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 1,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 232.0
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 1,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 232.0
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 1,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 232.0
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 90,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 229.8978033822855
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 90,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 229.8978033822855
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 90,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 229.8978033822855
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 255,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 229.8978033822855
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 255,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 229.8978033822855
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 255,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 229.8978033822855
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 1,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 230.62523712724936
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 1,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 230.62523712724936
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 1,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 230.62523712724936
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 90,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 229.94129685639334
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 90,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 229.94129685639334
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 90,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 229.94129685639334
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 255,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 229.8978033822855
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 255,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 229.8978033822855
+    },
+    {
+      "pitch": [
+        60,
+        55
+      ],
+      "center": [
+        232,
+        226
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 255,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 229.8978033822855
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 1,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.25094594401122
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 1,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.25094594401122
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 1,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.25094594401122
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 90,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.25094594401122
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 90,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.25094594401122
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 90,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.25094594401122
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 255,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.25094594401122
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 255,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.25094594401122
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 255,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.25094594401122
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 1,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 217.0829334609241
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 1,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 217.0829334609241
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 1,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 217.0829334609241
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 90,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 217.0829334609241
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 90,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 217.0829334609241
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 90,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 217.0829334609241
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 255,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 202.9211669589942
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 255,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 202.9211669589942
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 255,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 202.9211669589942
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 1,
+      "radius": 232,
+      "outside_pixels": 23,
+      "maximum_raster_radius": 234.1815535006974
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 1,
+      "radius": 232.5,
+      "outside_pixels": 16,
+      "maximum_raster_radius": 234.1815535006974
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 1,
+      "radius": 233,
+      "outside_pixels": 7,
+      "maximum_raster_radius": 234.1815535006974
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 90,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.3114783144148
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 90,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.3114783144148
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 90,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.3114783144148
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 255,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 230.52114870440846
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 255,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 230.52114870440846
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 255,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 230.52114870440846
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 1,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.25094594401122
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 1,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.25094594401122
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 1,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.25094594401122
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 90,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.25094594401122
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 90,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.25094594401122
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 90,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 231.25094594401122
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 255,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 230.53416232740864
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 255,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 230.53416232740864
+    },
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 255,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 230.53416232740864
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 1,
+      "radius": 232,
+      "outside_pixels": 52,
+      "maximum_raster_radius": 235.47611343828487
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 1,
+      "radius": 232.5,
+      "outside_pixels": 46,
+      "maximum_raster_radius": 235.47611343828487
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 1,
+      "radius": 233,
+      "outside_pixels": 27,
+      "maximum_raster_radius": 235.47611343828487
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 90,
+      "radius": 232,
+      "outside_pixels": 43,
+      "maximum_raster_radius": 235.47611343828487
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 90,
+      "radius": 232.5,
+      "outside_pixels": 39,
+      "maximum_raster_radius": 235.47611343828487
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 90,
+      "radius": 233,
+      "outside_pixels": 23,
+      "maximum_raster_radius": 235.47611343828487
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 255,
+      "radius": 232,
+      "outside_pixels": 32,
+      "maximum_raster_radius": 234.7977853387889
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 255,
+      "radius": 232.5,
+      "outside_pixels": 30,
+      "maximum_raster_radius": 234.7977853387889
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 255,
+      "radius": 233,
+      "outside_pixels": 15,
+      "maximum_raster_radius": 234.7977853387889
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 1,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 221.32555207205516
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 1,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 221.32555207205516
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 1,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 221.32555207205516
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 90,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 221.32555207205516
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 90,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 221.32555207205516
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 90,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 221.32555207205516
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 255,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 207.52349264601347
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 255,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 207.52349264601347
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 255,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 207.52349264601347
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 1,
+      "radius": 232,
+      "outside_pixels": 158,
+      "maximum_raster_radius": 239.10667075596197
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 1,
+      "radius": 232.5,
+      "outside_pixels": 144,
+      "maximum_raster_radius": 239.10667075596197
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 1,
+      "radius": 233,
+      "outside_pixels": 113,
+      "maximum_raster_radius": 239.10667075596197
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 90,
+      "radius": 232,
+      "outside_pixels": 41,
+      "maximum_raster_radius": 234.82759633399138
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 90,
+      "radius": 232.5,
+      "outside_pixels": 35,
+      "maximum_raster_radius": 234.82759633399138
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 90,
+      "radius": 233,
+      "outside_pixels": 19,
+      "maximum_raster_radius": 234.82759633399138
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 255,
+      "radius": 232,
+      "outside_pixels": 23,
+      "maximum_raster_radius": 234.1815535006974
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 255,
+      "radius": 232.5,
+      "outside_pixels": 20,
+      "maximum_raster_radius": 234.1815535006974
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 255,
+      "radius": 233,
+      "outside_pixels": 8,
+      "maximum_raster_radius": 234.1815535006974
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 1,
+      "radius": 232,
+      "outside_pixels": 52,
+      "maximum_raster_radius": 235.47611343828487
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 1,
+      "radius": 232.5,
+      "outside_pixels": 46,
+      "maximum_raster_radius": 235.47611343828487
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 1,
+      "radius": 233,
+      "outside_pixels": 27,
+      "maximum_raster_radius": 235.47611343828487
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 90,
+      "radius": 232,
+      "outside_pixels": 40,
+      "maximum_raster_radius": 234.7977853387889
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 90,
+      "radius": 232.5,
+      "outside_pixels": 36,
+      "maximum_raster_radius": 234.7977853387889
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 90,
+      "radius": 233,
+      "outside_pixels": 20,
+      "maximum_raster_radius": 234.7977853387889
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 255,
+      "radius": 232,
+      "outside_pixels": 21,
+      "maximum_raster_radius": 234.10467744152402
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 255,
+      "radius": 232.5,
+      "outside_pixels": 19,
+      "maximum_raster_radius": 234.10467744152402
+    },
+    {
+      "pitch": [
+        62,
+        56
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 255,
+      "radius": 233,
+      "outside_pixels": 11,
+      "maximum_raster_radius": 234.10467744152402
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 1,
+      "radius": 232,
+      "outside_pixels": 288,
+      "maximum_raster_radius": 239.06902768865731
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 1,
+      "radius": 232.5,
+      "outside_pixels": 263,
+      "maximum_raster_radius": 239.06902768865731
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 1,
+      "radius": 233,
+      "outside_pixels": 216,
+      "maximum_raster_radius": 239.06902768865731
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 90,
+      "radius": 232,
+      "outside_pixels": 255,
+      "maximum_raster_radius": 239.0397456491284
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 90,
+      "radius": 232.5,
+      "outside_pixels": 230,
+      "maximum_raster_radius": 239.0397456491284
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 90,
+      "radius": 233,
+      "outside_pixels": 186,
+      "maximum_raster_radius": 239.0397456491284
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 255,
+      "radius": 232,
+      "outside_pixels": 220,
+      "maximum_raster_radius": 238.3463865889307
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 255,
+      "radius": 232.5,
+      "outside_pixels": 198,
+      "maximum_raster_radius": 238.3463865889307
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg.png",
+      "alpha_threshold": 255,
+      "radius": 233,
+      "outside_pixels": 155,
+      "maximum_raster_radius": 238.3463865889307
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 1,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 225.5681715136247
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 1,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 225.5681715136247
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 1,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 225.5681715136247
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 90,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 224.86440358580546
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 90,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 224.86440358580546
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 90,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 224.86440358580546
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 255,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 211.12318678913502
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 255,
+      "radius": 232.5,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 211.12318678913502
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 255,
+      "radius": 233,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 211.12318678913502
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 1,
+      "radius": 232,
+      "outside_pixels": 473,
+      "maximum_raster_radius": 243.3105012119288
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 1,
+      "radius": 232.5,
+      "outside_pixels": 438,
+      "maximum_raster_radius": 243.3105012119288
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 1,
+      "radius": 233,
+      "outside_pixels": 377,
+      "maximum_raster_radius": 243.3105012119288
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 90,
+      "radius": 232,
+      "outside_pixels": 268,
+      "maximum_raster_radius": 239.06902768865731
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 90,
+      "radius": 232.5,
+      "outside_pixels": 245,
+      "maximum_raster_radius": 239.06902768865731
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 90,
+      "radius": 233,
+      "outside_pixels": 201,
+      "maximum_raster_radius": 239.06902768865731
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 255,
+      "radius": 232,
+      "outside_pixels": 178,
+      "maximum_raster_radius": 238.3463865889307
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 255,
+      "radius": 232.5,
+      "outside_pixels": 161,
+      "maximum_raster_radius": 238.3463865889307
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_duel.png",
+      "alpha_threshold": 255,
+      "radius": 233,
+      "outside_pixels": 124,
+      "maximum_raster_radius": 238.3463865889307
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 1,
+      "radius": 232,
+      "outside_pixels": 277,
+      "maximum_raster_radius": 239.0397456491284
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 1,
+      "radius": 232.5,
+      "outside_pixels": 252,
+      "maximum_raster_radius": 239.0397456491284
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 1,
+      "radius": 233,
+      "outside_pixels": 206,
+      "maximum_raster_radius": 239.0397456491284
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 90,
+      "radius": 232,
+      "outside_pixels": 255,
+      "maximum_raster_radius": 239.0188277102873
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 90,
+      "radius": 232.5,
+      "outside_pixels": 231,
+      "maximum_raster_radius": 239.0188277102873
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 90,
+      "radius": 233,
+      "outside_pixels": 187,
+      "maximum_raster_radius": 239.0188277102873
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 255,
+      "radius": 232,
+      "outside_pixels": 212,
+      "maximum_raster_radius": 238.32121181296472
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 255,
+      "radius": 232.5,
+      "outside_pixels": 190,
+      "maximum_raster_radius": 238.32121181296472
+    },
+    {
+      "pitch": [
+        63,
+        57
+      ],
+      "center": [
+        232,
+        224
+      ],
+      "mode": "reel_bg_dead.png",
+      "alpha_threshold": 255,
+      "radius": 233,
+      "outside_pixels": 148,
+      "maximum_raster_radius": 238.32121181296472
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[build]
+target = "xtensa-esp32s3-none-elf"
+[target.xtensa-esp32s3-none-elf]
+linker = "/Users/xyz/.platformio/packages/toolchain-xtensa-esp32s3/bin/xtensa-esp32s3-elf-gcc"
+rustflags = ["-C", "link-arg=-nostartfiles", "-C", "link-arg=-Tlinkall.x"]
+[unstable]
+build-std = ["core"]
+[source.crates-io]
+replace-with = "local-vendor"
+[source.local-vendor]
+directory = "/Users/xyz/Documents/Codex/2026-11-26/can/work/waveshare-casino/blackjack/build/firmware-vendor"
+[env]
+ESP_HAL_CONFIG_ENSURE_MAIN_STACK_MINIMUM = "131072"

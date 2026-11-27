@@ -1,0 +1,219 @@
+//! Versioned, validated resume record. No native struct layouts or padding.
+use crate::{
+    app::App,
+    game::{Mode, Phase, evaluate},
+};
+pub const SIZE: usize = 512;
+const MOTION: usize = 368;
+const AUTOPLAY: usize = 408;
+pub fn crc(data: &[u8]) -> u32 {
+    let mut c = !0u32;
+    for &b in data {
+        c ^= b as u32;
+        for _ in 0..8 {
+            c = (c >> 1) ^ (0xedb88320u32 & 0u32.wrapping_sub(c & 1))
+        }
+    }
+    !c
+}
+pub fn encode(a: &App) -> [u8; SIZE] {
+    let g = &a.game;
+    let mut b = [0u8; SIZE];
+    b[..8].copy_from_slice(b"WANTSV01");
+    let mut p = 8;
+    macro_rules! put {
+        ($v:expr) => {{
+            let x = ($v as u64).to_le_bytes();
+            b[p..p + 8].copy_from_slice(&x);
+            p += 8;
+        }};
+    }
+    for row in g.grid {
+        for s in row {
+            b[p] = s;
+            p += 1
+        }
+    }
+    for v in [
+        g.sticky as u64,
+        g.vs_reels as u64,
+        g.mode as u64,
+        g.pending as u64,
+        g.phase as u64,
+        g.credits,
+        g.bet_index as u64,
+        g.last_win,
+        g.round_win,
+        g.bonus_win,
+        g.remaining as u64,
+        g.collected as u64,
+        g.multiplier as u64,
+        g.spins as u64,
+        g.history_at as u64,
+        g.max_win as u64,
+        g.rng,
+        g.turbo as u64,
+    ] {
+        put!(v)
+    }
+    for v in g.mults {
+        put!(v)
+    }
+    for v in g.opponents {
+        put!(v)
+    }
+    for v in g.history {
+        put!(v)
+    }
+    // Active autoplay intentionally needs restarting after power/reboot.
+    b[p] = a.sound as u8;
+    b[p + 1] = a.music as u8;
+    b[p + 2] = a.volume;
+    b[p + 3] = a.brightness;
+    // Optional tail extension preserves compatibility with existing WANTSV01
+    // records while allowing a resumed spin to replay from its previous grid.
+    b[MOTION..MOTION + 8].copy_from_slice(b"REELMV01");
+    for (i, &symbol) in g.previous_grid.iter().flatten().enumerate() {
+        b[MOTION + 8 + i] = symbol;
+    }
+    b[MOTION + 33] = g.spin_turbo as u8;
+    // Optional extension: these are selections, never an active-session flag.
+    // The new menu mapping is Infinite,10,25,50,100,250. Older WANTSV01 records
+    // did not persist these choices and retain App::new's safe defaults.
+    b[AUTOPLAY..AUTOPLAY + 8].copy_from_slice(b"AUTOPL01");
+    b[AUTOPLAY + 8] = a.auto_choice as u8;
+    b[AUTOPLAY + 9] = a.loss_choice as u8;
+    b[AUTOPLAY + 10] = a.win_choice as u8;
+    let c = crc(&b[..SIZE - 4]);
+    b[SIZE - 4..].copy_from_slice(&c.to_le_bytes());
+    b
+}
+pub fn decode(b: &[u8; SIZE], now: u32) -> Option<App> {
+    if &b[..8] != b"WANTSV01"
+        || crc(&b[..SIZE - 4]) != u32::from_le_bytes(b[SIZE - 4..].try_into().ok()?)
+    {
+        return None;
+    }
+    let mut a = App::new(1);
+    let g = &mut a.game;
+    let mut p = 8;
+    for row in &mut g.grid {
+        for s in row {
+            *s = b[p];
+            if *s > 16 {
+                return None;
+            }
+            p += 1
+        }
+    }
+    macro_rules! get {
+        () => {{
+            let x = u64::from_le_bytes(b[p..p + 8].try_into().ok()?);
+            p += 8;
+            x
+        }};
+    }
+    fn mode(n: u64) -> Option<Mode> {
+        Some(match n {
+            0 => Mode::Base,
+            1 => Mode::Train,
+            2 => Mode::Duel,
+            3 => Mode::Collect,
+            4 => Mode::Showdown,
+            _ => return None,
+        })
+    }
+    g.sticky = get!() as u32;
+    g.vs_reels = get!() as u8;
+    g.mode = mode(get!())?;
+    g.pending = mode(get!())?;
+    g.phase = match get!() {
+        0 => Phase::Ready,
+        1 => Phase::Spin,
+        2 => Phase::Duel,
+        3 => Phase::Award,
+        4 => Phase::Intro,
+        5 => Phase::Summary,
+        _ => return None,
+    };
+    g.credits = get!();
+    g.bet_index = get!() as usize;
+    if g.bet_index >= crate::game::BETS.len() {
+        return None;
+    }
+    g.last_win = get!();
+    g.round_win = get!();
+    g.bonus_win = get!();
+    g.remaining = get!() as u8;
+    g.collected = get!() as u8;
+    g.multiplier = get!() as u16;
+    g.spins = get!() as u32;
+    g.history_at = get!() as usize;
+    g.max_win = get!() != 0;
+    g.rng = get!();
+    g.turbo = get!() != 0;
+    for v in &mut g.mults {
+        *v = get!() as u16
+    }
+    for v in &mut g.opponents {
+        *v = get!() as u16
+    }
+    for v in &mut g.history {
+        *v = get!()
+    }
+    if g.remaining > 10
+        || g.collected > 25
+        || g.rng == 0
+        // At base-game idle, a changed bet does not change the previous round's
+        // displayed winnings. Its original stake can therefore exceed this bet.
+        || (!(g.mode == Mode::Base && g.phase == Phase::Ready)
+            && g.round_win > g.bet() as u64 * 12500)
+        || g.mults.iter().any(|&v| v > 100)
+    {
+        return None;
+    }
+    a.sound = b[p] != 0;
+    a.music = b[p + 1] != 0;
+    a.volume = b[p + 2].min(100);
+    a.brightness = b[p + 3].clamp(40, 240);
+    if &b[AUTOPLAY..AUTOPLAY + 8] == b"AUTOPL01" {
+        a.auto_choice = b[AUTOPLAY + 8] as usize;
+        a.loss_choice = b[AUTOPLAY + 9] as usize;
+        a.win_choice = b[AUTOPLAY + 10] as usize;
+        if a.auto_choice >= crate::app::AUTO_CHOICES.len()
+            || a.loss_choice >= 5
+            || a.win_choice >= 5
+        {
+            return None;
+        }
+    }
+    if &b[MOTION..MOTION + 8] == b"REELMV01" {
+        for (i, symbol) in g.previous_grid.iter_mut().flatten().enumerate() {
+            *symbol = b[MOTION + 8 + i];
+            if *symbol > 16 {
+                return None;
+            }
+        }
+        g.spin_turbo = b[MOTION + 33] != 0;
+    } else {
+        // Old records have no previous display grid. Keep their outcome and
+        // credits intact and use that stored grid as the visual replay start.
+        g.previous_grid = g.grid;
+        g.spin_turbo = g.turbo;
+    }
+    g.since = now;
+    g.stopped = if g.phase == Phase::Spin { 0 } else { 5 };
+    if g.mode != Mode::Collect && g.phase != Phase::Spin && g.phase != Phase::Duel {
+        g.result = evaluate(
+            &g.grid,
+            &g.mults,
+            g.bet(),
+            if g.mode == Mode::Showdown {
+                g.multiplier
+            } else {
+                1
+            },
+        );
+    }
+    Some(a)
+}

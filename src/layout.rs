@@ -1,0 +1,12 @@
+// Generated from assets/round-layout.json by tools/project_symbols.py.
+pub const REEL_X: i32 = 80;
+pub const REEL_Y: i32 = 103;
+pub const REEL_PITCH_X: i32 = 61;
+pub const REEL_PITCH_Y: i32 = 55;
+pub const REEL_WIDTH: i32 = 305;
+pub const REEL_HEIGHT: i32 = 275;
+pub const STATIC_DX: i32 = -1;
+pub const STATIC_DY: i32 = -5;
+pub const WIN_DX: i32 = -17;
+pub const WIN_DY: i32 = -21;
+pub const SYMBOL_SIDE: usize = 64;

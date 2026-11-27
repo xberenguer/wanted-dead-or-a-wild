@@ -1,0 +1,24 @@
+/target/
+/firmware/target/
+*.ppm
+
+# Local tools, intermediate files, and machine-specific build products.
+/work/
+/tmp/
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+*.elf
+*.map
+/build.log
+.DS_Store
+*.swp
+*.swo
+
+# Firmware images are milestone release attachments, not source history.
+# Keep verification JSON, device timing logs, and previews in the repository.
+/release/*.bin
+
+# Recovery images can contain unrelated applications and private device data.
+**/device-before-*.bin

@@ -1,0 +1,907 @@
+use crate::{
+    app::{App, MENU, Screen},
+    assets::{self, Glyph},
+    game::{self, Mode, Phase},
+};
+use core::fmt::Write;
+pub const W: usize = 466;
+pub const PIXELS: usize = W * W;
+pub use crate::layout::{
+    REEL_HEIGHT, REEL_PITCH_X, REEL_PITCH_Y, REEL_WIDTH, REEL_X, REEL_Y, STATIC_DX, STATIC_DY,
+    SYMBOL_SIDE, WIN_DX, WIN_DY,
+};
+// Compatibility aliases; rectangular geometry uses explicit X/Y constants.
+pub const REEL_PITCH: i32 = REEL_PITCH_Y;
+pub const REEL_SIZE: i32 = REEL_WIDTH;
+/// A signed virtual strip: old symbols occupy 0..5, and result symbols live
+/// at -N..5-N, where N is this reel's integer final travel. Hash filler consumes
+/// no game RNG. Positive travel moves the strip down; signed offsets preserve
+/// both the authored start back-kick and final overshoot/rebound.
+fn strip_symbol(game: &game::Game, column: usize, index: i32, target: u32) -> u8 {
+    if (0..5).contains(&index) {
+        game.previous_grid[index as usize][column]
+    } else if (0..5).contains(&(index + target as i32)) {
+        game.grid[(index + target as i32) as usize][column]
+    } else {
+        let x = (index as i64 as u64).wrapping_mul(0x9e3779b97f4a7c15)
+            ^ game.rng
+            ^ (column as u64 * 17);
+        1 + ((x ^ (x >> 32)) % 10) as u8
+    }
+}
+pub const fn rgb(r: u16, g: u16, b: u16) -> u16 {
+    ((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3)
+}
+const GOLD: u16 = rgb(224, 186, 96);
+const IVORY: u16 = rgb(242, 233, 199);
+const GREEN: u16 = rgb(74, 164, 137);
+pub struct Canvas<'a> {
+    pub pixels: &'a mut [u16; PIXELS],
+    pub data: &'a [u8],
+    /// Optional SRAM copy of contiguous symbol images 5 through 21.
+    pub sprites: Option<&'a [u8]>,
+}
+pub struct Text {
+    buf: [u8; 96],
+    len: usize,
+}
+impl Text {
+    pub fn new() -> Self {
+        Self {
+            buf: [0; 96],
+            len: 0,
+        }
+    }
+    pub fn str(&self) -> &str {
+        core::str::from_utf8(&self.buf[..self.len]).unwrap_or("")
+    }
+}
+impl Write for Text {
+    fn write_str(&mut self, s: &str) -> core::fmt::Result {
+        let n = s.len().min(96 - self.len);
+        self.buf[self.len..self.len + n].copy_from_slice(&s.as_bytes()[..n]);
+        self.len += n;
+        Ok(())
+    }
+}
+pub fn money(v: u64) -> Text {
+    let mut t = Text::new();
+    let _ = write!(t, "{}.{:02}", v / 100, v % 100);
+    t
+}
+fn hud_money(v: u64) -> Text {
+    let mut whole = Text::new();
+    let _ = write!(whole, "{}", v / 100);
+    let digits = whole.str().as_bytes();
+    let mut value = Text::new();
+    let _ = value.write_char('$');
+    for (i, &digit) in digits.iter().enumerate() {
+        if i != 0 && (digits.len() - i) % 3 == 0 {
+            let _ = value.write_char(',');
+        }
+        let _ = value.write_char(digit as char);
+    }
+    let _ = write!(value, ".{:02}", v % 100);
+    value
+}
+impl Canvas<'_> {
+    pub fn pixel(&mut self, x: i32, y: i32, c: u16) {
+        if x >= 0 && y >= 0 && x < W as i32 && y < W as i32 {
+            self.pixels[y as usize * W + x as usize] = c
+        }
+    }
+    pub fn rect(&mut self, x: i32, y: i32, w: i32, h: i32, c: u16) {
+        for yy in y.max(0)..(y + h).min(W as i32) {
+            let a = (x.max(0) as usize).min(W);
+            let b = ((x + w).max(0) as usize).min(W);
+            if b > a {
+                self.pixels[yy as usize * W + a..yy as usize * W + b].fill(c)
+            }
+        }
+    }
+    pub fn line(&mut self, mut x: i32, mut y: i32, x2: i32, y2: i32, c: u16) {
+        let dx = (x2 - x).abs();
+        let sx = if x < x2 { 1 } else { -1 };
+        let dy = -(y2 - y).abs();
+        let sy = if y < y2 { 1 } else { -1 };
+        let mut err = dx + dy;
+        loop {
+            self.pixel(x, y, c);
+            if x == x2 && y == y2 {
+                break;
+            }
+            let e = 2 * err;
+            if e >= dy {
+                err += dy;
+                x += sx
+            }
+            if e <= dx {
+                err += dx;
+                y += sy
+            }
+        }
+    }
+    pub fn border(&mut self, x: i32, y: i32, w: i32, h: i32, c: u16) {
+        self.rect(x, y, w, 1, c);
+        self.rect(x, y + h - 1, w, 1, c);
+        self.rect(x, y, 1, h, c);
+        self.rect(x + w - 1, y, 1, h, c)
+    }
+    pub fn circle(&mut self, cx: i32, cy: i32, r: i32, c: u16) {
+        let mut x = r;
+        let mut y = 0;
+        let mut e = 0;
+        while x >= y {
+            for (a, b) in [
+                (x, y),
+                (y, x),
+                (-y, x),
+                (-x, y),
+                (-x, -y),
+                (-y, -x),
+                (y, -x),
+                (x, -y),
+            ] {
+                self.pixel(cx + a, cy + b, c)
+            }
+            y += 1;
+            if e <= 0 {
+                e += 2 * y + 1
+            }
+            if e > 0 {
+                x -= 1;
+                e -= 2 * x + 1
+            }
+        }
+    }
+    pub fn image(&mut self, id: usize, x: i32, y: i32, w: usize, h: usize) {
+        let im = assets::IMAGES[id];
+        // Four opaque, native-sized backgrounds need neither scaling nor alpha
+        // checks. Copy contiguous RGB565 spans instead of dividing per pixel.
+        if id < 4 && x == 0 && y == 0 && w == W && h == W {
+            let bytes = &self.data[im.offset..im.offset + PIXELS * 2];
+            for (dst, src) in self.pixels.iter_mut().zip(bytes.chunks_exact(2)) {
+                *dst = u16::from_le_bytes([src[0], src[1]]);
+            }
+            return;
+        }
+        self.image_clipped(id, x, y, w, h, 0, 0, W as i32, W as i32);
+    }
+    /// Draw a scaled sprite with a destination scissor, so rolling symbols
+    /// never spill into the adjacent reel, the frame, or the round caps.
+    pub fn image_clipped(
+        &mut self,
+        id: usize,
+        x: i32,
+        y: i32,
+        w: usize,
+        h: usize,
+        cx: i32,
+        cy: i32,
+        cw: i32,
+        ch: i32,
+    ) {
+        if w == 0 || h == 0 || w > W {
+            return;
+        }
+        let im = assets::IMAGES[id];
+        let image_end = im.offset + im.w * im.h * 2;
+        let cached = if (5..=21).contains(&id) {
+            self.sprites.and_then(|cache| {
+                let base = assets::IMAGES[5].offset;
+                cache.get(im.offset - base..image_end - base)
+            })
+        } else {
+            None
+        };
+        let Some(bytes) = cached.or_else(|| self.data.get(im.offset..image_end)) else {
+            return;
+        };
+        let left = x.max(cx).max(0);
+        let right = (x + w as i32).min(cx + cw).min(W as i32);
+        let top = y.max(cy).max(0);
+        let bottom = (y + h as i32).min(cy + ch).min(W as i32);
+        if left >= right || top >= bottom {
+            return;
+        }
+        if w == im.w && h == im.h {
+            for dy in top..bottom {
+                let begin = ((dy - y) as usize * im.w + (left - x) as usize) * 2;
+                let end = begin + (right - left) as usize * 2;
+                let target = &mut self.pixels
+                    [dy as usize * W + left as usize..dy as usize * W + right as usize];
+                for (dst, src) in target.iter_mut().zip(bytes[begin..end].chunks_exact(2)) {
+                    let c = u16::from_le_bytes([src[0], src[1]]);
+                    if c != 0xf81f {
+                        *dst = c;
+                    }
+                }
+            }
+            return;
+        }
+        let mut columns = [0usize; W];
+        for dx in left..right {
+            columns[(dx - left) as usize] = (dx - x) as usize * im.w / w * 2;
+        }
+        for dy in top..bottom {
+            let source_row = (dy - y) as usize * im.h / h * im.w * 2;
+            let row =
+                &mut self.pixels[dy as usize * W + left as usize..dy as usize * W + right as usize];
+            for (i, dst) in row.iter_mut().enumerate() {
+                let at = source_row + columns[i];
+                let c = u16::from_le_bytes([bytes[at], bytes[at + 1]]);
+                if c != 0xf81f {
+                    *dst = c;
+                }
+            }
+        }
+    }
+    pub fn text_width(s: &str, font: &[Glyph]) -> i32 {
+        s.bytes()
+            .map(|c| font.iter().find(|g| g.c == c).map_or(6, |g| g.advance))
+            .sum()
+    }
+    pub fn text(&mut self, s: &str, x: i32, y: i32, font: &[Glyph], color: u16) {
+        self.text_clipped(s, x, y, font, color, (0, 0, W as i32, W as i32));
+    }
+    fn text_clipped(
+        &mut self,
+        s: &str,
+        mut x: i32,
+        y: i32,
+        font: &[Glyph],
+        color: u16,
+        clip: (i32, i32, i32, i32),
+    ) {
+        let (cx, cy, cw, ch) = clip;
+        for c in s.bytes() {
+            if let Some(g) = font.iter().find(|g| g.c == c) {
+                let im = assets::IMAGES[g.image];
+                for yy in 0..im.h {
+                    for xx in 0..im.w {
+                        let a = im.offset + (yy * im.w + xx) * 2;
+                        let v = u16::from_le_bytes([self.data[a], self.data[a + 1]]);
+                        if v != 0xf81f {
+                            let px = x + g.x + xx as i32;
+                            let py = y + g.y + yy as i32;
+                            if px >= cx && px < cx + cw && py >= cy && py < cy + ch {
+                                self.pixel(px, py, color);
+                            }
+                        }
+                    }
+                }
+                x += g.advance
+            } else {
+                x += 6
+            }
+        }
+    }
+    pub fn center(&mut self, s: &str, y: i32, font: &[Glyph], color: u16) {
+        let x = (W as i32 - Self::text_width(s, font)) / 2;
+        self.text(s, x, y, font, color)
+    }
+    fn panel(&mut self, y: i32, h: i32) {
+        self.rect(63, y, 340, h, rgb(22, 15, 12));
+        self.border(63, y, 340, h, GOLD)
+    }
+    fn game_panel(&mut self, y: i32, h: i32) {
+        self.rect(REEL_X, y, REEL_WIDTH, h, rgb(22, 15, 12));
+        self.border(REEL_X, y, REEL_WIDTH, h, GOLD);
+    }
+    fn game_center(&mut self, s: &str, y: i32, font: &[Glyph], color: u16) {
+        let x = (W as i32 - Self::text_width(s, font)) / 2;
+        self.text_clipped(
+            s,
+            x,
+            y,
+            font,
+            color,
+            (REEL_X, REEL_Y, REEL_WIDTH, REEL_HEIGHT),
+        );
+    }
+    fn header_center(&mut self, s: &str, y: i32, font: &[Glyph], color: u16) {
+        let x = (W as i32 - Self::text_width(s, font)) / 2;
+        self.text_clipped(s, x, y, font, color, (92, 22, 282, 48));
+    }
+    fn hud_value(&mut self, s: &str, x: i32, width: i32) {
+        let font = assets::HUD_VALUE;
+        let full_width = Self::text_width(s, font).max(1);
+        let fitted_width = full_width.min(width);
+        // The original UI reduces the font size for long values. Preserve
+        // that behavior, including both dimensions and the value baseline.
+        let baseline = 433;
+        let mut cursor = 0;
+        for c in s.bytes() {
+            if let Some(g) = font.iter().find(|g| g.c == c) {
+                let im = assets::IMAGES[g.image];
+                let left = x + (cursor + g.x) * fitted_width / full_width;
+                let top = baseline + (g.y - 13) * fitted_width / full_width;
+                let w = (im.w as i32 * fitted_width / full_width).max(1);
+                let h = (im.h as i32 * fitted_width / full_width).max(1);
+                for dy in 0..h {
+                    for dx in 0..w {
+                        let at = im.offset
+                            + ((dy as usize * im.h / h as usize) * im.w
+                                + dx as usize * im.w / w as usize)
+                                * 2;
+                        let ink = u16::from_le_bytes([self.data[at], self.data[at + 1]]);
+                        let px = left + dx;
+                        let py = top + dy;
+                        if ink != 0xf81f && px >= x && px < x + width && (407..435).contains(&py) {
+                            self.pixel(px, py, rgb(250, 250, 250));
+                        }
+                    }
+                }
+                cursor += g.advance;
+            }
+        }
+    }
+    /// Original HTML HUD grouping, moved inward to fit the round panel.
+    /// FeatureCounterLabel remains FREE SPINS in the official client, even
+    /// when its value comes from collection respins or showdown bullets.
+    pub fn draw_hud(&mut self, app: &App) {
+        let g = &app.game;
+        let primary = rgb(13, 13, 13);
+        let panel = rgb(38, 38, 38);
+        let text = rgb(250, 250, 250);
+        self.rect(121, 406, 224, 30, primary);
+        self.rect(122, 407, 22, 28, panel);
+        self.rect(147, 407, 83, 28, panel);
+        self.rect(233, 407, 111, 28, panel);
+        let icon = assets::IMAGES[assets::HUD_MENU_ICON];
+        self.image_clipped(
+            assets::HUD_MENU_ICON,
+            125,
+            415,
+            icon.w,
+            icon.h,
+            122,
+            407,
+            22,
+            28,
+        );
+        self.text_clipped("BALANCE", 150, 407, assets::HUD, text, (150, 407, 46, 12));
+        self.text_clipped("BET", 201, 407, assets::HUD, text, (201, 407, 26, 12));
+        self.hud_value(hud_money(g.credits).str(), 150, 46);
+        self.hud_value(hud_money(g.bet() as u64).str(), 201, 26);
+        // WIN is the current base spin; TOTAL WIN accumulates the feature.
+        if g.mode == Mode::Base {
+            self.text_clipped("WIN", 237, 407, assets::HUD, text, (237, 407, 104, 12));
+            self.hud_value(hud_money(g.last_win).str(), 237, 104);
+        } else {
+            self.text_clipped("TOTAL WIN", 237, 407, assets::HUD, text, (237, 407, 51, 12));
+            self.text_clipped(
+                "FREE SPINS",
+                296,
+                407,
+                assets::HUD,
+                text,
+                (296, 407, 46, 12),
+            );
+            // Original divider color #adb5bd at 25% opacity over #262626.
+            self.rect(291, 411, 1, 20, rgb(72, 74, 76));
+            self.hud_value(hud_money(g.bonus_win).str(), 237, 51);
+            let mut remaining = Text::new();
+            let _ = write!(remaining, "{}", g.remaining);
+            self.hud_value(remaining.str(), 296, 46);
+        }
+    }
+    fn mask_circle_rect(&mut self, x: i32, y: i32, w: i32, h: i32) {
+        for yy in y.max(0)..(y + h).min(W as i32) {
+            for xx in x.max(0)..(x + w).min(W as i32) {
+                if (xx - 233) * (xx - 233) + (yy - 233) * (yy - 233) > 233 * 233 {
+                    self.pixels[yy as usize * W + xx as usize] = 0;
+                }
+            }
+        }
+    }
+    pub fn draw(&mut self, app: &App, now: u32) {
+        let g = &app.game;
+        let bg = match g.mode {
+            Mode::Train => 1,
+            Mode::Duel => 2,
+            Mode::Collect | Mode::Showdown => 3,
+            _ => 0,
+        };
+        self.image(bg, 0, 0, W, W);
+        for y in 0..W {
+            for x in 0..W {
+                if (x as i32 - 233).pow(2) + (y as i32 - 233).pow(2) > 233 * 233 {
+                    self.pixels[y * W + x] = 0
+                }
+            }
+        }
+        if app.screen != Screen::Game {
+            self.overlay(app, now);
+            return;
+        }
+        self.draw_game(app, now);
+    }
+    /// Redraw only dynamic game areas. The base-game top cap remains untouched;
+    /// phase transitions therefore need no background/logo upload.
+    pub fn draw_game(&mut self, app: &App, now: u32) {
+        if app.screen != Screen::Game {
+            return;
+        }
+        let g = &app.game;
+        if g.mode != Mode::Base {
+            self.rect(92, 22, 282, 48, rgb(23, 19, 13));
+            self.header_center(g.mode.title(), 24, assets::UI, GOLD);
+        }
+        self.draw_reels(app, now);
+        self.draw_hud(app);
+        if g.mode != Mode::Base {
+            let mut t = Text::new();
+            if g.mode == Mode::Collect {
+                let _ = write!(
+                    t,
+                    "{} WILDS  {}x  {} LEFT",
+                    g.collected, g.multiplier, g.remaining
+                );
+            } else {
+                let _ = write!(
+                    t,
+                    "{} LEFT   TOTAL {}",
+                    g.remaining,
+                    money(g.bonus_win).str()
+                );
+            }
+            self.header_center(t.str(), 48, assets::UI, IVORY);
+        }
+        if matches!(g.phase, Phase::Intro | Phase::Summary) {
+            self.game_panel(178, 126);
+            self.game_center(
+                if g.phase == Phase::Intro {
+                    g.mode.title()
+                } else if g.max_win {
+                    "MAX WIN"
+                } else {
+                    "BONUS COMPLETE"
+                },
+                187,
+                assets::UI,
+                GOLD,
+            );
+            if g.phase == Phase::Summary {
+                self.game_center(money(g.bonus_win).str(), 220, assets::SANCREEK, IVORY);
+            } else {
+                self.game_center(
+                    if g.mode == Mode::Collect {
+                        "COLLECT WILDS & MULTIPLIERS"
+                    } else if g.mode == Mode::Showdown {
+                        "3 SHOWDOWN SPINS"
+                    } else {
+                        "10 FREE SPINS"
+                    },
+                    223,
+                    assets::UI,
+                    IVORY,
+                );
+            }
+            self.game_center("LEFT BUTTON TO CONTINUE", 271, assets::UI, GREEN);
+        }
+        if now < app.message_until {
+            self.game_panel(217, 34);
+            self.game_center(app.message, 223, assets::UI, IVORY)
+        }
+        if g.mode != Mode::Base {
+            self.mask_circle_rect(92, 22, 282, 48);
+        }
+    }
+    /// Copy one native symbol through the real cabinet window. The full
+    /// 64px authored canvas may overlap adjacent columns; only the global
+    /// viewport and complete stationary Train-wild rectangles are masked.
+    fn rolling_symbol(&mut self, g: &game::Game, id: usize, x: i32, y: i32) {
+        let viewport = (REEL_X, REEL_Y, REEL_WIDTH, REEL_HEIGHT);
+        if g.mode != Mode::Train || g.sticky == 0 {
+            self.image_clipped(
+                id,
+                x,
+                y,
+                SYMBOL_SIDE,
+                SYMBOL_SIDE,
+                viewport.0,
+                viewport.1,
+                viewport.2,
+                viewport.3,
+            );
+            return;
+        }
+        let left = x.max(REEL_X);
+        let right = (x + SYMBOL_SIDE as i32).min(REEL_X + REEL_WIDTH);
+        let top = y.max(REEL_Y);
+        let bottom = (y + SYMBOL_SIDE as i32).min(REEL_Y + REEL_HEIGHT);
+        if left >= right || top >= bottom {
+            return;
+        }
+        let mask_at = |dy: i32| {
+            let mut mask = 0u32;
+            for row in 0..5 {
+                let sy = REEL_Y + row as i32 * REEL_PITCH_Y + STATIC_DY;
+                if dy >= sy && dy < sy + SYMBOL_SIDE as i32 {
+                    mask |= (g.sticky >> (row * 5)) & 31;
+                }
+            }
+            mask
+        };
+        let mut start = top;
+        while start < bottom {
+            let mask = mask_at(start);
+            let mut end = start + 1;
+            while end < bottom && mask_at(end) == mask {
+                end += 1;
+            }
+            let mut cursor = left;
+            for column in 0..5 {
+                if mask & (1 << column) == 0 {
+                    continue;
+                }
+                let bx = REEL_X + column as i32 * REEL_PITCH_X + STATIC_DX;
+                if bx > cursor {
+                    let stop = bx.min(right);
+                    if stop > cursor {
+                        self.image_clipped(
+                            id,
+                            x,
+                            y,
+                            SYMBOL_SIDE,
+                            SYMBOL_SIDE,
+                            cursor,
+                            start,
+                            stop - cursor,
+                            end - start,
+                        );
+                    }
+                }
+                cursor = cursor.max(bx + SYMBOL_SIDE as i32).min(right);
+            }
+            if cursor < right {
+                self.image_clipped(
+                    id,
+                    x,
+                    y,
+                    SYMBOL_SIDE,
+                    SYMBOL_SIDE,
+                    cursor,
+                    start,
+                    right - cursor,
+                    end - start,
+                );
+            }
+            start = end;
+        }
+    }
+    /// Render a continuous virtual strip; never crop moving art at cell edges.
+    fn draw_rolling_reels(&mut self, g: &game::Game, travel: &[game::ReelTravel; 5]) {
+        if g.phase != Phase::Spin {
+            return;
+        }
+        for c in g.stopped as usize..5 {
+            let x = REEL_X + c as i32 * REEL_PITCH_X + STATIC_DX;
+            let sample = travel[c];
+            let pixels = (sample.symbols * REEL_PITCH_Y as f32) as i32;
+            let first = (-pixels).div_euclid(REEL_PITCH_Y) - 2;
+            let end = (REEL_HEIGHT - pixels).div_euclid(REEL_PITCH_Y) + 2;
+            for index in first..end {
+                let y = REEL_Y + index * REEL_PITCH_Y + pixels + STATIC_DY;
+                let symbol = strip_symbol(g, c, index, sample.final_symbols);
+                self.rolling_symbol(g, 5 + symbol as usize, x, y);
+            }
+        }
+    }
+    pub fn draw_reels(&mut self, app: &App, now: u32) {
+        let g = &app.game;
+        let background = match g.mode {
+            Mode::Base => 0,
+            Mode::Train => 1,
+            Mode::Duel => 2,
+            _ => 3,
+        };
+        self.image_clipped(
+            background,
+            0,
+            0,
+            W,
+            W,
+            REEL_X,
+            REEL_Y,
+            REEL_WIDTH,
+            REEL_HEIGHT,
+        );
+        let travel = core::array::from_fn::<_, 5, _>(|column| {
+            g.reel_travel(now.wrapping_sub(g.since), column)
+        });
+        for r in 0..5 {
+            for c in 0..5 {
+                let x = REEL_X + c as i32 * REEL_PITCH_X;
+                let y = REEL_Y + r as i32 * REEL_PITCH_Y;
+                let mask = 1 << (r * 5 + c);
+                let sticky = g.mode == Mode::Train && g.sticky & mask != 0;
+                if g.phase == Phase::Duel && g.vs_reels & (1 << c) != 0 {
+                    continue;
+                }
+                let moving = g.phase == Phase::Spin && c >= g.stopped as usize && !sticky;
+                if moving {
+                    // Draw after all five row backgrounds, without per-cell
+                    // clipping seams through the moving reel.
+                } else {
+                    let symbol = g.grid[r][c];
+                    let won = g.phase == Phase::Award && g.result.mask & mask != 0;
+                    // Draw win effects after every cell background. Their
+                    // authored canvas extends past the individual cell.
+                    if !won || crate::animation::frame_count(symbol).is_none() {
+                        self.image_clipped(
+                            5 + symbol as usize,
+                            x + STATIC_DX,
+                            y + STATIC_DY,
+                            SYMBOL_SIDE,
+                            SYMBOL_SIDE,
+                            REEL_X,
+                            REEL_Y,
+                            REEL_WIDTH,
+                            REEL_HEIGHT,
+                        );
+                    }
+                }
+                if sticky {
+                    self.border(x + 1, y + 1, REEL_PITCH_X - 2, REEL_PITCH_Y - 2, GOLD)
+                }
+                if g.phase == Phase::Award && g.result.mask & mask != 0 && now / 250 % 2 == 0 {
+                    self.border(x + 1, y + 1, REEL_PITCH_X - 2, REEL_PITCH_Y - 2, GOLD)
+                }
+            }
+        }
+        self.draw_rolling_reels(g, &travel);
+        if g.phase == Phase::Award {
+            for r in 0..5 {
+                for c in 0..5 {
+                    if g.result.mask & (1 << (r * 5 + c)) != 0 {
+                        crate::animation::draw_frame_clipped(
+                            self.pixels,
+                            g.grid[r][c],
+                            REEL_X + c as i32 * REEL_PITCH_X + WIN_DX,
+                            REEL_Y + r as i32 * REEL_PITCH_Y + WIN_DY,
+                            now.wrapping_sub(g.since),
+                            (REEL_X, REEL_Y, REEL_WIDTH, REEL_HEIGHT),
+                        );
+                    }
+                }
+            }
+        }
+        if g.phase == Phase::Duel {
+            let age = now.wrapping_sub(g.since);
+            for c in 0..5 {
+                if g.vs_reels & (1 << c) == 0 {
+                    continue;
+                }
+                let x = REEL_X + c as i32 * REEL_PITCH_X;
+                self.rect(x, REEL_Y, REEL_PITCH_X, REEL_HEIGHT, rgb(33, 52, 42));
+                self.border(x, REEL_Y, REEL_PITCH_X, REEL_HEIGHT, GOLD);
+                self.image_clipped(
+                    16,
+                    x + 2,
+                    201,
+                    60,
+                    60,
+                    REEL_X,
+                    REEL_Y,
+                    REEL_WIDTH,
+                    REEL_HEIGHT,
+                );
+                let mut a = Text::new();
+                let _ = write!(a, "{}x", g.mults[c]);
+                let mut b = Text::new();
+                let _ = write!(b, "{}x", g.opponents[c]);
+                self.text_clipped(
+                    a.str(),
+                    x + 8,
+                    125,
+                    assets::SANCREEK,
+                    IVORY,
+                    (REEL_X, REEL_Y, REEL_WIDTH, REEL_HEIGHT),
+                );
+                if age < 1100 {
+                    self.text_clipped(
+                        b.str(),
+                        x + 8,
+                        310,
+                        assets::SANCREEK,
+                        IVORY,
+                        (REEL_X, REEL_Y, REEL_WIDTH, REEL_HEIGHT),
+                    )
+                } else {
+                    self.line(x + 8, 310, x + 56, 342, GOLD);
+                    self.line(x + 56, 310, x + 8, 342, GOLD)
+                }
+                if (1100..1220).contains(&age) {
+                    self.rect(x + 2, REEL_Y + 1, REEL_PITCH_X - 4, REEL_HEIGHT - 2, IVORY)
+                }
+            }
+        }
+        if g.phase == Phase::Award && g.result.count > 0 {
+            let l = &g.result.lines[(now.wrapping_sub(g.since) / 500) as usize % g.result.count];
+            let line = game::LINES[l.line as usize];
+            for c in 1..l.len as usize {
+                self.line(
+                    REEL_X + SYMBOL_SIDE as i32 / 2 + STATIC_DX + (c as i32 - 1) * REEL_PITCH_X,
+                    REEL_Y + 27 + line[c - 1] as i32 * REEL_PITCH_Y,
+                    REEL_X + SYMBOL_SIDE as i32 / 2 + STATIC_DX + c as i32 * REEL_PITCH_X,
+                    REEL_Y + 27 + line[c] as i32 * REEL_PITCH_Y,
+                    GOLD,
+                )
+            }
+        }
+
+        if g.max_win && g.phase == Phase::Award && g.mode == Mode::Base {
+            self.game_panel(200, 82);
+            self.game_center("MAX WIN 12500x", 209, assets::SANCREEK, GOLD);
+            self.game_center(money(g.round_win).str(), 244, assets::SANCREEK, IVORY);
+        }
+    }
+    fn overlay(&mut self, app: &App, now: u32) {
+        self.panel(112, 272);
+        match app.screen {
+            Screen::Menu => {
+                self.center("SALOON MENU", 120, assets::SANCREEK, GOLD);
+                let start = (app.selected / 7) * 7;
+                for i in start..(start + 7).min(MENU.len()) {
+                    let y = 156 + (i - start) as i32 * 26;
+                    if i == app.selected {
+                        self.rect(72, y - 1, 322, 25, rgb(59, 48, 24));
+                    }
+                    self.text(
+                        MENU[i],
+                        83,
+                        y,
+                        assets::UI,
+                        if i == app.selected { GOLD } else { IVORY },
+                    );
+                    let mut val = Text::new();
+                    let _ = match i {
+                        1 => write!(val, "{}", money(app.game.bet() as u64).str()),
+                        5 => {
+                            let count = crate::app::AUTO_CHOICES[app.auto_choice];
+                            if count == crate::app::AUTO_INFINITE {
+                                write!(val, "INFINITE")
+                            } else {
+                                write!(val, "{}", count)
+                            }
+                        }
+                        6 => {
+                            if app.loss_choice == 0 {
+                                write!(val, "OFF")
+                            } else {
+                                write!(val, "{}x", [0, 50, 100, 250, 500][app.loss_choice])
+                            }
+                        }
+                        7 => {
+                            if app.win_choice == 0 {
+                                write!(val, "OFF")
+                            } else {
+                                write!(val, "{}x", [0, 10, 50, 100, 500][app.win_choice])
+                            }
+                        }
+                        8 => write!(val, "{}", if app.game.turbo { "ON" } else { "OFF" }),
+                        9 => write!(val, "{}", if app.sound { "ON" } else { "OFF" }),
+                        10 => write!(val, "{}", if app.music { "ON" } else { "OFF" }),
+                        11 => write!(val, "{}%", app.volume),
+                        12 => write!(val, "{}", app.brightness),
+                        _ => Ok(()),
+                    };
+                    self.text(val.str(), 328, y, assets::UI, GREEN);
+                }
+                self.center(
+                    if app.selected == 11 {
+                        "LEFT: QUIETER  HOLD LEFT: LOUDER"
+                    } else {
+                        "RIGHT: NEXT   LEFT: SELECT"
+                    },
+                    355,
+                    assets::UI,
+                    GOLD,
+                );
+            }
+            Screen::Confirm => {
+                self.center("BUY BONUS", 128, assets::SANCREEK, GOLD);
+                self.center(app.confirm.title(), 185, assets::UI, IVORY);
+                self.center(
+                    money(app.game.bet() as u64 * app.confirm.price() as u64).str(),
+                    223,
+                    assets::SANCREEK,
+                    GOLD,
+                );
+                self.center("SIMULATED CREDITS", 260, assets::UI, GREEN);
+                self.center("RIGHT: CANCEL   LEFT: BUY", 332, assets::UI, IVORY);
+            }
+            Screen::History => {
+                self.center("RECENT ROUND WINS", 126, assets::UI, GOLD);
+                for n in 0..app.game.history_at.min(8) {
+                    let i = (app.game.history_at - 1 - n) % 12;
+                    let mut t = Text::new();
+                    let _ = write!(
+                        t,
+                        "{}    {}",
+                        app.game.history_at - n,
+                        money(app.game.history[i]).str()
+                    );
+                    self.center(t.str(), 160 + n as i32 * 23, assets::UI, IVORY);
+                }
+            }
+            Screen::Info => {
+                let (title, lines) = match app.info_page {
+                    0 => (
+                        "PAYTABLE",
+                        [
+                            "3 / 4 / 5 MATCHES (TOTAL BET)",
+                            "10,J,Q,K,A: 0.1 / 0.5 / 1x",
+                            "SKULL,BANDIT: 0.5 / 2.5 / 5x",
+                            "BAG,BOTTLE: 1 / 5 / 10x",
+                            "CYLINDER: 2 / 10 / 20x",
+                            "5 WILDS: 20x",
+                            "15 LINES - LEFT TO RIGHT",
+                        ],
+                    ),
+                    1 => (
+                        "DUELREELS",
+                        [
+                            "VS EXPANDS IF IT CREATES A WIN",
+                            "THE WHOLE REEL BECOMES WILD",
+                            "THE WINNING OUTLAW ADDS A",
+                            "2x TO 100x REEL MULTIPLIER",
+                            "MULTIPLE REEL VALUES ADD",
+                            "BEFORE MULTIPLYING THE LINE",
+                            "DUEL AT DAWN: 10 FREE SPINS",
+                        ],
+                    ),
+                    2 => (
+                        "BONUS FEATURES",
+                        [
+                            "3 MATCHING SCATTERS TRIGGER",
+                            "TRAIN: 10 FREE SPINS",
+                            "ALL LANDED WILDS STAY STICKY",
+                            "DEAD: COLLECT WITH 3 RESPINS",
+                            "EACH PICKUP RESETS TO 3",
+                            "THEN 3 SHOWDOWN SPINS USE",
+                            "THE COLLECTED WILDS & MULTS",
+                        ],
+                    ),
+                    3 => (
+                        "CONTROLS",
+                        [
+                            "LEFT TAP: SPIN / CONTINUE",
+                            "LEFT HOLD: AUTOPLAY / STOP",
+                            "RIGHT TAP / HOLD: MENU",
+                            "VOLUME: 1% STEPS TO MUTE",
+                            "BOTH HOLD 2 SEC: RESTART",
+                            "MENU RIGHT: NEXT / HOLD BACK",
+                            "MENU LEFT: SELECT / CHANGE",
+                        ],
+                    ),
+                    _ => (
+                        "SIMULATOR",
+                        [
+                            "OFFLINE RUST RECREATION",
+                            "ORIGINAL REFERENCE ART & AUDIO",
+                            "ROUND WIN LIMIT: 12500x",
+                            "INCLUDES ALL 3 BONUS MODES",
+                            "PROPRIETARY OUTCOME WEIGHTS",
+                            "ARE UNKNOWN; RTP IS NOT",
+                            "CALIBRATED TO THE ORIGINAL",
+                        ],
+                    ),
+                };
+                self.center(title, 125, assets::SANCREEK, GOLD);
+                for (i, t) in lines.iter().enumerate() {
+                    self.center(t, 177 + i as i32 * 24, assets::UI, IVORY);
+                }
+                self.center("RIGHT: NEXT   LEFT: CLOSE", 355, assets::UI, GREEN);
+            }
+            _ => {}
+        }
+        self.center("HOLD RIGHT TO RETURN", 400, assets::UI, IVORY);
+        if now < app.message_until {
+            self.panel(219, 32);
+            self.center(app.message, 223, assets::UI, GOLD)
+        }
+    }
+}

@@ -1,0 +1,34 @@
+{
+  "version": "0.2.2",
+  "installed": true,
+  "port": "/dev/cu.usbmodem101",
+  "app_offset": "0xef0000",
+  "asset_offset": "0x800000",
+  "save_offset": "0xd60000",
+  "app_bytes": 899744,
+  "app_sha256": "7afbb1b83b2fc9f02c016c97be5198b1dfa9076dd4e0313dcaf2d15b852ee21a",
+  "asset_bytes": 5324068,
+  "asset_sha256": "7dc575096c57b8d70168eeedb7a4d47be338e6e063a33ecaf1cacfb0567529d5",
+  "flash_verification": "esptool device-side hash checks passed for both images; flash-v0.2.2.log",
+  "host_tests": 85,
+  "panel_tests": 9,
+  "device": {
+    "volume_preserved": 3,
+    "audio_underruns": 0,
+    "menu_volume_controls": true,
+    "infinite_autoplay_returned_from_train_intro_through_ten_free_spins_and_summary_to_base": true,
+    "manual_stop": true,
+    "steady_reel_panel_intervals": 1562,
+    "panel_interval_average_us": 27502,
+    "panel_interval_worst_us": 33708,
+    "average_fps": 36.361,
+    "worst_interval_fps": 29.667
+  },
+  "limits": [
+    "Measured run covers Train and subsequent base play; scene-change/full transfers are excluded.",
+    "Averages do not establish a30FPS minimum across every animation.",
+    "USB capture records the framebuffer, not optical tearing or display calibration.",
+    "User requested larger HUD numbers after this build; handled in the next update.",
+    "Original outcome probabilities remain unavailable and provisional weights remain explicitly documented."
+  ]
+}

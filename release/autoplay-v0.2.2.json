@@ -1,0 +1,158 @@
+{
+  "last_active_status": "WANTED ms=109699 frames=1627 mode=Base phase=Spin credits=471960 bet=200 win=0 remaining=0 wilds=0 mult=1 audio_samples=2387456 underruns=0 codec=true volume=3 sound=true music=false screen=Game selected=0 auto=65535 render_us=24677 push_us=18197 motion_frames=1546 motion_avg_us=27631 motion_worst_us=37812 panel_frames=1626 panel_motion_count=1520 panel_motion_avg_us=27529 panel_motion_worst_us=33708 pipeline=dual-core Rust",
+  "transitions": [
+    {
+      "mode": "Train",
+      "phase": "Intro",
+      "ms": 6024
+    },
+    {
+      "mode": "Train",
+      "phase": "Spin",
+      "ms": 33692
+    },
+    {
+      "mode": "Train",
+      "phase": "Award",
+      "ms": 35789
+    },
+    {
+      "mode": "Train",
+      "phase": "Spin",
+      "ms": 36858
+    },
+    {
+      "mode": "Train",
+      "phase": "Award",
+      "ms": 38953
+    },
+    {
+      "mode": "Train",
+      "phase": "Ready",
+      "ms": 41092
+    },
+    {
+      "mode": "Train",
+      "phase": "Spin",
+      "ms": 42145
+    },
+    {
+      "mode": "Train",
+      "phase": "Award",
+      "ms": 44230
+    },
+    {
+      "mode": "Train",
+      "phase": "Spin",
+      "ms": 45273
+    },
+    {
+      "mode": "Train",
+      "phase": "Award",
+      "ms": 47397
+    },
+    {
+      "mode": "Train",
+      "phase": "Spin",
+      "ms": 48431
+    },
+    {
+      "mode": "Train",
+      "phase": "Award",
+      "ms": 51571
+    },
+    {
+      "mode": "Train",
+      "phase": "Spin",
+      "ms": 53680
+    },
+    {
+      "mode": "Train",
+      "phase": "Award",
+      "ms": 55782
+    },
+    {
+      "mode": "Train",
+      "phase": "Ready",
+      "ms": 57877
+    },
+    {
+      "mode": "Train",
+      "phase": "Spin",
+      "ms": 58955
+    },
+    {
+      "mode": "Train",
+      "phase": "Award",
+      "ms": 61092
+    },
+    {
+      "mode": "Train",
+      "phase": "Spin",
+      "ms": 63175
+    },
+    {
+      "mode": "Train",
+      "phase": "Award",
+      "ms": 65293
+    },
+    {
+      "mode": "Train",
+      "phase": "Ready",
+      "ms": 67382
+    },
+    {
+      "mode": "Train",
+      "phase": "Spin",
+      "ms": 68459
+    },
+    {
+      "mode": "Train",
+      "phase": "Award",
+      "ms": 70537
+    },
+    {
+      "mode": "Train",
+      "phase": "Spin",
+      "ms": 71566
+    },
+    {
+      "mode": "Train",
+      "phase": "Award",
+      "ms": 73683
+    },
+    {
+      "mode": "Train",
+      "phase": "Summary",
+      "ms": 74709
+    },
+    {
+      "mode": "Base",
+      "phase": "Spin",
+      "ms": 101205
+    },
+    {
+      "mode": "Base",
+      "phase": "Award",
+      "ms": 103374
+    },
+    {
+      "mode": "Base",
+      "phase": "Spin",
+      "ms": 105454
+    },
+    {
+      "mode": "Base",
+      "phase": "Award",
+      "ms": 107588
+    },
+    {
+      "mode": "Base",
+      "phase": "Spin",
+      "ms": 108628
+    }
+  ],
+  "returned_to_base": true,
+  "stopped_status": "WANTED ms=113807 frames=1673 mode=Base phase=Ready credits=471960 bet=200 win=0 remaining=0 wilds=0 mult=1 audio_samples=2477568 underruns=0 codec=true volume=3 sound=true music=false screen=Game selected=0 auto=0 render_us=26051 push_us=20192 motion_frames=1588 motion_avg_us=27604 motion_worst_us=37812 panel_frames=1673 panel_motion_count=1562 panel_motion_avg_us=27502 panel_motion_worst_us=33708 pipeline=dual-core Rust",
+  "audio_underruns": 0
+}

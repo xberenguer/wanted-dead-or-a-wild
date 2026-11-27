@@ -1,0 +1,33 @@
+name: Host validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install stable Rust
+        run: rustup toolchain install stable --profile minimal
+      - name: Test engine, assets, animation, audio, and rendering
+        run: cargo +stable test --locked --all-targets
+      - name: Test panel rotation and framebuffer ownership on the host
+        shell: bash
+        run: |
+          mkdir -p target/host-checks
+          rustc +stable --edition=2024 --test firmware/src/round_panel_layout.rs -o target/host-checks/panel-layout
+          target/host-checks/panel-layout
+          rustc +stable --edition=2024 --test firmware/src/panel_worker.rs -o target/host-checks/panel-worker
+          target/host-checks/panel-worker
+
+# This workflow checks source and included assets only. It does not build or
+# flash Xtensa firmware, measure the device, create tags, or publish releases.

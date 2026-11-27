@@ -1,0 +1,129 @@
+{
+  "base_bytes": 4284984,
+  "append_bytes": 1028104,
+  "combined_bytes": 5313088,
+  "sample_rate": 22050,
+  "codec": "G.711 mu-law",
+  "items": [
+    {
+      "name": "rumble",
+      "offset": 4284984,
+      "samples": 177455,
+      "append_offset": 0
+    },
+    {
+      "name": "train_intro",
+      "offset": 4462439,
+      "samples": 71089,
+      "append_offset": 177455
+    },
+    {
+      "name": "fs_dialog",
+      "offset": 4533528,
+      "samples": 170138,
+      "append_offset": 248544
+    },
+    {
+      "name": "duel_flute",
+      "offset": 4703666,
+      "samples": 176400,
+      "append_offset": 418682
+    },
+    {
+      "name": "revolver_shot_2",
+      "offset": 4880066,
+      "samples": 37970,
+      "append_offset": 595082
+    },
+    {
+      "name": "revolver_shot_3",
+      "offset": 4918036,
+      "samples": 18434,
+      "append_offset": 633052
+    },
+    {
+      "name": "duel_skull",
+      "offset": 4936470,
+      "samples": 44032,
+      "append_offset": 651486
+    },
+    {
+      "name": "sticky_wild",
+      "offset": 4980502,
+      "samples": 13936,
+      "append_offset": 695518
+    },
+    {
+      "name": "multiply",
+      "offset": 4994438,
+      "samples": 35920,
+      "append_offset": 709454
+    },
+    {
+      "name": "counter_update",
+      "offset": 5030358,
+      "samples": 19272,
+      "append_offset": 745374
+    },
+    {
+      "name": "reload",
+      "offset": 5049630,
+      "samples": 44100,
+      "append_offset": 764646
+    },
+    {
+      "name": "win_end_bet_over",
+      "offset": 5093730,
+      "samples": 17640,
+      "append_offset": 808746
+    },
+    {
+      "name": "win_end_high",
+      "offset": 5111370,
+      "samples": 27563,
+      "append_offset": 826386
+    },
+    {
+      "name": "fs_dead_landed",
+      "offset": 5138933,
+      "samples": 5248,
+      "append_offset": 853949
+    },
+    {
+      "name": "fs_duel_landed",
+      "offset": 5144181,
+      "samples": 16736,
+      "append_offset": 859197
+    },
+    {
+      "name": "fs_train_landed",
+      "offset": 5160917,
+      "samples": 34707,
+      "append_offset": 875933
+    },
+    {
+      "name": "multiplier_cannon",
+      "offset": 5195624,
+      "samples": 16538,
+      "append_offset": 910640
+    },
+    {
+      "name": "wild_cannon",
+      "offset": 5212162,
+      "samples": 38588,
+      "append_offset": 927178
+    },
+    {
+      "name": "bullet",
+      "offset": 5250750,
+      "samples": 3991,
+      "append_offset": 965766
+    },
+    {
+      "name": "tier_change_2",
+      "offset": 5254741,
+      "samples": 58345,
+      "append_offset": 969757
+    }
+  ]
+}
