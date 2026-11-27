@@ -1,11 +1,13 @@
 # Changelog
 
-## v0.2.8 — in development, not flashed
+## v0.2.8 — compiled and host-checked, not flashed
 
 - Add read-only mapped-app/ELF/table boot identity and a nonce response for the separately guarded larger-slot migration. It captures before PSRAM initialization; actual native mapping and migration trials remain pending.
 - Preserve binary USB proof requests as inert traffic for legacy receivers. Ten portable receiver/format/volatile-read tests pass; these do not establish physical slot mapping.
-- Produce explicitly versioned firmware and build receipts. Check selected partition capacity before replacing output, and preserve the generic recovery image. Six artifact-guard tests and a real SDK old-slot rejection pass.
-- Retained reel lifecycle/renderer integration is in progress. The installed build remains v0.2.7.
+- Produce explicitly versioned firmware and build receipts. Validate the actual ELF, descriptor version/project and partition capacity; preserve prior artifacts on failed promotion. Eleven artifact/pipeline tests and a real SDK old-slot rejection pass.
+- Connect persistent native backing objects, seven-row margins, pooled handles, source depth/replacement/end-reel rules and delayed stencil callbacks. Observe each actual input/tick but update once per animation traversal; both drawing buffers remain read-only.
+- Keep complete existing rendering for incoherent frames and permanently unsupported/faulted sessions. VS/feature/fast-stop and real win-actor ownership still need their source lifecycles; no registry reseeding or invented callbacks.
+- Full SDK image: **1,167,296 bytes**, intended for the separately guarded existing ota0 slot. **433 host tests, 40 standalone firmware tests and three source replays pass.** No v0.2.8 native acceptance yet; installed build remains v0.2.7. [Candidate evidence](release/development-v0.2.8.json)
 
 ## v0.2.7 — installed and smoke-tested
 

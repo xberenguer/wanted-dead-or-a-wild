@@ -33,4 +33,14 @@ The original probabilities and all documented missing presentation features rema
 
 Release verification now checks the recorded Git source and recorder snapshots independently of later working code. The default check verifies the published v0.2.5 evidence and separate installed v0.2.7 record; `--match-source` still refuses publication with mismatched working versions or source. Fourteen provenance regression tests pass under normal and optimized Python. An independent read-only review found no blocker. These are tooling checks, separate from firmware/device tests; no additional firmware was flashed. [Checks and review](../release/provenance-v0.2.7/REPORT.md)
 
+## v0.2.8 — compiled and host-checked, not installed
+
+The retained backing owner, source pool/depth/margin callbacks and Canvas pass are connected in the native build. **433 host tests in 61 executables**, **40 standalone firmware tests**, three source replays, 11 builder tests, 14 provenance tests and five cleanup-safety checks pass. The unchanged App/Game sources preserve the existing provisional math and ledger behavior.
+
+The image is **1,167,296 bytes**, SHA256 **16505ae1e5b157d34dae4844387cef5374c3b1f9b118714ba0c3b5f35b7dec74**. All 477 build fingerprints match source commit **c02f42285e75986135e8a39679712d5d1f989843**. This exceeds the old app slot by 53,184 bytes; it requires the separately guarded existing ota0 partition at 0x200000. No new image has been flashed. The actual device remains on v0.2.7.
+
+The new arena uses 77,544 bytes and leaves 891,728 bytes spare PSRAM by layout. Existing effects continue through the composed adapter. Unsupported/faulted retained sessions use the full existing renderer for the remainder of the boot. This is an intermediate backing implementation; feature/fast-stop/ordinary actor lifecycles and native performance acceptance remain unfinished. [Candidate evidence](../release/development-v0.2.8.json), [lifecycle and limits](REEL_LIFECYCLE.md).
+
+Current and recovery binaries, ELF and logs were archived before deleting the completed host cache. Cleanup reclaimed 1,310,720,000 filesystem bytes in that observation and left 11,878,400,000 bytes free; subsequent work can change free space.
+
 Future GitHub checkpoints remain every tenth patch version. The [roadmap](../ROADMAP.md) continues through v0.2.30 and beyond.

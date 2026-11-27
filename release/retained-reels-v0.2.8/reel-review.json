@@ -1,0 +1,72 @@
+{
+  "scope": "Independent read-only source review; no production edit, duplicate Cargo/SDK/tests, or device call",
+  "status": "PASS within bounded backing-only NoHooks scope; two findings resolved in inspected production snapshot",
+  "base_packet": {
+    "integration.patch": "6b215ab9c90ab2f0a8f38dc3593f7c629f72ed718005a8f72b07a85687be0690",
+    "export-files.json": "9de747d3727064c65080a492cfee3d2732865925791b9f60eeef18363ca8bd3f"
+  },
+  "required_cap_delta": {
+    "path": "work/native-reel-producer/supplement-cap-gate.patch",
+    "sha256": "a9f84909ad425db777f51c40ecbbebc2ca1702cb3a230a39bd7a9134178e7e63",
+    "production_observe_and_draw_gates_present": true
+  },
+  "resolved_findings": [
+    {
+      "issue": "Proposal whitelist disabled owner for read-only ?/C/status commands",
+      "resolution": "Root did not adopt whitelist; actual main invalidates only inside successful T/Y/J/K direct grid injection branches"
+    },
+    {
+      "issue": "Capped/mismatched Award could be drawn before next update after menu-completed presentation",
+      "resolution": "Immediate observe refusal and read-only draw_coherent gate both present; owner supplemental regression PASS"
+    }
+  ],
+  "engine_fingerprints": {
+    "src/app.rs": {
+      "sha256": "a7f3d1039d3bd8c061362aee4259f9749f156f322f826daf501284f8219caa22",
+      "same_as_verified_v7": true
+    },
+    "src/game.rs": {
+      "sha256": "8f56c7211496a93390db66034654a5a92dbb8e1efbd81937e7483193b22ec8ff",
+      "same_as_verified_v7": true
+    }
+  },
+  "production_snapshot_sha256": {
+    "src/reel_producer.rs": "27ed807a9aa5d4f5b68c422cdf4726f43529e2f5162761f2b6e6672d1e5b9134",
+    "src/reel_producer/native.rs": "7a6ae55ad89202ea81d25cadb97756054d31a8ef36b08b87697b1f6d1529acc0",
+    "src/reel_producer/render_bridge.rs": "fb848324a31cfcbd31dbc698a039c0f99f7445305fa2f5b63b12c5b9f4b3c5eb",
+    "src/reel_objects/mod.rs": "7f03d20d757d0ec1773476c472ef58b2db71b7cdf4cf871dfed01eb41337df1b",
+    "src/reel_objects/identity.rs": "fc263525c670cecb081ba415fd4d582b2ef8f8703163792bd3a0617bc1473bbe",
+    "src/reel_objects/depth.rs": "5af439676389c9f3a10a5f7fd80dd354c6613568466f728b218cf8e6f563a0e8",
+    "src/render.rs": "f5ab4834a4d7c5b9b7a4e329426890812b66dc43d58033660a17b3ecedde5ecd",
+    "firmware/src/reel_owner.rs": "b8da2b7a6af2004781c337fec39f042be6fa39d15c00b81f60e4e355c05eb38a",
+    "firmware/src/main.rs": "4cfb5637beef5248cd17e396a97fe90a07c6d5986d1aa76abdf8cf5a1227a9e0"
+  },
+  "owner_evidence": {
+    "proof/portable-host-tests.log": "57131a6319b74b0acdec1624203d3699907675a2167c08d26342ebae39481986",
+    "proof/cap-gate-test.log": "9695aacd1b0b81af674722660e33b372cc60fcac9d7fac0aef3365a171339e3f",
+    "proof/js-replay.log": "97141e4f8299d659d6894f43877884acb4f1c769505533300121d8452cd6f2de",
+    "source-inventory.json": "113804ccf7bb84069ad35795fb1973494d0f1043fcf3a9ae3e5eae6cf7b7c5c1",
+    "target-layout.json": "a09a39824c885c7a2b46ff5c20062d0b8ea29022f21e1b66747ead7a9ead1546",
+    "native-policy.json": "716f1fd4c354ac4ce01c1519d16a182f4b114cbccfafc22428749a0f4685ae31",
+    "INTEGRATION.md": "9bdc060f6329b2e324b2b40c87c7dacfa24c2c03b30a3cf616a038db2b63418a"
+  },
+  "reviewed_invariants": [
+    "Pooled Handle identifies actual object across cell replacement/checkouts; no generation suppression or current-cell retargeting",
+    "all removal/reset/cancel work precedes newborn checkout; eager parentless callbacks cannot double-return pool object",
+    "AwardView owns grid/bindings/mode/stake/total/RNG value; zero amount uses same capture path; no new settlement call",
+    "observe admission after each physical/handled USB/App.tick mutation; update once per existing25ms traversal token; rendering/audio polling never advances producer",
+    "partial-stop masks and five-row commit gate prevent stale/mixed publish between effect traversals",
+    "all holder validation and sort/capacity results precede retained pixel writes; invalid owner selects existing complete backing pass",
+    "native main optional-owner initialization fallback, compact assets, original foreground/VS overlay/HUD repaint/audio poll preserved",
+    "PSRAM arena8-byte aligned and disjoint; initialization in-place, no whole arena stack temporary; core1 owns only framebuffer pixels"
+  ],
+  "limits": [
+    "Original registration order/reel strips/result timing remain explicit local policy",
+    "NoHooks does not connect actor/reset/future peers, ordinary countup/greenline or source ECS full traversal",
+    "First VS/unsupported mode/fast stop/cap/capacity/large motion gap permanently uses old renderer for remaining boot; no reseeding",
+    "Zero-win coverage here is source/control-flow review; owner seeded-spin test does not separately publish a zero-outcome count",
+    "Target layout77544B arena and1264B metadata are owner compiler evidence; no new SDK size, stack high-water/native FPS or GPU acceptance by reviewer",
+    "Production main update order is app.advance_effects then owner.update within same gate; current NoHooks states are disjoint, future actor peer needs explicit original ECS order",
+    "Current production source is Root-owned in-progress snapshot; final build/fingerprints/native checks remain Root responsibility"
+  ]
+}

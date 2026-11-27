@@ -1,0 +1,91 @@
+{
+  "passed": true,
+  "standalone_tests": 40,
+  "checks": [
+    {
+      "name": "panel-layout-build",
+      "passed": true,
+      "rust_tests": 0
+    },
+    {
+      "name": "panel-layout",
+      "passed": true,
+      "rust_tests": 7
+    },
+    {
+      "name": "panel-worker-build",
+      "passed": true,
+      "rust_tests": 0
+    },
+    {
+      "name": "panel-worker",
+      "passed": true,
+      "rust_tests": 14
+    },
+    {
+      "name": "buttons-build",
+      "passed": true,
+      "rust_tests": 0
+    },
+    {
+      "name": "buttons",
+      "passed": true,
+      "rust_tests": 12
+    },
+    {
+      "name": "te-probe-build",
+      "passed": true,
+      "rust_tests": 0
+    },
+    {
+      "name": "te-probe",
+      "passed": true,
+      "rust_tests": 5
+    },
+    {
+      "name": "frame-dump-build",
+      "passed": true,
+      "rust_tests": 0
+    },
+    {
+      "name": "frame-dump",
+      "passed": true,
+      "rust_tests": 2
+    },
+    {
+      "name": "source-scene",
+      "passed": true,
+      "rust_tests": 0
+    },
+    {
+      "name": "native-order",
+      "passed": true,
+      "rust_tests": 0
+    },
+    {
+      "name": "win-groups",
+      "passed": true,
+      "rust_tests": 0
+    },
+    {
+      "name": "cleanup",
+      "passed": true,
+      "rust_tests": 0
+    },
+    {
+      "name": "builder",
+      "passed": true,
+      "rust_tests": 0
+    },
+    {
+      "name": "provenance",
+      "passed": true,
+      "rust_tests": 0
+    },
+    {
+      "name": "recorded-release",
+      "passed": true,
+      "rust_tests": 0
+    }
+  ]
+}

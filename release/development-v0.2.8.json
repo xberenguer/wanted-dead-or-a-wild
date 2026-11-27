@@ -1,0 +1,75 @@
+{
+  "version": "0.2.8",
+  "status": "Compiled and host-checked; not installed; guarded larger-slot migration pending",
+  "source_equivalent_commit": "c02f42285e75986135e8a39679712d5d1f989843",
+  "source": {
+    "commit": "c02f42285e75986135e8a39679712d5d1f989843",
+    "fingerprints": "release/retained-reels-v0.2.8/build.json"
+  },
+  "firmware": {
+    "filename": "wanted-waveshare-v0.2.8.bin",
+    "sha256": "16505ae1e5b157d34dae4844387cef5374c3b1f9b118714ba0c3b5f35b7dec74",
+    "elf_sha256": "ad8c9d2a7a10d03e8fe643df9e1330673ae4264ba597497a66747e6e79aa7f9e",
+    "bytes": 1167296,
+    "app_slot": "ota0",
+    "app_offset": "0x200000",
+    "app_limit_bytes": 5701632,
+    "spare_bytes": 4534336,
+    "current_ota1_overflow_bytes": 53184
+  },
+  "installation": {
+    "installed": false,
+    "readback_verified": false,
+    "requires_separate_ota0_migration": true,
+    "current_device_version": "0.2.7"
+  },
+  "checks": {
+    "host_tests": 433,
+    "host_executables": 61,
+    "host_evidence": "release/retained-reels-v0.2.8/host-checks.json",
+    "standalone_tests": 40,
+    "standalone_evidence": "release/retained-reels-v0.2.8/standalone-and-tools.json",
+    "source_replays": 3,
+    "builder_safety_tests": 11,
+    "release_provenance_tests": 14,
+    "cleanup_safety_tests": 5,
+    "native_smoke_passed": false,
+    "native_gameplay_fps": null
+  },
+  "memory": {
+    "retained_arena_bytes": 77544,
+    "retained_arena_alignment": 8,
+    "retained_object_capacity": 768,
+    "owner_metadata_bytes": 1264,
+    "expected_spare_psram_bytes": 891728,
+    "native_high_water_measured": false
+  },
+  "scope": "Retained source-backed backing lifecycle for declared native input policy; not completed feature/actor/physics parity",
+  "source_engine_unchanged": [
+    "src/app.rs",
+    "src/game.rs"
+  ],
+  "latest_published_release": "0.2.5",
+  "limits": [
+    "No native boot/mapping/FPS/optical/audio acceptance for this candidate yet",
+    "Current ota1 updater must reject this image; guarded ota0 staging preserves existing Wanted recovery app",
+    "VS/Duel/Collector/Showdown, fast-stop, capped awards and bounded failures opt out to the complete existing renderer for the rest of the boot",
+    "Actual ordinary actor peers, Train foreground identity and full material composition remain unfinished",
+    "Original server registration, strips/probabilities and result timing are not recovered; explicit local policy remains",
+    "Native since-rewrite fast-stop is not the original client quickStop protocol"
+  ],
+  "evidence_sha256": {
+    "release/retained-reels-v0.2.8/build-tests.log": "8354535a78999845e951fc9b421c1e46811b3dd73e23b12bd352632b16b7e942",
+    "release/retained-reels-v0.2.8/build.json": "6a55592f1a54083713a5bada325b585c7434345c6e36876b741460c9d722eb65",
+    "release/retained-reels-v0.2.8/builder-and-owner-review.json": "e2e95b7968b90344845854fbc8d7be35e8ec2995a923ae002e1389080314de00",
+    "release/retained-reels-v0.2.8/builder-and-owner-review.md": "4f4a94c394c299c37672b184f19f30fd5cb0c9f03b85f971824c1f57269ed5bd",
+    "release/retained-reels-v0.2.8/host-cache-cleanup.json": "0b16cdff0b19f0b603f1d28fb15afe44f32acbd1625be11a141f4ea48cbdf3b7",
+    "release/retained-reels-v0.2.8/host-checks.json": "1acc348bc39b22a66698c6aa14a1f1ff30d1968b12add9dbef32087658a8ea91",
+    "release/retained-reels-v0.2.8/host.log": "981aa790738ef4ccaa1329728d52c5b14ef68c5fcba0ecf20339564b6a8c2913",
+    "release/retained-reels-v0.2.8/old-slot-refusal.json": "2c31da2fa7a01898ea1d366addd0a7488ddeb7d9efa010ec5c1cf7c7ffce71a0",
+    "release/retained-reels-v0.2.8/reel-review.json": "e3b4db763c59437b8c44f28e47c1eb87967da9b4391205ecbb16e37daff911f8",
+    "release/retained-reels-v0.2.8/reel-review.md": "46b5c87393d176b46f15a255b7245982ba175b25587c6ff03cf75b068c707e3a",
+    "release/retained-reels-v0.2.8/source-commit.json": "c772133da41de453eb5e527cb5852e3fac933ae63512ce4856c8a6fe848d732a",
+    "release/retained-reels-v0.2.8/standalone-and-tools.json": "5ff0266dd4dc5316918ffaf33aac5cb83471a605ce71dccec157c71b884f32b6"
+  }
+}

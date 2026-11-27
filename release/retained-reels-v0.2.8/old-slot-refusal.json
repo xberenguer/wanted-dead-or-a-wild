@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "scope": "Real SDK build then deliberate current-slot capacity refusal; no flash",
+  "returncode": 1,
+  "preserved_artifact_sha256": {
+    "release/wanted-waveshare.bin": "12984dbad78d19526146ef2b7cec5b21670e8be51e2614e2064f9c0b00edccd8",
+    "release/wanted-waveshare-v0.2.7.bin": "400c3ac84e602a09d6f504ff37b047d5ec56abfa964530ada1a73a1b3b0dc47c"
+  },
+  "oversized_versioned_artifact_promoted": false
+}

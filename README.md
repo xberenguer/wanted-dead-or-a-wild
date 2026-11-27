@@ -6,6 +6,8 @@ A Rust, offline, play-money recreation of **Wanted Dead or a Wild**. The current
 
 The connected Waveshare now runs **v0.2.7**, with full app readback, saved 1% sound/music-off reboot and all 217,156 startup pixels verified. **410 host tests and 40 standalone firmware tests pass.** Gameplay performance and broader physical acceptance remain pending. GitHub publication and the gallery below remain v0.2.5 until the next scheduled checkpoint. [Current device evidence](release/development-v0.2.7.json)
 
+Local **v0.2.8** adds retained reel backings and compiles at 1,167,296 bytes; **433 host and 40 standalone tests pass**. It requires a guarded move to the existing larger app slot and has not been installed. [Candidate and limits](release/development-v0.2.8.json), [reel lifecycle](docs/REEL_LIFECYCLE.md).
+
 ## Watch gameplay
 
 These are **silent recordings of the published v0.2.5 Rust simulator on the host computer**, sampled at 30 source frames/second and encoded at 352×352. Symbols, wins and multipliers come from the unchanged simulator's seeded RNG and real credit/buy flow; nothing was hand-posed. GIF downscaling/palette conversion is explicit. This is not physical-device FPS or original-casino footage.

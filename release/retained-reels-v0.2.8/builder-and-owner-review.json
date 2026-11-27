@@ -1,0 +1,105 @@
+{
+  "result": "PASS within read-only actual-source/artifact scope; no remaining blocker found",
+  "reviewed_utc": "2026-11-27T23:43:05.607169+00:00",
+  "branch": "development/v0.2.8",
+  "git_base_commit": "29928e9a08a50be63ad217638a529e54b5557b04",
+  "source_sha256": {
+    "tools/build.py": "9c519d7e16a196c8333cb872d2ceb33613e40e6bcb75e178c930d22d22c628c9",
+    "tools/test_build.py": "e197d3be751548664104d8ce26514fe27818e7be31a201218901b993a2347bc3",
+    "firmware/src/main.rs": "4cfb5637beef5248cd17e396a97fe90a07c6d5986d1aa76abdf8cf5a1227a9e0",
+    "firmware/src/reel_owner.rs": "b8da2b7a6af2004781c337fec39f042be6fa39d15c00b81f60e4e355c05eb38a",
+    "src/render.rs": "f5ab4834a4d7c5b9b7a4e329426890812b66dc43d58033660a17b3ecedde5ecd",
+    "src/lib.rs": "ae2a21e14aeb003de74f2e70487ebc2bde7ad27d0344eb877ec763281b7c682e",
+    "src/reel_producer.rs": "27ed807a9aa5d4f5b68c422cdf4726f43529e2f5162761f2b6e6672d1e5b9134",
+    "assets/native-reel-policy.json": "c83477b465720545a9a9aea1baf4aa3ff26b4a732c6c6ff3890c7e4981583285",
+    "src/reel_objects/depth.rs": "5af439676389c9f3a10a5f7fd80dd354c6613568466f728b218cf8e6f563a0e8",
+    "src/reel_objects/identity.rs": "fc263525c670cecb081ba415fd4d582b2ef8f8703163792bd3a0617bc1473bbe",
+    "src/reel_objects/mod.rs": "7f03d20d757d0ec1773476c472ef58b2db71b7cdf4cf871dfed01eb41337df1b",
+    "src/reel_producer/native.rs": "7a6ae55ad89202ea81d25cadb97756054d31a8ef36b08b87697b1f6d1529acc0",
+    "src/reel_producer/render_bridge.rs": "fb848324a31cfcbd31dbc698a039c0f99f7445305fa2f5b63b12c5b9f4b3c5eb"
+  },
+  "build_receipt_sha256": "6a55592f1a54083713a5bada325b585c7434345c6e36876b741460c9d722eb65",
+  "build_fingerprints_verified": 477,
+  "app_sha256": "16505ae1e5b157d34dae4844387cef5374c3b1f9b118714ba0c3b5f35b7dec74",
+  "elf_sha256": "ad8c9d2a7a10d03e8fe643df9e1330673ae4264ba597497a66747e6e79aa7f9e",
+  "actual_elf_independently_hashed": true,
+  "image_bytes": 1167296,
+  "old_slot_bytes": 1114112,
+  "old_slot_overflow_bytes": 53184,
+  "target_slot_bytes": 5701632,
+  "target_spare_bytes": 4534336,
+  "preserved_artifact_sha256": {
+    "release/wanted-waveshare.bin": "12984dbad78d19526146ef2b7cec5b21670e8be51e2614e2064f9c0b00edccd8",
+    "release/wanted-waveshare-v0.2.7.bin": "400c3ac84e602a09d6f504ff37b047d5ec56abfa964530ada1a73a1b3b0dc47c"
+  },
+  "descriptor_verified": [
+    "ESP32-S3 id9",
+    "magic0xabcd5432",
+    "version0.2.8",
+    "projectwanted-waveshare",
+    "actualELF SHA field"
+  ],
+  "artifact_guards": [
+    "versioned-only image; generic recovery hard-refused",
+    "selected CSV capacity pinned; old-slot remains default",
+    "source before/after equality includes new policyJSON",
+    "metadata-first/image-last commit; restoreprior metadata on image rename failure",
+    "differing version requires explicitreplace",
+    "pair is NOT powerfail atomic; consumers must match hashes"
+  ],
+  "owner_regions": [
+    {
+      "name": "base_UI_intro",
+      "start": 0,
+      "end": 3952174
+    },
+    {
+      "name": "framepool",
+      "start": 3952192,
+      "end": 4820816
+    },
+    {
+      "name": "VS",
+      "start": 4820864,
+      "end": 6494704
+    },
+    {
+      "name": "resident_FX",
+      "start": 6494720,
+      "end": 6985020
+    },
+    {
+      "name": "background",
+      "start": 6985024,
+      "end": 7419336
+    },
+    {
+      "name": "retained_owner",
+      "start": 7419336,
+      "end": 7496880
+    }
+  ],
+  "owner_target_reference_arena_bytes": 77544,
+  "owner_alignment": 8,
+  "spare_psram_bytes": 891728,
+  "owner_source_findings": [
+    "compiler-derived size/align after BG with extent assertion; no other PSRAM aliases",
+    "in-place MaybeUninit field construction; no77KiB stackaggregate",
+    "three observe sites after physical/handledUSB/tick; admissiononly no deferred advancement",
+    "one update site inside existing>=25ms gate",
+    "two invalidate sites only before actual forcedQA writes T/Y and J/K",
+    "no timed updates from draw/snapshot/audio/observer",
+    "Frame/FX/audio closure borrows end before VS drawing and framebuffer submit",
+    "nativeFX before/after/poll routes preserved; pump brackets Owner init/update",
+    "incoherent snapshot uses complete legacy for that draw; unsupported/faulted session permanently opts out without registry reseed",
+    "ready/periodic usability/fault diagnostics are bounded"
+  ],
+  "tests_scope": "Owner reports11build-tool tests and12focused producer/owner cases pass; final SDK logPASS read; fullhost suite still running at handoff. Reviewer did not run builds/tests.",
+  "limits": [
+    "Compiled only: no new device/serial/flash action by reviewer",
+    "Mustnotflash old0x110000slot; larger-slot migration remains separateguarded transaction",
+    "Individual unpolledOwner operation timing, stackhighwater and actualnativeFPS/audio/optical acceptance stillpending",
+    "Local native policy contents/registration/completion areexplicit adaptations; original server probabilities/strips/fullactors notclaimed",
+    "Source review and immutable artifacts do not independently repeat device observations"
+  ]
+}
