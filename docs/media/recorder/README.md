@@ -1,0 +1,50 @@
+# Reproducible host gameplay recordings
+
+This standalone Rust tool records the actual port through `App::fresh_boot`, physical-button APIs, `App.tick`, the source effect clock and the native Canvas/VS/sticky adapters. Root Cargo manifests and firmware/game code are not modified. No hardware is accessed.
+
+## Reproduce
+
+Prerequisites: stable Rust, Python3, FFmpeg/ffprobe on PATH, and the committed game asset packs. Python uses only its standard library. From the repository root:
+
+```sh
+python3 docs/media/recorder/record.py normal duel train --size 352 --dither none
+```
+
+The tool builds its own Cargo package with a path dependency on `wanted-round`. Default build output is `target/gameplay-recorder`, not a committed frame bank. `--target-dir` overrides it. It checks for 10GiB free space before building/encoding.
+
+RGB565 frames are expanded by exact bit replication and piped as RGB24 straight into FFmpeg. No raw-video or PNG frame bank is written. FFmpeg may buffer a bounded clip in memory while generating its palette. Final GIFs, action/frame traces and encoding logs are the retained outputs. Current settings are352×352 Lanczos downscale,255-color no-dither palette,30source frames/second and silent infinite looping.
+
+## Input and clock contract
+
+All examples use the documented deterministic seed `0x20261127`. The current provisional simulator RNG generates every symbol, win and multiplier; selecting this seed does not establish the original game's odds.
+
+| Frame | Source time | Actual action |
+|---|---:|---|
+|0|0ms|Startup left Select opens Credits.|
+|5,10,15,20,25|166–833ms|Five left taps increment the initially focused thousands digit to$5,000.|
+|30,35,40,45,50,55|1,000–1,833ms|Six right taps move focus to INSERT.|
+|60|2,000ms|Left Select inserts$5,000; asserts zero wagers have occurred.|
+|75|2,500ms|Normal: physical hold starts infinite autoplay. Features: public `Game.buy` charges80×/200× at the real$2stake.|
+|84|2,800ms|For purchased features, physical hold enables ordinary infinite continuation.|
+
+The source clock is `floor(frame_index*1000/30)` milliseconds, with 33/34ms model deltas. Each update delivers its declared action, calls `App.tick`, advances source effects once when 25ms elapsed, then drains/logs every Game cue. No grid/results/multipliers, mode, remaining count, RNG state, turbo flag or presentation progress is hand-set. No QA commands or manual animation skips are used.
+
+Every warmup frame is rendered through the unchanged native wrappers, retaining their real caches before the selected window. Only RGB/CRC/output is suppressed during warmup. Model simulation may continue after an excerpt to verify natural feature completion; those later frames are not claimed to be shown by the GIF.
+
+| Clip | Continuous source window | Recorded frames / duration |
+|---|---|---|
+|Normal paid spins|2.400–14.400s from fresh boot|360 /12s|
+|Purchased Duel at Dawn|2.400–24.400s from fresh boot|660 /22s|
+|Purchased Train sticky Wilds|22.500–42.500s from fresh boot,20–40s after purchase|600 /20s|
+
+The Train window includes the first naturally awarded sticky Wilds. The Duel window includes the original static intro and a complete genuine VS action. These are continuous excerpts; they do not silently compress an entire bonus into20seconds.
+
+GIF has10ms delay granularity, so source 30FPS is encoded as repeating 30/40ms delays. The wrapper parses the resulting GIF and requires the exact original window duration. All current input frames are retained; no playback speedup is applied.
+
+## Provenance and limits
+
+[animations.json](../animations.json) records exact GIF/trace/log hashes, native-build reference hash, raw SHA256 of the production fingerprint record, recorder/source hashes, seed, actions/debits, frames, source window, encoder arguments, palette/downscale and frame delays. `traces/*.ndjson` contains every model frame's phase, grids, RNG state, balance, multipliers and drained cues.
+
+`native_build_sha256` is a reference to the unchanged installed c4d build, explicitly marked reference-only. These GIFs were rendered on the host; they are not physical-device footage, native FPS measurements, real-time host benchmarks or original casino recordings. GIF palette/downscaling is not lossless RGB565. The format is silent; game cues are traced but an audio mixer is not recorded.
+
+The host flash object supplies exact committed pack bytes to the production SRAM-staging adapters. It does not emulate or measure physical flash/cache timing. Original sticky/VS assets, cell order, overscan and fallback paths are reused without a parallel hand-written renderer. The source game's missing scenery/cinematics and provisional mathematics remain visible limitations of the current port.

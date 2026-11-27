@@ -1,0 +1,30 @@
+{
+  "production_source_fingerprints": {
+    "firmware/src/reel_effects.rs": true,
+    "firmware/src/win_assets.rs": true,
+    "firmware/src/vs_assets.rs": true,
+    "src/app.rs": true,
+    "src/game.rs": true,
+    "src/render.rs": true,
+    "src/sticky_presentation.rs": true,
+    "src/sticky_cache.rs": true,
+    "src/win_assets.rs": true,
+    "src/body_player.rs": true,
+    "src/vs_renderer.rs": true
+  },
+  "asset_fingerprints": {
+    "assets/wanted-assets.bin": true,
+    "assets/winfx/header.bin": true,
+    "assets/winfx/sticky.bin": true,
+    "assets/winfx/winline.bin": true,
+    "assets/vs/header.bin": true,
+    "assets/vs/body.bin": true,
+    "assets/vs/metadata.bin": true,
+    "assets/vs/glyphs.bin": true
+  },
+  "source_files": 11,
+  "assets": 8,
+  "clock": "Read native main lines564..569 and recorder: tick then >=25ms delta effect update once, then cue drain; same admission/order.",
+  "model": "No recorder assignment to Game fields, App screen, RNG, grid, phase, sticky, multipliers or progress. Only fresh_boot, real App buttons, Game.buy and App.tick/advance_effects.",
+  "read_only_review": "No Cargo/device or production edits."
+}

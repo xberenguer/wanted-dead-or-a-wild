@@ -4,6 +4,22 @@ A Rust, offline, play-money recreation of **Wanted Dead or a Wild**. The current
 
 **Current version: v0.2.5 development preview.** [Firmware and release assets](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.5) · [Current build and device verification](release/current.json) · [Gameplay and gallery](docs/GAMEPLAY.md). The full-fidelity goal is unfinished.
 
+## Watch gameplay
+
+These are **silent recordings of the current Rust simulator on the host computer**, sampled at 30 source frames/second and encoded at 352×352. Symbols, wins and multipliers come from the unchanged simulator's seeded RNG and real credit/buy flow; nothing was hand-posed. GIF downscaling/palette conversion is explicit. This is not physical-device FPS or original-casino footage.
+
+| Normal paid spins — 12s | Purchased Duel at Dawn — 22s excerpt |
+|---|---|
+| ![Actual host recording of normal paid spins](docs/media/host-paid-spins.gif) | ![Actual host recording of purchased Duel at Dawn and genuine VS](docs/media/host-duel-at-dawn.gif) |
+
+**Train sticky Wilds — 20s continuous excerpt**
+
+![Actual host recording of naturally appearing Train sticky Wilds](docs/media/host-train-sticky-wilds.gif)
+
+[Recording settings, seed and exact timings](docs/media/animations.json) · [Reproduce the recordings](docs/media/recorder/README.md)
+
+## Native display captures
+
 | Base game — current native capture | Real paid spin — current native capture |
 |---|---|
 | ![Current funded Base game with wider HUD](docs/media/interface-funded-base.png) | ![Current real paid Base spin](docs/media/interface-paid-base-spin.png) |
@@ -16,7 +32,7 @@ A Rust, offline, play-money recreation of **Wanted Dead or a Wild**. The current
 |---|---|
 | ![Duel bonus-buy card](docs/media/buy-duel.png) | ![Static Duel introduction](docs/media/duel-intro.png) |
 
-These are actual framebuffer captures, not generated gameplay or panel photos. The first four pictures are from the selected **c4d5866b** build; the buy-card and static-intro pictures retain their earlier checkpoint identities. [All 24 captures, versions and checksums](docs/media/manifest.json)
+The following PNGs are actual native framebuffer captures, separate from the host GIFs above. The first four pictures are from the selected **c4d5866b** build; the buy-card and static-intro pictures retain their earlier checkpoint identities. [All 24 captures, versions and checksums](docs/media/manifest.json)
 
 ## What works
 

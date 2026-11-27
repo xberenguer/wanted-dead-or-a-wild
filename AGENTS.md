@@ -20,3 +20,20 @@ candidate and rollback files. Never treat a directory named `build` or `target`
 alone as authorization to delete it. Do not delete personal files or system
 files. The daily app automation performs aged-cache checks; do the same during
 large development sessions rather than relying on the scheduled run alone.
+
+# GitHub checkpoints
+
+The user requested GitHub updates every tenth patch version: v0.2.10,
+v0.2.20, v0.2.30 and onward. The initial v0.2.5 preview is an explicitly
+authorized exception. At each checkpoint, update matching source and firmware,
+checksums, current release facts, changelog, feature/control guides, screenshots,
+graphics and actual recorded animation previews for demonstrated features.
+
+Preserve capture provenance and identify host recordings, native framebuffer
+captures, original-reference material and forced diagnostic cases accurately.
+Host recording frame rate is not physical-device performance. Do not assemble
+separate outcomes into alleged recorded gameplay or claim original math/GPU
+parity from the simulator's own reference frames. Keep old evidence historical.
+Follow RELEASE_PROCESS.md and validate tools/check_current_release.py before
+publication. A source push, CI pass, release upload, flash readback and physical
+acceptance are separate outcomes. Never retag a published release to new code.

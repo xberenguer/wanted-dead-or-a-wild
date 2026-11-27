@@ -10,6 +10,10 @@ Offline Rust port for the Waveshare ESP32-S3-Touch-AMOLED-1.75C. This is an unfi
 - Infinite autoplay continues through bonus introductions, all free spins, results and the next paid spin. Manual stop remains available.
 - Original cabinet/symbol/HUD resources, source-derived reel movement, original VS animations/audio, sticky Wilds, original bonus-buy cards and corrected static Duel introduction are included. The spinning reels no longer overwrite the audited green title pixels.
 
+## Animated previews
+
+Three silent GIFs show actual seeded play in the unchanged Rust engine: paid spins (12s), purchased Duel at Dawn (22s) and Train sticky Wilds (20s). They preserve the source clock and are encoded at 352×352 with a 255-color palette. These are host recordings, separate from native frame-rate evidence. [Watch the previews and feature guide](https://github.com/xberenguer/wanted-dead-or-a-wild/blob/v0.2.5/docs/GAMEPLAY.md).
+
 ## Verification
 
 345 host tests and 33 standalone checks pass, alongside source-replay and cleanup checks. The firmware passed full SHA-256 readback. Native checks cover zero rejection/cancellation, additive insertion without a wager, quiet 1%→0%→1% controls, a complete Duel autoplay run of 10 free spins, and controlled USB reset to zero with preferences retained. 9 complete captures match their pinned transport CRCs; 5 UI frames match all 217,156 pixels of their host-rendered references. These funding screens are adaptations, not original casino forms.

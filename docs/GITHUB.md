@@ -52,6 +52,14 @@ Converted packs are committed, so current host/firmware compilation does not req
 
 A source export without game assets needs an explicit fixture/acquisition strategy: Rust `include_bytes!` tests and embedded resources currently require those files. Do not remove assets and still claim the current test command builds unchanged. [Attribution and asset scope](ATTRIBUTION.md)
 
+## Gameplay animations
+
+The README embeds the guaranteed GitHub-compatible GIF format: [normal paid spins](media/host-paid-spins.gif), [Duel at Dawn](media/host-duel-at-dawn.gif) and [Train sticky Wilds](media/host-train-sticky-wilds.gif). They are actual same-core host recordings,352×352, silent, with exact 12/22/20 second source durations and no speedup. Individual files are below 8.1MB.
+
+[animations.json](media/animations.json) is separate from the native PNG manifest. It pins GIF and trace hashes, the unchanged native-build reference, production/recorder source, committed assets, seeded input flow, real stake/buy debits, frame counts and encoder settings. The native-build hash is a source-reference identity; it does not claim these host frames came from the physical binary. [Run the recorder](media/recorder/README.md)
+
+No raw frame bank is committed or needed. Future recording updates should rerun the tool and verification rather than assembling a sequence from stills or relabelling old clips. Retain source-clock timing, disclose excerpt windows, and distinguish animated host examples from measured native performance.
+
 ## Capture and metadata policy
 
 [Gameplay gallery](GAMEPLAY.md) · [Capture manifest](media/manifest.json)

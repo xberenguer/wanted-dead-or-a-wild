@@ -35,6 +35,8 @@ jobs:
         run: python3 tools/test_cleanup_builds.py
       - name: Check current release and capture evidence
         run: python3 tools/check_current_release.py
+      - name: Build the reproducible host gameplay recorder
+        run: cargo +stable build --locked --offline --manifest-path docs/media/recorder/Cargo.toml --target-dir target
       - name: Test panel rotation and framebuffer ownership on the host
         shell: bash
         run: |

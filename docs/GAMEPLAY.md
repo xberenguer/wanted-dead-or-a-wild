@@ -2,6 +2,20 @@
 
 This guide describes the current Rust simulator. Original artwork is retained where ported; the outcome model is local and provisional. Current installation, tests and pending changes are identified in [the current record](../release/current.json).
 
+## Animated gameplay
+
+These **silent host recordings** run the same Rust engine and native rendering adapters at 30 source frames/second. Each starts with fresh-zero boot and real credit-entry buttons; feature purchases deduct their full price. They are seeded, continuous excerpts of the current simulator, not recorded physical-device performance or original casino footage. GIF output uses352×352 downscaling and a 255-color palette.
+
+| Normal paid spins — 12s | Purchased Duel at Dawn — 22s |
+|---|---|
+| ![Normal paid spins recorded from the running host port](media/host-paid-spins.gif) | ![Real purchased Duel feature and VS recorded from the running host port](media/host-duel-at-dawn.gif) |
+
+![Naturally generated sticky Wilds during purchased Train play](media/host-train-sticky-wilds.gif)
+
+The Train clip is an unretimed 20-second window,20–40 seconds after its 80× purchase. Three sticky cells appear naturally under the disclosed seed. The Duel clip includes its 200× debit, current static intro, reels and a genuine VS action. All use a $2 stake after actual $5,000 funding. The original Train carriage/rails and full bonus cinematics remain unfinished; these clips show what the port currently renders.
+
+GIF 30/40ms frame delays preserve exact 12/22/20 second durations. [Seed, full action/frame traces, hashes and conversion settings](media/animations.json) · [Reproduction tool](media/recorder/README.md). The local outcome model remains provisional.
+
 ## Controls
 
 | Screen | Large left button | Small right button |

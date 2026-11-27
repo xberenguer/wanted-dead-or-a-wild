@@ -181,6 +181,21 @@
     "release/credit-start-v0.2.5/startup-native.png": "1cb7faefc4e022c67aac5398e1753dfb46033a3ea8e5c1640b02fa2ab71adc1b",
     "release/credit-start-v0.2.5/device-checks.json": "36b1eb99927948834a68dbd03edf93fb6660a8da2598da9117d89c5c5a2a30af",
     "release/credit-start-v0.2.5/hud-review.json": "c6f803cfd3a4926e9f33805232507c6b42a36f225951119bd5182d423943a719",
-    "release/credit-start-v0.2.5/device-serial.log": "c969a2104266802d7f7a590515c265c97a7fc1f14b83cfa0a64cfd6d8f44ed2a"
+    "release/credit-start-v0.2.5/device-serial.log": "c969a2104266802d7f7a590515c265c97a7fc1f14b83cfa0a64cfd6d8f44ed2a",
+    "release/host-recordings-v0.2.5/gif-inspection.json": "3ced2c475ef50a78baba3ae6d2bd624201cac04815791b99bd73813607c88201",
+    "release/host-recordings-v0.2.5/source-audit.json": "49648e3579d797b89072aca587369793944ba536bde4af49dc10c2a4c5048ccb",
+    "release/host-recordings-v0.2.5/REPORT.json": "9682415a4ebfb1b9db546c417d9a71cb9aeab6a2260790b6e40d00b9b3b9d430",
+    "release/host-recordings-v0.2.5/trace-review.json": "5c3c240319efb0e0dfa833331cd589c61e093530a537c25efce7f701c2d3aa96",
+    "release/host-recordings-v0.2.5/REPORT.md": "d998df31689e5d1e47f2e0e80674d11b2a1e65d4c7ccd49b60d9574d37ea536b",
+    "docs/media/animations.json": "b5ee04379c45149bf3e53e7f221e0b9bdd9421afac5122d63079a99e3ac613ac"
+  },
+  "showcase_media": {
+    "native_capture_manifest": "docs/media/manifest.json",
+    "native_captures": 24,
+    "host_animation_manifest": "docs/media/animations.json",
+    "host_animations": 3,
+    "source_seconds": 54,
+    "independent_review": "release/host-recordings-v0.2.5/REPORT.md",
+    "scope": "Silent continuous recordings of the unchanged Rust port on the host computer. Source clock: 30 FPS; encoded 352x352 with a 255-color GIF palette. This is not physical-device FPS or original casino odds."
   }
 }

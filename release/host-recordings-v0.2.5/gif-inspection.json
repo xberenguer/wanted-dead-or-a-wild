@@ -1,0 +1,236 @@
+[
+  {
+    "file": "outputs/wanted-round/docs/media/host-paid-spins.gif",
+    "bytes": 7419435,
+    "sha256": "372a7604e6157fa857653c9add6763108e1ed6b99df09b5c6a9a7574ec208ab5",
+    "size": [
+      352,
+      352
+    ],
+    "frames": 360,
+    "duration_ms": 12000,
+    "frame_delays_ms": {
+      "30": 240,
+      "40": 120
+    },
+    "loop": 0,
+    "sample_frames": [
+      {
+        "frame": 0,
+        "start_ms": 0,
+        "rgb_sha256": "b1d8c4ed1ac9f1ccb2c4104cfb9100faf092d038fa53f7154c843cfd22be6d4a"
+      },
+      {
+        "frame": 33,
+        "start_ms": 1100,
+        "rgb_sha256": "ee7899ac2779ad5ab720e81403a668d50a7bbc72a0357e3365815ca42c1b1684"
+      },
+      {
+        "frame": 65,
+        "start_ms": 2170,
+        "rgb_sha256": "a5372d7098595dbc77f0ad1810b9e976893f0bcc268d7320883428f2f01b597b"
+      },
+      {
+        "frame": 98,
+        "start_ms": 3270,
+        "rgb_sha256": "1e667a8e64bb172003be7afb0409e31fa21bf586f383da54dfe854db91a4b8e1"
+      },
+      {
+        "frame": 131,
+        "start_ms": 4370,
+        "rgb_sha256": "393cb0a98507bb266b6ea731020f21bde8c7410682f6a5a1864e3a1cfe188c63"
+      },
+      {
+        "frame": 163,
+        "start_ms": 5430,
+        "rgb_sha256": "1b908df977433af9af025c5b9a64adaf7cceafb3dc6bda91ccab16a52b4d31e5"
+      },
+      {
+        "frame": 196,
+        "start_ms": 6530,
+        "rgb_sha256": "ffa5d01b2b845b2e8f5f58ee465795c9a93aa4eea65da3bfa76bc9f4df388f11"
+      },
+      {
+        "frame": 228,
+        "start_ms": 7600,
+        "rgb_sha256": "92e8e4fdfb8daba8a128cf69d68365b07443cf8afcfcc11109e015f0ea1154be"
+      },
+      {
+        "frame": 261,
+        "start_ms": 8700,
+        "rgb_sha256": "149866c70046b90390e533ca31239eaddf2d4f1275f1a97892d6d44736c7b531"
+      },
+      {
+        "frame": 294,
+        "start_ms": 9800,
+        "rgb_sha256": "c98b7d15b3132ecf380f7781c48685cf5a4df7e099a06f2e503f15e3778bd7cc"
+      },
+      {
+        "frame": 326,
+        "start_ms": 10870,
+        "rgb_sha256": "d7ae5abf666a3e600faca4ae4369437d93193ab12ad0edc521d264fa0e9fe4e4"
+      },
+      {
+        "frame": 359,
+        "start_ms": 11970,
+        "rgb_sha256": "372ee8ef396a0f045ee721d8ae9569451091b4f9b323ff90e38617394c3d04e3"
+      }
+    ]
+  },
+  {
+    "file": "outputs/wanted-round/docs/media/host-duel-at-dawn.gif",
+    "bytes": 7955983,
+    "sha256": "35e89cf90f2e57178cc956221db88d72aef158204d68d7e4e17f03ca96f60176",
+    "size": [
+      352,
+      352
+    ],
+    "frames": 660,
+    "duration_ms": 22000,
+    "frame_delays_ms": {
+      "30": 440,
+      "40": 220
+    },
+    "loop": 0,
+    "sample_frames": [
+      {
+        "frame": 0,
+        "start_ms": 0,
+        "rgb_sha256": "b4d2a8a78e4a3022707322e0c0fe14a17428e44ff1aea5b9401e8a690d9d8b8a"
+      },
+      {
+        "frame": 60,
+        "start_ms": 2000,
+        "rgb_sha256": "c8efc28d4be22789edf5c074df9ad1a2ac60f68c098306f6d49e89080a5ed598"
+      },
+      {
+        "frame": 120,
+        "start_ms": 4000,
+        "rgb_sha256": "84e0c85522adc754b3ef97ffa454b69e620f11a8129022c271ed2c079037deb6"
+      },
+      {
+        "frame": 180,
+        "start_ms": 6000,
+        "rgb_sha256": "c24cee8abc0b6226d7e38fb3324d3879b17a27996bd43966f58c6d5be58635d6"
+      },
+      {
+        "frame": 240,
+        "start_ms": 8000,
+        "rgb_sha256": "a7c9f74d5c189515c6f94b67470dac6fa232cc695de75928f9ed6179d2994b14"
+      },
+      {
+        "frame": 300,
+        "start_ms": 10000,
+        "rgb_sha256": "a1dc22a1e4f70dfa4a9a579cf8841855dc8b57e2ae6fa1dcfe2d4ef68778dd00"
+      },
+      {
+        "frame": 359,
+        "start_ms": 11970,
+        "rgb_sha256": "02c3966032ed51a7efce96b79993103bb18e454baef9041fb94f3ff046dd513c"
+      },
+      {
+        "frame": 419,
+        "start_ms": 13970,
+        "rgb_sha256": "13feecebe27231a1fcadef8ad568df13d7ea6bd7fe732e8ecb37a03951f5029d"
+      },
+      {
+        "frame": 479,
+        "start_ms": 15970,
+        "rgb_sha256": "c37231ad811783970044cf3b651a59ccc4bac62a48dceb907b5e2142eb5da845"
+      },
+      {
+        "frame": 539,
+        "start_ms": 17970,
+        "rgb_sha256": "ea1733b4227ff18dac64378fcd8cb00d8fee9da31ac4ab831219d5ff82008325"
+      },
+      {
+        "frame": 599,
+        "start_ms": 19970,
+        "rgb_sha256": "e7201a01de7d94d95bdab0320d312862d400d8e9815d60e1de4b45075e6ab85a"
+      },
+      {
+        "frame": 659,
+        "start_ms": 21970,
+        "rgb_sha256": "94f8ba7ada88e696d63207739d3bce956fc1d9144f3ce9a04c260ef363f24534"
+      }
+    ]
+  },
+  {
+    "file": "outputs/wanted-round/docs/media/host-train-sticky-wilds.gif",
+    "bytes": 8082765,
+    "sha256": "ef690260618a03bc495bce6e7d40bba554da619febf748861a023a3b5c3ccaed",
+    "size": [
+      352,
+      352
+    ],
+    "frames": 600,
+    "duration_ms": 20000,
+    "frame_delays_ms": {
+      "30": 400,
+      "40": 200
+    },
+    "loop": 0,
+    "sample_frames": [
+      {
+        "frame": 0,
+        "start_ms": 0,
+        "rgb_sha256": "dd31a7c160f54b488e778a8ffab014e4ed5251e02794492095ffbeee9511c9b8"
+      },
+      {
+        "frame": 54,
+        "start_ms": 1800,
+        "rgb_sha256": "fcfcba3929a2ecc4454cf502296f39d2ad239e972d6cf7bbc7779e0c1d1a00f3"
+      },
+      {
+        "frame": 109,
+        "start_ms": 3630,
+        "rgb_sha256": "51d25d32c06a0ae7e74dc719fd98ae20a74b36b52367731dc96bcce15cdc65d3"
+      },
+      {
+        "frame": 163,
+        "start_ms": 5430,
+        "rgb_sha256": "8b6b6791f5173cd87a7260d4ba94606ee11c77f9aae88b94caa52d5fe9760aa3"
+      },
+      {
+        "frame": 218,
+        "start_ms": 7270,
+        "rgb_sha256": "fe2dd1b8588d6e0f6f38e2662e4645360085458846241d36c997d19728661100"
+      },
+      {
+        "frame": 272,
+        "start_ms": 9070,
+        "rgb_sha256": "af8c1f9926a113a57f1a474ee777477b3dfb1e73e0855a1af24713ecbc8e3642"
+      },
+      {
+        "frame": 327,
+        "start_ms": 10900,
+        "rgb_sha256": "39bc9a2393d0c6eb2cb164ad5e36c504ff8ace12cc35fc070e66a8f668c8f489"
+      },
+      {
+        "frame": 381,
+        "start_ms": 12700,
+        "rgb_sha256": "e3d2227f28ad5dbe8f6f0b8975e4b1d215cc37c3544014ee10550abc2217e7d4"
+      },
+      {
+        "frame": 436,
+        "start_ms": 14530,
+        "rgb_sha256": "ba72b31148dbe061f6ebc13915c1f93c6089a2e91f8df982ad399eaa08d5cd82"
+      },
+      {
+        "frame": 490,
+        "start_ms": 16330,
+        "rgb_sha256": "7e2bb651fc9600f471db0f271b841e9266488cf5a083911a6184df3f021bc61d"
+      },
+      {
+        "frame": 545,
+        "start_ms": 18170,
+        "rgb_sha256": "f751f104814d12d12ea6f1088358f73722415cd9909cd0fb1d66907190942310"
+      },
+      {
+        "frame": 599,
+        "start_ms": 19970,
+        "rgb_sha256": "5e7919dfeac638e9b8e4c7c702c3bd0e6efeea23fec3e16b8eac6e0e81dda23f"
+      }
+    ]
+  }
+]

@@ -1,0 +1,59 @@
+[
+  {
+    "scenario": "normal",
+    "frames": 360,
+    "seconds": 12.0,
+    "capture_global_ms": [
+      2400,
+      14366
+    ],
+    "phase_counts": {
+      "Base/Ready": 18,
+      "Base/Spin": 276,
+      "Base/Award": 66
+    },
+    "actions": 14,
+    "provenance_hashes_pass": true
+  },
+  {
+    "scenario": "duel",
+    "frames": 660,
+    "seconds": 22.0,
+    "capture_global_ms": [
+      2400,
+      24366
+    ],
+    "phase_counts": {
+      "Base/Ready": 3,
+      "Duel/Intro": 45,
+      "Duel/Ready": 76,
+      "Duel/Spin": 276,
+      "Duel/Award": 120,
+      "Duel/Duel": 140
+    },
+    "actions": 15,
+    "provenance_hashes_pass": true,
+    "feature_to_base_global_ms": 52266,
+    "returned_round_minor": 10280,
+    "first_VS_global_ms": 10333
+  },
+  {
+    "scenario": "train",
+    "frames": 600,
+    "seconds": 20.0,
+    "capture_global_ms": [
+      22500,
+      42466
+    ],
+    "phase_counts": {
+      "Train/Award": 248,
+      "Train/Ready": 76,
+      "Train/Spin": 276
+    },
+    "actions": 15,
+    "provenance_hashes_pass": true,
+    "feature_to_base_global_ms": 53033,
+    "returned_round_minor": 1900,
+    "first_sticky_global_ms": 25600
+  }
+]
