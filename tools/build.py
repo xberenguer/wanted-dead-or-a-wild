@@ -1,14 +1,129 @@
 #!/usr/bin/env python3
-"""Build the tested Rust firmware and convert its ELF into an ESP32-S3 image."""
+"""Build a versioned ESP32-S3 image. This command never flashes a device."""
+import argparse
+import csv
+import hashlib
+import json
+import os
 from pathlib import Path
-import os,subprocess,sys
-root=Path(__file__).resolve().parents[1]
-cargo=os.environ.get('CARGO',str(Path.home()/'.cargo/bin/cargo'))
-esptool=os.environ.get('ESPTOOL_PY','/Users/xyz/.platformio/packages/tool-esptoolpy/esptool.py')
-python=os.environ.get('ESP_PYTHON','/Users/xyz/Documents/Codex/2026-11-10/i-want/work/build-venv/bin/python')
-build=root.parents[1]/'work/firmware-build'
-env=dict(os.environ,CARGO_TARGET_DIR=str(build))
-subprocess.run([cargo,'build','--release','--offline'],cwd=root/'firmware',env=env,check=True)
-(root/'release').mkdir(exist_ok=True)
-subprocess.run([python,esptool,'--chip','esp32s3','elf2image','--flash_mode','dio','--flash_freq','80m','--flash_size','32MB','--elf-sha256-offset','0xb0','-o',str(root/'release/wanted-waveshare.bin'),str(build/'xtensa-esp32s3-none-elf/release/wanted-waveshare')],check=True)
-assert (root/'release/wanted-waveshare.bin').stat().st_size<0x110000
+import re
+import subprocess
+import tempfile
+import tomllib
+
+ROOT = Path(__file__).resolve().parents[1]
+SLOTS = {'ota1': (0xef0000, 0x110000), 'ota0': (0x200000, 0x570000)}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def package_version(root):
+    versions = [tomllib.loads((root / path).read_text())['package']['version']
+                for path in ['Cargo.toml', 'firmware/Cargo.toml']]
+    require(versions[0] == versions[1], 'Core and firmware versions differ')
+    require(re.fullmatch(r'\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?', versions[0]),
+            'Invalid package version for artifact filename')
+    return versions[0]
+
+
+def partition_number(value):
+    value = value.strip()
+    return int(value[:-1], 0) * {'K': 1024, 'M': 1024 * 1024}[value[-1]] if value[-1:] in ('K', 'M') else int(value, 0)
+
+
+def slot_geometry(root, slot):
+    expected = SLOTS[slot]
+    with (root / 'firmware/partitions.csv').open() as source:
+        rows = csv.reader(line for line in source if line.strip() and not line.lstrip().startswith('#'))
+        actual = [(partition_number(row[3]), partition_number(row[4])) for row in rows
+                  if row[1].strip() == 'app' and row[2].strip() == 'ota_' + slot[-1]]
+    require(actual == [expected], 'Selected app partition differs from pinned geometry')
+    return expected
+
+
+def fingerprints(root):
+    paths = [*root.glob('src/**/*.rs'), *root.glob('firmware/src/**/*.rs')]
+    for patch in ['hal-patch', 'storage-patch']:
+        base = root / 'firmware' / patch
+        paths += [path for path in base.rglob('*') if path.is_file()
+                  and (path.suffix in ('.rs', '.x', '.ld', '.toml') or path.name == 'Cargo.lock')]
+    paths += list(root.glob('assets/**/*.bin'))
+    paths += [root / path for path in ['Cargo.toml', 'Cargo.lock', 'firmware/Cargo.toml',
+                                      'firmware/Cargo.lock', 'firmware/.cargo/config.toml',
+                                      'firmware/rust-toolchain.toml', 'firmware/partitions.csv']]
+    return {path.relative_to(root).as_posix(): sha(path) for path in sorted(paths)}
+
+
+def promote(candidate, destination, limit, replace=False):
+    """Refuse failed/oversized output and preserve an existing differing artifact."""
+    require(not destination.is_symlink() and not destination.parent.is_symlink(), 'Artifact symlink')
+    require(destination.name != 'wanted-waveshare.bin', 'Generic recovery image is protected')
+    require(0 < candidate.stat().st_size <= limit, 'Image exceeds selected app slot')
+    if destination.exists():
+        require(replace or destination.read_bytes() == candidate.read_bytes(),
+                'Versioned image differs; bump the version or explicitly use --replace')
+    os.replace(candidate, destination)
+
+
+def build(root=ROOT, slot='ota1', replace=False):
+    root = Path(root).resolve()
+    version = package_version(root)
+    offset, limit = slot_geometry(root, slot)
+    output = root / 'release'
+    require(not output.is_symlink(), 'Release directory must not be a symlink')
+    output.mkdir(exist_ok=True)
+    destination = output / f'wanted-waveshare-v{version}.bin'
+    receipt = output / f'wanted-waveshare-v{version}.build.json'
+    require(not receipt.is_symlink(), 'Build receipt symlink')
+    cargo = os.environ.get('CARGO', str(Path.home() / '.cargo/bin/cargo'))
+    esptool = os.environ.get('ESPTOOL_PY', '/Users/xyz/.platformio/packages/tool-esptoolpy/esptool.py')
+    python = os.environ.get('ESP_PYTHON', '/Users/xyz/Documents/Codex/2026-11-10/i-want/work/build-venv/bin/python')
+    target = Path(os.environ.get('CARGO_TARGET_DIR', str(root.parents[1] / 'work/firmware-build'))).resolve()
+    env = dict(os.environ, CARGO_TARGET_DIR=str(target))
+    before = fingerprints(root)
+    compile_command = [cargo, 'build', '--release', '--offline', '--locked']
+    subprocess.run(compile_command, cwd=root / 'firmware', env=env, check=True)
+    elf = target / 'xtensa-esp32s3-none-elf/release/wanted-waveshare'
+    with tempfile.TemporaryDirectory(prefix='.wanted-image-', dir=output) as scratch:
+        temporary = Path(scratch) / destination.name
+        image_command = [python, esptool, '--chip', 'esp32s3', 'elf2image', '--flash_mode', 'dio',
+                         '--flash_freq', '80m', '--flash_size', '32MB', '--elf-sha256-offset', '0xb0',
+                         '-o', str(temporary), str(elf)]
+        subprocess.run(image_command, check=True)
+        require(fingerprints(root) == before, 'Build source changed during compilation')
+        elf_hash = sha(elf)
+        require(temporary.read_bytes()[0xb0:0xd0] == bytes.fromhex(elf_hash),
+                'Image descriptor does not contain the actual ELF hash')
+        record = {'version': version, 'status': 'Compiled only; not flashed or published',
+                  'filename': destination.name, 'app_slot': slot, 'app_offset': hex(offset),
+                  'maximum_app_bytes': limit, 'bytes': temporary.stat().st_size,
+                  'app_sha256': sha(temporary), 'elf_sha256': elf_hash, 'source_files': before,
+                  'build_command': compile_command, 'image_command': image_command,
+                  'rustc': subprocess.check_output(['rustc', '-Vv'], cwd=root / 'firmware', env=env, text=True)}
+        # Serialize first so a metadata error cannot replace a retained image.
+        staged_receipt = Path(scratch) / receipt.name
+        staged_receipt.write_text(json.dumps(record, indent=2) + '\n')
+        promote(temporary, destination, limit, replace)
+        os.replace(staged_receipt, receipt)
+    return record
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--app-slot', choices=SLOTS, default='ota1',
+                        help='Capacity check only; ota0 requires a separate guarded migration before use.')
+    parser.add_argument('--replace', action='store_true', help='Replace a differing versioned build, never the generic recovery image.')
+    args = parser.parse_args()
+    record = build(slot=args.app_slot, replace=args.replace)
+    print(json.dumps({key: value for key, value in record.items() if key != 'source_files'}))
+
+
+if __name__ == '__main__':
+    main()

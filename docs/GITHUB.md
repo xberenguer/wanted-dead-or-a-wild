@@ -44,7 +44,9 @@ It is **not yet a verified clean-clone build**. Current configuration uses:
 | Output | Workspace-relative external work directory | Explicit build-output argument |
 | Assets/layout | Committed converted packs and this device ABI | Versioned image/partition manifest and guarded installer |
 
-`ESP_PYTHON` and `ESPTOOL_PY` override conversion helpers. The build helper currently runs Cargo offline and assumes the 0x110000-byte app slot. HAL and storage patches are committed with upstream revisions/licenses. Firmware CI and a clean-machine proof remain work to do; host CI does not substitute for them.
+The output is `release/wanted-waveshare-v<version>.bin` with a matching `.build.json` receipt. The generic recovery image is never overwritten. Existing differing versioned images require `--replace`; keep installed/rollback copies before replacing a development candidate. The helper checks both package versions, source/patch/asset fingerprints before and after compilation, and the explicitly selected partition capacity before promoting output. `--app-slot ota0` permits the larger legacy partition's capacity for a **separate guarded migration**; it does not install, change the partition table or establish that the image is booted there. The default remains the current `ota1` 0x110000-byte slot.
+
+`ESP_PYTHON` and `ESPTOOL_PY` override conversion helpers; `CARGO_TARGET_DIR` overrides the SDK cache. Cargo runs offline with the lockfile. HAL and storage patches are committed with upstream revisions/licenses. Firmware CI and a clean-machine proof remain work to do; host CI does not substitute for them.
 
 ## Assets and reproduction
 

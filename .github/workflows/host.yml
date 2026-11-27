@@ -34,7 +34,9 @@ jobs:
       - name: Test engine, assets, animation, audio, and rendering
         run: cargo +stable test --locked --all-targets
       - name: Verify safe build-cache cleanup
-        run: python3 tools/test_cleanup_builds.py
+        run: |
+          python3 tools/test_cleanup_builds.py
+          python3 tools/test_build.py
       - name: Check current release and capture evidence
         run: |
           python3 tools/test_check_current_release.py
