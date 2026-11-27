@@ -252,6 +252,21 @@ impl DeviceEffects<'_, '_> {
         pixels: &mut [u16; PIXELS],
         stage: &mut StickyStage<'_>,
     ) -> bool {
+        self.draw_sticky_staged_clipped(frame, column, row, opacity, pixels, stage, fx::GRID)
+    }
+    /// Source Train sticky tiles have no installed grid stencil. The caller
+    /// supplies the appropriate target bounds and restores/transfers their
+    /// complete extent; the legacy wrapper retains its explicit GRID contract.
+    pub fn draw_sticky_staged_clipped(
+        &mut self,
+        frame: usize,
+        column: u8,
+        row: u8,
+        opacity: u8,
+        pixels: &mut [u16; PIXELS],
+        stage: &mut StickyStage<'_>,
+        clip: fx::Rect,
+    ) -> bool {
         let Some(origin) = fx::sticky_origin(column, row) else {
             return self.failed();
         };
@@ -273,7 +288,7 @@ impl DeviceEffects<'_, '_> {
         }
         if stage
             .cache
-            .draw(pixels, W, W, origin, fx::GRID, opacity)
+            .draw(pixels, W, W, origin, clip, opacity)
             .is_ok()
         {
             self.sticky_draws = self.sticky_draws.saturating_add(1);

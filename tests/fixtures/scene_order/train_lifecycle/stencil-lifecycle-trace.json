@@ -1,0 +1,1250 @@
+{
+  "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "scope": "literal Train keep=false showStickies, SymbolObject stencil setter, Ja stencil copier, renderer startReveal, LegacySpin start/end per-visible-symbol callbacks and model.setGrid; actual callback recipients with controlled active non-overlay tile pointer/null margins/queued-after flush; NOT a full normal spin, RNG, phase timing, real tile animation or GPU raster replay",
+  "counts": {
+    "all": 25,
+    "legacy": 19,
+    "legacy_sticky_mentions": 10
+  },
+  "events": [
+    {
+      "event": "set_stenciled",
+      "asset": 1,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 2,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 3,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 4,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 5,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 6,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 7,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 8,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 9,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 10,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 11,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 12,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 13,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 14,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 15,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 16,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 17,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 18,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 19,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 20,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 21,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 22,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 23,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 24,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 25,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 26,
+      "value": false
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 27,
+      "value": false
+    },
+    {
+      "event": "state",
+      "phase": "new-sticky-pending-static",
+      "sticky": 27,
+      "uid": 106,
+      "sticky_stencil": null,
+      "sticky_stenciled": false,
+      "active_mesh_same_base": true,
+      "visible_backing": true,
+      "visible_equal_count": 0
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 27,
+      "value": true
+    },
+    {
+      "event": "state",
+      "phase": "new-sticky-ready-loop",
+      "sticky": 27,
+      "uid": 106,
+      "sticky_stencil": null,
+      "sticky_stenciled": false,
+      "active_mesh_same_base": true,
+      "visible_backing": true,
+      "visible_equal_count": 0
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 23,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 23,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 10,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 10,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 12,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 12,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 13,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 13,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 22,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 22,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 25,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 25,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 17,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 17,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 8,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 8,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 18,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 18,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 15,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 15,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 5,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 5,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 19,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 19,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 7,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 7,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 6,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 6,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 24,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 24,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 21,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 21,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 2,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 2,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 1,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 1,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 9,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 9,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 20,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 20,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 14,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 14,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 11,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 11,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 16,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 16,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 3,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 3,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 26,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 26,
+      "value": true
+    },
+    {
+      "event": "state",
+      "phase": "spin1-visible-start-callback",
+      "sticky": 27,
+      "uid": 106,
+      "sticky_stencil": null,
+      "sticky_stenciled": false,
+      "active_mesh_same_base": true,
+      "visible_backing": true,
+      "visible_equal_count": 25
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 23,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 23,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 25,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 25,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 5,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 5,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 21,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 21,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 14,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 14,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 10,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 10,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 17,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 17,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 19,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 19,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 2,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 2,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 11,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 11,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 12,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 12,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 8,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 8,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 7,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 7,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 1,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 1,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 16,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 16,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 13,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 13,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 18,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 18,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 6,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 6,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 9,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 9,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 3,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 3,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 22,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 22,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 15,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 15,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 24,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 24,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 20,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 20,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 26,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 26,
+      "value": false
+    },
+    {
+      "event": "state",
+      "phase": "spin1-end-visible-callbacks",
+      "sticky": 27,
+      "uid": 106,
+      "sticky_stencil": null,
+      "sticky_stenciled": false,
+      "active_mesh_same_base": true,
+      "visible_backing": true,
+      "visible_equal_count": 0
+    },
+    {
+      "event": "state",
+      "phase": "spin1-landed-setGrid-ready",
+      "sticky": 27,
+      "uid": 106,
+      "sticky_stencil": null,
+      "sticky_stenciled": false,
+      "active_mesh_same_base": true,
+      "visible_backing": true,
+      "visible_equal_count": 0
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 23,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 23,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 10,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 10,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 12,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 12,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 13,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 13,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 22,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 22,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 25,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 25,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 17,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 17,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 8,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 8,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 18,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 18,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 15,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 15,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 5,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 5,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 19,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 19,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 7,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 7,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 6,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 6,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 24,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 24,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 21,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 21,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 2,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 2,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 1,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 1,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 9,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 9,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 20,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 20,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 14,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 14,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 11,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 11,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 16,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 16,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 3,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 3,
+      "value": true
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 26,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 26,
+      "value": true
+    },
+    {
+      "event": "state",
+      "phase": "spin2-visible-start-callback",
+      "sticky": 27,
+      "uid": 106,
+      "sticky_stencil": null,
+      "sticky_stenciled": false,
+      "active_mesh_same_base": true,
+      "visible_backing": true,
+      "visible_equal_count": 25
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 23,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 23,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 25,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 25,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 5,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 5,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 21,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 21,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 14,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 14,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 10,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 10,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 17,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 17,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 19,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 19,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 2,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 2,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 11,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 11,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 12,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 12,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 8,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 8,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 7,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 7,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 1,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 1,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 16,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 16,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 13,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 13,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 18,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 18,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 6,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 6,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 9,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 9,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 3,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 3,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 22,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 22,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 15,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 15,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 24,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 24,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 20,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 20,
+      "value": false
+    },
+    {
+      "event": "stencilActiveAnimations",
+      "asset": 26,
+      "value": true
+    },
+    {
+      "event": "set_stenciled",
+      "asset": 26,
+      "value": false
+    },
+    {
+      "event": "state",
+      "phase": "spin2-end-visible-callbacks",
+      "sticky": 27,
+      "uid": 106,
+      "sticky_stencil": null,
+      "sticky_stenciled": false,
+      "active_mesh_same_base": true,
+      "visible_backing": true,
+      "visible_equal_count": 0
+    },
+    {
+      "event": "state",
+      "phase": "spin2-landed-setGrid-ready",
+      "sticky": 27,
+      "uid": 106,
+      "sticky_stencil": null,
+      "sticky_stenciled": false,
+      "active_mesh_same_base": true,
+      "visible_backing": true,
+      "visible_equal_count": 0
+    },
+    {
+      "event": "state",
+      "phase": "later-new-sticky-ready-old-loop-retained",
+      "sticky": 27,
+      "uid": 106,
+      "sticky_stencil": null,
+      "sticky_stenciled": false,
+      "active_mesh_same_base": true,
+      "visible_backing": true,
+      "visible_equal_count": 0
+    }
+  ]
+}

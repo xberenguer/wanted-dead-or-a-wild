@@ -1,0 +1,9 @@
+{
+  "installed": true,
+  "readback_verified": true,
+  "restored_previous": false,
+  "journal_written": false,
+  "new_sha256": "c4e1f0939ec5ea9c30d5a793c38153eb0141c44e8fe867711572cc08d484ad4f",
+  "previous_sha256": "d2547a9f5935f16c8bf1def7329bda9c21f7e67154b37fae38591d696f0b3165",
+  "journal_backup_sha256": "85927c428aaeb5db78127c9f7dd7bc7a5bda520cee9d552da4698bbd4e5da33d"
+}

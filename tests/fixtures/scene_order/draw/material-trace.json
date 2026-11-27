@@ -1,0 +1,130 @@
+{
+  "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "profiles": [
+    {
+      "name": "winline",
+      "depthTest": "LessEqual",
+      "depthWrite": true,
+      "culling": "Back",
+      "blendSrc": "SrcAlpha",
+      "blendDst": "OneMinusSrcAlpha",
+      "blendAlphaSrc": "One",
+      "blendAlphaDst": "OneMinusSrcAlpha",
+      "passName": "alpha",
+      "passLayerDefault": 0,
+      "castShadows": false,
+      "receiveShadows": false,
+      "stencil": null,
+      "scope": "literal actual resource creator → Yu defaults → Tile ctor → TileMaterial.create → actual Material refresh/blend; controlled material storage and mesh stop leaf"
+    },
+    {
+      "name": "static-or-sticky-original",
+      "depthTest": "Always",
+      "depthWrite": true,
+      "culling": "Back",
+      "blendSrc": "SrcAlpha",
+      "blendDst": "OneMinusSrcAlpha",
+      "blendAlphaSrc": "One",
+      "blendAlphaDst": "OneMinusSrcAlpha",
+      "passName": "alpha",
+      "passLayerDefault": 0,
+      "castShadows": false,
+      "receiveShadows": false,
+      "stencil": null,
+      "scope": "literal actual resource creator → Yu defaults → Tile ctor → TileMaterial.create → actual Material refresh/blend; controlled material storage and mesh stop leaf"
+    },
+    {
+      "name": "cabinet",
+      "depthTest": "Always",
+      "depthWrite": true,
+      "culling": "Back",
+      "blendSrc": "SrcAlpha",
+      "blendDst": "OneMinusSrcAlpha",
+      "blendAlphaSrc": "One",
+      "blendAlphaDst": "OneMinusSrcAlpha",
+      "passName": "alpha",
+      "passLayerDefault": 0,
+      "castShadows": false,
+      "receiveShadows": false,
+      "stencil": null,
+      "scope": "literal actual resource creator → Yu defaults → Tile ctor → TileMaterial.create → actual Material refresh/blend; controlled material storage and mesh stop leaf"
+    }
+  ],
+  "animation_profiles": [
+    {
+      "name": "LOW_1",
+      "fps": 35,
+      "loop": false,
+      "overlay": false,
+      "keepStencil": false,
+      "depthTest": "Always",
+      "scope": "literal cc/getAnimations declarations; controlled metadata/resource leaves"
+    },
+    {
+      "name": "WILD",
+      "fps": 35,
+      "loop": false,
+      "overlay": false,
+      "keepStencil": false,
+      "depthTest": "Always",
+      "scope": "literal cc/getAnimations declarations; controlled metadata/resource leaves"
+    },
+    {
+      "name": "WILD_STICKY",
+      "fps": 30,
+      "loop": true,
+      "overlay": false,
+      "keepStencil": false,
+      "depthTest": "Always",
+      "scope": "literal cc/getAnimations declarations; controlled metadata/resource leaves"
+    }
+  ],
+  "animation_stencil_copy": [
+    {
+      "base": null,
+      "defaultCopyResult": null
+    },
+    {
+      "base": {
+        "label": "controlled-existing-equal-stencil"
+      },
+      "defaultCopyResult": {
+        "label": "controlled-existing-equal-stencil"
+      }
+    }
+  ],
+  "gl_null_stencil_disables_test": {
+    "calls": [
+      [
+        "disable",
+        2960
+      ],
+      [
+        "bits",
+        0,
+        0
+      ],
+      [
+        "enable",
+        2960
+      ],
+      [
+        "bits",
+        2,
+        1
+      ]
+    ],
+    "scope": "literal GlDriver.selectMaterial with GL-call logger; no raster/shader capture"
+  },
+  "symbol_stencil": {
+    "wanted_keepSymbolsStenciled_default": false,
+    "enabled_compare": [
+      "Equal",
+      1,
+      1,
+      0
+    ],
+    "set_stenciled_false_removes_pass_stencil": true
+  },
+  "scope": "source material constructor/default/control-flow proof; no GPU shader compilation, stencil raster, depth precision or pixel blending capture"
+}

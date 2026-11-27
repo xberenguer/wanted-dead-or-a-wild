@@ -1,0 +1,7 @@
+{
+  "regular_image_sha256": "c4e1f0939ec5ea9c30d5a793c38153eb0141c44e8fe867711572cc08d484ad4f",
+  "full_app_readback": "work/sticky-profile/restore-regular/result.json",
+  "passed": true,
+  "status": "WANTED ms=2136 frames=1 mode=Base phase=Ready credits=24242100 bet=200 win=120000 remaining=0 wilds=0 mult=1 audio_samples=2560 underruns=0 codec=true volume=1 sound=true music=true screen=Game selected=0 auto=0 render_us=42284 push_us=0 motion_frames=0 motion_avg_us=0 motion_worst_us=0 panel_frames=0 panel_motion_count=0 panel_motion_avg_us=0 panel_motion_worst_us=0 vs_count=0 vs_completed=0 vs_source_us=0 vs_rate=1 vs_frames=1 vs_errors=0 store_writes=0 vs_panel_count=0 vs_panel_avg_us=0 vs_panel_worst_us=0 turbo=false vs_body_us=0 vs_numeric_us=0 vs_select_us=0 vs_numeric_pixels=0 fx_errors=0 fx_decodes=0 fx_draws=0 fx_rows=0 fx_mask=0 fx_frame=65535 fx_clock_errors=0 effect_dt_us=75230 qa_sticky_hold=false pipeline=dual-core Rust\n",
+  "profile_instrumentation_status_absent": true
+}

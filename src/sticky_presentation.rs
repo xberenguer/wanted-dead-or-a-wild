@@ -181,8 +181,9 @@ impl StickyClocks {
         }
         self.cells[row * 5 + column].as_ref()?.frame()
     }
-    /// Preserve row-major scene order. Grouping cells by frame to improve cache
-    /// hits would change overlapping transparent glow pixels.
+    /// Current row-major CPU composition order. The source creation order is
+    /// established, but its final camera/depth-sorted draw order is under audit.
+    /// Grouping by frame would independently change overlapping glow pixels.
     pub fn draws(&self) -> impl Iterator<Item = StickyDraw> + '_ {
         self.cells.iter().enumerate().filter_map(|(i, c)| {
             Some(StickyDraw {

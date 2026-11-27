@@ -1,0 +1,57 @@
+
+running 7 tests
+test tests::empty_or_outside_rectangles_do_not_produce_windows ... ok
+test tests::native_color_channels_survive_the_contiguous_source_transpose ... ok
+test tests::rgb565_is_converted_exactly_once ... ok
+test tests::rotation_is_bijective_and_matches_seeder ... ok
+test tests::partial_reel_tiles_preserve_the_native_color_sequence ... ok
+test tests::tiled_transfer_matches_every_reference_pixel_in_both_orientations ... ok
+test tests::partial_native_rectangles_touch_exactly_the_requested_logical_pixels ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 7 tests
+test snapshot_tests::guards_are_single_producer_not_send_or_sync ... ok
+test tests::completion_cadence_excludes_scene_and_idle_transitions_without_hiding_motion_stalls ... ok
+test snapshot_tests::held_full_snapshot_survives_512_concurrent_other_buffer_frames ... ok
+test snapshot_tests::ready_reading_free_and_worker_guard_drop_orders_preserve_ownership ... ok
+test snapshot_tests::source_crc_matches_independent_bitwise_all_values_while_other_slot_mutates ... ok
+test snapshot_tests::snapshot_cas_races_worker_completion_1024_times_without_losing_pin ... ok
+test tests::producer_and_reader_never_own_the_same_framebuffer ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.29s
+
+
+running 12 tests
+test tests::chord_latch_survives_repressing_one_button ... ok
+test tests::exactly_two_seconds_does_not_reset ... ok
+test tests::hold_fires_at_700ms_once_and_suppresses_release_tap ... ok
+test tests::hold_and_reset_timers_work_across_clock_wrap ... ok
+test tests::hold_during_release_debounce_retains_previous_firmware_timing ... ok
+test tests::joining_a_pending_single_press_consumes_both_buttons ... ok
+test tests::long_chord_suppresses_holds_until_both_buttons_are_up ... ok
+test tests::more_than_two_seconds_resets_only_when_either_button_releases ... ok
+test tests::raw_chord_shorter_than_debounce_still_consumes_release_bounces ... ok
+test tests::short_bounces_do_not_become_a_tap ... ok
+test tests::short_chord_consumes_both_taps_and_rearms_after_release ... ok
+test tests::tap_waits_for_both_debounce_edges_and_fires_once ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test tests::excludes_initial_partial_pulse_and_two_complete_warmup_cycles ... ok
+test tests::retains_partial_result_and_measures_only_complete_periods ... ok
+test tests::stuck_high_and_low_both_return_at_the_finite_deadline ... ok
+test tests::zero_width_noise_is_rejected_instead_of_becoming_a_refresh_sample ... ok
+test tests::live_capture_stops_after_exactly_32_complete_samples_without_assuming_60_hz ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test tests::exact_metadata_and_framing_fit_even_at_integer_limits ... ok
+test tests::failed_append_does_not_expose_partial_or_stale_bytes ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

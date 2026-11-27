@@ -1,0 +1,49 @@
+{
+  "client_url": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "scope": "LiteralPc grouping and original grid iteration; Int64 parse/format interface modeled with BigInt, signed32 carry arithmetic remains literalPc",
+  "snippets": [
+    {
+      "name": "Pc",
+      "offset": 1151774,
+      "sha256": "a41c3bb2745e1d7fd595ecae482882172cee045361d577baa18538b6ac40c0af",
+      "source": "function Pc(e,t,n){var i=Object.create(null);if(1==e.length)return e;for(var s=0;s<e.length;){var a=e[s++].data,r=null!=a.winMultipliers?sr.reduce(a.winMultipliers,function(e,t){return t+(\"\"!=e?\"_\"+e:\"\")},\"\"):\"0\",r=a.symbol+\"_\"+r;if(Object.prototype.hasOwnProperty.call(i,r)){for(var l=i[r],o=l.mask.split(\"\"),h=new Array(o.length),u=0,c=o.length;u<c;){var _=u++;h[_]=\"1\"==o[_]}for(var d=new el(t,n,h),p=a.mask.split(\"\"),m=new Array(p.length),f=0,g=p.length;f<g;){var x=f++;m[x]=\"1\"==p[x]}var A=[\"\"],d=(d.mapToGrid((n=>function(e,t){return!(null==e||!e)||null!=(e=(e=n[0]).mData[t.y*e.mW+t.x])&&e})([new el(t,n,m)])).forEach((i=>function(e,t,n){return i[0]+=e?\"1\":\"0\",e})(A)),l.mask=A[0],Rg.parseString(l.winAmount)),A=Rg.parseString(a.winAmount),w=d.high+A.high|0,y=d.low+A.low|0,b=(Eg.ucompare(y,d.low)<0&&(++w,w|=0),new Fg(w,y));A=null==b?\"null\":(w=d.high+A.high|0,Eg.ucompare(y=d.low+A.low|0,d.low)<0&&(++w,w|=0),b=new Fg(w,y),Dg.toString(b)),l.winAmount=A,null!=l.baseWinAmount&&(d=Rg.parseString(l.baseWinAmount),w=Rg.parseString(a.baseWinAmount),y=d.high+w.high|0,b=d.low+w.low|0,Eg.ucompare(b,d.low)<0&&(++y,y|=0),w=null==(A=new Fg(y,b))?\"null\":(y=d.high+w.high|0,Eg.ucompare(b=d.low+w.low|0,d.low)<0&&(++y,y|=0),A=new Fg(y,b),Dg.toString(A)),l.baseWinAmount=w),l.count=tr.string(0|Math.min(tr.parseInt(l.count),tr.parseInt(a.count)))}else i[r]=a}for(var s=[],v=Object.keys(i),C=v.length,k=0;k<C;)s.push({at:\"gridwin\",data:i[v[k++]]});return s}"
+    },
+    {
+      "name": "h",
+      "offset": 497,
+      "sha256": "47ad9a2591bf4fefb78510b894eea5382612c11926694fe6840496ab2490bf04",
+      "source": "function h(e,t,n){if(this.mIterator=null,this.reuseIterator=!1,null!=n){this.mW=e,this.mH=t;for(var i=this.mData=new Array(this.mW*this.mH),s=0,a=this.mW*this.mH;s<a;){var r=s++;i[r]=n[r]}}else this.mW=e,this.mH=t,this.mData=new Array(this.mW*this.mH)}"
+    },
+    {
+      "name": "On",
+      "offset": 763,
+      "sha256": "89642960133f32c15d9a1b7e7ac649b7a927335d59ec4a50690f01727cc84fa0",
+      "source": "function On(e,t){null==t&&(t=0),this.x=e=null==e?0:e,this.y=t}"
+    },
+    {
+      "name": "el",
+      "offset": 245691,
+      "sha256": "6ab83204bf4620fc007cdba7e5028a6694b529777c15337e43b94b8ff6aef7fe",
+      "source": "function el(e,t,n,i){this._hasData=!1;var s=e*t,a=null!=n;if(null==n){for(var r=[],l=0;l<s;)++l,r.push(null);n=r}for(h.call(this,e,t,n),r=[],l=0;l<e;)++l,r.push(0);this.columnIndexes=r,null!=i?(this._hasData=!0,this._dataGrid=i):this._dataGrid=a?n:null}"
+    },
+    {
+      "name": "forEach",
+      "offset": 21399,
+      "sha256": "f6b0fb31acac2780442e8aa6c6f2220dbd0cc2d6cd2a64b1bb475bbaf4bf313a",
+      "source": "forEach:function(e){for(var t=this.mData,n=this.mW,i=0,s=this.mW*this.mH;i<s;){var a=i++;t[a]=e(t[a],a%n,a/n|0)}return this}"
+    },
+    {
+      "name": "mapToGrid",
+      "offset": 1063996,
+      "sha256": "cd92e2c48057f8492d1b8683078a8a0d4993397473ac82b74cd416568c3ac582",
+      "source": "mapToGrid:function(e,t){for(var n=[],i=0,s=this.mW*this.mH;i<s;)n.push(i++);for(var t=null==t?null:this.filterDuplicates(n,t),a=null!=t?t:n,r=new el(this.mW,this.mH),n=0;n<a.length;){var l=a[n];++n,r.mData[l]=e(this.mData[l],new On(l%this.mW,l/this.mW|0))}return r}"
+    }
+  ],
+  "call_sites": [
+    1180039,
+    1204638,
+    1222983,
+    1280971
+  ]
+}

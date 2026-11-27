@@ -372,7 +372,6 @@ pub fn vs_cadence() -> (u32, u32, u32) {
 #[cfg(not(test))]
 pub fn run(mut panel: crate::panel::Panel) -> ! {
     use esp_hal::{delay::Delay, time::Instant};
-    use wanted_round::render::{DEAD_COUNTER_RECT, REEL_HEIGHT, REEL_WIDTH, REEL_X, REEL_Y};
     let mut cadence = CompletionCadence::default();
     let mut vs_cadence = CompletionCadence::default();
     loop {
@@ -382,38 +381,9 @@ pub fn run(mut panel: crate::panel::Panel) -> ! {
             let pixels = frame.pixels();
             match frame.job.update {
                 Update::Full => panel.present(pixels, false, || {}),
-                Update::Reels | Update::ReelsVs => panel.present_logical_rect(
-                    pixels,
-                    false,
-                    REEL_X as usize,
-                    REEL_Y as usize,
-                    REEL_WIDTH as usize,
-                    REEL_HEIGHT as usize,
-                    || {},
-                ),
+                Update::Reels | Update::ReelsVs => panel.present_effects(pixels, false, || {}),
                 Update::Game { bonus_header } => {
-                    panel.present_logical_rect(
-                        pixels,
-                        false,
-                        REEL_X as usize,
-                        REEL_Y as usize,
-                        REEL_WIDTH as usize,
-                        REEL_HEIGHT as usize,
-                        || {},
-                    );
-                    panel.present_logical_rect(pixels, false, 108, 398, 252, 68, || {});
-                    if bonus_header {
-                        let (x, y, w, h) = DEAD_COUNTER_RECT;
-                        panel.present_logical_rect(
-                            pixels,
-                            false,
-                            x as usize,
-                            y as usize,
-                            w as usize,
-                            h as usize,
-                            || {},
-                        );
-                    }
+                    panel.present_game(pixels, false, bonus_header, || {})
                 }
             }
             LAST_PUSH_US.store(start.elapsed().as_micros() as u32, Ordering::Relaxed);

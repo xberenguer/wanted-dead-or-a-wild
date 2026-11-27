@@ -7,6 +7,80 @@ pub const PIXELS: usize = W * W;
 pub const TILE_WIDTH: usize = 64;
 pub const TILE_HEIGHT: usize = 56;
 pub const MAX_TILE_BYTES: usize = TILE_WIDTH * TILE_HEIGHT * 2;
+/// Logical update bounds, right/bottom exclusive. These transport regions
+/// do not change the moving-strip GRID stencil or GRID underlay cache.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct LogicalRect {
+    pub x: usize,
+    pub y: usize,
+    pub width: usize,
+    pub height: usize,
+}
+impl LogicalRect {
+    pub const fn right(self) -> usize {
+        self.x + self.width
+    }
+    pub const fn bottom(self) -> usize {
+        self.y + self.height
+    }
+    pub const fn bytes(self) -> usize {
+        self.width * self.height * 2
+    }
+    pub const fn contains(self, x: usize, y: usize) -> bool {
+        x >= self.x && x < self.right() && y >= self.y && y < self.bottom()
+    }
+}
+/// All 25 complete 96px canvases: grid(80,103), pitch(61,55), WINoffset(-17,-21).
+/// Static 64px canvases are contained. Native(false)=(68,63,316,340),214880B.
+/// GRAM includes rectangular padding outside the round glass; do not crop
+/// away any source pixel inside the display square or outside-grid glow erase.
+pub const EFFECTS: LogicalRect = LogicalRect {
+    x: 63,
+    y: 82,
+    width: 340,
+    height: 316,
+};
+/// One extra column on each side aligns native Y for the existing 2x2 word
+/// packer in both orientations. 632 extra pixels / 1264B (+0.588% vs EFFECTS).
+/// Restore this SAME padded rectangle in the renderer before reusing a frame.
+pub const EFFECTS_TRANSFER: LogicalRect = LogicalRect {
+    x: 62,
+    y: 82,
+    width: 342,
+    height: 316,
+};
+pub const GAME_HUD: LogicalRect = LogicalRect {
+    x: 108,
+    y: 398,
+    width: 252,
+    height: 68,
+};
+pub const BONUS_HEADER: LogicalRect = LogicalRect {
+    x: 88,
+    y: 70,
+    width: 310,
+    height: 33,
+};
+/// The header y82..103 is covered by EFFECTS; only its uncovered cap remains.
+pub const BONUS_HEADER_CAP: LogicalRect = LogicalRect {
+    x: 88,
+    y: 70,
+    width: 310,
+    height: 12,
+};
+/// Padded disjoint union: 250416B, or 257856B with header (fullscreen 434312B).
+pub const fn game_regions(bonus_header: bool) -> [Option<LogicalRect>; 3] {
+    [
+        Some(EFFECTS_TRANSFER),
+        Some(GAME_HUD),
+        if bonus_header {
+            Some(BONUS_HEADER_CAP)
+        } else {
+            None
+        },
+    ]
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct NativeRect {
     pub x: usize,

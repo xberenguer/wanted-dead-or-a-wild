@@ -1,6 +1,6 @@
 //! CO5300 QSPI driver. Native panel orientation, software CW90, RGB565 big-endian.
 use crate::pack_strip::pack_strip;
-use crate::round_panel_layout::{PIXELS, W, native_rect};
+use crate::round_panel_layout::{EFFECTS_TRANSFER, PIXELS, W, game_regions, native_rect};
 use esp_hal::{
     Blocking,
     delay::Delay,
@@ -88,6 +88,39 @@ impl Panel {
     }
     pub fn present(&mut self, fb: &[u16; PIXELS], flipped: bool, poll: impl FnMut()) {
         self.present_logical_rect(fb, flipped, 0, 0, W, W, poll);
+    }
+
+    /// Transfer complete 96px ordinary/sticky canvases including GRID padding.
+    pub fn present_effects(&mut self, fb: &[u16; PIXELS], flipped: bool, poll: impl FnMut()) {
+        self.present_logical_rect(
+            fb,
+            flipped,
+            EFFECTS_TRANSFER.x,
+            EFFECTS_TRANSFER.y,
+            EFFECTS_TRANSFER.width,
+            EFFECTS_TRANSFER.height,
+            poll,
+        );
+    }
+    /// Effect canvases+HUD+optional uncovered bonus cap, using disjoint windows.
+    pub fn present_game(
+        &mut self,
+        fb: &[u16; PIXELS],
+        flipped: bool,
+        bonus_header: bool,
+        mut poll: impl FnMut(),
+    ) {
+        for rect in game_regions(bonus_header).into_iter().flatten() {
+            self.present_logical_rect(
+                fb,
+                flipped,
+                rect.x,
+                rect.y,
+                rect.width,
+                rect.height,
+                &mut poll,
+            );
+        }
     }
 
     /// Transfer only a clipped rectangle in the logical buttons-up framebuffer.

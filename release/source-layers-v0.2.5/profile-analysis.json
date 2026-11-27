@@ -1,0 +1,94 @@
+{
+  "scope": "Native core0 CCOUNT elapsed times incl stalls/IRQ. Muted8.16s synthetic private-App suite; original clocks, draw order, held model/save unchanged. Not regular audible QA or panel/optical FPS.",
+  "cases": [
+    {
+      "case": "one_sync",
+      "measured_frames": 58,
+      "core0_ms_per_frame": {
+        "total": 24.3612,
+        "bg": 12.9886,
+        "static": 6.87,
+        "rolling": 0.0013,
+        "fx": 4.2898,
+        "flash": 0.4817,
+        "decode_inclusive": 1.5402,
+        "populate": 1.056,
+        "stage_copy": 0.2384,
+        "blend": 1.4095
+      },
+      "decode_misses_per_frame": 0.5862068965517241,
+      "ordered_runs_per_frame": 1.0,
+      "cpu_budget_fps_upper_bound_excludes_other_loop_and_panel": 41.049
+    },
+    {
+      "case": "25_sync",
+      "measured_frames": 24,
+      "core0_ms_per_frame": {
+        "total": 58.7486,
+        "bg": 12.4877,
+        "static": 6.9001,
+        "rolling": 0.0037,
+        "fx": 39.0859,
+        "flash": 0.818,
+        "decode_inclusive": 2.5767,
+        "populate": 1.7406,
+        "stage_copy": 0.0685,
+        "blend": 34.5791
+      },
+      "decode_misses_per_frame": 0.9583333333333334,
+      "ordered_runs_per_frame": 1.0,
+      "cpu_budget_fps_upper_bound_excludes_other_loop_and_panel": 17.022
+    },
+    {
+      "case": "25_stagger",
+      "measured_frames": 10,
+      "core0_ms_per_frame": {
+        "total": 136.4528,
+        "bg": 11.5234,
+        "static": 6.9002,
+        "rolling": 0.0037,
+        "fx": 117.7624,
+        "flash": 13.2157,
+        "decode_inclusive": 46.5733,
+        "populate": 35.1262,
+        "stage_copy": 1.0507,
+        "blend": 34.8625
+      },
+      "decode_misses_per_frame": 20.1,
+      "ordered_runs_per_frame": 20.3,
+      "cpu_budget_fps_upper_bound_excludes_other_loop_and_panel": 7.329
+    },
+    {
+      "case": "25_stagger_rolling",
+      "measured_frames": 10,
+      "core0_ms_per_frame": {
+        "total": 136.3907,
+        "bg": 11.5204,
+        "static": 0.0491,
+        "rolling": 6.8573,
+        "fx": 117.7021,
+        "flash": 13.212,
+        "decode_inclusive": 46.5468,
+        "populate": 35.1163,
+        "stage_copy": 1.0515,
+        "blend": 34.8365
+      },
+      "decode_misses_per_frame": 20.1,
+      "ordered_runs_per_frame": 20.3,
+      "cpu_budget_fps_upper_bound_excludes_other_loop_and_panel": 7.332
+    }
+  ],
+  "calibration": {
+    "tag": "sticky-profile-v1",
+    "amp_muted": "true",
+    "core": "0",
+    "cycles_per_us": "240",
+    "read_pair_min": "1",
+    "read_pair_max": "23",
+    "read_pair_sum": "153",
+    "save": "disabled"
+  },
+  "checks": "work/sticky-profile/device/checks.json",
+  "audio_underrun_delta": 2,
+  "decision": "Sync25 bottlenecks include34.58ms blend,12.49ms background and6.90ms static backing. Staggered clocks repeatedly decode/populate, adding about81.70ms. No new kernel is enabled; normal scalar c4 restored with full readback."
+}

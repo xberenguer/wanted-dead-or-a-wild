@@ -1,0 +1,3736 @@
+{
+  "source": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
+  "sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "scope": "literal pool/init/setGrid/activeMap/remove/rr.reset/Ja.cancel/update/he; controlled 1x1 configs and geometry/material/attachment/clip-dispatch leaf spies; controlled one-cell sticky membership with no presentation actors and SpinProps distinct backing/remove branches; not a full normal spin or genuine sticky animation playback",
+  "trace": [
+    {
+      "stage": "init",
+      "event": "factory",
+      "asset": 1,
+      "symbol": 1
+    },
+    {
+      "stage": "init",
+      "event": "factory",
+      "asset": 2,
+      "symbol": 1
+    },
+    {
+      "stage": "init",
+      "event": "factory",
+      "asset": 3,
+      "symbol": 1
+    },
+    {
+      "stage": "init",
+      "event": "factory",
+      "asset": 4,
+      "symbol": 1
+    },
+    {
+      "stage": "init",
+      "event": "factory",
+      "asset": 5,
+      "symbol": 1
+    },
+    {
+      "stage": "init",
+      "event": "factory",
+      "asset": 6,
+      "symbol": 2
+    },
+    {
+      "stage": "init",
+      "event": "factory",
+      "asset": 7,
+      "symbol": 2
+    },
+    {
+      "stage": "init",
+      "event": "factory",
+      "asset": 8,
+      "symbol": 2
+    },
+    {
+      "stage": "init",
+      "event": "factory",
+      "asset": 9,
+      "symbol": 2
+    },
+    {
+      "stage": "init",
+      "event": "factory",
+      "asset": 10,
+      "symbol": 2
+    },
+    {
+      "stage": "init",
+      "event": "factory",
+      "asset": 11,
+      "symbol": 3
+    },
+    {
+      "stage": "init",
+      "event": "factory",
+      "asset": 12,
+      "symbol": 3
+    },
+    {
+      "stage": "init",
+      "event": "factory",
+      "asset": 13,
+      "symbol": 3
+    },
+    {
+      "stage": "init",
+      "event": "factory",
+      "asset": 14,
+      "symbol": 3
+    },
+    {
+      "stage": "init",
+      "event": "factory",
+      "asset": 15,
+      "symbol": 3
+    },
+    {
+      "stage": "fresh25",
+      "event": "factory",
+      "asset": 16,
+      "symbol": 1
+    },
+    {
+      "stage": "fresh25",
+      "event": "factory",
+      "asset": 17,
+      "symbol": 2
+    },
+    {
+      "stage": "fresh25",
+      "event": "factory",
+      "asset": 18,
+      "symbol": 3
+    },
+    {
+      "stage": "fresh25",
+      "event": "factory",
+      "asset": 19,
+      "symbol": 1
+    },
+    {
+      "stage": "fresh25",
+      "event": "factory",
+      "asset": 20,
+      "symbol": 2
+    },
+    {
+      "stage": "fresh25",
+      "event": "factory",
+      "asset": 21,
+      "symbol": 3
+    },
+    {
+      "stage": "fresh25",
+      "event": "factory",
+      "asset": 22,
+      "symbol": 1
+    },
+    {
+      "stage": "fresh25",
+      "event": "factory",
+      "asset": 23,
+      "symbol": 2
+    },
+    {
+      "stage": "fresh25",
+      "event": "factory",
+      "asset": 24,
+      "symbol": 3
+    },
+    {
+      "stage": "fresh25",
+      "event": "factory",
+      "asset": 25,
+      "symbol": 1
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 5,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 10,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 15,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 4,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 9,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 14,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 3,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 8,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 13,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 2,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 7,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 12,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 1,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 6,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 11,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 16,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 17,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 18,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 19,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 20,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 21,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 22,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 23,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 24,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "stenciled",
+      "asset": 25,
+      "value": true
+    },
+    {
+      "stage": "fresh25",
+      "event": "snapshot",
+      "name": "fresh25-no-uid",
+      "visible": [
+        5,
+        10,
+        15,
+        4,
+        9,
+        14,
+        3,
+        8,
+        13,
+        2,
+        7,
+        12,
+        1,
+        6,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "sticky": null,
+      "active": [],
+      "pools": {
+        "1": {
+          "size": 0,
+          "capacity": 5,
+          "stack": []
+        },
+        "2": {
+          "size": 0,
+          "capacity": 5,
+          "stack": []
+        },
+        "3": {
+          "size": 0,
+          "capacity": 5,
+          "stack": []
+        }
+      }
+    },
+    {
+      "stage": "activate",
+      "event": "snapshot",
+      "name": "activation-order-not-allocation-order",
+      "visible": [
+        5,
+        10,
+        15,
+        4,
+        9,
+        14,
+        3,
+        8,
+        13,
+        2,
+        7,
+        12,
+        1,
+        6,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "sticky": null,
+      "active": [
+        [
+          24,
+          100,
+          2
+        ],
+        [
+          5,
+          101,
+          1
+        ],
+        [
+          1,
+          102,
+          1
+        ],
+        [
+          10,
+          103,
+          1
+        ]
+      ],
+      "pools": {
+        "1": {
+          "size": 0,
+          "capacity": 5,
+          "stack": []
+        },
+        "2": {
+          "size": 0,
+          "capacity": 5,
+          "stack": []
+        },
+        "3": {
+          "size": 0,
+          "capacity": 5,
+          "stack": []
+        }
+      }
+    },
+    {
+      "stage": "activate",
+      "event": "snapshot",
+      "name": "reinsertion-retains-uid",
+      "visible": [
+        5,
+        10,
+        15,
+        4,
+        9,
+        14,
+        3,
+        8,
+        13,
+        2,
+        7,
+        12,
+        1,
+        6,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "sticky": null,
+      "active": [
+        [
+          24,
+          100,
+          1
+        ],
+        [
+          5,
+          101,
+          1
+        ],
+        [
+          1,
+          102,
+          1
+        ],
+        [
+          10,
+          103,
+          1
+        ]
+      ],
+      "pools": {
+        "1": {
+          "size": 0,
+          "capacity": 5,
+          "stack": []
+        },
+        "2": {
+          "size": 0,
+          "capacity": 5,
+          "stack": []
+        },
+        "3": {
+          "size": 0,
+          "capacity": 5,
+          "stack": []
+        }
+      }
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.begin",
+      "asset": 10
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setPosition",
+      "asset": 10,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setScale",
+      "asset": 10,
+      "x": 1
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.cancel",
+      "asset": 10
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 10,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 10,
+      "value": false
+    },
+    {
+      "stage": "replace-grid",
+      "event": "animator.cancel",
+      "asset": 10
+    },
+    {
+      "stage": "replace-grid",
+      "event": "symbol.returnHome",
+      "asset": 10
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 10,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.end",
+      "asset": 10
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.remove",
+      "asset": 10
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.begin",
+      "asset": 4
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setPosition",
+      "asset": 4,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setScale",
+      "asset": 4,
+      "x": 1
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.cancel",
+      "asset": 4
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 4,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 4,
+      "value": false
+    },
+    {
+      "stage": "replace-grid",
+      "event": "animator.cancel",
+      "asset": 4
+    },
+    {
+      "stage": "replace-grid",
+      "event": "symbol.returnHome",
+      "asset": 4
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 4,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.end",
+      "asset": 4
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.remove",
+      "asset": 4
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.begin",
+      "asset": 14
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setPosition",
+      "asset": 14,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setScale",
+      "asset": 14,
+      "x": 1
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.cancel",
+      "asset": 14
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 14,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 14,
+      "value": false
+    },
+    {
+      "stage": "replace-grid",
+      "event": "animator.cancel",
+      "asset": 14
+    },
+    {
+      "stage": "replace-grid",
+      "event": "symbol.returnHome",
+      "asset": 14
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 14,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.end",
+      "asset": 14
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.remove",
+      "asset": 14
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.begin",
+      "asset": 8
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setPosition",
+      "asset": 8,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setScale",
+      "asset": 8,
+      "x": 1
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.cancel",
+      "asset": 8
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 8,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 8,
+      "value": false
+    },
+    {
+      "stage": "replace-grid",
+      "event": "animator.cancel",
+      "asset": 8
+    },
+    {
+      "stage": "replace-grid",
+      "event": "symbol.returnHome",
+      "asset": 8
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 8,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.end",
+      "asset": 8
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.remove",
+      "asset": 8
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.begin",
+      "asset": 2
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setPosition",
+      "asset": 2,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setScale",
+      "asset": 2,
+      "x": 1
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.cancel",
+      "asset": 2
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 2,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 2,
+      "value": false
+    },
+    {
+      "stage": "replace-grid",
+      "event": "animator.cancel",
+      "asset": 2
+    },
+    {
+      "stage": "replace-grid",
+      "event": "symbol.returnHome",
+      "asset": 2
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 2,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.end",
+      "asset": 2
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.remove",
+      "asset": 2
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.begin",
+      "asset": 12
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setPosition",
+      "asset": 12,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setScale",
+      "asset": 12,
+      "x": 1
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.cancel",
+      "asset": 12
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 12,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 12,
+      "value": false
+    },
+    {
+      "stage": "replace-grid",
+      "event": "animator.cancel",
+      "asset": 12
+    },
+    {
+      "stage": "replace-grid",
+      "event": "symbol.returnHome",
+      "asset": 12
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 12,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.end",
+      "asset": 12
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.remove",
+      "asset": 12
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.begin",
+      "asset": 6
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setPosition",
+      "asset": 6,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setScale",
+      "asset": 6,
+      "x": 1
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.cancel",
+      "asset": 6
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 6,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 6,
+      "value": false
+    },
+    {
+      "stage": "replace-grid",
+      "event": "animator.cancel",
+      "asset": 6
+    },
+    {
+      "stage": "replace-grid",
+      "event": "symbol.returnHome",
+      "asset": 6
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 6,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.end",
+      "asset": 6
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.remove",
+      "asset": 6
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.begin",
+      "asset": 16
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setPosition",
+      "asset": 16,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setScale",
+      "asset": 16,
+      "x": 1
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.cancel",
+      "asset": 16
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 16,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 16,
+      "value": false
+    },
+    {
+      "stage": "replace-grid",
+      "event": "animator.cancel",
+      "asset": 16
+    },
+    {
+      "stage": "replace-grid",
+      "event": "symbol.returnHome",
+      "asset": 16
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 16,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.end",
+      "asset": 16
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.remove",
+      "asset": 16
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.begin",
+      "asset": 18
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setPosition",
+      "asset": 18,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setScale",
+      "asset": 18,
+      "x": 1
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.cancel",
+      "asset": 18
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 18,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 18,
+      "value": false
+    },
+    {
+      "stage": "replace-grid",
+      "event": "animator.cancel",
+      "asset": 18
+    },
+    {
+      "stage": "replace-grid",
+      "event": "symbol.returnHome",
+      "asset": 18
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 18,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.end",
+      "asset": 18
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.remove",
+      "asset": 18
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.begin",
+      "asset": 20
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setPosition",
+      "asset": 20,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setScale",
+      "asset": 20,
+      "x": 1
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.cancel",
+      "asset": 20
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 20,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 20,
+      "value": false
+    },
+    {
+      "stage": "replace-grid",
+      "event": "animator.cancel",
+      "asset": 20
+    },
+    {
+      "stage": "replace-grid",
+      "event": "symbol.returnHome",
+      "asset": 20
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 20,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.end",
+      "asset": 20
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.remove",
+      "asset": 20
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.begin",
+      "asset": 22
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setPosition",
+      "asset": 22,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setScale",
+      "asset": 22,
+      "x": 1
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.cancel",
+      "asset": 22
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 22,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 22,
+      "value": false
+    },
+    {
+      "stage": "replace-grid",
+      "event": "animator.cancel",
+      "asset": 22
+    },
+    {
+      "stage": "replace-grid",
+      "event": "symbol.returnHome",
+      "asset": 22
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 22,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.end",
+      "asset": 22
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.remove",
+      "asset": 22
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.begin",
+      "asset": 24
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setPosition",
+      "asset": 24,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.setScale",
+      "asset": 24,
+      "x": 1
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.cancel",
+      "asset": 24
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 24,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 24,
+      "value": false
+    },
+    {
+      "stage": "replace-grid",
+      "event": "animator.cancel",
+      "asset": 24
+    },
+    {
+      "stage": "replace-grid",
+      "event": "symbol.returnHome",
+      "asset": 24
+    },
+    {
+      "stage": "replace-grid",
+      "event": "visible",
+      "asset": 24,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "reset.end",
+      "asset": 24
+    },
+    {
+      "stage": "replace-grid",
+      "event": "holder.remove",
+      "asset": 24
+    },
+    {
+      "stage": "replace-grid",
+      "event": "attachment.restored",
+      "asset": 24,
+      "id": "controlled-attachment"
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 24,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 20,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 22,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 18,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 6,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 16,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 12,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 8,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 2,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 14,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 10,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "stenciled",
+      "asset": 4,
+      "value": true
+    },
+    {
+      "stage": "replace-grid",
+      "event": "snapshot",
+      "name": "setGrid-alternating-replacements",
+      "visible": [
+        5,
+        24,
+        15,
+        20,
+        9,
+        22,
+        3,
+        18,
+        13,
+        6,
+        7,
+        16,
+        1,
+        12,
+        11,
+        8,
+        17,
+        2,
+        19,
+        14,
+        21,
+        10,
+        23,
+        4,
+        25
+      ],
+      "sticky": null,
+      "active": [
+        [
+          5,
+          101,
+          1
+        ],
+        [
+          1,
+          102,
+          1
+        ]
+      ],
+      "pools": {
+        "1": {
+          "size": 0,
+          "capacity": 5,
+          "stack": []
+        },
+        "2": {
+          "size": 0,
+          "capacity": 5,
+          "stack": []
+        },
+        "3": {
+          "size": 0,
+          "capacity": 5,
+          "stack": []
+        }
+      }
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 5
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 5,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 5,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 5
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 5,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 5,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 5
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 5
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 5,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 5
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 5
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 24
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 24,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 24,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 24
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 24,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 24,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 24
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 24
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 24,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 24
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 24
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 15
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 15,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 15,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 15
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 15,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 15,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 15
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 15
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 15,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 15
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 15
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 20
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 20,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 20,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 20
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 20,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 20,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 20
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 20
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 20,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 20
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 20
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 9
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 9,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 9,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 9
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 9,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 9,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 9
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 9
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 9,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 9
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 9
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 22
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 22,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 22,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 22
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 22,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 22,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 22
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 22
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 22,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 22
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 22
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 3
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 3,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 3,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 3
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 3,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 3,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 3
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 3
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 3,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 3
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 3
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 18
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 18,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 18,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 18
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 18,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 18,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 18
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 18
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 18,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 18
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 18
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 13
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 13,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 13,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 13
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 13,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 13,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 13
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 13
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 13,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 13
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 13
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 6
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 6,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 6,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 6
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 6,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 6,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 6
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 6
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 6,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 6
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 6
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 7
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 7,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 7,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 7
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 7,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 7,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 7
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 7
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 7,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 7
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 7
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 16
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 16,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 16,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 16
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 16,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 16,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 16
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 16
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 16,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 16
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 16
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 1,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 1,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 1,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 1,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 1,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 12
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 12,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 12,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 12
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 12,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 12,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 12
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 12
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 12,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 12
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 12
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 11
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 11,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 11,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 11
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 11,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 11,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 11
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 11
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 11,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 11
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 11
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 8
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 8,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 8,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 8
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 8,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 8,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 8
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 8
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 8,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 8
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 8
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 17
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 17,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 17,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 17
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 17,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 17,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 17
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 17
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 17,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 17
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 17
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 2
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 2,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 2,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 2
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 2,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 2,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 2
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 2
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 2,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 2
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 2
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 19
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 19,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 19,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 19
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 19,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 19,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 19
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 19
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 19,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 19
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 19
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 14
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 14,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 14,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 14
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 14,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 14,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 14
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 14
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 14,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 14
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 14
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 21
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 21,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 21,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 21
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 21,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 21,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 21
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 21
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 21,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 21
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 21
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 10
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 10,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 10,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 10
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 10,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 10,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 10
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 10
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 10,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 10
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 10
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 23
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 23,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 23,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 23
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 23,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 23,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 23
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 23
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 23,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 23
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 23
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 4
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 4,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 4,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 4
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 4,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 4,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 4
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 4
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 4,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 4
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 4
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.begin",
+      "asset": 25
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setPosition",
+      "asset": 25,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.setScale",
+      "asset": 25,
+      "x": 1
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.cancel",
+      "asset": 25
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 25,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 25,
+      "value": false
+    },
+    {
+      "stage": "replace-all",
+      "event": "animator.cancel",
+      "asset": 25
+    },
+    {
+      "stage": "replace-all",
+      "event": "symbol.returnHome",
+      "asset": 25
+    },
+    {
+      "stage": "replace-all",
+      "event": "visible",
+      "asset": 25,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "reset.end",
+      "asset": 25
+    },
+    {
+      "stage": "replace-all",
+      "event": "holder.remove",
+      "asset": 25
+    },
+    {
+      "stage": "replace-all",
+      "event": "factory",
+      "asset": 26,
+      "symbol": 2
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 23,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "attachment.restored",
+      "asset": 25,
+      "id": "controlled-attachment"
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 25,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 4,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 21,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 14,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 10,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 17,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 19,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 2,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 11,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 12,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 8,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 7,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 1,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 16,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 13,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 18,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 6,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 9,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 3,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 22,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 15,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 24,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 20,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "stenciled",
+      "asset": 26,
+      "value": true
+    },
+    {
+      "stage": "replace-all",
+      "event": "snapshot",
+      "name": "setGrid-all-replacements",
+      "visible": [
+        23,
+        25,
+        4,
+        21,
+        14,
+        10,
+        17,
+        19,
+        2,
+        11,
+        12,
+        8,
+        7,
+        1,
+        16,
+        13,
+        18,
+        6,
+        9,
+        3,
+        22,
+        15,
+        24,
+        20,
+        26
+      ],
+      "sticky": null,
+      "active": [],
+      "pools": {
+        "1": {
+          "size": 1,
+          "capacity": 9,
+          "stack": [
+            5
+          ]
+        },
+        "2": {
+          "size": 0,
+          "capacity": 9,
+          "stack": []
+        },
+        "3": {
+          "size": 0,
+          "capacity": 9,
+          "stack": []
+        }
+      }
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "reset.begin",
+      "asset": 23
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "holder.setPosition",
+      "asset": 23,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "holder.setScale",
+      "asset": 23,
+      "x": 1
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "holder.cancel",
+      "asset": 23
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "visible",
+      "asset": 23,
+      "value": true
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "stenciled",
+      "asset": 23,
+      "value": false
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "animator.cancel",
+      "asset": 23
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "tile.cancel.callback",
+      "asset": 23
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "symbol.returnHome",
+      "asset": 23
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "visible",
+      "asset": 23,
+      "value": true
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "reset.end",
+      "asset": 23
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "holder.remove",
+      "asset": 23
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "reset.begin",
+      "asset": 23
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "holder.setPosition",
+      "asset": 23,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "holder.setScale",
+      "asset": 23,
+      "x": 1
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "holder.cancel",
+      "asset": 23
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "visible",
+      "asset": 23,
+      "value": true
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "stenciled",
+      "asset": 23,
+      "value": false
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "animator.cancel",
+      "asset": 23
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "symbol.returnHome",
+      "asset": 23
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "visible",
+      "asset": 23,
+      "value": true
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "reset.end",
+      "asset": 23
+    },
+    {
+      "stage": "queued-cancel",
+      "event": "snapshot",
+      "name": "cancel-retains-delayed-queue-and-uid",
+      "visible": [
+        23,
+        25,
+        4,
+        21,
+        14,
+        10,
+        17,
+        19,
+        2,
+        11,
+        12,
+        8,
+        7,
+        1,
+        16,
+        13,
+        18,
+        6,
+        9,
+        3,
+        22,
+        15,
+        24,
+        20,
+        26
+      ],
+      "sticky": null,
+      "active": [],
+      "pools": {
+        "1": {
+          "size": 1,
+          "capacity": 9,
+          "stack": [
+            5
+          ]
+        },
+        "2": {
+          "size": 1,
+          "capacity": 9,
+          "stack": [
+            23
+          ]
+        },
+        "3": {
+          "size": 0,
+          "capacity": 9,
+          "stack": []
+        }
+      }
+    },
+    {
+      "stage": "pool-reuse",
+      "event": "reused",
+      "asset": 23,
+      "uid": 105,
+      "queue": 1
+    },
+    {
+      "stage": "queued-dispatch-after-reuse",
+      "event": "queued.tile.dispatch",
+      "asset": 23,
+      "label": "controlled-delayed",
+      "delta": 0.201
+    },
+    {
+      "stage": "sticky-keep-backing",
+      "event": "visible",
+      "asset": 5,
+      "value": true
+    },
+    {
+      "stage": "sticky-keep-backing",
+      "event": "visible",
+      "asset": 4,
+      "value": true
+    },
+    {
+      "stage": "sticky-keep-backing",
+      "event": "publish",
+      "name": "presentStickySymbol",
+      "payload": {
+        "x": 2,
+        "y": 0,
+        "id": "1",
+        "turbo": null,
+        "factor": null
+      }
+    },
+    {
+      "stage": "sticky-keep-backing",
+      "event": "sortGrid"
+    },
+    {
+      "stage": "sticky-keep-backing",
+      "event": "sticky.membership-not-activity",
+      "cell": 2,
+      "sticky": 4,
+      "backing": 5,
+      "stickyUid": null,
+      "active": [],
+      "spinPropsBackingDistinct": true
+    },
+    {
+      "stage": "sticky-keep-backing",
+      "event": "visible",
+      "asset": 5,
+      "value": true
+    },
+    {
+      "stage": "sticky-keep-backing",
+      "event": "reset.begin",
+      "asset": 4
+    },
+    {
+      "stage": "sticky-keep-backing",
+      "event": "holder.setPosition",
+      "asset": 4,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "sticky-keep-backing",
+      "event": "holder.setScale",
+      "asset": 4,
+      "x": 1
+    },
+    {
+      "stage": "sticky-keep-backing",
+      "event": "holder.cancel",
+      "asset": 4
+    },
+    {
+      "stage": "sticky-keep-backing",
+      "event": "visible",
+      "asset": 4,
+      "value": true
+    },
+    {
+      "stage": "sticky-keep-backing",
+      "event": "stenciled",
+      "asset": 4,
+      "value": false
+    },
+    {
+      "stage": "sticky-keep-backing",
+      "event": "animator.cancel",
+      "asset": 4
+    },
+    {
+      "stage": "sticky-keep-backing",
+      "event": "symbol.returnHome",
+      "asset": 4
+    },
+    {
+      "stage": "sticky-keep-backing",
+      "event": "visible",
+      "asset": 4,
+      "value": true
+    },
+    {
+      "stage": "sticky-keep-backing",
+      "event": "reset.end",
+      "asset": 4
+    },
+    {
+      "stage": "sticky-keep-backing",
+      "event": "holder.remove",
+      "asset": 4
+    },
+    {
+      "stage": "sticky-keep-backing",
+      "event": "sticky.removed",
+      "cell": 2,
+      "keepResult": false,
+      "visible": 5
+    },
+    {
+      "stage": "sticky-keep-backing",
+      "event": "snapshot",
+      "name": "sticky-removed",
+      "visible": [
+        23,
+        25,
+        5,
+        21,
+        14,
+        10,
+        17,
+        19,
+        2,
+        11,
+        12,
+        8,
+        7,
+        1,
+        16,
+        13,
+        18,
+        6,
+        9,
+        3,
+        22,
+        15,
+        24,
+        20,
+        26
+      ],
+      "sticky": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "active": [],
+      "pools": {
+        "1": {
+          "size": 1,
+          "capacity": 9,
+          "stack": [
+            4
+          ]
+        },
+        "2": {
+          "size": 0,
+          "capacity": 9,
+          "stack": []
+        },
+        "3": {
+          "size": 0,
+          "capacity": 9,
+          "stack": []
+        }
+      }
+    },
+    {
+      "stage": "sticky-keep-result",
+      "event": "factory",
+      "asset": 27,
+      "symbol": 3
+    },
+    {
+      "stage": "sticky-keep-result",
+      "event": "visible",
+      "asset": 27,
+      "value": true
+    },
+    {
+      "stage": "sticky-keep-result",
+      "event": "visible",
+      "asset": 21,
+      "value": true
+    },
+    {
+      "stage": "sticky-keep-result",
+      "event": "publish",
+      "name": "presentStickySymbol",
+      "payload": {
+        "x": 3,
+        "y": 0,
+        "id": "3",
+        "turbo": null,
+        "factor": null
+      }
+    },
+    {
+      "stage": "sticky-keep-result",
+      "event": "sortGrid"
+    },
+    {
+      "stage": "sticky-keep-result",
+      "event": "sticky.membership-not-activity",
+      "cell": 3,
+      "sticky": 21,
+      "backing": 27,
+      "stickyUid": null,
+      "active": [],
+      "spinPropsBackingDistinct": true
+    },
+    {
+      "stage": "sticky-keep-result",
+      "event": "visible",
+      "asset": 27,
+      "value": true
+    },
+    {
+      "stage": "sticky-keep-result",
+      "event": "reset.begin",
+      "asset": 27
+    },
+    {
+      "stage": "sticky-keep-result",
+      "event": "holder.setPosition",
+      "asset": 27,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "stage": "sticky-keep-result",
+      "event": "holder.setScale",
+      "asset": 27,
+      "x": 1
+    },
+    {
+      "stage": "sticky-keep-result",
+      "event": "holder.cancel",
+      "asset": 27
+    },
+    {
+      "stage": "sticky-keep-result",
+      "event": "visible",
+      "asset": 27,
+      "value": true
+    },
+    {
+      "stage": "sticky-keep-result",
+      "event": "stenciled",
+      "asset": 27,
+      "value": false
+    },
+    {
+      "stage": "sticky-keep-result",
+      "event": "animator.cancel",
+      "asset": 27
+    },
+    {
+      "stage": "sticky-keep-result",
+      "event": "symbol.returnHome",
+      "asset": 27
+    },
+    {
+      "stage": "sticky-keep-result",
+      "event": "visible",
+      "asset": 27,
+      "value": true
+    },
+    {
+      "stage": "sticky-keep-result",
+      "event": "reset.end",
+      "asset": 27
+    },
+    {
+      "stage": "sticky-keep-result",
+      "event": "holder.remove",
+      "asset": 27
+    },
+    {
+      "stage": "sticky-keep-result",
+      "event": "sticky.removed",
+      "cell": 3,
+      "keepResult": true,
+      "visible": 21
+    },
+    {
+      "stage": "sticky-keep-result",
+      "event": "snapshot",
+      "name": "sticky-removed",
+      "visible": [
+        23,
+        25,
+        5,
+        21,
+        14,
+        10,
+        17,
+        19,
+        2,
+        11,
+        12,
+        8,
+        7,
+        1,
+        16,
+        13,
+        18,
+        6,
+        9,
+        3,
+        22,
+        15,
+        24,
+        20,
+        26
+      ],
+      "sticky": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "active": [],
+      "pools": {
+        "1": {
+          "size": 1,
+          "capacity": 9,
+          "stack": [
+            4
+          ]
+        },
+        "2": {
+          "size": 0,
+          "capacity": 9,
+          "stack": []
+        },
+        "3": {
+          "size": 1,
+          "capacity": 9,
+          "stack": [
+            27
+          ]
+        }
+      }
+    }
+  ]
+}

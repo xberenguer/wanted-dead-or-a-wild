@@ -3,8 +3,8 @@ use wanted_round::{
     assets,
     game::{self, Mode, Phase},
     render::{
-        Canvas, DEAD_COUNTER_RECT, PIXELS, REEL_HEIGHT, REEL_PITCH_X, REEL_PITCH_Y, REEL_WIDTH,
-        REEL_X, REEL_Y, STATIC_DX, STATIC_DY, SYMBOL_SIDE, W,
+        Canvas, DEAD_COUNTER_RECT, PIXELS, REEL_EFFECTS_RECT, REEL_HEIGHT, REEL_PITCH_X,
+        REEL_PITCH_Y, REEL_WIDTH, REEL_X, REEL_Y, STATIC_DX, STATIC_DY, SYMBOL_SIDE, W,
     },
 };
 
@@ -202,11 +202,14 @@ fn exercise_partial(phase: Phase, mode: Mode, now: u32) {
     .draw(&app, now);
     for y in 0..W {
         for x in 0..W {
-            if !in_rect(x, y, (REEL_X, REEL_Y, REEL_WIDTH, REEL_HEIGHT)) {
+            if !in_rect(x, y, REEL_EFFECTS_RECT)
+                && !(matches!(mode, Mode::Collect | Mode::Showdown)
+                    && in_rect(x, y, DEAD_COUNTER_RECT))
+            {
                 assert_eq!(
                     partial[y * W + x],
                     before[y * W + x],
-                    "partial update escaped reel rectangle"
+                    "partial update escaped source effect/header extent"
                 );
             }
         }
@@ -329,7 +332,7 @@ fn bonus_frames_preserve_the_original_wanted_logo_instead_of_overpainting_a_head
             .draw(&app, 701);
             // Source-backed Dead counters belong in the side wood panels.
             // They never belong across this central original-logo region.
-            for y in 20..REEL_Y as usize {
+            for y in 20..REEL_EFFECTS_RECT.1 as usize {
                 for x in 150..316 {
                     let at = bg.offset + (y * W + x) * 2;
                     let expected = if (x as i32 - 233).pow(2) + (y as i32 - 233).pow(2) <= 233 * 233
@@ -354,7 +357,7 @@ fn bonus_frames_preserve_the_original_wanted_logo_instead_of_overpainting_a_head
                 }
                 .draw_game(&app, 701);
                 assert!(
-                    partial[..REEL_Y as usize * W]
+                    partial[..REEL_EFFECTS_RECT.1 as usize * W]
                         .iter()
                         .all(|&pixel| pixel == MARKER),
                     "Train/Duel added an unreferenced mode/remaining banner"
@@ -541,7 +544,7 @@ fn rolling_reels_do_not_slice_opaque_pixels_at_fixed_row_boundaries() {
 }
 
 #[test]
-fn continuous_motion_leaves_sticky_train_art_and_its_full_overhang_stationary() {
+fn sticky_foreground_is_stationary_but_its_transparent_area_keeps_the_moving_backing() {
     let mut app = App::new(420);
     app.game.mode = Mode::Train;
     app.game.sticky = (1 << 0) | (1 << 12) | (1 << 24);
@@ -572,15 +575,73 @@ fn continuous_motion_leaves_sticky_train_art_and_its_full_overhang_stationary() 
             let left = (REEL_X + c * REEL_PITCH_X + STATIC_DX).max(REEL_X);
             let right = (REEL_X + c * REEL_PITCH_X + STATIC_DX + SYMBOL_SIDE as i32)
                 .min(REEL_X + REEL_WIDTH);
+            let image = assets::IMAGES[5 + game::WILD as usize];
+            let mut opaque = 0;
             for y in top..bottom {
                 for x in left..right {
-                    assert_eq!(
-                        moving[y as usize * W + x as usize],
-                        stationary[y as usize * W + x as usize],
-                        "moving strip overwrote sticky art at ({x},{y})"
-                    );
+                    let sx = (x - (REEL_X + c * REEL_PITCH_X + STATIC_DX)) as usize;
+                    let sy = (y - (REEL_Y + r * REEL_PITCH_Y + STATIC_DY)) as usize;
+                    let at = image.offset + (sy * image.w + sx) * 2;
+                    let source = u16::from_le_bytes([DATA[at], DATA[at + 1]]);
+                    if source != 0xf81f {
+                        opaque += 1;
+                        assert_eq!(
+                            moving[y as usize * W + x as usize],
+                            source,
+                            "foreground moved at{x},{y}"
+                        );
+                    }
                 }
             }
+            assert!(opaque > 0);
         }
     }
+}
+
+#[test]
+fn source_train_backing_has_no_sticky_position_holes() {
+    struct TransparentForeground;
+    impl wanted_round::render::ReelEffects for TransparentForeground {
+        fn handles_sticky_foreground(&self) -> bool {
+            true
+        }
+    }
+    let mut app = App::new(420);
+    app.game.mode = Mode::Train;
+    app.game.remaining = 10;
+    app.game.sticky = (1 << 0) | (1 << 12) | (1 << 24);
+    for (r, c) in [(0, 0), (2, 2), (4, 4)] {
+        app.game.grid[r][c] = game::WILD;
+    }
+    app.game.spin(0);
+    let mut plain = App::new(420);
+    plain.game = app.game.clone();
+    plain.game.sticky = 0;
+    let saved = wanted_round::save::encode(&app);
+    let mut previous = None;
+    for now in [37, 144, 399, 760] {
+        let mut backing = frame(0);
+        let mut without_sticky = frame(0);
+        Canvas {
+            pixels: &mut backing,
+            data: DATA,
+            sprites: None,
+        }
+        .draw_reels_layers_with_effects(&app, now, 0, None, &mut TransparentForeground);
+        Canvas {
+            pixels: &mut without_sticky,
+            data: DATA,
+            sprites: None,
+        }
+        .draw_reels_layers_with_effects(&plain, now, 0, None, &mut TransparentForeground);
+        assert_eq!(
+            backing, without_sticky,
+            "source backing is independent of foreground sticky membership"
+        );
+        if let Some(old) = previous {
+            assert_ne!(backing, old, "underlying reel must move");
+        }
+        previous = Some(backing);
+    }
+    assert_eq!(wanted_round::save::encode(&app), saved);
 }

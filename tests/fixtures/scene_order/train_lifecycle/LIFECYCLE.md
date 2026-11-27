@@ -1,0 +1,25 @@
+# Normal Train sticky visibility and stencil targets
+
+Work-only source dataflow plus a controlled target/state fixture. Run `python3 work/pool-bridge/extract_lifecycle.py` and `node work/pool-bridge/stencil-lifecycle.cjs`. The latter replays the base pool fixture first, then passes 237 additional events. It is **not** a full normal-spin/game-state timing replay: rolling/filler physics, actual WILD_STICKY pixels, real component init, RNG and GPU raster are not simulated.
+
+The fixture executes literal renderer.showStickies with the **actual Train keepSymbolState=false argument**, source SymbolObject.set_stenciled, Ja.stencilActiveAnimations, renderer.startReveal, actual LegacySpinModel start/end per-visible-symbol callback bodies, Grid methods, and landed model.setGrid. It installs a controlled non-overlay active-animation descriptor pointing at the same original tile, uses null margin rows only to preserve the original end-callback coordinates, and explicitly flushes queued after callbacks. Geometry/material setters are storage spies; the stencil assignment logic is original source.
+
+## Source facts and recipient identity
+
+- FreespinTrainResultState.act, offset 1,222,604 (stick call 1,223,263), uses `showStickies(..., false, null)`. This creates a **separate** sticky instance from its symbol pool. Its visible-grid original is not the sticky instance.
+- In this keep=false branch, showStickies does not enter the SpinProps && sticky==visible backing-clone/hide branch. The original visible backing remains present and visible. The separate sticky comes from a fresh/reset pool object, whose base tile has a null stencil.
+- Wanted hideStickyPosDuringReveal is **false**. There are only four assignments: ReelRenderer ctor=false, init copies config, ReelRendererConfig ctor=false, optional constructor argument C; actual Wanted C=null. No later state assignment changes it. LegacySpinModel's conditional sticky-position HiddenDuringReveal/flag4 writes therefore do not fire in this configured pipeline.
+- Literal ordinary start/filler callbacks set visible symbols to `!HiddenDuringReveal`. For fresh/reset or normal Train backing objects no sticky-specific Hidden flag is installed, so they remain visible during movement and Ready. EndReel's Result/CenteredResult flag clearing does not itself introduce such a hide.
+- A keep=true reuse/clone branch can initially hide its distinct backing under hideSymbolsUnderSticky=true; that is a different source branch. On a later ordinary spin, the visible start callback can make that clone visible again unless it carries an independent Hidden flag. Do not apply the initial hidden-backing result indiscriminately to Train keep=false.
+
+`lifecycle-source.json` inventories **all25** explicit set_stenciled call sites in the bundle: rr.reset(1), renderer.startReveal's visible-symbol branches(3), LegacySpinModel visible/fresh/filler paths(19), model.setGrid's visible-update mask(1), and symToAsset(1). The only symToAsset call is fresh margin-row creation. The complete LegacySpinModel source slice is preserved in that JSON for review. Its10 stickiedGrid mentions read presence to choose hiding/landed-event behavior; none selects a retained sticky as a stencil-mutation recipient.
+
+A retained separate Train sticky therefore is not a receiver of those normal moving-grid stencil calls. It remains in stickiedGrid while visible backing objects move/change. Model.setGrid's stencil operations target the selected visible-asset update mask, while its final combined visible+sticky iteration only resets blur. This is source call-target dataflow, not a claim to have executed all normal-spin phases.
+
+## Controlled fixture result
+
+The trace records newly-created pending/static and loop-ready sticky states, two successive visible start/end/grid callback waves, and a later new sticky. For each wave all25 visible backing recipients receive Equal at the source start callback, then null from the selected end callback/landed reset. The old sticky receives no such setter, stays the same pooled object/UID, and its active non-overlay descriptor shares its null-stencil base mesh. The backing at that cell remains visible. The next new keep=false sticky also leaves its own backing visible and does not change the old loop's stencil.
+
+EndReel's `stencilActiveAnimations(); set_stenciled(false)` ordering is preserved. For the relevant non-overlay tile, both operations address the same underlying base mesh. Its subsequent false setter clears that pass. This is different from a general independent overlay's copy/disposal lifecycle, which is not covered.
+
+The companion draw/material audit (`work/sticky-draw-order`) proves the actual Ja stencil copier only copies existing stencil/null; non-overlay WILD_STICKY itself installs none; and GlDriver.selectMaterial actively disables GL_STENCIL_TEST for a null pass. It also places the original cabinet behind these objects in the same reels scene. The fixture still does not produce a GPU/frame/pixel golden, and this conclusion should not be extended to VS, arbitrary overlays, foreign modes or unexamined scene effects.

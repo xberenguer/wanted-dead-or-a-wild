@@ -32,38 +32,51 @@ impl<'s, 'a, 'f> Frame<'s, 'a, 'f> {
     }
 }
 impl ReelEffects for Frame<'_, '_, '_> {
-    fn replaced_symbols(&self) -> u32 {
-        if self.visible && self.assets.is_some() {
-            self.clocks.draw_mask()
-        } else {
-            0
-        }
+    fn handles_sticky_foreground(&self) -> bool {
+        true
     }
     fn after_symbols(&mut self, pixels: &mut [u16; PIXELS], _game: &game::Game) {
         if !self.visible {
             return;
         }
-        let Some(assets) = self.assets.as_deref_mut() else {
-            return;
-        };
         // This bounded temporary is internal SRAM on main's configured128KiB minimum
         // stack. Copy an encountered frame run once, keeping repeated texture
         // reads out of the shared PSRAM/DMA path. No persistent arena grows.
         let mut words = [0u32; wanted_round::sticky_cache::MAX_WORDS];
         let mut staged = StickyStage::new(&mut words).unwrap();
-        // Native row-major encounter order preserves source insertion order.
-        // Do not regroup by frame to reduce reads: adjacent alpha glows overlap.
-        for draw in self.clocks.draws() {
-            if !assets.draw_sticky_staged(
-                draw.frame as usize,
-                draw.column,
-                draw.row,
-                255,
-                pixels,
-                &mut staged,
+        // Actual Train uses a separate sticky object (keepSymbolState=false)
+        // over its still-visible backing. Its activated tier includes the
+        // static face during the100ms delay. The literal camera/pass sort draws
+        // equal-stage cells bottom-right to top-left, independent of tile frame.
+        for cell in (0..25).rev() {
+            if self.clocks.mask() & (1 << cell) == 0 {
+                continue;
+            }
+            let column = (cell % 5) as u8;
+            let row = (cell / 5) as u8;
+            let drawn = match (
+                self.clocks.frame(row as usize, column as usize),
+                self.assets.as_deref_mut(),
             ) {
-                // A checked optional pack failure keeps the original static
-                // WILD visible; no synthetic frame or flash is substituted.
+                (Some(frame), Some(assets)) => assets.draw_sticky_staged_clipped(
+                    frame as usize,
+                    column,
+                    row,
+                    255,
+                    pixels,
+                    &mut staged,
+                    wanted_round::win_assets::Rect {
+                        left: 0,
+                        top: 0,
+                        right: render::W as i32,
+                        bottom: render::W as i32,
+                    },
+                ),
+                _ => false,
+            };
+            if !drawn {
+                // Pending playback or a checked optional-pack failure retains the
+                // original static foreground face, above the visible backing.
                 Canvas {
                     pixels,
                     data: self.data,
@@ -71,16 +84,14 @@ impl ReelEffects for Frame<'_, '_, '_> {
                 }
                 .image_clipped(
                     5 + game::WILD as usize,
-                    render::REEL_X
-                        + i32::from(draw.column) * render::REEL_PITCH_X
-                        + render::STATIC_DX,
-                    render::REEL_Y + i32::from(draw.row) * render::REEL_PITCH_Y + render::STATIC_DY,
+                    render::REEL_X + i32::from(column) * render::REEL_PITCH_X + render::STATIC_DX,
+                    render::REEL_Y + i32::from(row) * render::REEL_PITCH_Y + render::STATIC_DY,
                     render::SYMBOL_SIDE,
                     render::SYMBOL_SIDE,
-                    render::REEL_X,
-                    render::REEL_Y,
-                    render::REEL_WIDTH,
-                    render::REEL_HEIGHT,
+                    0,
+                    0,
+                    render::W as i32,
+                    render::W as i32,
                 );
             }
         }

@@ -1,0 +1,10 @@
+{
+  "tag": "sticky-profile-v1",
+  "image": "work/sticky-profile/device-profile.bin",
+  "sha256": "3c447e98ff3c268b12f034ba68c135687cefca2d1f2aa4579f2749cf3353867d",
+  "bytes": 1093760,
+  "elf_sha256": "40901ad8127140ddcc4dc167b4941f91645a4e473d5c683de9492cec4c70436e",
+  "sdk_build": "work/sticky-profile/profile-sdk-build.log",
+  "temporary": true,
+  "must_restore_regular_afterwards": "c4e1f0939ec5ea9c30d5a793c38153eb0141c44e8fe867711572cc08d484ad4f"
+}

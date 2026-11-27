@@ -1,7 +1,7 @@
 use wanted_round::{
     app::App,
     game::{self, Mode, Phase},
-    render::{Canvas, PIXELS, REEL_HEIGHT, REEL_WIDTH, REEL_X, REEL_Y, W},
+    render::{Canvas, PIXELS, REEL_EFFECTS_RECT, W},
     save,
 };
 const DATA: &[u8] = include_bytes!("../assets/wanted-assets.bin");
@@ -45,11 +45,16 @@ fn first_start_frame_keeps_the_previous_display_and_lands_all_five_result_rows()
             &*landing, &*stationary,
             "final strip indices must match all five result rows exactly"
         );
-        // Motion cannot spill above/below or left/right of the inset square.
+        // Settled source tiles have a null stencil. The expanded source
+        // canvas envelope is restored before every partial repaint, so it
+        // includes background pixels as well as tiles extending outside GRID.
+        let (left, top, width, height) = REEL_EFFECTS_RECT;
+        let right = left + width;
+        let bottom = top + height;
         for y in 0..W {
             for x in 0..W {
-                if !(REEL_X as usize..(REEL_X + REEL_WIDTH) as usize).contains(&x)
-                    || !(REEL_Y as usize..(REEL_Y + REEL_HEIGHT) as usize).contains(&y)
+                if !(left as usize..right as usize).contains(&x)
+                    || !(top as usize..bottom as usize).contains(&y)
                 {
                     assert_eq!(landing[y * W + x], 0);
                 }

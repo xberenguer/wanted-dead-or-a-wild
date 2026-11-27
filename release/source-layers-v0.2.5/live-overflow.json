@@ -1,0 +1,10 @@
+{
+  "scope": "Live CRC-matched 25glow framebuffer compared to original Train baked background, inside circle and expanded effects envelope but outside old GRID. Differences include static and animated source canvases; this is not optical/GPU proof.",
+  "outside_old_grid_changed_pixels": 4044,
+  "bounds": {
+    "left": 74,
+    "top": 97,
+    "right_inclusive": 390,
+    "bottom_inclusive": 379
+  }
+}

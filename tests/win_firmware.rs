@@ -299,12 +299,21 @@ fn sticky_app() -> wanted_round::app::App {
     app
 }
 #[test]
-fn full_reel_composition_replaces_static_wilds_keeps_overlap_order_and_does_not_double_tick() {
+fn train_composition_keeps_backings_uses_literal_depth_order_and_never_double_ticks() {
     use wanted_round::render::{self, Canvas};
     let flash = FlashStorage::original();
     let mut arena = Arena::new();
     let mut assets = win_assets::try_open(&flash, arena.data()).unwrap();
-    let app = sticky_app();
+    let mut app = sticky_app();
+    app.game.sticky |= 1 << 23;
+    app.game.grid[4][3] = wanted_round::game::WILD;
+    app.sticky_clocks
+        .sync(app.game.sticky, wanted_round::game::Mode::Train)
+        .unwrap();
+    assert!(
+        app.sticky_clocks.frame(4, 3).is_none(),
+        "fixture includes a pending static face"
+    );
     let clocks = app.sticky_clocks.compact_snapshot();
     let mut first = frame();
     let mut second = frame();
@@ -323,53 +332,71 @@ fn full_reel_composition_replaces_static_wilds_keeps_overlap_order_and_does_not_
         "exchange buffers must sample the same engine state"
     );
     assert_eq!(app.sticky_clocks.compact_snapshot(), clocks);
-    // Independent composition order: background, unreplaced original icons,
-    // then the frozen-source player in row-major order. No adapter/hook calls.
+    // Frozen order comes from the literal original camera/emit/alpha sort,
+    // independently of either native grid/foreground traversal. Every visible
+    // backing is present; pending static and looping faces share the FG tier.
+    const ORDER: &[u8] = include_bytes!("fixtures/scene_order/native-render.bin");
+    let (fx, fy, fw, fh) = render::REEL_EFFECTS_RECT;
     Canvas {
         pixels: &mut expected,
         data: BASE_DATA,
         sprites: None,
     }
-    .image_clipped(1, 0, 0, W, W, 80, 103, 305, 275);
-    for r in 0..5 {
-        for c in 0..5 {
-            if app.sticky_clocks.frame(r, c).is_none() {
-                Canvas {
-                    pixels: &mut expected,
-                    data: BASE_DATA,
-                    sprites: None,
-                }
-                .image_clipped(
-                    5 + app.game.grid[r][c] as usize,
-                    80 + c as i32 * 61 + render::STATIC_DX,
-                    103 + r as i32 * 55 + render::STATIC_DY,
-                    64,
-                    64,
-                    80,
-                    103,
-                    305,
-                    275,
-                );
-            }
-        }
-    }
+    .image_clipped(1, 0, 0, W, W, fx, fy, fw, fh);
     let mut dictionary = vec![0; fx::STICKY_DICTIONARY_BYTES];
     let mut packed = vec![0; fx::COMPRESSED_BYTES];
     let mut decoded = vec![0; fx::STICKY_DECODED_BYTES];
     let mut player = fx::Player::open(fx::SliceReader(STICKY), &mut dictionary).unwrap();
-    for cell in app.sticky_clocks.draws() {
-        player
-            .decode(cell.frame as usize, &mut packed, &mut decoded)
-            .unwrap()
-            .draw(
-                &mut expected[..],
-                W,
-                W,
-                fx::sticky_origin(cell.column, cell.row).unwrap(),
-                fx::GRID,
-                255,
-            );
+    for &tag in ORDER {
+        let cell = usize::from(if tag < 32 { tag } else { tag - 32 });
+        let (r, c) = (cell / 5, cell % 5);
+        if tag >= 32 {
+            if let Some(frame) = app.sticky_clocks.frame(r, c) {
+                player
+                    .decode(frame as usize, &mut packed, &mut decoded)
+                    .unwrap()
+                    .draw(
+                        &mut expected[..],
+                        W,
+                        W,
+                        fx::sticky_origin(c as u8, r as u8).unwrap(),
+                        fx::Rect {
+                            left: 0,
+                            top: 0,
+                            right: W as i32,
+                            bottom: W as i32,
+                        },
+                        255,
+                    );
+                continue;
+            }
+        }
+        let symbol = if tag < 32 {
+            app.game.grid[r][c]
+        } else {
+            wanted_round::game::WILD
+        };
+        Canvas {
+            pixels: &mut expected,
+            data: BASE_DATA,
+            sprites: None,
+        }
+        .image(
+            5 + symbol as usize,
+            80 + c as i32 * 61 + render::STATIC_DX,
+            103 + r as i32 * 55 + render::STATIC_DY,
+            64,
+            64,
+        );
     }
+    for y in fy..fy + fh {
+        for x in fx..fx + fw {
+            if (x - 233) * (x - 233) + (y - 233) * (y - 233) > 233 * 233 {
+                expected[y as usize * W + x as usize] = 0;
+            }
+        }
+    }
+
     assert_eq!(first, expected);
     assert_eq!(assets.errors, 0);
 }

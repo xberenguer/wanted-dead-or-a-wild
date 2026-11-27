@@ -1,0 +1,102 @@
+{
+  "status": "unfinished development; full-fidelity goal active; not a completed v0.2.5 release",
+  "regular_image": {
+    "path": "release/wanted-waveshare-v0.2.5-source-layers-development.bin",
+    "sha256": "c4e1f0939ec5ea9c30d5a793c38153eb0141c44e8fe867711572cc08d484ad4f",
+    "bytes": 1001824,
+    "app_offset": "0xef0000",
+    "installed_readback_verified": true,
+    "bit_identical_rebuild": true,
+    "simd_rendering": false,
+    "temporary_profiling_removed": true,
+    "final_status": "release/source-layers-v0.2.5/restored-status.json"
+  },
+  "source_hashes": "release/source-layers-v0.2.5/source-hashes.json",
+  "changes": [
+    "Preserve actual Train moving/visible backing beneath its separate sticky foreground",
+    "Joint pending-static and animated sticky foreground follows audited reverse-cell alpha depth order",
+    "Settled tiles and Train foreground use source null-stencil path; moving backing uses GRID window",
+    "Restore and transfer padded342\u00d7316 effect region, including VS-underlay outer bands and disjoint HUD/header windows",
+    "Literal original Pc client win grouping is ported/tested; not yet connected to native award sequence",
+    "Compare-only source scene/lifecycle/grouping checks added to CI"
+  ],
+  "checks": {
+    "host": 253,
+    "standalone": 33,
+    "source_replays": "11camera/passsort cases,566pool events,237Train lifecycle events,132sort entries;250Pc inputs including35expected source failures",
+    "regular_device": "normal/Turbo/fiveVS,tap acceleration,infinite/manualstop,Volume1\u21920\u21921 PASS",
+    "train_device": "one/25glows,clock-only no savewrites,hold-left exitQA,infinite/manualstop,short2FS Summary\u2192Base PASS",
+    "framebuffer_captures": 4,
+    "bytes_each": 434312,
+    "crc_match": true,
+    "outside_old_grid_changed_pixels": 4044,
+    "regular_QA_audio_underruns": 0,
+    "regular_QA_fx_errors": 0,
+    "regular_QA_clock_errors": 0,
+    "root_reviewer": "independent read-only source/runtime review found no actionable issues within audited settled/Train/WinGroups scope"
+  },
+  "device_cadence": {
+    "scope": "actual completed partial transfers; USB dumps excluded; no optical proof",
+    "broad_motion": {
+      "intervals": 1919,
+      "average_us": 29690,
+      "average_fps": 33.681,
+      "worst_us": 102013
+    },
+    "vs_subset": {
+      "intervals": 846,
+      "average_us": 34592,
+      "average_fps": 28.908
+    },
+    "one_glow": {
+      "intervals": 183,
+      "average_fps": 36.066
+    },
+    "25_synchronized_glows": {
+      "intervals": 85,
+      "average_fps": 16.486
+    },
+    "heavy_run_cumulative_worst_us_including_case_transition": 103156,
+    "heavy_30_fps_target_met": false
+  },
+  "quiet_settings": {
+    "volume_percent": 1,
+    "sound": true,
+    "music": true,
+    "auto": 0,
+    "mode": "Base",
+    "phase": "Ready"
+  },
+  "muted_profiling": {
+    "temporary_app_sha256": "3c447e98ff3c268b12f034ba68c135687cefca2d1f2aa4579f2749cf3353867d",
+    "duration_ms": 8160,
+    "cases": 4,
+    "completed_panel_jobs": 140,
+    "model_unchanged": true,
+    "journal_backup_sha_same_before_and_after": true,
+    "amplifier_restored": true,
+    "audio_underruns": 2,
+    "audio_scope": "Two observed underruns in the muted staggered diagnostic. This is not a passing regular audio test and must not be hidden by its amplifier mute.",
+    "evidence": "release/source-layers-v0.2.5/profile-diagnostic.json",
+    "analysis": "release/source-layers-v0.2.5/profile-analysis.json",
+    "regular_app_restored_readback": "release/source-layers-v0.2.5/restore-regular.json"
+  },
+  "remaining": [
+    "Original moving5\u00d77/margin pool/recycling depth and update-UID bridge",
+    "Connect complete ordinary win actors, green lines, original font fitting/compositor/countups and audio/save orchestration",
+    "Persistent Train carriage/rails/focus and entry/exit scenes",
+    "Duel/Dead feature cinematics, background lighting and win-tier effects",
+    "Cache/blend/audio scheduling and consistent heavy30FPS; physical optical/reference acceptance",
+    "Original proprietary server weights/reel strips/event order unavailable; native math remains provisional"
+  ],
+  "baseline_preserved": {
+    "last_completed_release": "v0.2.4",
+    "generic_image_sha256": "12984dbad78d19526146ef2b7cec5b21670e8be51e2614e2064f9c0b00edccd8",
+    "earlier_v025_image_sha256": "54b93ecb64fe6e1280c324db3785c456b8be170550cf41206f7dea0bbf2ee034"
+  },
+  "publication": {
+    "remote": null,
+    "first_upload": "v0.2.10",
+    "then_every_tenth_patch": true
+  }
+}

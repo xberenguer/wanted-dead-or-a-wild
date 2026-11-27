@@ -17,6 +17,11 @@ pub trait ReelEffects {
     fn handles_wins(&self) -> bool {
         false
     }
+    /// Train has a separate stationary foreground object, while its visible
+    /// backing keeps moving. A connected source adapter draws that foreground.
+    fn handles_sticky_foreground(&self) -> bool {
+        false
+    }
     fn before_symbols(&mut self, _pixels: &mut [u16; PIXELS], _game: &game::Game) {}
     fn after_symbols(&mut self, _pixels: &mut [u16; PIXELS], _game: &game::Game) {}
 }
@@ -78,6 +83,14 @@ pub use crate::layout::{
     REEL_HEIGHT, REEL_PITCH_X, REEL_PITCH_Y, REEL_WIDTH, REEL_X, REEL_Y, STATIC_DX, STATIC_DY,
     SYMBOL_SIDE, WIN_DX, WIN_DY,
 };
+// All authored96px canvases, with one bounded column of transfer padding on
+// either side to retain the existing aligned panel packing path.
+pub const REEL_EFFECTS_RECT: (i32, i32, i32, i32) = (
+    (REEL_X + WIN_DX) & !1,
+    REEL_Y + WIN_DY,
+    ((REEL_X + 4 * REEL_PITCH_X + WIN_DX + 96 + 1) & !1) - ((REEL_X + WIN_DX) & !1),
+    4 * REEL_PITCH_Y + 96,
+);
 // Compatibility aliases; rectangular geometry uses explicit X/Y constants.
 pub const REEL_PITCH: i32 = REEL_PITCH_Y;
 pub const REEL_SIZE: i32 = REEL_WIDTH;
@@ -626,7 +639,6 @@ impl Canvas<'_> {
             return;
         }
         let g = &app.game;
-        self.draw_dead_counters(g);
         self.draw_reels_layers_with_effects(app, now, 0, None, effects);
         self.draw_hud(app);
         if matches!(g.phase, Phase::Intro | Phase::Summary) {
@@ -666,88 +678,21 @@ impl Canvas<'_> {
             self.game_center(app.message, 223, assets::UI, IVORY)
         }
     }
-    /// Copy one native symbol through the real cabinet window. The full
-    /// 64px authored canvas may overlap adjacent columns; only the global
-    /// viewport and complete stationary Train-wild rectangles are masked.
-    fn rolling_symbol(&mut self, g: &game::Game, id: usize, x: i32, y: i32) {
-        let viewport = (REEL_X, REEL_Y, REEL_WIDTH, REEL_HEIGHT);
-        if g.mode != Mode::Train || g.sticky == 0 {
-            self.image_clipped(
-                id,
-                x,
-                y,
-                SYMBOL_SIDE,
-                SYMBOL_SIDE,
-                viewport.0,
-                viewport.1,
-                viewport.2,
-                viewport.3,
-            );
-            return;
-        }
-        let left = x.max(REEL_X);
-        let right = (x + SYMBOL_SIDE as i32).min(REEL_X + REEL_WIDTH);
-        let top = y.max(REEL_Y);
-        let bottom = (y + SYMBOL_SIDE as i32).min(REEL_Y + REEL_HEIGHT);
-        if left >= right || top >= bottom {
-            return;
-        }
-        let mask_at = |dy: i32| {
-            let mut mask = 0u32;
-            for row in 0..5 {
-                let sy = REEL_Y + row as i32 * REEL_PITCH_Y + STATIC_DY;
-                if dy >= sy && dy < sy + SYMBOL_SIDE as i32 {
-                    mask |= (g.sticky >> (row * 5)) & 31;
-                }
-            }
-            mask
-        };
-        let mut start = top;
-        while start < bottom {
-            let mask = mask_at(start);
-            let mut end = start + 1;
-            while end < bottom && mask_at(end) == mask {
-                end += 1;
-            }
-            let mut cursor = left;
-            for column in 0..5 {
-                if mask & (1 << column) == 0 {
-                    continue;
-                }
-                let bx = REEL_X + column as i32 * REEL_PITCH_X + STATIC_DX;
-                if bx > cursor {
-                    let stop = bx.min(right);
-                    if stop > cursor {
-                        self.image_clipped(
-                            id,
-                            x,
-                            y,
-                            SYMBOL_SIDE,
-                            SYMBOL_SIDE,
-                            cursor,
-                            start,
-                            stop - cursor,
-                            end - start,
-                        );
-                    }
-                }
-                cursor = cursor.max(bx + SYMBOL_SIDE as i32).min(right);
-            }
-            if cursor < right {
-                self.image_clipped(
-                    id,
-                    x,
-                    y,
-                    SYMBOL_SIDE,
-                    SYMBOL_SIDE,
-                    cursor,
-                    start,
-                    right - cursor,
-                    end - start,
-                );
-            }
-            start = end;
-        }
+    /// Moving backing symbols remain visible under the separate Train sticky
+    /// object. Their own spin stencil is the grid window; a sticky is not a
+    /// rectangular hole cut out of that backing layer.
+    fn rolling_symbol(&mut self, id: usize, x: i32, y: i32) {
+        self.image_clipped(
+            id,
+            x,
+            y,
+            SYMBOL_SIDE,
+            SYMBOL_SIDE,
+            REEL_X,
+            REEL_Y,
+            REEL_WIDTH,
+            REEL_HEIGHT,
+        );
     }
     /// Render a continuous virtual strip; never crop moving art at cell edges.
     fn draw_rolling_reels(&mut self, g: &game::Game, travel: &[game::ReelTravel; 5]) {
@@ -763,7 +708,7 @@ impl Canvas<'_> {
             for index in first..end {
                 let y = REEL_Y + index * REEL_PITCH_Y + pixels + STATIC_DY;
                 let symbol = strip_symbol(g, c, index, sample.final_symbols);
-                self.rolling_symbol(g, 5 + symbol as usize, x, y);
+                self.rolling_symbol(5 + symbol as usize, x, y);
             }
         }
     }
@@ -798,6 +743,23 @@ impl Canvas<'_> {
             _ => 3,
         };
         if let Some(rows) = uncovered {
+            // The VS cache's rows describe only GRID. Restore the four outer
+            // bands independently so un-stenciled symbol overflow cannot leave
+            // trails, without erasing cached body pixels inside that grid.
+            let (x, y, w, h) = REEL_EFFECTS_RECT;
+            for (x, y, w, h) in [
+                (x, y, w, REEL_Y - y),
+                (x, REEL_Y + REEL_HEIGHT, w, y + h - REEL_Y - REEL_HEIGHT),
+                (x, REEL_Y, REEL_X - x, REEL_HEIGHT),
+                (
+                    REEL_X + REEL_WIDTH,
+                    REEL_Y,
+                    x + w - REEL_X - REEL_WIDTH,
+                    REEL_HEIGHT,
+                ),
+            ] {
+                self.image_clipped(background, 0, 0, W, W, x, y, w, h);
+            }
             let im = assets::IMAGES[background];
             if let Some(bytes) = self.data.get(im.offset..im.offset + PIXELS * 2) {
                 for y in 0..crate::underlay::ROWS {
@@ -813,17 +775,8 @@ impl Canvas<'_> {
                 }
             }
         } else {
-            self.image_clipped(
-                background,
-                0,
-                0,
-                W,
-                W,
-                REEL_X,
-                REEL_Y,
-                REEL_WIDTH,
-                REEL_HEIGHT,
-            );
+            let (x, y, w, h) = REEL_EFFECTS_RECT;
+            self.image_clipped(background, 0, 0, W, W, x, y, w, h);
         }
         effects.before_symbols(self.pixels, g);
         let replaced = effects.replaced_symbols();
@@ -831,13 +784,13 @@ impl Canvas<'_> {
         let travel = core::array::from_fn::<_, 5, _>(|column| {
             g.reel_travel(now.wrapping_sub(g.since), column)
         });
-        for r in 0..5 {
-            for c in 0..5 {
+        for r in (0..5).rev() {
+            for c in (0..5).rev() {
                 let x = REEL_X + c as i32 * REEL_PITCH_X;
                 let y = REEL_Y + r as i32 * REEL_PITCH_Y;
                 let mask = 1 << (r * 5 + c);
                 let sticky = g.mode == Mode::Train && g.sticky & mask != 0;
-                let moving = g.phase == Phase::Spin && c >= g.stopped as usize && !sticky;
+                let moving = g.phase == Phase::Spin && c >= g.stopped as usize;
                 if moving {
                     // Draw after all five row backgrounds, without per-cell
                     // clipping seams through the moving reel.
@@ -850,21 +803,45 @@ impl Canvas<'_> {
                         && g.duels.mask() & (1 << c) == 0;
                     // Draw win effects after every cell background. Their
                     // authored canvas extends past the individual cell.
-                    if occluded & mask == 0
-                        && replaced & mask == 0
+                    if replaced & mask == 0
                         && (!won || crate::animation::frame_count(symbol).is_none())
                     {
-                        self.image_clipped(
-                            5 + symbol as usize,
-                            x + STATIC_DX,
-                            y + STATIC_DY,
-                            SYMBOL_SIDE,
-                            SYMBOL_SIDE,
-                            REEL_X,
-                            REEL_Y,
-                            REEL_WIDTH,
-                            REEL_HEIGHT,
-                        );
+                        if occluded & mask == 0 {
+                            self.image(
+                                5 + symbol as usize,
+                                x + STATIC_DX,
+                                y + STATIC_DY,
+                                SYMBOL_SIDE,
+                                SYMBOL_SIDE,
+                            );
+                        } else {
+                            // Cached VS coverage is GRID-only. The unclipped
+                            // part of an edge symbol still needs its backing.
+                            let (fx, fy, fw, fh) = REEL_EFFECTS_RECT;
+                            for (cx, cy, cw, ch) in [
+                                (fx, fy, fw, REEL_Y - fy),
+                                (fx, REEL_Y + REEL_HEIGHT, fw, fy + fh - REEL_Y - REEL_HEIGHT),
+                                (fx, REEL_Y, REEL_X - fx, REEL_HEIGHT),
+                                (
+                                    REEL_X + REEL_WIDTH,
+                                    REEL_Y,
+                                    fx + fw - REEL_X - REEL_WIDTH,
+                                    REEL_HEIGHT,
+                                ),
+                            ] {
+                                self.image_clipped(
+                                    5 + symbol as usize,
+                                    x + STATIC_DX,
+                                    y + STATIC_DY,
+                                    SYMBOL_SIDE,
+                                    SYMBOL_SIDE,
+                                    cx,
+                                    cy,
+                                    cw,
+                                    ch,
+                                );
+                            }
+                        }
                     }
                 }
                 if !external_wins
@@ -880,8 +857,8 @@ impl Canvas<'_> {
         }
         self.draw_rolling_reels(g, &travel);
         if !external_wins && g.phase == Phase::Award {
-            for r in 0..5 {
-                for c in 0..5 {
+            for r in (0..5).rev() {
+                for c in (0..5).rev() {
                     if g.result.mask & (1 << (r * 5 + c)) != 0
                         && g.duels.mask() & (1 << c) == 0
                         && !(g.mode == Mode::Train && g.sticky & (1 << (r * 5 + c)) != 0)
@@ -893,7 +870,7 @@ impl Canvas<'_> {
                             REEL_X + c as i32 * REEL_PITCH_X + WIN_DX,
                             REEL_Y + r as i32 * REEL_PITCH_Y + WIN_DY,
                             now.wrapping_sub(g.since),
-                            (REEL_X, REEL_Y, REEL_WIDTH, REEL_HEIGHT),
+                            REEL_EFFECTS_RECT,
                         );
                     }
                 }
@@ -914,7 +891,35 @@ impl Canvas<'_> {
         }
 
         effects.after_symbols(self.pixels, g);
+        if g.mode == Mode::Train && !effects.handles_sticky_foreground() {
+            // Art-only fallback for previews/absent optional animation packs.
+            // It is a separate foreground, not a hole in the rolling backing.
+            for cell in (0..25).rev() {
+                if g.sticky & (1 << cell) != 0 {
+                    self.image(
+                        5 + game::WILD as usize,
+                        REEL_X + (cell % 5) as i32 * REEL_PITCH_X + STATIC_DX,
+                        REEL_Y + (cell / 5) as i32 * REEL_PITCH_Y + STATIC_DY,
+                        SYMBOL_SIDE,
+                        SYMBOL_SIDE,
+                    );
+                }
+            }
+        }
+        // Expanded effect bounds touch the physical circle near the lower
+        // corners. Clear only the short outside spans, not the whole canvas.
+        let (fx, fy, fw, fh) = REEL_EFFECTS_RECT;
+        for y in fy..fy + fh {
+            let [left, right] = ROUND_SPANS[y as usize];
+            let start = y as usize * W;
+            self.pixels[start + fx as usize..start + i32::from(left).clamp(fx, fx + fw) as usize]
+                .fill(0);
+            self.pixels
+                [start + i32::from(right).clamp(fx, fx + fw) as usize..start + (fx + fw) as usize]
+                .fill(0);
+        }
 
+        self.draw_dead_counters(g);
         if g.max_win && g.phase == Phase::Award && g.mode == Mode::Base {
             self.game_panel(200, 82);
             self.game_center("MAX WIN 12500x", 209, assets::SANCREEK, GOLD);
