@@ -1,0 +1,24 @@
+{
+  "result": "No blocker found in integrated production diff, read-only review",
+  "branch": "development/v0.2.6",
+  "files_sha256": {
+    "src/preferences.rs": "0e5c917b04be2ce0c49897b4b3369a255bf2afb8a6bb20c7afa8cfc5faa906a0",
+    "firmware/src/store.rs": "f53aeb17130ed027ac95a7ec7afbe45cc7c90e5045387e2b6ad43e37b9863f81",
+    "firmware/src/main.rs": "126d6fc0635329b12e05819a70104d455b29f8f7c04fdb35095b07dc15f48d57",
+    "src/lib.rs": "230e0510140f8e3beba5c93047a0a7514dea99a5059dc225df4a929286078f83",
+    "tests/preferences_persistence.rs": "44b0026fd0407eadabf58b4641e574a75a49c3b63b914d740ddf17db7923bcbc"
+  },
+  "preserved_legacy_codec_and_fresh_boot_source": {
+    "src/save.rs": true,
+    "src/app.rs": true
+  },
+  "Store_matches_reviewed_work_candidate_exactly": true,
+  "boot": "Validated Store::new/saved App remains admission source. App::fresh_boot(actualgame_seed,saved.as_ref()) remains zero-credit/no activeauto. Gate initialized after volume.min(10), before any input, baseline from decoded saved App.",
+  "retry": "Main uses dirty||retry_due; update captures latest desired settings, holds failed-I/O uncertainty even on revert, calls synchronous commit after2000ms wrapping threshold, and advances baseline only after success. Store independently prevents raw equality success while uncertain.",
+  "flash": "Only canonical preference App is encoded. Existing frames_pool.wait_idle(sound.pump), pre/post sound.pump and exclusive flash.borrow_mut remain. Slot addresses, erase/program envelopes, scan/sequence/CRC and asset layout unchanged.",
+  "controls": "No App/input/render changes; quiet1 remains1, no recorddefaults skipbootwrite, legacy75->cap10 writesonce. Gameplay/funding/history do not enter key.",
+  "diagnostics": "USB C now reports acknowledged Preferences and retry_pending, with no visual-resume claim.",
+  "portable_tests": "17 cases use actual production Store with bounded NOR fault double. No private/work fixture dependency. Required2574-byte prefixes,524+revert, native legacy decoder, all9prefs, stakes, bootcap, noauto and12000 update cases retained.",
+  "verification": "git diff --check passed; no duplicate Cargo/SDK/hardware executed by reviewer. Root test/SDK results not inferred from prior work prototype.",
+  "limits": "Code review of local v026 integration only. v025 public release/installed image unchanged; no device/FPS claim."
+}

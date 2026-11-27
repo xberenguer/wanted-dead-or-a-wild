@@ -4,6 +4,8 @@ A Rust, offline, play-money recreation of **Wanted Dead or a Wild**. The current
 
 **Current version: v0.2.5 development preview.** [Firmware and release assets](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.5) · [Current build and device verification](release/current.json) · [Gameplay and gallery](docs/GAMEPLAY.md). The full-fidelity goal is unfinished.
 
+This local development branch is preparing **v0.2.6** while the device is unplugged. It changes preferences persistence and timing diagnostics. The compiled candidate is unflashed; the installed app, published release and captures below remain v0.2.5. [Development status](docs/DEVELOPMENT.md)
+
 ## Watch gameplay
 
 These are **silent recordings of the current Rust simulator on the host computer**, sampled at 30 source frames/second and encoded at 352×352. Symbols, wins and multipliers come from the unchanged simulator's seeded RNG and real credit/buy flow; nothing was hand-posed. GIF downscaling/palette conversion is explicit. This is not physical-device FPS or original-casino footage.

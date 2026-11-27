@@ -10,6 +10,8 @@ pub struct Store {
     slot: usize,
     sequence: u64,
     previous: [u8; SIZE],
+    // A failed program may already contain a complete CRC-valid record.
+    uncertain: bool,
     pub writes: u32,
     pub errors: u32,
 }
@@ -19,6 +21,7 @@ impl Store {
             slot: 15,
             sequence: 0,
             previous: [0; SIZE],
+            uncertain: false,
             writes: 0,
             errors: 0,
         };
@@ -50,7 +53,7 @@ impl Store {
     }
     pub fn update(&mut self, flash: &mut FlashStorage<'_>, app: &App) -> bool {
         let state = save::encode(app);
-        if state == self.previous {
+        if state == self.previous && !self.uncertain {
             return true;
         }
         let slot = (self.slot + 1) % 16;
@@ -66,12 +69,14 @@ impl Store {
             .is_ok()
         {
             self.previous = state;
+            self.uncertain = false;
             self.slot = slot;
             self.sequence += 1;
             self.writes += 1;
             true
         } else {
             self.errors += 1;
+            self.uncertain = true;
             false
         }
     }

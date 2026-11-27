@@ -1,0 +1,38 @@
+{
+  "version": "0.2.6",
+  "status": "local development; not flashed or published; diagnostics integration ongoing",
+  "published_and_installed": "0.2.5",
+  "device_connection": "unplugged by user",
+  "first_candidate": {
+    "filename": "wanted-waveshare-v0.2.6.bin",
+    "sha256": "baf7cab0c1e83ca0d7aba24f616575ac39d837bb4b1dc68155512c6c59185272",
+    "bytes": 1079664,
+    "maximum_app_bytes": 1114112,
+    "build_evidence": "release/preferences-v0.2.6/first-build.json"
+  },
+  "checks": {
+    "host_tests": 362,
+    "host_failed": 0,
+    "native": {
+      "performed": false,
+      "reason": "Device unplugged; physical timing/audio/reset acceptance pending."
+    },
+    "publication_gate": {
+      "passed": false,
+      "reason": "release/current.json correctly remains installed v0.2.5; development version0.2.6 has no native acceptance evidence."
+    }
+  },
+  "evidence_sha256": {
+    "release/preferences-v0.2.6/first-build.json": "e1dfde9348dbc37fd8cd602c63855be3951649dce3d640e6926496b6fc5b0458",
+    "release/preferences-v0.2.6/host-checks.json": "8fdbd486c66ffcbcfa85b4f8c5fa9506de7afeb8f66c1f1947a982537680b2f1",
+    "release/preferences-v0.2.6/host.log": "b58cec8bbe1adea214f45543f7604371bc353a68250d0fc868c6127c9b8e883b",
+    "release/preferences-v0.2.6/independent-integration-review.json": "2eb5b366fc38bf498a5bc417bea32306f9d1d2efb3a5e1fd282e436ea13c666e",
+    "release/preferences-v0.2.6/independent-integration-review.md": "f57ca44258cff8e8279632d78e492786030956f5681ed6e4781caa6563ee8e54",
+    "release/preferences-v0.2.6/source-and-cleanup-checks.json": "ba07d901e678c1248a4084c71002bce55c3a2867c6ef44496e023cb01b0c7267"
+  },
+  "limits": [
+    "No new native FPS or flash-endurance measurement",
+    "Reset before successful retry can restore a complete unacknowledged preference record",
+    "Current v0.2.5 native evidence does not validate v0.2.6"
+  ]
+}

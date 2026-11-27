@@ -37,6 +37,7 @@ use esp_storage::FlashStorage;
 use wanted_round::{
     app::App,
     assets::ASSET_BYTES,
+    preferences::DurablePreferences,
     render::{Canvas, PIXELS},
 };
 esp_bootloader_esp_idf::esp_app_desc!();
@@ -355,6 +356,8 @@ fn main() -> ! {
         len - vs_offset - vs_assets::MEMORY_BYTES
     );
     app.volume = app.volume.min(10);
+    let mut durable_preferences = DurablePreferences::new(&app, saved.as_ref())
+        .expect("validated loaded/default preferences");
     let mut buttons = buttons::Buttons::new();
     let mut dirty = true;
     let mut lastframe = 0;
@@ -373,9 +376,6 @@ fn main() -> ! {
         u32,
     )>; 2] = [None, None];
     let mut message_visible = [false; 2];
-    let mut last_saved = [0u8; wanted_round::save::SIZE];
-    let mut save_pending = false;
-    let mut save_retry_at = 0u32;
     // The blocking SPI2/DMA0 driver is moved exclusively to core1. Main keeps
     // I2S/DMA1, rendering, controls and USB on core0. The guard remains alive
     // for the lifetime of this non-returning function.
@@ -475,14 +475,12 @@ fn main() -> ! {
                     }
                     b'?' => next_status = now.wrapping_sub(3001),
                     b'C' => {
-                        // Read-only USB recovery diagnostic: report the last
-                        // successfully committed visual checkpoint, not the
-                        // current advancing clocks. This never causes a save.
+                        // Read-only report of acknowledged preferences. Live
+                        // game checkpoints are intentionally no longer saved.
                         esp_println::println!(
-                            "WANTED FX checkpoint effect_dt_us={} compact={:02x?}",
-                            (f64::from_le_bytes(last_saved[360..368].try_into().unwrap())
-                                * 1_000_000.) as u32,
-                            &last_saved[458..508]
+                            "WANTED PREFS acknowledged={:?} retry_pending={}",
+                            durable_preferences.committed(),
+                            durable_preferences.retry_pending()
                         );
                     }
                     b'T' | b'Y' => {
@@ -573,25 +571,19 @@ fn main() -> ! {
                 effect_clock_errors = effect_clock_errors.saturating_add(1);
             }
         }
-        if dirty || (save_pending && now.wrapping_sub(save_retry_at) >= 2000) {
-            let saved = wanted_round::save::encode(&app);
-            if !wanted_round::save::same_checkpoint(&saved, &last_saved)
-                && (!save_pending || now.wrapping_sub(save_retry_at) >= 2000)
-            {
+        if dirty || durable_preferences.retry_due(now) {
+            let result = durable_preferences.update(&app, now, |canonical| {
                 // Never park core1 in the middle of an SDK lock. Drain panel
                 // jobs first; documented auto-park keeps the idle core from
                 // fetching flash/PSRAM while ROM erases/programs the journal.
                 frames_pool.wait_idle(|| sound.pump());
                 sound.pump();
-                let stored = store.update(&mut flash.borrow_mut(), &app);
+                let stored = store.update(&mut flash.borrow_mut(), canonical);
                 sound.pump();
-                if stored {
-                    last_saved = saved;
-                    save_pending = false;
-                } else {
-                    save_pending = true;
-                    save_retry_at = now;
-                }
+                stored
+            });
+            if let Err(error) = result {
+                esp_println::println!("WANTED PREFS invalid={:?}", error);
             }
         }
         sound.mode(app.game.mode);

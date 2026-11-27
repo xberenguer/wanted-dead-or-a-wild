@@ -1,0 +1,10 @@
+{
+  "scope": "current v0.2.6 core and production Store tests; first candidate before timing integration",
+  "tests": 362,
+  "failed": 0,
+  "test_executables": 45,
+  "log_sha256": "b58cec8bbe1adea214f45543f7604371bc353a68250d0fc868c6127c9b8e883b",
+  "command": "CARGO_TARGET_DIR=../../work/host-target cargo +stable test --locked --all-targets",
+  "warnings": "Pre-existing warning categories retained; not a warning-clean full suite",
+  "preferences_tests": 17
+}

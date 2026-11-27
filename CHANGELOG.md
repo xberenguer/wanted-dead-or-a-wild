@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.2.6 — local development, unflashed
+
+- Admit journal writes only for nine retained preferences; session outcomes, credits, RNG and animation updates no longer trigger persistence.
+- Preserve the current journal format and old-record migration. Build a separate deterministic compatible record only for settings commits; fresh boot and the live game remain independent.
+- Preserve uncertain-write retries at both admission and Store, including a reverted setting after a valid-but-unacknowledged record.
+- Add 17 portable host tests using production Store, including 257 interrupted-program prefixes and 12,000 game updates without mock flash writes.
+- Timing diagnostics are being tightened. An SDK candidate compiles; physical/native acceptance is pending while the device is unplugged. Published/installed v0.2.5 evidence remains historical to this branch.
+
 Entries describe the behavior and evidence of their own checkpoint. Older restart tests do not override the current user-requested fresh-zero boot policy. The exact source, firmware, installation, native checks and publication state are recorded in [release/current.json](release/current.json). Future work is in [ROADMAP.md](ROADMAP.md).
 
 ## v0.2.5 — development checkpoint; full fidelity remains incomplete

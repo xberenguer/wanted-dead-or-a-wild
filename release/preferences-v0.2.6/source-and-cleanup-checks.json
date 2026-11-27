@@ -1,0 +1,34 @@
+[
+  {
+    "check": "source-scene",
+    "passed": true,
+    "command": [
+      "node",
+      "tests/fixtures/scene_order/check.cjs"
+    ]
+  },
+  {
+    "check": "native-order",
+    "passed": true,
+    "command": [
+      "node",
+      "tests/fixtures/scene_order/native-render.cjs"
+    ]
+  },
+  {
+    "check": "win-groups",
+    "passed": true,
+    "command": [
+      "node",
+      "tests/fixtures/win_groups/replay.cjs"
+    ]
+  },
+  {
+    "check": "cleanup-safety",
+    "passed": true,
+    "command": [
+      "python3",
+      "tools/test_cleanup_builds.py"
+    ]
+  }
+]

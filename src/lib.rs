@@ -13,6 +13,7 @@ pub mod feature_intro;
 pub mod game;
 pub mod layout;
 pub mod numeric_overlay;
+pub mod preferences;
 pub mod reel_motion;
 pub mod render;
 pub mod save;
