@@ -504,36 +504,23 @@ impl Canvas<'_> {
         let text = rgb(250, 250, 250);
         let bet = hud_money(g.bet() as u64);
         // All selectable bets retain their full16px font. The other two
-        // amounts share the remaining space; common balances/wins also fit
+        // amounts share the reclaimed menu-icon area equally; common values fit
         // at full size, and long values shrink only within their own field.
         let bet_width = Self::text_width(bet.str(), assets::HUD_VALUE).max(41);
-        let balance_width = (207 - bet_width) / 2;
-        let bet_x = 136 + balance_width + 6;
+        let balance_width = (233 - bet_width) / 2;
+        let bet_x = 110 + balance_width + 6;
         let win_x = bet_x + bet_width + 6;
-        let win_width = 355 - win_x;
+        let win_width = balance_width;
         self.rect(HUD_RECT.0, HUD_RECT.1, HUD_RECT.2, HUD_RECT.3, primary);
-        self.rect(109, 400, 23, 29, panel);
-        self.rect(134, 400, win_x - 139, 29, panel);
+        self.rect(109, 400, win_x - 114, 29, panel);
         self.rect(win_x - 2, 400, 357 - (win_x - 2), 29, panel);
-        let icon = assets::IMAGES[assets::HUD_MENU_ICON];
-        self.image_clipped(
-            assets::HUD_MENU_ICON,
-            112,
-            408,
-            icon.w,
-            icon.h,
-            109,
-            400,
-            23,
-            29,
-        );
         self.text_clipped(
             "BALANCE",
-            136,
+            110,
             399,
             assets::HUD,
             text,
-            (136, 399, balance_width, 12),
+            (110, 399, balance_width, 12),
         );
         self.text_clipped(
             "BET",
@@ -543,7 +530,7 @@ impl Canvas<'_> {
             text,
             (bet_x, 399, bet_width, 12),
         );
-        self.hud_value(hud_money(g.credits).str(), 136, 409, balance_width, 21);
+        self.hud_value(hud_money(g.credits).str(), 110, 409, balance_width, 21);
         self.hud_value(bet.str(), bet_x, 409, bet_width, 21);
         let background = match g.mode {
             Mode::Base => 0,
@@ -1116,22 +1103,7 @@ impl Canvas<'_> {
         };
         self.rect(102, y, 262, 35, fill);
         if focused {
-            // A three-pixel black frame and arrows remain unmistakable on
-            // the small round display, independently of green shade changes.
-            for inset in 0..3 {
-                self.border(
-                    102 + inset,
-                    y + inset,
-                    262 - inset * 2,
-                    35 - inset * 2,
-                    rgb(0, 0, 0),
-                );
-            }
-            for row in 0i32..17 {
-                let width = 9 - (row - 8).abs();
-                self.rect(88, y + 9 + row, width, 1, rgb(0, 0, 0));
-                self.rect(378 - width, y + 9 + row, width, 1, rgb(0, 0, 0));
-            }
+            self.border(102, y, 262, 35, rgb(0, 0, 0));
         } else {
             self.border(
                 102,

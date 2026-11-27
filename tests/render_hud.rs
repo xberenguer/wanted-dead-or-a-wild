@@ -8,16 +8,20 @@ use wanted_round::{
 const DATA: &[u8] = include_bytes!("../assets/wanted-assets.bin");
 const MARKER: u16 = 0x1274;
 
-fn hud(app: &App) -> Box<[u16; PIXELS]> {
+fn hud_with_data(app: &App, data: &[u8]) -> Box<[u16; PIXELS]> {
     let mut pixels: Box<[u16; PIXELS]> =
         vec![MARKER; PIXELS].into_boxed_slice().try_into().unwrap();
     Canvas {
         pixels: &mut pixels,
-        data: DATA,
+        data,
         sprites: None,
     }
     .draw_hud(app);
     pixels
+}
+
+fn hud(app: &App) -> Box<[u16; PIXELS]> {
+    hud_with_data(app, DATA)
 }
 
 fn inside(x: usize, y: usize, rect: (usize, usize, usize, usize)) -> bool {
@@ -41,7 +45,7 @@ fn changed_only_in(before: &[u16], after: &[u16], rect: (usize, usize, usize, us
 }
 
 #[test]
-fn footer_including_original_menu_glyph_fits_the_round_panel_and_partial_transfer() {
+fn burger_free_footer_fits_the_round_panel_and_existing_partial_transfer() {
     for mode in [
         Mode::Base,
         Mode::Train,
@@ -76,22 +80,7 @@ fn footer_including_original_menu_glyph_fits_the_round_panel_and_partial_transfe
                 assert!((x as i32 - 233).pow(2) + (y as i32 - 233).pow(2) <= 233 * 233);
             }
         }
-        // Read the actual U+E907 glyph, rather than accepting a fabricated
-        // three-line substitute or replacing it with a text character.
-        let icon = assets::IMAGES[assets::HUD_MENU_ICON];
-        let mut ink = 0;
-        for y in 0..icon.h {
-            for x in 0..icon.w {
-                let at = icon.offset + (y * icon.w + x) * 2;
-                let source = u16::from_le_bytes([DATA[at], DATA[at + 1]]);
-                if source != 0xf81f {
-                    ink += 1;
-                    assert_eq!(output[(408 + y) * W + 112 + x], source);
-                }
-            }
-        }
-        assert!(ink > 0);
-        assert_eq!(output[400 * W + 134], rgb(38, 38, 38));
+        assert_eq!(output[400 * W + 109], rgb(38, 38, 38));
         assert_eq!(output[399 * W + 108], rgb(13, 13, 13));
     }
 }
@@ -103,15 +92,15 @@ fn base_fields_are_independent_and_feature_only_values_do_not_leak_into_base_win
     let mut next = app;
     next.game.credits = 29087;
     let balance = hud(&next);
-    changed_only_in(&before[..], &balance[..], (136, 409, 83, 21));
+    changed_only_in(&before[..], &balance[..], (110, 409, 96, 21));
     let before = balance;
     next.game.bet_index = (next.game.bet_index + 1) % wanted_round::game::BETS.len();
     let bet = hud(&next);
-    changed_only_in(&before[..], &bet[..], (225, 409, 41, 21));
+    changed_only_in(&before[..], &bet[..], (212, 409, 41, 21));
     let before = bet;
     next.game.last_win = 1_131_746;
     let win = hud(&next);
-    changed_only_in(&before[..], &win[..], (272, 409, 83, 21));
+    changed_only_in(&before[..], &win[..], (259, 409, 96, 21));
     next.game.bonus_win = 99_999_999;
     next.game.remaining = 10;
     assert_eq!(&*hud(&next), &*win);
@@ -140,7 +129,7 @@ fn all_features_show_accumulated_total_and_the_source_free_spin_counter() {
     }
     app.game.bonus_win = 29087;
     let award = hud(&app);
-    changed_only_in(&feature[..], &award[..], (272, 409, 83, 21));
+    changed_only_in(&feature[..], &award[..], (259, 409, 96, 21));
     app.game.remaining = 3;
     let counter = hud(&app);
     changed_only_in(&award[..], &counter[..], (246, 433, 30, 20));
@@ -204,17 +193,17 @@ fn ordinary_money_and_every_selectable_bet_keep_native_16px_glyphs() {
     app.game.credits = 472_520;
     app.game.last_win = 1_131_746;
     let output = hud(&app);
-    assert_native_value(&output[..], "$4,725.20", 136, 409, 83, 20);
-    assert_native_value(&output[..], "$11,317.46", 272, 409, 83, 20);
+    assert_native_value(&output[..], "$4,725.20", 110, 409, 96, 20);
+    assert_native_value(&output[..], "$11,317.46", 259, 409, 96, 20);
     for (index, bet) in wanted_round::game::BETS.iter().copied().enumerate() {
         app.game.bet_index = index;
         let output = hud(&app);
         let (x, width) = if bet < 1_000 {
-            (225, 41)
+            (212, 41)
         } else if bet < 10_000 {
-            (220, 50)
+            (207, 50)
         } else {
-            (216, 59)
+            (203, 59)
         };
         let text = format!("${}.{:02}", bet / 100, bet % 100);
         assert_native_value(&output[..], &text, x, 409, width, 20);
@@ -243,6 +232,116 @@ fn returning_to_base_clears_the_complete_free_spins_badge_from_original_backgrou
                 output[y * W + x],
                 u16::from_le_bytes([DATA[at], DATA[at + 1]])
             );
+        }
+    }
+}
+
+#[test]
+fn original_menu_icon_asset_is_not_sampled_and_its_old_area_now_contains_balance() {
+    let mut poisoned = DATA.to_vec();
+    let icon = assets::IMAGES[assets::HUD_MENU_ICON];
+    for pixel in poisoned[icon.offset..icon.offset + icon.w * icon.h * 2].chunks_exact_mut(2) {
+        pixel.copy_from_slice(&0x1234u16.to_le_bytes());
+    }
+    for mode in [
+        Mode::Base,
+        Mode::Train,
+        Mode::Duel,
+        Mode::Collect,
+        Mode::Showdown,
+    ] {
+        let mut app = App::new(54);
+        app.game.mode = mode;
+        let normal = hud(&app);
+        assert_eq!(
+            normal,
+            hud_with_data(&app, &poisoned),
+            "HUD still reads the removed menu icon in {mode:?}"
+        );
+        assert!(
+            (409..430).any(|y| (110..134).any(|x| normal[y * W + x] == rgb(250, 250, 250))),
+            "reclaimed icon area was not used for balance text"
+        );
+    }
+}
+
+fn field_budget(bet: u32) -> (usize, usize, usize, usize) {
+    // Reviewed layout: equal balance/WIN budgets, 6px between each group and
+    // native16px bet widths. The last text column stays at354 or355.
+    if bet < 1000 {
+        (96, 212, 41, 259)
+    } else if bet < 10000 {
+        (91, 207, 50, 263)
+    } else {
+        (87, 203, 59, 268)
+    }
+}
+#[test]
+fn every_stake_has_equal_wider_money_fields_and_max_values_stay_inside_them() {
+    for (index, bet) in wanted_round::game::BETS.iter().copied().enumerate() {
+        let mut app = App::new(55);
+        app.game.bet_index = index;
+        app.game.credits = 0;
+        app.game.last_win = 0;
+        let (before_width, bet_x, bet_width, win_x) = field_budget(bet);
+        assert!(before_width >= 87);
+        assert!(110 + before_width + 6 == bet_x);
+        assert_eq!(bet_x + bet_width + 6, win_x);
+        assert!(win_x + before_width <= 355);
+        for value in [bet as u64 * 12500, u64::MAX] {
+            let before = hud(&app);
+            app.game.credits = value;
+            let balance = hud(&app);
+            changed_only_in(&before[..], &balance[..], (110, 409, before_width, 21));
+            app.game.last_win = value;
+            let win = hud(&app);
+            changed_only_in(&balance[..], &win[..], (win_x, 409, before_width, 21));
+            app.game.credits = 0;
+            app.game.last_win = 0;
+        }
+    }
+}
+#[test]
+fn direct_partial_hud_updates_equal_full_frames_for_all_modes_and_stakes() {
+    for mode in [
+        Mode::Base,
+        Mode::Train,
+        Mode::Duel,
+        Mode::Collect,
+        Mode::Showdown,
+    ] {
+        let mut app = App::new(56);
+        app.game.mode = mode;
+        app.game.remaining = 7;
+        let mut partial: Box<[u16; PIXELS]> =
+            vec![0; PIXELS].into_boxed_slice().try_into().unwrap();
+        Canvas {
+            pixels: &mut partial,
+            data: DATA,
+            sprites: None,
+        }
+        .draw(&app, 0);
+        for (index, bet) in wanted_round::game::BETS.iter().copied().enumerate() {
+            app.game.bet_index = index;
+            app.game.credits = 472520 + index as u64 * 17777;
+            app.game.last_win = bet as u64 * 12500;
+            app.game.bonus_win = app.game.last_win;
+            app.game.remaining = (index % 10 + 1) as u8;
+            Canvas {
+                pixels: &mut partial,
+                data: DATA,
+                sprites: None,
+            }
+            .draw_hud(&app);
+            let mut full: Box<[u16; PIXELS]> =
+                vec![0; PIXELS].into_boxed_slice().try_into().unwrap();
+            Canvas {
+                pixels: &mut full,
+                data: DATA,
+                sprites: None,
+            }
+            .draw(&app, 0);
+            assert_eq!(partial, full, "HUD partial/full mismatch {mode:?} bet{bet}");
         }
     }
 }

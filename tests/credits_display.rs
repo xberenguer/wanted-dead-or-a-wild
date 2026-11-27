@@ -134,7 +134,7 @@ fn every_source_digit_index_underlines_its_actual_displayed_place() {
     }
 }
 #[test]
-fn selected_actions_have_thick_black_frames_and_two_obvious_side_markers() {
+fn selected_actions_have_a_slim_dark_outline_green_fill_and_no_side_arrows() {
     let mut app = App::fresh_boot(32, None);
     app.large_button(false, 0);
     let none = frame(&app);
@@ -145,16 +145,17 @@ fn selected_actions_have_thick_black_frames_and_two_obvious_side_markers() {
         assert_eq!(display(&app.credit_editor), "$0,000.00");
         let selected = frame(&app);
         let y = if target == INSERT { 323 } else { 363 };
-        for dy in 0..3 {
-            for x in 102..364 {
-                assert_eq!(selected[(y + dy) * W + x], rgb(0, 0, 0));
-            }
+        for x in 102..364 {
+            assert_eq!(selected[y * W + x], rgb(0, 0, 0));
         }
-        for dy in 3..32 {
-            for dx in 0..3 {
-                assert_eq!(selected[(y + dy) * W + 102 + dx], rgb(0, 0, 0));
-                assert_eq!(selected[(y + dy) * W + 363 - dx], rgb(0, 0, 0));
-            }
+        for x in 103..363 {
+            assert_eq!(selected[(y + 1) * W + x], rgb(67, 160, 71));
+        }
+        for dy in 1..34 {
+            assert_eq!(selected[(y + dy) * W + 102], rgb(0, 0, 0));
+            assert_eq!(selected[(y + dy) * W + 363], rgb(0, 0, 0));
+            assert_eq!(selected[(y + dy) * W + 103], rgb(67, 160, 71));
+            assert_eq!(selected[(y + dy) * W + 362], rgb(67, 160, 71));
         }
         for range in [86..99, 368..381] {
             let black = range
@@ -166,7 +167,7 @@ fn selected_actions_have_thick_black_frames_and_two_obvious_side_markers() {
                 .flat_map(|x| (y + 9..y + 26).map(move |yy| (x, yy)))
                 .filter(|&(x, yy)| none[yy * W + x] == rgb(0, 0, 0))
                 .count();
-            assert!(black >= 70);
+            assert_eq!(black, 0, "selected actions must not draw side arrows");
             assert_eq!(inactive, 0);
         }
         assert_eq!(selected[(y + 7) * W + 110], rgb(67, 160, 71));
