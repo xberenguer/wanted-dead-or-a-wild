@@ -1,0 +1,22 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40041a76
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10cc
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x30b0
+entry 0x403c88b8
+WANTED Rust boot 0.2.5
+WANTED BUY ready=true bytes=71531
+WANTED INTRO ready=false bytes=269254
+WANTED TE begin gpio=13 target_periods=32 warmup_cycles=2 timeout_us=1000000 amp_muted=true
+WANTED TE samples=32 timeout=false elapsed_us=588121 initial_high=false final_high=true rises=35 falls=34 warmup=2 rejected=0 max_poll_gap_us=15 period_min_us=16859 period_avg_us=16876 period_max_us=16884 high_min_us=626 high_avg_us=626 high_max_us=629 low_min_us=16233 low_avg_us=16249 low_max_us=16257 te_hz_milli=59255 amp_muted=true te_off_sent=true
+WANTED TE periods_us=[16880, 16878, 16873, 16866, 16859, 16860, 16870, 16881, 16883, 16884, 16878, 16882, 16879, 16868, 16870, 16877, 16882, 16882, 16877, 16883, 16880, 16875, 16883, 16884, 16878, 16875, 16876, 16881, 16876, 16878, 16880, 16871]
+WANTED TE highs_us=[627, 626, 627, 627, 626, 626, 627, 627, 627, 627, 627, 627, 626, 626, 627, 628, 627, 627, 627, 628, 627, 626, 628, 629, 627, 627, 627, 627, 626, 627, 627, 627]
+WANTED FX restored mask=0 active=0 pending=0 frame_center=65535 effect_dt_us=26142 compact=[00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00]
+WANTED FONTS ready bytes=2844714 scratch_sram=2720 atlas_psram=0
+WANTED FX ready arena=59740 spare_psram=95076 sticky_frames=25 line_rows=2
+WANTED VS ready body_bytes=13138568 psram_arena=1673840 spare_psram=154832 source_frames=164 clips=10
+WANTED ready codec=true assets=5350420 Rust=bare-metal controls=right-menu,left-spin,hold-left-auto

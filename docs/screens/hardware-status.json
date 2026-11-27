@@ -1,0 +1,36 @@
+{
+  "source": "root hardware handoff during this audit",
+  "production_source_commit": "650089d",
+  "installed_last_verified_app_sha256": "7bb117ed4084520a204eebf3b469116498bd93ddab1db82ca1902dbf7fb7d599",
+  "candidate_app_sha256": "7bb117ed4084520a204eebf3b469116498bd93ddab1db82ca1902dbf7fb7d599",
+  "candidate_install": "PASS full app readback and limited quiet native title/card QA",
+  "buy_payload": {
+    "bytes": 71531,
+    "installed_full_readback_protected_checks": true,
+    "old_app_boot_pass": true
+  },
+  "saved_volume_percent": 1,
+  "duel_plate_payload_installed": false,
+  "duel_plate_layout_accepted": false,
+  "duel_plate_status": "WITHHELD: oversized 156 px VS and nonuniform manual spacing; intro region untouched; installed optional loader false, generic fallback remains.",
+  "evidence": "outputs/wanted-round/release/development-title-card-v0.2.5.json",
+  "native_captures": 6,
+  "source_green_pixels_per_rolling_capture": 942,
+  "rolling_slots": [
+    0,
+    1,
+    0
+  ],
+  "card_icon_crops_exact": 3,
+  "capture_bytes_each": 434312,
+  "all_capture_crc_matches": true,
+  "open_arm_cancel_no_debit": true,
+  "software_audio_vs_fx_clock_errors": 0,
+  "short_cadence": {
+    "intervals": 279,
+    "avg_us": 29010,
+    "fps": 34.471,
+    "worst_us": 54105,
+    "scope": "three Base spins including USB QA; not heavy or optical acceptance"
+  }
+}

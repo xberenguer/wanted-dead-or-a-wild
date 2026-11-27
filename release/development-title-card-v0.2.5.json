@@ -1,0 +1,100 @@
+{
+  "status": "Installed/readback verified; quiet native title/card checks PASS",
+  "version": "0.2.5 development",
+  "source_commit": "650089d",
+  "app_sha256": "7bb117ed4084520a204eebf3b469116498bd93ddab1db82ca1902dbf7fb7d599",
+  "app_bytes": 1066256,
+  "flash_app_readback_verified": true,
+  "source_validation": "development-feature-screens-v0.2.5.json",
+  "checks": [
+    "942 genuine green pixels preserved across3 real rolling captures",
+    "all3 original icon crops byte-exact to independentPNG goldens",
+    "all6 captures complete withsourceCRC matched",
+    "shop open/arm/cancel do not debit",
+    "volume1% sound/music preserved",
+    "zero software audio/VS/FX/clock errors"
+  ],
+  "native_captures": [
+    {
+      "name": "base-spin-0",
+      "slot": 0,
+      "sequence": 5,
+      "crc32": "f164d2fe",
+      "bytes": 434312,
+      "genuine_green_pixels_preserved": 942
+    },
+    {
+      "name": "base-spin-1",
+      "slot": 1,
+      "sequence": 134,
+      "crc32": "971de426",
+      "bytes": 434312,
+      "genuine_green_pixels_preserved": 942
+    },
+    {
+      "name": "base-spin-2",
+      "slot": 0,
+      "sequence": 290,
+      "crc32": "e1fc20ea",
+      "bytes": 434312,
+      "genuine_green_pixels_preserved": 942
+    },
+    {
+      "name": "buy-train",
+      "slot": 0,
+      "sequence": 402,
+      "crc32": "a7b66ccb",
+      "bytes": 434312,
+      "original_icon_pixels_matched": 10780
+    },
+    {
+      "name": "buy-duel",
+      "slot": 1,
+      "sequence": 409,
+      "crc32": "926a412e",
+      "bytes": 434312,
+      "original_icon_pixels_matched": 11880
+    },
+    {
+      "name": "buy-dead",
+      "slot": 0,
+      "sequence": 416,
+      "crc32": "142afb3a",
+      "bytes": 434312,
+      "original_icon_pixels_matched": 14960
+    }
+  ],
+  "volume_percent": 1,
+  "sound": true,
+  "music": true,
+  "auto": 0,
+  "mode": "Base",
+  "phase": "Ready",
+  "buy_ui_bytes": 71531,
+  "buy_ui_sha256": "09fef2fd8912be91aabc96821fdf2dbbfbd4e05e75def3146c0b1aef21c7de03",
+  "intro_installed": false,
+  "intro_reason": "Draft staticDuelVS badge/manualspacing failed independent source-proportion review; lower intro gap untouched. Placeholder remains until corrected.",
+  "cadence_short_sample": {
+    "panel_motion_intervals": 279,
+    "avg_interval_us": 29010,
+    "fps": 34.471,
+    "worst_us": 54105,
+    "scope": "3 Base spins during USBcapture QA; short sample, not a frame minimum or heavy-effects/optical acceptance"
+  },
+  "limitations": [
+    "source942-pixel lettering comparisons establish converted frame preservation, not optical tear-free output",
+    "native Train carriage/rails and all full bonus/splash choreography remain incomplete",
+    "ordinary full source wins/countups still unconnected",
+    "proprietary probability model unknown; measured native RTP is uncalibrated"
+  ],
+  "initial_capture_harness_retry": "First collector queried before startup finished; sent no gameplay commands, then corrected to wait for ready. Original failed harness log retained in work/title-card-device-qa.",
+  "evidence_sha256": {
+    "boot.log": "9c9ae679d72729c9840009eb24a1bca82b6c82515614bb79321862199c97739b",
+    "base-spin-1.png": "ad6cc77218ebfed6f12d456dcea5c10cf20e8378ed160c19af24e6fec85c9f09",
+    "app-install.json": "ae956a165bbab3b1ff328d411beb34870c6f32a712b1e5a46b1fb6de0cf5126b",
+    "buy-ui-install.json": "0f530f2cec4a4a26846e7f053154b3fe35d87f8e0cc0b086bc808ab5f71d8394",
+    "buy-duel.png": "f223bec473f00653df8ad84c9aba855203ee3552f9a8521377c0e9af4ce98212",
+    "device-checks.json": "67181e245bd83e12602305873dfae53c13754a6d1053555445d1416c4718305a",
+    "device-serial.log": "7694c3284683002318b6cd0de11e861afc27d47d2d874055f06d9d4f8e246082"
+  }
+}

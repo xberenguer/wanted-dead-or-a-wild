@@ -1,0 +1,219 @@
+{
+  "plan": {
+    "version": "0.2.5",
+    "kind": "buy-ui",
+    "mac": "c4:9e:7e:0c:52:58",
+    "current_app": {
+      "name": "current-app",
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v025-audio-poll.bin",
+      "sha256": "3b67c692169558e4898a30ca40daf9a4d4d960aec6126debcb0ea8ee007da432",
+      "offset": "0xef0000",
+      "bytes": 1001984
+    },
+    "pack": {
+      "magic": "WFBUY003",
+      "bytes": 71531,
+      "sha256": "09fef2fd8912be91aabc96821fdf2dbbfbd4e05e75def3146c0b1aef21c7de03",
+      "native_full_header_hex": "5746425559303033030000006b170100b9819a2000000000000000000000000062006e0050000000624e0000bde2857c6c006e00b24e00000d5d0000f5f6c89388006e00bfab0000ac6b0000704ac590",
+      "images": [
+        {
+          "width": 98,
+          "height": 110,
+          "blocks": 14,
+          "nonzero_alpha_pixels": 9047
+        },
+        {
+          "width": 108,
+          "height": 110,
+          "blocks": 14,
+          "nonzero_alpha_pixels": 10573
+        },
+        {
+          "width": 136,
+          "height": 110,
+          "blocks": 14,
+          "nonzero_alpha_pixels": 12666
+        }
+      ],
+      "blocks": 42,
+      "nonzero_alpha_pixels": 32286,
+      "offset": "0x1fc9000",
+      "end": "0x1fda76b",
+      "program_word_end": "0x1fda76c",
+      "erase_end": "0x1fdb000",
+      "erase_bytes": 73728,
+      "preserved_tail_bytes": 2197,
+      "preserved_word_padding_bytes": 1
+    },
+    "pins": [
+      {
+        "name": "base-assets",
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/assets/wanted-assets.bin",
+        "sha256": "a3dd60838765722213cba5f6717df751e51b3ecb2ceaee9de2d8b89e8d3c4cf7",
+        "offset": "0x800000",
+        "bytes": 5350420
+      },
+      {
+        "name": "partitions",
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/release/partitions.bin",
+        "sha256": "01559cbfa7d900073bed5db41ed15543b878f2648f93eda3a347a10f53f85551",
+        "offset": "0x8000",
+        "bytes": 3072
+      },
+      {
+        "name": "vs-header",
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/assets/vs/header.bin",
+        "sha256": "b0503682946326139d781d3862263dc18d44763dbbd17d11b6c936515ee8d4ae",
+        "offset": "0x1000000",
+        "bytes": 4096
+      },
+      {
+        "name": "vs-glyphs",
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/assets/vs/glyphs.bin",
+        "sha256": "d4d12805a1240eb6fd93fd304b203367cde6b6a870b6db2ec51963c3feac8584",
+        "offset": "0x1c9b000",
+        "bytes": 196916
+      },
+      {
+        "name": "fx-header",
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/assets/winfx/header.bin",
+        "sha256": "de1eb12495c6f91222cbd56bb7775e361e17c2101c9d9cfbd0ea719bdfcbce1b",
+        "offset": "0x1ccc000",
+        "bytes": 4096
+      },
+      {
+        "name": "sticky",
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/assets/winfx/sticky.bin",
+        "sha256": "c6371264986a8da584b61dfb5da14664b3f1cbad1dfe02afb3347f7bf7fc06d5",
+        "offset": "0x1ccd000",
+        "bytes": 245864
+      },
+      {
+        "name": "winline",
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/assets/winfx/winline.bin",
+        "sha256": "a11539b04b6063200a9d99b53b37e8f405e61a4fac3544698b00a4b9d0e264d5",
+        "offset": "0x1d0a000",
+        "bytes": 28896
+      },
+      {
+        "name": "countup-fonts",
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/assets/countup/fonts.bin",
+        "sha256": "debecb6f7846a7042fe1a6de7a1818cad9c691d1a277d169d12651831a2d6700",
+        "offset": "0x1d12000",
+        "bytes": 2844714
+      }
+    ],
+    "journal_writes_issued": false,
+    "app_writes_issued": false,
+    "rule": "Optional appendix only; immutable app/base/table/selector/upper assets; exact original erase-envelope rollback"
+  },
+  "installed": true,
+  "preflight_verified": true,
+  "backups_verified": true,
+  "programming_attempted": true,
+  "readback_verified": true,
+  "boot_ready": true,
+  "rollback_bytes_verified": false,
+  "rollback_verified": false,
+  "rollback_boot_ready": false,
+  "protected_verified_before_boot": true,
+  "journal_writes_issued": false,
+  "app_writes_issued": false,
+  "table_writes_issued": false,
+  "selector_writes_issued": false,
+  "errors": [],
+  "original_envelope_sha256": "88eb35a83f653f09d4fb955405762c70b13cbd7f35fc6dc9d862cb50e0e80dcd",
+  "protected_snapshots": [
+    {
+      "name": "app-slot",
+      "offset": "0xef0000",
+      "bytes": 1114112,
+      "sha256": "5a317b6f339cfa70d486879abf126e664d49d3e68694e5699e47c73560d2015c"
+    },
+    {
+      "name": "partition-sector",
+      "offset": "0x8000",
+      "bytes": 4096,
+      "sha256": "5f506bee79c7a83cb72e8478ea1f85b4148ce0bd933eb59636e9e10f2c62e828"
+    },
+    {
+      "name": "boot-selector",
+      "offset": "0x10d000",
+      "bytes": 8192,
+      "sha256": "a2a9857f292460257b0ad03b30291e797b7de9dec3c029f56343df2e44fe9a6e"
+    },
+    {
+      "name": "save-journal",
+      "offset": "0xd60000",
+      "bytes": 65536,
+      "sha256": "3a07e386bed321496f6749ddc6f9da5917515930120096bb160c86926a0769fb"
+    },
+    {
+      "name": "base-final-sector",
+      "offset": "0xd1a000",
+      "bytes": 4096,
+      "sha256": "762be0dfd35a8f0e490c534682cb5b5e3491a95050ba61b339f5f20235c10b86"
+    },
+    {
+      "name": "appendix-preceding-sector",
+      "offset": "0x1fc8000",
+      "bytes": 4096,
+      "sha256": "d868f3ffa9e1e0b1af7b6454b3c1d7f28652b4f7979287d387cae38c2d5dc037"
+    },
+    {
+      "name": "other-appendix",
+      "offset": "0xd1b000",
+      "bytes": 282624,
+      "sha256": "cd93afe14964b5348f90840b7fb74fccfd3cb8856ff842b77f53bafe70c4b334"
+    },
+    {
+      "name": "next-unused-sector",
+      "offset": "0x1fdb000",
+      "bytes": 4096,
+      "sha256": "f47a8ec3e9aff2318d896942282ad4fe37d6391c82914f54a5da8a37de1300c6"
+    },
+    {
+      "name": "base-assets",
+      "offset": "0x800000",
+      "bytes": 5350420,
+      "sha256": "a3dd60838765722213cba5f6717df751e51b3ecb2ceaee9de2d8b89e8d3c4cf7"
+    },
+    {
+      "name": "vs-header",
+      "offset": "0x1000000",
+      "bytes": 4096,
+      "sha256": "b0503682946326139d781d3862263dc18d44763dbbd17d11b6c936515ee8d4ae"
+    },
+    {
+      "name": "vs-glyphs",
+      "offset": "0x1c9b000",
+      "bytes": 196916,
+      "sha256": "d4d12805a1240eb6fd93fd304b203367cde6b6a870b6db2ec51963c3feac8584"
+    },
+    {
+      "name": "fx-header",
+      "offset": "0x1ccc000",
+      "bytes": 4096,
+      "sha256": "de1eb12495c6f91222cbd56bb7775e361e17c2101c9d9cfbd0ea719bdfcbce1b"
+    },
+    {
+      "name": "sticky",
+      "offset": "0x1ccd000",
+      "bytes": 245864,
+      "sha256": "c6371264986a8da584b61dfb5da14664b3f1cbad1dfe02afb3347f7bf7fc06d5"
+    },
+    {
+      "name": "winline",
+      "offset": "0x1d0a000",
+      "bytes": 28896,
+      "sha256": "a11539b04b6063200a9d99b53b37e8f405e61a4fac3544698b00a4b9d0e264d5"
+    },
+    {
+      "name": "countup-fonts",
+      "offset": "0x1d12000",
+      "bytes": 2844714,
+      "sha256": "debecb6f7846a7042fe1a6de7a1818cad9c691d1a277d169d12651831a2d6700"
+    }
+  ],
+  "new_envelope_sha256": "804988fdefbda275083494e96d3c3010a42b1fa7929492c5c7a55802e2473750"
+}

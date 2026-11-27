@@ -5,13 +5,13 @@
   "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
   "implementation_status": {
     "source_version": "0.2.5 in progress",
-    "source": "v0.2.5 development: original sticky art/audio/backing fixes installed; next source Reel-offset correction, buy card and static Duel plate await device installation. Full presentation incomplete.",
+    "source": "v0.2.5 development: source Reel/title correction, sticky art/audio/backing fixes and original buy-card resources installed. Static Duel draft withheld after layout review. Full presentation incomplete.",
     "installed_verified_baseline": "0.2.4",
     "v0.2.4_device_validation": "Final app readback SHA matched. Normal/Turbo/five-VS, tap acceleration, quiet controls, continuous autoplay and controlled entry/settings/award restart checks passed; optical/audio acceptance remains open.",
     "installed_development": {
-      "commit": "0feed40",
-      "app_sha256": "3b67c692169558e4898a30ca40daf9a4d4d960aec6126debcb0ea8ee007da432",
-      "evidence": "release/development-audio-poll-v0.2.5.json"
+      "commit": "650089d",
+      "app_sha256": "7bb117ed4084520a204eebf3b469116498bd93ddab1db82ca1902dbf7fb7d599",
+      "evidence": "release/development-title-card-v0.2.5.json"
     }
   },
   "verified_reference_material": {
@@ -27,8 +27,8 @@
     "vs_body_and_numeric": "All ten original row/winner-side variants, 1,300 unique body blocks, 1,640 timeline samples at 35 FPS, and 26 genuine regular/light numeral textures. Source attachment transforms, draw order, colors, blend modes and overscan retained in the v0.2.4 source.",
     "vs_choreography": "Source sequential triggers, independent cosmetic side choice, five-action force-normal rule, progress-preserving click acceleration, held final overlays and cleanup fade integrated.",
     "vs_audio": "Original VS event routes, delays, cancellation and cleanup integrated with the existing quiet mixer. Broader physical/reference acceptance remains pending.",
-    "bonus_buy_card": "Genuine public feature-buy icons, original white/green reference card design and live80/200/400x costs; round focus/navigation adaptation, source tests passed; not yet installed.",
-    "duel_static_intro": "Correct pose3 mascot/background/VS/font assets and original English dialog; static round-fitted565 plate with independent golden. Animated mascot/fades unfinished; not yet installed."
+    "bonus_buy_card": "Genuine public icons/white-green design and80/200/400x costs; round focus/navigation adaptation. Installed icon crops match independent PNG goldens; open/arm/cancel causes no debit.",
+    "duel_static_intro": "Resource provenance verified, layout NOT accepted: source-art draft uses independent text placement/oversizedVS. Deliberately not installed; original source-relative fit/motion/fades remain unfinished."
   },
   "adaptations": [
     "Artwork scaled and rasterized for a 466x466 RGB565 round AMOLED; cannot be bit-identical to original GPU rendering.",
@@ -44,7 +44,8 @@
     "te_v0.2.3": "Measured 32 startup TE cycles on a black frame with the amplifier muted: 16.876 ms average period and 0.627 ms average high pulse. TE was disabled before gameplay; no tear-free playback claim follows.",
     "upper_flash_reader_probe": "512 high-flash cases and 128 PSRAM staging comparisons passed, with cache/MMU profiles restored; v0.2.3 was then restored and verified. This is an isolated reader probe, not complete v0.2.4 validation.",
     "v0.2.4_panel_path": "Installed one-window RAMWRC/2x4KB DMA path. Normal/Turbo/five-VS average31.74/31.58/31.38FPS; broader motion35.54FPS over1981 intervals; worst100.382ms; zeroaudio/VSerrors, volume1%, musictrue. Full/scene transfers and USB snapshots excluded; averages are not a frame minimum.",
-    "v0.2.4_restart": "Controlled USB hard resets test entry/settings/award checkpoints, no extra stake and no duplicate payout; not brownout/power-loss endurance."
+    "v0.2.4_restart": "Controlled USB hard resets test entry/settings/award checkpoints, no extra stake and no duplicate payout; not brownout/power-loss endurance.",
+    "title_card_v0.2.5": "Full app+icon readbacksPASS;3 real rolling snapshots preserve942 green-letter pixels acrossbothbuffers;3 iconcrops exact sourcePNG;6 fullsourceCRC captures;volume1/sound/musictrue;0audio/VS/FX/clockerrors. Short279-interval Base sample34.471FPS/worst54.105ms, noheavy/opticalclaim."
   },
   "known_unmatched_or_unverified": [
     "Original proprietary outcome probabilities/reel weights are unavailable; current weights are provisional and RTP is not the original game's RTP.",

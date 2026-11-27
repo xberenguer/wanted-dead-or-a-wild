@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "surfaces": 54,
+  "all17original_state_classes_covered": true,
+  "all_source_ids_resolve": true,
+  "all_source_files_exist": true,
+  "source_main_hash_exact": true,
+  "no_duplicate_full_table_per_group": true,
+  "staticDuel_layout_unaccepted_and_uninstalled_explicit": true,
+  "snapshot_drift_since_generation": [],
+  "scope": "static inventory checks; originalGPU/native timeline/audio acceptance not inferred"
+}

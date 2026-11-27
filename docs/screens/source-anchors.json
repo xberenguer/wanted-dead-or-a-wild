@@ -1,0 +1,1420 @@
+{
+  "lighting:feature_overlay_helper": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "feature_overlay_helper",
+    "source_offset": 1154990,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:feature_scene_helper": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "feature_scene_helper",
+    "source_offset": 1155234,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:ambient_fade_helper": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "ambient_fade_helper",
+    "source_offset": 1155570,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:return_to_base": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "return_to_base",
+    "source_offset": 1155883,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:feature_results": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "feature_results",
+    "source_offset": 1157011,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:duel_cleanup": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "duel_cleanup",
+    "source_offset": 1153226,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:background_setup": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "background_setup",
+    "source_offset": 1228397,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:countup_scene_dimming": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "countup_scene_dimming",
+    "source_offset": 1272129,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:train_scenery": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "train_scenery",
+    "source_offset": 1215902,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:dead_scenery": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "dead_scenery",
+    "source_offset": 1171949,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:dead_showdown": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "dead_showdown",
+    "source_offset": 1181233,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:countup_visuals": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "countup_visuals",
+    "source_offset": 686422,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:fountain_visuals": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "fountain_visuals",
+    "source_offset": 1272946,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:corner_splatter": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "corner_splatter",
+    "source_offset": 1271139,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:texture_swap": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "texture_swap",
+    "source_offset": 745073,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:tween_update": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "tween_update",
+    "source_offset": 195699,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:texture_from_color": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "texture_from_color",
+    "source_offset": 480507,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:focus_component": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "focus_component",
+    "source_offset": 720558,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:focus_constructor": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "focus_constructor",
+    "source_offset": 220737,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:focus_config": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "focus_config",
+    "source_offset": 220912,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:tween_constructor": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "tween_constructor",
+    "source_offset": 192844,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:ambient_constructor": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "ambient_constructor",
+    "source_offset": 679842,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:ambient_component": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "ambient_component",
+    "source_offset": 678559,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:win_filter_semantics": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "win_filter_semantics",
+    "source_offset": 1581394,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:win_color_configuration": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "win_color_configuration",
+    "source_offset": 1231598,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:symbol_flash_configuration": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "symbol_flash_configuration",
+    "source_offset": 1230203,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:attention_flash_configuration": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "attention_flash_configuration",
+    "source_offset": 1233632,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:startup_splash_exit": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "startup_splash_exit",
+    "source_offset": 1286538,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:dead_enter_dialog": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "dead_enter_dialog",
+    "source_offset": 1167769,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:dead_enter_transition": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "dead_enter_transition",
+    "source_offset": 1171112,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:duel_enter_dialog": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "duel_enter_dialog",
+    "source_offset": 1194552,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:duel_enter_transition": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "duel_enter_transition",
+    "source_offset": 1197974,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:train_enter_dialog": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "train_enter_dialog",
+    "source_offset": 1210537,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:train_enter_transition": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "train_enter_transition",
+    "source_offset": 1214367,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:dead_exit_transition": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "dead_exit_transition",
+    "source_offset": 1176118,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:duel_exit_transition": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "duel_exit_transition",
+    "source_offset": 1200317,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:train_exit_transition": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "evidence_id": "train_exit_transition",
+    "source_offset": 1218910,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "splash:DuelEnter": {
+    "file": "work/duel-intro/source.json",
+    "evidence_id": "DuelEnter",
+    "source_offset": 1193748,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "splash:DuelDialogFlow": {
+    "file": "work/duel-intro/source.json",
+    "evidence_id": "DuelDialogFlow",
+    "source_offset": 1194552,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "splash:DuelDialogWrapper": {
+    "file": "work/duel-intro/source.json",
+    "evidence_id": "DuelDialogWrapper",
+    "source_offset": 1196260,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "splash:DuelDialogContents": {
+    "file": "work/duel-intro/source.json",
+    "evidence_id": "DuelDialogContents",
+    "source_offset": 1196477,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "splash:DuelEnterTransition": {
+    "file": "work/duel-intro/source.json",
+    "evidence_id": "DuelEnterTransition",
+    "source_offset": 1197974,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "splash:FeatureSplashMascot": {
+    "file": "work/duel-intro/source.json",
+    "evidence_id": "FeatureSplashMascot",
+    "source_offset": 1154259,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "splash:FeatureSplashBackground": {
+    "file": "work/duel-intro/source.json",
+    "evidence_id": "FeatureSplashBackground",
+    "source_offset": 1154990,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "splash:FeatureSplashScene": {
+    "file": "work/duel-intro/source.json",
+    "evidence_id": "FeatureSplashScene",
+    "source_offset": 1155234,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "splash:featureDuelWonCount": {
+    "file": "work/duel-intro/source.json",
+    "evidence_id": "featureDuelWonCount",
+    "source_offset": 1139975,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "splash:featureNameDuel": {
+    "file": "work/duel-intro/source.json",
+    "evidence_id": "featureNameDuel",
+    "source_offset": 1140679,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "splash:featureDuelBody": {
+    "file": "work/duel-intro/source.json",
+    "evidence_id": "featureDuelBody",
+    "source_offset": 1139277,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "splash:featureFooter": {
+    "file": "work/duel-intro/source.json",
+    "evidence_id": "featureFooter",
+    "source_offset": 1143461,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "splash:FreespinModeEnum": {
+    "file": "work/duel-intro/source.json",
+    "evidence_id": "FreespinModeEnum",
+    "source_offset": 1151303,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "splash:SpineCreateMeshScale": {
+    "file": "work/duel-intro/source.json",
+    "evidence_id": "SpineCreateMeshScale",
+    "source_offset": 933874,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "splash:BackgroundInit": {
+    "file": "work/duel-intro/source.json",
+    "evidence_id": "BackgroundInit",
+    "source_offset": 744509,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "splash:BackgroundLayout": {
+    "file": "work/duel-intro/source.json",
+    "evidence_id": "BackgroundLayout",
+    "source_offset": 745381,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "splash:MainBackgroundPulseOnly": {
+    "file": "work/duel-intro/source.json",
+    "evidence_id": "MainBackgroundPulseOnly",
+    "source_offset": 1228411,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:tile_target_animation_ctor": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "tile_target_animation_ctor",
+    "source_offset": 1031698,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:symbol_animation_config_ctor": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "symbol_animation_config_ctor",
+    "source_offset": 1440451,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:winline_config_ctor": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "winline_config_ctor",
+    "source_offset": 1339375,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:vector_tween_ctor": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "vector_tween_ctor",
+    "source_offset": 192844,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:renderer_config_ctor": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "renderer_config_ctor",
+    "source_offset": 1525325,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:game_animations": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "game_animations",
+    "source_offset": 1274568,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:wanted_reel_setup": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "wanted_reel_setup",
+    "source_offset": 1229261,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:base_handle_grid_win": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "base_handle_grid_win",
+    "source_offset": 1281786,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:train_handle_grid_win": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "train_handle_grid_win",
+    "source_offset": 1223525,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:dead_show_lines_result": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "dead_show_lines_result",
+    "source_offset": 1177889,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:actor_show_wins": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "actor_show_wins",
+    "source_offset": 1345027,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:actor_sequence_wins": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "actor_sequence_wins",
+    "source_offset": 1347067,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:actor_idle_gate": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "actor_idle_gate",
+    "source_offset": 1346148,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:actor_idle_sequence": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "actor_idle_sequence",
+    "source_offset": 1346292,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:actor_start_reveal": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "actor_start_reveal",
+    "source_offset": 1377731,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:symbol_present": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "symbol_present",
+    "source_offset": 1439411,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:tile_animator_play": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "tile_animator_play",
+    "source_offset": 1025731,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:tile_animator_update": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "tile_animator_update",
+    "source_offset": 1027332,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:tile_animator_reset": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "tile_animator_reset",
+    "source_offset": 1028737,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:tile_determine_reset": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "tile_determine_reset",
+    "source_offset": 1028091,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:tile_callbacks": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "tile_callbacks",
+    "source_offset": 1028511,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:tile_set_start": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "tile_set_start",
+    "source_offset": 1029222,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:tile_set_end": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "tile_set_end",
+    "source_offset": 1029305,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:tile_set_original": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "tile_set_original",
+    "source_offset": 1029446,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:grid_renderer_show_win": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "grid_renderer_show_win",
+    "source_offset": 1405356,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:winline_remove": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "winline_remove",
+    "source_offset": 1327673,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:winline_start": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "winline_start",
+    "source_offset": 1324742,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:winline_midpoints": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "winline_midpoints",
+    "source_offset": 1335394,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:winline_segment": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "winline_segment",
+    "source_offset": 1330290,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:base_presentation_start": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "base_presentation_start",
+    "source_offset": 1295152,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:text_presentation_start": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "text_presentation_start",
+    "source_offset": 1441280,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:countup_win_filter": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "countup_win_filter",
+    "source_offset": 1311950,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:win_filter_settings": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "win_filter_settings",
+    "source_offset": 1318504,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:sticky_registration": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "sticky_registration",
+    "source_offset": 1236012,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:normal_regular_animation_registration": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "normal_regular_animation_registration",
+    "source_offset": 1229510,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:winline_filter_aliases": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "winline_filter_aliases",
+    "source_offset": 1236532,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:winline_0": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "winline_0",
+    "source_offset": 1247819,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:winline_1": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "winline_1",
+    "source_offset": 1248609,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:winline_2": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "winline_2",
+    "source_offset": 1249399,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:winline_3": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "winline_3",
+    "source_offset": 1250191,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:winline_4": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "winline_4",
+    "source_offset": 1250979,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:winline_5": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "winline_5",
+    "source_offset": 1251814,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:winline_6": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "winline_6",
+    "source_offset": 1252972,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:idle_initial_delays": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "idle_initial_delays",
+    "source_offset": 1252614,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:winline_helpers": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "winline_helpers",
+    "source_offset": 1533401,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "wins:renderer_phase_wiring": {
+    "file": "outputs/wanted-round/assets/winfx/presentation-source-evidence.json",
+    "evidence_id": "renderer_phase_wiring",
+    "source_offset": 1260376,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:actor_sequence": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "actor_sequence",
+    "source_offset": 1347067,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:actor_cancel": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "actor_cancel",
+    "source_offset": 1354948,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:actor_show": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "actor_show",
+    "source_offset": 1345027,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:actor_reveal": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "actor_reveal",
+    "source_offset": 1342686,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:actor_summary": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "actor_summary",
+    "source_offset": 1353103,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:actor_idle": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "actor_idle",
+    "source_offset": 1346292,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:text_start": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "text_start",
+    "source_offset": 1441280,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:text_end": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "text_end",
+    "source_offset": 1446058,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:countup_show": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "countup_show",
+    "source_offset": 683038,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:countup_skip": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "countup_skip",
+    "source_offset": 685264,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:countup_instant": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "countup_instant",
+    "source_offset": 696660,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:countup_multiply": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "countup_multiply",
+    "source_offset": 690192,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:countup_multiplier": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "countup_multiplier",
+    "source_offset": 698283,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:countup_tween_multiply": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "countup_tween_multiply",
+    "source_offset": 694220,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:sequencer_prototype": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "sequencer_prototype",
+    "source_offset": 1075038,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:text_registration_0": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "text_registration_0",
+    "source_offset": 1237547,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:text_registration_1": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "text_registration_1",
+    "source_offset": 1238658,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:text_registration_2": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "text_registration_2",
+    "source_offset": 1239262,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:text_registration_3": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "text_registration_3",
+    "source_offset": 1240273,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:text_registration_4": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "text_registration_4",
+    "source_offset": 1241285,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:text_registration_5": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "text_registration_5",
+    "source_offset": 1243905,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:text_registration_6": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "text_registration_6",
+    "source_offset": 1246268,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:text_registration_7": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "text_registration_7",
+    "source_offset": 1247137,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:text_registration_8": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "text_registration_8",
+    "source_offset": 1255493,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:text_registration_9": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "text_registration_9",
+    "source_offset": 1257931,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:text_registration_10": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "text_registration_10",
+    "source_offset": 1260437,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:component_update": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "component_update",
+    "source_offset": 63798,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:component_after": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "component_after",
+    "source_offset": 64096,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:state_after": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "state_after",
+    "source_offset": 1059077,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:has_phase": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "has_phase",
+    "source_offset": 1371111,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:filter_total_factor": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "filter_total_factor",
+    "source_offset": 1312200,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:is_large": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "is_large",
+    "source_offset": 1355986,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:future_many": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "future_many",
+    "source_offset": 2384682,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:text_config_constructor": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "text_config_constructor",
+    "source_offset": 1446975,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:multiplied_style_5": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "multiplied_style_5",
+    "source_offset": 1242223,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:multiplied_style_6": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "multiplied_style_6",
+    "source_offset": 1244585,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:multiplied_style_8": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "multiplied_style_8",
+    "source_offset": 1253804,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:multiplied_style_9": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "multiplied_style_9",
+    "source_offset": 1256241,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "sequence:multiplied_style_10": {
+    "file": "work/win-sequence/source-evidence.json",
+    "evidence_id": "multiplied_style_10",
+    "source_offset": 1258680,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "buy:original_feature_images": {
+    "file": "work/bonus-buy-ui/source-evidence.json",
+    "evidence_id": "original_feature_images",
+    "source_offset": 1088425,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "buy:separate_confirmation": {
+    "file": "work/bonus-buy-ui/source-evidence.json",
+    "evidence_id": "separate_confirmation",
+    "source_offset": 251909,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "buy:minimum_bet_gate": {
+    "file": "work/bonus-buy-ui/source-evidence.json",
+    "evidence_id": "minimum_bet_gate",
+    "source_offset": 126809,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "buy:maximum_bet_gate": {
+    "file": "work/bonus-buy-ui/source-evidence.json",
+    "evidence_id": "maximum_bet_gate",
+    "source_offset": 128656,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "buy:source_palette": {
+    "file": "work/bonus-buy-ui/source-evidence.json",
+    "evidence_id": "source_palette",
+    "source_offset": 3371,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "buy:card_layout": {
+    "file": "work/bonus-buy-ui/source-evidence.json",
+    "evidence_id": "card_layout",
+    "source_offset": 380802,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "buy:card_type": {
+    "file": "work/bonus-buy-ui/source-evidence.json",
+    "evidence_id": "card_type",
+    "source_offset": 382969,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "buy:card_fonts": {
+    "file": "work/bonus-buy-ui/source-evidence.json",
+    "evidence_id": "card_fonts",
+    "source_offset": 385409,
+    "offset_units": "as declared by owning evidence file; main.js Unicode offsets where specified"
+  },
+  "lighting:startup_background_swap": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "startup_background_swap",
+    "evidence_ids": [
+      "startup_splash_exit",
+      "background_setup"
+    ],
+    "behavior": "Remove startup splash, show reel scene, swap bg_splash to bg_main, show reel actor, then enter idle after.2s.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:background_brightness_breathing": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "background_brightness_breathing",
+    "evidence_ids": [
+      "background_setup",
+      "tween_constructor",
+      "tween_update"
+    ],
+    "behavior": "Repeating neutral RGB modulation on the persistent background object.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:background_pulse_persists_on_mode_texture_swap": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "background_pulse_persists_on_mode_texture_swap",
+    "evidence_ids": [
+      "background_setup",
+      "texture_swap"
+    ],
+    "behavior": "swapBackground only changes diffuse texture; persistent object color tween is not reset.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:anticipation_scene_darken": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "anticipation_scene_darken",
+    "evidence_ids": [
+      "background_setup",
+      "ambient_constructor",
+      "ambient_component"
+    ],
+    "behavior": "Background scene ambient light fades once while attention is active.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:anticipation_scene_restore": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "anticipation_scene_restore",
+    "evidence_ids": [
+      "background_setup"
+    ],
+    "behavior": "Clear attention guard and restore background scene ambient.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:feature_overlay_initial_alpha": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "feature_overlay_initial_alpha",
+    "evidence_ids": [
+      "feature_overlay_helper"
+    ],
+    "behavior": "Mode overlay starts fully transparent at z0.1.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:feature_overlay_fade_in": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "feature_overlay_fade_in",
+    "evidence_ids": [
+      "train_enter_dialog",
+      "duel_enter_dialog",
+      "dead_enter_dialog"
+    ],
+    "behavior": "Overlay covers old scene before underlying mode background/cabinet textures are swapped.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:mode_texture_pair": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "mode_texture_pair",
+    "evidence_ids": [
+      "train_enter_dialog",
+      "duel_enter_dialog",
+      "dead_enter_dialog"
+    ],
+    "behavior": "Switch persistent scenery background and the original complete reel cabinet image.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:feature_dialog_flicker": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "feature_dialog_flicker",
+    "evidence_ids": [
+      "train_enter_dialog",
+      "duel_enter_dialog",
+      "dead_enter_dialog"
+    ],
+    "behavior": "Dialog alpha uses the authored randomized tween; no invented replacement curve.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:duel_dead_mascot_fades": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "duel_dead_mascot_fades",
+    "evidence_ids": [
+      "duel_enter_dialog",
+      "dead_enter_dialog"
+    ],
+    "behavior": "Original mascot Spine is faded independently of dialog.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:duel_dead_entry_reveal": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "duel_dead_entry_reveal",
+    "evidence_ids": [
+      "duel_enter_transition",
+      "dead_enter_transition"
+    ],
+    "behavior": "Restore full symbol color, fade cabinet/reels alpha0\u21921 while feature overlay alpha1\u21920.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:train_entry_black_underlay": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "train_entry_black_underlay",
+    "evidence_ids": [
+      "train_enter_dialog"
+    ],
+    "behavior": "Set background and reel scene ambient to0 over.25s; swap train textures; set cabinet/reels alpha to0 immediately.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:train_splash_fade_out": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "train_splash_fade_out",
+    "evidence_ids": [
+      "train_enter_dialog"
+    ],
+    "behavior": "Train splash background and dialog fade out before staged train arrival.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:train_entry_staged_light": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "train_entry_staged_light",
+    "evidence_ids": [
+      "train_enter_transition"
+    ],
+    "behavior": "Background/reel scene ambient fades from current value to1; rails alpha0\u21921.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:train_arrival_and_cabinet_reveal": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "train_arrival_and_cabinet_reveal",
+    "evidence_ids": [
+      "train_enter_transition"
+    ],
+    "behavior": "Train z moves from2.5 to\u2212.45 over2.5s using sine easing; then idle/less_shaking clip starts. Cabinet/reels reveal after.25s delay over.3s; state transition waits another1s.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:train_original_motion_layers": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "train_original_motion_layers",
+    "evidence_ids": [
+      "train_scenery"
+    ],
+    "behavior": "Play original moving_rails animation loop and train more_shaking/less_shaking loops; preserve authored motion.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:train_additive_focus_shader": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "train_additive_focus_shader",
+    "evidence_ids": [
+      "train_scenery",
+      "focus_constructor",
+      "focus_config",
+      "focus_component",
+      "texture_from_color"
+    ],
+    "behavior": "Add an animated original AnimeFocusShader layer; shader algorithm is not decoded in this audit.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:dead_additive_focus_shader": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "dead_additive_focus_shader",
+    "evidence_ids": [
+      "dead_scenery",
+      "focus_constructor",
+      "focus_config",
+      "focus_component",
+      "texture_from_color"
+    ],
+    "behavior": "Add original animated additive focus layer, initially zero amount.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:dead_showdown_fade_and_flash": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "dead_showdown_fade_and_flash",
+    "evidence_ids": [
+      "dead_showdown"
+    ],
+    "behavior": "Dim reel symbols by alpha while skull/showdown presentation plays; restore alpha and increase background ambient afterwards.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:dead_showdown_glow_and_focus": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "dead_showdown_glow_and_focus",
+    "evidence_ids": [
+      "dead_showdown",
+      "dead_scenery"
+    ],
+    "behavior": "Fade original reel_glow Spine layer in, pulse cabinet/reel scale1\u21921.08\u21921, then set focus amount.2.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:feature_exit_dim_and_fade": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "feature_exit_dim_and_fade",
+    "evidence_ids": [
+      "train_exit_transition",
+      "duel_exit_transition",
+      "dead_exit_transition"
+    ],
+    "behavior": "Fade original cabinet and reels out while both background/reel scenes dim for the total-win result.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:base_return_black_swap_restore": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "base_return_black_swap_restore",
+    "evidence_ids": [
+      "return_to_base"
+    ],
+    "behavior": "Remove featureSplash; fade both scenes toblack; after.5s swap base background/cabinet and restore their alpha immediately; fade ambient back to1.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:win_tier_scene_dim": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "win_tier_scene_dim",
+    "evidence_ids": [
+      "countup_scene_dimming"
+    ],
+    "behavior": "Dim background and reels scenes to.5 over.25s, except Dead Hand background is excluded.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:win_tier_scene_restore": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "win_tier_scene_restore",
+    "evidence_ids": [
+      "countup_scene_dimming"
+    ],
+    "behavior": "Restore scene ambient to1 over.25s after1500ms; click/cancel during active win sets wait0, and superTurbo uses0 after scheduling completes.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:symbol_half_color": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "symbol_half_color",
+    "evidence_ids": [
+      "win_color_configuration",
+      "win_filter_semantics"
+    ],
+    "behavior": "Dim symbol RGB to.3, not an invented global vignette. Timing depends turbo flags.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:symbol_full_color": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "symbol_full_color",
+    "evidence_ids": [
+      "win_color_configuration",
+      "win_filter_semantics"
+    ],
+    "behavior": "Restore symbol RGB1 with original turbo-dependent timing.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:win_symbol_and_duel_highlights": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "win_symbol_and_duel_highlights",
+    "evidence_ids": [
+      "symbol_flash_configuration"
+    ],
+    "behavior": "Original presentation adds RGB2.5 flashes and1.05 scale pulses in addition to tile sprites; full_duel has separate delayed flashes.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:scatter_attention_highlight": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "scatter_attention_highlight",
+    "evidence_ids": [
+      "attention_flash_configuration"
+    ],
+    "behavior": "Symbols transition fromRGB3/scale1.2 back toRGB1/scale1 over.5s using quadraticOut.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:countup_explosion_mascot_and_corner_splatter": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "countup_explosion_mascot_and_corner_splatter",
+    "evidence_ids": [
+      "countup_visuals",
+      "corner_splatter"
+    ],
+    "behavior": "Original countup attaches mascot,30FPS explosion and corner splatter layers, with source-defined alpha/position/scale tweens. Full event logic retained for roadmap.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "lighting:countup_fountain": {
+    "file": "work/animation-reference/background-lighting-audit.json",
+    "feature_id": "countup_fountain",
+    "evidence_ids": [
+      "fountain_visuals"
+    ],
+    "behavior": "Original animated shell particles start on win and stop on count completion; higher tier changes spawn delay.",
+    "scope": "literal source behavior, not production coverage"
+  },
+  "ui:progress": {
+    "file": "work/reference/index.html",
+    "line": 56,
+    "token": "id=\"ProgressIndicator\"",
+    "scope": "cached common SDK template; runtime visibility/translation/config may differ"
+  },
+  "ui:dialog": {
+    "file": "work/reference/index.html",
+    "line": 78,
+    "token": "id=\"DialogWindow\"",
+    "scope": "cached common SDK template; runtime visibility/translation/config may differ"
+  },
+  "ui:history": {
+    "file": "work/reference/index.html",
+    "line": 113,
+    "token": "id=\"BetHistoryWindow\"",
+    "scope": "cached common SDK template; runtime visibility/translation/config may differ"
+  },
+  "ui:menu": {
+    "file": "work/reference/index.html",
+    "line": 402,
+    "token": "id=\"MainMenu\"",
+    "scope": "cached common SDK template; runtime visibility/translation/config may differ"
+  },
+  "ui:audio": {
+    "file": "work/reference/index.html",
+    "line": 404,
+    "token": "id=\"SoundToggle\"",
+    "scope": "cached common SDK template; runtime visibility/translation/config may differ"
+  },
+  "ui:speed": {
+    "file": "work/reference/index.html",
+    "line": 414,
+    "token": "id=\"SuperTurboToggle\"",
+    "scope": "cached common SDK template; runtime visibility/translation/config may differ"
+  },
+  "ui:info": {
+    "file": "work/reference/index.html",
+    "line": 468,
+    "token": "id=\"GameInfoBtn\"",
+    "scope": "cached common SDK template; runtime visibility/translation/config may differ"
+  },
+  "ui:autoplay": {
+    "file": "work/reference/index.html",
+    "line": 576,
+    "token": "id=\"AutoplayNav\"",
+    "scope": "cached common SDK template; runtime visibility/translation/config may differ"
+  },
+  "ui:limits": {
+    "file": "work/reference/index.html",
+    "line": 596,
+    "token": "id=\"StopOnFeatureSection\"",
+    "scope": "cached common SDK template; runtime visibility/translation/config may differ"
+  },
+  "ui:balance": {
+    "file": "work/reference/index.html",
+    "line": 497,
+    "token": "id=\"BalanceItem\"",
+    "scope": "cached common SDK template; runtime visibility/translation/config may differ"
+  },
+  "ui:replay": {
+    "file": "work/reference/index.html",
+    "line": 657,
+    "token": "id=\"ReplayFrameHolder\"",
+    "scope": "cached common SDK template; runtime visibility/translation/config may differ"
+  },
+  "ui:presplash": {
+    "file": "work/reference/index.html",
+    "line": 651,
+    "token": "id=\"PreSplash\"",
+    "scope": "cached common SDK template; runtime visibility/translation/config may differ"
+  },
+  "sdk:error": {
+    "file": "work/reference/hacksaw-ui.min.js",
+    "unicode_character_offset": 263940,
+    "token": "showErrorDialog:function",
+    "scope": "common SDK logic; not a verified actual Wanted error instance"
+  },
+  "sdk:place_bet": {
+    "file": "work/reference/hacksaw-ui.min.js",
+    "unicode_character_offset": 166458,
+    "token": "placeBet:function",
+    "scope": "common SDK logic; not a verified actual Wanted error instance"
+  },
+  "sdk:info_population": {
+    "file": "work/reference/hacksaw-ui.min.js",
+    "unicode_character_offset": 227109,
+    "token": "populateGameInfoFeatureBuy",
+    "scope": "common SDK logic; not a verified actual Wanted error instance"
+  },
+  "tiers": {
+    "file": "work/animation-reference/main.js",
+    "unicode_character_offset": 1262664,
+    "snippet": "new Ha(0,\"\",0,null),new Ha(1.01,\"\",0,null),new Ha(2,\"\",0,null),new Ha(10,\"\",2e3,null),new Ha(20,hacksawCasino.Translation.game(\"big_win_uc\"),1800,null),new Ha(50,hacksawCasino.Translation.game(\"mega_win_uc\"),3600,null),new Ha(100,hacksawCasino.Translation.game(\"super_mega_win_uc\"),3600,null),new Ha(250,hacksawCasino.Translation.game(\"epic_win_uc\"),7e3,null)],i={x:.55,y:.5},e=p.normal,fe=new Array(e.length),r=0,y=e.length;r<y;){var D=e[F=r++];D.values=n.slotModel.reelData.parseCurves(D.values),Object.prototype.hasOwnProperty.call(D.values,\"startCurve\")||(D.values.startCurve=ge),Object.prototype.hasOwnProperty.call(D.values,\"stopCurve\")||(D.val",
+    "scope": "literal tier configuration; runtime WinFactor/tier-offset rules still apply"
+  },
+  "source_art": {
+    "file": "outputs/wanted-round/assets/fidelity.json",
+    "scope": "source provenance and explicit CPU conversion/native gaps"
+  },
+  "math": {
+    "file": "outputs/wanted-round/docs/MATH_AUDIT.md",
+    "scope": "23M native transaction audit; original probabilities unavailable"
+  },
+  "train_geometry": {
+    "file": "work/train-cabinet-audit/HANDOFF.md",
+    "scope": "source carriage/rails/focus lifecycle and original resource names"
+  },
+  "train_native": {
+    "file": "work/train-scenery-native/src/player.rs",
+    "scope": "isolated source-derived textured-quad CPU prototype, not production/native30FPS"
+  },
+  "ordinary_actors": {
+    "file": "work/win-actors/port/PORT.md",
+    "scope": "14tests/42literal widget cases; native bridge/rendering/save still incomplete"
+  },
+  "compositor": {
+    "file": "work/win-compositor/CHECKS.json",
+    "scope": "isolated CPU fit/order/font/composite proofs; not integrated GPU/device parity"
+  },
+  "motion": {
+    "file": "outputs/wanted-round/assets/reel-motion-reference.json",
+    "scope": "original curves with explicit offline-readiness policy"
+  },
+  "autoplay": {
+    "file": "outputs/wanted-round/assets/autoplay-policy.json",
+    "scope": "source timing IDs/delays; compact offline phase folding"
+  },
+  "installed": {
+    "file": "outputs/wanted-round/release/development-audio-poll-v0.2.5.json",
+    "scope": "hash/readback/native audio/capture evidence3b67"
+  },
+  "candidate": {
+    "file": "outputs/wanted-round/release/development-title-card-v0.2.5.json",
+    "scope": "7bb117 installed/readback verified; six CRC captures, source green lettering and icon crops; not full GPU/timeline/heavy-load acceptance"
+  },
+  "state:FreespinDeadEnterState": {
+    "file": "work/animation-reference/main.js",
+    "unicode_character_offset": 1166989,
+    "qualified_name": "hacksaw.games.wanted.states.FreespinDeadEnterState",
+    "snippet": "x_=((i[\"hacksaw.games.wanted.states.FreespinDeadEnterState\"]=g_).__name__=\"hacksaw.games.wanted.states.FreespinDeadEnterState\",g_.__super__=Kr,g_.prototype=e(Kr.prototype,{enter:function(){var e=this;this.appModel.resizeSignal.emit({width:this.ap"
+  },
+  "state:FreespinDeadExitState": {
+    "file": "work/animation-reference/main.js",
+    "unicode_character_offset": 1175440,
+    "qualified_name": "hacksaw.games.wanted.states.FreespinDeadExitState",
+    "snippet": ",A_=((i[\"hacksaw.games.wanted.states.FreespinDeadExitState\"]=x_).__name__=\"hacksaw.games.wanted.states.FreespinDeadExitState\",x_.__super__=Kr,x_.prototype=e(Kr.prototype,{enter:function(){var e=this,t=(this.casinoModel.popEvent(),this.publish(\"c"
+  },
+  "state:FreespinDeadResultState": {
+    "file": "work/animation-reference/main.js",
+    "unicode_character_offset": 1177781,
+    "qualified_name": "hacksaw.games.wanted.states.FreespinDeadResultState",
+    "snippet": "_=((i[\"hacksaw.games.wanted.states.FreespinDeadResultState\"]=A_).__name__=\"hacksaw.games.wanted.states.FreespinDeadResultState\",A_.__super__=Kr,A_.prototype=e(Kr.prototype,{enter:function(){for(var a=this,e=this.casinoModel.getEventData(),t=(null="
+  },
+  "state:FreespinDeadSpinState": {
+    "file": "work/animation-reference/main.js",
+    "unicode_character_offset": 1192301,
+    "qualified_name": "hacksaw.games.wanted.states.FreespinDeadSpinState",
+    "snippet": ",y_=((i[\"hacksaw.games.wanted.states.FreespinDeadSpinState\"]=w_).__name__=\"hacksaw.games.wanted.states.FreespinDeadSpinState\",w_.__super__=Kr,w_.prototype=e(Kr.prototype,{enter:function(){for(var e=this,t=(this.publish(\"casino\",\"featureRoundStar"
+  },
+  "state:FreespinDuelEnterState": {
+    "file": "work/animation-reference/main.js",
+    "unicode_character_offset": 1193641,
+    "qualified_name": "hacksaw.games.wanted.states.FreespinDuelEnterState",
+    "snippet": "b_=((i[\"hacksaw.games.wanted.states.FreespinDuelEnterState\"]=y_).__name__=\"hacksaw.games.wanted.states.FreespinDuelEnterState\",y_.__super__=Kr,y_.prototype=e(Kr.prototype,{enter:function(){var n=this,i=(this.appModel.resizeSignal.emit({width:this"
+  },
+  "state:FreespinDuelExitState": {
+    "file": "work/animation-reference/main.js",
+    "unicode_character_offset": 1199639,
+    "qualified_name": "hacksaw.games.wanted.states.FreespinDuelExitState",
+    "snippet": ",v_=((i[\"hacksaw.games.wanted.states.FreespinDuelExitState\"]=b_).__name__=\"hacksaw.games.wanted.states.FreespinDuelExitState\",b_.__super__=Kr,b_.prototype=e(Kr.prototype,{enter:function(){var e=this,t=(this.casinoModel.popEvent(),this.publish(\"c"
+  },
+  "state:FreespinDuelResultState": {
+    "file": "work/animation-reference/main.js",
+    "unicode_character_offset": 1202219,
+    "qualified_name": "hacksaw.games.wanted.states.FreespinDuelResultState",
+    "snippet": "_=((i[\"hacksaw.games.wanted.states.FreespinDuelResultState\"]=v_).__name__=\"hacksaw.games.wanted.states.FreespinDuelResultState\",v_.__super__=Kr,v_.prototype=e(Kr.prototype,{enter:function(){for(var a=this,e=this.casinoModel.getEventData(),t=(null="
+  },
+  "state:FreespinDuelSpinState": {
+    "file": "work/animation-reference/main.js",
+    "unicode_character_offset": 1208492,
+    "qualified_name": "hacksaw.games.wanted.states.FreespinDuelSpinState",
+    "snippet": ",k_=((i[\"hacksaw.games.wanted.states.FreespinDuelSpinState\"]=C_).__name__=\"hacksaw.games.wanted.states.FreespinDuelSpinState\",C_.__super__=Kr,C_.prototype=e(Kr.prototype,{enter:function(){for(var e=this,t=(this.publish(\"casino\",\"featureRoundStar"
+  },
+  "state:FreespinTrainEnterState": {
+    "file": "work/animation-reference/main.js",
+    "unicode_character_offset": 1209826,
+    "qualified_name": "hacksaw.games.wanted.states.FreespinTrainEnterState",
+    "snippet": "_=((i[\"hacksaw.games.wanted.states.FreespinTrainEnterState\"]=k_).__name__=\"hacksaw.games.wanted.states.FreespinTrainEnterState\",k_.__super__=Kr,k_.prototype=e(Kr.prototype,{enter:function(){var e=this,t=this.casinoModel.getEventData(),n=(this.publ"
+  },
+  "state:FreespinTrainExitState": {
+    "file": "work/animation-reference/main.js",
+    "unicode_character_offset": 1218231,
+    "qualified_name": "hacksaw.games.wanted.states.FreespinTrainExitState",
+    "snippet": "M_=((i[\"hacksaw.games.wanted.states.FreespinTrainExitState\"]=S_).__name__=\"hacksaw.games.wanted.states.FreespinTrainExitState\",S_.__super__=Kr,S_.prototype=e(Kr.prototype,{enter:function(){var e=this,t=(this.casinoModel.popEvent(),this.publish(\"c"
+  },
+  "state:FreespinTrainResultState": {
+    "file": "work/animation-reference/main.js",
+    "unicode_character_offset": 1220678,
+    "qualified_name": "hacksaw.games.wanted.states.FreespinTrainResultState",
+    "snippet": "=((i[\"hacksaw.games.wanted.states.FreespinTrainResultState\"]=M_).__name__=\"hacksaw.games.wanted.states.FreespinTrainResultState\",M_.__super__=Kr,M_.prototype=e(Kr.prototype,{enter:function(){for(var r=this,e=this.casinoModel.getEventData(),t=(null="
+  },
+  "state:FreespinTrainSpinState": {
+    "file": "work/animation-reference/main.js",
+    "unicode_character_offset": 1224680,
+    "qualified_name": "hacksaw.games.wanted.states.FreespinTrainSpinState",
+    "snippet": "I_=((i[\"hacksaw.games.wanted.states.FreespinTrainSpinState\"]=B_).__name__=\"hacksaw.games.wanted.states.FreespinTrainSpinState\",B_.__super__=Kr,B_.prototype=e(Kr.prototype,{enter:function(){for(var e=this,t=(this.publish(\"casino\",\"featureRoundStar"
+  },
+  "state:IdleState": {
+    "file": "work/animation-reference/main.js",
+    "unicode_character_offset": 1225955,
+    "qualified_name": "hacksaw.games.wanted.states.IdleState",
+    "snippet": "call(this)}),T_=((i[\"hacksaw.games.wanted.states.IdleState\"]=I_).__name__=\"hacksaw.games.wanted.states.IdleState\",I_.__super__=Kr,I_.prototype=e(Kr.prototype,{enter:function(){var t=this;this.subOnce(\"casino\",\"roundStarted\").handle(f"
+  },
+  "state:InitState": {
+    "file": "work/animation-reference/main.js",
+    "unicode_character_offset": 1227482,
+    "qualified_name": "hacksaw.games.wanted.states.InitState",
+    "snippet": "call(this)}),D_=((i[\"hacksaw.games.wanted.states.InitState\"]=E_).__name__=\"hacksaw.games.wanted.states.InitState\",E_.__super__=Kr,E_.prototype=e(Kr.prototype,{enter:function(){var e=this,t=(this.baseEntity.add(this.gameModel),this.ad"
+  },
+  "state:ResultState": {
+    "file": "work/animation-reference/main.js",
+    "unicode_character_offset": 1278157,
+    "qualified_name": "hacksaw.games.wanted.states.ResultState",
+    "snippet": "ll(this)}),F_=((i[\"hacksaw.games.wanted.states.ResultState\"]=D_).__name__=\"hacksaw.games.wanted.states.ResultState\",D_.__super__=Kr,D_.prototype=e(Kr.prototype,{enter:function(){for(var o=this,e=this.casinoModel.getEventData(),t=(null="
+  },
+  "state:SpinState": {
+    "file": "work/animation-reference/main.js",
+    "unicode_character_offset": 1284875,
+    "qualified_name": "hacksaw.games.wanted.states.SpinState",
+    "snippet": "call(this)}),R_=((i[\"hacksaw.games.wanted.states.SpinState\"]=F_).__name__=\"hacksaw.games.wanted.states.SpinState\",F_.__super__=Kr,F_.prototype=e(Kr.prototype,{enter:function(){var o,h=this,e=(this.publish(\"game\",\"drop\"),this.after(1."
+  },
+  "state:SplashState": {
+    "file": "work/animation-reference/main.js",
+    "unicode_character_offset": 1286442,
+    "qualified_name": "hacksaw.games.wanted.states.SplashState",
+    "snippet": "ll(this)}),P_=((i[\"hacksaw.games.wanted.states.SplashState\"]=R_).__name__=\"hacksaw.games.wanted.states.SplashState\",R_.__super__=Kr,R_.prototype=e(Kr.prototype,{enter:function(){var t=this,e=this.createSplashScene();this.sceneModel.sho"
+  }
+}

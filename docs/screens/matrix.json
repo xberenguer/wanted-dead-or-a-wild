@@ -1,0 +1,1238 @@
+{
+  "source_client": "1.75.1",
+  "source_main_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "source_main_url": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
+  "cached_ui_sha256": "e35cc850a61e76920d470c94ba56085e28768e5420b624ed382213e85a9e7837",
+  "cached_html_sha256": "4694044dad47436a18b699e202d62b2bf094f95d28eb11d64de701954b58692d",
+  "offset_units": "main registry uses Python Unicode character offsets; evidence adapters retain owning file units",
+  "original_state_classes": [
+    "FreespinDeadEnterState",
+    "FreespinDeadExitState",
+    "FreespinDeadResultState",
+    "FreespinDeadSpinState",
+    "FreespinDuelEnterState",
+    "FreespinDuelExitState",
+    "FreespinDuelResultState",
+    "FreespinDuelSpinState",
+    "FreespinTrainEnterState",
+    "FreespinTrainExitState",
+    "FreespinTrainResultState",
+    "FreespinTrainSpinState",
+    "IdleState",
+    "InitState",
+    "ResultState",
+    "SpinState",
+    "SplashState"
+  ],
+  "source_state_classes_covered": [
+    "FreespinDeadEnterState",
+    "FreespinDeadExitState",
+    "FreespinDeadResultState",
+    "FreespinDeadSpinState",
+    "FreespinDuelEnterState",
+    "FreespinDuelExitState",
+    "FreespinDuelResultState",
+    "FreespinDuelSpinState",
+    "FreespinTrainEnterState",
+    "FreespinTrainExitState",
+    "FreespinTrainResultState",
+    "FreespinTrainSpinState",
+    "IdleState",
+    "InitState",
+    "ResultState",
+    "SpinState",
+    "SplashState"
+  ],
+  "previous_installed": {
+    "path": "release/wanted-waveshare-v0.2.5-audio-poll-development.bin",
+    "sha256": "3b67c692169558e4898a30ca40daf9a4d4d960aec6126debcb0ea8ee007da432",
+    "bytes": 1001984,
+    "app_offset": "0xef0000",
+    "installed_readback_verified": true,
+    "temporary_profiler_running": false
+  },
+  "installed": {
+    "sha256": "7bb117ed4084520a204eebf3b469116498bd93ddab1db82ca1902dbf7fb7d599",
+    "bytes": 1066256
+  },
+  "candidate": {
+    "path": "release/wanted-waveshare-v0.2.5-feature-screens-development.bin",
+    "sha256": "7bb117ed4084520a204eebf3b469116498bd93ddab1db82ca1902dbf7fb7d599",
+    "bytes": 1066256,
+    "slot_bytes": 1114112,
+    "spare_bytes": 47856
+  },
+  "candidate_status": "Installed/readback verified; limited quiet title/card native QA PASS",
+  "candidate_host_tests": 287,
+  "candidate_sdk": "PASS",
+  "native_candidate_tested": true,
+  "native_scope": "Limited title/card and short Base-spin checks, not full fidelity/heavy/optical acceptance",
+  "latest_hardware_handoff": {
+    "source": "root hardware handoff during this audit",
+    "production_source_commit": "650089d",
+    "installed_last_verified_app_sha256": "7bb117ed4084520a204eebf3b469116498bd93ddab1db82ca1902dbf7fb7d599",
+    "candidate_app_sha256": "7bb117ed4084520a204eebf3b469116498bd93ddab1db82ca1902dbf7fb7d599",
+    "candidate_install": "PASS full app readback and limited quiet native title/card QA",
+    "buy_payload": {
+      "bytes": 71531,
+      "installed_full_readback_protected_checks": true,
+      "old_app_boot_pass": true
+    },
+    "saved_volume_percent": 1,
+    "duel_plate_payload_installed": false,
+    "duel_plate_layout_accepted": false,
+    "duel_plate_status": "WITHHELD: oversized 156 px VS and nonuniform manual spacing; intro region untouched; installed optional loader false, generic fallback remains.",
+    "evidence": "outputs/wanted-round/release/development-title-card-v0.2.5.json",
+    "native_captures": 6,
+    "source_green_pixels_per_rolling_capture": 942,
+    "rolling_slots": [
+      0,
+      1,
+      0
+    ],
+    "card_icon_crops_exact": 3,
+    "capture_bytes_each": 434312,
+    "all_capture_crc_matches": true,
+    "open_arm_cancel_no_debit": true,
+    "software_audio_vs_fx_clock_errors": 0,
+    "short_cadence": {
+      "intervals": 279,
+      "avg_us": 29010,
+      "fps": 34.471,
+      "worst_us": 54105,
+      "scope": "three Base spins including USB QA; not heavy or optical acceptance"
+    }
+  },
+  "all_screen_goal_uncapped": true,
+  "rows": [
+    {
+      "id": "launch",
+      "group": "Loading / launch",
+      "surface": "Boot/preloader/progress",
+      "reference_anchors": [
+        "ui:progress",
+        "state:InitState"
+      ],
+      "original_assets": [
+        "bg_splash",
+        "preloader config"
+      ],
+      "original_states": [
+        "InitState"
+      ],
+      "installed_3b67": "Black boot + bounded TE diagnostic; no source loader scene.",
+      "candidate_7bb117": "Same offline boot; appendix checks/logs added.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Capture actual original launch/progress; port only evidenced art/timing and preserve silent startup.",
+      "priority": 2
+    },
+    {
+      "id": "startup",
+      "group": "Loading / launch",
+      "surface": "Original startup splash and continue",
+      "reference_anchors": [
+        "state:SplashState",
+        "lighting:startup_splash_exit"
+      ],
+      "original_assets": [
+        "atlas splash/logo",
+        "splash card resources",
+        "bg_splash"
+      ],
+      "original_states": [
+        "SplashState"
+      ],
+      "installed_3b67": "Missing; starts directly in game.",
+      "candidate_7bb117": "Still missing.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Original splash cards/logo/text/click behavior, background swap and .2s gate; separate from feature splashes.",
+      "priority": 1
+    },
+    {
+      "id": "base_idle",
+      "group": "Base gameplay",
+      "surface": "Base idle/reel cabinet/HUD",
+      "reference_anchors": [
+        "state:IdleState",
+        "source_art"
+      ],
+      "original_assets": [
+        "bg_main",
+        "reel_bg",
+        "symbols",
+        "HacksawUI fonts"
+      ],
+      "original_states": [
+        "IdleState"
+      ],
+      "installed_3b67": "Original static art/round fit; adapted HUD; missing pulse and full idle actors.",
+      "candidate_7bb117": "Installed source Reel(+.01,-.07) origin/title fix; all 942 green source-letter pixels preserved in three rolling captures from alternating buffers.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Compare complete frame/overlay bounds at approved round fit; source idle effects and original UI spacing remain.",
+      "priority": 0
+    },
+    {
+      "id": "base_spin",
+      "group": "Base gameplay",
+      "surface": "Normal spin/reel start/cruise/stop",
+      "reference_anchors": [
+        "state:SpinState",
+        "motion"
+      ],
+      "original_assets": [
+        "original normal curves",
+        "symbol trim canvases"
+      ],
+      "original_states": [
+        "SpinState"
+      ],
+      "installed_3b67": "Source curves integrated; virtual filler/deque and server-readiness policies local.",
+      "candidate_7bb117": "Origin correction only.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Real moving 5\u00d77 pool/deque/UID/depth lifecycle, stop/clip/order and reference timed video.",
+      "priority": 1
+    },
+    {
+      "id": "turbo",
+      "group": "Base gameplay",
+      "surface": "Turbo/quick-stop/SuperTurbo",
+      "reference_anchors": [
+        "state:SpinState",
+        "motion",
+        "ui:speed"
+      ],
+      "original_assets": [
+        "original turbo curves",
+        "source speed settings"
+      ],
+      "original_states": [
+        "SpinState"
+      ],
+      "installed_3b67": "Turbo/VS tap acceleration present; simplified single toggle.",
+      "candidate_7bb117": "Same control policy.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Separate original base/feature Turbo/SuperTurbo settings and source lifecycle; all speed/skip transitions.",
+      "priority": 1
+    },
+    {
+      "id": "attention",
+      "group": "Base gameplay",
+      "surface": "Scatter attention/anticipation",
+      "reference_anchors": [
+        "lighting:anticipation_scene_darken",
+        "lighting:symbol_flash_configuration",
+        "lighting:attention_flash_configuration"
+      ],
+      "original_assets": [
+        "symbol attention flashes",
+        "scene ambient"
+      ],
+      "original_states": [],
+      "installed_3b67": "Reel/VS mechanics; original attention lighting/scales incomplete.",
+      "candidate_7bb117": "Not newly connected.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Source attention timing, RGB3/scale1.2 restoration and background dim/restore; no invented vignette.",
+      "priority": 1
+    },
+    {
+      "id": "vs",
+      "group": "Base gameplay",
+      "surface": "VS stand-off and expanded reels",
+      "reference_anchors": [
+        "state:ResultState",
+        "source_art"
+      ],
+      "original_assets": [
+        "vs_spine",
+        "26 numeral textures",
+        "source cue clips"
+      ],
+      "original_states": [
+        "ResultState"
+      ],
+      "installed_3b67": "Authentic 10 body variants/numerals/choreography/final overlays installed; CPU conversions and hitches remain.",
+      "candidate_7bb117": "Source origin correction installed. This short native QA did not repeat every VS sequence or heavy-load test.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Optical/video/audio comparison including sequential/multiple VS, acceleration, held final and cleanup; original server ordering unknown.",
+      "priority": 1
+    },
+    {
+      "id": "ordinary_serial",
+      "group": "Ordinary wins",
+      "surface": "Normal serial wins/green paylines/countups",
+      "reference_anchors": [
+        "wins:base_handle_grid_win",
+        "sequence:actor_sequence",
+        "ordinary_actors",
+        "compositor"
+      ],
+      "original_assets": [
+        "winline",
+        "digits",
+        "digits_winline",
+        "415ordinary animation frames"
+      ],
+      "original_states": [
+        "ResultState"
+      ],
+      "installed_3b67": "Original frame samples play under fallback gold blinks/solid lines; full green/retained backend unconnected.",
+      "candidate_7bb117": "Still incomplete.",
+      "work_only_evidence": "Retained actors+font/compositor proofs isolated; not a complete runtime.",
+      "remaining_acceptance": "Wire real grouping/futures/UID/lifecycle, green line reveal/erase, authentic numbers/fit/order/audio; compare normal timelines.",
+      "priority": 0
+    },
+    {
+      "id": "ordinary_turbo",
+      "group": "Ordinary wins",
+      "surface": "Turbo summarized/parallel flashes",
+      "reference_anchors": [
+        "wins:normal_regular_animation_registration",
+        "sequence:actor_sequence",
+        "ordinary_actors"
+      ],
+      "original_assets": [
+        "source normal/turbo registrations"
+      ],
+      "original_states": [],
+      "installed_3b67": "Fallback presentation.",
+      "candidate_7bb117": "Still fallback.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Distinct source Turbo flash/reset and summarized/parallel timing; preserve eager callbacks rather than fixed waits.",
+      "priority": 1
+    },
+    {
+      "id": "ordinary_idle",
+      "group": "Ordinary wins",
+      "surface": "Idle win replay/cancellation/tails",
+      "reference_anchors": [
+        "wins:actor_idle_sequence",
+        "sequence:actor_cancel",
+        "ordinary_actors"
+      ],
+      "original_assets": [
+        "source idle configurations"
+      ],
+      "original_states": [],
+      "installed_3b67": "No full source retained idle replay/tails.",
+      "candidate_7bb117": "Still unconnected.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Retain old tails into Ready/new Spin, source cancel/cleanup and fresh-owner first-bounds skip oracle.",
+      "priority": 1
+    },
+    {
+      "id": "countup_small",
+      "group": "Win tiers",
+      "surface": "Untitled/counting tier amounts",
+      "reference_anchors": [
+        "tiers",
+        "lighting:countup_visuals",
+        "compositor"
+      ],
+      "original_assets": [
+        "digits",
+        "Sancreek/Baloo source bitmap fonts"
+      ],
+      "original_states": [],
+      "installed_3b67": "HUD/ordinary fallback amounts; full main countup absent.",
+      "candidate_7bb117": "No new main countup.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Original tier-offset/countup speed/skip futures, font geometry and placements; no amount-based guessed durations.",
+      "priority": 1
+    },
+    {
+      "id": "tier_big",
+      "group": "Win tiers",
+      "surface": "Big win registration (20\u00d7 configuration)",
+      "reference_anchors": [
+        "tiers",
+        "lighting:countup_visuals",
+        "lighting:countup_scene_dimming",
+        "lighting:fountain_visuals",
+        "lighting:corner_splatter"
+      ],
+      "original_assets": [
+        "mascot",
+        "explosion",
+        "fountain_shell_a/b/star",
+        "corner splatter",
+        "original text styles"
+      ],
+      "original_states": [],
+      "installed_3b67": "Missing complete tier movie; numeric/HUD award only.",
+      "candidate_7bb117": "Still missing.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Port actual tier selection/offsets, text, mascot/explosion/particles, ambient/audio/skip/end sequence; threshold is configuration, not inferred full backend.",
+      "priority": 1
+    },
+    {
+      "id": "tier_mega",
+      "group": "Win tiers",
+      "surface": "Mega win registration (50\u00d7 configuration)",
+      "reference_anchors": [
+        "tiers",
+        "lighting:countup_visuals",
+        "lighting:countup_scene_dimming",
+        "lighting:fountain_visuals",
+        "lighting:corner_splatter"
+      ],
+      "original_assets": [
+        "mascot",
+        "explosion",
+        "fountain_shell_a/b/star",
+        "corner splatter",
+        "original text styles"
+      ],
+      "original_states": [],
+      "installed_3b67": "Missing complete tier movie; numeric/HUD award only.",
+      "candidate_7bb117": "Still missing.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Port actual tier selection/offsets, text, mascot/explosion/particles, ambient/audio/skip/end sequence; threshold is configuration, not inferred full backend.",
+      "priority": 1
+    },
+    {
+      "id": "tier_supermega",
+      "group": "Win tiers",
+      "surface": "Super Mega win registration (100\u00d7 configuration)",
+      "reference_anchors": [
+        "tiers",
+        "lighting:countup_visuals",
+        "lighting:countup_scene_dimming",
+        "lighting:fountain_visuals",
+        "lighting:corner_splatter"
+      ],
+      "original_assets": [
+        "mascot",
+        "explosion",
+        "fountain_shell_a/b/star",
+        "corner splatter",
+        "original text styles"
+      ],
+      "original_states": [],
+      "installed_3b67": "Missing complete tier movie; numeric/HUD award only.",
+      "candidate_7bb117": "Still missing.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Port actual tier selection/offsets, text, mascot/explosion/particles, ambient/audio/skip/end sequence; threshold is configuration, not inferred full backend.",
+      "priority": 1
+    },
+    {
+      "id": "tier_epic",
+      "group": "Win tiers",
+      "surface": "Epic win registration (250\u00d7 configuration)",
+      "reference_anchors": [
+        "tiers",
+        "lighting:countup_visuals",
+        "lighting:countup_scene_dimming",
+        "lighting:fountain_visuals",
+        "lighting:corner_splatter"
+      ],
+      "original_assets": [
+        "mascot",
+        "explosion",
+        "fountain_shell_a/b/star",
+        "corner splatter",
+        "original text styles"
+      ],
+      "original_states": [],
+      "installed_3b67": "Missing complete tier movie; numeric/HUD award only.",
+      "candidate_7bb117": "Still missing.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Port actual tier selection/offsets, text, mascot/explosion/particles, ambient/audio/skip/end sequence; threshold is configuration, not inferred full backend.",
+      "priority": 1
+    },
+    {
+      "id": "maxwin",
+      "group": "Win tiers",
+      "surface": "Maximum-win closure",
+      "reference_anchors": [
+        "source_art",
+        "math"
+      ],
+      "original_assets": [
+        "original max-win UI/copy requires configured reference"
+      ],
+      "original_states": [],
+      "installed_3b67": "12500\u00d7 cap enforced; simple MAXWIN text.",
+      "candidate_7bb117": "Same math/cap.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Acquire exact original cap/end visual and message; do not promote conditional Germany odds to global. Preserve one settlement.",
+      "priority": 1
+    },
+    {
+      "id": "train_splash",
+      "group": "Feature introductions",
+      "surface": "Train splash/dialog + animated mascot",
+      "reference_anchors": [
+        "state:FreespinTrainEnterState",
+        "lighting:train_enter_dialog",
+        "splash:FeatureSplashMascot"
+      ],
+      "original_assets": [
+        "bg_train_splash",
+        "mascot_anim pose2",
+        "source dialog fonts/text"
+      ],
+      "original_states": [
+        "FreespinTrainEnterState"
+      ],
+      "installed_3b67": "Generic title/10 FREE SPINS panel.",
+      "candidate_7bb117": "Still generic Train intro.",
+      "work_only_evidence": "All142pose2samples/mesh extracted; no native animation backend.",
+      "remaining_acceptance": "Correct source splash background, pose2 loop, dialog/text,1s overlay, randomized dialog tween, click/25s auto gate.",
+      "priority": 0
+    },
+    {
+      "id": "duel_splash",
+      "group": "Feature introductions",
+      "surface": "Duel splash/dialog + crossed revolvers",
+      "reference_anchors": [
+        "state:FreespinDuelEnterState",
+        "splash:DuelDialogFlow",
+        "splash:DuelDialogContents",
+        "splash:FeatureSplashMascot"
+      ],
+      "original_assets": [
+        "bg_duel",
+        "mascot_anim pose3",
+        "duel symbol",
+        "original MSDF fonts"
+      ],
+      "original_states": [
+        "FreespinDuelEnterState"
+      ],
+      "installed_3b67": "Generic title/10 FREE SPINS panel.",
+      "candidate_7bb117": "Static draft payload is withheld and the optional loader correctly reports unavailable; generic fallback remains. Layout is under review.",
+      "work_only_evidence": "Original140pose3 frames/mesh/fonts extracted. Draft byte golden proves codec preservation, not original image/layout acceptance.",
+      "remaining_acceptance": "Replace oversized156px VS/manual spacing with one source/camera-fit pipeline; then match4s mascot loop, fades/flicker, text and entry gates against timed original frames.",
+      "priority": 0
+    },
+    {
+      "id": "dead_splash",
+      "group": "Feature introductions",
+      "surface": "Dead splash/dialog + rifle mascot",
+      "reference_anchors": [
+        "state:FreespinDeadEnterState",
+        "lighting:dead_enter_dialog",
+        "splash:FeatureSplashMascot"
+      ],
+      "original_assets": [
+        "bg_dead",
+        "mascot_anim pose1",
+        "source dialog/fonts"
+      ],
+      "original_states": [
+        "FreespinDeadEnterState"
+      ],
+      "installed_3b67": "Generic Collect panel.",
+      "candidate_7bb117": "Still generic.",
+      "work_only_evidence": "140pose1samples/mesh extracted; no native movie.",
+      "remaining_acceptance": "Source pose1 and(.8,1,.8) settled tint, actual dialog/fonts/text and entry timeline; original English values only when evidenced.",
+      "priority": 0
+    },
+    {
+      "id": "train_arrival",
+      "group": "Feature introductions",
+      "surface": "Train blackout/rails/carriage arrival/reveal",
+      "reference_anchors": [
+        "lighting:train_enter_transition",
+        "train_geometry"
+      ],
+      "original_assets": [
+        "train more_shaking/less_shaking",
+        "moving_rails",
+        "noise64"
+      ],
+      "original_states": [],
+      "installed_3b67": "Missing; folded timing only.",
+      "candidate_7bb117": "Still absent in production.",
+      "work_only_evidence": "Source geometry and isolated textured5quad player; no native performance proof.",
+      "remaining_acceptance": "Blackout/1.5s staging,2.5s arrival,500 ms clip mix, delayed reel/cabinet reveal and state future gates.",
+      "priority": 0
+    },
+    {
+      "id": "duel_reveal",
+      "group": "Feature introductions",
+      "surface": "Duel splash\u2192reel scene reveal",
+      "reference_anchors": [
+        "lighting:duel_enter_transition",
+        "splash:DuelEnterTransition"
+      ],
+      "original_assets": [
+        "bg_duel",
+        "reel_bg_duel"
+      ],
+      "original_states": [],
+      "installed_3b67": "Instant generic panel\u2192game.",
+      "candidate_7bb117": "Generic intro fallback to full game, with both exchange buffers refreshed; original reveal fades are absent.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Source .25s independent overlay/mascot/reel/cabinet alpha restore, no stale regions; timed source/native comparison.",
+      "priority": 0
+    },
+    {
+      "id": "dead_reveal",
+      "group": "Feature introductions",
+      "surface": "Dead splash\u2192collect scene reveal",
+      "reference_anchors": [
+        "lighting:dead_enter_transition",
+        "lighting:dead_scenery"
+      ],
+      "original_assets": [
+        "bg_dead",
+        "reel_bg_dead",
+        "focus shader"
+      ],
+      "original_states": [],
+      "installed_3b67": "Generic panel\u2192game.",
+      "candidate_7bb117": "No new reveal choreography.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Source .25s reveal and focus initialization; actor/camera/material order.",
+      "priority": 1
+    },
+    {
+      "id": "train_play",
+      "group": "Feature gameplay",
+      "surface": "Train persistent carriage/rails/fog/focus",
+      "reference_anchors": [
+        "state:FreespinTrainSpinState",
+        "train_geometry",
+        "train_native"
+      ],
+      "original_assets": [
+        "reel_bg_train",
+        "train",
+        "moving_rails",
+        "noise64"
+      ],
+      "original_states": [
+        "FreespinTrainSpinState"
+      ],
+      "installed_3b67": "Blue original overlay correct; genuine surrounding animated scenery missing.",
+      "candidate_7bb117": "Still missing; adding Base wood would not reproduce source.",
+      "work_only_evidence": "Rowstream prototype no fullframe arena; focus omitted; no30 FPS claim.",
+      "remaining_acceptance": "Persistent source carriage+rails+fog and focus, full affected bounds/underlay/depth/clock and device cadence.",
+      "priority": 0
+    },
+    {
+      "id": "train_sticky",
+      "group": "Feature gameplay",
+      "surface": "Sticky delay/static face/glow over moving backing",
+      "reference_anchors": [
+        "state:FreespinTrainResultState",
+        "wins:sticky_registration",
+        "source_art"
+      ],
+      "original_assets": [
+        "wild_sticky25frames30FPS",
+        "sticky_wild sound"
+      ],
+      "original_states": [
+        "FreespinTrainResultState"
+      ],
+      "installed_3b67": "Authentic glow/clock/null stencil/source backed order installed; heavy 25 glows~16.6 FPS.",
+      "candidate_7bb117": "Origin correction only; baselineperf not remeasured.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Original source transient object lifecycle/lighting plus heavy30 FPS/optical/audio acceptance.",
+      "priority": 1
+    },
+    {
+      "id": "duel_fs",
+      "group": "Feature gameplay",
+      "surface": "Duel free-spin spins and result",
+      "reference_anchors": [
+        "state:FreespinDuelSpinState",
+        "state:FreespinDuelResultState",
+        "source_art"
+      ],
+      "original_assets": [
+        "bg_duel",
+        "reel_bg_duel",
+        "vs_spine/numerals"
+      ],
+      "original_states": [
+        "FreespinDuelSpinState",
+        "FreespinDuelResultState"
+      ],
+      "installed_3b67": "Mode backdrop, FS counters and VS integrated; remaining layers incomplete.",
+      "candidate_7bb117": "Card/title changes do not complete gameplay; static intro payload is withheld.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Reference full feature events/lighting/countups/audio and independent tick/stop/VS sequencing; local odds not source math.",
+      "priority": 1
+    },
+    {
+      "id": "dead_collect",
+      "group": "Feature gameplay",
+      "surface": "Dead collection/reset/bullet bar",
+      "reference_anchors": [
+        "state:FreespinDeadSpinState",
+        "state:FreespinDeadResultState",
+        "lighting:dead_scenery"
+      ],
+      "original_assets": [
+        "BulletBar",
+        "Cannon",
+        "dead digits",
+        "wild/mult source attachments"
+      ],
+      "original_states": [
+        "FreespinDeadSpinState",
+        "FreespinDeadResultState"
+      ],
+      "installed_3b67": "Collection rules/counters present; original pickup/focus/cannon/bullet visuals absent.",
+      "candidate_7bb117": "Same.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Port source action stream/order: pickups, flight, bullet removal/reset, original containers/tweens/mesh shader/audio.",
+      "priority": 0
+    },
+    {
+      "id": "dead_counters",
+      "group": "Feature gameplay",
+      "surface": "Collected-Wild/multiplier/counter typography",
+      "reference_anchors": [
+        "source_art",
+        "state:FreespinDeadResultState"
+      ],
+      "original_assets": [
+        "dead_mans_digits",
+        "source Sancreeklabels"
+      ],
+      "original_states": [],
+      "installed_3b67": "Original digit/labelart at fitted source positions installed; larger effect context absent.",
+      "candidate_7bb117": "Source origin/header correction does not complete counter animation.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Reference all counts/changes, typography color/alignment, pickups and motion; CPU565 differs from GPU.",
+      "priority": 1
+    },
+    {
+      "id": "showdown_enter",
+      "group": "Feature gameplay",
+      "surface": "Dead\u2192Showdown skull/text/glow/scale pulse",
+      "reference_anchors": [
+        "lighting:dead_showdown",
+        "lighting:dead_scenery"
+      ],
+      "original_assets": [
+        "reel_glow",
+        "showdown/skull",
+        "focus shader"
+      ],
+      "original_states": [
+        "FreespinDeadResultState"
+      ],
+      "installed_3b67": "Generic3 SHOWDOWN SPINS panel; timing folded.",
+      "candidate_7bb117": "Same.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Original skull/text timeline, fade/pulse1\u21921.08\u21921, focus amount .2 and source future; no fabricated ShowdownState class.",
+      "priority": 0
+    },
+    {
+      "id": "showdown_play",
+      "group": "Feature gameplay",
+      "surface": "Showdown Wild placements/global multiplier wins",
+      "reference_anchors": [
+        "state:FreespinDeadSpinState",
+        "state:FreespinDeadResultState",
+        "lighting:dead_showdown"
+      ],
+      "original_assets": [
+        "wild_cannon",
+        "multiplier_cannon",
+        "wild/focus/glow"
+      ],
+      "original_states": [
+        "FreespinDeadSpinState",
+        "FreespinDeadResultState"
+      ],
+      "installed_3b67": "Rules implemented; sampled positions and payout displays local.",
+      "candidate_7bb117": "Same.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Original placement/cannon/multiplier visual ordering, paylines/countups/lighting/audio; source probability model unknown.",
+      "priority": 1
+    },
+    {
+      "id": "train_exit",
+      "group": "Feature results and exits",
+      "surface": "Train gameplay\u2192result dim/fade",
+      "reference_anchors": [
+        "state:FreespinTrainExitState",
+        "lighting:feature_results"
+      ],
+      "original_assets": [
+        "featureHeader/footer",
+        "source countup fonts",
+        "featureSplash"
+      ],
+      "original_states": [
+        "FreespinTrainExitState"
+      ],
+      "installed_3b67": "Generic BONUS COMPLETE / MAX WIN panel.",
+      "candidate_7bb117": "Same generic result.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Original mode-specific reel/cabinet/ambient fade, totalWin countup, roundsplayed text and click/auto gate.",
+      "priority": 0
+    },
+    {
+      "id": "duel_exit",
+      "group": "Feature results and exits",
+      "surface": "Duel gameplay\u2192result dim/fade",
+      "reference_anchors": [
+        "state:FreespinDuelExitState",
+        "lighting:feature_results"
+      ],
+      "original_assets": [
+        "featureHeader/footer",
+        "source countup fonts",
+        "featureSplash"
+      ],
+      "original_states": [
+        "FreespinDuelExitState"
+      ],
+      "installed_3b67": "Generic BONUS COMPLETE / MAX WIN panel.",
+      "candidate_7bb117": "Same generic result.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Original mode-specific reel/cabinet/ambient fade, totalWin countup, roundsplayed text and click/auto gate.",
+      "priority": 0
+    },
+    {
+      "id": "dead_exit",
+      "group": "Feature results and exits",
+      "surface": "Dead gameplay\u2192result dim/fade",
+      "reference_anchors": [
+        "state:FreespinDeadExitState",
+        "lighting:feature_results"
+      ],
+      "original_assets": [
+        "featureHeader/footer",
+        "source countup fonts",
+        "featureSplash"
+      ],
+      "original_states": [
+        "FreespinDeadExitState"
+      ],
+      "installed_3b67": "Generic BONUS COMPLETE / MAX WIN panel.",
+      "candidate_7bb117": "Same generic result.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Original mode-specific reel/cabinet/ambient fade, totalWin countup, roundsplayed text and click/auto gate.",
+      "priority": 0
+    },
+    {
+      "id": "feature_total",
+      "group": "Feature results and exits",
+      "surface": "Feature total-win dialog/count-up",
+      "reference_anchors": [
+        "lighting:feature_results",
+        "source_art"
+      ],
+      "original_assets": [
+        "total_win_uc",
+        "freespins_played",
+        "click_to_continue_uc",
+        "original fonts"
+      ],
+      "original_states": [],
+      "installed_3b67": "Static generic total uses bonus_win.",
+      "candidate_7bb117": "Same; source field binding not fully mapped.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Bind actual original accumulatedWin event amount, source countup/futures; preserve payoff ledger independently.",
+      "priority": 1
+    },
+    {
+      "id": "return_base",
+      "group": "Feature results and exits",
+      "surface": "Result\u2192Base black swap/restore/cleanup",
+      "reference_anchors": [
+        "lighting:return_to_base",
+        "lighting:duel_cleanup",
+        "train_geometry"
+      ],
+      "original_assets": [
+        "bg_main",
+        "reel_bg",
+        "modecleanup"
+      ],
+      "original_states": [],
+      "installed_3b67": "Immediate generic summary exit to Base; ledger/history protected.",
+      "candidate_7bb117": "Full per buffer refresh for Intro exit; source exit fades still absent.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Source .5s black/swap+.5srestore, disposal and sticky/tail cleanup at original callbacks; no duplicate stake/payment.",
+      "priority": 0
+    },
+    {
+      "id": "hud",
+      "group": "HUD and menus",
+      "surface": "Balance/BET/WIN/TOTALWIN/FREE SPINS",
+      "reference_anchors": [
+        "ui:balance",
+        "source_art"
+      ],
+      "original_assets": [
+        "HacksawUI regular/bold",
+        "menu glyph"
+      ],
+      "original_states": [],
+      "installed_3b67": "Readable16 px values/9 px labels and badge, circular adaptation.",
+      "candidate_7bb117": "Source Reel-offset fixes header/effects; same readability adaptation.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Original layout bindings/locale/formatting and source subtotal/total semantics; approved round adaptation remains explicit.",
+      "priority": 1
+    },
+    {
+      "id": "menu",
+      "group": "HUD and menus",
+      "surface": "Original common menu/audio/history/info/speed",
+      "reference_anchors": [
+        "ui:menu",
+        "ui:audio",
+        "ui:speed",
+        "ui:info"
+      ],
+      "original_assets": [
+        "common SDK icons/CSS/HacksawUI"
+      ],
+      "original_states": [],
+      "installed_3b67": "Local SALOON 15-item paged menu.",
+      "candidate_7bb117": "Same local main menu.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Source template has audio/music, separate base/bonus speed toggles, history/info; current appearance/control is an adaptation, runtime availability not fully captured.",
+      "priority": 1
+    },
+    {
+      "id": "buy_cards",
+      "group": "HUD and menus",
+      "surface": "Feature selection/cards/live stake/buy price",
+      "reference_anchors": [
+        "buy:original_feature_images",
+        "buy:card_layout",
+        "buy:card_fonts"
+      ],
+      "original_assets": [
+        "3genuine feature_buy PNGs",
+        "white/green userreference"
+      ],
+      "original_states": [],
+      "installed_3b67": "Generic buy panel.",
+      "candidate_7bb117": "Installed authentic icons and white/green focused card, with live 80/200/400 prices; all three icon crops match independent source PNG goldens.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Original multi-card\u2192round focus adaptation approved; compare complete bounds/fonts/selection and every bet level on device.",
+      "priority": 0
+    },
+    {
+      "id": "buy_confirm",
+      "group": "HUD and menus",
+      "surface": "Buy confirmation/cancel/unavailable/balance gates",
+      "reference_anchors": [
+        "buy:separate_confirmation",
+        "buy:minimum_bet_gate",
+        "buy:maximum_bet_gate",
+        "sdk:place_bet"
+      ],
+      "original_assets": [
+        "source confirmation flow",
+        "providedcardpalette"
+      ],
+      "original_states": [],
+      "installed_3b67": "Simplified generic purchase flow.",
+      "candidate_7bb117": "Installed separate armed confirmation; open/arm/cancel produced no debit in native QA. Quote revalidation, bounds/500 ms gate and hold cancel are host checked.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Original confirmation dialog visual still not copied1:1; source behavior +button adaptation need devicecases incl lowbalance/changedbet.",
+      "priority": 0
+    },
+    {
+      "id": "bet_controls",
+      "group": "HUD and menus",
+      "surface": "Stake picker/min/max/locale",
+      "reference_anchors": [
+        "buy:minimum_bet_gate",
+        "buy:maximum_bet_gate",
+        "source_art"
+      ],
+      "original_assets": [
+        "HacksawUI +/- andvalue"
+      ],
+      "original_states": [],
+      "installed_3b67": "Native 17 observed/provisional levels, menu legacy wrap.",
+      "candidate_7bb117": "Card+/- clamp endpoints; live price debounce.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Complete server bet ladder/currency configuration remains missing; do not claim all original levels/locale formatting.",
+      "priority": 1
+    },
+    {
+      "id": "autoplay_panel",
+      "group": "HUD and menus",
+      "surface": "Autoplay dialog/basic/advanced options",
+      "reference_anchors": [
+        "ui:autoplay",
+        "ui:limits",
+        "autoplay"
+      ],
+      "original_assets": [
+        "commonSDK AutoplayNav/advanced controls"
+      ],
+      "original_states": [],
+      "installed_3b67": "Local finite/infinite menu and loss/win choices.",
+      "candidate_7bb117": "Same local controls.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Original dialog visuals, stop-on-feature and custom limits/runtime options vary by configuration; user-requested infinite remains an explicit adaptation.",
+      "priority": 1
+    },
+    {
+      "id": "autoplay_gates",
+      "group": "HUD and menus",
+      "surface": "Autoplay round/feature/result continuation",
+      "reference_anchors": [
+        "autoplay",
+        "lighting:feature_results"
+      ],
+      "original_assets": [
+        "source150msready,500msbetedit,25sfeaturedialog gates"
+      ],
+      "original_states": [],
+      "installed_3b67": "Source-derived waits folded into Intro/Summary; long placeholders.",
+      "candidate_7bb117": "Generic intro/result placeholders remain during folded source-derived waits; no static Duel plate was installed.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Replace timer-only waits with complete source visual/future sequence; no extra paidround after finalfinite bonus.",
+      "priority": 1
+    },
+    {
+      "id": "volume",
+      "group": "HUD and menus",
+      "surface": "Volume/mute/music and brightness",
+      "reference_anchors": [
+        "ui:audio",
+        "source_art"
+      ],
+      "original_assets": [
+        "original sound/music toggles",
+        "native volumeUI"
+      ],
+      "original_states": [],
+      "installed_3b67": "Native volume editor at 1%, quiet default/startup cap,brightness editor.",
+      "candidate_7bb117": "Same; artwork paths now poll audio.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Keep user-requested quiet controls. Original exactvolume/brightness screen is not established; classify as device utility adaptation.",
+      "priority": 2
+    },
+    {
+      "id": "history",
+      "group": "HUD and menus",
+      "surface": "Bet history/biggest wins/replay",
+      "reference_anchors": [
+        "ui:history",
+        "ui:replay"
+      ],
+      "original_assets": [
+        "SDK BetHistory tabs/date/bet/win markup"
+      ],
+      "original_states": [],
+      "installed_3b67": "Local 12-payout ring, latest 8 displayed.",
+      "candidate_7bb117": "Same.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Original template provides separate tabs/records/replay; server data, timestamps/details and observed activeUI not reproduced.",
+      "priority": 2
+    },
+    {
+      "id": "info",
+      "group": "HUD and menus",
+      "surface": "Paytable/features/general rules/info",
+      "reference_anchors": [
+        "ui:info",
+        "source_art",
+        "math"
+      ],
+      "original_assets": [
+        "cached gameinfo.html",
+        "source symbolimages"
+      ],
+      "original_states": [],
+      "installed_3b67": "Local five text pages incl controls/simulator; numericalPAY is local.",
+      "candidate_7bb117": "Same.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Original illustrated help/scrolling/tabs and populated payout/RTP/bet values need actual reference; native paytable cannot be labelled certified original.",
+      "priority": 1
+    },
+    {
+      "id": "local_controls",
+      "group": "HUD and menus",
+      "surface": "Device controls/restart/simulator disclosure",
+      "reference_anchors": [
+        "source_art"
+      ],
+      "original_assets": [
+        "native textualcontrols"
+      ],
+      "original_states": [],
+      "installed_3b67": "Local page/chord restart; autoplay stops on reboot.",
+      "candidate_7bb117": "Same.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Userrequested physical mapping/persistence are explicit adaptations; no evidence of identical original screen.",
+      "priority": 2
+    },
+    {
+      "id": "generic_dialog",
+      "group": "Dialogs / exceptional states",
+      "surface": "Common SDK message/error dialog",
+      "reference_anchors": [
+        "ui:dialog",
+        "sdk:error"
+      ],
+      "original_assets": [
+        "DialogWindow/commonSDK actions/CSS"
+      ],
+      "original_states": [],
+      "installed_3b67": "Small native LOW BALANCE/BONUS UNAVAILABLE/BET CHANGED toast; no SDK dialog skin.",
+      "candidate_7bb117": "Same error class; confirmation gate improved.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Known SDK API accepts runtime text/actions; actual Wanted-specific error copy/visibility was not captured. Obtain a normal reference case before styling/asserting parity.",
+      "priority": 2
+    },
+    {
+      "id": "network_states",
+      "group": "Dialogs / exceptional states",
+      "surface": "Connection/session/interruption/recovery displays",
+      "reference_anchors": [
+        "ui:dialog",
+        "ui:progress"
+      ],
+      "original_assets": [
+        "gameinfo interrupted-round guidance"
+      ],
+      "original_states": [],
+      "installed_3b67": "Offline save/resume/journal behavior; no original network state.",
+      "candidate_7bb117": "Same offline persistence; optional pack failures use fallback.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Specific original network/session screens are reference-unverified; do not invent text/state names or imply server recovery equivalence.",
+      "priority": 2
+    },
+    {
+      "id": "promotion_external",
+      "group": "Dialogs / exceptional states",
+      "surface": "Optional promotions/replay/real-money/lobby overlays",
+      "reference_anchors": [
+        "ui:replay",
+        "ui:presplash",
+        "ui:history"
+      ],
+      "original_assets": [
+        "commonSDK optionalmarkup"
+      ],
+      "original_states": [],
+      "installed_3b67": "No external account/promotion services.",
+      "candidate_7bb117": "Same.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Template presence is not proof of active Wanted mode. Track visible reference surfaces/configuration separately from offline semantics.",
+      "priority": 3
+    },
+    {
+      "id": "lighting",
+      "group": "All screens / transitions",
+      "surface": "Persistent pulse/ambient/cabinet controls",
+      "reference_anchors": [
+        "lighting:background_setup",
+        "lighting:texture_swap",
+        "lighting:countup_scene_dimming"
+      ],
+      "original_assets": [
+        "bg_main/train/duel/dead",
+        "cabinet variants"
+      ],
+      "original_states": [],
+      "installed_3b67": "Precomposed static backgrounds, missing original 10spulse/ambient transitions.",
+      "candidate_7bb117": "Still static.",
+      "work_only_evidence": "background-layers runtime+ABI2/recovery proposals; not native adoption.",
+      "remaining_acceptance": "Integrate checked layer provider/clock, preserve pulse across texture swaps and actual scene RGB/alpha. Work RGB8 LUT policy is not GPU proof.",
+      "priority": 1
+    },
+    {
+      "id": "fonts_geometry",
+      "group": "All screens / transitions",
+      "surface": "Authentic fonts/text transforms/render order",
+      "reference_anchors": [
+        "source_art",
+        "compositor",
+        "ordinary_actors"
+      ],
+      "original_assets": [
+        "digits/digits_winline",
+        "Sancreek/Baloo MSDF",
+        "HacksawUI"
+      ],
+      "original_states": [],
+      "installed_3b67": "Original HUD/font assets; ordinary countup fitting unconnected.",
+      "candidate_7bb117": "Original font resources exist, but the withheld Duel draft is not an accepted round layout. Retained ordinary text fitting remains work only.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Actual Number geometry, hidden clone bounds, camera fitting/depth/creation order/material/tints at every source callback; original GPU sampling unproved.",
+      "priority": 1
+    },
+    {
+      "id": "audio",
+      "group": "All screens / transitions",
+      "surface": "SFX/music/ducking/transitions/quietlevels",
+      "reference_anchors": [
+        "source_art",
+        "installed"
+      ],
+      "original_assets": [
+        "18base+20extra clips",
+        "sourceVS cues"
+      ],
+      "original_states": [],
+      "installed_3b67": "Original clips,VS/sticky cues,quietpoll fix; fullmix/sync notaccepted.",
+      "candidate_7bb117": "Native title/card QA preserved volume 1%, sound/music on, and recorded zero software audio/VS/FX/clock errors. Full original mix/timing remains open.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Time-aligned original audio for all screens/modes, layerlevels/fades/ducking, no clipping/underruns and requestedquiet control.",
+      "priority": 1
+    },
+    {
+      "id": "persistence",
+      "group": "All screens / transitions",
+      "surface": "Resume of interrupted presentations",
+      "reference_anchors": [
+        "source_art",
+        "installed"
+      ],
+      "original_assets": [
+        "source state/clock lifecycle"
+      ],
+      "original_states": [],
+      "installed_3b67": "Journal+VS/sticky boundary state; controlled reset checks.",
+      "candidate_7bb117": "Transient buy arming intentionally not resumed.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Full retained actor/intro/scene clock resume or declared restart policy, source reference and power-loss endurance; preserve one payment.",
+      "priority": 1
+    },
+    {
+      "id": "performance",
+      "group": "All screens / transitions",
+      "surface": "Display motion/tearing/frame-time/audio acceptance",
+      "reference_anchors": [
+        "installed",
+        "candidate"
+      ],
+      "original_assets": [
+        "466RGB565 roundpanel adaptation"
+      ],
+      "original_states": [],
+      "installed_3b67": "Representative VS>30 FPS; heavyTrain16.6 FPS;100 ms peaks/optical tearing remain.",
+      "candidate_7bb117": "Short installed sample: 279 panel intervals, average 29,010 us (34.471 FPS), worst 54,105 us during three Base spins and USB QA. Heavy effects and optical tearing were not accepted by this sample.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Allscreen transitions and worst featureloads under actual device profiling; no minimum 30 FPS or tear-free claim from averages/CRC.",
+      "priority": 0
+    },
+    {
+      "id": "mathematics",
+      "group": "All screens / transitions",
+      "surface": "Outcome rules/odds/RTP and displayed values",
+      "reference_anchors": [
+        "math",
+        "source_art"
+      ],
+      "original_assets": [
+        "original runtimeconfiguration notcaptured"
+      ],
+      "original_states": [],
+      "installed_3b67": "Provisional native weights;23M audit strongly mismatches.",
+      "candidate_7bb117": "No retune.",
+      "work_only_evidence": "",
+      "remaining_acceptance": "Original weightedmodel/server event order and configured paytable missing; visual fidelity does not establish math parity.",
+      "priority": 0
+    }
+  ]
+}

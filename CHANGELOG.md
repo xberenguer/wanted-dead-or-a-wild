@@ -4,13 +4,13 @@ Completed versions record verified work. An explicitly marked in-progress entry 
 
 ## v0.2.5 — development, incomplete
 
-Source changes awaiting the next device installation:
+Latest title/card update installed; splash work remains unfinished:
 
-The candidate passes 287 host checks, 33 standalone checks and 16 appendix-guard checks. Its 1,066,256-byte SDK image fits the app slot. No new physical-device test or flash has occurred; see [candidate verification](release/development-feature-screens-v0.2.5.json).
+The candidate passed 287 host checks, 33 standalone checks and 16 appendix-guard checks. The 1,066,256-byte app and 71,531-byte bonus-icon bank are now installed/readback verified. Three real spin captures preserve 942 green-letter pixels on both exchange buffers; all three icon crops match their source-PNG goldens. Menu open/arm/cancel does not debit credits; volume 1%, sound/music and zero software error counters are preserved. The static Duel draft is deliberately NOT installed after its proportions failed review. See [current device evidence](release/development-title-card-v0.2.5.json).
 
 - Correct the omitted original Reel translation, including its followed moving stencil, source-body/cache placement and effect transfer bounds. Preserve the original cabinet placement and repaint the adapted HUD foreground where effect restoration overlaps it.
 - Add the original bonus-buy icons and white/green card, live bet/pricing controls, explicit single-debit confirmation and cancellation/reboot safeguards. Keep the art in a checked external appendix rather than exceeding the app slot.
-- Add a static Duel introductory plate using the original background, correct mascot pose, VS emblem, font atlases, wording and palette, fitted to the round screen. Animated mascot and source transition choreography remain unfinished.
+- Prepared a static Duel introductory draft from the original background, correct mascot pose, VS emblem, font atlases, wording and palette. Independent review found an oversized VS emblem and arbitrary spacing; the draft remains uninstalled while source-relative fitting, mascot animation and transition choreography are corrected.
 - Audit 23 million complete paid transactions through the actual public Rust engine. Measured Base RTP 104.7073%; Train/Duel/Dead buys 14.3139%/56.5300%/202.0446%. Publish reproducible results, 95% batch intervals and original-math gaps in [the math audit](docs/MATH_AUDIT.md). No odds were retuned.
 
 - Integrated the genuine 25-frame, 30 FPS sticky WILD glow with its source delay, per-cell clocks and original sound cue. Corrected Train to retain a separate stationary sticky over the still-moving visible backing, including its static foreground during the animation delay. Removed the unmatched gold sticky-cell border.

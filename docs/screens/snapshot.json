@@ -1,0 +1,14 @@
+{
+  "src/app.rs": "9597b87ef555f33ebd242f237059b539b3904c1b92077853422b09d4af893fb8",
+  "src/game.rs": "f0d739bce490231555b9b3d6450512050c4c03ae2f80d20426ae4bb3e721ed05",
+  "src/render.rs": "eff08458aad60d8d9f91f31eb611ac710954a38dbbc347068dacf0ae8e3dfcae",
+  "src/feature_intro.rs": "2382f5f44ea5cfe82f43532b99f6afb886bf4e328da965549663bd33b89760e6",
+  "src/feature_art.rs": "61a2c6f57edc8a8caa007239d601c18c8d80c95108e18ca7f516bfadebb0043e",
+  "firmware/src/main.rs": "95dee2f82db9d31c3e11970af01e10b56177cb7946cf9384f28b9fd780dd5d99",
+  "firmware/src/reel_effects.rs": "1a6b5c2fec9f164aeb24e553e152c8eb02323d19ad30c47104455a61c9432faa",
+  "docs/REFERENCE_COVERAGE.md": "46687b4b1d20ae886e19d1b41be0c2cfe9ba957e54975642257b84cd7723a203",
+  "assets/fidelity.json": "ce10e1745ced79aee182b8148dd0b475c6837f1c5ea75cb1d7e65df50fb89129",
+  "release/development-feature-screens-v0.2.5.json": "3a5b65dd9f6bb8b91f04955a9a3879f6aa5d846fb7e3a2ca9cc18a26401ab400",
+  "release/development-audio-poll-v0.2.5.json": "eaea4cd4b2ef28a13390a410ee8435ee0a1f0ba23d9755a53cfb78eff2c29e57",
+  "release/development-title-card-v0.2.5.json": "3755792e9e8bddc7157e288306e7e138a08be5bd7c495148261e16ab6e8c84c7"
+}
