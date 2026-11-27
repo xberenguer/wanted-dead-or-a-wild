@@ -4,7 +4,7 @@ Offline recreation of **Wanted Dead or a Wild**, for the ESP32-S3 Waveshare ESP3
 
 ## Play
 
-The recorded installed build is **v0.2.4**, with original VS presentation, source-based choreography/audio, and measured hardware checks. The full-fidelity goal remains incomplete.
+The v0.2.5 source is in progress; its new presentation work is not installed. Its 172 host checks and actual firmware build pass, but effect orchestration and device validation remain pending; see [the source checkpoint](release/source-checkpoint-v0.2.5.json). The recorded installed build is **v0.2.4**, with original VS presentation, source-based choreography/audio, and measured hardware checks. The full-fidelity goal remains incomplete.
 
 Volume defaults to 10%, startup volume is capped at 10%, and the codec output gain is reduced. USB commands `m` mute immediately, `v` selects 10%, and `-` / `+` adjust by two points.
 

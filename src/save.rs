@@ -5,8 +5,14 @@ use crate::{
 };
 pub const SIZE: usize = 512;
 const MOTION: usize = 368;
+const STAKE: usize = 402;
 const AUTOPLAY: usize = 408;
 const DUELS: usize = 420;
+// WANTSV01 originally stored only an index into this exact15-item list. Freeze
+// it here so inserting supported stakes never changes a resumed actual amount.
+const LEGACY_BETS: [u32; 15] = [
+    20, 40, 60, 80, 100, 120, 160, 200, 300, 400, 500, 1000, 2000, 5000, 10000,
+];
 /// Keep flash erase/program operations out of an ongoing VS sequence. Durable
 /// outcome/phase/settings changes still checkpoint normally. A reboot replays
 /// from the saved sequence entry or later settings checkpoint; encoding itself
@@ -26,6 +32,14 @@ pub fn crc(data: &[u8]) -> u32 {
 }
 pub fn encode(a: &App) -> [u8; SIZE] {
     let g = &a.game;
+    let stake = g.bet();
+    // Preserve the meaning of this legacy field for old firmware too. New-only
+    // amounts use its first invalid index, so a downgrade rejects rather than
+    // silently selecting a different stake. New readers use the tagged amount.
+    let legacy_bet_index = LEGACY_BETS
+        .iter()
+        .position(|&v| v == stake)
+        .unwrap_or(LEGACY_BETS.len());
     let mut b = [0u8; SIZE];
     b[..8].copy_from_slice(b"WANTSV01");
     let mut p = 8;
@@ -49,7 +63,7 @@ pub fn encode(a: &App) -> [u8; SIZE] {
         g.pending as u64,
         g.phase as u64,
         g.credits,
-        g.bet_index as u64,
+        legacy_bet_index as u64,
         g.last_win,
         g.round_win,
         g.bonus_win,
@@ -85,6 +99,10 @@ pub fn encode(a: &App) -> [u8; SIZE] {
         b[MOTION + 8 + i] = symbol;
     }
     b[MOTION + 33] = g.spin_turbo as u8;
+    // Six previously unused bytes between motion and autoplay. The amount is
+    // authoritative; the original index remains for the fixed record layout.
+    b[STAKE..STAKE + 2].copy_from_slice(b"BT");
+    b[STAKE + 2..AUTOPLAY].copy_from_slice(&stake.to_le_bytes());
     // Optional extension: these are selections, never an active-session flag.
     // The new menu mapping is Infinite,10,25,50,100,250. Older WANTSV01 records
     // did not persist these choices and retain App::new's safe defaults.
@@ -156,10 +174,16 @@ pub fn decode(b: &[u8; SIZE], now: u32) -> Option<App> {
         _ => return None,
     };
     g.credits = get!();
-    g.bet_index = get!() as usize;
-    if g.bet_index >= crate::game::BETS.len() {
+    let saved_bet_index = get!();
+    let stake = if &b[STAKE..STAKE + 2] == b"BT" {
+        u32::from_le_bytes(b[STAKE + 2..AUTOPLAY].try_into().ok()?)
+    } else if b[STAKE..AUTOPLAY].iter().all(|&v| v == 0) {
+        *LEGACY_BETS.get(usize::try_from(saved_bet_index).ok()?)?
+    } else {
+        // A damaged/unknown extension must not silently reinterpret its index.
         return None;
-    }
+    };
+    g.bet_index = crate::game::BETS.iter().position(|&v| v == stake)?;
     g.last_win = get!();
     g.round_win = get!();
     g.bonus_win = get!();

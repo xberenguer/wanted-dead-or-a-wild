@@ -4,8 +4,8 @@
   "client_source": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
   "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
   "implementation_status": {
-    "source_version": "0.2.4",
-    "source": "VS body/numeric/choreography/audio/resume, bounded upper-flash reader and exact rendering optimizations installed. 167 checks pass.",
+    "source_version": "0.2.5 in progress",
+    "source": "Original win-effect players/lifecycle and reference-backed bet/HUD corrections in progress; not installed. Verified v0.2.4 source is local commitb29a33d.",
     "installed_verified_baseline": "0.2.4",
     "v0.2.4_device_validation": "Final app readback SHA matched. Normal/Turbo/five-VS, tap acceleration, quiet controls, continuous autoplay and controlled entry/settings/award restart checks passed; optical/audio acceptance remains open."
   },

@@ -36,5 +36,9 @@
   "volume_preserved": 1,
   "audio_underruns": 0,
   "note": "Actual panel completion cadence includes stalls; full/scene transfers excluded. USB snapshots are framebuffer captures, not optical panel proof.",
-  "final": "WANTED ms=103870 frames=2432 mode=Base phase=Ready credits=16956620 bet=200 win=2100 remaining=0 wilds=0 mult=1 audio_samples=2244608 underruns=0 codec=true volume=1 sound=true music=true screen=Game selected=8 auto=0 render_us=20688 push_us=17772 motion_frames=2312 motion_avg_us=28351 motion_worst_us=100468 panel_frames=2432 panel_motion_count=2286 panel_motion_avg_us=28113 panel_motion_worst_us=100382 vs_count=1 vs_completed=1 vs_source_us=4633300 vs_rate=1 vs_frames=2394 vs_errors=0 store_writes=42 vs_panel_count=1072 vs_panel_avg_us=31479 vs_panel_worst_us=100382 turbo=false vs_body_us=1994 vs_numeric_us=561 vs_select_us=103 vs_numeric_pixels=0 pipeline=dual-core Rust\n"
+  "final": "WANTED ms=103870 frames=2432 mode=Base phase=Ready credits=16956620 bet=200 win=2100 remaining=0 wilds=0 mult=1 audio_samples=2244608 underruns=0 codec=true volume=1 sound=true music=true screen=Game selected=8 auto=0 render_us=20688 push_us=17772 motion_frames=2312 motion_avg_us=28351 motion_worst_us=100468 panel_frames=2432 panel_motion_count=2286 panel_motion_avg_us=28113 panel_motion_worst_us=100382 vs_count=1 vs_completed=1 vs_source_us=4633300 vs_rate=1 vs_frames=2394 vs_errors=0 store_writes=42 vs_panel_count=1072 vs_panel_avg_us=31479 vs_panel_worst_us=100382 turbo=false vs_body_us=1994 vs_numeric_us=561 vs_select_us=103 vs_numeric_pixels=0 pipeline=dual-core Rust\n",
+  "app_sha256": "12984dbad78d19526146ef2b7cec5b21670e8be51e2614e2064f9c0b00edccd8",
+  "source_commit": "b29a33deb6d8feef1a97bdb35cfbf40f6898dd1a",
+  "base_asset_sha256": "a3dd60838765722213cba5f6717df751e51b3ecb2ceaee9de2d8b89e8d3c4cf7",
+  "upper_assets_manifest": "../assets/vs/manifest.json"
 }

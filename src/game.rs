@@ -41,8 +41,10 @@ pub const PAY: [[u16; 3]; 11] = [
     [10, 50, 100],
     [20, 100, 200],
 ];
-pub const BETS: [u32; 15] = [
-    20, 40, 60, 80, 100, 120, 160, 200, 300, 400, 500, 1000, 2000, 5000, 10000,
+// Supported simulator stakes, including observed8.00 and25.00 selections.
+// This is not a claim to reproduce the complete server-configured ladder.
+pub const BETS: [u32; 17] = [
+    20, 40, 60, 80, 100, 120, 160, 200, 300, 400, 500, 800, 1000, 2000, 2500, 5000, 10000,
 ];
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(u8)]
@@ -390,6 +392,9 @@ impl Game {
                 true
             }
             Phase::Summary => {
+                // Base WIN retains the complete settled round on bonus exit,
+                // including when the final free spin itself paid nothing.
+                self.last_win = self.round_win;
                 self.mode = Mode::Base;
                 self.sticky = 0;
                 self.mults = [0; 5];

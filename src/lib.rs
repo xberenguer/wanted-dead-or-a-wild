@@ -14,3 +14,5 @@ pub mod save;
 pub mod underlay;
 mod vs_final_cache;
 pub mod vs_renderer;
+pub mod win_assets;
+pub mod win_presentation;

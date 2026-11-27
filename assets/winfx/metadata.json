@@ -1,0 +1,418 @@
+{
+  "schema": "WAUTHFX1",
+  "scope": "work-only prototype; exact decoded artwork, documented target projection/RGB565A8 conversion; not a GPU-identical claim",
+  "canonical_layout": {
+    "display_size": 466,
+    "cell_pitch": [
+      61,
+      55
+    ],
+    "grid_origin": [
+      80,
+      103
+    ],
+    "grid_size": [
+      305,
+      275
+    ],
+    "cabinet_center": [
+      233,
+      224
+    ],
+    "static_side": 64,
+    "static_origin_delta": [
+      -1,
+      -5
+    ],
+    "win_side": 96,
+    "win_origin_delta": [
+      -17,
+      -21
+    ],
+    "client_reference_size": 512,
+    "client_cell_world_units": [
+      0.55,
+      0.5
+    ],
+    "client_cabinet_scale": 1.6,
+    "client_cabinet_y": 0.15,
+    "fit_alpha_threshold": 90,
+    "fit_note": "Complete original cabinet outline, translated upward to use the upper corners; integer cell pitches preserve the reference aspect ratio within pixel rounding."
+  },
+  "layout_sha256": "381b2f317ac7cba0f0c53c08f4766233a2e2cab5858b10e62a28f5da9ea38d8f",
+  "source_main_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "projection": {
+    "source_pixel_to_target": [
+      0.21661931818181818,
+      0.21484375
+    ],
+    "source_canvas": [
+      350,
+      350
+    ],
+    "output_canvas": [
+      96,
+      96
+    ],
+    "origin_delta": [
+      -17,
+      -21
+    ],
+    "cell_center": [
+      31.0,
+      27.0
+    ],
+    "anchor_policy": "canonical target integer center(31,27), a rounding/translation conversion from ideal pitch center(30.5,27.5); fractional projected350px extents preserved",
+    "sampling": "same canonical4x bicubic +Lanczos reduction as tools/project_symbols.py; full alpha8 retained instead of thresholding"
+  },
+  "packs": [
+    {
+      "file": "assets/sticky.bin",
+      "bytes": 245864,
+      "frames": 25,
+      "width": 96,
+      "height": 96,
+      "fps": 30,
+      "dictionary_bytes": 13479,
+      "max_compressed": 10574,
+      "raw_rgb565a8_bytes": 691200,
+      "sha256": "c6371264986a8da584b61dfb5da14664b3f1cbad1dfe02afb3347f7bf7fc06d5",
+      "frame_table": [
+        [
+          13843,
+          10574,
+          13479
+        ],
+        [
+          24417,
+          9356,
+          13488
+        ],
+        [
+          33773,
+          9595,
+          13458
+        ],
+        [
+          43368,
+          9592,
+          13485
+        ],
+        [
+          52960,
+          9528,
+          13428
+        ],
+        [
+          62488,
+          9435,
+          13397
+        ],
+        [
+          71923,
+          9274,
+          13410
+        ],
+        [
+          81197,
+          9287,
+          13404
+        ],
+        [
+          90484,
+          9292,
+          13410
+        ],
+        [
+          99776,
+          9332,
+          13419
+        ],
+        [
+          109108,
+          9276,
+          13421
+        ],
+        [
+          118384,
+          9446,
+          13416
+        ],
+        [
+          127830,
+          9452,
+          13419
+        ],
+        [
+          137282,
+          9286,
+          13437
+        ],
+        [
+          146568,
+          9272,
+          13425
+        ],
+        [
+          155840,
+          9281,
+          13407
+        ],
+        [
+          165121,
+          9260,
+          13434
+        ],
+        [
+          174381,
+          8299,
+          13461
+        ],
+        [
+          182680,
+          8349,
+          13455
+        ],
+        [
+          191029,
+          8352,
+          13437
+        ],
+        [
+          199381,
+          9402,
+          13440
+        ],
+        [
+          208783,
+          9343,
+          13484
+        ],
+        [
+          218126,
+          9283,
+          13485
+        ],
+        [
+          227409,
+          9230,
+          13476
+        ],
+        [
+          236639,
+          9225,
+          13473
+        ]
+      ],
+      "max_decoded_bytes": 13488
+    },
+    {
+      "file": "assets/winline.bin",
+      "bytes": 28896,
+      "frames": 34,
+      "width": 709,
+      "height": 1,
+      "fps": 0,
+      "dictionary_bytes": 0,
+      "max_compressed": 1590,
+      "raw_rgb565a8_bytes": 72318,
+      "sha256": "a11539b04b6063200a9d99b53b37e8f405e61a4fac3544698b00a4b9d0e264d5",
+      "frame_table": [
+        [
+          472,
+          19,
+          2127
+        ],
+        [
+          491,
+          26,
+          2127
+        ],
+        [
+          517,
+          122,
+          2127
+        ],
+        [
+          639,
+          308,
+          2127
+        ],
+        [
+          947,
+          395,
+          2127
+        ],
+        [
+          1342,
+          486,
+          2127
+        ],
+        [
+          1828,
+          1197,
+          2127
+        ],
+        [
+          3025,
+          847,
+          2127
+        ],
+        [
+          3872,
+          1212,
+          2127
+        ],
+        [
+          5084,
+          1141,
+          2127
+        ],
+        [
+          6225,
+          1164,
+          2127
+        ],
+        [
+          7389,
+          1076,
+          2127
+        ],
+        [
+          8465,
+          1112,
+          2127
+        ],
+        [
+          9577,
+          1325,
+          2127
+        ],
+        [
+          10902,
+          1389,
+          2127
+        ],
+        [
+          12291,
+          1462,
+          2127
+        ],
+        [
+          13753,
+          1202,
+          2127
+        ],
+        [
+          14955,
+          1452,
+          2127
+        ],
+        [
+          16407,
+          1143,
+          2127
+        ],
+        [
+          17550,
+          1590,
+          2127
+        ],
+        [
+          19140,
+          1474,
+          2127
+        ],
+        [
+          20614,
+          1539,
+          2127
+        ],
+        [
+          22153,
+          1329,
+          2127
+        ],
+        [
+          23482,
+          1149,
+          2127
+        ],
+        [
+          24631,
+          1278,
+          2127
+        ],
+        [
+          25909,
+          1105,
+          2127
+        ],
+        [
+          27014,
+          937,
+          2127
+        ],
+        [
+          27951,
+          492,
+          2127
+        ],
+        [
+          28443,
+          197,
+          2127
+        ],
+        [
+          28640,
+          114,
+          2127
+        ],
+        [
+          28754,
+          76,
+          2127
+        ],
+        [
+          28830,
+          19,
+          2127
+        ],
+        [
+          28849,
+          19,
+          2127
+        ],
+        [
+          28868,
+          28,
+          2127
+        ]
+      ],
+      "max_decoded_bytes": 2127
+    }
+  ],
+  "goldens": {
+    "raster_cases": 1286,
+    "order": "frame0..24,row0..4,col0..4,pattern0/1; then frames0/12/24,opacity0/1/33/100/199/255,pattern0/1",
+    "generator": "direct PNG projection and Python pixel blend; never calls Rust or pack RLE decoder",
+    "line_raster_cases": 140,
+    "line_generator": "golden_line.py: direct genuinePNG, source world geometry and HXSL equation; float32/fixed8 target conversion; no Rust/pack decode"
+  },
+  "memory_budget": {
+    "streamed_flash_bytes": 274760,
+    "sticky_dictionary": 13479,
+    "sticky_decoded_rle": 13488,
+    "shared_compressed": 10574,
+    "native_line_row_bytes": 2127,
+    "caller_row_slots": [
+      2,
+      8
+    ],
+    "two_row_data_arenas": 41795,
+    "eight_row_data_arenas": 54557,
+    "parent_reported_free_psram": 61330,
+    "excludes": "small Player/cache metadata and allocator/alignment overhead; no mandatory whole-pack residency",
+    "source": "measured pack headers and fixed caller arenas; not device peak or speed measurement"
+  }
+}

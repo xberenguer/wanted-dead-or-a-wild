@@ -126,5 +126,6 @@
     "Framebuffer snapshots and zero decoder errors do not prove optical tearing is fixed or original GPU pixel identity. Physical visual/audio acceptance is pending.",
     "VS samples/colors/alpha and numeric affine compositing are explicit target conversions. Proprietary weights, ordered reel strips and server action order are unknown; RNG weights and offline left-to-right order remain provisional/local.",
     "Other bonus cinematics, original green winlines/sticky effects, lighting, win tiers and broader music/audio synchronization remain incomplete."
-  ]
+  ],
+  "source_commit": "b29a33deb6d8feef1a97bdb35cfbf40f6898dd1a"
 }

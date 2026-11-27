@@ -20,5 +20,7 @@
     "award_paid_exactly_once": true
   },
   "passed": true,
-  "note": "Controlled USB hard resets test restart recovery; not a power-loss/brownout test or optical validation."
+  "note": "Controlled USB hard resets test restart recovery; not a power-loss/brownout test or optical validation.",
+  "app_sha256": "12984dbad78d19526146ef2b7cec5b21670e8be51e2614e2064f9c0b00edccd8",
+  "source_commit": "b29a33deb6d8feef1a97bdb35cfbf40f6898dd1a"
 }

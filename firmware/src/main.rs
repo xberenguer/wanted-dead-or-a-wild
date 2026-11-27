@@ -11,6 +11,10 @@ mod speaker;
 mod store;
 mod te_probe;
 mod vs_assets;
+// Source-preparation for v0.2.5. Playback is enabled only after choreography,
+// upper-flash installation and device performance checks are integrated.
+#[allow(dead_code)]
+mod win_assets;
 use core::cell::RefCell;
 use esp_hal::{
     clock::CpuClock,

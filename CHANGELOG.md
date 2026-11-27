@@ -2,6 +2,11 @@
 
 Completed versions record verified work. An explicitly marked in-progress entry may describe implemented source changes while identifying outstanding validation. Planned versions are in [ROADMAP.md](ROADMAP.md).
 
+## v0.2.5 — in progress; not installed
+
+- Preparing original green payline and sticky-wild asset players, source animation/tween/future primitives, and checked upper-flash integration. Complete game orchestration, device measurements and optical comparison remain pending.
+- Adding the $8.00/$25.00 stakes visible in reference screenshots with amount-based save migration, and retaining the complete round WIN after bonus exit. All 172 host checks and the actual Xtensa build pass for this source checkpoint. No v0.2.5 image or effect pack has been installed; choreography/runtime integration and device validation remain pending. See [release/source-checkpoint-v0.2.5.json](release/source-checkpoint-v0.2.5.json).
+
 ## v0.2.4 — installed and device-tested
 
 - Integrated all ten original VS body variants, 1,300 unique body blocks with 1,640 timeline samples, and 26 genuine multiplier textures. Retained authored full-grid overscan, row/side selection, numeric transforms, color, blend modes, and draw order.

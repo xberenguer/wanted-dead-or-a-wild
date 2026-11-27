@@ -1,0 +1,599 @@
+{
+  "scope": "Literal original SymbolAnimator queue + TileTargetAnimator methods, with synthetic update cadence and original real clip frame counts.",
+  "tile_cases": [
+    {
+      "name": "high_1",
+      "frames": 41,
+      "fps": 35,
+      "loop": false,
+      "delay": 0,
+      "trace": [
+        {
+          "delta": 0,
+          "frame": 0,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.016,
+          "frame": 0,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.017,
+          "frame": 1,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.033,
+          "frame": 2,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.05,
+          "frame": 4,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.1,
+          "frame": 7,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.25,
+          "frame": 16,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.37,
+          "frame": 29,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.1,
+          "frame": 32,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.2,
+          "frame": 39,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 1.1,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.016,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.5,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.34,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.9,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "name": "low_1",
+      "frames": 42,
+      "fps": 35,
+      "loop": false,
+      "delay": 0,
+      "trace": [
+        {
+          "delta": 0,
+          "frame": 0,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.016,
+          "frame": 0,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.017,
+          "frame": 1,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.033,
+          "frame": 2,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.05,
+          "frame": 4,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.1,
+          "frame": 7,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.25,
+          "frame": 16,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.37,
+          "frame": 29,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.1,
+          "frame": 32,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.2,
+          "frame": 39,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 1.1,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.016,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.5,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.34,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.9,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "name": "high_1",
+      "frames": 41,
+      "fps": 35,
+      "loop": false,
+      "delay": 0.2,
+      "trace": [
+        {
+          "delta": 0,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.016,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.017,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.033,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.05,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.1,
+          "frame": 3,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.25,
+          "frame": 12,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.37,
+          "frame": 25,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.1,
+          "frame": 28,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.2,
+          "frame": 35,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 1.1,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.016,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.5,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.34,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.9,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "name": "low_1",
+      "frames": 42,
+      "fps": 35,
+      "loop": false,
+      "delay": 0.05,
+      "trace": [
+        {
+          "delta": 0,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.016,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.017,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.033,
+          "frame": 1,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.05,
+          "frame": 2,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.1,
+          "frame": 6,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.25,
+          "frame": 15,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.37,
+          "frame": 28,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.1,
+          "frame": 31,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.2,
+          "frame": 38,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 1.1,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.016,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.5,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.34,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.9,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "name": "WILD_STICKY",
+      "frames": 25,
+      "fps": 30,
+      "loop": true,
+      "delay": 0.1,
+      "trace": [
+        {
+          "delta": 0,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.016,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.017,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.033,
+          "frame": -1,
+          "active": false,
+          "loops": 0
+        },
+        {
+          "delta": 0.05,
+          "frame": 1,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.1,
+          "frame": 4,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.25,
+          "frame": 12,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.37,
+          "frame": 23,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.1,
+          "frame": 24,
+          "active": true,
+          "loops": 1
+        },
+        {
+          "delta": 0.2,
+          "frame": 6,
+          "active": true,
+          "loops": 1
+        },
+        {
+          "delta": 1.1,
+          "frame": 24,
+          "active": true,
+          "loops": 2
+        },
+        {
+          "delta": 0.016,
+          "frame": 0,
+          "active": true,
+          "loops": 2
+        },
+        {
+          "delta": 0.5,
+          "frame": 15,
+          "active": true,
+          "loops": 2
+        },
+        {
+          "delta": 0.34,
+          "frame": 24,
+          "active": true,
+          "loops": 3
+        },
+        {
+          "delta": 0.9,
+          "frame": 24,
+          "active": true,
+          "loops": 4
+        }
+      ]
+    },
+    {
+      "name": "WILD_STICKY",
+      "frames": 25,
+      "fps": 30,
+      "loop": true,
+      "delay": 0,
+      "trace": [
+        {
+          "delta": 0,
+          "frame": 0,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.016,
+          "frame": 0,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.017,
+          "frame": 0,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.033,
+          "frame": 1,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.05,
+          "frame": 3,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.1,
+          "frame": 6,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.25,
+          "frame": 13,
+          "active": true,
+          "loops": 0
+        },
+        {
+          "delta": 0.37,
+          "frame": 24,
+          "active": true,
+          "loops": 1
+        },
+        {
+          "delta": 0.1,
+          "frame": 3,
+          "active": true,
+          "loops": 1
+        },
+        {
+          "delta": 0.2,
+          "frame": 8,
+          "active": true,
+          "loops": 1
+        },
+        {
+          "delta": 1.1,
+          "frame": 24,
+          "active": true,
+          "loops": 2
+        },
+        {
+          "delta": 0.016,
+          "frame": 0,
+          "active": true,
+          "loops": 2
+        },
+        {
+          "delta": 0.5,
+          "frame": 15,
+          "active": true,
+          "loops": 2
+        },
+        {
+          "delta": 0.34,
+          "frame": 24,
+          "active": true,
+          "loops": 3
+        },
+        {
+          "delta": 0.9,
+          "frame": 24,
+          "active": true,
+          "loops": 4
+        }
+      ]
+    }
+  ]
+}

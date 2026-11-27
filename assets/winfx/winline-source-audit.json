@@ -1,0 +1,914 @@
+{
+  "scope": "literal decoded HXSL AST, not guessed shader",
+  "shader_source_offset": 2788967,
+  "shader_encoded": "HXSMJ2hhY2tzYXcuY29yZS5oM2Quc2hhZGVycy5Qcm9ncmVzc1NoYWRlcgwBBHRpbWUDAgAAAgVpbnB1dA0BAQMCdXYFCgECAAEAAAQMY2FsY3VsYXRlZFVWBQoEAAAFCnBpeGVsQ29sb3IFDAQAAAYJc3BlY0NvbG9yBQsEAAAHCHByb2dyZXNzAwIAAAgJZGlyZWN0aW9uBQoCAAAJCnNtb290aG5lc3MDAgAACgxwcm9ncmVzc0VkZ2UFCgMAAAsDdHV2BQoDAAAMBnZlcnRleA4GAAANCGZyYWdtZW50DgYAAAIADAAABQQGBAILBQoCAwUKBQoGBAoCCwUKAAADBgAEBgMBAwAAAAAAAPA/AwoCCwUKAAADAwMEBgEEBgMGAQEDAAAAAAAAAEADCgILBQoAAAMDAQMAAAAAAADwPwMDAwkDGg4CCgIIBQoAAAMBA5qZmZmZmbm/AwMDAwMDBgQKAgsFCgQAAwYABAYDAQMAAAAAAADwPwMKAgsFCgQAAwMDBAYBBAYDBgEBAwAAAAAAAABAAwoCCwUKBAADAwEDAAAAAAAA8D8DAwMJAxoOAgoCCAUKBAADAQOamZmZmZm5vwMDAwMDAwYEAgoFCgYBCQMPDgECCAUKBQoEBgMBAwAAAAAAAPA/AwIHAwMDBQoFCgABDQAABQIGgQoCBQUMDAADCQMbDgMGAwoCCgUKAAADAgkDAwYACgIKBQoAAAMCCQMDCgILBQoAAAMDAwaBCgIFBQwMAAMJAxsOAwYDCgIKBQoEAAMCCQMDBgAKAgoFCgQAAwIJAwMGAwEDAAAAAAAA8D8DCgILBQoEAAMDAwMA",
+  "binary_sha256": "8990b3b3d710f4b9180486ed9f82bfe4b121bc341b4fe18024d4b995bd5be346",
+  "decoded_bytes": 630,
+  "consumed_bytes": 630,
+  "module": "hacksaw.core.h3d.shaders.ProgressShader",
+  "vars": {
+    "1": {
+      "id": 1,
+      "name": "time",
+      "type": "float",
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": []
+    },
+    "2": {
+      "id": 2,
+      "name": "input",
+      "type": {
+        "struct": 1
+      },
+      "kind": "Input",
+      "parent": null,
+      "qualifiers": []
+    },
+    "3": {
+      "id": 3,
+      "name": "uv",
+      "type": "float2",
+      "kind": "Input",
+      "parent": 2,
+      "qualifiers": []
+    },
+    "4": {
+      "id": 4,
+      "name": "calculatedUV",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "5": {
+      "id": 5,
+      "name": "pixelColor",
+      "type": "float4",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "6": {
+      "id": 6,
+      "name": "specColor",
+      "type": "float3",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "7": {
+      "id": 7,
+      "name": "progress",
+      "type": "float",
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": []
+    },
+    "8": {
+      "id": 8,
+      "name": "direction",
+      "type": "float2",
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": []
+    },
+    "9": {
+      "id": 9,
+      "name": "smoothness",
+      "type": "float",
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": []
+    },
+    "10": {
+      "id": 10,
+      "name": "progressEdge",
+      "type": "float2",
+      "kind": "Var",
+      "parent": null,
+      "qualifiers": []
+    },
+    "11": {
+      "id": 11,
+      "name": "tuv",
+      "type": "float2",
+      "kind": "Var",
+      "parent": null,
+      "qualifiers": []
+    },
+    "12": {
+      "id": 12,
+      "name": "vertex",
+      "type": "function",
+      "kind": "Function",
+      "parent": null,
+      "qualifiers": []
+    },
+    "13": {
+      "id": 13,
+      "name": "fragment",
+      "type": "function",
+      "kind": "Function",
+      "parent": null,
+      "qualifiers": []
+    }
+  },
+  "types": {
+    "1": [
+      3
+    ]
+  },
+  "functions": [
+    {
+      "kind": "Vertex",
+      "ref": 12,
+      "args": [],
+      "ret": "void",
+      "body": {
+        "block": [
+          {
+            "op": "OpAssign",
+            "left": {
+              "var": 11,
+              "type": "float2"
+            },
+            "right": {
+              "var": 3,
+              "type": "float2"
+            },
+            "type": "float2"
+          },
+          {
+            "op": "OpAssign",
+            "left": {
+              "expr": {
+                "var": 11,
+                "type": "float2"
+              },
+              "swizzle": "x",
+              "type": "float"
+            },
+            "right": {
+              "op": "OpAdd",
+              "left": {
+                "parenthesis": {
+                  "op": "OpSub",
+                  "left": {
+                    "constant": 1,
+                    "type": "float"
+                  },
+                  "right": {
+                    "expr": {
+                      "var": 11,
+                      "type": "float2"
+                    },
+                    "swizzle": "x",
+                    "type": "float"
+                  },
+                  "type": "float"
+                },
+                "type": "float"
+              },
+              "right": {
+                "parenthesis": {
+                  "op": "OpMult",
+                  "left": {
+                    "parenthesis": {
+                      "op": "OpSub",
+                      "left": {
+                        "op": "OpMult",
+                        "left": {
+                          "constant": 2,
+                          "type": "float"
+                        },
+                        "right": {
+                          "expr": {
+                            "var": 11,
+                            "type": "float2"
+                          },
+                          "swizzle": "x",
+                          "type": "float"
+                        },
+                        "type": "float"
+                      },
+                      "right": {
+                        "constant": 1,
+                        "type": "float"
+                      },
+                      "type": "float"
+                    },
+                    "type": "float"
+                  },
+                  "right": {
+                    "call": {
+                      "global": "Step",
+                      "type": "function"
+                    },
+                    "args": [
+                      {
+                        "expr": {
+                          "var": 8,
+                          "type": "float2"
+                        },
+                        "swizzle": "x",
+                        "type": "float"
+                      },
+                      {
+                        "constant": -0.1,
+                        "type": "float"
+                      }
+                    ],
+                    "type": "float"
+                  },
+                  "type": "float"
+                },
+                "type": "float"
+              },
+              "type": "float"
+            },
+            "type": "float"
+          },
+          {
+            "op": "OpAssign",
+            "left": {
+              "expr": {
+                "var": 11,
+                "type": "float2"
+              },
+              "swizzle": "y",
+              "type": "float"
+            },
+            "right": {
+              "op": "OpAdd",
+              "left": {
+                "parenthesis": {
+                  "op": "OpSub",
+                  "left": {
+                    "constant": 1,
+                    "type": "float"
+                  },
+                  "right": {
+                    "expr": {
+                      "var": 11,
+                      "type": "float2"
+                    },
+                    "swizzle": "y",
+                    "type": "float"
+                  },
+                  "type": "float"
+                },
+                "type": "float"
+              },
+              "right": {
+                "parenthesis": {
+                  "op": "OpMult",
+                  "left": {
+                    "parenthesis": {
+                      "op": "OpSub",
+                      "left": {
+                        "op": "OpMult",
+                        "left": {
+                          "constant": 2,
+                          "type": "float"
+                        },
+                        "right": {
+                          "expr": {
+                            "var": 11,
+                            "type": "float2"
+                          },
+                          "swizzle": "y",
+                          "type": "float"
+                        },
+                        "type": "float"
+                      },
+                      "right": {
+                        "constant": 1,
+                        "type": "float"
+                      },
+                      "type": "float"
+                    },
+                    "type": "float"
+                  },
+                  "right": {
+                    "call": {
+                      "global": "Step",
+                      "type": "function"
+                    },
+                    "args": [
+                      {
+                        "expr": {
+                          "var": 8,
+                          "type": "float2"
+                        },
+                        "swizzle": "y",
+                        "type": "float"
+                      },
+                      {
+                        "constant": -0.1,
+                        "type": "float"
+                      }
+                    ],
+                    "type": "float"
+                  },
+                  "type": "float"
+                },
+                "type": "float"
+              },
+              "type": "float"
+            },
+            "type": "float"
+          },
+          {
+            "op": "OpAssign",
+            "left": {
+              "var": 10,
+              "type": "float2"
+            },
+            "right": {
+              "op": "OpMult",
+              "left": {
+                "call": {
+                  "global": "Abs",
+                  "type": "function"
+                },
+                "args": [
+                  {
+                    "var": 8,
+                    "type": "float2"
+                  }
+                ],
+                "type": "float2"
+              },
+              "right": {
+                "parenthesis": {
+                  "op": "OpSub",
+                  "left": {
+                    "constant": 1,
+                    "type": "float"
+                  },
+                  "right": {
+                    "var": 7,
+                    "type": "float"
+                  },
+                  "type": "float"
+                },
+                "type": "float"
+              },
+              "type": "float2"
+            },
+            "type": "float2"
+          }
+        ],
+        "type": "void"
+      }
+    },
+    {
+      "kind": "Fragment",
+      "ref": 13,
+      "args": [],
+      "ret": "void",
+      "body": {
+        "block": [
+          {
+            "op": "AssignOp:OpMult",
+            "left": {
+              "expr": {
+                "var": 5,
+                "type": "float4"
+              },
+              "swizzle": "w",
+              "type": "float"
+            },
+            "right": {
+              "call": {
+                "global": "Smoothstep",
+                "type": "function"
+              },
+              "args": [
+                {
+                  "op": "OpSub",
+                  "left": {
+                    "expr": {
+                      "var": 10,
+                      "type": "float2"
+                    },
+                    "swizzle": "x",
+                    "type": "float"
+                  },
+                  "right": {
+                    "var": 9,
+                    "type": "float"
+                  },
+                  "type": "float"
+                },
+                {
+                  "op": "OpAdd",
+                  "left": {
+                    "expr": {
+                      "var": 10,
+                      "type": "float2"
+                    },
+                    "swizzle": "x",
+                    "type": "float"
+                  },
+                  "right": {
+                    "var": 9,
+                    "type": "float"
+                  },
+                  "type": "float"
+                },
+                {
+                  "expr": {
+                    "var": 11,
+                    "type": "float2"
+                  },
+                  "swizzle": "x",
+                  "type": "float"
+                }
+              ],
+              "type": "float"
+            },
+            "type": "float"
+          },
+          {
+            "op": "AssignOp:OpMult",
+            "left": {
+              "expr": {
+                "var": 5,
+                "type": "float4"
+              },
+              "swizzle": "w",
+              "type": "float"
+            },
+            "right": {
+              "call": {
+                "global": "Smoothstep",
+                "type": "function"
+              },
+              "args": [
+                {
+                  "op": "OpSub",
+                  "left": {
+                    "expr": {
+                      "var": 10,
+                      "type": "float2"
+                    },
+                    "swizzle": "y",
+                    "type": "float"
+                  },
+                  "right": {
+                    "var": 9,
+                    "type": "float"
+                  },
+                  "type": "float"
+                },
+                {
+                  "op": "OpAdd",
+                  "left": {
+                    "expr": {
+                      "var": 10,
+                      "type": "float2"
+                    },
+                    "swizzle": "y",
+                    "type": "float"
+                  },
+                  "right": {
+                    "var": 9,
+                    "type": "float"
+                  },
+                  "type": "float"
+                },
+                {
+                  "op": "OpSub",
+                  "left": {
+                    "constant": 1,
+                    "type": "float"
+                  },
+                  "right": {
+                    "expr": {
+                      "var": 11,
+                      "type": "float2"
+                    },
+                    "swizzle": "y",
+                    "type": "float"
+                  },
+                  "type": "float"
+                }
+              ],
+              "type": "float"
+            },
+            "type": "float"
+          }
+        ],
+        "type": "void"
+      }
+    }
+  ],
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "original_js_parser_verification": {
+    "result": "PASS",
+    "bytes_consumed": 630,
+    "method": "Exact zm.prototype methods from unmodified main.js executed with spy scalar/type/AST factories. AST exactly equals independent binary decoder after resolving source var IDs to names.",
+    "serializer_source_start": 2223994,
+    "serializer_source_end": 2229957,
+    "serializer_source": "{readVarInt:function(){var e=this.input.readByte();return e<128?e:255==e?this.input.readInt32():(127&e)<<8|this.input.readByte()},readType:function(){switch(this.input.readByte()){case 0:return nt.TVoid;case 1:return nt.TInt;case 2:return nt.TBool;case 3:return nt.TFloat;case 4:return nt.TString;case 5:var e=this.input.readByte();return null==(r=zm.TVECS.h[e])&&(r=nt.TVec(7&e,W.createEnumIndex(P,e>>3,null)),zm.TVECS.h[e]=r),r;case 6:return nt.TMat3;case 7:return nt.TMat4;case 8:return nt.TMat3x4;case 9:return nt.TBytes(this.input.readInt32());case 10:return 0==this.version?nt.TSampler(hA.T2D,!1):(o=this.input.readByte(),nt.TSampler(zm.TDIMS[o>>1],0!=(1&o)));case 11:return 0==this.version?nt.TSampler(hA.T2D,!0):(o=this.input.readByte(),nt.TRWTexture(zm.TDIMS[o>>3],0!=(1&o),1+(o>>1&3)));case 12:return 0==this.version?nt.TSampler(hA.TCube,!1):nt.TMat2;case 13:var e=this.readVarInt(),t=this.types[e];if(null==t){for(var n=he(this,this.readVar),i=[],s=0,a=this.readVarInt();s<a;)++s,i.push(n());t=nt.TStruct(i),this.types[e]=t}return t;case 14:return nt.TFun(null);case 15:var t=this.readType(),r=this.readVar();return nt.TArray(t,null==r?uA.SConst(this.readVarInt()):uA.SVar(r));case 16:var l,o=this.input.readByte(),e=oA.Uniform,t=(0==(128&o)?(l=this.input).set_position(l.pos-1):e=W.createEnumIndex(oA,127&o,null),this.readType()),r=this.readVar();return nt.TBuffer(t,null==r?uA.SConst(this.readVarInt()):uA.SVar(r),e);case 17:return nt.TChannel(this.input.readByte());case 18:return 0==this.version?nt.TMat2:nt.TTextureHandle;default:throw nr.thrown(\"assert\")}},readString:function(){var e=this.readVarInt();return this.input.read(e).getString(0,e)},readConst:function(){switch(this.input.readByte()){case 0:return j.CNull;case 1:return j.CBool(0!=this.input.readByte());case 2:return j.CInt(this.input.readInt32());case 3:return j.CFloat(this.input.readDouble());case 4:return j.CString(this.readString());default:throw nr.thrown(\"assert\")}},readExpr:function(){var e=this.input.readByte();if(0==e--)return null;switch(e){case 0:r=H.TConst(this.readConst());break;case 1:r=H.TVar(this.readVar());break;case 2:r=H.TGlobal(zm.TGLOBALS[this.input.readByte()]);break;case 3:r=H.TParenthesis(this.readExpr());break;case 4:for(var t=he(this,this.readExpr),n=[],i=0,s=this.readVarInt();i<s;)++i,n.push(t());r=H.TBlock(n);break;case 5:var a=this.input.readByte(),r=H.TBinop(128<=a?ux.OpAssignOp(zm.BOPS[127&a]):zm.BOPS[a],this.readExpr(),this.readExpr());break;case 6:r=H.TUnop(zm.UNOPS[this.input.readByte()],this.readExpr());break;case 7:r=H.TVarDecl(this.readVar(),this.readExpr());break;case 8:for(var l=this.readExpr(),t=he(this,this.readExpr),n=[],i=0,s=this.readVarInt();i<s;)++i,n.push(t());r=H.TCall(l,n);break;case 9:var l=this.readExpr(),o=this.input.readUInt16(),a=zm.TSWIZ.h[o];if(null==a){for(n=[],i=0,s=1+(3&o);i<s;)n.push(zm.REGS[o>>2*i+++2&3]);zm.TSWIZ.h[o]=a=n}r=H.TSwiz(l,a);break;case 10:r=H.TIf(this.readExpr(),this.readExpr(),this.readExpr());break;case 11:r=H.TDiscard;break;case 12:r=H.TReturn(this.readExpr());break;case 13:r=H.TFor(this.readVar(),this.readExpr(),this.readExpr());break;case 14:r=H.TContinue;break;case 15:r=H.TBreak;break;case 16:r=H.TArray(this.readExpr(),this.readExpr());break;case 17:for(t=he(this,this.readExpr),n=[],i=0,s=this.readVarInt();i<s;)++i,n.push(t());r=H.TArrayDecl(n);break;case 18:for(l=this.readExpr(),n=[],i=0,s=this.readVarInt();i<s;){++i;for(var t=he(this,this.readExpr),h=[],u=0,c=this.readVarInt();u<c;)++u,h.push(t());n.push({values:h,expr:this.readExpr()})}r=H.TSwitch(l,n,this.readExpr());break;case 19:r=H.TWhile(this.readExpr(),this.readExpr(),0!=this.input.readByte());break;case 20:for(l=this.readString(),t=he(this,this.readConst),n=[],i=0,s=this.readVarInt();i<s;)++i,n.push(t());r=H.TMeta(l,n,this.readExpr());break;case 21:r=H.TField(this.readExpr(),this.readString());break;case 22:for(l=this.readString(),a=this.readString(),n=[],i=0,s=this.readVarInt();i<s;)++i,n.push({e:this.readExpr(),access:W.createEnumIndex(fA,this.input.readByte(),null),read:!1,write:!1});r=H.TSyntax(l,a,n);break;default:throw nr.thrown(\"assert\")}return new L(r,this.readType(),null)},readVar:function(){var e=this.readVarInt();if(0==e)return null;var t=this.varMap.h[e];if(null==t){t=new wm(tt.allocVarId(),this.readString(),null,null,null,null),(this.varMap.h[e]=t).type=this.readType(),t.kind=zm.VKINDS[this.input.readByte()],t.parent=this.readVar();var n=this.input.readByte();if(0<n){t.qualifiers=[];for(var i=0;i<n;){switch(++i,this.input.readByte()){case 0:var s=this.input.readInt32(),a=_A.Const(0==s?null:s);break;case 1:a=_A.Private;break;case 2:a=_A.Nullable;break;case 3:a=_A.PerObject;break;case 4:a=_A.Name(this.readString());break;case 5:a=_A.Shared;break;case 6:a=_A.Precision(zm.PRECS[this.input.readByte()]);break;case 7:a=_A.Range(this.input.readDouble(),this.input.readDouble());break;case 8:a=_A.Ignore;break;case 9:a=_A.PerInstance(this.input.readInt32());break;case 10:a=_A.Doc(this.readString());break;case 11:a=_A.Borrow(this.readString());break;case 12:a=_A.Sampler(this.readString());break;case 13:a=_A.Final;break;case 14:a=_A.Flat;break;default:throw nr.thrown(\"assert\")}t.qualifiers.push(a)}}}return t},readFun:function(){for(var e=zm.FKIND[this.input.readByte()],t=this.readVar(),n=he(this,this.readVar),i=[],s=0,a=this.readVarInt();s<a;)++s,i.push(n());return{kind:e,ref:t,args:i,ret:this.readType(),expr:this.readExpr()}},unserialize:function(e){if(this.input=new nx(Ug.decode(e,!1)),this.input.readByte()!=(255&zm.SIGN)||this.input.readByte()!=(zm.SIGN>>8&255))throw nr.thrown(\"Invalid HXSL data\");if(this.version=this.input.readByte()-139,this.version<0||1<this.version)throw nr.thrown(\"Invalid HXSL data\");this.varMap=new xt,this.types=[];for(var e=this.readString(),t=he(this,this.readVar),n=[],i=0,s=this.readVarInt();i<s;)++i,n.push(t());for(var t=he(this,this.readFun),i=[],s=0,a=this.readVarInt();s<a;)++s,i.push(t());return{name:e,vars:n,funs:i}},__class__:zm}"
+  },
+  "geometry_anchors": [
+    {
+      "id": "tile_plane_component",
+      "start": 772236,
+      "end": 772476,
+      "source": "createElement:function(e){return ju.create(new Yu(e,null,null,this._config.scale,this._config.blendMode,this._config.depthTest,null,null,this._config.shadows,this._config.shadows,this._config.fixedWidth,this._config.fixedHeight,null,null))}"
+    },
+    {
+      "id": "tile_element_constructor",
+      "start": 986869,
+      "end": 988007,
+      "source": "function(e,t){null==t&&(t=!1),qa.call(this,e.parent),this._config=e;var n,i=new zt(this);z.init(i,null),this.tweenObject=i,this.tweenObject.object.flags|=524288,t||((i=au.create(e.tile,e.normalMap)).passes.set_depthTest(e.depthTest),i.set_blendMode(e.blendMode),i.set_receiveShadows(e.receiveShadows),i.set_castShadows(e.castShadows),i.setFixedWidth(e.fixedWidth),i.setFixedHeight(e.fixedHeight),this.set_mesh(null!=e.createMesh?e.createMesh(i):this.createMeshDefault(i)),t=this.get_mesh(),i=e.scale,n=t.scaleX*i,t.scaleX!=n&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.scaleX=n,t.scaleY!=(n=t.scaleY*i)&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.scaleY=n,t.scaleZ!=(n=t.scaleZ*i)&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.scaleZ=n,t.flags|=1,0!=(131072&t.flags)&&(t.flags|=262144),this.position(),null!=e.offset&&(t=this.get_mesh(),i=e.offset.x,n=e.offset.y,e=e.offset.z,t.x!=i&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.x=i,t.y!=n&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.y=n,t.z!=e&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.z=e),this.addChild(this.get_mesh()))}"
+    },
+    {
+      "id": "tile_mesh",
+      "start": 988297,
+      "end": 988583,
+      "source": "createMeshDefault:function(e){var t=new wu(1,1,!0),t=(t.addNormals(),t.addUVs(),new ko(t,e)),e=this.getSize(e),n=e.x,n=(t.scaleX!=n&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.scaleX=n,e.y);return t.scaleY!=n&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.scaleY=n,t}"
+    },
+    {
+      "id": "tile_fixed_size",
+      "start": 990688,
+      "end": 990948,
+      "source": "getSize:function(e){var t;return null!=this._config.fixedWidth&&null!=this._config.fixedHeight?{x:this._config.fixedWidth/ar.REFERENCE_SIZE,y:this._config.fixedHeight/ar.REFERENCE_SIZE}:(t=this.get_material(),ke.getSizeByReference((null==e?t:e).getDiffuse()))}"
+    },
+    {
+      "id": "centered_plane",
+      "start": 872648,
+      "end": 873009,
+      "source": "function(e,t,n){null==n&&(n=!1),null==t&&(t=1),null==e&&(e=1),this.uvT=1,this.uvS=1,this._centered=!1,this._centered=n;var i=new Ol(0,0,0),s=new Ol(null==e?0:e,0,0),a=new Ol(0,null==t?0:t,0),r=new Ol(null==e?0:e,null==t?0:t,0),l=new Array(0);l.push(0),l.push(1),l.push(2),l.push(2),l.push(1),l.push(3),pi.call(this,[i,s,a,r],l),n&&this.translate(.5*-e,.5*-t,0)}"
+    },
+    {
+      "id": "plane_uvs",
+      "start": 873149,
+      "end": 873376,
+      "source": "addUVs:function(){this.uvs=[];for(var e=new Co(0,this.uvT),t=new Co(this.uvS,this.uvT),n=new Co(0,0),i=new Co(this.uvS,0),s=0,a=this.points.length>>2;s<a;)++s,this.uvs.push(e),this.uvs.push(t),this.uvs.push(n),this.uvs.push(i)}"
+    },
+    {
+      "id": "spline_build_linear",
+      "start": 1041641,
+      "end": 1041855,
+      "source": "buildLinearSplineConfig=function(e,t){return(t=null==t?!1:t)&&(e=e.concat([e[0]])),new Or(sr.reduce(sr.zip(e,e.slice(1)),function(e,t){return e.push(t._0),e.push(t._1),e.push(t._0),e.push(t._1),e},[]),dc.Linear,t)}"
+    },
+    {
+      "id": "grid_position",
+      "start": 1063713,
+      "end": 1063898,
+      "source": "position:function(i,s){var a=this,e=new el(this.mW,this.mH);return e.forEach(function(e,t,n){return{x:.5*i+t*i-i*a.mW*.5,y:-(.5*s+n*s-s*a.mH*.5)}}),e.columnIndexes=this.columnIndexes,e}"
+    },
+    {
+      "id": "spline_orientation",
+      "start": 1039697,
+      "end": 1040241,
+      "source": "getOrientation:function(e,t){var e=this.getTangent(e),t=t=null==t?ve.fromBacking(new be(0,0,1,null)):t,n=ve.toVector4(e),i=t.y*n.z-t.z*n.y,s=t.z*n.x-t.x*n.z,a=t.x*n.y-t.y*n.x,r=ve.fromVector4(new Y(i=null==i?0:i,s=null==s?0:s,a=null==a?0:a,1)),t=e,l=r.x*r.x+r.y*r.y+r.z*r.z,l=l<1e-20?0:1/Math.sqrt(l),n=ve.toVector4(ve.fromBacking(new be(r.x*l,r.y*l,r.z*l,r.w*l))),i=t.y*n.z-t.z*n.y,s=t.z*n.x-t.x*n.z;return null==(a=t.x*n.y-t.y*n.x)&&(a=0),null==s&&(s=0),null==i&&(i=0),Vl.lookAtX(ve.to3dPoint(e),ve.to3dPoint(ve.fromVector4(new Y(i,s,a,1))))}"
+    },
+    {
+      "id": "look_at_x",
+      "start": 357074,
+      "end": 357916,
+      "source": "lookAtX=function(e,t,n){null==t&&(t=new Ol(0,0,1)),null==n&&(n=new Gl);var i=e.x*e.x+e.y*e.y+e.z*e.z,s=(i=i<1e-20?0:1/Math.sqrt(i),e.x*i),a=e.y*i,r=e.z*i,l=s=null==s?0:s,o=a=null==a?0:a,h=r=null==r?0:r,u=l=null==l?0:l,c=o=null==o?0:o,_=h=null==h?0:h,t=l=null==(l=s=null==(s=(e=t).y*_-e.z*c)?0:s)?0:l,d=o=null==(o=a=null==(a=e.z*u-e.x*_)?0:a)?0:o,e=h=null==(h=r=null==(r=e.x*c-e.y*u)?0:r)?0:h,s=((t=l=null==(l=s=null==(s=t*(i=(i=t*t+d*d+e*e)<1e-20?0:1/Math.sqrt(i)))?0:s)?0:l)*t+(d=o=null==(o=a=null==(a=d*i)?0:a)?0:o)*d+(e=h=null==(h=r=null==(r=e*i)?0:r)?0:h)*e<1e-20&&(t=c,d=_,e=u),c*e-_*d);return null==(h=r=null==(r=u*d-c*t)?0:r)&&(h=0),null==(o=a=null==(a=_*t-u*e)?0:a)&&(o=0),null==(l=s=null==s?0:s)&&(l=0),n._11=u,n._12=c,n._13=_,n._14=0,n._21=t,n._22=d,n._23=e,n._24=0,n._31=l,n._32=o,n._33=h,n._34=0,n._41=0,n._42=0,n._43=0,n._44=1,n}"
+    },
+    {
+      "id": "progress_shader_constructor",
+      "start": 239176,
+      "end": 239698,
+      "source": "function xr(e,t,n){null==n&&(n=.00390625),null==t&&(t=0),null==e&&(e=1),this.smoothness__=0,this.direction__=new Ol(0,0,0),this.progress__=0,de.call(this),this.time__=0,this.direction__.x=Math.round(e<-1?-1:1<e?1:e),this.direction__.y=Math.round(t<-1?-1:1<t?1:t),this.smoothness__=n,this.progress__=0,this.set_x(this.progress__),this.set_y(this.direction__.x),this.set_z(this.direction__.y);var e=this._tweenVector,t=this.get_x(),n=this.get_y(),i=this.get_z();e.x=null!=t?t:e.x,e.y=null!=n?n:e.y,e.z=null!=i?i:e.z,e.w=e.w}"
+    },
+    {
+      "id": "matrix_scale",
+      "start": 350510,
+      "end": 350754,
+      "source": "initScale:function(e,t,n){null==n&&(n=1),null==t&&(t=1),this._11=e=null==e?1:e,this._12=0,this._13=0,this._14=0,this._21=0,this._22=t,this._23=0,this._24=0,this._31=0,this._32=0,this._33=n,this._34=0,this._41=0,this._42=0,this._43=0,this._44=1}"
+    }
+  ],
+  "geometry": {
+    "canonical_layout_sha256": "381b2f317ac7cba0f0c53c08f4766233a2e2cab5858b10e62a28f5da9ea38d8f",
+    "canonical_anchor_policy": "Uses existing shared canonical symbol anchor win_side/2+win_origin_delta; relative lattice/matrix comes from source. Integer target anchor is a documented conversion, not native viewport pixel identity.",
+    "cell_center_offset": [
+      31.0,
+      27.0
+    ],
+    "first_symbol_center": [
+      111.0,
+      130.0
+    ],
+    "world_to_target": [
+      110.9090909090909,
+      110.0
+    ],
+    "reference_pixels": 512,
+    "tile_canvas": [
+      709,
+      34
+    ],
+    "tile_scale": 0.7,
+    "normalized_width": 0.9693359374999999,
+    "normalized_height": 0.046484374999999994,
+    "full_five_column_segments": 4,
+    "formula": "D=p1-p0 in target coordinates; U=A*(Dx,Dy); V=B*(-Dy*Sx/Sy,Dx*Sy/Sx); TL=(p0+p1)/2-(U+V)/2. Pixel sample at TL+u*U+v*V uses original restored PNG normalized UV(u,v).",
+    "quads": [
+      {
+        "start": [
+          111.0,
+          130.0
+        ],
+        "end": [
+          172.0,
+          130.0
+        ],
+        "top_left": [
+          111.93525390625001,
+          128.59384765625
+        ],
+        "u_axis": [
+          59.12949218749999,
+          0.0
+        ],
+        "v_axis": [
+          -0.0,
+          2.8123046874999997
+        ],
+        "center": [
+          141.5,
+          130.0
+        ]
+      },
+      {
+        "start": [
+          111.0,
+          130.0
+        ],
+        "end": [
+          172.0,
+          185.0
+        ],
+        "top_left": [
+          113.22413884943182,
+          129.437109375
+        ],
+        "u_axis": [
+          59.12949218749999,
+          53.31347656249999
+        ],
+        "v_axis": [
+          -2.577769886363636,
+          2.8123046874999997
+        ],
+        "center": [
+          141.5,
+          157.5
+        ]
+      },
+      {
+        "start": [
+          111.0,
+          130.0
+        ],
+        "end": [
+          172.0,
+          75.0
+        ],
+        "top_left": [
+          110.64636896306818,
+          127.75058593749999
+        ],
+        "u_axis": [
+          59.12949218749999,
+          -53.31347656249999
+        ],
+        "v_axis": [
+          2.577769886363636,
+          2.8123046874999997
+        ],
+        "center": [
+          141.5,
+          102.5
+        ]
+      },
+      {
+        "start": [
+          111.0,
+          130.0
+        ],
+        "end": [
+          172.0,
+          240.0
+        ],
+        "top_left": [
+          114.51302379261364,
+          130.28037109375
+        ],
+        "u_axis": [
+          59.12949218749999,
+          106.62695312499999
+        ],
+        "v_axis": [
+          -5.155539772727272,
+          2.8123046874999997
+        ],
+        "center": [
+          141.5,
+          185.0
+        ]
+      },
+      {
+        "start": [
+          111.0,
+          130.0
+        ],
+        "end": [
+          172.0,
+          20.0
+        ],
+        "top_left": [
+          109.35748401988637,
+          126.90732421874999
+        ],
+        "u_axis": [
+          59.12949218749999,
+          -106.62695312499999
+        ],
+        "v_axis": [
+          5.155539772727272,
+          2.8123046874999997
+        ],
+        "center": [
+          141.5,
+          75.0
+        ]
+      },
+      {
+        "start": [
+          111.0,
+          130.0
+        ],
+        "end": [
+          172.0,
+          350.0
+        ],
+        "top_left": [
+          117.09079367897728,
+          131.96689453125003
+        ],
+        "u_axis": [
+          59.12949218749999,
+          213.25390624999997
+        ],
+        "v_axis": [
+          -10.311079545454543,
+          2.8123046874999997
+        ],
+        "center": [
+          141.5,
+          240.0
+        ]
+      },
+      {
+        "start": [
+          111.0,
+          130.0
+        ],
+        "end": [
+          172.0,
+          -90.0
+        ],
+        "top_left": [
+          106.77971413352273,
+          125.22080078124999
+        ],
+        "u_axis": [
+          59.12949218749999,
+          -213.25390624999997
+        ],
+        "v_axis": [
+          10.311079545454543,
+          2.8123046874999997
+        ],
+        "center": [
+          141.5,
+          20.0
+        ]
+      }
+    ],
+    "z_policy": "segment index adds.001*z plus configured\u2212.01 offset; target CPU painter must preserve registered draw order separately."
+  },
+  "shader_semantics": {
+    "scope": "Exact original serialized HXSL AST, decoded independently then verified using original JS Serializer methods. CPU evaluation below uses double arithmetic to audit equations, not GPU float32 pixel identity.",
+    "default_smoothness": 0.00390625,
+    "default_direction": [
+      1,
+      0
+    ],
+    "vertex": "tuv=input.uv; tuv.x=(1-u)+(2*u-1)*step(direction.x,-.1); tuv.y=(1-v)+(2*v-1)*step(direction.y,-.1); progressEdge=abs(direction)*(1-progress);",
+    "fragment": "pixelColor.a *= smoothstep(progressEdge.x-s,progressEdge.x+s,tuv.x)*smoothstep(progressEdge.y-s,progressEdge.y+s,1-tuv.y);",
+    "normal_reveal": "direction=(1,0), progress0\u21921: x factor=smoothstep(1-p-s,1-p+s,1-u); left\u2192right reveal. Y factor=smoothstep(-s,s,v) remains active.",
+    "end_wipe": "direction=(-1,0), progress1\u21920: x factor=smoothstep(1-p-s,1-p+s,u); left\u2192right erasure. Y factor unchanged.",
+    "edge_behavior": "At progress0 the exact extreme start UV edge can remain half alpha over the1/256 soft band; do not substitute a hard progress threshold.",
+    "equation_probe_cases": 240,
+    "equation_probe_result": "PASS; full AST evaluation equals reduced normal/end formulas in all240cases",
+    "examples": [
+      {
+        "direction": [
+          1.0,
+          0.0
+        ],
+        "progress": 0.0,
+        "u": 0.0,
+        "v": 0.5,
+        "alpha_multiplier": 0.5
+      },
+      {
+        "direction": [
+          1.0,
+          0.0
+        ],
+        "progress": 0.5,
+        "u": 0.499,
+        "v": 0.5,
+        "alpha_multiplier": 0.6878056960000001
+      },
+      {
+        "direction": [
+          1.0,
+          0.0
+        ],
+        "progress": 0.5,
+        "u": 0.5,
+        "v": 0.5,
+        "alpha_multiplier": 0.5
+      },
+      {
+        "direction": [
+          1.0,
+          0.0
+        ],
+        "progress": 0.5,
+        "u": 0.501,
+        "v": 0.5,
+        "alpha_multiplier": 0.31219430399999987
+      },
+      {
+        "direction": [
+          1.0,
+          0.0
+        ],
+        "progress": 1.0,
+        "u": 1.0,
+        "v": 0.5,
+        "alpha_multiplier": 0.5
+      },
+      {
+        "direction": [
+          -1.0,
+          0.0
+        ],
+        "progress": 0.5,
+        "u": 0.499,
+        "v": 0.5,
+        "alpha_multiplier": 0.31219430399999987
+      },
+      {
+        "direction": [
+          -1.0,
+          0.0
+        ],
+        "progress": 0.5,
+        "u": 0.5,
+        "v": 0.5,
+        "alpha_multiplier": 0.5
+      },
+      {
+        "direction": [
+          -1.0,
+          0.0
+        ],
+        "progress": 0.5,
+        "u": 0.501,
+        "v": 0.5,
+        "alpha_multiplier": 0.6878056960000001
+      },
+      {
+        "direction": [
+          1.0,
+          0.0
+        ],
+        "progress": 1.0,
+        "u": 0.1,
+        "v": 0.0,
+        "alpha_multiplier": 0.5
+      }
+    ]
+  },
+  "unresolved": [
+    "Exact GPU mip/linear sampling and KTX2 color-space treatment are not reconstructed by this source AST probe.",
+    "Full presentation start/end lifetimes are governed by original sequencer and per-filter futures; shader progress must be driven by that model, not a new fixed display duration.",
+    "Target integer anchor/CPU rasterization/RGB565-alpha conversions require separate reference fixture validation; analytical source geometry is proven but not original screen capture pixel identity."
+  ]
+}

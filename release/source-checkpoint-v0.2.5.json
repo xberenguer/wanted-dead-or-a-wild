@@ -1,0 +1,63 @@
+{
+  "version": "0.2.5",
+  "state": "SOURCE_CHECKPOINT_IN_PROGRESS_NOT_INSTALLED",
+  "host_tests": 172,
+  "host_command": "cargo +stable test --release --locked --offline",
+  "firmware_build": "python3 tools/build.py; Xtensa release image compiled, then retained only in work/v025-source-candidate.bin",
+  "candidate_bytes": 981264,
+  "candidate_sha256": "0f5acb83bb4513596254b2a234bcd9271b65dda78ec5348aeff0becdca474e86",
+  "device_installed_version": "0.2.4",
+  "device_installed_sha256": "12984dbad78d19526146ef2b7cec5b21670e8be51e2614e2064f9c0b00edccd8",
+  "new_fx_runtime_enabled": false,
+  "new_fx_data_flashed": false,
+  "source_complete": [
+    "Observed8.00/25.00 stakes with strict amount-based save migration and safe downgrade handling",
+    "Base WIN after Summary retains the full round total without changing credits/history",
+    "Original sticky/green-line players using shared ReadAt/LZ4, source TileClock/FlashState and generic future gates",
+    "Checked optional firmware FX header/reader/disjoint arena with portable actual-wrapper tests"
+  ],
+  "still_required": [
+    "Connect each sticky birth/clock/cancel/restore to local game events without restarting existing stickies on each spin",
+    "Replace improvised gold win effects using original per-presentation serial/summarized/idle futures and genuine line depth/reveal/erase; do not infer from current2s Award",
+    "Connect normal clip reset and Turbo flash to real start/cancel events and engine delta",
+    "Install and verify new upper-flash FX regions after guarded current-layout preflight",
+    "Exercise changed controls/stakes/save migration/bonus exit and FX playback on hardware at1% volume",
+    "Measure1/25sticky cases, diagonal/overlapping lines, source numeric peak poses, audio and panel cadence",
+    "Compare optical display/audio and record all unverified behavior"
+  ],
+  "fx_memory_plan": {
+    "arena_bytes": 41798,
+    "arena_alignment": 64,
+    "line_rows": 2,
+    "projected_psram_remaining_bytes": 19514,
+    "allocated_on_current_device": false
+  },
+  "fx_images": {
+    "header.bin": {
+      "bytes": 4096,
+      "sha256": "de1eb12495c6f91222cbd56bb7775e361e17c2101c9d9cfbd0ea719bdfcbce1b"
+    },
+    "sticky.bin": {
+      "bytes": 245864,
+      "sha256": "c6371264986a8da584b61dfb5da14664b3f1cbad1dfe02afb3347f7bf7fc06d5"
+    },
+    "winline.bin": {
+      "bytes": 28896,
+      "sha256": "a11539b04b6063200a9d99b53b37e8f405e61a4fac3544698b00a4b9d0e264d5"
+    }
+  },
+  "source_proof": {
+    "sticky_raster_cases": 1286,
+    "line_raster_cases": 140,
+    "source_tile_traces": 6,
+    "source_turbo_flash_traces": 4
+  },
+  "limits": [
+    "The new effect modules are source-preparation and are not yet drawn by the app. Passing isolated player/lifecycle/loader checks is not a completed v0.2.5 update.",
+    "The complete server bet ladder, ordered reel strips and outcome weights are still unavailable. Only two directly observed stakes were added.",
+    "FS cumulativeTOTALWIN bonus_win/round_win mapping remains conditional because original event.awa payloads were not obtained; no ledger change was inferred.",
+    "Installed v0.2.4 remains the separate verified local checkpoint; the full-game goal is active and uncapped."
+  ],
+  "source_files": "source-files-v0.2.5-checkpoint.json",
+  "source_files_manifest_sha256": "ea5f1635a588d553384f77c047006e1e72149a86da31ebdaa670c8d33aa0a6eb"
+}

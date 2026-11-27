@@ -1,0 +1,126 @@
+{
+  "scope": "WORK ONLY; no production edits, firmware build, flash, device speed, or visual device verification",
+  "commands": [
+    {
+      "command": "cargo test --release --manifest-path work/sticky-winline-prototype/Cargo.toml --target-dir work/sticky-winline-prototype/target",
+      "result": "PASS",
+      "tests": 7,
+      "runtime_seconds": 6.9,
+      "details": {
+        "sticky_png_raster_cases": 1286,
+        "line_png_raster_cases": 140,
+        "projected_sticky_pixel_crc_frames": 25,
+        "native_line_row_pixel_crc_rows": 34,
+        "additional": "source shader/world geometry,2/8row cache,bounds,delay/loop,clipping"
+      }
+    },
+    {
+      "command": "cargo check --lib --manifest-path work/sticky-winline-prototype/Cargo.toml --target-dir work/sticky-winline-prototype/target",
+      "result": "PASS",
+      "scope": "host compile of allocation-free no_std library; not Xtensa/device build"
+    }
+  ],
+  "client_version": "1.75.1",
+  "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "canonical_layout_sha256": "381b2f317ac7cba0f0c53c08f4766233a2e2cab5858b10e62a28f5da9ea38d8f",
+  "files": {
+    "src/lib.rs": {
+      "bytes": 19396,
+      "sha256": "d49c571d3d47d3471f97df01e4556facc03eda70a5450ed80c87946c94e0affb"
+    },
+    "tests/goldens.rs": {
+      "bytes": 11098,
+      "sha256": "af1a52cf296ec197c460147a47645e7f48feea3dae13f0425e3878324d16125d"
+    },
+    "pack.py": {
+      "bytes": 7148,
+      "sha256": "dcf8dc0660f39577af3d6029b94e9e530f8266c42d48125be67a51a0c5392f47"
+    },
+    "golden_line.py": {
+      "bytes": 3632,
+      "sha256": "4444a92ac28418236b2580781c5a909fb7b779c8beb5eee1d1830170486b9aba"
+    },
+    "metadata.json": {
+      "bytes": 7612,
+      "sha256": "13ec5775ba7b7d92a41549fd368e740445848c2918d621c9302118954c820b85"
+    },
+    "assets/sticky.bin": {
+      "bytes": 245864,
+      "sha256": "c6371264986a8da584b61dfb5da14664b3f1cbad1dfe02afb3347f7bf7fc06d5"
+    },
+    "assets/winline.bin": {
+      "bytes": 28896,
+      "sha256": "a11539b04b6063200a9d99b53b37e8f405e61a4fac3544698b00a4b9d0e264d5"
+    },
+    "fixtures/decoded-crc.u32le": {
+      "bytes": 104,
+      "sha256": "8ada7e809d8df8f958f7fdf3c654348f76bf42bb24373ed380ad3b3c2cdbe9b7"
+    },
+    "fixtures/sticky-render-crc.u32le": {
+      "bytes": 5144,
+      "sha256": "454852d3e7434e1e467dfb5a17895402d8a5ea70ab76c4e1847d46ecead939f2"
+    },
+    "fixtures/line-render-crc.u32le": {
+      "bytes": 560,
+      "sha256": "dbd5fd37c0237c6dde5f45b4060eccf1373d8f06fb7d3faf3f9f4d7bf492143f"
+    },
+    "winline-source-audit.json": {
+      "bytes": 34602,
+      "sha256": "61901af3c557e1079f0e6c3d703629b46c60a8c603ef8772c91bad4347db1e46"
+    },
+    "winline-source-audit.md": {
+      "bytes": 2939,
+      "sha256": "76685f77056e29df68eb65f5cb9d1ab3a2f2324225d7880200a3b4dd6cedc0d2"
+    },
+    "decode_winline_hxsl.py": {
+      "bytes": 5609,
+      "sha256": "07253e888ec84fdcbb1a7718592dbf7ef2d900b7cf5259126fd96aa3aae2dc7e"
+    },
+    "probe_winline_source.cjs": {
+      "bytes": 7671,
+      "sha256": "b583d22fad6af98d58d2b7661326ba367888eb2fb573f5de22533cdb8bd55e64"
+    },
+    "winline-probe-results.json": {
+      "bytes": 31578,
+      "sha256": "ba0f2d9b5a75f3212033c027e7b44d09303818f1a21a46f6daf5280ea1802778"
+    },
+    "README.md": {
+      "bytes": 8273,
+      "sha256": "34db05b79c99df294d6b33653ef628bea5cfb9c10cd94022b5ef93bd8a41ddd8"
+    }
+  },
+  "original_pngs": {
+    "wild_sticky/002.png": "9e01d9fa40f622fe2de07a1661fae225408a5993d50d49321e8734352ac476ee",
+    "wild_sticky/016.png": "b2c7529d2be81b45e38ab4c10072d52c5b1e8a118f48de79d8cabf50a85f4f64",
+    "wild_sticky/017.png": "b50846fec6785e7bab173c8360340a0be865fcf89641a86494b7b1ffcb5333e7",
+    "wild_sticky/003.png": "d4565864a05c241f0de57b99ddff23fec20151ec8c2693549d6895d130005c93",
+    "wild_sticky/015.png": "2b9b448595c64320bced6648e336c005731d063a5faa82f172e1a30094ad4b1f",
+    "wild_sticky/001.png": "230590fc048b7027dccf4a3eb239a3f854bb77901bebf7dbdbe0f5789e4e9d92",
+    "wild_sticky/000.png": "fda2660b2bd820a39a8939e3480ab47a182913211554e07cdee1d8b252ad09ae",
+    "wild_sticky/014.png": "a76c26632fe1c63291c6d9a59564894e6ec367d49230ab9a5dbf8116e8dde754",
+    "wild_sticky/010.png": "98fbdb0993fef0859d47e0ab69278e650ba5aa29d2ff704438f6e5615318838d",
+    "wild_sticky/004.png": "d436790600de69b5693f96b0d63840595e7f12db388899bdb1d4feeb325399d6",
+    "wild_sticky/005.png": "ee1cf687f249af49ee8e5612238b63830118113163ce47b236ee7eed9531a1ee",
+    "wild_sticky/011.png": "ca0629df880efd5c2064dacee42f78d67118c7bf050b67c61c82c02809e55c1e",
+    "wild_sticky/007.png": "dd661e687e0120f2fcfc9a3946d493e841ab1cec18b40bbaf9309adf67dea6d6",
+    "wild_sticky/013.png": "b07d38262a1e5fff010991d90d9f70814e2f0171f9afff880e007bd41c1065f9",
+    "wild_sticky/012.png": "50e1034f6b67a22dffc108f0807bed5bbe7d06bbce803801d62ef31666fe1fcb",
+    "wild_sticky/006.png": "2796a1a45fa698b57d2c03a0e8eb4ba9091e350d3f1e82779a5c3606a1ba784a",
+    "wild_sticky/023.png": "caaf1c2799a9d14947097e1a4e446d16ec989e83a80c210a6dc884072e5465fd",
+    "wild_sticky/022.png": "15e1876ec2a626a17da8714b341f32f4fe235ab57d98950a73bf19174ee955c9",
+    "wild_sticky/008.png": "2c8bd5d6767dfa0e94844fe4ad08e081336666540a6f4b3a01201d6fd51c91eb",
+    "wild_sticky/020.png": "a5b9fedac8b3397addf9e06c978582495c419af4ce5dff85ced90777be85c2d8",
+    "wild_sticky/021.png": "d15b98afdf695313b811d4beaac8affafd2ef45d72b8b064e66c53dc81b19da8",
+    "wild_sticky/009.png": "cd6f94a37fda040fefec49d7be4eff106e0577ad12927320656fd0d04fed8aab",
+    "wild_sticky/019.png": "2b5c3482acb46a9854d2cd5c10fd661142df5a66cfc378fd9fca8477a318ad1e",
+    "wild_sticky/018.png": "4813137f6d98b25d5a3f664210dffda384843b7cbd8fead7160618f81dee6cfe",
+    "wild_sticky/024.png": "9019751c492037b31154a6704c0c435083c663529e7e8581b82d3b008eea2818",
+    "misc/winline.png": "ab47c349c6e240e8c286ecb2aefd99d355884b8649c4a19371173628c62d7366"
+  },
+  "source_probe": {
+    "decoder": "decode_winline_hxsl.py",
+    "replay": "probe_winline_source.cjs",
+    "results": "winline-probe-results.json",
+    "result": "PASS:630bytes fully decoded,originalJS serializer AST identical,240 semantic checks"
+  }
+}

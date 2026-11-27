@@ -1,0 +1,128 @@
+{
+  "client_version": "1.75.1",
+  "source_bundle_url": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
+  "source_bundle_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "source_art_urls": [
+    "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/wild_sticky.ktx2",
+    "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/wild_sticky.atlas",
+    "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/misc.ktx2",
+    "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/misc.atlas"
+  ],
+  "verification": {
+    "asset_tests": 8,
+    "presentation_tests": 6,
+    "sticky_raster_cases": 1286,
+    "winline_raster_cases": 140,
+    "original_tile_clock_cadences": 6,
+    "original_flash_cadences": 4,
+    "portable_source_replay": "PASS; regenerated binary fixtures byte-identical",
+    "device_validation_by_this_port": false,
+    "original_gpu_identity_claimed": false
+  },
+  "files": {
+    "src/win_assets.rs": {
+      "bytes": 18817,
+      "sha256": "cc272f803c0d52b6a81907e28040aa3a76c3b31934c28951e3cfc564a1c30ccc"
+    },
+    "src/win_presentation.rs": {
+      "bytes": 16727,
+      "sha256": "fc3b507894955231f6f3d61317e88ea3da5e39e60bb197ef1cf8aefedd26f11c"
+    },
+    "tests/win_assets.rs": {
+      "bytes": 12325,
+      "sha256": "b61f1df7cef8aefc95353d9879d2720df45cff14d1c479cd1356f88c527af025"
+    },
+    "tests/win_presentation.rs": {
+      "bytes": 6551,
+      "sha256": "a73354832f87357f80ec3c975f94f074993d8ed1d53c94d55217f7ba1a18d86f"
+    },
+    "tests/fixtures/winfx/decoded-crc.u32le": {
+      "bytes": 104,
+      "sha256": "8ada7e809d8df8f958f7fdf3c654348f76bf42bb24373ed380ad3b3c2cdbe9b7"
+    },
+    "tests/fixtures/winfx/flash-clocks.bin": {
+      "bytes": 3092,
+      "sha256": "09c906beb4ae7d3825f63e1fc19cf01117aa1b2e993b4dda27f738b7eb32cf0a"
+    },
+    "tests/fixtures/winfx/line-render-crc.u32le": {
+      "bytes": 560,
+      "sha256": "dbd5fd37c0237c6dde5f45b4060eccf1373d8f06fb7d3faf3f9f4d7bf492143f"
+    },
+    "tests/fixtures/winfx/sticky-render-crc.u32le": {
+      "bytes": 5144,
+      "sha256": "454852d3e7434e1e467dfb5a17895402d8a5ea70ab76c4e1847d46ecead939f2"
+    },
+    "tests/fixtures/winfx/tile-clocks.bin": {
+      "bytes": 1540,
+      "sha256": "b592aa17ed4c2fef82c2fdafed3d43eacdf30e5ad3583cc4c00a27d3bbe89c53"
+    },
+    "assets/winfx/PORT.md": {
+      "bytes": 16440,
+      "sha256": "47250194a0abe0e41d5b30b5dc65f53bbf6bd46e7d6138a935a9b9ee3a23465e"
+    },
+    "assets/winfx/animation-frames-summary.json": {
+      "bytes": 1187,
+      "sha256": "c6c2ed10a19a06afd8241360b949a4934da48d4dbd0e71debe1e8841c48e53e0"
+    },
+    "assets/winfx/flash-source-fixtures.json": {
+      "bytes": 12699,
+      "sha256": "20303008f63a939abfe8d1464eddea710544d501d8efac19460880a26351f3b6"
+    },
+    "assets/winfx/header.bin": {
+      "bytes": 4096,
+      "sha256": "de1eb12495c6f91222cbd56bb7775e361e17c2101c9d9cfbd0ea719bdfcbce1b"
+    },
+    "assets/winfx/lifecycle-source-fixtures.json": {
+      "bytes": 11422,
+      "sha256": "d4dd3de421d1fecdd336e0b48236609deba57b3dcf7775cf4caec8729e208dfc"
+    },
+    "assets/winfx/metadata.json": {
+      "bytes": 7612,
+      "sha256": "13ec5775ba7b7d92a41549fd368e740445848c2918d621c9302118954c820b85"
+    },
+    "assets/winfx/presentation-source-evidence.json": {
+      "bytes": 103060,
+      "sha256": "aeb87b2669f883f75b992a04e6d37174ed5ba0555b280697f2a97322b4563402"
+    },
+    "assets/winfx/source-extra.json": {
+      "bytes": 10054,
+      "sha256": "1154e3ac1106f5f8dee6d71b45b8856158a29e4962d626348fc0794956e504c5"
+    },
+    "assets/winfx/sticky.bin": {
+      "bytes": 245864,
+      "sha256": "c6371264986a8da584b61dfb5da14664b3f1cbad1dfe02afb3347f7bf7fc06d5"
+    },
+    "assets/winfx/tools/golden_line.py": {
+      "bytes": 3815,
+      "sha256": "e6bbbd86b9cceaf8394973b35477aa06636f674e43f4a63487de5cd5ecca91bd"
+    },
+    "assets/winfx/tools/pack_reference.py": {
+      "bytes": 7491,
+      "sha256": "b5baf6b72e86627fc0c4e2ca6ca70725371b09ac9a6807df3f22a865a5bcf6f2"
+    },
+    "assets/winfx/tools/replay_source.cjs": {
+      "bytes": 6942,
+      "sha256": "30e0d6408a55012f3cc0612637b82d350ca73aed504aef6f3fe9ab9d3d2d06b5"
+    },
+    "assets/winfx/tools/source_probe_setup.cjs": {
+      "bytes": 10099,
+      "sha256": "828b62602960fc62684282de270dddb9f94e227bb9a9bf0f6bdf35813820af2e"
+    },
+    "assets/winfx/validation.json": {
+      "bytes": 6163,
+      "sha256": "e46baf218fecc131d45ab03c2192dbccc14825d64c1eac5e3b2bf207e7b99c73"
+    },
+    "assets/winfx/winline-source-audit.json": {
+      "bytes": 34602,
+      "sha256": "61901af3c557e1079f0e6c3d703629b46c60a8c603ef8772c91bad4347db1e46"
+    },
+    "assets/winfx/winline-source-audit.md": {
+      "bytes": 2939,
+      "sha256": "76685f77056e29df68eb65f5cb9d1ab3a2f2324225d7880200a3b4dd6cedc0d2"
+    },
+    "assets/winfx/winline.bin": {
+      "bytes": 28896,
+      "sha256": "a11539b04b6063200a9d99b53b37e8f405e61a4fac3544698b00a4b9d0e264d5"
+    }
+  }
+}
