@@ -67,7 +67,7 @@
     "app_limit_spare_bytes": 27488,
     "build_evidence": "release/preferences-v0.2.6/final-build.json",
     "source_file_count": 53,
-    "source_equivalent_commit": null,
+    "source_equivalent_commit": "f4d195d399c57e2f3da3fac963423c0af02b20c4",
     "flashed": false,
     "published": false
   },
