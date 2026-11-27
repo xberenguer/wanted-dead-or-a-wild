@@ -2,11 +2,11 @@
 
 ## v0.2.7 — installed and smoke-tested
 
-- Compact original image/font/audio residency and retain one checked active background cache. Enable immutable caches for all25original sticky frames, preserving pixels, clocks and cell order.
-- Keep the existing app/asset/partition layout; cold initialization/save-loading size optimization produces a1,110,944-byte app with3,168bytes spare. Reported spare PSRAM after full cache allocation is969,272bytes.
+- Compact original image/font/audio residency and retain one checked active background cache. Enable immutable caches for all 25 original sticky frames, preserving pixels, clocks and cell order.
+- Keep the existing app/asset/partition layout; cold initialization/save-loading size optimization produces a 1,110,944-byte app with 3,168 bytes spare. Reported spare PSRAM after full cache allocation is 969,272 bytes.
 - Apply explicit saved audio settings before loader polling, add background/resident/error counters, and preserve shifted native-background opacity.
-- All410host tests,40standalone tests, three source replays and five cleanup-safety checks pass. Fix cleanup reporting when its root cache itself is removed.
-- Full app readback and controlled quiet reboot pass: volume1%, sound on, music off, credits0 and no boot preference write. Native startup matches all217,156reference pixels. Gameplay FPS/audio/optical acceptance remains pending.
+- All 410 host tests, 40 standalone tests, three source replays and five cleanup-safety checks pass. Fix cleanup reporting when its root cache itself is removed.
+- Full app readback and controlled quiet reboot pass: volume 1%, sound on, music off, credits 0 and no boot preference write. Native startup matches all 217,156 reference pixels. Gameplay FPS/audio/optical acceptance remains pending.
 
 ## v0.2.6 — local development, unflashed
 
