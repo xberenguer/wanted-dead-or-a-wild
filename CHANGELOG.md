@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.2.7 — local source integration, unflashed
+
+- Keep the original flash bank and move retained image/font/audio data into a smaller typed RAM bank with one active original background cache. Planned spare PSRAM increases by 1,302,932 bytes after alignment/cache allocation.
+- Route native Canvas, glyphs, underlays, effects and required buy/intro artwork through checked asset views. Preserve source pixels and full-bank host compatibility.
+- Apply quiet saved audio settings before loader polling; add background-load timing and bounded frame-error diagnostics.
+- All 39 new portable renderer/audio tests pass. Corrected a shifted native-background color-key edge found in independent review.
+- The first compact SDK image exceeds the app slot by 5,264 bytes. Size work and final verification are in progress; no device installation or performance gain is claimed.
+
 ## v0.2.6 — local development, unflashed
 
 - Admit journal writes only for nine retained preferences; session outcomes, credits, RNG and animation updates no longer trigger persistence.

@@ -1,5 +1,6 @@
 #![no_std]
 #![no_main]
+mod asset_source;
 mod buttons;
 #[allow(dead_code)]
 mod countup_fonts;
@@ -37,7 +38,12 @@ use esp_hal::{
 use esp_storage::FlashStorage;
 use wanted_round::{
     app::App,
+    asset_bank::{self, ResidentBank, SourceOffset},
+    asset_view::{
+        AudioAssets, AudioSettings, BuyAssets, CompactAssets, IntroAssets, Status, scene_background,
+    },
     assets::ASSET_BYTES,
+    background::{ACTIVE_565_BYTES, Original565Cache},
     preferences::{DurablePreferences, Error as PreferenceError, Update as PreferenceUpdate},
     render::{Canvas, PIXELS},
 };
@@ -84,23 +90,24 @@ fn main() -> ! {
         },
     );
     let (ptr, len) = memory.raw_parts();
-    let resident_bytes =
-        wanted_round::feature_intro::RESIDENT_OFFSET + wanted_round::feature_intro::PACK_BYTES;
+    let resident_bytes = asset_bank::LOAD_BYTES
+        + wanted_round::feature_art::PACK_BYTES
+        + wanted_round::feature_intro::PACK_BYTES;
     assert!(len > resident_bytes + PIXELS * 4 + 63);
     let mut flash = FlashStorage::new(p.FLASH).multicore_auto_park();
     let mut scratch = Scratch([0; 4096]);
     // Only owned, disjoint PSRAM ranges are exposed as slices. Flash reads use
     // internal SRAM staging because ROM operations temporarily disable caches.
-    let assets = unsafe { core::slice::from_raw_parts_mut(ptr, resident_bytes) };
-    for (i, chunk) in assets[..ASSET_BYTES].chunks_mut(4096).enumerate() {
-        let n = chunk.len();
-        flash
-            .read_nor(0x800000 + (i * 4096) as u32, &mut scratch.0[..n])
-            .expect("asset flash read");
-        chunk.copy_from_slice(&scratch.0[..n]);
-    }
-    assert_eq!(&assets[..8], b"WANTED01");
-    let buy_data = &mut assets[ASSET_BYTES..ASSET_BYTES + wanted_round::feature_art::PACK_BYTES];
+    let resident = unsafe { core::slice::from_raw_parts_mut(ptr, resident_bytes) };
+    let (base_memory, art_memory) = resident.split_at_mut(asset_bank::LOAD_BYTES);
+    let bank: ResidentBank<'static> = ResidentBank::load(
+        &mut asset_source::BootSource { flash: &mut flash },
+        base_memory,
+        &mut scratch.0,
+        || {},
+    )
+    .expect("unchanged WANTED01 full-file/header/CRC");
+    let (buy_data, intro_data) = art_memory.split_at_mut(wanted_round::feature_art::PACK_BYTES);
     let mut buy_ok = flash
         .read_cached_4b_sram(
             wanted_round::feature_art::FLASH_OFFSET,
@@ -129,7 +136,7 @@ fn main() -> ! {
         buy_data.fill(0);
     }
     esp_println::println!("WANTED BUY ready={} bytes={}", buy_ok, buy_data.len());
-    let intro_data = &mut assets[wanted_round::feature_intro::RESIDENT_OFFSET..];
+
     let mut intro_ok = flash
         .read_cached_4b_sram(
             wanted_round::feature_intro::FLASH_OFFSET,
@@ -161,7 +168,15 @@ fn main() -> ! {
         intro_data.fill(0);
     }
     esp_println::println!("WANTED INTRO ready={} bytes={}", intro_ok, intro_data.len());
-    let assets: &'static [u8] = assets;
+    // Required source art is validated independently. Never expose a compact
+    // byte slice to the old absolute-offset/host-length fallback wrappers.
+    let buy_art: BuyAssets<'static> =
+        BuyAssets::validate(buy_data, &mut || {}).expect("required original buy art");
+    let intro_art: IntroAssets<'static> =
+        IntroAssets::validate(intro_data, &mut || {}).expect("required original Duel intro");
+    let asset_status = Status::new();
+    let mut compact_frame_errors = 0u32;
+    let mut compact_last_error = None;
     // A single owner initializes this internal-SRAM cache before rendering.
     // The cached reference is immutable for the rest of the program lifetime.
     let sprites = unsafe { &mut (*core::ptr::addr_of_mut!(SPRITES)).0 };
@@ -171,7 +186,10 @@ fn main() -> ! {
         sprites.len()
     );
     let sprite_len = sprites.len();
-    sprites.copy_from_slice(&assets[start..start + sprite_len]);
+    sprites.copy_from_slice(
+        bank.bytes(SourceOffset(start), sprite_len)
+            .expect("retained source sprite span"),
+    );
     let sprites: &'static [u8] = sprites;
     let offset = (resident_bytes + 63) & !63;
     // Two disjoint zero-copy exchange slots. USB pins one completed immutable
@@ -293,16 +311,23 @@ fn main() -> ! {
         .with_ws(p.GPIO45)
         .with_dout(p.GPIO8)
         .build();
-    let mut sound = speaker::Speaker::new(tx, assets);
-    sound.set_extra_clips(extra_audio::EXTRA_CLIPS);
-    power.amplifier(true);
-    let mut usb = UsbSerialJtag::new(p.USB_DEVICE);
     let rng = esp_hal::rng::Rng::new();
     let game_seed = ((rng.random() as u64) << 32) | rng.random() as u64;
     let (mut store, saved) = store::Store::new(&mut flash, ms());
     // User policy: each boot starts a new, unfunded game. The existing journal
     // supplies preferences only; credits, rounds, bonuses and history reset.
     let mut app = App::fresh_boot(game_seed, saved.as_ref());
+    app.volume = app.volume.min(10);
+    let audio =
+        AudioAssets::compact(bank, extra_audio::EXTRA_CLIPS).expect("retained source audio spans");
+    let audio_settings = AudioSettings {
+        volume: app.volume,
+        sound: app.sound,
+        music: app.music,
+    };
+    let mut sound = speaker::Speaker::with_assets(tx, audio, audio_settings);
+    power.amplifier(true);
+    let mut usb = UsbSerialJtag::new(p.USB_DEVICE);
     esp_println::println!(
         "WANTED SESSION fresh=true preferences={} credits={} history={}",
         saved.is_some(),
@@ -331,6 +356,35 @@ fn main() -> ! {
     let fx_arena =
         unsafe { core::slice::from_raw_parts_mut(ptr.add(fx_offset), win_assets::MEMORY_BYTES) };
     let mut fx = win_assets::open(&flash, fx_arena);
+    let bg_offset = (fx_offset + win_assets::MEMORY_BYTES + 63) & !63;
+    assert!(bg_offset + ACTIVE_565_BYTES <= len);
+    let bg_arena = unsafe { core::slice::from_raw_parts_mut(ptr.add(bg_offset), ACTIVE_565_BYTES) };
+    let mut background = Original565Cache::new(bg_arena).expect("active original background arena");
+    let mut bg_reader = vs_assets::FlashReader {
+        flash: &flash,
+        base: 0x800000,
+        bytes: asset_bank::FILE_BYTES as u32,
+    };
+    let initial_bg_load = Instant::now();
+    background
+        .load(
+            &mut bg_reader,
+            scene_background(&app),
+            &mut scratch.0,
+            || sound.pump(),
+        )
+        .expect("initial original background CRC");
+    let mut bg_load_count = 1u32;
+    let mut bg_load_errors = 0u32;
+    let mut bg_load_total_us = initial_bg_load.elapsed().as_micros();
+    let mut bg_load_worst_us = bg_load_total_us;
+    esp_println::println!(
+        "WANTED COMPACT file={} load={} background={} spare_psram={}",
+        asset_bank::FILE_BYTES,
+        asset_bank::LOAD_BYTES,
+        ACTIVE_565_BYTES,
+        len - bg_offset - ACTIVE_565_BYTES
+    );
     let _fonts = countup_fonts::open(&flash).expect("original countup fonts/header");
     esp_println::println!(
         "WANTED FONTS ready bytes={} scratch_sram={} atlas_psram=0",
@@ -633,6 +687,35 @@ fn main() -> ! {
         // transition, even when the app becomes idle after the first frame.
         let needs_prime = last_scene.iter().any(|&p| p != Some(scene));
         if (dirty || animated || needs_prime) && now.wrapping_sub(lastframe) >= 25 {
+            let requested = scene_background(&app);
+            if background.ready_mode() != Some(requested) {
+                let bg_load_start = Instant::now();
+                let result =
+                    background.load(&mut bg_reader, requested, &mut scratch.0, || sound.pump());
+                let bg_load_us = bg_load_start.elapsed().as_micros();
+                bg_load_total_us = bg_load_total_us.saturating_add(bg_load_us);
+                bg_load_worst_us = bg_load_worst_us.max(bg_load_us);
+                bg_load_count = bg_load_count.saturating_add(1);
+                if result.is_err() {
+                    bg_load_errors = bg_load_errors.saturating_add(1);
+                    esp_println::println!(
+                        "WANTED COMPACT background failed; reset required loads={} errors={} total_us={} worst_us={}",
+                        bg_load_count,
+                        bg_load_errors,
+                        bg_load_total_us,
+                        bg_load_worst_us
+                    );
+                    sound.sound = false;
+                    sound.music_on = false;
+                    loop {
+                        sound.pump();
+                    }
+                }
+                last_scene = [None; 2];
+            }
+            let bg = background.view().expect("validated active background");
+            asset_status.begin_frame();
+            let assets = CompactAssets::new(bank, &bg, buy_art, intro_art, &asset_status);
             if let Some(mut frame) = frames_pool.acquire() {
                 let index = frame.index();
                 let start = Instant::now();
@@ -647,7 +730,8 @@ fn main() -> ! {
                     && !message_visible[index];
                 // Match the worker's consecutive-motion admission rule.
                 // The first partial frame after a scene prime is not an interval.
-                producer_cadence.record(frame_us, partial);
+                // Admission is recorded only after the typed asset routes
+                // succeed; rejected buffers are never producer frames.
                 let same_game = scene.0 == wanted_round::app::Screen::Game
                     && last_scene[index].is_some_and(|p| {
                         p.0 == scene.0 && p.1 == scene.1 && p.2 != wanted_round::game::Phase::Intro
@@ -692,40 +776,53 @@ fn main() -> ! {
                         canvas.draw_with_effects(&app, now, &mut effects)
                     }
                 }
-                if app.screen == wanted_round::app::Screen::Game {
-                    let _ = vs.draw_profiled(&app.game, now, frame.pixels(), || {
-                        Instant::now().duration_since_epoch().as_micros()
-                    });
-                }
-                render_us = start.elapsed().as_micros();
-                sound.pump();
-                let update = if partial {
-                    if app.game.phase == wanted_round::game::Phase::Duel {
-                        panel_worker::Update::ReelsVs
-                    } else {
-                        panel_worker::Update::Reels
+                if asset_status.good() {
+                    producer_cadence.record(frame_us, partial);
+                    if app.screen == wanted_round::app::Screen::Game {
+                        let _ = vs.draw_profiled(&app.game, now, frame.pixels(), || {
+                            Instant::now().duration_since_epoch().as_micros()
+                        });
                     }
-                } else if same_game {
-                    panel_worker::Update::Game {
-                        bonus_header: matches!(
-                            app.game.mode,
-                            wanted_round::game::Mode::Collect | wanted_round::game::Mode::Showdown
-                        ),
+                    render_us = start.elapsed().as_micros();
+                    sound.pump();
+                    let update = if partial {
+                        if app.game.phase == wanted_round::game::Phase::Duel {
+                            panel_worker::Update::ReelsVs
+                        } else {
+                            panel_worker::Update::Reels
+                        }
+                    } else if same_game {
+                        panel_worker::Update::Game {
+                            bonus_header: matches!(
+                                app.game.mode,
+                                wanted_round::game::Mode::Collect
+                                    | wanted_round::game::Mode::Showdown
+                            ),
+                        }
+                    } else {
+                        panel_worker::Update::Full
+                    };
+                    // Release transfers ownership of this exact completed canvas;
+                    // core0 can immediately render into the other free slot.
+                    frame.submit(update, app.brightness);
+                    lastframe = now;
+                    frames += 1;
+                    dirty = false;
+                    last_scene[index] = Some(scene);
+                    message_visible[index] = visible;
+                    let elapsed = start.elapsed().as_millis();
+                    if elapsed > 100 && frame_at.is_none() {
+                        esp_println::println!("WANTED slow render {elapsed}ms");
                     }
                 } else {
-                    panel_worker::Update::Full
-                };
-                // Release transfers ownership of this exact completed canvas;
-                // core0 can immediately render into the other free slot.
-                frame.submit(update, app.brightness);
-                lastframe = now;
-                frames += 1;
-                dirty = false;
-                last_scene[index] = Some(scene);
-                message_visible[index] = visible;
-                let elapsed = start.elapsed().as_millis();
-                if elapsed > 100 && frame_at.is_none() {
-                    esp_println::println!("WANTED slow render {elapsed}ms");
+                    compact_frame_errors = compact_frame_errors.saturating_add(1);
+                    compact_last_error = asset_status.error();
+                    drop(frame); // release without submitting partial pixels
+                    dirty = true;
+                    last_scene = [None; 2];
+                    lastframe = now;
+                    // Continue the common loop: input/audio/clocks and periodic
+                    // bounded diagnostics remain live; retry at the25ms gate.
                 }
             }
         }
@@ -784,7 +881,7 @@ fn main() -> ! {
             let vs_worst_us = panel_sample.vs_worst_us;
 
             esp_println::println!(
-                "WANTED ms={} frames={} mode={:?} phase={:?} credits={} bet={} win={} remaining={} wilds={} mult={} audio_samples={} underruns={} codec={} volume={} sound={} music={} screen={:?} selected={} auto={} render_us={} push_us={} motion_frames={} motion_avg_us={} motion_worst_us={} panel_frames={} panel_motion_count={} panel_motion_avg_us={} panel_motion_worst_us={} vs_count={} vs_completed={} vs_source_us={} vs_rate={} vs_frames={} vs_errors={} store_writes={} vs_panel_count={} vs_panel_avg_us={} vs_panel_worst_us={} turbo={} vs_body_us={} vs_numeric_us={} vs_select_us={} vs_numeric_pixels={} fx_errors={} fx_decodes={} fx_draws={} fx_rows={} fx_mask={} fx_frame={} fx_clock_errors={} effect_dt_us={} qa_sticky_hold={} credit_focus={} credit_amount={} panel_last_seq={} panel_stats_stale={} panel_motion_total_us={} vs_panel_total_us={} store_errors={} pref_checks={} pref_attempts={} pref_stored={} pref_failed={} pref_deferred={} pref_invalid={} pref_last_invalid={} pref_gate_total_us={} pref_gate_worst_us={} pref_drain_total_us={} pref_store_total_us={} pref_pump_total_us={} pref_accounting_errors={} pipeline=dual-core Rust",
+                "WANTED ms={} frames={} mode={:?} phase={:?} credits={} bet={} win={} remaining={} wilds={} mult={} audio_samples={} underruns={} codec={} volume={} sound={} music={} screen={:?} selected={} auto={} render_us={} push_us={} motion_frames={} motion_avg_us={} motion_worst_us={} panel_frames={} panel_motion_count={} panel_motion_avg_us={} panel_motion_worst_us={} vs_count={} vs_completed={} vs_source_us={} vs_rate={} vs_frames={} vs_errors={} store_writes={} vs_panel_count={} vs_panel_avg_us={} vs_panel_worst_us={} turbo={} vs_body_us={} vs_numeric_us={} vs_select_us={} vs_numeric_pixels={} fx_errors={} fx_decodes={} fx_draws={} fx_rows={} fx_mask={} fx_frame={} fx_clock_errors={} effect_dt_us={} qa_sticky_hold={} credit_focus={} credit_amount={} panel_last_seq={} panel_stats_stale={} panel_motion_total_us={} vs_panel_total_us={} store_errors={} pref_checks={} pref_attempts={} pref_stored={} pref_failed={} pref_deferred={} pref_invalid={} pref_last_invalid={} pref_gate_total_us={} pref_gate_worst_us={} pref_drain_total_us={} pref_store_total_us={} pref_pump_total_us={} pref_accounting_errors={} bg_loads={} bg_load_errors={} bg_load_total_us={} bg_load_worst_us={} compact_frame_errors={} compact_last_error={:?} pipeline=dual-core Rust",
                 now,
                 frames,
                 app.game.mode,
@@ -863,7 +960,13 @@ fn main() -> ! {
                 save_metrics.drain_us,
                 save_metrics.store_us,
                 save_metrics.pump_us,
-                save_metrics.accounting_errors
+                save_metrics.accounting_errors,
+                bg_load_count,
+                bg_load_errors,
+                bg_load_total_us,
+                bg_load_worst_us,
+                compact_frame_errors,
+                compact_last_error
             );
             next_status = now;
         }

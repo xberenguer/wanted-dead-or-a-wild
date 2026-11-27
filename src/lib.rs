@@ -26,3 +26,7 @@ pub mod win_assets;
 pub mod win_groups;
 pub mod win_presentation;
 pub mod win_sequence;
+
+pub mod asset_bank;
+pub mod asset_view;
+pub mod background;

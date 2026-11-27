@@ -37,3 +37,11 @@ parity from the simulator's own reference frames. Keep old evidence historical.
 Follow RELEASE_PROCESS.md and validate tools/check_current_release.py before
 publication. A source push, CI pass, release upload, flash readback and physical
 acceptance are separate outcomes. Never retag a published release to new code.
+
+# Isolated prototypes and exports
+
+Shared source assets and fixture symlinks in a work copy are read-only. Resolve
+the destination and every existing parent before creating directories or
+writing exports; require the resolved path to stay inside the intended work
+directory. Do not follow fixture symlinks when exporting new files. Root owns
+adoption into the production checkout, including test fixtures and documentation.

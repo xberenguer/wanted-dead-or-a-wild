@@ -17,8 +17,16 @@ The 17 preferences tests use production Store and include 12,000 game updates wi
 
 Full host results, independent source reviews and exact SDK source fingerprints are retained. Release metadata/media continue to name their actual captured build. The publication checker remains a release gate: this development branch must not be published using the older installed v0.2.5 evidence as if it verified v0.2.6. No new device FPS or flash-endurance result is claimed.
 
-## v0.2.7 — isolated memory prototype
+## v0.2.7 — local source integration, unflashed
 
-An isolated prototype removes four background rasters from permanent RAM residency while retaining the original flash bank. It reclaims 1,737,248 bytes before allocating one active background cache. Image/audio identity, neutral background pixels and phase-arena ownership have host checks; Canvas/Speaker integration is in progress. This has no device performance result yet.
+The compact asset route is integrated locally with an active original background cache, translated retained images/fonts/audio, explicit original buy/intro packs and matching native rendering adapters. The original flash bank is unchanged. The aligned layout increases planned spare PSRAM from 96,868 to 1,399,800 bytes: a net 1,302,932 bytes after the active cache. This is checked allocation arithmetic, not physical high-water measurement.
+
+All 39 new portable regression cases pass. They cover 54 diagnostic full-screen fixtures, source title/HUD/counter/credits oracles, real VS/underlay and sticky fallbacks, all backgrounds, and malformed assets. Diagnostic fixtures are simulator regression targets, not 54 original screenshots. A synthetic shifted-background case also preserves the legacy opaque color-key behavior. Audio settings now apply before the first background-loader audio poll; actual Mixer checks cover quiet/muted startup.
+
+The first complete compact SDK prototype built an image of 1,119,376 bytes, exceeding the existing app slot by 5,264 bytes. It is not a flashable candidate. Code-size reduction is in progress with the drawing behavior, assets and partition map preserved. The final full suite and matching SDK proof follow that change.
+
+Runtime mode-background loads have separate count/error/total/worst timing fields. Their I/O time is outside render_us but still advances the existing wall-clock model on the next tick. Startup clocks are rebased after loading. Runtime transition latency and its animation effect require native measurement; no authored-clock pause or new FPS result is claimed.
+
+A separate opt-in prototype caches all 25 decoded sticky frames, with no additional sticky reads/decodes in its repeated host drawing tests. It remains isolated pending code-size closure and production integration. Its footprint and checks do not establish native speed.
 
 Future GitHub checkpoints remain every tenth patch version. The [roadmap](../ROADMAP.md) continues through v0.2.30 and beyond.

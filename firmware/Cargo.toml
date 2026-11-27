@@ -1,6 +1,6 @@
 [package]
 name="wanted-waveshare"
-version="0.2.6"
+version="0.2.7"
 edition="2024"
 [dependencies]
 wanted-round={path=".."}

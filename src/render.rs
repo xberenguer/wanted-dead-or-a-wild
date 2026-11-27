@@ -1,3 +1,4 @@
+use crate::asset_view::RenderAssets;
 use crate::{
     app::{App, BuyAction, MENU, Screen},
     assets::{self, Glyph},
@@ -119,9 +120,9 @@ pub const fn rgb(r: u16, g: u16, b: u16) -> u16 {
 const GOLD: u16 = rgb(224, 186, 96);
 const IVORY: u16 = rgb(242, 233, 199);
 const GREEN: u16 = rgb(74, 164, 137);
-pub struct Canvas<'a> {
+pub struct Canvas<'a, D = &'a [u8]> {
     pub pixels: &'a mut [u16; PIXELS],
-    pub data: &'a [u8],
+    pub data: D,
     /// Optional SRAM copy of contiguous symbol images 5 through 21.
     pub sprites: Option<&'a [u8]>,
 }
@@ -177,7 +178,7 @@ fn credit_balance(v: u64) -> Text {
         hud_money(v)
     }
 }
-impl Canvas<'_> {
+impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
     pub fn pixel(&mut self, x: i32, y: i32, c: u16) {
         if x >= 0 && y >= 0 && x < W as i32 && y < W as i32 {
             self.pixels[y as usize * W + x as usize] = c
@@ -248,12 +249,30 @@ impl Canvas<'_> {
         }
     }
     pub fn image(&mut self, id: usize, x: i32, y: i32, w: usize, h: usize) {
+        let data = self.data;
         let im = assets::IMAGES[id];
         // Four opaque, native-sized backgrounds need neither scaling nor alpha
         // checks. Copy contiguous RGB565 spans instead of dividing per pixel.
         if id < 4 && x == 0 && y == 0 && w == W && h == W {
-            let bytes = &self.data[im.offset..im.offset + PIXELS * 2];
-            copy_rgb565_le(self.pixels, bytes);
+            if let Some(bg) = data.background(id) {
+                if bg
+                    .render_rect(
+                        self.pixels,
+                        W,
+                        crate::background::Rect {
+                            x: 0,
+                            y: 0,
+                            width: W,
+                            height: W,
+                        },
+                    )
+                    .is_err()
+                {
+                    data.background_error();
+                }
+            } else if let Some(bytes) = data.range(im.offset, PIXELS * 2) {
+                copy_rgb565_le(self.pixels, bytes);
+            }
             return;
         }
         self.image_clipped(id, x, y, w, h, 0, 0, W as i32, W as i32);
@@ -272,7 +291,51 @@ impl Canvas<'_> {
         cw: i32,
         ch: i32,
     ) {
+        let data = self.data;
         if w == 0 || h == 0 || w > W {
+            return;
+        }
+        if let Some(bg) = data.background(id) {
+            let left = x.max(cx).max(0);
+            let right = (x + w as i32).min(cx + cw).min(W as i32);
+            let top = y.max(cy).max(0);
+            let bottom = (y + h as i32).min(cy + ch).min(W as i32);
+            if left >= right || top >= bottom {
+                return;
+            }
+            if w == W && h == W {
+                for py in top..bottom {
+                    let at = py as usize * W + left as usize;
+                    let n = (right - left) as usize;
+                    if bg
+                        .restore_span(
+                            (left - x) as usize,
+                            (py - y) as usize,
+                            &mut self.pixels[at..at + n],
+                        )
+                        .is_err()
+                    {
+                        data.background_error();
+                        return;
+                    }
+                }
+            } else {
+                let mut row = [0u16; W];
+                for py in top..bottom {
+                    let sy = ((py - y) as usize * W / h).min(W - 1);
+                    if bg.restore_span(0, sy, &mut row).is_err() {
+                        data.background_error();
+                        return;
+                    }
+                    for px in left..right {
+                        let sx = ((px - x) as usize * W / w).min(W - 1);
+                        let value = row[sx];
+                        if value != 0xf81f {
+                            self.pixels[py as usize * W + px as usize] = value;
+                        }
+                    }
+                }
+            }
             return;
         }
         let im = assets::IMAGES[id];
@@ -285,7 +348,7 @@ impl Canvas<'_> {
         } else {
             None
         };
-        let Some(bytes) = cached.or_else(|| self.data.get(im.offset..image_end)) else {
+        let Some(bytes) = cached.or_else(|| data.range(im.offset, image_end - im.offset)) else {
             return;
         };
         let left = x.max(cx).max(0);
@@ -359,11 +422,6 @@ impl Canvas<'_> {
             }
         }
     }
-    pub fn text_width(s: &str, font: &[Glyph]) -> i32 {
-        s.bytes()
-            .map(|c| font.iter().find(|g| g.c == c).map_or(6, |g| g.advance))
-            .sum()
-    }
     pub fn text(&mut self, s: &str, x: i32, y: i32, font: &[Glyph], color: u16) {
         self.text_clipped(s, x, y, font, color, (0, 0, W as i32, W as i32));
     }
@@ -376,14 +434,18 @@ impl Canvas<'_> {
         color: u16,
         clip: (i32, i32, i32, i32),
     ) {
+        let data = self.data;
         let (cx, cy, cw, ch) = clip;
         for c in s.bytes() {
             if let Some(g) = font.iter().find(|g| g.c == c) {
                 let im = assets::IMAGES[g.image];
+                let Some(bytes) = data.range(im.offset, im.w * im.h * 2) else {
+                    continue;
+                };
                 for yy in 0..im.h {
                     for xx in 0..im.w {
-                        let a = im.offset + (yy * im.w + xx) * 2;
-                        let v = u16::from_le_bytes([self.data[a], self.data[a + 1]]);
+                        let a = (yy * im.w + xx) * 2;
+                        let v = u16::from_le_bytes([bytes[a], bytes[a + 1]]);
                         if v != 0xf81f {
                             let px = x + g.x + xx as i32;
                             let py = y + g.y + yy as i32;
@@ -400,7 +462,7 @@ impl Canvas<'_> {
         }
     }
     pub fn center(&mut self, s: &str, y: i32, font: &[Glyph], color: u16) {
-        let x = (W as i32 - Self::text_width(s, font)) / 2;
+        let x = (W as i32 - text_width(s, font)) / 2;
         self.text(s, x, y, font, color)
     }
     fn panel(&mut self, y: i32, h: i32) {
@@ -412,7 +474,7 @@ impl Canvas<'_> {
         self.border(REEL_X, y, REEL_WIDTH, h, GOLD);
     }
     fn game_center(&mut self, s: &str, y: i32, font: &[Glyph], color: u16) {
-        let x = (W as i32 - Self::text_width(s, font)) / 2;
+        let x = (W as i32 - text_width(s, font)) / 2;
         self.text_clipped(
             s,
             x,
@@ -423,8 +485,9 @@ impl Canvas<'_> {
         );
     }
     fn hud_value(&mut self, s: &str, x: i32, y: i32, width: i32, height: i32) {
+        let data = self.data;
         let font = assets::HUD_VALUE;
-        let full_width = Self::text_width(s, font).max(1);
+        let full_width = text_width(s, font).max(1);
         let fitted_width = full_width.min(width);
         // The original UI reduces the font size for long values. Preserve
         // that behavior, including both dimensions and the value baseline.
@@ -433,17 +496,19 @@ impl Canvas<'_> {
         for c in s.bytes() {
             if let Some(g) = font.iter().find(|g| g.c == c) {
                 let im = assets::IMAGES[g.image];
+                let Some(bytes) = data.range(im.offset, im.w * im.h * 2) else {
+                    continue;
+                };
                 let left = x + (cursor + g.x) * fitted_width / full_width;
                 let top = baseline + (g.y - 17) * fitted_width / full_width;
                 let w = (im.w as i32 * fitted_width / full_width).max(1);
                 let h = (im.h as i32 * fitted_width / full_width).max(1);
                 for dy in 0..h {
                     for dx in 0..w {
-                        let at = im.offset
-                            + ((dy as usize * im.h / h as usize) * im.w
-                                + dx as usize * im.w / w as usize)
-                                * 2;
-                        let ink = u16::from_le_bytes([self.data[at], self.data[at + 1]]);
+                        let at = ((dy as usize * im.h / h as usize) * im.w
+                            + dx as usize * im.w / w as usize)
+                            * 2;
+                        let ink = u16::from_le_bytes([bytes[at], bytes[at + 1]]);
                         let px = left + dx;
                         let py = top + dy;
                         if ink != 0xf81f && px >= x && px < x + width && py >= y && py < y + height
@@ -457,7 +522,7 @@ impl Canvas<'_> {
         }
     }
     fn counter_value(&mut self, text: &str, center: (i32, i32)) {
-        let mut x = center.0 - Self::text_width(text, assets::COUNTER_VALUE) / 2;
+        let mut x = center.0 - text_width(text, assets::COUNTER_VALUE) / 2;
         let (cx, cy, cw, ch) = DEAD_COUNTER_RECT;
         for c in text.bytes() {
             if let Some(glyph) = assets::COUNTER_VALUE.iter().find(|g| g.c == c) {
@@ -515,7 +580,7 @@ impl Canvas<'_> {
         // All selectable bets retain their full16px font. The other two
         // amounts share the reclaimed menu-icon area equally; common values fit
         // at full size, and long values shrink only within their own field.
-        let bet_width = Self::text_width(bet.str(), assets::HUD_VALUE).max(41);
+        let bet_width = text_width(bet.str(), assets::HUD_VALUE).max(41);
         let balance_width = (233 - bet_width) / 2;
         let bet_x = 110 + balance_width + 6;
         let win_x = bet_x + bet_width + 6;
@@ -650,13 +715,14 @@ impl Canvas<'_> {
         self.draw_game_with_effects(app, now, &mut NoReelEffects);
     }
     pub fn draw_game_with_effects(&mut self, app: &App, now: u32, effects: &mut dyn ReelEffects) {
+        let data = self.data;
         if app.screen != Screen::Game {
             return;
         }
         let g = &app.game;
         if g.mode == Mode::Duel
             && g.phase == Phase::Intro
-            && crate::feature_intro::draw_duel_plate(self.pixels, self.data, || effects.poll())
+            && data.duel_intro(self.pixels, &mut || effects.poll())
         {
             self.mask_round_panel();
             return;
@@ -757,6 +823,7 @@ impl Canvas<'_> {
         uncovered: Option<&crate::underlay::Rows<'_>>,
         effects: &mut dyn ReelEffects,
     ) {
+        let data = self.data;
         let g = &app.game;
         let background = match g.mode {
             Mode::Base => 0,
@@ -783,7 +850,26 @@ impl Canvas<'_> {
                 self.image_clipped(background, 0, 0, W, W, x, y, w, h);
             }
             let im = assets::IMAGES[background];
-            if let Some(bytes) = self.data.get(im.offset..im.offset + PIXELS * 2) {
+            if let Some(bg) = data.background(background) {
+                for y in 0..crate::underlay::ROWS {
+                    for (start, end) in rows.spans(y) {
+                        let begin =
+                            (REEL_Y as usize + y) * W + REEL_X as usize + usize::from(start);
+                        let count = usize::from(end - start);
+                        if bg
+                            .restore_span(
+                                REEL_X as usize + usize::from(start),
+                                REEL_Y as usize + y,
+                                &mut self.pixels[begin..begin + count],
+                            )
+                            .is_err()
+                        {
+                            data.background_error();
+                            return;
+                        }
+                    }
+                }
+            } else if let Some(bytes) = data.range(im.offset, PIXELS * 2) {
                 for y in 0..crate::underlay::ROWS {
                     for (start, end) in rows.spans(y) {
                         let begin =
@@ -956,6 +1042,7 @@ impl Canvas<'_> {
         self.draw_buy_confirm_with_poll(app, now, || {});
     }
     pub fn draw_buy_confirm_with_poll(&mut self, app: &App, now: u32, mut poll: impl FnMut()) {
+        let data = self.data;
         let ink = rgb(0, 0, 0);
         let muted = rgb(73, 80, 87);
         // Source5px corner radius; pure white matches the supplied screenshot.
@@ -997,7 +1084,7 @@ impl Canvas<'_> {
             );
             self.text(
                 label,
-                x + (36 - Self::text_width(label, assets::HUD_VALUE)) / 2,
+                x + (36 - text_width(label, assets::HUD_VALUE)) / 2,
                 96,
                 assets::HUD_VALUE,
                 if enabled && app.buy_ready() {
@@ -1015,9 +1102,8 @@ impl Canvas<'_> {
             _ => self.center(app.confirm.title(), 139, assets::HUD_VALUE, ink),
         }
         if let Some((width, _)) = crate::feature_art::buy_icon_size(app.confirm) {
-            crate::feature_art::draw_buy_icon_with_assets_and_poll(
+            data.buy_icon(
                 self.pixels,
-                self.data,
                 app.confirm,
                 (W - width) as i32 / 2,
                 171,
@@ -1151,11 +1237,12 @@ impl Canvas<'_> {
         self.center("RIGHT: SETTINGS", 419, assets::HUD, rgb(255, 255, 255));
     }
     fn credit_amount(&mut self, amount: &str, y: i32, focus: Option<u8>, first_digit: u8) {
+        let data = self.data;
         // The 32px volume face contains only digits/%; the existing native 16px
         // bold money face also has currency punctuation. Scale that complete
         // source face 2x rather than silently dropping $, comma or decimal point.
         let font = assets::HUD_VALUE;
-        let mut x = (W as i32 - Self::text_width(amount, font) * 2) / 2;
+        let mut x = (W as i32 - text_width(amount, font) * 2) / 2;
         let mut digit = first_digit;
         for c in amount.bytes() {
             let Some(g) = font.iter().find(|g| g.c == c) else {
@@ -1170,10 +1257,13 @@ impl Canvas<'_> {
                 digit += 1;
             }
             let im = assets::IMAGES[g.image];
+            let Some(bytes) = data.range(im.offset, im.w * im.h * 2) else {
+                continue;
+            };
             for row in 0..im.h {
                 for column in 0..im.w {
-                    let at = im.offset + (row * im.w + column) * 2;
-                    if u16::from_le_bytes([self.data[at], self.data[at + 1]]) != 0xf81f {
+                    let at = (row * im.w + column) * 2;
+                    if u16::from_le_bytes([bytes[at], bytes[at + 1]]) != 0xf81f {
                         self.rect(
                             x + (g.x + column as i32) * 2,
                             y + (g.y + row as i32) * 2,
@@ -1215,7 +1305,7 @@ impl Canvas<'_> {
         let (mut start, mut line) = (0, 0);
         while start < words.len() && line < 3 {
             let mut end = words.len();
-            while Self::text_width(&words[start..end], assets::HUD) > 278 {
+            while text_width(&words[start..end], assets::HUD) > 278 {
                 let Some(space) = words[start..end].rfind(' ') else {
                     break;
                 };
@@ -1434,4 +1524,16 @@ impl Canvas<'_> {
             self.center(app.message, 223, assets::UI, GOLD)
         }
     }
+}
+
+// Retain the original nongeneric associated API for host callers.
+impl Canvas<'_> {
+    pub fn text_width(s: &str, font: &[Glyph]) -> i32 {
+        text_width(s, font)
+    }
+}
+fn text_width(s: &str, font: &[Glyph]) -> i32 {
+    s.bytes()
+        .map(|c| font.iter().find(|g| g.c == c).map_or(6, |g| g.advance))
+        .sum()
 }

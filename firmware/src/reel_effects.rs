@@ -8,19 +8,19 @@ use wanted_round::{
     sticky_presentation::StickyClocks,
 };
 
-pub struct Frame<'s, 'a, 'f> {
+pub struct Frame<'s, 'a, 'f, D = &'s [u8]> {
     pub assets: Option<&'s mut DeviceEffects<'a, 'f>>,
     pub clocks: &'s StickyClocks,
-    pub data: &'s [u8],
+    pub data: D,
     pub sprites: Option<&'s [u8]>,
     visible: bool,
     poll: Option<&'s mut dyn FnMut()>,
 }
-impl<'s, 'a, 'f> Frame<'s, 'a, 'f> {
+impl<'s, 'a, 'f, D: wanted_round::asset_view::RenderAssets + Copy> Frame<'s, 'a, 'f, D> {
     pub fn new(
         assets: Option<&'s mut DeviceEffects<'a, 'f>>,
         app: &'s App,
-        data: &'s [u8],
+        data: D,
         sprites: Option<&'s [u8]>,
     ) -> Self {
         Self {
@@ -39,7 +39,7 @@ impl<'s, 'a, 'f> Frame<'s, 'a, 'f> {
         self
     }
 }
-impl ReelEffects for Frame<'_, '_, '_> {
+impl<'s, D: wanted_round::asset_view::RenderAssets + Copy> ReelEffects for Frame<'s, '_, '_, D> {
     fn poll(&mut self) {
         if let Some(poll) = self.poll.as_deref_mut() {
             poll();

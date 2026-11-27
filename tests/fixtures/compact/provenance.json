@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "54 diagnostic render fixtures of the Rust port; no claim of54 original/native captures",
+  "seed": 3747,
+  "baseline_source_commit": "c3a4b810323adfb48a7190b458bb7f93edd84f51",
+  "baseline_source_sha256": {
+    "src/app.rs": "b9db6140b09a9c548d25ce5008986db00bec6c177ecdf3913cb4222d386c54f6",
+    "src/game.rs": "f0d739bce490231555b9b3d6450512050c4c03ae2f80d20426ae4bb3e721ed05",
+    "src/render.rs": "df1421a16592ff6524e97eaba3eb445cfaddbdfc4e7db2cc0630bfc3e7ec8b1b",
+    "src/assets.rs": "44a65086d09d0326c960faaf89e3b66f065fb3849e90d5c41d05611f1b0f7df3",
+    "src/feature_art.rs": "61a2c6f57edc8a8caa007239d601c18c8d80c95108e18ca7f516bfadebb0043e",
+    "src/feature_intro.rs": "2382f5f44ea5cfe82f43532b99f6afb886bf4e328da965549663bd33b89760e6",
+    "src/vs_renderer.rs": "ff3ca7a2d750456611cc451d9e47dc1a78a0fa2d0222f1e01e52485bc881d957",
+    "src/body_player.rs": "1c93d9b6fc8b241b90ce6059ff2dfd5e81d8f34af23b4f24590613439b07f337",
+    "src/numeric_overlay.rs": "22d1fa62125a714e7655d0a267d87e6aa5cae913badc40754074bcb380c0711d"
+  },
+  "baseline_asset_sha256": {
+    "assets/wanted-assets.bin": "a3dd60838765722213cba5f6717df751e51b3ecb2ceaee9de2d8b89e8d3c4cf7",
+    "assets/feature-buy/art.bin": "09fef2fd8912be91aabc96821fdf2dbbfbd4e05e75def3146c0b1aef21c7de03",
+    "assets/feature-intro/duel.bin": "87adc352034c51aa0d9e1c5b3abbea785b48c213e7ab7d866ef27dda91207ee8"
+  },
+  "method": "Work oracle compared every217156pixel in each originalfull/adaptedfull/compact frame, actualVSbody/numerals included. FrozenCRC retained; portable test compares both currentroutes to it. No dynamic golden regeneration/fswrite in portable tests.",
+  "pixels_per_frame": 217156,
+  "frame_count": 54,
+  "frozen_tsv_sha256": "e6b8b9ed867ae47c324b8d663ded3cf2c765d965cd8241dcd4f33bada1f8afa7",
+  "original_gpu_or_server_math_parity_claim": false
+}

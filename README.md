@@ -4,7 +4,7 @@ A Rust, offline, play-money recreation of **Wanted Dead or a Wild**. The current
 
 **Current version: v0.2.5 development preview.** [Firmware and release assets](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.5) · [Current build and device verification](release/current.json) · [Gameplay and gallery](docs/GAMEPLAY.md). The full-fidelity goal is unfinished.
 
-This local development branch is preparing **v0.2.6** while the device is unplugged. It changes preferences persistence and timing diagnostics. The compiled candidate is unflashed; the installed app, published release and captures below remain v0.2.5. [Development status](docs/DEVELOPMENT.md)
+This local development branch includes the checked **v0.2.6** candidate and ongoing **v0.2.7** memory/renderer integration while the device is unplugged. Firmware size reduction and final checks are in progress. The installed app, published release and captures below remain v0.2.5. [Development status](docs/DEVELOPMENT.md)
 
 ## Watch gameplay
 

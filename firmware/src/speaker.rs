@@ -6,7 +6,6 @@ use esp_hal::{
     i2s::master::{I2sTx, I2sTxDmaTransfer},
 };
 use wanted_round::{
-    assets::AUDIO,
     audio::{ExtraClips, Mixer},
     game::{Cue, Mode, Phase},
 };
@@ -21,6 +20,21 @@ pub struct Speaker {
 }
 impl Speaker {
     pub fn new(tx: I2sTx<'static, Blocking>, data: &'static [u8]) -> Self {
+        Self::with_assets(
+            tx,
+            wanted_round::asset_view::AudioAssets::full(data, ExtraClips::NONE),
+            wanted_round::asset_view::AudioSettings {
+                volume: 10,
+                sound: true,
+                music: true,
+            },
+        )
+    }
+    pub fn with_assets(
+        tx: I2sTx<'static, Blocking>,
+        assets: wanted_round::asset_view::AudioAssets<'static>,
+        settings: wanted_round::asset_view::AudioSettings,
+    ) -> Self {
         let mut b = dma_tx_stream_buffer!(16384, 1024);
         while b.push_with(|s| {
             s.fill(0);
@@ -30,10 +44,10 @@ impl Speaker {
         let transfer = tx.write(b).unwrap_or_else(|_| panic!("audio DMA"));
         Self {
             transfer: Some(transfer),
-            mixer: Mixer::new(data, AUDIO),
-            volume: 10,
-            sound: true,
-            music_on: true,
+            mixer: assets.configured_mixer(settings),
+            volume: settings.volume,
+            sound: settings.sound,
+            music_on: settings.music,
             underruns: 0,
             samples: 0,
         }
