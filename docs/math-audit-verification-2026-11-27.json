@@ -1,0 +1,138 @@
+{
+  "passed": true,
+  "scope": "independent Python recomputation of exact cash/count totals, rational sample variance and20batch Student-t CI; current native policy only",
+  "all80_seeds_distinct": true,
+  "compiled_source_hashes": {
+    "game.rs": {
+      "compiled": "f0d739bce490231555b9b3d6450512050c4c03ae2f80d20426ae4bb3e721ed05",
+      "current": "f0d739bce490231555b9b3d6450512050c4c03ae2f80d20426ae4bb3e721ed05",
+      "match": true
+    },
+    "duel.rs": {
+      "compiled": "6b49520a38510a5fe8beeb4b8f3a7e4bc705cf87307da24d78003cbfd333657b",
+      "current": "6b49520a38510a5fe8beeb4b8f3a7e4bc705cf87307da24d78003cbfd333657b",
+      "match": true
+    },
+    "reel_motion.rs": {
+      "compiled": "910ec4af1ad0a9b27c76622cdf9bcf1b64399da98db5887eacf6f6e7634485e2",
+      "current": "910ec4af1ad0a9b27c76622cdf9bcf1b64399da98db5887eacf6f6e7634485e2",
+      "match": true
+    },
+    "math_audit.rs": {
+      "compiled": "a15bc209caf3d54fa6ccc2a26ab35533452d4be534e6288e64c9029275f956b7",
+      "current": "a15bc209caf3d54fa6ccc2a26ab35533452d4be534e6288e64c9029275f956b7",
+      "match": true
+    }
+  },
+  "all23M_round_ledger_invariants_passed": true,
+  "all80_checkpoint_files_match": true,
+  "smoke_26000_paid_rounds_at1000_and100000ms_have_identical_money_counts_rng": true,
+  "tool_unit_tests": 7,
+  "results": [
+    {
+      "policy": "base",
+      "paid_rounds": 20000000,
+      "paid_cost_cents": 200,
+      "rtp_percent": 104.7072525,
+      "batch_95_percent_ci": [
+        102.5011714226,
+        106.9133335774
+      ],
+      "variance_return_per_paid_cost": 4860.633117450546,
+      "standard_deviation_return_per_paid_cost": 69.71824092338063,
+      "hit_percent": 19.001105,
+      "net_losing_percent": 95.759125,
+      "feature_entry_percent": 0.211275,
+      "feature_frequency_1_in": 473.3167672464797,
+      "rtp_component_percent_base_train_duel_collect_showdown": [
+        40.6013995,
+        0.791932,
+        7.913473,
+        0.0,
+        55.400448
+      ],
+      "maximum_return_cents": 2500000,
+      "cap_rounds": 405,
+      "all20_checkpoints_match": true
+    },
+    {
+      "policy": "buy_train",
+      "paid_rounds": 1000000,
+      "paid_cost_cents": 16000,
+      "rtp_percent": 14.313911125,
+      "batch_95_percent_ci": [
+        14.2728460003,
+        14.3549762497
+      ],
+      "variance_return_per_paid_cost": 0.04321816590653853,
+      "standard_deviation_return_per_paid_cost": 0.2078897926944431,
+      "hit_percent": 98.9902,
+      "net_losing_percent": 98.9429,
+      "feature_entry_percent": 100.0,
+      "feature_frequency_1_in": 1.0,
+      "rtp_component_percent_base_train_duel_collect_showdown": [
+        0.0,
+        14.313911125,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_return_cents": 85560,
+      "cap_rounds": 0,
+      "all20_checkpoints_match": true
+    },
+    {
+      "policy": "buy_duel",
+      "paid_rounds": 1000000,
+      "paid_cost_cents": 40000,
+      "rtp_percent": 56.5300108,
+      "batch_95_percent_ci": [
+        56.1975010049,
+        56.8625205951
+      ],
+      "variance_return_per_paid_cost": 3.453393597509786,
+      "standard_deviation_return_per_paid_cost": 1.8583308633044293,
+      "hit_percent": 98.3868,
+      "net_losing_percent": 87.6736,
+      "feature_entry_percent": 100.0,
+      "feature_frequency_1_in": 1.0,
+      "rtp_component_percent_base_train_duel_collect_showdown": [
+        0.0,
+        0.0,
+        56.5300108,
+        0.0,
+        0.0
+      ],
+      "maximum_return_cents": 2500000,
+      "cap_rounds": 79,
+      "all20_checkpoints_match": true
+    },
+    {
+      "policy": "buy_dead",
+      "paid_rounds": 1000000,
+      "paid_cost_cents": 80000,
+      "rtp_percent": 202.04461475,
+      "batch_95_percent_ci": [
+        200.7181228099,
+        203.3711066901
+      ],
+      "variance_return_per_paid_cost": 38.76687668656209,
+      "standard_deviation_return_per_paid_cost": 6.226305219515189,
+      "hit_percent": 78.7351,
+      "net_losing_percent": 81.4902,
+      "feature_entry_percent": 100.0,
+      "feature_frequency_1_in": 1.0,
+      "rtp_component_percent_base_train_duel_collect_showdown": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        202.04461475
+      ],
+      "maximum_return_cents": 2500000,
+      "cap_rounds": 29880,
+      "all20_checkpoints_match": true
+    }
+  ],
+  "result_sha256": "d2582793d2870240c4a1b28f8d5981d0026c18f4fed7e69f46d8e05eaa5f795f"
+}
