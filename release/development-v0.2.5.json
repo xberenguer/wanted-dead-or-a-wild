@@ -1,0 +1,80 @@
+{
+  "status": "unfinished development; full-fidelity goal active",
+  "regular_image": {
+    "path": "release/wanted-waveshare-v0.2.5-development.bin",
+    "sha256": "54b93ecb64fe6e1280c324db3785c456b8be170550cf41206f7dea0bbf2ee034",
+    "bytes": 1013232,
+    "app_offset": "0xef0000",
+    "installed_readback_verified": true,
+    "simd_rendering": false
+  },
+  "host_checks": {
+    "passed": 234,
+    "evidence": "release/host-v0.2.5-development.log"
+  },
+  "standalone_checks": {
+    "passed": 33,
+    "evidence": "release/standalone-v0.2.5-development.json"
+  },
+  "sticky_device_checks": {
+    "evidence": "release/device-checks-v0.2.5-development.json",
+    "frame_crc_captures": 4,
+    "audio_underruns": 0,
+    "volume_percent": 1,
+    "music": true,
+    "one_glow_fps": 39.565,
+    "twenty_five_glows_fps": 22.21,
+    "twenty_five_glows_intervals": 115,
+    "target_30_fps_met_heavy_case": false,
+    "clock_only_flash_writes": 0,
+    "optical_tearing_verified": false
+  },
+  "restart_checks": {
+    "evidence": "release/device-restart-v0.2.5-development.json",
+    "pending_and_active_compact_snapshots_byte_equal": true,
+    "source_timer_delta_equal": true,
+    "second_bonus_debit": false,
+    "power_loss_endurance": false
+  },
+  "fonts": {
+    "offset": "0x1d12000",
+    "bytes": 2844714,
+    "sha256": "debecb6f7846a7042fe1a6de7a1818cad9c691d1a277d169d12651831a2d6700",
+    "full_readback_verified": true,
+    "preserved_tail_bytes": 2006,
+    "gameplay_countups_connected": false
+  },
+  "memory": {
+    "free_after_fx_psram_bytes": 435876,
+    "usable_psram_reclaimed_bytes": 434304,
+    "snapshot_ownership": "one pinned immutable exchange slot; other slot continues render/send"
+  },
+  "simd_experiment": {
+    "native_proof": "release/simd-native-v0.2.5-development.json",
+    "native_full_pixels_compared": 16806592,
+    "cpu_context_checks": 128,
+    "live_cache_trial": "release/simd-cache-trial-v0.2.5-development.json",
+    "twenty_five_glows_fps": 20.01,
+    "decision": "excluded from regular game because slower"
+  },
+  "remaining": [
+    "Connect complete source ordinary win sequence, green lines, countup bounds/compositor/audio and save policy",
+    "Train persistent carriage/rails/focus and entry/exit choreography",
+    "Duel/Dead Man feature scenes and state lighting",
+    "Win-tier cinematics and full audio transitions",
+    "Heavy-effect30FPS and physical optical/reference acceptance",
+    "Original server outcome weights and ordering remain unavailable"
+  ],
+  "publication": {
+    "remote": null,
+    "first_upload": "v0.2.10",
+    "then_every_tenth_patch": true
+  },
+  "last_completed_release": "v0.2.4; frozen verification.json unchanged",
+  "normal_device_checks": {
+    "evidence": "release/device-regular-v0.2.5-development.json",
+    "all_scenarios_passed": true,
+    "volume_percent": 1,
+    "audio_underruns": 0
+  }
+}

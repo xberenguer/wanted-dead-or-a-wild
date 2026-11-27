@@ -1,19 +1,20 @@
 #![no_std]
 #![no_main]
 mod buttons;
+#[allow(dead_code)]
+mod countup_fonts;
 mod extra_audio;
+mod frame_dump;
 mod pack_strip;
 mod panel;
 mod panel_worker;
 mod power;
+mod reel_effects;
 mod round_panel_layout;
 mod speaker;
 mod store;
 mod te_probe;
 mod vs_assets;
-// Source-preparation for v0.2.5. Playback is enabled only after choreography,
-// upper-flash installation and device performance checks are integrated.
-#[allow(dead_code)]
 mod win_assets;
 use core::cell::RefCell;
 use esp_hal::{
@@ -81,7 +82,7 @@ fn main() -> ! {
         },
     );
     let (ptr, len) = memory.raw_parts();
-    assert!(len > ASSET_BYTES + PIXELS * 6 + 63);
+    assert!(len > ASSET_BYTES + PIXELS * 4 + 63);
     let mut flash = FlashStorage::new(p.FLASH).multicore_auto_park();
     let mut scratch = Scratch([0; 4096]);
     // Only owned, disjoint PSRAM ranges are exposed as slices. Flash reads use
@@ -108,21 +109,14 @@ fn main() -> ! {
     sprites.copy_from_slice(&assets[start..start + sprite_len]);
     let sprites: &'static [u8] = sprites;
     let offset = (ASSET_BYTES + 63) & !63;
-    // Three disjoint aligned PSRAM arrays: two zero-copy exchange slots and
-    // a separate USB snapshot. No framebuffer reference escapes its ownership
-    // guard, and the snapshot is never consumed by the panel worker.
-    let mut frames_pool = unsafe {
-        let first = ptr.add(offset).cast::<[u16; PIXELS]>();
-        let second = ptr.add(offset + PIXELS * 2).cast::<[u16; PIXELS]>();
+    // Two disjoint zero-copy exchange slots. USB pins one completed immutable
+    // slot while the other continues rendering; no third framebuffer is needed.
+    let first = unsafe { ptr.add(offset).cast::<[u16; PIXELS]>() };
+    let second = unsafe { ptr.add(offset + PIXELS * 2).cast::<[u16; PIXELS]>() };
+    unsafe {
         core::ptr::write_bytes(first, 0, 1);
         core::ptr::write_bytes(second, 0, 1);
-        panel_worker::FramePool::new(first, second)
-    };
-    let snapshot = unsafe {
-        let f = ptr.add(offset + PIXELS * 4).cast::<[u16; PIXELS]>();
-        core::ptr::write_bytes(f, 0, 1);
-        &mut *f
-    };
+    }
     let spi = Spi::new(
         p.SPI2,
         SpiConfig::default()
@@ -152,9 +146,9 @@ fn main() -> ! {
     let te_report = {
         let te = Input::new(p.GPIO13, InputConfig::default().with_pull(Pull::None));
         panel.set_brightness(0);
-        // Snapshot is a separate zero-initialized PSRAM canvas. This completes
-        // GRAM initialization and DISPON while the screen remains black.
-        panel.present(snapshot, false, || {});
+        // This temporary read occurs BEFORE the pool claims either allocation.
+        // It completes GRAM initialization/DISPON while the screen stays black.
+        panel.present(unsafe { &*first }, false, || {});
         // Measure under the original startup brightness profile; GRAM is all
         // black, so the diagnostic still has no visible image or light flash.
         panel.set_brightness(150);
@@ -175,6 +169,9 @@ fn main() -> ! {
         panel.set_brightness(150);
         report
     };
+    // All startup raw framebuffer references have expired. From this point on,
+    // only pool draw/read/snapshot guards may access either allocation.
+    let mut frames_pool = unsafe { panel_worker::FramePool::new(first, second) };
     let te_period = te_report.period_stats();
     let te_high = te_report.high_stats();
     let te_low = te_report.low_stats();
@@ -241,12 +238,43 @@ fn main() -> ! {
     if let Some(saved) = saved {
         app = saved;
     }
+    // Printed before the first engine update so restart QA can inspect the
+    // restored presentation independently of asset-load and USB latency.
+    esp_println::println!(
+        "WANTED FX restored mask={} active={} pending={} frame_center={} effect_dt_us={} compact={:02x?}",
+        app.sticky_clocks.mask(),
+        app.sticky_clocks.active_mask(),
+        app.sticky_clocks.pending_mask(),
+        app.sticky_clocks.frame(2, 2).unwrap_or(u16::MAX),
+        (app.effect_timer.dt() * 1_000_000.) as u32,
+        app.sticky_clocks.compact_snapshot()
+    );
     let flash = RefCell::new(flash);
-    let vs_offset = (offset + PIXELS * 6 + 63) & !63;
+    let vs_offset = (offset + PIXELS * 4 + 63) & !63;
     assert!(vs_offset + vs_assets::MEMORY_BYTES <= len);
     let vs_arena =
         unsafe { core::slice::from_raw_parts_mut(ptr.add(vs_offset), vs_assets::MEMORY_BYTES) };
     let mut vs = vs_assets::open(&flash, vs_arena).expect("VS assets/header/decoder");
+    let fx_offset = (vs_offset + vs_assets::MEMORY_BYTES + win_assets::ARENA_ALIGNMENT - 1)
+        & !(win_assets::ARENA_ALIGNMENT - 1);
+    assert!(fx_offset + win_assets::MEMORY_BYTES <= len);
+    let fx_arena =
+        unsafe { core::slice::from_raw_parts_mut(ptr.add(fx_offset), win_assets::MEMORY_BYTES) };
+    let mut fx = win_assets::open(&flash, fx_arena);
+    let _fonts = countup_fonts::open(&flash).expect("original countup fonts/header");
+    esp_println::println!(
+        "WANTED FONTS ready bytes={} scratch_sram={} atlas_psram=0",
+        countup_fonts::FLASH_BYTES,
+        wanted_round::countup_assets::SCRATCH_BYTES
+    );
+    if fx.is_some() {
+        esp_println::println!(
+            "WANTED FX ready arena={} spare_psram={} sticky_frames=25 line_rows={}",
+            win_assets::MEMORY_BYTES,
+            len - fx_offset - win_assets::MEMORY_BYTES,
+            win_assets::LINE_ROW_SLOTS
+        );
+    }
     // Loading/validating streamed assets is startup work, not authored playback.
     // Resume the saved progress only once its renderer is available.
     let resume_now = ms();
@@ -262,8 +290,13 @@ fn main() -> ! {
     let mut buttons = buttons::Buttons::new();
     let mut dirty = true;
     let mut lastframe = 0;
+    let mut effect_update_at = resume_now;
     let mut frames = 0u32;
     let mut frame_at = None;
+    let mut frame_header = frame_dump::Header::empty();
+    let mut snapshot: Option<panel_worker::SnapshotGuard> = None;
+    let mut qa_sticky_hold = false;
+    let mut effect_clock_errors = 0u32;
     let mut next_status = 0;
     let mut last_scene: [Option<(
         wanted_round::app::Screen,
@@ -335,6 +368,7 @@ fn main() -> ! {
                     }
                     b'z' => {
                         app.stop_autoplay();
+                        qa_sticky_hold = false;
                         dirty = true;
                     }
                     b'4' => {
@@ -371,7 +405,58 @@ fn main() -> ! {
                         app.volume = app.volume.saturating_add(2).min(100);
                         dirty = true;
                     }
-                    b'?' => next_status = 0,
+                    b'?' => next_status = now.wrapping_sub(3001),
+                    b'C' => {
+                        // Read-only USB recovery diagnostic: report the last
+                        // successfully committed visual checkpoint, not the
+                        // current advancing clocks. This never causes a save.
+                        esp_println::println!(
+                            "WANTED FX checkpoint effect_dt_us={} compact={:02x?}",
+                            (f64::from_le_bytes(last_saved[360..368].try_into().unwrap())
+                                * 1_000_000.) as u32,
+                            &last_saved[458..508]
+                        );
+                    }
+                    b'T' | b'Y' => {
+                        // USB-only visual load cases. A normal feature buy is
+                        // charged; forced sticky masks and two remaining rounds
+                        // never enter physical input or generated outcomes.
+                        if app.screen == wanted_round::app::Screen::Game
+                            && app.game.phase == wanted_round::game::Phase::Ready
+                        {
+                            app.stop_autoplay();
+                            let can_test = if app.game.mode == wanted_round::game::Mode::Base {
+                                let bought = app.game.buy(wanted_round::game::Mode::Train, now);
+                                if bought {
+                                    app.game.activate(now);
+                                }
+                                bought
+                            } else {
+                                qa_sticky_hold && app.game.mode == wanted_round::game::Mode::Train
+                            };
+                            if can_test {
+                                app.game.sticky = if c == b'T' { 1 << 12 } else { (1 << 25) - 1 };
+                                app.game.grid = [[1, 2, 3, 4, 5]; 5];
+                                for row in 0..5 {
+                                    for column in 0..5 {
+                                        if app.game.sticky & (1 << (row * 5 + column)) != 0 {
+                                            app.game.grid[row][column] = wanted_round::game::WILD;
+                                        }
+                                    }
+                                }
+                                app.game.previous_grid = app.game.grid;
+                                app.game.remaining = 2;
+                                app.sticky_clocks =
+                                    wanted_round::sticky_presentation::StickyClocks::new();
+                                app.sticky_clocks
+                                    .sync(app.game.sticky, app.game.mode)
+                                    .unwrap();
+                                app.game.emit_cue(wanted_round::game::Cue::StickyWild);
+                                qa_sticky_hold = true;
+                                dirty = true;
+                            }
+                        }
+                    }
                     b'J' | b'K' => {
                         // USB-only deterministic QA result. Never used by the
                         // outcome generator, physical controls or autoplay.
@@ -394,15 +479,32 @@ fn main() -> ! {
                         }
                     }
                     b'f' => {
-                        frames_pool.snapshot(snapshot);
-                        let _ = usb.write(b"WANTED_FRAME 466 466 RGB565LE\n");
-                        frame_at = Some(0usize);
+                        if let Some(pinned) = frames_pool.snapshot() {
+                            let crc = pinned.crc32_le(|| sound.pump());
+                            frame_header =
+                                frame_dump::Header::new(pinned.index(), pinned.sequence(), crc);
+                            snapshot = Some(pinned);
+                            frame_at = Some(0usize);
+                        }
                     }
                     _ => {}
                 }
             }
         }
-        dirty |= app.tick(now);
+        if !qa_sticky_hold || app.game.phase != wanted_round::game::Phase::Ready || app.auto != 0 {
+            qa_sticky_hold = false;
+            dirty |= app.tick(now);
+        }
+        let elapsed = now.wrapping_sub(effect_update_at);
+        if elapsed >= 25 {
+            let update = app.advance_effects(f64::from(elapsed) / 1000.);
+            effect_update_at = now;
+            if let Ok(update) = update {
+                dirty |= app.screen == wanted_round::app::Screen::Game && update.frame_changed != 0;
+            } else {
+                effect_clock_errors = effect_clock_errors.saturating_add(1);
+            }
+        }
         if dirty || (save_pending && now.wrapping_sub(save_retry_at) >= 2000) {
             let saved = wanted_round::save::encode(&app);
             if !wanted_round::save::same_checkpoint(&saved, &last_saved)
@@ -434,12 +536,12 @@ fn main() -> ! {
         }
         sound.pump();
         let animated = app.screen == wanted_round::app::Screen::Game
-            && matches!(
+            && (matches!(
                 app.game.phase,
                 wanted_round::game::Phase::Spin
                     | wanted_round::game::Phase::Duel
                     | wanted_round::game::Phase::Award
-            );
+            ) || (app.game.mode == wanted_round::game::Mode::Train && app.game.sticky != 0));
         let scene = (app.screen, app.game.mode, app.game.phase, app.game.since);
         let visible = now < app.message_until;
         dirty |= message_visible.iter().any(|&v| v != visible);
@@ -452,6 +554,10 @@ fn main() -> ! {
                 let start = Instant::now();
                 let frame_us = start.duration_since_epoch().as_micros();
                 let partial = animated
+                    && !matches!(
+                        app.game.phase,
+                        wanted_round::game::Phase::Intro | wanted_round::game::Phase::Summary
+                    )
                     && last_scene[index] == Some(scene)
                     && !visible
                     && !message_visible[index];
@@ -477,17 +583,25 @@ fn main() -> ! {
                     None
                 };
                 {
+                    let mut effects =
+                        reel_effects::Frame::new(fx.as_mut(), &app, assets, Some(sprites));
                     let mut canvas = Canvas {
                         pixels: frame.pixels(),
                         data: assets,
                         sprites: Some(sprites),
                     };
                     if partial {
-                        canvas.draw_reels_layers(&app, now, occluded, uncovered)
+                        canvas.draw_reels_layers_with_effects(
+                            &app,
+                            now,
+                            occluded,
+                            uncovered,
+                            &mut effects,
+                        )
                     } else if same_game {
-                        canvas.draw_game(&app, now)
+                        canvas.draw_game_with_effects(&app, now, &mut effects)
                     } else {
-                        canvas.draw(&app, now)
+                        canvas.draw_with_effects(&app, now, &mut effects)
                     }
                 }
                 if app.screen == wanted_round::app::Screen::Game {
@@ -534,24 +648,43 @@ fn main() -> ! {
         let (vs_count, vs_avg_us, vs_worst_us) = panel_worker::vs_cadence();
         if let Some(at) = frame_at {
             let mut at = at;
-            for _ in 0..1024 {
-                if at >= PIXELS * 2 {
+            // Keep draining while the host services USB, instead of sending a
+            // single FIFO then waiting for another entire animated frame.
+            // The budget is bounded and audio continues to be pumped.
+            let usb_budget = Instant::now();
+            let mut sent = 0;
+            while sent < 2048 && usb_budget.elapsed().as_micros() < 4000 {
+                if at >= frame_header.bytes().len() + PIXELS * 2 {
                     frame_at = None;
+                    snapshot = None;
+                    let _ = usb.flush_tx_nb();
                     break;
                 }
-                let p = snapshot[at / 2];
-                let b = if at % 2 == 0 { p as u8 } else { (p >> 8) as u8 };
+                let b = if at < frame_header.bytes().len() {
+                    frame_header.bytes()[at]
+                } else {
+                    let pixel_at = at - frame_header.bytes().len();
+                    let p = snapshot.as_ref().expect("USB frame guard").pixels()[pixel_at / 2];
+                    if pixel_at % 2 == 0 {
+                        p as u8
+                    } else {
+                        (p >> 8) as u8
+                    }
+                };
                 if usb.write_byte_nb(b).is_err() {
-                    break;
+                    sound.pump();
+                    continue;
                 }
                 at += 1;
+                sent += 1;
                 frame_at = Some(at);
             }
+            let _ = usb.flush_tx_nb();
             sound.pump();
         }
         if now.wrapping_sub(next_status) > 3000 && frame_at.is_none() {
             esp_println::println!(
-                "WANTED ms={} frames={} mode={:?} phase={:?} credits={} bet={} win={} remaining={} wilds={} mult={} audio_samples={} underruns={} codec={} volume={} sound={} music={} screen={:?} selected={} auto={} render_us={} push_us={} motion_frames={} motion_avg_us={} motion_worst_us={} panel_frames={} panel_motion_count={} panel_motion_avg_us={} panel_motion_worst_us={} vs_count={} vs_completed={} vs_source_us={} vs_rate={} vs_frames={} vs_errors={} store_writes={} vs_panel_count={} vs_panel_avg_us={} vs_panel_worst_us={} turbo={} vs_body_us={} vs_numeric_us={} vs_select_us={} vs_numeric_pixels={} pipeline=dual-core Rust",
+                "WANTED ms={} frames={} mode={:?} phase={:?} credits={} bet={} win={} remaining={} wilds={} mult={} audio_samples={} underruns={} codec={} volume={} sound={} music={} screen={:?} selected={} auto={} render_us={} push_us={} motion_frames={} motion_avg_us={} motion_worst_us={} panel_frames={} panel_motion_count={} panel_motion_avg_us={} panel_motion_worst_us={} vs_count={} vs_completed={} vs_source_us={} vs_rate={} vs_frames={} vs_errors={} store_writes={} vs_panel_count={} vs_panel_avg_us={} vs_panel_worst_us={} turbo={} vs_body_us={} vs_numeric_us={} vs_select_us={} vs_numeric_pixels={} fx_errors={} fx_decodes={} fx_draws={} fx_rows={} fx_mask={} fx_frame={} fx_clock_errors={} effect_dt_us={} qa_sticky_hold={} pipeline=dual-core Rust",
                 now,
                 frames,
                 app.game.mode,
@@ -598,7 +731,19 @@ fn main() -> ! {
                 vs.body_us,
                 vs.numeric_us,
                 vs.select_us,
-                vs.numeric_pixels
+                vs.numeric_pixels,
+                fx.as_ref().map_or(0, |fx| fx.errors),
+                fx.as_ref().map_or(0, |fx| fx.sticky_decodes),
+                fx.as_ref().map_or(0, |fx| fx.sticky_draws),
+                fx.as_ref().map_or(0, |fx| fx.line_row_reads),
+                app.sticky_clocks.draw_mask(),
+                app.sticky_clocks
+                    .draws()
+                    .next()
+                    .map_or(65535, |draw| draw.frame),
+                effect_clock_errors,
+                (app.effect_timer.dt() * 1_000_000.) as u32,
+                qa_sticky_hold
             );
             next_status = now;
         }

@@ -1,0 +1,58 @@
+{
+  "reference_version": "1.75.1",
+  "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "event": {
+    "id": "stickWild",
+    "actions": [
+      {
+        "type": "playSound",
+        "id": "sticky_wild",
+        "params": {
+          "volume": 0.15,
+          "maxrate": 100
+        }
+      }
+    ]
+  },
+  "registration": {
+    "offset": 1236022,
+    "literal": "[ng.Action(ed,new td(function(e){return n.publish(\"game\",\"stickWild\"),new S1(new k1(null))},null,null),[qf.ReelStickyFilter(ig.StickySymbolFilter([0]))]),ng.Animation(dd,new pd(\"WILD_STICKY\",null,null,null,null,null,.1,null),[qf.ReelStickyFilter(ig.StickySymbolFilter([0])),qf.ReelStickyFilter(ig.StickySettingsFilter(null,null,!1))]),ng.Animation(dd,new pd(\"WILD_STICKY\",null,null,null,null,null,0,null),[qf.ReelStickyFilter(ig.StickySymbolFilter([0])),qf.ReelStickyFilter(ig.StickySettingsFilter(null,null,!0))])]"
+  },
+  "anchors": {
+    "rate_limit": {
+      "offset": 1591556,
+      "literal": "function(e,t,n,i){null==i&&(i=0);var s,a,r=!1;return null==e||(s=null!=(s=this._triggers.h[t])?s:new Ie,a=Un.now()/1e3*1e3,r=!!(Object.prototype.hasOwnProperty.call(s.h,n)&&a-s.h[n]<pg.getRandomValue(e))||r)||(s.h[n]=a+1e3*i,this._triggers.h[t]=s),r}"
+    },
+    "action_start": {
+      "offset": 1412793,
+      "literal": "function(t,e,n,i,s,a){null==s&&(s=Kg.None);var r,l,o,h=this;switch(s._hx_index){case 0:r=s.v;break;case 1:r=!1}if(r)return null;switch(o=this._config.endAtQuickStop?{future:l=this.when(function(){return!!h._model.quickStop&&h._config.endAtQuickStop}),link:l.handle(function(){h._config.endHandler(t)})}:null,this.type._hx_index){case 4:case 6:case 8:case 11:var u=Kc.prototype.start.call(this,t),c=this._instances,_=rl.id(t),d=(c.h[_].data=o,this._configDuration),p=this.after(null!=d?d:1);return this._config.handler(t),G.noise(G.and(p,u));default:p=Vn.find(this.owner.getFromParentsByName(kd.BASE_NAME,kd).get_symbols(),function(e){return e.id==tr.parseInt(t.symbol)});if(this.filter(new id(t,null==p?null:[p.id],null,null,null,null))){for(var c=this._instances,_=rl.id(t),u=c.h[_],m=(null!=u&&(u.completeTrigger.trigger(null),c=this._instances,_=rl.id(t),Object.prototype.hasOwnProperty.call(c.h,_))&&delete c.h[_],this.createInstance(t,n)),p=(m.data=o,m.win.mask),u=this._model.get_width(),_=this._model.get_height(),c=p.split(\"\"),e=new Array(c.length),f=0,g=c.length;f<g;){var x=f++;e[x]=\"1\"==c[x]}var d,p=new el(u,_,e);return null!=a&&a(jf.AreaWin(t,\"presentWinAction\",p.getValArea(!0))),(null!=(d=this._config.handler(t))?d:G.NOISE).handle(function(){var e;m.showTrigger.trigger(null),null==h._configDuration&&null!=(e=m.trigger)&&e.trigger(null)}),null!=this._configDuration&&h.after(h._configDuration).handle(function(){var e=m.trigger;null!=e&&e.trigger(null)}),m.completeTrigger.handle(function(){var e=h._instances,t=rl.id(m.win);Object.prototype.hasOwnProperty.call(e.h,t)&&delete e.h[t],Un.remove(h._model.activePresentations,m)}),m.trigger}return null}}"
+    },
+    "show_stickies": {
+      "offset": 1380234,
+      "literal": "function(_,s,e){null==s&&(s=!0);var a=this,t=(this.stickiesFollowReact=e=null==e?!1:e,this._reelModel.get_width()),e=this._reelModel.get_height(),e=null!=this._reelModel.stickiedGrid?this._reelModel.stickiedGrid:new el(t,e),r=(this._reelModel.stickiedGrid=e,this._reelModel.visibleSymbols.position(this._reelModel.get_symSize().x,this._reelModel.get_symSize().y)),l=this._reelModel.stickiedGrid.mapToGrid(function(e,t){return null==(e=null!=e?e:(e=a._reelModel.visibleSymbols).mData[t.y*e.mW+t.x])?null:e.object.object.getRotationQuat().toEuler()}),o=3==this._reelModel.revealProps._hx_index,n=this._reelModel.stickiedMask,h=null!=(e=null==n?null:n.mapToGrid(function(e,t){return!!_.mData[t.y*_.mW+t.x]&&!e}))?e:_;sr.each(sr.distinct(this._reelModel.stickiedGrid.mapCellsByMask(_,function(e,t){var n=a._reelModel.visibleSymbols,i=n.mData[t.y*n.mW+t.x];return n=null!=h?(n=h).mData[t.y*n.mW+t.x]:null,{asset:e,visible:i,cell:t,pos:r.mData[t.y*r.mW+t.x],rotation:l.mData[t.y*l.mW+t.x],id:null!=i?cg.getId(i):null,newlyAdded:null==n||n}}),function(e,t){return e.visible==t.visible}),function(e){var t=e.newlyAdded?s?e.visible:(null!=(t=e.asset)&&a._reelModel.removeSymbol(t),a._reelModel.createSymbol(e.id)):e.asset,n=(o&&t==e.visible&&(i=a._reelModel.createSymbol(e.id),n=cg.getSymbol(i),a.positionSym(e.cell,n,r,l,cg.getSymbol(e.visible).restingZPosition),n.object.set_visible(!a._config.hideSymbolsUnderSticky&&!a.hideStickyPosDuringReveal),a.hideStickyPosDuringReveal&&(n.flags|=4),cg.setSymbolOnGrid(i,a._reelModel.visibleSymbols,e.cell)),cg.getSymbol(t)),i=(a.positionSym(e.cell,n,r,l),n.object.set_visible(!0),cg.setSymbolOnGrid(t,a._reelModel.stickiedGrid,e.cell),new Yf(e.cell.x,e.cell.y,\"\"+e.id,a._reelActor.get_turboMode(),null));a._gameChannel.publish(\"presentStickySymbol\",i)}),this._reelModel.sortGrid(this._reelModel.stickiedGrid,2*this._reelModel.animationZOffset),this._reelModel.addedStickiesMask=h,this._reelModel.stickiedMask=this._reelModel.stickiedGrid.mapToGrid(function(e,t){return null!=e});for(var i=this._reelModel.stickiedGrid.mapToGrid(function(e,t){return cg.getId(e)}),u=this._stickyPresentations,c=[],d=0;d<u.length;){var p=u[d],m=(++d,[\"\"]);h.forEach((i=>function(e,t,n){return i[0]+=e?\"1\":\"0\",e})(m)),p.instance.filter(new id(new Za(null,m[0],null,null,null,null,null,null,null,null,null,null,null,null,null),sr.distinct(i.toArray()),null,null,null,null))&&c.push(p)}for(var f=new Array(c.length),d=0,g=c.length;d<g;){for(var x=d++,A=[c[x]],w=sr.filterNull(a._reelModel.stickiedGrid.mapCellsByMask(_,function(e,t){if(null==e)return null;var n,i=cg.getId(e),s=\"\",a=(_.forEach(function(e,t,n){return s+=e?\"1\":\"0\",e}),s),i=\"\"+i,r=t.x+\"_\"+t.y;if(null==r)n=null;else{for(var l=r.split(\"_\"),o=new Array(l.length),h=0,u=l.length;h<u;){var c=h++;o[c]=tr.parseInt(l[c])}n=Kh._new(new On(o[0],o[o.length-1]))}return{win:new Za(i,a,null,null,null,null,null,null,!0,n,null,null,null,null,null),asset:e,cell:t}},_1.equality)),y=[],b=0;b<w.length;){var t=[w[b]],v=(++b,new Yf(t[0].cell.x,t[0].cell.y,t[0].win.symbol,a._reelActor.get_turboMode(),null)),v=(a._gameChannel.publish(A[0].id,v),A[0].instance.start(t[0].win,i,null,a._reelModel.stickiedGrid));null!=v&&v.handle(((e,t)=>function(){t[0].instance.end(e[0].win)})(t,A)),y.push(v)}f[x]=sr.filterNull(y)}return G.noise(G.inParallel(Array.prototype.concat.apply([],f)))}"
+    },
+    "train_stick_action": {
+      "offset": 1223229,
+      "literal": "case\"stick\":u.slotModel.reelActor.showStickies(new X_(tr.string(t[0].data.mask),!1,null)),e=u.slotModel.reelActor.presentSpecial(\"fullColor\");break;default:throw nr.thrown('Unrecognized action type: \"'+t[0].at+'\"')}"
+    }
+  },
+  "probes": {
+    "registration_order": [
+      "Action",
+      "Animation normal delay0.1",
+      "Animation super delay0"
+    ],
+    "publication_callbacks_at_start": 25,
+    "accepted_simultaneous_25": 1,
+    "blocked_before_100ms": true,
+    "accepted_at_exact_100ms": true,
+    "unrelated_sound_key_independent": true
+  },
+  "conclusions": [
+    "Single original sticky_wild playSound; no pool, explicit delay, looping, pan or pitch override.",
+    "Immediate sticky action publishes before normal100ms visual delay; do not trigger sound at first visible frame.",
+    "Original per-sound rateLimit suppresses elapsed<100ms and accepts equality.",
+    "Original showStickies consumes the supplied stick-action mask. Its requested-mask policy is server supplied; no payload was obtained to prove every invocation contains only new cells.",
+    "Native new-mask presentation enqueue is the available local event boundary; do not replay sound for every loop, draw, unchanged mask, or resume."
+  ]
+}

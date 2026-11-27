@@ -8,6 +8,7 @@ pub use wanted_round::win_assets::LinePose;
 use wanted_round::{
     body_player::ReadAt,
     render::{PIXELS, W},
+    sticky_cache,
     win_assets::{self as fx, Player, RowCache},
 };
 
@@ -31,7 +32,8 @@ const fn align4(bytes: usize) -> usize {
 const COMPRESSED_START: usize = align4(DICTIONARY_BYTES);
 const DECODED_START: usize = align4(COMPRESSED_START + COMPRESSED_BYTES);
 const ROWS_START: usize = align4(DECODED_START + DECODED_BYTES);
-pub const MEMORY_BYTES: usize = ROWS_START + LINE_ROW_BYTES * LINE_ROW_SLOTS;
+const RGBA_START: usize = align4(ROWS_START + LINE_ROW_BYTES * LINE_ROW_SLOTS);
+pub const MEMORY_BYTES: usize = RGBA_START + sticky_cache::MEMORY_BYTES;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(u8)]
 pub enum OpenError {
@@ -46,6 +48,7 @@ pub enum OpenError {
     LinePack = 9,
     RowCache = 10,
     PackLimits = 11,
+    StickyCache = 12,
 }
 const STICKY_SHA256: [u8; 32] = [
     0xc6, 0x37, 0x12, 0x64, 0x98, 0x6a, 0x8d, 0xa5, 0x84, 0xb6, 0x1d, 0xfb, 0x5d, 0xa1, 0x46, 0x64,
@@ -69,8 +72,8 @@ const _: () = {
     assert!(LINE_OFFSET + LINE_BYTES <= FLASH_END);
     assert!(COMPRESSED_START == 13_480 && DECODED_START == 24_056);
     assert!(ROWS_START == 37_544);
-    assert!(LINE_ROW_SLOTS >= 2 && LINE_ROW_SLOTS <= 8);
-    assert!(MEMORY_BYTES <= 54_560);
+    assert!(LINE_ROW_SLOTS == 2);
+    assert!(RGBA_START == 41_800 && MEMORY_BYTES == 59_740);
 };
 fn dword(header: &[u8; HEADER_BYTES], at: usize) -> u32 {
     u32::from_le_bytes(header[at..at + 4].try_into().unwrap())
@@ -157,12 +160,27 @@ impl ReadAt for CountedReader<'_, '_> {
     }
 }
 type DevicePlayer<'a, 'f> = Player<'a, CountedReader<'a, 'f>>;
+/// Main-core SRAM view for the current consecutive frame run. The key and
+/// validated cache remain private, so callers cannot mismatch pixels and IDs.
+pub struct StickyStage<'s> {
+    cache: sticky_cache::Cache<'s>,
+    frame: Option<usize>,
+}
+impl<'s> StickyStage<'s> {
+    pub fn new(words: &'s mut [u32]) -> Option<Self> {
+        Some(Self {
+            cache: sticky_cache::Cache::new(words)?,
+            frame: None,
+        })
+    }
+}
 pub struct DeviceEffects<'a, 'f> {
     sticky: DevicePlayer<'a, 'f>,
     line: DevicePlayer<'a, 'f>,
     compressed: &'a mut [u8],
     decoded: &'a mut [u8],
     rows: RowCache<'a>,
+    rgba: sticky_cache::Cache<'a>,
     decoded_sticky: Option<usize>,
     pub errors: u32,
     pub sticky_decodes: u32,
@@ -173,6 +191,24 @@ pub struct DeviceEffects<'a, 'f> {
     pub line_row_reads: u32,
 }
 impl DeviceEffects<'_, '_> {
+    fn prepare_sticky(&mut self, frame: usize) -> bool {
+        if self.sticky.decoded_len(frame).is_none() {
+            return self.failed();
+        }
+        if self.decoded_sticky != Some(frame) {
+            self.decoded_sticky = None;
+            let view = match self.sticky.decode(frame, self.compressed, self.decoded) {
+                Ok(view) => view,
+                Err(_) => return self.failed(),
+            };
+            if self.rgba.populate(&view).is_err() {
+                return self.failed();
+            }
+            self.decoded_sticky = Some(frame);
+            self.sticky_decodes = self.sticky_decodes.saturating_add(1);
+        }
+        true
+    }
     /// Draw an explicitly selected source frame. Repeated cells may reuse the
     /// last decoded RLE without changing their caller-selected order or clock.
     pub fn draw_sticky(
@@ -186,33 +222,63 @@ impl DeviceEffects<'_, '_> {
         let Some(origin) = fx::sticky_origin(column, row) else {
             return self.failed();
         };
-        let Some(bytes) = self.sticky.decoded_len(frame) else {
+        if self.sticky.decoded_len(frame).is_none() {
             return self.failed();
-        };
+        }
         if opacity == 0 {
             return true;
         }
-        if self.decoded_sticky != Some(frame) {
-            self.decoded_sticky = None;
-            if self
-                .sticky
-                .decode(frame, self.compressed, self.decoded)
-                .is_err()
-            {
-                return self.failed();
-            }
-            self.decoded_sticky = Some(frame);
-            self.sticky_decodes = self.sticky_decodes.saturating_add(1);
+        if !self.prepare_sticky(frame) {
+            return false;
         }
         let okay = self
-            .sticky
-            .decoded_frame(frame, &self.decoded[..bytes])
-            .is_ok_and(|view| view.draw(pixels, W, W, origin, fx::GRID, opacity));
+            .rgba
+            .draw(pixels, W, W, origin, fx::GRID, opacity)
+            .is_ok();
         if okay {
             self.sticky_draws = self.sticky_draws.saturating_add(1);
             true
         } else {
             self.decoded_sticky = None;
+            self.failed()
+        }
+    }
+    pub fn draw_sticky_staged(
+        &mut self,
+        frame: usize,
+        column: u8,
+        row: u8,
+        opacity: u8,
+        pixels: &mut [u16; PIXELS],
+        stage: &mut StickyStage<'_>,
+    ) -> bool {
+        let Some(origin) = fx::sticky_origin(column, row) else {
+            return self.failed();
+        };
+        if self.sticky.decoded_len(frame).is_none() {
+            return self.failed();
+        }
+        if opacity == 0 {
+            return true;
+        }
+        if stage.frame != Some(frame) {
+            stage.frame = None;
+            if !self.prepare_sticky(frame) {
+                return false;
+            }
+            if stage.cache.copy_from(&self.rgba).is_err() {
+                return self.failed();
+            }
+            stage.frame = Some(frame);
+        }
+        if stage
+            .cache
+            .draw(pixels, W, W, origin, fx::GRID, opacity)
+            .is_ok()
+        {
+            self.sticky_draws = self.sticky_draws.saturating_add(1);
+            true
+        } else {
             self.failed()
         }
     }
@@ -291,10 +357,21 @@ pub fn try_open<'a, 'f>(
         wanted_round::save::crc(&header[..HEADER_BYTES - 4]),
     )?;
     // Split once. Padding is discarded; no VS, framebuffer or audio range is
-    // borrowed, and the byte-only formats require no typed pointer casts.
+    // borrowed. The separate private RGBA word arena is4-aligned.
     let (dictionary_area, rest) = arena[..MEMORY_BYTES].split_at_mut(COMPRESSED_START);
     let (compressed_area, rest) = rest.split_at_mut(DECODED_START - COMPRESSED_START);
-    let (decoded, rows) = rest.split_at_mut(DECODED_BYTES);
+    let (decoded, rest) = rest.split_at_mut(DECODED_BYTES);
+    let (rows, rest) = rest.split_at_mut(LINE_ROW_BYTES * LINE_ROW_SLOTS);
+    let (_, rgba_bytes) = rest.split_at_mut(RGBA_START - ROWS_START - rows.len());
+    // Every u32 bit pattern is valid. The caller's unique64-aligned arena and
+    // RGBA_START give4-byte alignment; Cache never exposes mutable words.
+    let rgba_words = unsafe {
+        core::slice::from_raw_parts_mut(
+            rgba_bytes.as_mut_ptr().cast::<u32>(),
+            sticky_cache::MAX_WORDS,
+        )
+    };
+    let rgba = sticky_cache::Cache::new(rgba_words).ok_or(OpenError::StickyCache)?;
     let compressed = &mut compressed_area[..COMPRESSED_BYTES];
     let sticky = Player::open(
         CountedReader {
@@ -353,6 +430,7 @@ pub fn try_open<'a, 'f>(
         compressed,
         decoded,
         rows,
+        rgba,
         decoded_sticky: None,
         errors: 0,
         sticky_decodes: 0,

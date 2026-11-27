@@ -1,5 +1,6 @@
 //! Two-buffer, zero-copy framebuffer handoff between the rendering CPU and
-//! panel CPU. A slot is exclusively DRAWING or immutably READING, never both.
+//! panel CPU. A snapshot may share an immutable queued/reading frame and keeps
+//! it pinned after the worker finishes, while the other slot keeps rendering.
 use core::{
     cell::UnsafeCell,
     marker::PhantomData,
@@ -10,6 +11,27 @@ const FREE: u8 = 0;
 const DRAWING: u8 = 1;
 const READY: u8 = 2;
 const READING: u8 = 3;
+const PINNED: u8 = 0x80;
+const OWNER: u8 = !PINNED;
+const fn crc32_table() -> [u32; 256] {
+    let mut table = [0; 256];
+    let mut index = 0;
+    while index < table.len() {
+        let mut value = index as u32;
+        let mut bit = 0;
+        while bit < 8 {
+            value = (value >> 1) ^ if value & 1 != 0 { 0xedb8_8320 } else { 0 };
+            bit += 1;
+        }
+        table[index] = value;
+        index += 1;
+    }
+    table
+}
+const CRC32: [u32; 256] = crc32_table();
+fn crc32_byte(crc: u32, byte: u8) -> u32 {
+    (crc >> 8) ^ CRC32[((crc ^ u32::from(byte)) & 255) as usize]
+}
 #[derive(Clone, Copy)]
 pub enum Update {
     Full,
@@ -26,6 +48,7 @@ struct Job {
 struct Slot {
     address: AtomicUsize,
     state: AtomicU8,
+    valid_frame: AtomicBool,
     job: UnsafeCell<Job>,
 }
 impl Slot {
@@ -33,6 +56,7 @@ impl Slot {
         Self {
             address: AtomicUsize::new(0),
             state: AtomicU8::new(FREE),
+            valid_frame: AtomicBool::new(false),
             job: UnsafeCell::new(Job {
                 sequence: 0,
                 update: Update::Full,
@@ -43,13 +67,19 @@ impl Slot {
 }
 // SAFETY: job is written only by the single producer while state is DRAWING;
 // READY Release publishes it, the reader acquires it and keeps state READING
-// until all immutable framebuffer references expire. FREE Release then permits
-// the producer to acquire a new exclusive mutable view. Addresses never change
+// until its immutable framebuffer references expire. The PINNED bit is in the
+// SAME atomic state word: snapshot CAS can pin FREE/READY/READING but never a
+// DRAWING slot. Worker completion clears only ownership bits, preserving PIN;
+// snapshot drop clears only PIN, preserving an outstanding worker ownership.
+// The commuting RMW releases permit FREE -> DRAWING only after BOTH readers
+// have ended all references. valid_frame is cleared before any mutable view,
+// and prevents an abandoned partial draw from becoming a snapshot. Addresses never change
 // after initialization. The shared ESP32-S3 PSRAM cache plus memw emitted by the
 // atomic ordering makes framebuffer writes visible before the reader uses them.
 unsafe impl Sync for Slot {}
 static SLOTS: [Slot; 2] = [Slot::new(), Slot::new()];
 static INITIALIZED: AtomicBool = AtomicBool::new(false);
+static SNAPSHOT_HELD: AtomicBool = AtomicBool::new(false);
 static COMMITTED: AtomicU32 = AtomicU32::new(0);
 static LAST_PUSH_US: AtomicU32 = AtomicU32::new(0);
 static MOTION_COUNT: AtomicU32 = AtomicU32::new(0);
@@ -94,6 +124,15 @@ pub struct DrawFrame<'a> {
     slot: usize,
     submitted: bool,
 }
+/// An immutable logical canvas pinned independently of the producer borrow.
+/// No allocation or framebuffer copy. Like FramePool, it is !Send and !Sync:
+/// only the rendering CPU may acquire, stream, and drop USB snapshots.
+/// A worker may still transmit this canvas; both readers are immutable.
+pub struct SnapshotGuard {
+    slot: usize,
+    sequence: u32,
+    _single_cpu: PhantomData<*mut ()>,
+}
 struct ReadFrame {
     slot: usize,
     job: Job,
@@ -128,6 +167,9 @@ impl FramePool {
                 .compare_exchange(FREE, DRAWING, Ordering::Acquire, Ordering::Relaxed)
                 .is_ok()
             {
+                // Before returning any mutable framebuffer view. A subsequently
+                // abandoned draw must never expose partial pixels as last_frame.
+                SLOTS[index].valid_frame.store(false, Ordering::Relaxed);
                 self.next = 1 - index;
                 return Some(DrawFrame {
                     pool: self,
@@ -139,9 +181,11 @@ impl FramePool {
         None
     }
     pub fn idle(&self) -> bool {
+        // Worker-idle, not "no guards exist". A snapshot can stay pinned across
+        // flash operations after every queued/in-flight panel transfer drains.
         SLOTS
             .iter()
-            .all(|s| s.state.load(Ordering::Acquire) == FREE)
+            .all(|s| !matches!(s.state.load(Ordering::Acquire) & OWNER, READY | READING))
     }
     /// Drain queued transfers before flash writes. FlashStorage's auto-park then
     /// stops an idle worker, never a worker holding an SDK peripheral lock.
@@ -151,16 +195,83 @@ impl FramePool {
             core::hint::spin_loop();
         }
     }
-    /// Copy a complete, last-rendered canvas into the separate USB snapshot. This
-    /// is read/read-safe if core1 is still sending that canvas. Borrowing the pool
-    /// prevents acquiring a mutable DrawFrame on this CPU until copying ends.
-    pub fn snapshot(&self, dest: &mut [u16; PIXELS]) {
-        if let Some(index) = self.last_frame {
-            // SAFETY: single-CPU producer is immutably borrowed; reader never mutates.
-            let frame =
-                unsafe { &*(SLOTS[index].address.load(Ordering::Acquire) as *const [u16; PIXELS]) };
-            dest.copy_from_slice(frame);
+    /// Pin the last fully submitted logical canvas, even while READY/READING.
+    /// Returns None before the first submit, while another snapshot is held,
+    /// or if that slot was acquired then abandoned with partial pixels. Does
+    /// not fall back to an older frame and does not wait/copy. The returned
+    /// guard does NOT borrow this pool, so its other slot remains usable.
+    pub fn snapshot(&self) -> Option<SnapshotGuard> {
+        let index = self.last_frame?;
+        SNAPSHOT_HELD
+            .compare_exchange(false, true, Ordering::Acquire, Ordering::Relaxed)
+            .ok()?;
+        let slot = &SLOTS[index];
+        loop {
+            let state = slot.state.load(Ordering::Acquire);
+            if state & PINNED != 0 || !matches!(state & OWNER, FREE | READY | READING) {
+                SNAPSHOT_HELD.store(false, Ordering::Release);
+                return None;
+            }
+            if slot
+                .state
+                .compare_exchange_weak(state, state | PINNED, Ordering::AcqRel, Ordering::Acquire)
+                .is_err()
+            {
+                // Only the sole worker can concurrently move READY -> READING
+                // -> FREE. The producer is borrowed for this entire acquisition.
+                continue;
+            }
+            if !slot.valid_frame.load(Ordering::Acquire) {
+                slot.state.fetch_and(OWNER, Ordering::Release);
+                SNAPSHOT_HELD.store(false, Ordering::Release);
+                return None;
+            }
+            // SAFETY: PIN excludes any future DRAWING owner. READY/READING
+            // job/pixels are already immutable; FREE's last valid job is too.
+            let sequence = unsafe { (*slot.job.get()).sequence };
+            return Some(SnapshotGuard {
+                slot: index,
+                sequence,
+                _single_cpu: PhantomData,
+            });
         }
+    }
+}
+impl SnapshotGuard {
+    pub fn index(&self) -> usize {
+        self.slot
+    }
+    pub fn sequence(&self) -> u32 {
+        self.sequence
+    }
+    pub fn pixels(&self) -> &[u16; PIXELS] {
+        // SAFETY: this guard owns PIN from successful CAS until drop. Its
+        // reference is tied to &self and cannot survive the unpinning drop.
+        unsafe { &*(SLOTS[self.slot].address.load(Ordering::Relaxed) as *const [u16; PIXELS]) }
+    }
+    /// CRC-32/ISO-HDLC of the exact RGB565LE USB payload. This optional QA pass
+    /// reads the pinned image once without copying/allocating. Poll before each
+    /// <=512-byte chunk so audio keeps pumping; actual device cost is measured
+    /// by the caller. Other-slot rendering and the worker remain permitted.
+    pub fn crc32_le(&self, mut poll: impl FnMut()) -> u32 {
+        let mut crc = !0;
+        for block in self.pixels().chunks(256) {
+            poll();
+            for &pixel in block {
+                let bytes = pixel.to_le_bytes();
+                crc = crc32_byte(crc, bytes[0]);
+                crc = crc32_byte(crc, bytes[1]);
+            }
+        }
+        !crc
+    }
+}
+impl Drop for SnapshotGuard {
+    fn drop(&mut self) {
+        // Do not store a remembered ownership state: worker start/completion
+        // may race this release. Clearing only PIN commutes with worker drop.
+        SLOTS[self.slot].state.fetch_and(OWNER, Ordering::Release);
+        SNAPSHOT_HELD.store(false, Ordering::Release);
     }
 }
 impl DrawFrame<'_> {
@@ -184,6 +295,7 @@ impl DrawFrame<'_> {
         }
         self.pool.last_frame = Some(self.slot);
         self.submitted = true;
+        SLOTS[self.slot].valid_frame.store(true, Ordering::Relaxed);
         SLOTS[self.slot].state.store(READY, Ordering::Release);
     }
 }
@@ -197,7 +309,7 @@ impl Drop for DrawFrame<'_> {
 fn take_job() -> Option<ReadFrame> {
     let mut oldest: Option<(usize, Job)> = None;
     for (index, slot) in SLOTS.iter().enumerate() {
-        if slot.state.load(Ordering::Acquire) == READY {
+        if slot.state.load(Ordering::Acquire) & OWNER == READY {
             // SAFETY: READY job stays immutable until this single reader consumes it.
             let job = unsafe { *slot.job.get() };
             if oldest.is_none_or(|(_, old)| (job.sequence.wrapping_sub(old.sequence) as i32) < 0) {
@@ -206,10 +318,17 @@ fn take_job() -> Option<ReadFrame> {
         }
     }
     let (index, job) = oldest?;
-    if SLOTS[index]
-        .state
-        .compare_exchange(READY, READING, Ordering::Acquire, Ordering::Relaxed)
-        .is_ok()
+    let state = SLOTS[index].state.load(Ordering::Acquire);
+    if state & OWNER == READY
+        && SLOTS[index]
+            .state
+            .compare_exchange(
+                state,
+                READING | (state & PINNED),
+                Ordering::Acquire,
+                Ordering::Relaxed,
+            )
+            .is_ok()
     {
         Some(ReadFrame { slot: index, job })
     } else {
@@ -224,7 +343,8 @@ impl ReadFrame {
 }
 impl Drop for ReadFrame {
     fn drop(&mut self) {
-        SLOTS[self.slot].state.store(FREE, Ordering::Release)
+        // Release worker ownership only, retaining a concurrent USB reader.
+        SLOTS[self.slot].state.fetch_and(PINNED, Ordering::Release);
     }
 }
 pub fn metrics() -> (u32, u32) {
@@ -328,6 +448,9 @@ pub fn run(mut panel: crate::panel::Panel) -> ! {
     }
 }
 #[cfg(test)]
+#[path = "panel_worker_snapshot_tests.rs"]
+mod snapshot_tests;
+#[cfg(test)]
 mod tests {
     use super::*;
     #[test]
@@ -355,9 +478,7 @@ mod tests {
     }
     #[test]
     fn producer_and_reader_never_own_the_same_framebuffer() {
-        let first: Box<[u16; PIXELS]> = vec![0u16; PIXELS].into_boxed_slice().try_into().unwrap();
-        let second: Box<[u16; PIXELS]> = vec![0u16; PIXELS].into_boxed_slice().try_into().unwrap();
-        let mut pool = unsafe { FramePool::new(Box::into_raw(first), Box::into_raw(second)) };
+        let (_lock, mut pool) = snapshot_tests::new_pool();
         let mut a = pool.acquire().unwrap();
         let a_index = a.index();
         a.pixels()[17] = 0xabcd;
@@ -380,12 +501,11 @@ mod tests {
         let reading = take_job().unwrap();
         assert_eq!(reading.slot, b_index);
         assert_eq!(reading.pixels()[17], 0x1234);
-        let mut snapshot: Box<[u16; PIXELS]> =
-            vec![0u16; PIXELS].into_boxed_slice().try_into().unwrap();
-        pool.snapshot(&mut snapshot);
-        assert_eq!(snapshot[17], 0x1234);
+        let snapshot = pool.snapshot().unwrap();
+        assert_eq!(snapshot.pixels()[17], 0x1234);
         drop(reading);
         assert!(pool.idle());
+        drop(snapshot);
         for i in 0..1000 {
             let mut draw = pool.acquire().unwrap();
             draw.pixels()[0] = i;

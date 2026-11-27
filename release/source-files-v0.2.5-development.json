@@ -1,0 +1,2573 @@
+{
+  "scope": "regular0.2.5 development source and test inputs; work-only SIMD/actor prototypes excluded",
+  "files": {
+    "Cargo.lock": {
+      "bytes": 156,
+      "sha256": "7aab2d37cb3f21df79a9ce6b452ff34ce3aa86e8134c0b89042cbad975bc0ec7"
+    },
+    "Cargo.toml": {
+      "bytes": 191,
+      "sha256": "4a0695566fa4570f227f96c71412afbdf95c71c2a435bd3e67858fff9ca6b401"
+    },
+    "assets/autoplay-policy.json": {
+      "bytes": 4373,
+      "sha256": "8e4c5cf22e1d733c299a65dab046e0112550c771d58d2630f49d653cbb33272b"
+    },
+    "assets/cabinet-fit-validation.json": {
+      "bytes": 51244,
+      "sha256": "1ae41fc2e749e422fdbb2226dc88088f764b1a6c0c1b66518ce0800776a06760"
+    },
+    "assets/countup/digits-0.png": {
+      "bytes": 70288,
+      "sha256": "1c11d5e5cd27ea58a97b12113949ca8f5ce5b38e0316db805969788978487c94"
+    },
+    "assets/countup/digits-1.png": {
+      "bytes": 48005,
+      "sha256": "41955f37d4026e84797079d65a46872da7c0ab8ef92f005f23ba0258a3735120"
+    },
+    "assets/countup/digits-10.png": {
+      "bytes": 14102,
+      "sha256": "84f95e7d4b84bc539c9e40fe60a3d6804e00f37f96631903a07ef96a5c899e10"
+    },
+    "assets/countup/digits-11.png": {
+      "bytes": 10623,
+      "sha256": "a74a82faeb0fb84f790255ceffdd8c5c0d38750087795cd66d7449dcd46c9ad1"
+    },
+    "assets/countup/digits-2.png": {
+      "bytes": 66165,
+      "sha256": "920239cdd18d84cb5d31ba37996eea5f17f06eb9bdf8e0b2c0b8cd7746e4fc5d"
+    },
+    "assets/countup/digits-3.png": {
+      "bytes": 68998,
+      "sha256": "d812502572c2e1522dd471f5e575e87e1507a21c35c9eec71dd87636c5f41aeb"
+    },
+    "assets/countup/digits-4.png": {
+      "bytes": 66270,
+      "sha256": "5f0c39de5de29e0c5ec34d299f61b594d2f0dff2019a7be8d1388e96053c61c4"
+    },
+    "assets/countup/digits-5.png": {
+      "bytes": 59990,
+      "sha256": "5ada6f1d813d449ce90ba6e8dae0f5b6f85b3e57a8145c5cdd554f6d4fd53170"
+    },
+    "assets/countup/digits-6.png": {
+      "bytes": 69069,
+      "sha256": "0161d0d81c206167f11ed670277112dc35d264d0beb6ef83da1c7e02e19a44d5"
+    },
+    "assets/countup/digits-7.png": {
+      "bytes": 57040,
+      "sha256": "471424fa91d36b6be48bacff492784204c5199739d45b9462d97c80a0f858020"
+    },
+    "assets/countup/digits-8.png": {
+      "bytes": 72473,
+      "sha256": "29b029bff08804ec70e13f443403305e2f39d0ea9657b05984b3c2305e500975"
+    },
+    "assets/countup/digits-9.png": {
+      "bytes": 69836,
+      "sha256": "c6774b888f20e8dba25c075df8865b207a011b25a34c4d553c1462d261672b7d"
+    },
+    "assets/countup/digits-x.png": {
+      "bytes": 52891,
+      "sha256": "c31c36af48a66db0b9688cac03f617d4a4b0110d541491e8f838dd48d05b4f51"
+    },
+    "assets/countup/digits_winline-0.png": {
+      "bytes": 13597,
+      "sha256": "998701536122de63f3cc660f099e69b61e50eb0d3348246ffaaf56f95df36ac9"
+    },
+    "assets/countup/digits_winline-1.png": {
+      "bytes": 9446,
+      "sha256": "170cf68efc5d13baf10541303c550659fc5d141cea0540edd89308372d90904e"
+    },
+    "assets/countup/digits_winline-10.png": {
+      "bytes": 3026,
+      "sha256": "3c0fcfb57e84636eed0d57e6246596f39a35994aaccfd50a6cb85709208db53a"
+    },
+    "assets/countup/digits_winline-11.png": {
+      "bytes": 2305,
+      "sha256": "f30c421cbaf3ef6035e72c25b09a309e4aadaacea42f0078003e548037a3e22a"
+    },
+    "assets/countup/digits_winline-2.png": {
+      "bytes": 12741,
+      "sha256": "22a1913309c6815d4e30f3962fedd0a93dc51c5985d095258b6d5746d6edd8ed"
+    },
+    "assets/countup/digits_winline-3.png": {
+      "bytes": 13212,
+      "sha256": "704250445ad4520db4be19e75f84776f34e6295f9962ffa0469f2ff3c22b594a"
+    },
+    "assets/countup/digits_winline-4.png": {
+      "bytes": 13083,
+      "sha256": "70e2323c68c01704436f8975db376e47a22827bee0dde64f4382c79e5d338680"
+    },
+    "assets/countup/digits_winline-5.png": {
+      "bytes": 11628,
+      "sha256": "fc73fd05db67fe4c4c72f146c08e5b54b8cbb5ef55dcb03f8ff69023d2cc523c"
+    },
+    "assets/countup/digits_winline-6.png": {
+      "bytes": 13765,
+      "sha256": "ed3baa3c6ea17b2dddb48228175effe9a41f2e94489f29e7a13a36955884f4dd"
+    },
+    "assets/countup/digits_winline-7.png": {
+      "bytes": 11643,
+      "sha256": "76157c509e400ee4b6d2903e532963d36a87498b3796574a9296080813577393"
+    },
+    "assets/countup/digits_winline-8.png": {
+      "bytes": 14263,
+      "sha256": "2a9ee26556affb8f1c5dc057db4c29debd4cf62e6dc59cea98a5890b7a91a41f"
+    },
+    "assets/countup/digits_winline-9.png": {
+      "bytes": 13722,
+      "sha256": "5d3558d3439e5f7d85470ffa295fef7a94920b0421a32a7ba5bbb22ad272a874"
+    },
+    "assets/countup/digits_winline-x.png": {
+      "bytes": 10516,
+      "sha256": "9552859caf29ecd0887a5a08a15163dd59268796cee2183e26ed3078909e7402"
+    },
+    "assets/countup/fonts.bin": {
+      "bytes": 2844714,
+      "sha256": "debecb6f7846a7042fe1a6de7a1818cad9c691d1a277d169d12651831a2d6700"
+    },
+    "assets/countup/header.bin": {
+      "bytes": 64,
+      "sha256": "41790bf073bd08e04e2317c27f6256ca1fb79c1966cab6307bebf1e1dbd318d3"
+    },
+    "assets/countup/metadata.json": {
+      "bytes": 10883,
+      "sha256": "41dae23ca1616cf0ec7e52cf4a4d130b22225cf07422333f3558c45a190b3a43"
+    },
+    "assets/countup/provenance.json": {
+      "bytes": 16849,
+      "sha256": "de28bcfdb5c4edc6a8159af17724a379ae65453435e18a9d6c4c66574e5567b0"
+    },
+    "assets/dead-counter/0.png": {
+      "bytes": 6928,
+      "sha256": "6aaa1a88b16379439b4bbfb970701403ddd70245756f6232f398301e012a1854"
+    },
+    "assets/dead-counter/1.png": {
+      "bytes": 3846,
+      "sha256": "c72f12d2bfd1f25c1a89c95d4878c3e9b36c59f7298e0494026e5f03408da8c8"
+    },
+    "assets/dead-counter/2.png": {
+      "bytes": 5542,
+      "sha256": "a5276840170634fea2c86e5afeb0b2c99ebef3de9af7fe050c9b0d8b4aaa421d"
+    },
+    "assets/dead-counter/3.png": {
+      "bytes": 5827,
+      "sha256": "36fa100cb824a2f265f51d8246c2bf79bc40474c8c8fdb0cbadb29d7a92ee4f0"
+    },
+    "assets/dead-counter/4.png": {
+      "bytes": 5211,
+      "sha256": "41e1cd89c7b28a21ba8104d22462a1b7b6db5612c19ff695386499529a0afaa7"
+    },
+    "assets/dead-counter/5.png": {
+      "bytes": 5805,
+      "sha256": "4d4332d1d54972f462401a1873cd5fddfee3b8fe0802a283b63d59a757922a35"
+    },
+    "assets/dead-counter/6.png": {
+      "bytes": 6423,
+      "sha256": "10178ed9a5e5de5fca073d83bc5e52ffb67cd10321ff180e262f40a8cb6e6783"
+    },
+    "assets/dead-counter/7.png": {
+      "bytes": 4987,
+      "sha256": "c9691ef348c7e6ab99db4677e6491d992ea4e7bb406ccb109423eff4cb12666a"
+    },
+    "assets/dead-counter/8.png": {
+      "bytes": 6335,
+      "sha256": "4dc7f52827eca2bc832e486d65d38a6696e7a8ebc6fa9ea6605b430aa9ed4e7b"
+    },
+    "assets/dead-counter/9.png": {
+      "bytes": 5676,
+      "sha256": "5f7d64ece12684c3286998ac0b69e3346a787c81725ffa96be004569470a9344"
+    },
+    "assets/dead-counter/glyphs.json": {
+      "bytes": 6975,
+      "sha256": "22af33280350f78e0faf62f6e5ea8c712ef6a60267641083dc440e6c4091d9b3"
+    },
+    "assets/dead-counter/label-layout.json": {
+      "bytes": 2374,
+      "sha256": "940a6f53ef035f668b08228b8276378f9b9ae2ca9caa95cdc0134960768b01b5"
+    },
+    "assets/dead-counter/multiplier-label.png": {
+      "bytes": 1227,
+      "sha256": "49c67f456b294fda846250d3c3688eed14d9fe3e636e7bbfe68c7ad3a88ff7a4"
+    },
+    "assets/dead-counter/projection.json": {
+      "bytes": 6997,
+      "sha256": "071b1c5aad8b0d41f0f739c84776ec293f9d26a84f2ed48a5984c13581339672"
+    },
+    "assets/dead-counter/slash.png": {
+      "bytes": 3848,
+      "sha256": "37d663c4113d4391e4d91cdbe2579cc35e4a2b1bf2595f133fcebf8438fc8676"
+    },
+    "assets/dead-counter/wilds-label.png": {
+      "bytes": 1092,
+      "sha256": "8dd9abffb659713ce36a01ca86807eaa8bed0da0f59322c792f82880e7d51110"
+    },
+    "assets/dead-counter/x.png": {
+      "bytes": 3069,
+      "sha256": "6e86a2925c858dc55e404f94e21843fa22349b992e174b6ebeac7861544d5104"
+    },
+    "assets/extra-audio.bin": {
+      "bytes": 1028104,
+      "sha256": "16a81116dfd3cd643f7db49f53ee39f2d6c8e8a6449394a13cb725378bb15ce8"
+    },
+    "assets/extra-audio.json": {
+      "bytes": 2580,
+      "sha256": "09e18fc2aeb760688c1827a2fa212b2ca48cc8b22a15f6094f3ac10ef8b7d3b5"
+    },
+    "assets/fidelity.json": {
+      "bytes": 6646,
+      "sha256": "df5714fbf267b387ce189d176f3bfaf4f654e1ebe3ac1a6b6d4f7bc0a9cd8e07"
+    },
+    "assets/hacksawui_bold.ttf": {
+      "bytes": 12588,
+      "sha256": "252ee5064a31a8b11387113b041faa8ddc28db8ddc2d16de0287279d4e91025d"
+    },
+    "assets/hacksawui_regular.ttf": {
+      "bytes": 12520,
+      "sha256": "1734af84a988625373f904653353f547c3b2808ceb2997c60cf89fb123b77bba"
+    },
+    "assets/icomoon.ttf": {
+      "bytes": 23028,
+      "sha256": "39fb489cf2471c2be16b9a4a9d8084e7cceb6ccd9744388304b0b914b36020d0"
+    },
+    "assets/manifest.json": {
+      "bytes": 32358,
+      "sha256": "96cc7130fc8c12b65236bc713d5e642823ed1b6574a76f3fa6777aaf8d43f849"
+    },
+    "assets/reel-motion-offline-policy.json": {
+      "bytes": 1957,
+      "sha256": "b2f9df5a51481133be6a07b712c9a67a9fe0db241948bec41465db87395f0d1a"
+    },
+    "assets/reel-motion-reference.json": {
+      "bytes": 2866,
+      "sha256": "74b7a1f3a7880f3bc39694249190a0eec34f07a2e3517cfff32629e3ea4c55d0"
+    },
+    "assets/round-layout.json": {
+      "bytes": 585,
+      "sha256": "381b2f317ac7cba0f0c53c08f4766233a2e2cab5858b10e62a28f5da9ea38d8f"
+    },
+    "assets/static-sprites/bonus.png": {
+      "bytes": 8072,
+      "sha256": "d1d65ea6bc77d9f6a0d31692ea28703819448b88a60f183123ae2718a99fc1bc"
+    },
+    "assets/static-sprites/dead_1.png": {
+      "bytes": 5323,
+      "sha256": "6de0db0903dc56019d88edeec766fd151b90a01477f88763aec8f71bcb8dcf12"
+    },
+    "assets/static-sprites/dead_2.png": {
+      "bytes": 5381,
+      "sha256": "87e8e8126328270597e6e7c3a948ea1e06d2ad07efc3a6b8789d01dab8724fce"
+    },
+    "assets/static-sprites/dead_3.png": {
+      "bytes": 5365,
+      "sha256": "d678d3cd7f66d6dd587e47352a24019bf850cbe48d593035759b3f6c5a2547b0"
+    },
+    "assets/static-sprites/dead_4.png": {
+      "bytes": 5406,
+      "sha256": "90eb31bccf87de4a33c9d6eedb72797bc26424a2d715687aaeef7acce1615e27"
+    },
+    "assets/static-sprites/dead_5.png": {
+      "bytes": 5297,
+      "sha256": "8a898044d846ed8f13e75e08b8c9b8be1a26ffc8d3514855bc76b624a040a69a"
+    },
+    "assets/static-sprites/duel.png": {
+      "bytes": 7948,
+      "sha256": "ef3419f207743b11350a75c6381920ff929b0fb402f36a142ea7a32c6c64b3f6"
+    },
+    "assets/static-sprites/fs.png": {
+      "bytes": 8354,
+      "sha256": "ace8e16e44fe32c3f20a5797d6d444095f9f03c5a7cf989d5422307be844ceb3"
+    },
+    "assets/static-sprites/fs_dead.png": {
+      "bytes": 7619,
+      "sha256": "47e9fde230bd0e9eb63fd10adb639d5e05460a21d993e3397d763411c63ac032"
+    },
+    "assets/static-sprites/fs_duel.png": {
+      "bytes": 8516,
+      "sha256": "c12658d4952e1ea0010eff35bf4e8a61d0d3c03a34d9a43bb48a0cdcb1248fa9"
+    },
+    "assets/static-sprites/fs_train.png": {
+      "bytes": 8203,
+      "sha256": "f188f358a56592238696778e2f3534183a2cfbc730c69d7790f240f6310bfeb5"
+    },
+    "assets/static-sprites/high_1.png": {
+      "bytes": 7253,
+      "sha256": "d0640f9618ebaf46d8af1bf3774c8785694c734e95b48d2db1ce376a741470bc"
+    },
+    "assets/static-sprites/high_2.png": {
+      "bytes": 7506,
+      "sha256": "472166c2ea839fb2eb56daaf1d984157d637d72e5dbb1d5e2aca625f2223b711"
+    },
+    "assets/static-sprites/high_3.png": {
+      "bytes": 7554,
+      "sha256": "f67630168a92fddc20a00fc5957e40aac105f85bce16cdc748dbc3c75e57826a"
+    },
+    "assets/static-sprites/high_4.png": {
+      "bytes": 8286,
+      "sha256": "43846becf3327f9b5c056b3700634fa6a13ef566ff2cb4370ef6bbe01e01d7c6"
+    },
+    "assets/static-sprites/high_5.png": {
+      "bytes": 7766,
+      "sha256": "0430f5ff8aadeadb8bb1965a6ece5ddd4a744400af17d07f170d650cae17cb24"
+    },
+    "assets/static-sprites/low_1.png": {
+      "bytes": 5198,
+      "sha256": "6891dbc4e5e586a4c97205906427c8742b44d9a26aaff3aafe40502d841ceb04"
+    },
+    "assets/static-sprites/low_2.png": {
+      "bytes": 5057,
+      "sha256": "096593e6d038cf2ea5370fbb47e0ea630cfe7fe190cb54f2a4e2f4929980eb89"
+    },
+    "assets/static-sprites/low_3.png": {
+      "bytes": 5130,
+      "sha256": "67ae7dd3a4de61fd76d803505df05ae46af1eaeb93c9c61ae3fda71297000150"
+    },
+    "assets/static-sprites/low_4.png": {
+      "bytes": 5190,
+      "sha256": "4e89809638010d503612db415d7a4bd2592893de65940b4b2adaba2aafaa643a"
+    },
+    "assets/static-sprites/low_5.png": {
+      "bytes": 5170,
+      "sha256": "7479af1105bf55503ea675a3955dace01848a3cc89a5c48ab397b9326aa67b4f"
+    },
+    "assets/static-sprites/multiplier.png": {
+      "bytes": 8169,
+      "sha256": "40b9da060efb574a8dbb29e0edcd4077cbf81b223c9a2f61b8706a2c755a60be"
+    },
+    "assets/static-sprites/wild.png": {
+      "bytes": 7550,
+      "sha256": "245c005c1fa798ef6107364931ed584d785bcf4237432e40f0247b1d1b2862f5"
+    },
+    "assets/static-sprites/wild_sticky.png": {
+      "bytes": 9797,
+      "sha256": "3d4aa64742377eeab2ce471465aa09e6aa311577befc5592f7d8d8633cfcaed2"
+    },
+    "assets/symbol-projection.json": {
+      "bytes": 32954,
+      "sha256": "1ea2c6d183f2b58bb40f138b55f026710d3fcb5dff102217858b3167c2d78656"
+    },
+    "assets/train-scene-audit.json": {
+      "bytes": 9150,
+      "sha256": "a06f87f9f86bbe8d01875a1c6a7c7913935c246444de046ab17c8c65bd59b100"
+    },
+    "assets/vs/body.bin": {
+      "bytes": 13138568,
+      "sha256": "f7807fd8085debace9b2b00a8fdc3c5b535aceb0d740a6672432986269ac9474"
+    },
+    "assets/vs/glyphs.bin": {
+      "bytes": 196916,
+      "sha256": "d4d12805a1240eb6fd93fd304b203367cde6b6a870b6db2ec51963c3feac8584"
+    },
+    "assets/vs/header.bin": {
+      "bytes": 4096,
+      "sha256": "b0503682946326139d781d3862263dc18d44763dbbd17d11b6c936515ee8d4ae"
+    },
+    "assets/vs/manifest.json": {
+      "bytes": 952,
+      "sha256": "a544ff23ce12db12e2618a61c54cfcbbe9ac824a08710b605c2f2faafc20c38b"
+    },
+    "assets/vs/metadata.bin": {
+      "bytes": 72932,
+      "sha256": "9b467a34bf3ee79791a1ac18380c6c0231fb13c90f283a923404938a89703b73"
+    },
+    "assets/wanted-assets.bin": {
+      "bytes": 5350420,
+      "sha256": "a3dd60838765722213cba5f6717df751e51b3ecb2ceaee9de2d8b89e8d3c4cf7"
+    },
+    "assets/win-animations.bin": {
+      "bytes": 675864,
+      "sha256": "f2be0079f7f04543cc3a541bab42407303dc73944370814af5ad091f744ea746"
+    },
+    "assets/win-animations.json": {
+      "bytes": 32303,
+      "sha256": "6404f98b0bed4bb97a450e6beb27e6093406591e7126589a73f3aec7a79ecff0"
+    },
+    "assets/winfx/PORT.md": {
+      "bytes": 16440,
+      "sha256": "47250194a0abe0e41d5b30b5dc65f53bbf6bd46e7d6138a935a9b9ee3a23465e"
+    },
+    "assets/winfx/animation-frames-summary.json": {
+      "bytes": 1187,
+      "sha256": "c6c2ed10a19a06afd8241360b949a4934da48d4dbd0e71debe1e8841c48e53e0"
+    },
+    "assets/winfx/flash-source-fixtures.json": {
+      "bytes": 12699,
+      "sha256": "20303008f63a939abfe8d1464eddea710544d501d8efac19460880a26351f3b6"
+    },
+    "assets/winfx/header.bin": {
+      "bytes": 4096,
+      "sha256": "de1eb12495c6f91222cbd56bb7775e361e17c2101c9d9cfbd0ea719bdfcbce1b"
+    },
+    "assets/winfx/lifecycle-source-fixtures.json": {
+      "bytes": 11422,
+      "sha256": "d4dd3de421d1fecdd336e0b48236609deba57b3dcf7775cf4caec8729e208dfc"
+    },
+    "assets/winfx/metadata.json": {
+      "bytes": 7612,
+      "sha256": "13ec5775ba7b7d92a41549fd368e740445848c2918d621c9302118954c820b85"
+    },
+    "assets/winfx/presentation-source-evidence.json": {
+      "bytes": 103060,
+      "sha256": "aeb87b2669f883f75b992a04e6d37174ed5ba0555b280697f2a97322b4563402"
+    },
+    "assets/winfx/provenance.json": {
+      "bytes": 5038,
+      "sha256": "83a40843e94ed74cc5c79fb0f4c601b9e3e492c285bf0c6149f4a357cd6cc997"
+    },
+    "assets/winfx/source-extra.json": {
+      "bytes": 10054,
+      "sha256": "1154e3ac1106f5f8dee6d71b45b8856158a29e4962d626348fc0794956e504c5"
+    },
+    "assets/winfx/sticky.bin": {
+      "bytes": 245864,
+      "sha256": "c6371264986a8da584b61dfb5da14664b3f1cbad1dfe02afb3347f7bf7fc06d5"
+    },
+    "assets/winfx/tools/golden_line.py": {
+      "bytes": 3815,
+      "sha256": "e6bbbd86b9cceaf8394973b35477aa06636f674e43f4a63487de5cd5ecca91bd"
+    },
+    "assets/winfx/tools/pack_reference.py": {
+      "bytes": 7491,
+      "sha256": "b5baf6b72e86627fc0c4e2ca6ca70725371b09ac9a6807df3f22a865a5bcf6f2"
+    },
+    "assets/winfx/tools/replay_source.cjs": {
+      "bytes": 6942,
+      "sha256": "30e0d6408a55012f3cc0612637b82d350ca73aed504aef6f3fe9ab9d3d2d06b5"
+    },
+    "assets/winfx/tools/source_probe_setup.cjs": {
+      "bytes": 10099,
+      "sha256": "828b62602960fc62684282de270dddb9f94e227bb9a9bf0f6bdf35813820af2e"
+    },
+    "assets/winfx/validation.json": {
+      "bytes": 6163,
+      "sha256": "e46baf218fecc131d45ab03c2192dbccc14825d64c1eac5e3b2bf207e7b99c73"
+    },
+    "assets/winfx/winline-source-audit.json": {
+      "bytes": 34602,
+      "sha256": "61901af3c557e1079f0e6c3d703629b46c60a8c603ef8772c91bad4347db1e46"
+    },
+    "assets/winfx/winline-source-audit.md": {
+      "bytes": 2939,
+      "sha256": "76685f77056e29df68eb65f5cb9d1ab3a2f2324225d7880200a3b4dd6cedc0d2"
+    },
+    "assets/winfx/winline.bin": {
+      "bytes": 28896,
+      "sha256": "a11539b04b6063200a9d99b53b37e8f405e61a4fac3544698b00a4b9d0e264d5"
+    },
+    "firmware/.cargo/config.toml": {
+      "bytes": 517,
+      "sha256": "1c96affd460a050d0d1fa0f6b6037e99e29dc154e634c667b75cd5dfcc504089"
+    },
+    "firmware/Cargo.lock": {
+      "bytes": 37344,
+      "sha256": "6f9de968d5bac83532a2b541c7d66203604a0967acf2c31334277d7a19240ac5"
+    },
+    "firmware/Cargo.toml": {
+      "bytes": 528,
+      "sha256": "18524fc56e915fb1a935f060d01a9272e59a27248410cba908c7ed8854cfd13e"
+    },
+    "firmware/hal-patch/.cargo-ok": {
+      "bytes": 7,
+      "sha256": "afbf9d0f3560b0fd7795e81c42a0a79ee6b6fc67e064f77826aee642cad28d91"
+    },
+    "firmware/hal-patch/.cargo_vcs_info.json": {
+      "bytes": 101,
+      "sha256": "4b7e363c6ec5f7e27e5e54bd6311943741c683d4dc86e6fd2164d439527c8644"
+    },
+    "firmware/hal-patch/.clippy.toml": {
+      "bytes": 163,
+      "sha256": "63e1fce0c54b61279f3b21e42e73be2e8bcf02355dab63661fdc7dc10a39c101"
+    },
+    "firmware/hal-patch/Cargo.lock": {
+      "bytes": 39631,
+      "sha256": "c9d5582b1fccca7136e920c9744a0dade1c501770dc2c0c3128b24ff7ba36e92"
+    },
+    "firmware/hal-patch/Cargo.toml": {
+      "bytes": 12598,
+      "sha256": "3b8fa6c0cb04869192df950b5cc83ffca7fc83cc9f90d97bcd19984a1ecded93"
+    },
+    "firmware/hal-patch/Cargo.toml.orig": {
+      "bytes": 13937,
+      "sha256": "00c4b106cd9e799da059cce803597e3fb32d495bc5bdaca760bc90d464a8b82d"
+    },
+    "firmware/hal-patch/LICENSE-APACHE": {
+      "bytes": 10720,
+      "sha256": "2bf4fe1a37e545c3b4f7bfaa2326c99f153af32ef8d112fbaa4bff7fb2a575bd"
+    },
+    "firmware/hal-patch/LICENSE-MIT": {
+      "bytes": 1046,
+      "sha256": "7b2165c6740592038d887d51d56d122b0b563337a7756b424f19eecc7a936ef1"
+    },
+    "firmware/hal-patch/NOTICE.md": {
+      "bytes": 1201,
+      "sha256": "8a1f07841734eb835bb456061069399dca6da39fd67eb30294d99bfb2b5656d4"
+    },
+    "firmware/hal-patch/README.md": {
+      "bytes": 23500,
+      "sha256": "b1ad24a2715ad5267b8609f989fe8d1887da63459c4bf4e42c18a5d8ab09c27d"
+    },
+    "firmware/hal-patch/STARDUST-PATCH.md": {
+      "bytes": 1763,
+      "sha256": "58e532ae39b9cf3c047db63d178d4adaabfd9651be1006b82d345889556951f8"
+    },
+    "firmware/hal-patch/build.rs": {
+      "bytes": 9743,
+      "sha256": "1ce6cd8d1af2c1111d2bd1352b5a33c2ed8750a6cb46f1ed9fbfdf10c2c7897a"
+    },
+    "firmware/hal-patch/esp_config.yml": {
+      "bytes": 7498,
+      "sha256": "7bee261688d9b6dc0dc7c851f87990d69fde805356143480f3fd53c8566b8d4d"
+    },
+    "firmware/hal-patch/ld/README.md": {
+      "bytes": 415,
+      "sha256": "c259aacbd812a02ad7d5dfdbdbcdbee0d89eb05d55d86f7e93f3d351a752d481"
+    },
+    "firmware/hal-patch/ld/esp32/esp32.x": {
+      "bytes": 386,
+      "sha256": "f45b504daab8486a958052237f545a85acd7a61ab36418fbe1e527aed4ee6e94"
+    },
+    "firmware/hal-patch/ld/esp32/linkall.x": {
+      "bytes": 81,
+      "sha256": "715c30b503f0e7ea1fc81e096b219b2e8540ec247010f5bb8029dad381346eea"
+    },
+    "firmware/hal-patch/ld/esp32/memory.x": {
+      "bytes": 3007,
+      "sha256": "f8b6e84f23be23a8cec41dd2e1fdcd56cb4de51fe10517fe000728d93e5ef0d6"
+    },
+    "firmware/hal-patch/ld/esp32c2/esp32c2.x": {
+      "bytes": 1427,
+      "sha256": "8e3a0b41c289c3d9cdb8e4001fb37cf99ce5ccc2ada7dec682f334618e485634"
+    },
+    "firmware/hal-patch/ld/esp32c2/linkall.x": {
+      "bytes": 187,
+      "sha256": "fef100cec9fea8c7949daf4d7bbe6277b0873eb7f8ccbd4a8233dd1555457603"
+    },
+    "firmware/hal-patch/ld/esp32c2/memory.x": {
+      "bytes": 1578,
+      "sha256": "886e99da63b03aaa2b8fe9be554791a7263160ce49f9dbadb8e3ca722fc22459"
+    },
+    "firmware/hal-patch/ld/esp32c3/esp32c3.x": {
+      "bytes": 1448,
+      "sha256": "be41e355230c54bbc2010b87e98983378f7a1ff99e95dc1d53bf4d837f4469d7"
+    },
+    "firmware/hal-patch/ld/esp32c3/linkall.x": {
+      "bytes": 274,
+      "sha256": "c9b2fe3ab57b413d3c7d72635e8cb0c0409a39f6568514914933b7ba18217a80"
+    },
+    "firmware/hal-patch/ld/esp32c3/memory.x": {
+      "bytes": 1880,
+      "sha256": "ad82eb50528462d0d6b20669f2db4b6664848ae33e425bb1979161665202c676"
+    },
+    "firmware/hal-patch/ld/esp32c5/esp32c5.x": {
+      "bytes": 899,
+      "sha256": "9e29c7a4a957077d56a91ffb5723fcb7d2d9194ca1eec1b834a4dcedd319ca64"
+    },
+    "firmware/hal-patch/ld/esp32c5/linkall.x": {
+      "bytes": 270,
+      "sha256": "053211b3cdf6a6e5ca3b1b9c1257f2bd0263796296875d1a543d1a0ae51d7c91"
+    },
+    "firmware/hal-patch/ld/esp32c5/memory.x": {
+      "bytes": 1719,
+      "sha256": "124719de3e71c6d346fcbe4cd67c8657f47217a3feb1a113ca5c5f6cb33447d1"
+    },
+    "firmware/hal-patch/ld/esp32c6/esp32c6.x": {
+      "bytes": 905,
+      "sha256": "9440175981662750e0edf398708400591030d6b4c9809f77be80d06801f3dbb5"
+    },
+    "firmware/hal-patch/ld/esp32c6/linkall.x": {
+      "bytes": 270,
+      "sha256": "f8d05985b3792a8bcf57ec10f5460b5927efdc8c20b98e59ad61800f99efe9e5"
+    },
+    "firmware/hal-patch/ld/esp32c6/memory.x": {
+      "bytes": 1713,
+      "sha256": "5967e3b9d780edcca7a74318b3414f477a030b44f21c5d63ee7550505d58891e"
+    },
+    "firmware/hal-patch/ld/esp32c61/esp32c61.x": {
+      "bytes": 881,
+      "sha256": "f8a1653bb3096e090ff727f1ca400ff22c0d86cec89d131ca5c6b6169d2f7e22"
+    },
+    "firmware/hal-patch/ld/esp32c61/linkall.x": {
+      "bytes": 184,
+      "sha256": "1e17addf2a051e4ce077b98e7bc52f0414d65b1d35551205eb77ce14e0017088"
+    },
+    "firmware/hal-patch/ld/esp32c61/memory.x": {
+      "bytes": 1256,
+      "sha256": "f04921a5623b5a166209e5e35a58be1c3ae329179f8092f7b3938bb0f1842eb5"
+    },
+    "firmware/hal-patch/ld/esp32h2/esp32h2.x": {
+      "bytes": 870,
+      "sha256": "ef90d3f5c251629c2c9a4247c4158178ef342f919ce6c8a19746658a42a05636"
+    },
+    "firmware/hal-patch/ld/esp32h2/linkall.x": {
+      "bytes": 270,
+      "sha256": "dc3095ca45cb7f45078ec502e3b9ed55e29b78c0e2a9f6885e0158a2af8a49b2"
+    },
+    "firmware/hal-patch/ld/esp32h2/memory.x": {
+      "bytes": 1716,
+      "sha256": "06a95a720dad716701f3e69c16571373cf57261fcc323687e23fee3bc287655a"
+    },
+    "firmware/hal-patch/ld/esp32p4/esp32p4.x": {
+      "bytes": 1219,
+      "sha256": "abe8c390829d9aee5b69b9088b6e34a0407dfc74ab718a0e6d20f5a2ef2950ed"
+    },
+    "firmware/hal-patch/ld/esp32p4/linkall.x": {
+      "bytes": 581,
+      "sha256": "e0c5977d1b2817b2431933fb9783bd8ea382b048cd2b24faacbcbceee3af2a6f"
+    },
+    "firmware/hal-patch/ld/esp32p4/memory.x": {
+      "bytes": 2189,
+      "sha256": "21ef28a65ae54c77c66767aa937288bb9f124eae632e4d10460f59578a1b11cd"
+    },
+    "firmware/hal-patch/ld/esp32s2/esp32s2.x": {
+      "bytes": 559,
+      "sha256": "0894ee8834b3faf815c132a74d3cf0b1b43adbd0f85f58515d6480b21628d73d"
+    },
+    "firmware/hal-patch/ld/esp32s2/linkall.x": {
+      "bytes": 82,
+      "sha256": "f5979d15c7de464c004c3bb7d03f9a7cd9987ce33eb0b151a1b0d0e57693bfc8"
+    },
+    "firmware/hal-patch/ld/esp32s2/memory.x": {
+      "bytes": 2201,
+      "sha256": "20a9f5046467731ac436e552c77bdeb4cfa009d9cde1acf0f47031fc00d7b6cf"
+    },
+    "firmware/hal-patch/ld/esp32s3/esp32s3.x": {
+      "bytes": 1389,
+      "sha256": "96070c1b01bbd5eb532d8e9db3ef7409a38bdb4ff8520b161cdfe582f26aa90d"
+    },
+    "firmware/hal-patch/ld/esp32s3/linkall.x": {
+      "bytes": 82,
+      "sha256": "c1e502af23bd6c2f53ed6ea3acd75325af83e5823744d92fbe0f761f2263b7dc"
+    },
+    "firmware/hal-patch/ld/esp32s3/memory.x": {
+      "bytes": 2228,
+      "sha256": "53b95ecb601f2b0e48f35ec51662c15d0e15e10e97c2bf764b1de453352989e3"
+    },
+    "firmware/hal-patch/ld/esp32s31/esp32s31.x": {
+      "bytes": 1202,
+      "sha256": "2acf9df72f9fa3698d1fa5c82ce3aff69bfb2b1dc60d08e33111818646218aa1"
+    },
+    "firmware/hal-patch/ld/esp32s31/linkall.x": {
+      "bytes": 583,
+      "sha256": "6013d1ecd097bb2266694d4b9f307bf187c3a1ed1bc5765d39094e6061d96154"
+    },
+    "firmware/hal-patch/ld/esp32s31/memory.x": {
+      "bytes": 1491,
+      "sha256": "6dce06c5befb8ffa376569e087dd8861f547a7d00dd8699c9880e709c2625353"
+    },
+    "firmware/hal-patch/ld/riscv/asserts.x": {
+      "bytes": 1622,
+      "sha256": "2495d00ec5254ffa92a70f75a12b66f377b22bd7571cd69ef9e8ece4fa3f8b45"
+    },
+    "firmware/hal-patch/ld/riscv/hal-defaults.x": {
+      "bytes": 4020,
+      "sha256": "c6487c61b25736b9e19abad8e0e4b263148dbcf24f81e82edcea4bc2af551f1b"
+    },
+    "firmware/hal-patch/ld/sections/dcache_reclaimed.x": {
+      "bytes": 189,
+      "sha256": "3e3d0acd8649e8ccc29c34437cdf3a877d942d4d6577497d4d64ae8e5ebf196d"
+    },
+    "firmware/hal-patch/ld/sections/dram2.x": {
+      "bytes": 156,
+      "sha256": "3f9d995d9a338896928153705804e844f396003e0a5d2a2d78c7d8d0e7efeecf"
+    },
+    "firmware/hal-patch/ld/sections/eh_frame.x": {
+      "bytes": 68,
+      "sha256": "0f65b37e94ec1f857f0adba06918cb415baff3bc7ceb886debe8d7721521b0e8"
+    },
+    "firmware/hal-patch/ld/sections/fixups/rtc_fast_rwdata_dummy.x": {
+      "bytes": 482,
+      "sha256": "1afd7627201425dce577e7dfb1350b48ca9ab2b63d6ae9133980de29fb0f471f"
+    },
+    "firmware/hal-patch/ld/sections/metadata.x": {
+      "bytes": 88,
+      "sha256": "14707556554d05b1f47046ad4c8ad518e359574abcb6e47045bcb9347ba40918"
+    },
+    "firmware/hal-patch/ld/sections/rodata.x": {
+      "bytes": 786,
+      "sha256": "0711e37f74b3cfd0e6cc7d440137520b78e3b4e237130bac1d94818775915b22"
+    },
+    "firmware/hal-patch/ld/sections/rtc_fast.x": {
+      "bytes": 988,
+      "sha256": "10a2dd01040028d858a4eb1e3561f0c1812d2118720c5ae81928a889cbe185b7"
+    },
+    "firmware/hal-patch/ld/sections/rtc_slow.x": {
+      "bytes": 976,
+      "sha256": "f9aa0ad6ecce402846d7fc82ae70af66c760c928f0ce963bbe987accb4b432cf"
+    },
+    "firmware/hal-patch/ld/sections/rwdata.x": {
+      "bytes": 1128,
+      "sha256": "adb725726ce2db16618d0b7482f547f52846d64b5b031980406b089ccd295e38"
+    },
+    "firmware/hal-patch/ld/sections/rwtext.x": {
+      "bytes": 1127,
+      "sha256": "1c0b2adfa6a73714dc48e2f2882f8932ff569926fec0598a8e121b640641037a"
+    },
+    "firmware/hal-patch/ld/sections/stack.x": {
+      "bytes": 695,
+      "sha256": "df1d889c9d1b47786226e06f6d95ab262db007afd85dd65a7a9645ec6d6fa867"
+    },
+    "firmware/hal-patch/ld/sections/text.x": {
+      "bytes": 2541,
+      "sha256": "c045a51d03d59a96a697316d403435ba366ae255cc08154576f86987a06b7021"
+    },
+    "firmware/hal-patch/ld/xtensa/hal-defaults.x": {
+      "bytes": 591,
+      "sha256": "6ac43b03f5c6c659afdcacaea627dbf26ede2d84e28ee85789f352bda3cc489e"
+    },
+    "firmware/hal-patch/src/aes/cipher_modes.rs": {
+      "bytes": 14262,
+      "sha256": "47935e036088beadd9617c0933179efd2bc364401b1b793b25b53a4b80d50eff"
+    },
+    "firmware/hal-patch/src/aes/mod.rs": {
+      "bytes": 58420,
+      "sha256": "8adba60d841bb931a7e4771b16f80cf028782c93b52720e13cdea37cc56b88d6"
+    },
+    "firmware/hal-patch/src/analog/adc/calibration/basic.rs": {
+      "bytes": 2129,
+      "sha256": "9c376bdc1030f1e8fef6cf5b655bf14c4f6c243e152b069a757d459339ef74b7"
+    },
+    "firmware/hal-patch/src/analog/adc/calibration/curve.rs": {
+      "bytes": 12637,
+      "sha256": "5959caa383d7db922dd15080e53f6d03b19409396791eca28917d639f085899e"
+    },
+    "firmware/hal-patch/src/analog/adc/calibration/line/esp32.rs": {
+      "bytes": 8056,
+      "sha256": "4edf100c95a6080e0a1698baf386ce821d595855cc11217403fa78d77a032fa0"
+    },
+    "firmware/hal-patch/src/analog/adc/calibration/line/mod.rs": {
+      "bytes": 600,
+      "sha256": "f63811261ea3ce46f1b14efd0ed5ce708e7f019ce0cda5a2b7e433fd4ddd9935"
+    },
+    "firmware/hal-patch/src/analog/adc/calibration/line/one_point.rs": {
+      "bytes": 3257,
+      "sha256": "7334648af0f37ad9177a57ddd8910114ec4f398b4d27f99013d8ab8c874ec67f"
+    },
+    "firmware/hal-patch/src/analog/adc/calibration/line/s2.rs": {
+      "bytes": 3573,
+      "sha256": "eef17786e679f9dbea6d9e9759bdfafb384fe1c42210e6291c503afffcaecac4"
+    },
+    "firmware/hal-patch/src/analog/adc/calibration/mod.rs": {
+      "bytes": 734,
+      "sha256": "b1815d2be8d5929c58b0a949805d8dceffb945ef29756bf7d1ecc8842de9b5b1"
+    },
+    "firmware/hal-patch/src/analog/adc/esp32.rs": {
+      "bytes": 10835,
+      "sha256": "cb0ca7b1317f85f74037b9b579d5572deaa3009cdd5ed2c8c5300528127ca95d"
+    },
+    "firmware/hal-patch/src/analog/adc/mod.rs": {
+      "bytes": 9221,
+      "sha256": "59250b2498bc68ecf0f5b33b6d6b3561b4651a4dc85239bf7f705cc5ce33c54b"
+    },
+    "firmware/hal-patch/src/analog/adc/p4.rs": {
+      "bytes": 20008,
+      "sha256": "b0c8220aa25676e6e6e07f60769ea43852dea533bbed2fe9d03c7821ec1c9c98"
+    },
+    "firmware/hal-patch/src/analog/adc/riscv.rs": {
+      "bytes": 20695,
+      "sha256": "a996460c9430b0d61495d5bd14180c72ca4a279eefb28550ca45a91570584702"
+    },
+    "firmware/hal-patch/src/analog/adc/s31.rs": {
+      "bytes": 15803,
+      "sha256": "933c7ff06f8a902852fca1c23781980521f3df39fde1dd8e8d30b22ab5fb89fe"
+    },
+    "firmware/hal-patch/src/analog/adc/xtensa.rs": {
+      "bytes": 23060,
+      "sha256": "b5cad217920982e0648d6eab6e80213e4fe47a3f9ae93bef1a607c2a5f38c547"
+    },
+    "firmware/hal-patch/src/analog/dac.rs": {
+      "bytes": 3693,
+      "sha256": "ad4743a9cf3812cb20e0792a1cf2cbecb41e7e7ae7613693b2a850452cda45fd"
+    },
+    "firmware/hal-patch/src/analog/mod.rs": {
+      "bytes": 338,
+      "sha256": "dd40877fb65b354f2f4b44fabbb9112bb82ee253ec3f9fabd5ebb6343e14f983"
+    },
+    "firmware/hal-patch/src/assist_debug.rs": {
+      "bytes": 14840,
+      "sha256": "0eca0da50f59a925fb21234f9d125b43bc204c2b593c06445ba1976a9fa84667"
+    },
+    "firmware/hal-patch/src/asynch.rs": {
+      "bytes": 749,
+      "sha256": "fe16fd6811cfbf89ca5d975eacda710a6c70e75347a3f292a7689491f19def28"
+    },
+    "firmware/hal-patch/src/clock/dividers.rs": {
+      "bytes": 6560,
+      "sha256": "9b0f76d235c3c681567453ea8df4d1dd80cf5672eb9ed78c25ec9f4daea8ecc7"
+    },
+    "firmware/hal-patch/src/clock/mod.rs": {
+      "bytes": 21458,
+      "sha256": "643917db7e8fa566352b80cba7647e27bfe3d2c978bb064e708d586676f742e8"
+    },
+    "firmware/hal-patch/src/debugger.rs": {
+      "bytes": 7089,
+      "sha256": "83d57fb8c9a06516c217af0cda9354ddc951e5b01d661c44710d1f5c05602a33"
+    },
+    "firmware/hal-patch/src/delay.rs": {
+      "bytes": 1990,
+      "sha256": "d1f5c5560da87be0e760bb15b9749421fb6c458c6652a721ee8618d9bf0de824"
+    },
+    "firmware/hal-patch/src/dma/aligned.rs": {
+      "bytes": 12100,
+      "sha256": "4a83bb012aea4b1be1b084046358d012d0d57a682e27f7ed7099e9ae286f872a"
+    },
+    "firmware/hal-patch/src/dma/buffers/mod.rs": {
+      "bytes": 76740,
+      "sha256": "0e0ca7092bcb1fd5a4a4ccd0792a3ec807c52360d34e8d14c57de8517b09cd38"
+    },
+    "firmware/hal-patch/src/dma/buffers/scoped.rs": {
+      "bytes": 13152,
+      "sha256": "1256711dbb674847bffca926071ba2028fc956ba48946bdb2be42d3baa1224a6"
+    },
+    "firmware/hal-patch/src/dma/engine/axi_gdma.rs": {
+      "bytes": 17819,
+      "sha256": "cba77eda50ed8a00dba72b7a685278c1bf5cd872a0e308801a274c65c798b4ce"
+    },
+    "firmware/hal-patch/src/dma/engine/copy.rs": {
+      "bytes": 12931,
+      "sha256": "74cacf73cbcc5db46ca33b959f1f9e78fbf67fcc19bb950907084af196c35995"
+    },
+    "firmware/hal-patch/src/dma/engine/crypto.rs": {
+      "bytes": 15112,
+      "sha256": "375b1b5fb0af2408d13fea815e233c9efed8fe8d45ac42e1b242f9acbf75b6b4"
+    },
+    "firmware/hal-patch/src/dma/engine/gdma/ahb_v1.rs": {
+      "bytes": 13708,
+      "sha256": "8bff198426a409c590eda272ec2e25006389876b1e3b27fdf744d73b5636c039"
+    },
+    "firmware/hal-patch/src/dma/engine/gdma/ahb_v2.rs": {
+      "bytes": 12466,
+      "sha256": "d00dbb6ffdc0067dd1f1f73646cb0ae452f8fdeee0fb80cfeb711ae8969668bf"
+    },
+    "firmware/hal-patch/src/dma/engine/gdma/ahb_v3.rs": {
+      "bytes": 11911,
+      "sha256": "bc3620b9c530be085e2b4d64501cb49556eaeecd52f5e913fcdacf5353609760"
+    },
+    "firmware/hal-patch/src/dma/engine/gdma/mod.rs": {
+      "bytes": 8960,
+      "sha256": "dc07f33f1354f664776a05aafe747db8c1bc23ff084e89ccb82be6c902880f4f"
+    },
+    "firmware/hal-patch/src/dma/engine/i2s.rs": {
+      "bytes": 15733,
+      "sha256": "96b545749bedf6d8a1e04a85f6055200a0d1d0b8975d6e9be1cd41f5db980e68"
+    },
+    "firmware/hal-patch/src/dma/engine/mod.rs": {
+      "bytes": 8070,
+      "sha256": "22996b5ce09b0d6868b955bba35a8cf428b8506357ccbbdf90b76bacd824a7e9"
+    },
+    "firmware/hal-patch/src/dma/engine/spi.rs": {
+      "bytes": 17257,
+      "sha256": "c175841afd70af7fb36b3fd35d367cac5f6fca1aeee6d4a53dd9894fc2c33667"
+    },
+    "firmware/hal-patch/src/dma/m2m.rs": {
+      "bytes": 23277,
+      "sha256": "c640feaf30aefbc4d3fb377009a6da77513a2ebb48118c24f2a26f67df67595a"
+    },
+    "firmware/hal-patch/src/dma/mod.rs": {
+      "bytes": 53796,
+      "sha256": "c1408669b37370ecd8ba23fbf85cda539ce004bd43c22d697278094c8943a12a"
+    },
+    "firmware/hal-patch/src/ecc.rs": {
+      "bytes": 41439,
+      "sha256": "2170abcdc2824397bc6bcefcf534cf1ede5060495f0c199ec9625e7c5ec07f53"
+    },
+    "firmware/hal-patch/src/efuse/esp32/fields.rs": {
+      "bytes": 7255,
+      "sha256": "3ba99d1cd902d9fd3bf215a22bc20c2d1b80a40dc3c161625c84cd348b9a3597"
+    },
+    "firmware/hal-patch/src/efuse/esp32/mod.rs": {
+      "bytes": 3610,
+      "sha256": "44658b2f73afff64d12ded6e2aa7974e56ce145e72c98b7edad8429467f24951"
+    },
+    "firmware/hal-patch/src/efuse/esp32c2/fields.rs": {
+      "bytes": 6008,
+      "sha256": "c0445020173623fabad424307d5d9beec02b01290ee94909da5152da1de31762"
+    },
+    "firmware/hal-patch/src/efuse/esp32c2/mod.rs": {
+      "bytes": 5037,
+      "sha256": "d28de659670681fe1c7a409e6988e1a064ffa4a33f53ca9132bac7dc9ac20478"
+    },
+    "firmware/hal-patch/src/efuse/esp32c3/fields.rs": {
+      "bytes": 12302,
+      "sha256": "0d6a37c9afe8248e20daf76bc2c08cf12fd4e36721e754a06da8371ab937d484"
+    },
+    "firmware/hal-patch/src/efuse/esp32c3/mod.rs": {
+      "bytes": 5437,
+      "sha256": "036f84ddb54513b99ad6bec7d03f187fe8ef717aaf292ed19acdf93de4b2dab5"
+    },
+    "firmware/hal-patch/src/efuse/esp32c5/fields.rs": {
+      "bytes": 17115,
+      "sha256": "d4a064bb0be4f112ec14e8448b60fc50795bccf9273c235a7d87a5768ea155e1"
+    },
+    "firmware/hal-patch/src/efuse/esp32c5/mod.rs": {
+      "bytes": 6397,
+      "sha256": "836edf3a4c33e2def3fd8d73ea4fcee0cfcab8a4690080a20f8009adb18871d7"
+    },
+    "firmware/hal-patch/src/efuse/esp32c6/fields.rs": {
+      "bytes": 13491,
+      "sha256": "b4a39f48eb0e82f2e3881ef1cd5664bf94864d1193ec26572954be50a0a41592"
+    },
+    "firmware/hal-patch/src/efuse/esp32c6/mod.rs": {
+      "bytes": 6470,
+      "sha256": "ac703d143bea1ca7066724c038cdcfd6c48341f55d1d05494bafd1eb3aa59589"
+    },
+    "firmware/hal-patch/src/efuse/esp32c61/fields.rs": {
+      "bytes": 13742,
+      "sha256": "d22997c893787424f35a2e93f6a35f6aa5bb551a81e848b5ed58f9026eb739b4"
+    },
+    "firmware/hal-patch/src/efuse/esp32c61/mod.rs": {
+      "bytes": 6251,
+      "sha256": "7916a3fa6efe626220a22b43365d33f732f0ac7bf1027a237495558ebf62c875"
+    },
+    "firmware/hal-patch/src/efuse/esp32h2/fields.rs": {
+      "bytes": 13417,
+      "sha256": "678affd6efc63730c43f9deb033434e778a6d619a603721c2351f54fa8b7baea"
+    },
+    "firmware/hal-patch/src/efuse/esp32h2/mod.rs": {
+      "bytes": 5986,
+      "sha256": "183366a8f6a537bd6e479912748e2f658e7970f0f1aa689a26f33c3b87eb6709"
+    },
+    "firmware/hal-patch/src/efuse/esp32p4/fields.rs": {
+      "bytes": 38426,
+      "sha256": "bee4cdc65a54a0d1da381bc7e37d444a3eb5599a77b868a911ac14f39654d76e"
+    },
+    "firmware/hal-patch/src/efuse/esp32p4/mod.rs": {
+      "bytes": 7480,
+      "sha256": "bb2e3ac614dfe1fe79dba3b3f87f14028f9879ee7e46ac00ae3dd86ab5f6dcfe"
+    },
+    "firmware/hal-patch/src/efuse/esp32s2/fields.rs": {
+      "bytes": 12834,
+      "sha256": "952853c07a2c74fbaefc2b6457168a23058eae90453d180146427b5dc5de388d"
+    },
+    "firmware/hal-patch/src/efuse/esp32s2/mod.rs": {
+      "bytes": 10532,
+      "sha256": "804ab0e9908d14f0ce78f7c5614219ecedbffefae19a189341fc7877127a7f3d"
+    },
+    "firmware/hal-patch/src/efuse/esp32s3/fields.rs": {
+      "bytes": 15278,
+      "sha256": "c7c188fbcfc024370c4719b6f7c9b3dbd8e217201d89aad1b10f9cec9161938d"
+    },
+    "firmware/hal-patch/src/efuse/esp32s3/mod.rs": {
+      "bytes": 6914,
+      "sha256": "3ebfd1f08625d96a45799495e6ad2dbedb5247059637adfccf1b5136971ac296"
+    },
+    "firmware/hal-patch/src/efuse/esp32s31/fields.rs": {
+      "bytes": 15056,
+      "sha256": "c812a1796bac1e7311594f298600f9772562e9c1bb33e69494615b467d13453a"
+    },
+    "firmware/hal-patch/src/efuse/esp32s31/mod.rs": {
+      "bytes": 2290,
+      "sha256": "a40d6cd50cdd744945ecaca5ec41ec9bd5fc54c146360fcd9970e2b6a04b6c95"
+    },
+    "firmware/hal-patch/src/efuse/mod.rs": {
+      "bytes": 15749,
+      "sha256": "a77c67d761630aa21eeef5447f07627bb3aa3b57240c4e83e42d400dbabccb4c"
+    },
+    "firmware/hal-patch/src/ethernet/clock/esp32.rs": {
+      "bytes": 7537,
+      "sha256": "600646602abf3ec157817715e829af7303f8e270012bdf64bafb763fcaaf4f6c"
+    },
+    "firmware/hal-patch/src/ethernet/clock/esp32p4.rs": {
+      "bytes": 8731,
+      "sha256": "9bd8035ff42b025f2022771a8c6d75d3175e9b9569566e1d009f8febf1135ea6"
+    },
+    "firmware/hal-patch/src/ethernet/dma.rs": {
+      "bytes": 20818,
+      "sha256": "dcedb9c8e1e6bbc1701f88aa699ba792bc67737394b0931d285889eea8ef8136"
+    },
+    "firmware/hal-patch/src/ethernet/embassy_net.rs": {
+      "bytes": 5977,
+      "sha256": "c485a0b6a657ba24506471146b26a42a3b0c6e339b93b197ccd1b8cd3f9c3a34"
+    },
+    "firmware/hal-patch/src/ethernet/mac.rs": {
+      "bytes": 10820,
+      "sha256": "942b653e30e42b556f65edbf94275b0f40440e8de3579c95073ada5d65b6814b"
+    },
+    "firmware/hal-patch/src/ethernet/mod.rs": {
+      "bytes": 26444,
+      "sha256": "ba7fe3491b0230824f1b8c4ed292024d7b9d1cc632bf8ab2b1ddb7a4970816f3"
+    },
+    "firmware/hal-patch/src/ethernet/phy/generic.rs": {
+      "bytes": 4843,
+      "sha256": "703f4281e5bd76beb11354c021bd6294163ac618624dee3cfa3c99cc41414169"
+    },
+    "firmware/hal-patch/src/ethernet/phy/mod.rs": {
+      "bytes": 5803,
+      "sha256": "8e93bf2b964e42cc6ae286ff3189a5520a71371b84b432e8a8b43e2ae8028718"
+    },
+    "firmware/hal-patch/src/etm.rs": {
+      "bytes": 6776,
+      "sha256": "9064dd09063f68eb7a69980b633fd8f493e617c8c7e1212110a4f8ae668dea43"
+    },
+    "firmware/hal-patch/src/exception_handler/mod.rs": {
+      "bytes": 3675,
+      "sha256": "3ebba5f03c22466ff2b06fb276556bc4f94f2f791f155d12b47e69d1a78406b5"
+    },
+    "firmware/hal-patch/src/fmt.rs": {
+      "bytes": 8214,
+      "sha256": "fdbf6e46b04a608d2b1aaf3788a6ea6a616f89fc063be96261506e660065b18b"
+    },
+    "firmware/hal-patch/src/gpio/asynch.rs": {
+      "bytes": 9178,
+      "sha256": "f5aa851f33ec4267ee97202b2d16303cbedea424790b81e6b1fdb77cfa5f52f5"
+    },
+    "firmware/hal-patch/src/gpio/dedicated/low_level/esp32s2.rs": {
+      "bytes": 846,
+      "sha256": "b071f2a89995603f0886b91cd3ca2f9126d998d60b57c0a4044b2b7ddb2b8936"
+    },
+    "firmware/hal-patch/src/gpio/dedicated/low_level/esp32s3.rs": {
+      "bytes": 595,
+      "sha256": "1483fa8aa344241f5b7b2bf4ebbd5fb9e33fb07d28c3e2ba2d3929cca1cc4083"
+    },
+    "firmware/hal-patch/src/gpio/dedicated/low_level/riscv_v1.rs": {
+      "bytes": 840,
+      "sha256": "7076001e114c65ae1d89376fd20115a2d1b7f8ea00d1646b2bdd1cf7b91a341b"
+    },
+    "firmware/hal-patch/src/gpio/dedicated/low_level/riscv_v2.rs": {
+      "bytes": 839,
+      "sha256": "9a4c9a095c8ffc332b8fc8665f617c7272d800d700cc658250468ae0fe0fb57f"
+    },
+    "firmware/hal-patch/src/gpio/dedicated/mod.rs": {
+      "bytes": 62513,
+      "sha256": "bccd510391cbbb1f9cb56c47fb780eadfc32cf29e281ad1e9eea250773ffa3fa"
+    },
+    "firmware/hal-patch/src/gpio/embedded_hal_impls.rs": {
+      "bytes": 3446,
+      "sha256": "a0befda70c30114af1a2e3a6e060786c4ce066c85c5301c0678edc97f5baecea"
+    },
+    "firmware/hal-patch/src/gpio/etm.rs": {
+      "bytes": 10475,
+      "sha256": "5b0d1a9fd82591223e215493d3f50f3f520d254a963885e60e2730f21b885408"
+    },
+    "firmware/hal-patch/src/gpio/interconnect.rs": {
+      "bytes": 31942,
+      "sha256": "5baf9eecd6dd64e8a722cced27dfa9c6a41e1a4a8b7ee518234780805e1518b0"
+    },
+    "firmware/hal-patch/src/gpio/interrupt.rs": {
+      "bytes": 12245,
+      "sha256": "88f5fceeb8d6006229c9b9f2b26055d284adc187dfc512bbf0cd1ddef845bac9"
+    },
+    "firmware/hal-patch/src/gpio/low_level/mod.rs": {
+      "bytes": 7443,
+      "sha256": "8735ff8fb303594afa20445643fe8bd2ee0d7c845ba2cdbc07f6470b13a37714"
+    },
+    "firmware/hal-patch/src/gpio/low_level/v1.rs": {
+      "bytes": 2378,
+      "sha256": "6604bf61ad10fdd5bfa9413449336813a8db1c6c18ed8bc17e5a78cf32d62e54"
+    },
+    "firmware/hal-patch/src/gpio/low_level/v2.rs": {
+      "bytes": 1238,
+      "sha256": "a57f0c8be80eee42f7a40e8ba056ceb3c4ef39d94ad5a3f88e8c2089a754eecd"
+    },
+    "firmware/hal-patch/src/gpio/low_level/v3.rs": {
+      "bytes": 1715,
+      "sha256": "a32619dd538dfadfe4a1a9b521ee24cb7d78ef4f1334e3381e30385c4d130682"
+    },
+    "firmware/hal-patch/src/gpio/lp_io/low_level/esp32.rs": {
+      "bytes": 11042,
+      "sha256": "9507e4f1ade0acfe43614786a1bcd942eea5d7d0c7e940305c411ae9db4bb25b"
+    },
+    "firmware/hal-patch/src/gpio/lp_io/low_level/esp32h2.rs": {
+      "bytes": 3216,
+      "sha256": "f4a36e9ee426ecd4a0897160b4d92f56d09b2fbca7ea9e6425f14776bb6f681f"
+    },
+    "firmware/hal-patch/src/gpio/lp_io/low_level/esp32p4.rs": {
+      "bytes": 5551,
+      "sha256": "d3d6b921a279fd12dc862d363d157f96d090c99b4afed11b3ce3bd6439e3d1b9"
+    },
+    "firmware/hal-patch/src/gpio/lp_io/low_level/v2.rs": {
+      "bytes": 9757,
+      "sha256": "d6ae3157fdae662eef272efd6e92cf6a7336e892063a75c5bb21ed9c1cad8888"
+    },
+    "firmware/hal-patch/src/gpio/lp_io/low_level/v3.rs": {
+      "bytes": 4895,
+      "sha256": "c2340e73087924a424b5e33e269c42768d9eaaf13eef8221b056128e547b444c"
+    },
+    "firmware/hal-patch/src/gpio/lp_io/low_level/v4.rs": {
+      "bytes": 4301,
+      "sha256": "6ef6c3a6ebc5674be028bfdf003dc9ba5a202b958ad43ccabaadbd14ccc6c62c"
+    },
+    "firmware/hal-patch/src/gpio/lp_io/mod.rs": {
+      "bytes": 13625,
+      "sha256": "85853f03a62d69ec68b430be5a1d31a4c656eea02aeba0bc120e21d24ac03848"
+    },
+    "firmware/hal-patch/src/gpio/mod.rs": {
+      "bytes": 77447,
+      "sha256": "442e0af0d71c949157b71a67535847e58218f1c379cddd3098598bca4be3f0ac"
+    },
+    "firmware/hal-patch/src/gpio/placeholder.rs": {
+      "bytes": 1046,
+      "sha256": "52082e4c557d454596125116be18302401ac11545235dee0fcb9fc8aa8feb1f7"
+    },
+    "firmware/hal-patch/src/gpio/wakeup/ext1_v1.rs": {
+      "bytes": 7135,
+      "sha256": "25d49d2512326cdd1d57a9e49894bef15e226f3d084f95d612436ce55a4a14ab"
+    },
+    "firmware/hal-patch/src/gpio/wakeup/ext1_v2.rs": {
+      "bytes": 2608,
+      "sha256": "e6d98e59544cc0aa4ab3deb0c08a818f04a6e03d379a7ba9e05459c55ead91fb"
+    },
+    "firmware/hal-patch/src/gpio/wakeup/ext1_v3.rs": {
+      "bytes": 3065,
+      "sha256": "0a26177b6536a35628f77abec002c02ffeffd681e8b4923a58c672a45b09c88d"
+    },
+    "firmware/hal-patch/src/gpio/wakeup/mod.rs": {
+      "bytes": 20063,
+      "sha256": "f9bbc9d356df06a0754cff33aa7641e6229dfeac3846e140f5d758e6b207a2f1"
+    },
+    "firmware/hal-patch/src/gpio/wakeup/per_pin.rs": {
+      "bytes": 3185,
+      "sha256": "3ed62452c244edd0d0ac048fc73866b9eb07e417e91fdff90481c693b167c9f3"
+    },
+    "firmware/hal-patch/src/hmac.rs": {
+      "bytes": 11086,
+      "sha256": "c691c910744112cebf016c96f9331216908f1fceb93af5be1be3d32040e3c3a7"
+    },
+    "firmware/hal-patch/src/i2c/clocks/v1.rs": {
+      "bytes": 523,
+      "sha256": "b98e99cdf0a7e4b984b64749231c2794d0c9c3b9c4f2223ca412edd960c108f8"
+    },
+    "firmware/hal-patch/src/i2c/clocks/v2.rs": {
+      "bytes": 865,
+      "sha256": "d1a4e87db2581d78b2f6046cbb637c6e17dc9b9120af519c2a155667754164d3"
+    },
+    "firmware/hal-patch/src/i2c/clocks/v3.rs": {
+      "bytes": 1264,
+      "sha256": "4fd254ddd0e1a66f7a17462583ed64064500c7c3c00ea2746a0a681780b1226e"
+    },
+    "firmware/hal-patch/src/i2c/clocks/v4_esp32p4.rs": {
+      "bytes": 1544,
+      "sha256": "8d82b3e95211e0ac1ee8e165556b62af297619b9c7142a0d740184db134714e2"
+    },
+    "firmware/hal-patch/src/i2c/clocks/v4_esp32s31.rs": {
+      "bytes": 1066,
+      "sha256": "91ee5d0f963746182a1e7340e9824e71e846a7ffbf8eb328d35de165cbbc3e41"
+    },
+    "firmware/hal-patch/src/i2c/clocks/v4_pcr.rs": {
+      "bytes": 1218,
+      "sha256": "e3144cc9e3d8ace198640a601d128c264bcd02495f3356e2426227ec0e3ba1a2"
+    },
+    "firmware/hal-patch/src/i2c/lp_i2c/lp_i2c.rs": {
+      "bytes": 21094,
+      "sha256": "4f7b0795842c9f8c59a24bbd780d7ddfd9feaf3386fa43d242fc78aa54e1ef5b"
+    },
+    "firmware/hal-patch/src/i2c/lp_i2c/mod.rs": {
+      "bytes": 11064,
+      "sha256": "4a955a179ac7b2f75570565c895265c2e1af7ab183b04a057ecfcdf75f961cdf"
+    },
+    "firmware/hal-patch/src/i2c/lp_i2c/rtc_i2c.rs": {
+      "bytes": 17679,
+      "sha256": "49a389012615817360ac6c8f03f819f8b613f091db4b3201902815fe30f6b350"
+    },
+    "firmware/hal-patch/src/i2c/master/eh.rs": {
+      "bytes": 1992,
+      "sha256": "9fdb55c85d2b7e27d65010ab6b97fcdbada973bc7d40a6ae2e2d060a77cb3b2c"
+    },
+    "firmware/hal-patch/src/i2c/master/low_level/mod.rs": {
+      "bytes": 64959,
+      "sha256": "4796f10a8ce4dd973067ce2fe1b26ff3bf7e3d3a6d80489e300e887192aa2d72"
+    },
+    "firmware/hal-patch/src/i2c/master/low_level/v1.rs": {
+      "bytes": 3536,
+      "sha256": "47ca9744089811c210833ff384bc197548455a3ff1350a1e54e534a6a889c4e8"
+    },
+    "firmware/hal-patch/src/i2c/master/low_level/v2.rs": {
+      "bytes": 3391,
+      "sha256": "37f0cd31aaf4e9401352ef571baad190df16effa15b3d6fcf2eccdf9b19644e6"
+    },
+    "firmware/hal-patch/src/i2c/master/low_level/v3.rs": {
+      "bytes": 3720,
+      "sha256": "fcd63e6dafc5eb10a226b528878140519d5f34fc5c39c80e1cfa74419fac6f5a"
+    },
+    "firmware/hal-patch/src/i2c/master/mod.rs": {
+      "bytes": 42270,
+      "sha256": "63f603fb375df10142707241a77b9b350f79369900af559558fde58bbb5a6785"
+    },
+    "firmware/hal-patch/src/i2c/mod.rs": {
+      "bytes": 965,
+      "sha256": "9fd254893ccbd2a6ad2f83458900e0c790a04f1b3495d95608c5f4cc553e7fc3"
+    },
+    "firmware/hal-patch/src/i2c/slave/mod.rs": {
+      "bytes": 27476,
+      "sha256": "695d56cdfcddc29a0695ac80394e40a5d2a9c1dc1494e714f083c56dfbcefb6a"
+    },
+    "firmware/hal-patch/src/i2s/hp_sys_clkrst.rs": {
+      "bytes": 8884,
+      "sha256": "3a2aba5ca4b50e0b93f90ed5e88d861cd04c54083c6fd52ee2dddc328dcf0099"
+    },
+    "firmware/hal-patch/src/i2s/master/low_level/mod.rs": {
+      "bytes": 5319,
+      "sha256": "704acff4c60c1b43d7d843198c918ca43db3ef8e554358322ced032a6b6737fe"
+    },
+    "firmware/hal-patch/src/i2s/master/low_level/v1.rs": {
+      "bytes": 9871,
+      "sha256": "d816832cc33cf3342364e211d29dd8b1be1cca52f72bc3fae6366ab8c19a1992"
+    },
+    "firmware/hal-patch/src/i2s/master/low_level/v2.rs": {
+      "bytes": 14211,
+      "sha256": "c0caaea6fc5e7e15006155210a6d818d9feb2a5ff7045fa19b5dc08fae122456"
+    },
+    "firmware/hal-patch/src/i2s/master/low_level/v3.rs": {
+      "bytes": 14955,
+      "sha256": "c45bade80c468b720c493ac26fde5082f4ef8cb370414d7b4b999c4b18f5a6e7"
+    },
+    "firmware/hal-patch/src/i2s/master/mod.rs": {
+      "bytes": 59137,
+      "sha256": "2365f9db237eef8e5c85f271cba76270ad0f5ec9b3f3192991da05e5d87b3663"
+    },
+    "firmware/hal-patch/src/i2s/mod.rs": {
+      "bytes": 885,
+      "sha256": "cb4be580ceba315ba58b9b6496a48d06de8cceff46c80a986483f32d61a123a3"
+    },
+    "firmware/hal-patch/src/i2s/parallel.rs": {
+      "bytes": 23784,
+      "sha256": "70e59f3c44beb697eae4d66100a1fcf94cf31bbed4ffb7e7bbbeb4b4c5ea823b"
+    },
+    "firmware/hal-patch/src/i2s/pdm/clock.rs": {
+      "bytes": 3642,
+      "sha256": "f82912473740a6e4a02fab59aa39f736aa45bda844a0e2ea660d42d08436336a"
+    },
+    "firmware/hal-patch/src/i2s/pdm/hp_filter.rs": {
+      "bytes": 1067,
+      "sha256": "e00fd588fff8b1ca80efc55ffc9eb21ba82ec7fffefe65057925e8d6c6a79fda"
+    },
+    "firmware/hal-patch/src/i2s/pdm/mod.rs": {
+      "bytes": 17022,
+      "sha256": "484073e90018df007c4b2ea71d345918290cf62eaf7fe6e5080fd62dacf95735"
+    },
+    "firmware/hal-patch/src/i2s/pdm/regs_v1.rs": {
+      "bytes": 4654,
+      "sha256": "814c7fb12089f2aabb4616338c7523111e970e011bf3e74337bdea7750ef886e"
+    },
+    "firmware/hal-patch/src/i2s/pdm/regs_v2.rs": {
+      "bytes": 9353,
+      "sha256": "aec43fb41df8b6f42da8d68cab58f12d409c529e8ae6e9c37af586fde3e8e429"
+    },
+    "firmware/hal-patch/src/i2s/tdm_slot_msb.svg": {
+      "bytes": 54482,
+      "sha256": "ee135f0779ee966a1ef84ca06559ce36f737de3fcf8716de887a64a5ce35a709"
+    },
+    "firmware/hal-patch/src/i2s/tdm_slot_pcm_long.svg": {
+      "bytes": 54909,
+      "sha256": "c65736c83d45cdd2ab7428723250e99f698be18e5263602027b59150158da040"
+    },
+    "firmware/hal-patch/src/i2s/tdm_slot_pcm_short.svg": {
+      "bytes": 54910,
+      "sha256": "73f226d2666a8dba2b216aa62ba8d7222cc279066d4ccfaf77508a90a324ed85"
+    },
+    "firmware/hal-patch/src/i2s/tdm_slot_philips.svg": {
+      "bytes": 55122,
+      "sha256": "1a950cbffffcbb5e96de6465e46b4194101a44e6e2135d06ba7bb29ad69f551d"
+    },
+    "firmware/hal-patch/src/interrupt/mod.rs": {
+      "bytes": 19622,
+      "sha256": "cda20cac2472fcf7aba66aa5b4a5b384df181562c523fe6387f6231f209c70a4"
+    },
+    "firmware/hal-patch/src/interrupt/riscv.rs": {
+      "bytes": 22126,
+      "sha256": "5415f5b67d998ecf08866c6af266c4cf16220153b203e2ab19fd5f80e9330450"
+    },
+    "firmware/hal-patch/src/interrupt/riscv/basic.rs": {
+      "bytes": 1893,
+      "sha256": "4e8663cd93d82593a5ca8fb2acb89d184f8ace0332837db04a93b98eea29c58a"
+    },
+    "firmware/hal-patch/src/interrupt/riscv/clic.rs": {
+      "bytes": 7953,
+      "sha256": "46004ee998cf80ebd41bfa19cd5179335e6c010818df34ee9211af0dbb811655"
+    },
+    "firmware/hal-patch/src/interrupt/riscv/plic.rs": {
+      "bytes": 2252,
+      "sha256": "cbf87aad476485d6753a90179145a39d24d9862370beb162b63160270b90ffa9"
+    },
+    "firmware/hal-patch/src/interrupt/software.rs": {
+      "bytes": 5155,
+      "sha256": "12f6d8a404e5aa98666bb5fc85d9c49fcaecbf061e219db7b9326d5d604a33f3"
+    },
+    "firmware/hal-patch/src/interrupt/xtensa.rs": {
+      "bytes": 20884,
+      "sha256": "e0bc4130c25981b864b42939aa0627a32fc91fac231be229769124d367693f31"
+    },
+    "firmware/hal-patch/src/lcd_cam/cam.rs": {
+      "bytes": 21174,
+      "sha256": "49675541a9d271a6a889c8743af0dc09366803e9b7a70c4367bd9eed56afb668"
+    },
+    "firmware/hal-patch/src/lcd_cam/lcd/dpi.rs": {
+      "bytes": 26358,
+      "sha256": "7149a4da0a8300848a67aa1af6665a432efdd8d19862c4592364de3bd7ba017c"
+    },
+    "firmware/hal-patch/src/lcd_cam/lcd/i8080.rs": {
+      "bytes": 22513,
+      "sha256": "4f9d2ba237bc6fa377f3d102c80a0bf5d8fddbf0ea7ac48f3adf6af36744173c"
+    },
+    "firmware/hal-patch/src/lcd_cam/lcd/mod.rs": {
+      "bytes": 4667,
+      "sha256": "67795177007136449a0d243d909917d211ebd455599466a74448b0f2d47fb004"
+    },
+    "firmware/hal-patch/src/lcd_cam/mod.rs": {
+      "bytes": 8734,
+      "sha256": "b828c1f19ae3cc08b7b8c37c6149b35aae7908e7c487845d4c90e6f0188f47aa"
+    },
+    "firmware/hal-patch/src/ledc/channel.rs": {
+      "bytes": 12217,
+      "sha256": "721419861314ce509d313122564ed857f5efd5a6379ab4fdbbccefa03d34dc31"
+    },
+    "firmware/hal-patch/src/ledc/low_level/mod.rs": {
+      "bytes": 3134,
+      "sha256": "b9b65350689defcc4b206e58bbe683c4741c744219e8561b10f31534ef66eff0"
+    },
+    "firmware/hal-patch/src/ledc/low_level/v1.rs": {
+      "bytes": 7379,
+      "sha256": "8b4e7a440975c01b3ee3824dac21d77c8937da48afc7dc3efce613d2a3b44e0d"
+    },
+    "firmware/hal-patch/src/ledc/low_level/v2.rs": {
+      "bytes": 4505,
+      "sha256": "60cc4291a2bf47503c6cf0f1eb93dbd63212db4e5af7bf14c1eb3d788864c3b7"
+    },
+    "firmware/hal-patch/src/ledc/low_level/v3.rs": {
+      "bytes": 5011,
+      "sha256": "63ae1840537ae7a17abdf01cd2a4b4e2b136fe2bd82d84a97b908971ef4cfa6e"
+    },
+    "firmware/hal-patch/src/ledc/mod.rs": {
+      "bytes": 4643,
+      "sha256": "9a4ceeabfa4bcd0dc7311e3aed12e3cf7527af0a19e19f70d280ebddcb0bf203"
+    },
+    "firmware/hal-patch/src/ledc/timer.rs": {
+      "bytes": 10667,
+      "sha256": "5c98dd648b3df888cbcc02be01da864a4ac2bff3f752bb64496283887e432158"
+    },
+    "firmware/hal-patch/src/lib.rs": {
+      "bytes": 26038,
+      "sha256": "9e409ee7fae908432c2e52a5e2538130d741b3ac7cebf17200e6ac5b028d847e"
+    },
+    "firmware/hal-patch/src/macros.rs": {
+      "bytes": 19694,
+      "sha256": "a7b05063aa457c80aecfaf171799c014e4cda8530734b4067b935e9a2ea29246"
+    },
+    "firmware/hal-patch/src/mcpwm/mod.rs": {
+      "bytes": 11495,
+      "sha256": "9d607361e348fb61e5326e317a83b169a98481e39a1530c696d547a42f403580"
+    },
+    "firmware/hal-patch/src/mcpwm/operator.rs": {
+      "bytes": 24343,
+      "sha256": "ec7fd1d47dc41f7717d675afb56e77655eded7404a316a1a0642fb4492e7e746"
+    },
+    "firmware/hal-patch/src/mcpwm/timer.rs": {
+      "bytes": 8858,
+      "sha256": "8633d962c457afca7ac3d8b78ac8f489c48fbf01d8d08cbf3563a9f3af7f27c9"
+    },
+    "firmware/hal-patch/src/mipi_dsi/dbi.rs": {
+      "bytes": 6838,
+      "sha256": "1779089d50f45777581d5ab071963aa5400ddeb2398e71e1758224a4b8725080"
+    },
+    "firmware/hal-patch/src/mipi_dsi/dpi.rs": {
+      "bytes": 20624,
+      "sha256": "dea8db18955efcdf2ea2fdd8fa863fb850a32274f65f4f95d2a95b852f4e4e9b"
+    },
+    "firmware/hal-patch/src/mipi_dsi/mod.rs": {
+      "bytes": 17886,
+      "sha256": "73e6d21dcb867ae0813a8cfb087de7b530149228c5071b2882261d422175849c"
+    },
+    "firmware/hal-patch/src/mipi_dsi/vdma.rs": {
+      "bytes": 8185,
+      "sha256": "5d4afd7496df82aa80991786921e67e7e4a3cb4911a900e992e51133dc81f82d"
+    },
+    "firmware/hal-patch/src/parl_io.rs": {
+      "bytes": 62896,
+      "sha256": "0d0fa95a348d6ca447be6f19db8c4ea4ce0494140dfcddf60ae12075b7aaec4a"
+    },
+    "firmware/hal-patch/src/pcnt/channel.rs": {
+      "bytes": 6541,
+      "sha256": "2e83c618252c29bf1732e4248d75bbc3b6a73a7f1eb9970670140af898f5772b"
+    },
+    "firmware/hal-patch/src/pcnt/mod.rs": {
+      "bytes": 6046,
+      "sha256": "c9a8fcd739f05e64e10fdef1af9dc27fb1958be048623e23f4885ecece8f19c4"
+    },
+    "firmware/hal-patch/src/pcnt/unit.rs": {
+      "bytes": 10897,
+      "sha256": "efd5ede2c0b24ad7d2b38e6cc368f693b043545f70af6e966b1e0cff0a1750d7"
+    },
+    "firmware/hal-patch/src/peripherals/mod.rs": {
+      "bytes": 12440,
+      "sha256": "a6377d5722191410a7bdbbf35503e0453c62cd55a8536aab01f4ac33162f2962"
+    },
+    "firmware/hal-patch/src/peripherals/overlay_h2.rs": {
+      "bytes": 1544,
+      "sha256": "1bde74ea5bb008e0380ba892a933f592ce0c5489242c20516e705e6c5b56cbc9"
+    },
+    "firmware/hal-patch/src/peripherals/overlay_rmt.rs": {
+      "bytes": 24941,
+      "sha256": "421e97ea7bcadae8d93f2167329155d6bedbd78722f18424a3e0fa35c6a1858c"
+    },
+    "firmware/hal-patch/src/private.rs": {
+      "bytes": 1660,
+      "sha256": "9c86c22b8b752207dad54b66dae624681bdff7bb4f6e02935e11dee1ffe73d34"
+    },
+    "firmware/hal-patch/src/psram/esp32.rs": {
+      "bytes": 46936,
+      "sha256": "ee7cada45798e3de3841c47959b88e474f908d4ffc1b21f51cd80f4c3cc6b81a"
+    },
+    "firmware/hal-patch/src/psram/esp32c5_c61.rs": {
+      "bytes": 16374,
+      "sha256": "8afe88d200601e697d73232215a56a7d5c3fe07ddd482fbcd52c400bda7d0f22"
+    },
+    "firmware/hal-patch/src/psram/esp32p4.rs": {
+      "bytes": 10190,
+      "sha256": "13cc3184201db7152fb93ef232218ee5dbaf9008a1e5d1232910eb3e7891e883"
+    },
+    "firmware/hal-patch/src/psram/esp32s2.rs": {
+      "bytes": 19489,
+      "sha256": "c5bfd14d48c2b3d28bf4cff9fbdd49c48f05d8d99e1ab86a81cad873cd99317b"
+    },
+    "firmware/hal-patch/src/psram/esp32s3.rs": {
+      "bytes": 55021,
+      "sha256": "60a06c7833241a936ba10ade3f4f0e3e6f2d1402bd18fce520510f19fcdf44d2"
+    },
+    "firmware/hal-patch/src/psram/esp32s31.rs": {
+      "bytes": 4821,
+      "sha256": "8075ba59b2bf44332e2c61585e8d2ab2feb7aa9025532705073b272950e83bf7"
+    },
+    "firmware/hal-patch/src/psram/mod.rs": {
+      "bytes": 3734,
+      "sha256": "5920d70f469462daec6b0d63fef4568498e13f8dd1151515f74ef1b48d6ca29c"
+    },
+    "firmware/hal-patch/src/psram/oct_hex.rs": {
+      "bytes": 16335,
+      "sha256": "c6edc4b88ec12bda89715d2eed78cae3de3964c86e03904b5e8de9334bb1d0d0"
+    },
+    "firmware/hal-patch/src/psram/quad.rs": {
+      "bytes": 18141,
+      "sha256": "f98572891c1d6e546d995c6b7f09ccc1616cc52e3587e6f5f2e0fd60b0055480"
+    },
+    "firmware/hal-patch/src/reg_access.rs": {
+      "bytes": 10150,
+      "sha256": "4a5daa4a0e8e3cc75efa12c2cc64969b7c877942788aef6f66c3fecee9d4de76"
+    },
+    "firmware/hal-patch/src/rmt.rs": {
+      "bytes": 110856,
+      "sha256": "193ca408f5a859019e4dfcc610e1da67a45f54acfc5581a85b72c37f6db32e3e"
+    },
+    "firmware/hal-patch/src/rmt/reader.rs": {
+      "bytes": 5276,
+      "sha256": "8a346826458920721998b3eda6902ce2946f98dac7161e083072e7c1d6c36d25"
+    },
+    "firmware/hal-patch/src/rmt/writer.rs": {
+      "bytes": 5459,
+      "sha256": "d03fd24fe950b79a0c44f1278db7e7319018cacdc6d89507fe3e4c5281a29cde"
+    },
+    "firmware/hal-patch/src/rng/ll.rs": {
+      "bytes": 2907,
+      "sha256": "1de5a0a6715ba82b7d5eb300d5a805eadca0e21f47c014ee4d3f157b8f692c8b"
+    },
+    "firmware/hal-patch/src/rng/mod.rs": {
+      "bytes": 6096,
+      "sha256": "e35ef7657df1190929c38db5f43e96b435d8c3377f298fe038b9af661b0da7eb"
+    },
+    "firmware/hal-patch/src/rng/trng.rs": {
+      "bytes": 9766,
+      "sha256": "00f99ce38ceab87e73635c8a02519252c0e1a2e76177ae10d7601f64930fbe50"
+    },
+    "firmware/hal-patch/src/rom/mod.rs": {
+      "bytes": 1098,
+      "sha256": "ffaea208995018f53d6e17df7c74991cc9a831bb8805a3c8faa09c93bcce3083"
+    },
+    "firmware/hal-patch/src/rom/regi2c.rs": {
+      "bytes": 2909,
+      "sha256": "be59fef1186e0acedf0894d9e2e14668911700215441a204c9b55b628efbb240"
+    },
+    "firmware/hal-patch/src/rsa/low_level/v1.rs": {
+      "bytes": 1360,
+      "sha256": "ad61b49e43a7e441f75c5fb6ea7e78478a1d5846c49f3a71a94ea46a2d3d1b6d"
+    },
+    "firmware/hal-patch/src/rsa/low_level/v2.rs": {
+      "bytes": 1090,
+      "sha256": "34670837ca9cfcc880407790c76d6d013f6bf56af935b0f833e22849529385c1"
+    },
+    "firmware/hal-patch/src/rsa/low_level/v3.rs": {
+      "bytes": 1165,
+      "sha256": "ef8cb0ce3e2788001bcbbaac27cf34d56e5275da3b751d6ee491841f67cdec65"
+    },
+    "firmware/hal-patch/src/rsa/mod.rs": {
+      "bytes": 43533,
+      "sha256": "cc9a22390d1ab93b7406a34d6eb6a17db61fdbe649dbe2467d25f3c9a9f065c1"
+    },
+    "firmware/hal-patch/src/rtc_cntl/mod.rs": {
+      "bytes": 27919,
+      "sha256": "9a320af20c66b765583055ded2cba2342f7e6297317f8f5cc4c374e5ae248aaf"
+    },
+    "firmware/hal-patch/src/rtc_cntl/rtc/esp32.rs": {
+      "bytes": 1748,
+      "sha256": "c4e261bcda49ac4c16648ba5cccc83695d5ea190d8df5539d0f95e965f35e190"
+    },
+    "firmware/hal-patch/src/rtc_cntl/rtc/esp32c2.rs": {
+      "bytes": 5445,
+      "sha256": "5f27fdd7cede820634b1917abd720a91e2a029e12436bf0d128af2ec2cb2a3c4"
+    },
+    "firmware/hal-patch/src/rtc_cntl/rtc/esp32c3.rs": {
+      "bytes": 7113,
+      "sha256": "97d7a34b93668ab4613fe57f5bf3a358060a1c0e3612bbb1bf812d3e42dc5fef"
+    },
+    "firmware/hal-patch/src/rtc_cntl/rtc/esp32c5.rs": {
+      "bytes": 43675,
+      "sha256": "0a75b7a63015414dfb7d2c5bb72fd94968e6652a31526ec7f9d7c14f02c0e52c"
+    },
+    "firmware/hal-patch/src/rtc_cntl/rtc/esp32c6.rs": {
+      "bytes": 43130,
+      "sha256": "2362adeab97208abb9446e2d5a59dec7fb393620e5a8cd32819058af8defa4ac"
+    },
+    "firmware/hal-patch/src/rtc_cntl/rtc/esp32c61.rs": {
+      "bytes": 43669,
+      "sha256": "1ade200d116ac457fce3709041ea9a7677a0789ba520320c5902fb77c8af3328"
+    },
+    "firmware/hal-patch/src/rtc_cntl/rtc/esp32h2.rs": {
+      "bytes": 6678,
+      "sha256": "023d4b49e79667fee302c75429889c41c1d9400c5f3018c73981b995535b81f3"
+    },
+    "firmware/hal-patch/src/rtc_cntl/rtc/esp32p4.rs": {
+      "bytes": 17712,
+      "sha256": "7063fa697a75820a57b569bbb6777ac19b19910c1b5deaeaf33c276e8336146c"
+    },
+    "firmware/hal-patch/src/rtc_cntl/rtc/esp32s2.rs": {
+      "bytes": 1831,
+      "sha256": "e4189da69013702a2cdc6a34b00f3f899e86e67d9e30efdb67f93975fd65a574"
+    },
+    "firmware/hal-patch/src/rtc_cntl/rtc/esp32s3.rs": {
+      "bytes": 2469,
+      "sha256": "46370490f80bf04c336410aadbab09b4050a9ff1764b19e76a149c7ae244aeca"
+    },
+    "firmware/hal-patch/src/rtc_cntl/rtc/esp32s31.rs": {
+      "bytes": 24844,
+      "sha256": "20fea379cc647828565f2d6feefa2261abd5b884910beaeb7e4160909db00c8a"
+    },
+    "firmware/hal-patch/src/rtc_cntl/sleep/esp32.rs": {
+      "bytes": 17919,
+      "sha256": "e171e9ce91fe1ef7d8f2cf1cc1cd986fcfc4bc1fb8c8c16635e3196f0c31bf65"
+    },
+    "firmware/hal-patch/src/rtc_cntl/sleep/esp32c2.rs": {
+      "bytes": 22636,
+      "sha256": "eba02a3cc6d6c827527a7459b0b6aea4462dc1b0397681e016704f46e413e73f"
+    },
+    "firmware/hal-patch/src/rtc_cntl/sleep/esp32c3.rs": {
+      "bytes": 26472,
+      "sha256": "05d5016bdf782913c77371230d165e4a464a2f981f52f232941318ff2e1a7df0"
+    },
+    "firmware/hal-patch/src/rtc_cntl/sleep/esp32c5.rs": {
+      "bytes": 34395,
+      "sha256": "399c47b84a5597c30f724b72c2f6d8fecdd5b6c22ec73e00da5de7677f4d71b7"
+    },
+    "firmware/hal-patch/src/rtc_cntl/sleep/esp32c6.rs": {
+      "bytes": 33039,
+      "sha256": "09d5c70e15e776c974aad19f5e01bf9477a2d07330e9a72a156df2d59fc41af1"
+    },
+    "firmware/hal-patch/src/rtc_cntl/sleep/esp32c61.rs": {
+      "bytes": 34744,
+      "sha256": "8446ba625475cf877eda596cbd5ee3536a9be93edd9fb1d00609aca6db7f2110"
+    },
+    "firmware/hal-patch/src/rtc_cntl/sleep/esp32h2.rs": {
+      "bytes": 23371,
+      "sha256": "ada9f5ab069f1b28bd6258456859fc548480d208fe8d80c6e1ee6e5389d0527e"
+    },
+    "firmware/hal-patch/src/rtc_cntl/sleep/esp32p4.rs": {
+      "bytes": 41035,
+      "sha256": "a61b41a5d006a18b486e76209bc83bef95fbce3757b71a0c91f30cddc339a4f1"
+    },
+    "firmware/hal-patch/src/rtc_cntl/sleep/esp32s2.rs": {
+      "bytes": 23299,
+      "sha256": "dd9941a520a08bf5643966645ddc86539b5a47784f4896b7e4cefd42e65e89c6"
+    },
+    "firmware/hal-patch/src/rtc_cntl/sleep/esp32s3.rs": {
+      "bytes": 24206,
+      "sha256": "6a5481cd0b07fc309c8bffb12fe168995dd78f55e7658e3438608127acd73843"
+    },
+    "firmware/hal-patch/src/rtc_cntl/sleep/mod.rs": {
+      "bytes": 12748,
+      "sha256": "c707a3622a8c8c9150e0a70e8b665fd09c2a3aa63e57b8727e49c2832cabfda8"
+    },
+    "firmware/hal-patch/src/rtc_cntl/sleep/pmu_common.rs": {
+      "bytes": 1770,
+      "sha256": "f2185516d64c3da6396352e9ba977b782ee4b3c2c68cccc56d980dc3930c696c"
+    },
+    "firmware/hal-patch/src/rtc_cntl/sleep/timer.rs": {
+      "bytes": 5112,
+      "sha256": "2df6dbb53ea46f61d1f1f3123a8a9bd331929ebbdec7ad02995d736483988200"
+    },
+    "firmware/hal-patch/src/rtc_cntl/sleep/wakeup.rs": {
+      "bytes": 11379,
+      "sha256": "1235a6198f97fff23e47f2367fedca1e4bd041daf74d173315cb78e18f070623"
+    },
+    "firmware/hal-patch/src/sdm.rs": {
+      "bytes": 11632,
+      "sha256": "f374caa310d2bde9638547bb01ba398e675704dcb8ae3f198e4df05c5236a51e"
+    },
+    "firmware/hal-patch/src/sdmmc/bounce.rs": {
+      "bytes": 4832,
+      "sha256": "de60b82b4487dc684972a3498f1fe1c5475ca3cf54bc43f47fe4cd358a2ff02b"
+    },
+    "firmware/hal-patch/src/sdmmc/esp32.rs": {
+      "bytes": 868,
+      "sha256": "2e3045c13da556c66b1a683199e0ac7792884db107a8689eae2a37774b44eade"
+    },
+    "firmware/hal-patch/src/sdmmc/esp32p4.rs": {
+      "bytes": 5166,
+      "sha256": "3adae85e71dc6a12e5e24b8c4fa1ad3c64a83e3844805d4d29c5027f9fb05e7c"
+    },
+    "firmware/hal-patch/src/sdmmc/esp32s3.rs": {
+      "bytes": 1266,
+      "sha256": "c32ff7022171191ef8d85490dfd7444dee26d6380e7e464c0b9e4345dfd2d7b2"
+    },
+    "firmware/hal-patch/src/sdmmc/esp32s31.rs": {
+      "bytes": 2913,
+      "sha256": "67a4bb48909986bb7d6949e26edc81db13bf72132af2ad5689e402fdd3bc7be2"
+    },
+    "firmware/hal-patch/src/sdmmc/mod.rs": {
+      "bytes": 79418,
+      "sha256": "1717f35ee0cb1dcf4b0a011a5daa523f4cd9c9fdfa42551b2557fc8759c91ab8"
+    },
+    "firmware/hal-patch/src/sha.rs": {
+      "bytes": 54218,
+      "sha256": "ef4919cf96114c3f55dc9ba0bac773f42553b8a3956318cae8e85159ee444c55"
+    },
+    "firmware/hal-patch/src/soc/esp32/clocks.rs": {
+      "bytes": 23126,
+      "sha256": "3d506766dd0e6d01eb2307a26c16f709bd13fb8968059d023ab37853612450e8"
+    },
+    "firmware/hal-patch/src/soc/esp32/cpu_control.rs": {
+      "bytes": 6966,
+      "sha256": "19ff51173bfe4e5d778d4514d4e3ac7123aec4f875030b31fdecf8ddc99b44b9"
+    },
+    "firmware/hal-patch/src/soc/esp32/gpio.rs": {
+      "bytes": 8169,
+      "sha256": "e886a01981dcc431c5dc7cac20e609ec2bf63702e8aff38ff951288d8a6b6e80"
+    },
+    "firmware/hal-patch/src/soc/esp32/mod.rs": {
+      "bytes": 651,
+      "sha256": "76d479011fda21f3be2e5fa405040060b58e6499b1ddb3dc8350d300bcb8c5fb"
+    },
+    "firmware/hal-patch/src/soc/esp32/regi2c.rs": {
+      "bytes": 3742,
+      "sha256": "d9d35bd7d65bb2d6ab3cafa8787fc232d906c9c03c0c388acc3b4f8e956edc9c"
+    },
+    "firmware/hal-patch/src/soc/esp32/trng.rs": {
+      "bytes": 4718,
+      "sha256": "36eab6649be90b6048619dfe2d54f64a8ee492b12bdf00026ececc6d03b5f599"
+    },
+    "firmware/hal-patch/src/soc/esp32c2/clocks.rs": {
+      "bytes": 19402,
+      "sha256": "a8dbc2f8a5258fbdb5f8a846f2fc9c5d5d7cd22edfb4e3b4c5dc1ed300bed173"
+    },
+    "firmware/hal-patch/src/soc/esp32c2/mod.rs": {
+      "bytes": 435,
+      "sha256": "4d55ac9afbec7fd04f8257cab78559b675335c0754393832fad0b13e3f05d1f6"
+    },
+    "firmware/hal-patch/src/soc/esp32c2/regi2c.rs": {
+      "bytes": 5569,
+      "sha256": "c7f2bc8c1ad4d8ada677bcb68b975fa6526b46e185e1042e29ab7f3fceb9e1af"
+    },
+    "firmware/hal-patch/src/soc/esp32c2/trng.rs": {
+      "bytes": 3511,
+      "sha256": "5e495a06ba2f441e89a0acf3f8814611867b7518bcccfd850cd7fb862b79ce12"
+    },
+    "firmware/hal-patch/src/soc/esp32c3/clocks.rs": {
+      "bytes": 20012,
+      "sha256": "f38d6aa009d98a6cef964ab41bc8893d635516dc01c22b080bb572b67361b104"
+    },
+    "firmware/hal-patch/src/soc/esp32c3/mod.rs": {
+      "bytes": 598,
+      "sha256": "d33aeccdc4385c94a2b5af9068e5c12c7c7badfbb84a4c17cb341b7341367a39"
+    },
+    "firmware/hal-patch/src/soc/esp32c3/regi2c.rs": {
+      "bytes": 5569,
+      "sha256": "c7f2bc8c1ad4d8ada677bcb68b975fa6526b46e185e1042e29ab7f3fceb9e1af"
+    },
+    "firmware/hal-patch/src/soc/esp32c3/trng.rs": {
+      "bytes": 3501,
+      "sha256": "ed878d817cc9f6a40dd6fbd63c34c1f8baa07094c48b34c5bcd51cb41d026a2c"
+    },
+    "firmware/hal-patch/src/soc/esp32c5/clocks.rs": {
+      "bytes": 18841,
+      "sha256": "e6c6fddc2e5b83c486d832728f55935562b4797dc68918e84b49b0c8a98c2b28"
+    },
+    "firmware/hal-patch/src/soc/esp32c5/mod.rs": {
+      "bytes": 2525,
+      "sha256": "694e576450c028093cd27ba4590978b07d707deee54a6d9321f047bf149e0561"
+    },
+    "firmware/hal-patch/src/soc/esp32c5/regi2c.rs": {
+      "bytes": 7364,
+      "sha256": "c74f7511f68a464cfc0dc57c2f00f2a23d4075b03086705274286446ca1b0c84"
+    },
+    "firmware/hal-patch/src/soc/esp32c6/clocks.rs": {
+      "bytes": 21803,
+      "sha256": "0a9931086e05c624daa7d6bed0edc6e9031478689df00412ce3d676d00e56ddc"
+    },
+    "firmware/hal-patch/src/soc/esp32c6/lp_core.rs": {
+      "bytes": 5431,
+      "sha256": "6fe71a98ddb55b5e915391fc7166a2964c65f9011ccfbace0f5ae564e1e93d4b"
+    },
+    "firmware/hal-patch/src/soc/esp32c6/mod.rs": {
+      "bytes": 1394,
+      "sha256": "362ebdfbd30c2c2d383e96d3635a9d765ea4e3203db1f5aa7cfca4d647e26f3c"
+    },
+    "firmware/hal-patch/src/soc/esp32c6/regi2c.rs": {
+      "bytes": 7477,
+      "sha256": "749108a23478095b7237a067d062767c9b4ded0d394d710e99e74f4b45ba86ef"
+    },
+    "firmware/hal-patch/src/soc/esp32c6/trng.rs": {
+      "bytes": 3669,
+      "sha256": "d7c2960599ca49aaca228e4e3e6003be74d9aaf3db4e7b6ee344a8d81c994aec"
+    },
+    "firmware/hal-patch/src/soc/esp32c61/clocks.rs": {
+      "bytes": 13144,
+      "sha256": "f4b2e6cc653fca1afbbe3ca1c37b5bf44731dc3b9f41c3faf17ee48d58b561a6"
+    },
+    "firmware/hal-patch/src/soc/esp32c61/mod.rs": {
+      "bytes": 2529,
+      "sha256": "7ff9d9b0ee7f43a71ae1c54932a3ccbd27eac16c85f0dcac6a3ac1d274f4709f"
+    },
+    "firmware/hal-patch/src/soc/esp32c61/regi2c.rs": {
+      "bytes": 7364,
+      "sha256": "c74f7511f68a464cfc0dc57c2f00f2a23d4075b03086705274286446ca1b0c84"
+    },
+    "firmware/hal-patch/src/soc/esp32h2/clocks.rs": {
+      "bytes": 16029,
+      "sha256": "a4d27269093a5e1a5a765d3e755503cb94a354f68bd50e6a32652dbc6f39e80e"
+    },
+    "firmware/hal-patch/src/soc/esp32h2/mod.rs": {
+      "bytes": 1376,
+      "sha256": "322cb0f310b498b5ea78206c7321374cf9af6964193755ed753241ecf9d5c8d1"
+    },
+    "firmware/hal-patch/src/soc/esp32h2/regi2c.rs": {
+      "bytes": 5065,
+      "sha256": "f8732eb9cfed5d2ee1213bd1c3682e7a3f67273857686324220eab692fe379f3"
+    },
+    "firmware/hal-patch/src/soc/esp32h2/trng.rs": {
+      "bytes": 3979,
+      "sha256": "1bf600d82475fc7365c00729c0d94225fd556f856c9b02d378060c26144cf27c"
+    },
+    "firmware/hal-patch/src/soc/esp32p4/clocks.rs": {
+      "bytes": 21278,
+      "sha256": "4d99c627cf6d1b0118123ea2f6f092daba4ab149d6490c22d68b7ceabd2b1311"
+    },
+    "firmware/hal-patch/src/soc/esp32p4/cpu_control.rs": {
+      "bytes": 5967,
+      "sha256": "8d44b811c0f440355cfabb6312d7ba37e458dc80e17c3724e01f896407baabab"
+    },
+    "firmware/hal-patch/src/soc/esp32p4/mod.rs": {
+      "bytes": 2932,
+      "sha256": "6841c135b218d680f543ed8efaf2f1f84448aabae884a1af6fc498c559bf6e2a"
+    },
+    "firmware/hal-patch/src/soc/esp32p4/regi2c.rs": {
+      "bytes": 6284,
+      "sha256": "f4d2a747100785cbe449428c2a0667dbd9bfe7be7e33f2a97dc20a161b2d1341"
+    },
+    "firmware/hal-patch/src/soc/esp32s2/clocks.rs": {
+      "bytes": 19970,
+      "sha256": "be47e6cf0cc0630b1569296e19408b84ffb8a01410fed47f0b3dbc432cfc5c8c"
+    },
+    "firmware/hal-patch/src/soc/esp32s2/gpio.rs": {
+      "bytes": 2017,
+      "sha256": "d6ed71b2630521c480f4f7294dd7a54ab672b4bf08220f4fc9f6e3ad0cbc8568"
+    },
+    "firmware/hal-patch/src/soc/esp32s2/lp_core.rs": {
+      "bytes": 8248,
+      "sha256": "62b9063bd65804cd10d8319768a486c8884cb456cfa678b62aba53de6aeee413"
+    },
+    "firmware/hal-patch/src/soc/esp32s2/mod.rs": {
+      "bytes": 6445,
+      "sha256": "d493100a35b10c73512601b045ed9a5f9cf950d7e9ab03efeac605beccf89e3e"
+    },
+    "firmware/hal-patch/src/soc/esp32s2/regi2c.rs": {
+      "bytes": 6827,
+      "sha256": "21d7354938f4d6aeeb64191add31e50902e7cd0e2c36f6d30669378959cb34e8"
+    },
+    "firmware/hal-patch/src/soc/esp32s2/trng.rs": {
+      "bytes": 3371,
+      "sha256": "1d5360ddf3424150d1ee22efbdc91e0f5092520f74e9bf64473bb8777c9e1347"
+    },
+    "firmware/hal-patch/src/soc/esp32s3/clocks.rs": {
+      "bytes": 28237,
+      "sha256": "ac473b8790f37551a6097a28b4a013e66dcdf611a5e5cd2d08baaec3790b8b1b"
+    },
+    "firmware/hal-patch/src/soc/esp32s3/cpu_control.rs": {
+      "bytes": 4848,
+      "sha256": "2699c9ef6a3d4dc91410dbafa9ee3095f748025956cc5c9c527885d85bd4e0ea"
+    },
+    "firmware/hal-patch/src/soc/esp32s3/gpio.rs": {
+      "bytes": 1396,
+      "sha256": "4b85cf1a8b42183ec81dcb9a55b675a19ec9a8e6a08ff60a98cde40a09e677d4"
+    },
+    "firmware/hal-patch/src/soc/esp32s3/lp_core.rs": {
+      "bytes": 9066,
+      "sha256": "34574ca8bbbb8d84b1e061e2bf02f8b3c37696c4595caf5a934df1220f5cbb22"
+    },
+    "firmware/hal-patch/src/soc/esp32s3/mod.rs": {
+      "bytes": 4279,
+      "sha256": "7d6b3f74872b26fe2d3157a30ce1380f6d604215a1249b2c3738dbca908a09fb"
+    },
+    "firmware/hal-patch/src/soc/esp32s3/regi2c.rs": {
+      "bytes": 4595,
+      "sha256": "7bada3c3f80743f8a49b9f67dd80fe80448f5c1841753154d3088db859a7a92f"
+    },
+    "firmware/hal-patch/src/soc/esp32s3/trng.rs": {
+      "bytes": 4193,
+      "sha256": "d6cfec41f03a12f9a5b588ef7a72c1a525df41e866812775817b84cfe41d1a1d"
+    },
+    "firmware/hal-patch/src/soc/esp32s31/clocks.rs": {
+      "bytes": 19437,
+      "sha256": "5251370bbae0a64947dfaefd2a00b7043c647b4ce54db04ae999e9f4121d3bae"
+    },
+    "firmware/hal-patch/src/soc/esp32s31/cpu_control.rs": {
+      "bytes": 4903,
+      "sha256": "dfc5cb700b77cf6ac140fb829d84921bc325e806b04f3c4036829152d50a884a"
+    },
+    "firmware/hal-patch/src/soc/esp32s31/mod.rs": {
+      "bytes": 4470,
+      "sha256": "81b8b7d7d8a55575ae1c3452404ecf512f12b55eb738c9f5daa84629d9a9a1ce"
+    },
+    "firmware/hal-patch/src/soc/esp32s31/regi2c.rs": {
+      "bytes": 10869,
+      "sha256": "ab0582c97579e22ca634d595cc5c6f524d86db9b2de1b7bd6893284ac6efb6fe"
+    },
+    "firmware/hal-patch/src/soc/mod.rs": {
+      "bytes": 20181,
+      "sha256": "e2880586241486e9013413b95fb6b55ebafc0acd74ebf594ad9f41e35c8905c5"
+    },
+    "firmware/hal-patch/src/soc/xtal32k.rs": {
+      "bytes": 1852,
+      "sha256": "56f67c74f908b681e7c8b1777e6e5fb9296a947e7da79454bc25a88e1bdbd0f6"
+    },
+    "firmware/hal-patch/src/spi/clocks/esp32p4.rs": {
+      "bytes": 1971,
+      "sha256": "fa3d6678cd63468484ed6c62a272ecc6df77faa4829e9062d2058e414fed528e"
+    },
+    "firmware/hal-patch/src/spi/clocks/esp32s31.rs": {
+      "bytes": 1693,
+      "sha256": "bd16faeb89b1f1f16fb69803537dd36b6db91ac88c1f57da8214b6b33286b10e"
+    },
+    "firmware/hal-patch/src/spi/clocks/v1v2.rs": {
+      "bytes": 218,
+      "sha256": "173e4bd3fa952b4a42064ca49974c90c21ebd9c28e61a431bef9994d9fee05cd"
+    },
+    "firmware/hal-patch/src/spi/clocks/v3.rs": {
+      "bytes": 1042,
+      "sha256": "d9409db2ca441ea02975d6bb6483e75f523c2bffc293ac3951b6cd84cf99c329"
+    },
+    "firmware/hal-patch/src/spi/clocks/v3_pcr.rs": {
+      "bytes": 1338,
+      "sha256": "86f109bf78e4c50b347e004fd1d92a5e1f488e055b6cb34c662ea93728d83525"
+    },
+    "firmware/hal-patch/src/spi/master/dma.rs": {
+      "bytes": 71233,
+      "sha256": "457edacfed78fbc43304eb31e583c43fe7deee84cedae26bd8c7be4ceb038bfa"
+    },
+    "firmware/hal-patch/src/spi/master/low_level/mod.rs": {
+      "bytes": 35226,
+      "sha256": "69b5460dbdf2064050e57495f61c89dc0ba1a826769d9e646b26322c91d09e0e"
+    },
+    "firmware/hal-patch/src/spi/master/low_level/v1.rs": {
+      "bytes": 7034,
+      "sha256": "f26806a4d64c449f261ec584f05bd38b3ec02f4c69366c51ee48da85481ae2a8"
+    },
+    "firmware/hal-patch/src/spi/master/low_level/v2.rs": {
+      "bytes": 4032,
+      "sha256": "cb1b43d78e3009f6a0a8d35a5db699eba27efb74a74f34956d61ae181d9e904a"
+    },
+    "firmware/hal-patch/src/spi/master/low_level/v3.rs": {
+      "bytes": 4647,
+      "sha256": "0952df8c3114c67b76adffad083a552cbca2edd24086e6602821787f356ce2c9"
+    },
+    "firmware/hal-patch/src/spi/master/mod.rs": {
+      "bytes": 48193,
+      "sha256": "6d168a3e8378da1d7441257a1504cfafcd8b08c0ba23666febe54801f2b1734c"
+    },
+    "firmware/hal-patch/src/spi/mod.rs": {
+      "bytes": 3682,
+      "sha256": "48e362ce9a09d4529e49e199cda3e5cd50fe8412ca0a81e9cbb6453401405840"
+    },
+    "firmware/hal-patch/src/spi/slave.rs": {
+      "bytes": 27201,
+      "sha256": "46950c751bd4d5c98bddb673e103594ba0d80a0e2def6dad80ebb347fdff4b06"
+    },
+    "firmware/hal-patch/src/sync.rs": {
+      "bytes": 3452,
+      "sha256": "f09ec74f3f931d32b8b7f0d7420520a0ca6e44bccc24e1c714809cdcc3b78bf1"
+    },
+    "firmware/hal-patch/src/system.rs": {
+      "bytes": 12147,
+      "sha256": "07390d15084a60349c75e7ffbca563ffea11fefb0a444788d9b0a9a706f32a94"
+    },
+    "firmware/hal-patch/src/system/multi_core.rs": {
+      "bytes": 9316,
+      "sha256": "92a171d5884fe882b5fd24f525c23aeb0dff924f602a6332ba175ceef350f243"
+    },
+    "firmware/hal-patch/src/time.rs": {
+      "bytes": 22263,
+      "sha256": "88d299c8bc77ced8e3ef9c4b276175d694a19e691649aa7f07e9b5981a77f832"
+    },
+    "firmware/hal-patch/src/timer/mod.rs": {
+      "bytes": 13699,
+      "sha256": "03e0916ec316c82efc09ce05ee8fa24ba2b435ad3b1a50bc785e68de31c14099"
+    },
+    "firmware/hal-patch/src/timer/systimer.rs": {
+      "bytes": 29256,
+      "sha256": "b9c21d4eab4f3307f1e3044b766fa140afa8f502e2dac55f64181cbe7ab936a0"
+    },
+    "firmware/hal-patch/src/timer/timg.rs": {
+      "bytes": 27285,
+      "sha256": "4aabf3ad5df78e25f717462dbcbe62582fa43fe2d90b16b39f11f446cd8cff60"
+    },
+    "firmware/hal-patch/src/touch.rs": {
+      "bytes": 18353,
+      "sha256": "35841adfe7e1f1129305298bf1a395ff3ff9649cc32c4cf4f1bdf88458746552"
+    },
+    "firmware/hal-patch/src/trace.rs": {
+      "bytes": 6441,
+      "sha256": "4d2e97119435b5a5e7773bb725e46e70bee3c201ae0115d4338a43996e1c3629"
+    },
+    "firmware/hal-patch/src/tsens.rs": {
+      "bytes": 5441,
+      "sha256": "5741193f79573e9ca21af67aaf75c70fba49b7621774043c5f5c03f8cbf56683"
+    },
+    "firmware/hal-patch/src/twai/filter.rs": {
+      "bytes": 20482,
+      "sha256": "8c855f3f6df98d3389c60f87bb6da4a9045e0d892011e8dbb04eece1b57df7dd"
+    },
+    "firmware/hal-patch/src/twai/mod.rs": {
+      "bytes": 67546,
+      "sha256": "b0d16a416a614252f4d2c2a345fefc144acc0af23a70d59894d86c5304bcec59"
+    },
+    "firmware/hal-patch/src/uart/clocks/v1.rs": {
+      "bytes": 3303,
+      "sha256": "7d2d51f0304e0b5b976511c1c720a3ba69a3ddef6dba2e19aed6302e8b33439a"
+    },
+    "firmware/hal-patch/src/uart/clocks/v2_esp32p4.rs": {
+      "bytes": 4411,
+      "sha256": "1291e184c373b7e0f42b769040692468eb8c8b05ab154fb538ed0c9625669ab2"
+    },
+    "firmware/hal-patch/src/uart/clocks/v2_esp32s31.rs": {
+      "bytes": 3083,
+      "sha256": "1f9203dfebc8b4e426ecd87894fdbe5faad6e771088c3e8cf074a579e631a44b"
+    },
+    "firmware/hal-patch/src/uart/clocks/v2_pcr.rs": {
+      "bytes": 2828,
+      "sha256": "73ca72be621c26b242672f48292c186b55e23599017df3f886b8c4b76aeb2213"
+    },
+    "firmware/hal-patch/src/uart/compat.rs": {
+      "bytes": 11221,
+      "sha256": "788030eec08dbc51afd9b0da44f56a6742f792d1ab652af7f1c91d84dc74abb4"
+    },
+    "firmware/hal-patch/src/uart/low_level/mod.rs": {
+      "bytes": 32829,
+      "sha256": "404116d532195b62331d9b4f8eecf4c00bf1b27cc86d39cca408052b4185be24"
+    },
+    "firmware/hal-patch/src/uart/low_level/v1.rs": {
+      "bytes": 8568,
+      "sha256": "b441395a448e3d697a552dfe16d98c6b3be9cb518ab14ec48379dc8d81a65ead"
+    },
+    "firmware/hal-patch/src/uart/low_level/v2.rs": {
+      "bytes": 5229,
+      "sha256": "86b37806bab9c48e31a5e1b8ccfd6238b3b469cc2212c6d6278192c6504fa12e"
+    },
+    "firmware/hal-patch/src/uart/lp_uart.rs": {
+      "bytes": 8913,
+      "sha256": "222a23dbe7678dd80d2980953924c9fd0e4018d1ef86d79722a8a24dc97bddd5"
+    },
+    "firmware/hal-patch/src/uart/mod.rs": {
+      "bytes": 80047,
+      "sha256": "fad6452cd05be92bee892d1cd2b2ac317a582a058c4a015ac2c8965036dc7ac2"
+    },
+    "firmware/hal-patch/src/uart/uhci.rs": {
+      "bytes": 24954,
+      "sha256": "3446acb7eceb627c33319b0fe8ce7e30dec659a112aaa16c0aba1706f0b387df"
+    },
+    "firmware/hal-patch/src/usb/mod.rs": {
+      "bytes": 164,
+      "sha256": "976ac4925e3a3954bf2504d68bf66fa2a2f2b64afe45fcc28cce9ee2a706d447"
+    },
+    "firmware/hal-patch/src/usb/otg/embassy_usb_device.rs": {
+      "bytes": 4244,
+      "sha256": "06d0d7e81862bde695e74c0b7b8eb2e8702045e0cb8873ffe7b7ce44f8e6a9d7"
+    },
+    "firmware/hal-patch/src/usb/otg/embassy_usb_host.rs": {
+      "bytes": 1533,
+      "sha256": "e81b04dbc9bca45cab0040f370fa83e45441a3355e269a5e1aa77c078f5317bb"
+    },
+    "firmware/hal-patch/src/usb/otg/fs_pins.rs": {
+      "bytes": 922,
+      "sha256": "172f1bbd8e0473e2c8ca16055b18e21b160ead36936385c921c32b9b0185a65c"
+    },
+    "firmware/hal-patch/src/usb/otg/ll/esp32p4.rs": {
+      "bytes": 1488,
+      "sha256": "604d51b78ff24e8728499a875a70f1e53fe275ea57391e5dd25bbeaec89ba502"
+    },
+    "firmware/hal-patch/src/usb/otg/ll/esp32s2.rs": {
+      "bytes": 27,
+      "sha256": "b700ac2981f9e1325ba6e010dc0d6805cb59d367eb9a4729952af5409be934ae"
+    },
+    "firmware/hal-patch/src/usb/otg/ll/esp32s3.rs": {
+      "bytes": 178,
+      "sha256": "fe751e75b2c9d187abed34689857f3c78f48390c4015e24c5b7bc1ab8f8c8acd"
+    },
+    "firmware/hal-patch/src/usb/otg/ll/esp32s31.rs": {
+      "bytes": 1772,
+      "sha256": "dde228afb705af4271b81afc98e71e1053a95e17e4ce1ce97e3b6e98978dec0d"
+    },
+    "firmware/hal-patch/src/usb/otg/mod.rs": {
+      "bytes": 9832,
+      "sha256": "d3006f5f286506b870d5335bad56fef264dafcb1b96c0e6ee9404cbb0026a774"
+    },
+    "firmware/hal-patch/src/usb/usb_serial_jtag.rs": {
+      "bytes": 29134,
+      "sha256": "7473c5ed7729b87bfcff0b137821e834f2258af17ff669f38dba3945e61a275d"
+    },
+    "firmware/hal-patch/src/work_queue.rs": {
+      "bytes": 25469,
+      "sha256": "06fca9b3dc86c5ce69e1ce8b6cb8b53e093f300feb49e18f1fbb04404bfc8ff5"
+    },
+    "firmware/partitions.csv": {
+      "bytes": 494,
+      "sha256": "c01034197d8ff156c33c555d34edc5bcd45d3cf8bedd3f659ba57a6901494981"
+    },
+    "firmware/rust-toolchain.toml": {
+      "bytes": 37,
+      "sha256": "72c942587a7ed805b40c5cbd2615111a5f2df51bbe43418e0b9a07ccbbd500aa"
+    },
+    "firmware/src/buttons.rs": {
+      "bytes": 11331,
+      "sha256": "3c8835be2cde71aae1f3ac23997f94950cd0faedd5606ceff7a30b617eab0ba3"
+    },
+    "firmware/src/countup_fonts.rs": {
+      "bytes": 1854,
+      "sha256": "b9b0198e523270aba425411b744488e1edb4e24f539f06f70717a3f89dc0da71"
+    },
+    "firmware/src/extra_audio.rs": {
+      "bytes": 1911,
+      "sha256": "d23cbdbe68afc1f81ffb0c51243b53f77f3ad5682b17a29476a1d4e7bc1121d9"
+    },
+    "firmware/src/frame_dump.rs": {
+      "bytes": 1943,
+      "sha256": "326dd51ba79b2652b09b7f64c6ac175ec8237ddf9d513b4eab22fffe8b6ca9fe"
+    },
+    "firmware/src/main.rs": {
+      "bytes": 32735,
+      "sha256": "84dae6cd22d2e1d83724d8e28c5e4d8cc64eb9d8878c4793c5907edcd36ca142"
+    },
+    "firmware/src/pack_strip.rs": {
+      "bytes": 7400,
+      "sha256": "b1e43a7ab8edf67b88e8dca77fbf15e11f33ee5d766cb0a32eb1c10d78892a89"
+    },
+    "firmware/src/panel.rs": {
+      "bytes": 6864,
+      "sha256": "76a6e0d1b72414f5c057f07b71d525e21de11c1512e8000b1124693bcaf11358"
+    },
+    "firmware/src/panel_worker.rs": {
+      "bytes": 21339,
+      "sha256": "9398c7229470116e85dd3ace078c4e2d345a329919f2ee643f3c1076fd9d912d"
+    },
+    "firmware/src/panel_worker_snapshot_tests.rs": {
+      "bytes": 11418,
+      "sha256": "d95b5299340c1432cb791ef0ecac9ee95f634d13bfa504bc425d7e75a39f2168"
+    },
+    "firmware/src/power.rs": {
+      "bytes": 3197,
+      "sha256": "728e26771d6778c363c395dd3d7199c5767cf368549d521c2f5938a3b113370b"
+    },
+    "firmware/src/reel_effects.rs": {
+      "bytes": 3122,
+      "sha256": "86c416140d5c4f0e362f867367c149ddceccce626ff20f58aa46d06bc22a4549"
+    },
+    "firmware/src/round_panel_layout.rs": {
+      "bytes": 10122,
+      "sha256": "c79c959e9d7c5ad31b73b43cd301e0d79f8e41da55a8e268b00395d4c823d740"
+    },
+    "firmware/src/speaker.rs": {
+      "bytes": 2559,
+      "sha256": "cad61d9d384465a4000fe69edb621ede203851350fb408fca18cb392d938c0a5"
+    },
+    "firmware/src/store.rs": {
+      "bytes": 2391,
+      "sha256": "5a7b34e62332986c0908111974c0e4c3e7865f4207c69d06cc99254933ad9d56"
+    },
+    "firmware/src/te_probe.rs": {
+      "bytes": 8865,
+      "sha256": "8164b70046bf1c7ceff83b6035de82d408d12b039b7dae7e24a3d5160cffafd1"
+    },
+    "firmware/src/vs_assets.rs": {
+      "bytes": 5404,
+      "sha256": "eb81e528d3f7548f160c870a5346128d4badd5a4bad890755e09f6c370167bd3"
+    },
+    "firmware/src/win_assets.rs": {
+      "bytes": 14589,
+      "sha256": "c0ee3f5f9f258cb1d267731f6073b453f1bd91dc087ee07e7d1d7aab708230ae"
+    },
+    "firmware/storage-patch/.cargo-checksum.json": {
+      "bytes": 92,
+      "sha256": "e80c9620dddfa1ed235f25aa57fa4495c1bd80ae4eefdde023f8d40aecf4ffc5"
+    },
+    "firmware/storage-patch/.cargo-ok": {
+      "bytes": 7,
+      "sha256": "afbf9d0f3560b0fd7795e81c42a0a79ee6b6fc67e064f77826aee642cad28d91"
+    },
+    "firmware/storage-patch/.cargo_vcs_info.json": {
+      "bytes": 105,
+      "sha256": "28c7277f306301d29c7e4b0a82b0344057ffe8bb1e0ad74018214232acfd0866"
+    },
+    "firmware/storage-patch/.clippy.toml": {
+      "bytes": 36,
+      "sha256": "8d3aafbcf358ccf45cc148cd705f5fe71e777dabc391ed9a2bae32af73291fe8"
+    },
+    "firmware/storage-patch/CHANGELOG.md": {
+      "bytes": 3427,
+      "sha256": "e0d1163680f0a1753810a1c73d443d78e98250609d26b7cf2d04eb5f05b73d85"
+    },
+    "firmware/storage-patch/Cargo.lock": {
+      "bytes": 36330,
+      "sha256": "36267537556a83b9fd497a8b663465a26c411ba987a8806f2c217290e7906860"
+    },
+    "firmware/storage-patch/Cargo.toml": {
+      "bytes": 5315,
+      "sha256": "bd9ac6d6e2d672f6af90307d5ebe2aae1fbd1149ef6e118fa8dbbf89ce64eac2"
+    },
+    "firmware/storage-patch/Cargo.toml.orig": {
+      "bytes": 5001,
+      "sha256": "fccaaca7a4390b82c76d14c99d55359f3f48d0c474fffcfb891897f988c2301f"
+    },
+    "firmware/storage-patch/LICENSE-APACHE": {
+      "bytes": 10720,
+      "sha256": "2bf4fe1a37e545c3b4f7bfaa2326c99f153af32ef8d112fbaa4bff7fb2a575bd"
+    },
+    "firmware/storage-patch/LICENSE-MIT": {
+      "bytes": 1046,
+      "sha256": "7b2165c6740592038d887d51d56d122b0b563337a7756b424f19eecc7a936ef1"
+    },
+    "firmware/storage-patch/NOTICE.md": {
+      "bytes": 1322,
+      "sha256": "ca5a1dbbd821b8a16335ba816becb4b94c0f738b978c596498eca6dac9a23633"
+    },
+    "firmware/storage-patch/README.md": {
+      "bytes": 1861,
+      "sha256": "54e8073e215ea2bac2926a2617fa722970752d0f8596ab223f735b5af49e7290"
+    },
+    "firmware/storage-patch/WANTED-PATCH.md": {
+      "bytes": 2905,
+      "sha256": "42b03b2b6956b14abc87899d3a0e8b9f88f7c57f0d20c82fd170e3ec9114a7fa"
+    },
+    "firmware/storage-patch/build.rs": {
+      "bytes": 593,
+      "sha256": "a63921a85fb220a37c5422c949df4c0b05ee5f6f42d89f8a6ec74cb00e3abff8"
+    },
+    "firmware/storage-patch/src/buffer.rs": {
+      "bytes": 1183,
+      "sha256": "27dc3301b4e2183cc03b66ed5bee6aafef7ec3bbe184d5565fdfc784233f2f37"
+    },
+    "firmware/storage-patch/src/cache32.rs": {
+      "bytes": 6594,
+      "sha256": "6e61d01b0c3ac16ae083eefbd45b1b6b4ed7f1beb6e64dcdc815b14cc3cea4c2"
+    },
+    "firmware/storage-patch/src/cache32_copy.rs": {
+      "bytes": 1968,
+      "sha256": "73356a5f4c66336e50ea6be1cbb50746bf8576cff5320d2cdde6eb6dcc8ce714"
+    },
+    "firmware/storage-patch/src/cache32_profile.rs": {
+      "bytes": 3622,
+      "sha256": "3eaebdeed4c3942150176e76f42780f0dbacd5502536e4407dd20ccbe94bbf2e"
+    },
+    "firmware/storage-patch/src/common.rs": {
+      "bytes": 11061,
+      "sha256": "112ebc9b6e33643ac3c91665135579f626b468b75a4fde1c19760d7d5d70d779"
+    },
+    "firmware/storage-patch/src/encrypted.rs": {
+      "bytes": 4043,
+      "sha256": "75134365beed3e4e923021f732200b3f06976444c5005b54deeb2b7395b67831"
+    },
+    "firmware/storage-patch/src/hardware.rs": {
+      "bytes": 3959,
+      "sha256": "8a56e4c1513403408f8ed5a9c6fcf4fc0eff1ff51c997897f0455cf39e5681e4"
+    },
+    "firmware/storage-patch/src/lib.rs": {
+      "bytes": 3441,
+      "sha256": "891fb277cc865875c89853f8051182dd6cc77cedae3ff7892dd83ffb9ed9ee73"
+    },
+    "firmware/storage-patch/src/ll.rs": {
+      "bytes": 2620,
+      "sha256": "01fc4e324cfecd2c4738b081e8a68b8bdbad52bcb1429380c49d7efbcdf45bc4"
+    },
+    "firmware/storage-patch/src/mmu.rs": {
+      "bytes": 21489,
+      "sha256": "5a2ee58c87fd70a7c55819eea95b07cf9441d3e3f0187d021b1f024b95c7b0e6"
+    },
+    "firmware/storage-patch/src/nor_flash.rs": {
+      "bytes": 20100,
+      "sha256": "3d45cfb88978f7da10b2fa5a351273a1d04403ca052f4655f6ce750b10357343"
+    },
+    "firmware/storage-patch/src/read32.rs": {
+      "bytes": 5107,
+      "sha256": "0a56797847b8cd608fb672f850341e0d60fc552dd7988bc57ee9e609469e6407"
+    },
+    "firmware/storage-patch/src/storage.rs": {
+      "bytes": 4300,
+      "sha256": "bb240703ce7e11e783f6969d2bd3e8d2aed63907c1ff1d706d6ca616ac84850b"
+    },
+    "firmware/storage-patch/src/stub.rs": {
+      "bytes": 4235,
+      "sha256": "c69efc612309cf78dfdb9220172a7d96033f75ef8dbe7677d5557056aa511f0f"
+    },
+    "src/animation.rs": {
+      "bytes": 33480,
+      "sha256": "42e35702c7493cd7f9645070afb1ce17d2f05fcff82b3bcf38d61d517ed1ab0f"
+    },
+    "src/app.rs": {
+      "bytes": 11693,
+      "sha256": "c94930322259623c86d815b8870d5d81b8c698bb0dc5833857f93afbd76b1190"
+    },
+    "src/assets.rs": {
+      "bytes": 77153,
+      "sha256": "44a65086d09d0326c960faaf89e3b66f065fb3849e90d5c41d05611f1b0f7df3"
+    },
+    "src/audio.rs": {
+      "bytes": 13593,
+      "sha256": "9b38987620731d378467e356502c65074d0cc620c5e9550406ce3d8f801b595c"
+    },
+    "src/body_player.rs": {
+      "bytes": 25855,
+      "sha256": "5353f9ac6ee4ecd31aa7540e7cc69deade574e819e10b2e53f13c12bfcf9b7e5"
+    },
+    "src/countup.rs": {
+      "bytes": 29272,
+      "sha256": "b07f494b81b1fa39994ec3b2aba8ee3fcfe383d8510428666aaca4cd471cdb2f"
+    },
+    "src/countup_assets.rs": {
+      "bytes": 28200,
+      "sha256": "bff86671ebfb4107063cda527bdad4fd2c977af340b8e029f5b0dfe7d64a30d0"
+    },
+    "src/duel.rs": {
+      "bytes": 4258,
+      "sha256": "6b49520a38510a5fe8beeb4b8f3a7e4bc705cf87307da24d78003cbfd333657b"
+    },
+    "src/game.rs": {
+      "bytes": 26250,
+      "sha256": "f0d739bce490231555b9b3d6450512050c4c03ae2f80d20426ae4bb3e721ed05"
+    },
+    "src/layout.rs": {
+      "bytes": 419,
+      "sha256": "8ef4604069a667129075cc4745931dd8f1753265ffaa78c64aa7213f5b8a2171"
+    },
+    "src/lib.rs": {
+      "bytes": 434,
+      "sha256": "9c0449b1832bd86e1ddad6d99957bbdcf6fc7e66db7cfe95c957972c7b427001"
+    },
+    "src/numeric_overlay.rs": {
+      "bytes": 31789,
+      "sha256": "22d1fa62125a714e7655d0a267d87e6aa5cae913badc40754074bcb380c0711d"
+    },
+    "src/reel_motion.rs": {
+      "bytes": 6787,
+      "sha256": "910ec4af1ad0a9b27c76622cdf9bcf1b64399da98db5887eacf6f6e7634485e2"
+    },
+    "src/render.rs": {
+      "bytes": 42847,
+      "sha256": "7d2a98957959b38e45f7710221881065ef2b038288fc9c8f1ea02d88bb65657b"
+    },
+    "src/save.rs": {
+      "bytes": 12940,
+      "sha256": "eb03cf6b4b2b57cecd104e23184238b5cadbe728072c2dc53d836b5fdb036fb1"
+    },
+    "src/sticky_cache.rs": {
+      "bytes": 7829,
+      "sha256": "3fe6f45c18371bc585933c0c5ecf16e285160703a8475afc479289ef124b9d31"
+    },
+    "src/sticky_presentation.rs": {
+      "bytes": 11768,
+      "sha256": "40778677b64c8c06dcfca3d4765b279ab38c82650b28ff7cd1f98e601587cee3"
+    },
+    "src/underlay.rs": {
+      "bytes": 1484,
+      "sha256": "8cca333018e050d219f72917f86657e58a32bf056cf752f36344611ea795b029"
+    },
+    "src/vs_final_cache.rs": {
+      "bytes": 6336,
+      "sha256": "7e44c1a0074f23faae525ce49a25e3f1f2c1ec82cd9208e15e6ce756338ea07a"
+    },
+    "src/vs_renderer.rs": {
+      "bytes": 15241,
+      "sha256": "551df51e3822f86adc5d52670edaf6866ed425d6bdebc89f8bcefb90dbbf3bc1"
+    },
+    "src/win_assets.rs": {
+      "bytes": 18817,
+      "sha256": "cc272f803c0d52b6a81907e28040aa3a76c3b31934c28951e3cfc564a1c30ccc"
+    },
+    "src/win_presentation.rs": {
+      "bytes": 16727,
+      "sha256": "fc3b507894955231f6f3d61317e88ea3da5e39e60bb197ef1cf8aefedd26f11c"
+    },
+    "src/win_sequence.rs": {
+      "bytes": 23733,
+      "sha256": "107a49322a3a7133f336343762844c78eb4b3c936b0b21012650d6141a50e968"
+    },
+    "tests/animation_decode.rs": {
+      "bytes": 5998,
+      "sha256": "2f3bab99809f73fe9e0093942f5c77427d05492de501fa8b16f462d504a0f104"
+    },
+    "tests/animation_golden.rs": {
+      "bytes": 10449,
+      "sha256": "f61683e91bbc7cddea596cac0bf12c5446f2395102c2c7b7d888b8fa06973a85"
+    },
+    "tests/audio_reference.rs": {
+      "bytes": 7683,
+      "sha256": "1f640a3550e2fe554c1c84505f04486044e81d58446ce185b54c526a5db1e940"
+    },
+    "tests/autoplay.rs": {
+      "bytes": 9833,
+      "sha256": "d2fca50ce9d44bcc6d151f381aec0ba91f39ed4c67cdee4bc4e1328ef1ef5ede"
+    },
+    "tests/countup.rs": {
+      "bytes": 368402,
+      "sha256": "2e14e820e2443d4c092947c66e6bcb10d5a62ccd6f316ea40a61a186161a948a"
+    },
+    "tests/countup_assets.rs": {
+      "bytes": 861732,
+      "sha256": "12f9e1be16a701008f3314d9bfa2793996152cd74ceb5240db6e777620f57cb3"
+    },
+    "tests/countup_firmware.rs": {
+      "bytes": 4583,
+      "sha256": "16b896c48fa912e99ff8e335bf173d788b457f501b5a5c0b1408ddb1bb52a885"
+    },
+    "tests/dead_counters.rs": {
+      "bytes": 5212,
+      "sha256": "0a21a3f1dd74ab79a71abcc4bc6680b371b66da4b5e7a7124e5ee60d4ef3be81"
+    },
+    "tests/duel_choreography.rs": {
+      "bytes": 8106,
+      "sha256": "dfe9a2f73414dcbf5bbbd072135223526c9c99e4addd30d7c055859c968714e8"
+    },
+    "tests/fixtures/dead-counters/provenance.json": {
+      "bytes": 2796,
+      "sha256": "58b55a4891b7e65b275c6d617f7fc8b20f76fbc505f16eebd6d7f558d4af7ed4"
+    },
+    "tests/fixtures/dead-counters/wilds-0-multiplier-1.rgb565": {
+      "bytes": 33920,
+      "sha256": "00780483274235c6fad6ff89d01828294611e073871b4b83603e3d1c6a1243bc"
+    },
+    "tests/fixtures/dead-counters/wilds-25-multiplier-65535.rgb565": {
+      "bytes": 33920,
+      "sha256": "1b1f3a3c8e6a88be92a37792ece31f92417fbb3d0af98adb4fbc2ad2e075997f"
+    },
+    "tests/fixtures/dead-counters/wilds-7-multiplier-21.rgb565": {
+      "bytes": 33920,
+      "sha256": "058816bccaa80f20cbcaf1c3d31a3016ed6b7d84c4912a28c2cf84cf3084b360"
+    },
+    "tests/fixtures/vs/body-crc.u32le": {
+      "bytes": 5200,
+      "sha256": "c37b8675edb94a2d8cdbe00fb86dd3d2573c939d0998ad24da6b73cb18f630a9"
+    },
+    "tests/fixtures/vs/body-lengths.u16le": {
+      "bytes": 2600,
+      "sha256": "9ab9b42978fa3d4111f56c4db77c2a88325caa88eec1cba132f9f8652319a5ba"
+    },
+    "tests/fixtures/vs/body-timeline.u16le": {
+      "bytes": 3280,
+      "sha256": "1100be0e98a65d353c1a6bca558f821b83f3c16c2102c3b38286d106aa3b217c"
+    },
+    "tests/fixtures/vs/compositor-crc.u32le": {
+      "bytes": 5560,
+      "sha256": "9b36fc5d17de4f6d20f2419609be6c69e14e594e98b4109a3b7bd1ad6a630bd6"
+    },
+    "tests/fixtures/vs/compositor-provenance.json": {
+      "bytes": 2609,
+      "sha256": "05f06514b48d4debafc9693571208b38ddf7b78bcda824e38bc8357348673baa"
+    },
+    "tests/fixtures/vs/generate.py": {
+      "bytes": 6232,
+      "sha256": "5e0b6f997fe3523f98d260040e235b8e3b52753d03bb6d7b62fd7d76e27df24c"
+    },
+    "tests/fixtures/vs/numeric-delta.bin": {
+      "bytes": 554574,
+      "sha256": "93c54d6bc1bc5a5d4edd1aad696d6b2c1fcd24ed1c1b2b46547ded6bac6f8183"
+    },
+    "tests/fixtures/vs/provenance.json": {
+      "bytes": 1785,
+      "sha256": "28ed0f1f287e252132c7c828527876ab5077b8817fcb96df236a3a796afcf6bf"
+    },
+    "tests/fixtures/vs/source.rs": {
+      "bytes": 1737,
+      "sha256": "e27c88a472849460e8a109e63ecddba939bfec39f2f34e60cec4584f57325e06"
+    },
+    "tests/fixtures/win_sequence/README.md": {
+      "bytes": 8574,
+      "sha256": "7b841459bec9255e147c765fc6d599734c5af88bcdc91b867c943f63d76e4661"
+    },
+    "tests/fixtures/win_sequence/provenance.json": {
+      "bytes": 1713,
+      "sha256": "c45bca41c6d76856f9a0e6cb679cc6ca30a86d40feeccf7b43f87eef5f0d19a4"
+    },
+    "tests/fixtures/win_sequence/replay_source.cjs": {
+      "bytes": 9073,
+      "sha256": "1e32a3638df00fe47bed0e2649380f66278ade4f713613f963cbb42ea2b04280"
+    },
+    "tests/fixtures/win_sequence/sequence-source-traces.json": {
+      "bytes": 6383,
+      "sha256": "f497d0acc0c0bfb986a15f8dcab30983c83692017d0117c988af3844f8536077"
+    },
+    "tests/fixtures/win_sequence/sequence-traces.bin": {
+      "bytes": 79,
+      "sha256": "92a359ea060f5fb773256cd1c052a3baf38425154ac7187bffa9c5a09889dcfa"
+    },
+    "tests/fixtures/win_sequence/source-evidence.json": {
+      "bytes": 95405,
+      "sha256": "cac676b7e06e70230fc9007f3380f2b4e632c222a75cd7a0dfd7226a71371418"
+    },
+    "tests/fixtures/win_sequence/text-configs.bin": {
+      "bytes": 701,
+      "sha256": "fd361a40dccdf5575b3b6cba5f6152565ff569badc12da939bccc2427e91ed07"
+    },
+    "tests/fixtures/win_sequence/text-source-configs.json": {
+      "bytes": 6306,
+      "sha256": "94e3dcf15b415a73739843a60c3b53b3f62bc48b003cd4993701f77f08f1a866"
+    },
+    "tests/fixtures/winfx/decoded-crc.u32le": {
+      "bytes": 104,
+      "sha256": "8ada7e809d8df8f958f7fdf3c654348f76bf42bb24373ed380ad3b3c2cdbe9b7"
+    },
+    "tests/fixtures/winfx/flash-clocks.bin": {
+      "bytes": 3092,
+      "sha256": "09c906beb4ae7d3825f63e1fc19cf01117aa1b2e993b4dda27f738b7eb32cf0a"
+    },
+    "tests/fixtures/winfx/line-render-crc.u32le": {
+      "bytes": 560,
+      "sha256": "dbd5fd37c0237c6dde5f45b4060eccf1373d8f06fb7d3faf3f9f4d7bf492143f"
+    },
+    "tests/fixtures/winfx/source-timer-provenance.json": {
+      "bytes": 1228,
+      "sha256": "6cd2421cb98239eb1d51a49d6de808c92e1a8d012def45d00c354440d0de6efb"
+    },
+    "tests/fixtures/winfx/source-timer.bin": {
+      "bytes": 6076,
+      "sha256": "2f7d112bfb2d73343011ea6a75b85fc092fa30930296cbe137f8ccb649d46bfe"
+    },
+    "tests/fixtures/winfx/sticky-audio-source.json": {
+      "bytes": 7757,
+      "sha256": "117f293922809c28d7a33217b8b87baacb0a5dd76fb16aa8a4fdb33109ba7d26"
+    },
+    "tests/fixtures/winfx/sticky-render-crc.u32le": {
+      "bytes": 5144,
+      "sha256": "454852d3e7434e1e467dfb5a17895402d8a5ea70ab76c4e1847d46ecead939f2"
+    },
+    "tests/fixtures/winfx/tile-clocks.bin": {
+      "bytes": 1540,
+      "sha256": "b592aa17ed4c2fef82c2fdafed3d43eacdf30e5ad3583cc4c00a27d3bbe89c53"
+    },
+    "tests/integrated_reel_motion.rs": {
+      "bytes": 5331,
+      "sha256": "2f695ae3203c878d15644bf460dce59c6a80d8992a48a68be72f9b421807efa3"
+    },
+    "tests/native_sprites.rs": {
+      "bytes": 4891,
+      "sha256": "0efb611c01cb7ac803a2d23922a1a5705e88f3aa2354c6f392899d51968125fb"
+    },
+    "tests/numeric_alignment.rs": {
+      "bytes": 5963,
+      "sha256": "5718b211bf35c04f7a0687bb0c4b196f9344d1c634cc45416a85d99076d8f303"
+    },
+    "tests/panel_stream.rs": {
+      "bytes": 5726,
+      "sha256": "6d7c5dae67875fcb18def74b71ca558cd4aa260d5f24586bd65c2634ecf0c0b0"
+    },
+    "tests/reference_reel_motion.rs": {
+      "bytes": 4767,
+      "sha256": "2792024f858e285ee25cd6a1535c3205bd4e4f53efd111d001be31b0ca786925"
+    },
+    "tests/render_copy_mask.rs": {
+      "bytes": 7920,
+      "sha256": "77751f044b326135da10fde53d77377a0c4c6c6f30be341e94e94dd3541b856f"
+    },
+    "tests/render_hud.rs": {
+      "bytes": 7685,
+      "sha256": "39ae8590afaab41b6f51b676ef219cd1637dce92de91944fd2bedb0ef6350baa"
+    },
+    "tests/render_motion.rs": {
+      "bytes": 19742,
+      "sha256": "d926a72a601d16888820d491a117943de62811c8d12c7d47bc290bc37bf38d35"
+    },
+    "tests/rules.rs": {
+      "bytes": 15768,
+      "sha256": "6c269a15be542c7c205d95b8c413958f7f23ef7b89ecc712f95549894a6c002d"
+    },
+    "tests/stake_migration.rs": {
+      "bytes": 11743,
+      "sha256": "e526f8608e1a8d6b3f3513b654871cdcc0535db1152bca317cf0e00fa3646820"
+    },
+    "tests/sticky_audio.rs": {
+      "bytes": 7960,
+      "sha256": "1690a3f59453a44066256883b14558ec44e6ad01a4b2b1d0e2ff15b606881221"
+    },
+    "tests/sticky_cache.rs": {
+      "bytes": 17304,
+      "sha256": "cc9b9e79d2b5732145c431ddaf467f707edbd3c282d77aa6db57241df86a1d7f"
+    },
+    "tests/sticky_presentation.rs": {
+      "bytes": 11221,
+      "sha256": "385598be7f4b247ee28fc9d16f5207776d20526ff4e900755043f2d6b12f15e7"
+    },
+    "tests/sticky_save.rs": {
+      "bytes": 5217,
+      "sha256": "950a84fd2b282bde4518245e95355a9e990b4cfdbc19c513f09f192c8b1ffd6f"
+    },
+    "tests/volume_controls.rs": {
+      "bytes": 3406,
+      "sha256": "8f5ae2e364681bcffd524a31e638b334163fe03a504c6e124d115c14e8bd6efd"
+    },
+    "tests/vs_assets.rs": {
+      "bytes": 22039,
+      "sha256": "00c2e5094484d35eaa0489202188608dc8ca0198bc554671447a53ee7a62a6e1"
+    },
+    "tests/vs_audio.rs": {
+      "bytes": 6279,
+      "sha256": "30c683f1d0f8146375a47d3b29062c62d5b8305d1af915296dc87876e1b99977"
+    },
+    "tests/vs_compositor.rs": {
+      "bytes": 13498,
+      "sha256": "35947d5f94d57f49fed1428462d40dfddc1951f5ca5c1798717b4e8bbb7ad498"
+    },
+    "tests/win_assets.rs": {
+      "bytes": 12325,
+      "sha256": "b61f1df7cef8aefc95353d9879d2720df45cff14d1c479cd1356f88c527af025"
+    },
+    "tests/win_firmware.rs": {
+      "bytes": 14314,
+      "sha256": "22df2b74754879e6be77baf5ae96afaab67ef5f84eddba88d05d16c33a4231f0"
+    },
+    "tests/win_presentation.rs": {
+      "bytes": 6551,
+      "sha256": "a73354832f87357f80ec3c975f94f074993d8ed1d53c94d55217f7ba1a18d86f"
+    },
+    "tests/win_sequence.rs": {
+      "bytes": 13718,
+      "sha256": "c84c08b113e18b12c002689ddf0b4e28c8c86a9531786af2bf18f7d4e04750aa"
+    },
+    "tools/append_extra_audio.py": {
+      "bytes": 2605,
+      "sha256": "de17cf844c52e50d93bb122a04b71600488322cbae52bd72f9c91e5547bbd3fd"
+    },
+    "tools/build.py": {
+      "bytes": 1039,
+      "sha256": "c46ff6f2ecd0b42188e5369acf677abd4a204212b4f46a4688304c62b5445ade"
+    },
+    "tools/capture.py": {
+      "bytes": 1601,
+      "sha256": "8e63ab469a552472f61bef6e0685470f8f8bc5dc2dad985bc35486193f6feae2"
+    },
+    "tools/generate_dead_counter_goldens.py": {
+      "bytes": 4434,
+      "sha256": "ed1fe70b64e3ac74bc19a2d99672afa3ab6ee376e7f5d8cf6a998174bc304e63"
+    },
+    "tools/pack_assets.py": {
+      "bytes": 8535,
+      "sha256": "3a7d5f9afd8b134cc8c64d008ba4689c8613048def440b83940b3839febb2189"
+    },
+    "tools/preview.rs": {
+      "bytes": 4662,
+      "sha256": "4734978db3f7ad8950084c5cd738987e880ff83468dca418750320cb62189938"
+    },
+    "tools/project_symbols.py": {
+      "bytes": 8045,
+      "sha256": "a22091c6bf20df07011db70e2a8a2b103a47bb853ebade06cb5c21741a8d6299"
+    }
+  }
+}

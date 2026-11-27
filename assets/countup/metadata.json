@@ -1,0 +1,712 @@
+{
+  "source_base": "https://static-live.hacksawgaming.com/1067/1.75.1/",
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "source_files": {
+    "digits.atlas": {
+      "sha256": "d58d0a773c1bd23aa602292e7a392df88ee45179918fe1f2b23ba92c9f54fe8a",
+      "bytes": 1406
+    },
+    "digits.ktx2": {
+      "sha256": "0ef56d146d1ea6863535a77b6887010dd4de8a14bf083912c29a3eb7916d3fe6",
+      "bytes": 370435
+    },
+    "digits_winline.atlas": {
+      "sha256": "ed86ee89698352aed2332daf3cd2d367ebdbc1d6bab0f2d4f50c2a2fd947e5cd",
+      "bytes": 1361
+    },
+    "digits_winline.ktx2": {
+      "sha256": "25fc0ee2e469992072281b49e69bf1b23e635f87eea9dd15a665020e1d4d44a7",
+      "bytes": 64076
+    }
+  },
+  "format": "WCOUNT01 losslessRGBA8 rowRLE; retains colored alpha0 pixels; atlas-trim coordinates in original fullcanvas",
+  "payload_bytes": 2844714,
+  "payload_sha256": "debecb6f7846a7042fe1a6de7a1818cad9c691d1a277d169d12651831a2d6700",
+  "glyphs": [
+    {
+      "font": 0,
+      "name": "0",
+      "char": "0",
+      "xy": [
+        418,
+        1
+      ],
+      "trim": [
+        201,
+        341
+      ],
+      "canvas": [
+        233,
+        417
+      ],
+      "offset": [
+        11,
+        16,
+        212,
+        357
+      ],
+      "rgba_crc32": 2307302994,
+      "index": 64,
+      "data_end": 234060
+    },
+    {
+      "font": 0,
+      "name": "1",
+      "char": "1",
+      "xy": [
+        621,
+        342
+      ],
+      "trim": [
+        156,
+        341
+      ],
+      "canvas": [
+        233,
+        417
+      ],
+      "offset": [
+        34,
+        19,
+        190,
+        360
+      ],
+      "rgba_crc32": 2842470468,
+      "index": 234060,
+      "data_end": 393848
+    },
+    {
+      "font": 0,
+      "name": "2",
+      "char": "2",
+      "xy": [
+        1,
+        1
+      ],
+      "trim": [
+        199,
+        344
+      ],
+      "canvas": [
+        233,
+        417
+      ],
+      "offset": [
+        12,
+        18,
+        211,
+        362
+      ],
+      "rgba_crc32": 451617717,
+      "index": 393848,
+      "data_end": 619503
+    },
+    {
+      "font": 0,
+      "name": "3",
+      "char": "3",
+      "xy": [
+        823,
+        340
+      ],
+      "trim": [
+        190,
+        341
+      ],
+      "canvas": [
+        233,
+        417
+      ],
+      "offset": [
+        17,
+        17,
+        207,
+        358
+      ],
+      "rgba_crc32": 19919113,
+      "index": 619503,
+      "data_end": 849891
+    },
+    {
+      "font": 0,
+      "name": "4",
+      "char": "4",
+      "xy": [
+        1,
+        347
+      ],
+      "trim": [
+        215,
+        342
+      ],
+      "canvas": [
+        233,
+        417
+      ],
+      "offset": [
+        4,
+        16,
+        219,
+        358
+      ],
+      "rgba_crc32": 3300139038,
+      "index": 849891,
+      "data_end": 1065285
+    },
+    {
+      "font": 0,
+      "name": "5",
+      "char": "5",
+      "xy": [
+        429,
+        683
+      ],
+      "trim": [
+        183,
+        339
+      ],
+      "canvas": [
+        233,
+        417
+      ],
+      "offset": [
+        21,
+        20,
+        204,
+        359
+      ],
+      "rgba_crc32": 3039819707,
+      "index": 1065285,
+      "data_end": 1283753
+    },
+    {
+      "font": 0,
+      "name": "6",
+      "char": "6",
+      "xy": [
+        621,
+        1
+      ],
+      "trim": [
+        200,
+        339
+      ],
+      "canvas": [
+        233,
+        417
+      ],
+      "offset": [
+        12,
+        19,
+        212,
+        358
+      ],
+      "rgba_crc32": 4100686422,
+      "index": 1283753,
+      "data_end": 1512316
+    },
+    {
+      "font": 0,
+      "name": "7",
+      "char": "7",
+      "xy": [
+        202,
+        1
+      ],
+      "trim": [
+        214,
+        342
+      ],
+      "canvas": [
+        233,
+        417
+      ],
+      "offset": [
+        5,
+        16,
+        219,
+        358
+      ],
+      "rgba_crc32": 601244715,
+      "index": 1512316,
+      "data_end": 1704103
+    },
+    {
+      "font": 0,
+      "name": "8",
+      "char": "8",
+      "xy": [
+        218,
+        345
+      ],
+      "trim": [
+        209,
+        341
+      ],
+      "canvas": [
+        233,
+        417
+      ],
+      "offset": [
+        8,
+        17,
+        217,
+        358
+      ],
+      "rgba_crc32": 125517218,
+      "index": 1704103,
+      "data_end": 1935667
+    },
+    {
+      "font": 0,
+      "name": "9",
+      "char": "9",
+      "xy": [
+        823,
+        1
+      ],
+      "trim": [
+        200,
+        337
+      ],
+      "canvas": [
+        233,
+        417
+      ],
+      "offset": [
+        12,
+        21,
+        212,
+        358
+      ],
+      "rgba_crc32": 1911404069,
+      "index": 1935667,
+      "data_end": 2164151
+    },
+    {
+      "font": 0,
+      "name": "10",
+      "char": ",",
+      "xy": [
+        206,
+        691
+      ],
+      "trim": [
+        105,
+        144
+      ],
+      "canvas": [
+        131,
+        417
+      ],
+      "offset": [
+        9,
+        252,
+        114,
+        396
+      ],
+      "rgba_crc32": 2795853434,
+      "index": 2164151,
+      "data_end": 2211041
+    },
+    {
+      "font": 0,
+      "name": "11",
+      "char": ".",
+      "xy": [
+        206,
+        837
+      ],
+      "trim": [
+        94,
+        108
+      ],
+      "canvas": [
+        131,
+        417
+      ],
+      "offset": [
+        14,
+        250,
+        108,
+        358
+      ],
+      "rgba_crc32": 630749013,
+      "index": 2211041,
+      "data_end": 2246641
+    },
+    {
+      "font": 0,
+      "name": "x",
+      "char": "x",
+      "xy": [
+        1,
+        691
+      ],
+      "trim": [
+        203,
+        258
+      ],
+      "canvas": [
+        233,
+        417
+      ],
+      "offset": [
+        14,
+        58,
+        217,
+        316
+      ],
+      "rgba_crc32": 3584927460,
+      "index": 2246641,
+      "data_end": 2413674
+    },
+    {
+      "font": 1,
+      "name": "0",
+      "char": "0",
+      "xy": [
+        89,
+        1
+      ],
+      "trim": [
+        81,
+        145
+      ],
+      "canvas": [
+        94,
+        157
+      ],
+      "offset": [
+        7,
+        6,
+        88,
+        151
+      ],
+      "rgba_crc32": 1470284430,
+      "index": 2413674,
+      "data_end": 2453355
+    },
+    {
+      "font": 1,
+      "name": "1",
+      "char": "1",
+      "xy": [
+        175,
+        148
+      ],
+      "trim": [
+        65,
+        145
+      ],
+      "canvas": [
+        68,
+        157
+      ],
+      "offset": [
+        1,
+        7,
+        66,
+        152
+      ],
+      "rgba_crc32": 953089109,
+      "index": 2453355,
+      "data_end": 2483286
+    },
+    {
+      "font": 1,
+      "name": "2",
+      "char": "2",
+      "xy": [
+        1,
+        297
+      ],
+      "trim": [
+        80,
+        146
+      ],
+      "canvas": [
+        94,
+        157
+      ],
+      "offset": [
+        7,
+        6,
+        87,
+        152
+      ],
+      "rgba_crc32": 1826162654,
+      "index": 2483286,
+      "data_end": 2523690
+    },
+    {
+      "font": 1,
+      "name": "3",
+      "char": "3",
+      "xy": [
+        83,
+        297
+      ],
+      "trim": [
+        77,
+        146
+      ],
+      "canvas": [
+        94,
+        157
+      ],
+      "offset": [
+        9,
+        6,
+        86,
+        152
+      ],
+      "rgba_crc32": 1244424149,
+      "index": 2523690,
+      "data_end": 2563744
+    },
+    {
+      "font": 1,
+      "name": "4",
+      "char": "4",
+      "xy": [
+        1,
+        1
+      ],
+      "trim": [
+        86,
+        146
+      ],
+      "canvas": [
+        94,
+        157
+      ],
+      "offset": [
+        4,
+        6,
+        90,
+        152
+      ],
+      "rgba_crc32": 1183642730,
+      "index": 2563744,
+      "data_end": 2601818
+    },
+    {
+      "font": 1,
+      "name": "5",
+      "char": "5",
+      "xy": [
+        162,
+        296
+      ],
+      "trim": [
+        75,
+        145
+      ],
+      "canvas": [
+        94,
+        157
+      ],
+      "offset": [
+        10,
+        7,
+        85,
+        152
+      ],
+      "rgba_crc32": 2554790074,
+      "index": 2601818,
+      "data_end": 2640653
+    },
+    {
+      "font": 1,
+      "name": "6",
+      "char": "6",
+      "xy": [
+        172,
+        1
+      ],
+      "trim": [
+        80,
+        145
+      ],
+      "canvas": [
+        94,
+        157
+      ],
+      "offset": [
+        7,
+        7,
+        87,
+        152
+      ],
+      "rgba_crc32": 3942896681,
+      "index": 2640653,
+      "data_end": 2679684
+    },
+    {
+      "font": 1,
+      "name": "7",
+      "char": "7",
+      "xy": [
+        87,
+        149
+      ],
+      "trim": [
+        86,
+        145
+      ],
+      "canvas": [
+        94,
+        157
+      ],
+      "offset": [
+        4,
+        6,
+        90,
+        151
+      ],
+      "rgba_crc32": 3631057689,
+      "index": 2679684,
+      "data_end": 2714571
+    },
+    {
+      "font": 1,
+      "name": "8",
+      "char": "8",
+      "xy": [
+        1,
+        149
+      ],
+      "trim": [
+        84,
+        146
+      ],
+      "canvas": [
+        94,
+        157
+      ],
+      "offset": [
+        5,
+        6,
+        89,
+        152
+      ],
+      "rgba_crc32": 2547206487,
+      "index": 2714571,
+      "data_end": 2754269
+    },
+    {
+      "font": 1,
+      "name": "9",
+      "char": "9",
+      "xy": [
+        239,
+        295
+      ],
+      "trim": [
+        81,
+        144
+      ],
+      "canvas": [
+        94,
+        157
+      ],
+      "offset": [
+        7,
+        8,
+        88,
+        152
+      ],
+      "rgba_crc32": 1602469,
+      "index": 2754269,
+      "data_end": 2793453
+    },
+    {
+      "font": 1,
+      "name": "10",
+      "char": ",",
+      "xy": [
+        254,
+        1
+      ],
+      "trim": [
+        46,
+        71
+      ],
+      "canvas": [
+        51,
+        157
+      ],
+      "offset": [
+        2,
+        86,
+        48,
+        157
+      ],
+      "rgba_crc32": 1485665072,
+      "index": 2793453,
+      "data_end": 2803858
+    },
+    {
+      "font": 1,
+      "name": "11",
+      "char": ".",
+      "xy": [
+        1,
+        445
+      ],
+      "trim": [
+        42,
+        60
+      ],
+      "canvas": [
+        45,
+        157
+      ],
+      "offset": [
+        1,
+        92,
+        43,
+        152
+      ],
+      "rgba_crc32": 1129731534,
+      "index": 2803858,
+      "data_end": 2812408
+    },
+    {
+      "font": 1,
+      "name": "x",
+      "char": "x",
+      "xy": [
+        242,
+        148
+      ],
+      "trim": [
+        82,
+        116
+      ],
+      "canvas": [
+        94,
+        157
+      ],
+      "offset": [
+        6,
+        21,
+        88,
+        137
+      ],
+      "rgba_crc32": 2401542922,
+      "index": 2812408,
+      "data_end": 2844714
+    }
+  ],
+  "layout": {
+    "reference_size": 512,
+    "character_scale": 0.7,
+    "world_spacing": [
+      -0.08,
+      -0.02
+    ],
+    "kerning": "No pair-specific kerning in source TileCharacters; explicit charSpacing after each glyph."
+  }
+}

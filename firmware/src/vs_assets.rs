@@ -15,6 +15,19 @@ pub const METADATA_OFFSET: u32 = BASE + 0xc89000;
 pub const METADATA_BYTES: usize = 72_932;
 pub const GLYPHS_OFFSET: u32 = BASE + 0xc9b000;
 pub const GLYPHS_BYTES: usize = 196_916;
+// Main supplies a64-aligned arena. Include EVERY preceding region, including
+// the uncovered-background rows inside FINAL_CACHE_BYTES, rather than assuming
+// the expanded RGBA cache begins at a naturally aligned address.
+pub const GLYPH_CACHE_PADDING: usize = (4
+    - (METADATA_BYTES
+        + GLYPHS_BYTES
+        + body_player::DICTIONARY_BYTES
+        + body_player::MAX_COMPRESSED_BYTES
+        + body_player::MAX_RLE_BYTES
+        + vs_renderer::FINAL_CACHE_BYTES
+        + vs_renderer::COMPOSITE_BYTES)
+        % 4)
+    % 4;
 pub const MEMORY_BYTES: usize = METADATA_BYTES
     + GLYPHS_BYTES
     + body_player::DICTIONARY_BYTES
@@ -22,7 +35,8 @@ pub const MEMORY_BYTES: usize = METADATA_BYTES
     + body_player::MAX_RLE_BYTES
     + vs_renderer::GLYPH_CACHE_BYTES
     + vs_renderer::FINAL_CACHE_BYTES
-    + vs_renderer::COMPOSITE_BYTES;
+    + vs_renderer::COMPOSITE_BYTES
+    + GLYPH_CACHE_PADDING;
 pub struct FlashReader<'a, 'f> {
     pub flash: &'a RefCell<FlashStorage<'f>>,
     pub base: u32,
@@ -108,6 +122,7 @@ pub fn open<'a, 'f>(
     let (dictionary, rest) = rest.split_at_mut(body_player::DICTIONARY_BYTES);
     let (compressed, rest) = rest.split_at_mut(body_player::MAX_COMPRESSED_BYTES);
     let (decoded, rest) = rest.split_at_mut(body_player::MAX_RLE_BYTES);
+    let (_, rest) = rest.split_at_mut(GLYPH_CACHE_PADDING);
     let (glyph_cache, _) = rest.split_at_mut(vs_renderer::GLYPH_CACHE_BYTES);
     FlashReader {
         flash,

@@ -4,6 +4,24 @@ use crate::{
     game::{self, Mode, Phase},
 };
 use core::fmt::Write;
+
+/// Source presentation state is advanced once by the engine, never by drawing
+/// either exchange buffer. This interface preserves the source layer order:
+/// textured paylines below tiles, then active tiles/stickies above static art.
+pub trait ReelEffects {
+    /// Cells whose current original effect replaces their ordinary static art.
+    fn replaced_symbols(&self) -> u32 {
+        0
+    }
+    /// A connected source coordinator owns win selection and visual lifetimes.
+    fn handles_wins(&self) -> bool {
+        false
+    }
+    fn before_symbols(&mut self, _pixels: &mut [u16; PIXELS], _game: &game::Game) {}
+    fn after_symbols(&mut self, _pixels: &mut [u16; PIXELS], _game: &game::Game) {}
+}
+pub struct NoReelEffects;
+impl ReelEffects for NoReelEffects {}
 pub const W: usize = 466;
 pub const PIXELS: usize = W * W;
 // Same integer center/radius and inclusive edge as the original pixel test.
@@ -579,6 +597,9 @@ impl Canvas<'_> {
         }
     }
     pub fn draw(&mut self, app: &App, now: u32) {
+        self.draw_with_effects(app, now, &mut NoReelEffects);
+    }
+    pub fn draw_with_effects(&mut self, app: &App, now: u32, effects: &mut dyn ReelEffects) {
         let g = &app.game;
         let bg = match g.mode {
             Mode::Train => 1,
@@ -593,17 +614,20 @@ impl Canvas<'_> {
             self.overlay(app, now);
             return;
         }
-        self.draw_game(app, now);
+        self.draw_game_with_effects(app, now, effects);
     }
     /// Redraw only dynamic game areas. The base-game top cap remains untouched;
     /// phase transitions therefore need no background/logo upload.
     pub fn draw_game(&mut self, app: &App, now: u32) {
+        self.draw_game_with_effects(app, now, &mut NoReelEffects);
+    }
+    pub fn draw_game_with_effects(&mut self, app: &App, now: u32, effects: &mut dyn ReelEffects) {
         if app.screen != Screen::Game {
             return;
         }
         let g = &app.game;
         self.draw_dead_counters(g);
-        self.draw_reels(app, now);
+        self.draw_reels_layers_with_effects(app, now, 0, None, effects);
         self.draw_hud(app);
         if matches!(g.phase, Phase::Intro | Phase::Summary) {
             self.game_panel(178, 126);
@@ -756,6 +780,16 @@ impl Canvas<'_> {
         occluded: u32,
         uncovered: Option<&crate::underlay::Rows<'_>>,
     ) {
+        self.draw_reels_layers_with_effects(app, now, occluded, uncovered, &mut NoReelEffects);
+    }
+    pub fn draw_reels_layers_with_effects(
+        &mut self,
+        app: &App,
+        now: u32,
+        occluded: u32,
+        uncovered: Option<&crate::underlay::Rows<'_>>,
+        effects: &mut dyn ReelEffects,
+    ) {
         let g = &app.game;
         let background = match g.mode {
             Mode::Base => 0,
@@ -791,6 +825,9 @@ impl Canvas<'_> {
                 REEL_HEIGHT,
             );
         }
+        effects.before_symbols(self.pixels, g);
+        let replaced = effects.replaced_symbols();
+        let external_wins = effects.handles_wins();
         let travel = core::array::from_fn::<_, 5, _>(|column| {
             g.reel_travel(now.wrapping_sub(g.since), column)
         });
@@ -806,12 +843,15 @@ impl Canvas<'_> {
                     // clipping seams through the moving reel.
                 } else {
                     let symbol = g.grid[r][c];
-                    let won = g.phase == Phase::Award
+                    let won = !external_wins
+                        && !sticky
+                        && g.phase == Phase::Award
                         && g.result.mask & mask != 0
                         && g.duels.mask() & (1 << c) == 0;
                     // Draw win effects after every cell background. Their
                     // authored canvas extends past the individual cell.
                     if occluded & mask == 0
+                        && replaced & mask == 0
                         && (!won || crate::animation::frame_count(symbol).is_none())
                     {
                         self.image_clipped(
@@ -827,10 +867,9 @@ impl Canvas<'_> {
                         );
                     }
                 }
-                if sticky {
-                    self.border(x + 1, y + 1, REEL_PITCH_X - 2, REEL_PITCH_Y - 2, GOLD)
-                }
-                if g.phase == Phase::Award
+                if !external_wins
+                    && !sticky
+                    && g.phase == Phase::Award
                     && g.result.mask & mask != 0
                     && g.duels.mask() & (1 << c) == 0
                     && now / 250 % 2 == 0
@@ -840,10 +879,14 @@ impl Canvas<'_> {
             }
         }
         self.draw_rolling_reels(g, &travel);
-        if g.phase == Phase::Award {
+        if !external_wins && g.phase == Phase::Award {
             for r in 0..5 {
                 for c in 0..5 {
-                    if g.result.mask & (1 << (r * 5 + c)) != 0 && g.duels.mask() & (1 << c) == 0 {
+                    if g.result.mask & (1 << (r * 5 + c)) != 0
+                        && g.duels.mask() & (1 << c) == 0
+                        && !(g.mode == Mode::Train && g.sticky & (1 << (r * 5 + c)) != 0)
+                        && replaced & (1 << (r * 5 + c)) == 0
+                    {
                         crate::animation::draw_frame_clipped(
                             self.pixels,
                             g.grid[r][c],
@@ -856,7 +899,7 @@ impl Canvas<'_> {
                 }
             }
         }
-        if g.phase == Phase::Award && g.result.count > 0 {
+        if !external_wins && g.phase == Phase::Award && g.result.count > 0 {
             let l = &g.result.lines[(now.wrapping_sub(g.since) / 500) as usize % g.result.count];
             let line = game::LINES[l.line as usize];
             for c in 1..l.len as usize {
@@ -869,6 +912,8 @@ impl Canvas<'_> {
                 )
             }
         }
+
+        effects.after_symbols(self.pixels, g);
 
         if g.max_win && g.phase == Phase::Award && g.mode == Mode::Base {
             self.game_panel(200, 82);

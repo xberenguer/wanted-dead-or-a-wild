@@ -8,6 +8,9 @@ use wanted_round::{
     render::{PIXELS, W},
     win_assets as fx,
 };
+#[allow(dead_code)]
+#[path = "../firmware/src/reel_effects.rs"]
+mod reel_effects;
 #[allow(dead_code, unused_imports)]
 #[path = "../firmware/src/vs_assets.rs"]
 mod vs_assets;
@@ -160,7 +163,7 @@ fn short_and_misaligned_arenas_are_rejected_before_reading_flash() {
         Err(win_assets::OpenError::ArenaAlignment)
     ));
     assert!(flash.borrow().reads.is_empty());
-    assert_eq!(win_assets::MEMORY_BYTES, 41798);
+    assert_eq!(win_assets::MEMORY_BYTES, 59740);
     let effects = win_assets::try_open(&flash, arena.data()).unwrap_or_else(|e| panic!("{e:?}"));
     assert_eq!(effects.line_row_slots(), 2);
 }
@@ -269,4 +272,147 @@ fn damaged_payload_and_bad_draw_arguments_are_observable_failures() {
         &mut pixels
     ));
     assert_eq!(effects.errors, 3);
+}
+
+const BASE_DATA: &[u8] = include_bytes!("../assets/wanted-assets.bin");
+fn sticky_app() -> wanted_round::app::App {
+    use wanted_round::game::{Mode, Phase, WILD};
+    let mut app = wanted_round::app::App::new(377);
+    app.game.mode = Mode::Train;
+    app.game.phase = Phase::Ready;
+    app.game.grid = [[6; 5]; 5];
+    app.game.sticky = 0b1100011;
+    for _ in 0..11 {
+        app.advance_effects(0.032).unwrap();
+    }
+    app.game.sticky |= (3 << 12) | (1 << 24);
+    for _ in 0..14 {
+        app.advance_effects(0.037).unwrap();
+    }
+    for r in 0..5 {
+        for c in 0..5 {
+            if app.game.sticky & (1 << (r * 5 + c)) != 0 {
+                app.game.grid[r][c] = WILD;
+            }
+        }
+    }
+    app
+}
+#[test]
+fn full_reel_composition_replaces_static_wilds_keeps_overlap_order_and_does_not_double_tick() {
+    use wanted_round::render::{self, Canvas};
+    let flash = FlashStorage::original();
+    let mut arena = Arena::new();
+    let mut assets = win_assets::try_open(&flash, arena.data()).unwrap();
+    let app = sticky_app();
+    let clocks = app.sticky_clocks.compact_snapshot();
+    let mut first = frame();
+    let mut second = frame();
+    let mut expected = frame();
+    for pixels in [&mut first, &mut second] {
+        let mut view = reel_effects::Frame::new(Some(&mut assets), &app, BASE_DATA, None);
+        Canvas {
+            pixels,
+            data: BASE_DATA,
+            sprites: None,
+        }
+        .draw_reels_layers_with_effects(&app, 700, 0, None, &mut view);
+    }
+    assert_eq!(
+        first, second,
+        "exchange buffers must sample the same engine state"
+    );
+    assert_eq!(app.sticky_clocks.compact_snapshot(), clocks);
+    // Independent composition order: background, unreplaced original icons,
+    // then the frozen-source player in row-major order. No adapter/hook calls.
+    Canvas {
+        pixels: &mut expected,
+        data: BASE_DATA,
+        sprites: None,
+    }
+    .image_clipped(1, 0, 0, W, W, 80, 103, 305, 275);
+    for r in 0..5 {
+        for c in 0..5 {
+            if app.sticky_clocks.frame(r, c).is_none() {
+                Canvas {
+                    pixels: &mut expected,
+                    data: BASE_DATA,
+                    sprites: None,
+                }
+                .image_clipped(
+                    5 + app.game.grid[r][c] as usize,
+                    80 + c as i32 * 61 + render::STATIC_DX,
+                    103 + r as i32 * 55 + render::STATIC_DY,
+                    64,
+                    64,
+                    80,
+                    103,
+                    305,
+                    275,
+                );
+            }
+        }
+    }
+    let mut dictionary = vec![0; fx::STICKY_DICTIONARY_BYTES];
+    let mut packed = vec![0; fx::COMPRESSED_BYTES];
+    let mut decoded = vec![0; fx::STICKY_DECODED_BYTES];
+    let mut player = fx::Player::open(fx::SliceReader(STICKY), &mut dictionary).unwrap();
+    for cell in app.sticky_clocks.draws() {
+        player
+            .decode(cell.frame as usize, &mut packed, &mut decoded)
+            .unwrap()
+            .draw(
+                &mut expected[..],
+                W,
+                W,
+                fx::sticky_origin(cell.column, cell.row).unwrap(),
+                fx::GRID,
+                255,
+            );
+    }
+    assert_eq!(first, expected);
+    assert_eq!(assets.errors, 0);
+}
+#[test]
+fn missing_and_corrupt_optional_effects_preserve_the_static_wild_in_the_complete_grid() {
+    use wanted_round::render::Canvas;
+    let mut app = sticky_app();
+    app.game.sticky = 1;
+    app.sticky_clocks
+        .sync(1, wanted_round::game::Mode::Train)
+        .unwrap();
+    let mut expected = frame();
+    Canvas {
+        pixels: &mut expected,
+        data: BASE_DATA,
+        sprites: None,
+    }
+    .draw_reels(&app, 700);
+    let mut missing = frame();
+    let mut view = reel_effects::Frame::new(None, &app, BASE_DATA, None);
+    Canvas {
+        pixels: &mut missing,
+        data: BASE_DATA,
+        sprites: None,
+    }
+    .draw_reels_layers_with_effects(&app, 700, 0, None, &mut view);
+    assert_eq!(missing, expected);
+    let flash = FlashStorage::original();
+    let mut arena = Arena::new();
+    let mut assets = win_assets::try_open(&flash, arena.data()).unwrap();
+    let index = app.sticky_clocks.frame(0, 0).unwrap() as usize;
+    let at = 64 + index * 12;
+    let start = u32::from_le_bytes(STICKY[at..at + 4].try_into().unwrap()) as usize;
+    let len = u32::from_le_bytes(STICKY[at + 4..at + 8].try_into().unwrap()) as usize;
+    flash.borrow_mut().sticky[start..start + len].fill(0);
+    let mut corrupt = frame();
+    let mut view = reel_effects::Frame::new(Some(&mut assets), &app, BASE_DATA, None);
+    Canvas {
+        pixels: &mut corrupt,
+        data: BASE_DATA,
+        sprites: None,
+    }
+    .draw_reels_layers_with_effects(&app, 700, 0, None, &mut view);
+    assert_eq!(corrupt, expected);
+    assert_eq!(assets.errors, 1);
 }

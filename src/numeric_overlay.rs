@@ -659,19 +659,41 @@ fn expand_rgba_in_place(texture: &mut [u8], raw_bytes: usize) {
 }
 
 #[inline(always)]
-fn rgba(texture: &[u8], width: u16, height: u16, x: i32, y: i32) -> [u32; 4] {
+fn rgba(texture: impl Texels, width: u16, height: u16, x: i32, y: i32) -> [u32; 4] {
     let x = x.clamp(0, i32::from(width) - 1) as usize;
     let y = y.clamp(0, i32::from(height) - 1) as usize;
-    let at = (y * usize::from(width) + x) * 4;
-    let c = &texture[at..at + 4];
-    [
-        u32::from(c[0]),
-        u32::from(c[1]),
-        u32::from(c[2]),
-        u32::from(c[3]),
-    ]
+    texture.pixel(y * usize::from(width) + x)
 }
-fn sample(texture: &[u8], w: u16, h: u16, u: f32, v: f32) -> [u32; 4] {
+trait Texels: Copy {
+    fn pixel(self, index: usize) -> [u32; 4];
+}
+#[derive(Clone, Copy)]
+struct ByteTexels<'a>(&'a [u8]);
+impl Texels for ByteTexels<'_> {
+    #[inline(always)]
+    fn pixel(self, index: usize) -> [u32; 4] {
+        let at = index * 4;
+        let c = &self.0[at..at + 4];
+        [
+            u32::from(c[0]),
+            u32::from(c[1]),
+            u32::from(c[2]),
+            u32::from(c[3]),
+        ]
+    }
+}
+#[cfg(target_endian = "little")]
+#[derive(Clone, Copy)]
+struct AlignedTexels<'a>(&'a [u32]);
+#[cfg(target_endian = "little")]
+impl Texels for AlignedTexels<'_> {
+    #[inline(always)]
+    fn pixel(self, index: usize) -> [u32; 4] {
+        let c = self.0[index];
+        [c & 255, (c >> 8) & 255, (c >> 16) & 255, c >> 24]
+    }
+}
+fn sample(texture: impl Texels, w: u16, h: u16, u: f32, v: f32) -> [u32; 4] {
     let tx = u * f32::from(w) - 0.5;
     let ty = v * f32::from(h) - 0.5;
     let x = floor_i32(tx);
@@ -767,6 +789,58 @@ fn paint(
     clip: Rect,
     q: Quad,
     texture: &[u8],
+    w: u16,
+    h: u16,
+    color: [u8; 4],
+    opacity: u8,
+    blend: u8,
+    accept: &mut impl FnMut(usize, usize) -> bool,
+) -> usize {
+    #[cfg(target_endian = "little")]
+    {
+        // SAFETY: all u32 patterns are valid. The aligned immutable view is
+        // bounded by texture and shares its lifetime. Require the complete
+        // image to be aligned once, outside every raster/sample/texel loop.
+        let (prefix, words, suffix) = unsafe { texture.align_to::<u32>() };
+        if prefix.is_empty() && suffix.is_empty() {
+            return paint_texels(
+                dst,
+                stride,
+                height,
+                clip,
+                q,
+                AlignedTexels(words),
+                w,
+                h,
+                color,
+                opacity,
+                blend,
+                accept,
+            );
+        }
+    }
+    paint_texels(
+        dst,
+        stride,
+        height,
+        clip,
+        q,
+        ByteTexels(texture),
+        w,
+        h,
+        color,
+        opacity,
+        blend,
+        accept,
+    )
+}
+fn paint_texels(
+    dst: &mut [u16],
+    stride: usize,
+    height: usize,
+    clip: Rect,
+    q: Quad,
+    texture: impl Texels,
     w: u16,
     h: u16,
     color: [u8; 4],

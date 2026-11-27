@@ -1,0 +1,22 @@
+{
+  "app_sha256": "974f478b8623bdb0e14630b18531926a3693bf19544b37cac88625cdf74ce6c3",
+  "production_SIMD_enabled": false,
+  "initial": "WANTED ms=2263 frames=2 mode=Base phase=Ready credits=19918380 bet=200 win=120000 remaining=0 wilds=0 mult=1 audio_samples=4096 underruns=0 codec=true volume=1 sound=true music=true screen=Game selected=0 auto=0 render_us=44832 push_us=20927 motion_frames=0 motion_avg_us=0 motion_worst_us=0 panel_frames=2 panel_motion_count=0 panel_motion_avg_us=0 panel_motion_worst_us=0 vs_count=0 vs_completed=0 vs_source_us=0 vs_rate=1 vs_frames=2 vs_errors=0 store_writes=0 vs_panel_count=0 vs_panel_avg_us=0 vs_panel_worst_us=0 turbo=false vs_body_us=0 vs_numeric_us=0 vs_select_us=0 vs_numeric_pixels=0 fx_errors=0 fx_decodes=0 fx_draws=0 fx_rows=0 fx_mask=0 fx_frame=65535 fx_clock_errors=0 effect_dt_us=60121 qa_sticky_hold=false pipeline=dual-core Rust\n",
+  "quick": {
+    "spans": 3456,
+    "vector_blocks": 49536,
+    "checked_pixels": 422592,
+    "contexts": 128,
+    "wall_seconds": 1.513,
+    "after": "WANTED ms=3771 frames=2 mode=Base phase=Ready credits=19918380 bet=200 win=120000 remaining=0 wilds=0 mult=1 audio_samples=37376 underruns=0 codec=true volume=1 sound=true music=true screen=Game selected=0 auto=0 render_us=44832 push_us=20927 motion_frames=0 motion_avg_us=0 motion_worst_us=0 panel_frames=2 panel_motion_count=0 panel_motion_avg_us=0 panel_motion_worst_us=0 vs_count=0 vs_completed=0 vs_source_us=0 vs_rate=1 vs_frames=2 vs_errors=0 store_writes=0 vs_panel_count=0 vs_panel_avg_us=0 vs_panel_worst_us=0 turbo=false vs_body_us=0 vs_numeric_us=0 vs_select_us=0 vs_numeric_pixels=0 fx_errors=0 fx_decodes=0 fx_draws=0 fx_rows=0 fx_mask=0 fx_frame=65535 fx_clock_errors=0 effect_dt_us=27106 qa_sticky_hold=false pipeline=dual-core Rust\n"
+  },
+  "full": {
+    "spans": 3456,
+    "vector_blocks": 2097536,
+    "checked_pixels": 16806592,
+    "contexts": 128,
+    "wall_seconds": 49.83,
+    "after": "WANTED ms=53591 frames=2 mode=Base phase=Ready credits=19918380 bet=200 win=120000 remaining=0 wilds=0 mult=1 audio_samples=1135872 underruns=0 codec=true volume=1 sound=true music=true screen=Game selected=0 auto=0 render_us=44832 push_us=20927 motion_frames=0 motion_avg_us=0 motion_worst_us=0 panel_frames=2 panel_motion_count=0 panel_motion_avg_us=0 panel_motion_worst_us=0 vs_count=0 vs_completed=0 vs_source_us=0 vs_rate=1 vs_frames=2 vs_errors=0 store_writes=0 vs_panel_count=0 vs_panel_avg_us=0 vs_panel_worst_us=0 turbo=false vs_body_us=0 vs_numeric_us=0 vs_select_us=0 vs_numeric_pixels=0 fx_errors=0 fx_decodes=0 fx_draws=0 fx_rows=0 fx_mask=0 fx_frame=65535 fx_clock_errors=0 effect_dt_us=25294 qa_sticky_hold=false pipeline=dual-core Rust\n"
+  },
+  "passed": true
+}

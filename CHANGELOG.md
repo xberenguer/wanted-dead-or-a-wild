@@ -2,10 +2,18 @@
 
 Completed versions record verified work. An explicitly marked in-progress entry may describe implemented source changes while identifying outstanding validation. Planned versions are in [ROADMAP.md](ROADMAP.md).
 
-## v0.2.5 — in progress; not installed
+## v0.2.5 — development, incomplete
 
-- Preparing original green payline and sticky-wild asset players, source animation/tween/future primitives, and checked upper-flash integration. Complete game orchestration, device measurements and optical comparison remain pending.
-- Adding the $8.00/$25.00 stakes visible in reference screenshots with amount-based save migration, and retaining the complete round WIN after bonus exit. All 172 host checks and the actual Xtensa build pass for this source checkpoint. No v0.2.5 image or effect pack has been installed; choreography/runtime integration and device validation remain pending. See [release/source-checkpoint-v0.2.5.json](release/source-checkpoint-v0.2.5.json).
+- Integrated the genuine 25-frame, 30 FPS sticky WILD glow with its source delay, per-cell clocks, row-major transparency order and original sound cue. Removed the unmatched gold sticky-cell border.
+- Added compatible compact visual-clock persistence without animation-only flash writes. Full original win sequencing, green paylines and countups are still being integrated.
+- Added the observed $8/$25 stakes with amount-based save migration, preserving legacy bet indices. Returning from a bonus now retains the full round WIN without settling credits twice.
+- Added exact cached RGBA compositing and an internal-memory staging pass. The device measured one/25 glows at39.59/21.74FPS with zero audio underruns or FX/clock errors; the heavy case still misses30FPS. The packed-channel diagnostic measured22.21FPS for25glows. The native eight-pixel SIMD trial was pixel-correct but slower at20.01FPS, so it is excluded from the regular game.
+- Freed434,304 usable PSRAM bytes by pinning a completed display frame for USB captures; the other frame continues rendering. Device captures matched full source CRCs while music/animation continued. Fixed USB header framing through the same bounded nonblocking stream.
+- Verified the original two countup fonts, source formatting/geometry and controller traces; installed and read back their lossless flash payload separately. Full gameplay countups are not active yet.
+
+All234 host and33 standalone checks pass. Controlled device restarts preserve both pending and active sticky snapshots byte for byte, including the engine delta, with no second bonus debit. Physical tearing/reference audio acceptance and the full game presentation remain open.
+
+The source and device work remain in progress. The older [source-only checkpoint](release/source-checkpoint-v0.2.5.json) records an earlier172-test state, not the current installed development build.
 
 ## v0.2.4 — installed and device-tested
 

@@ -1,0 +1,27 @@
+[
+  {
+    "name": "round_panel_layout",
+    "passed": true,
+    "tests": 7
+  },
+  {
+    "name": "panel_worker",
+    "passed": true,
+    "tests": 7
+  },
+  {
+    "name": "buttons",
+    "passed": true,
+    "tests": 12
+  },
+  {
+    "name": "te_probe",
+    "passed": true,
+    "tests": 5
+  },
+  {
+    "name": "frame_dump",
+    "passed": true,
+    "tests": 2
+  }
+]

@@ -102,6 +102,7 @@ pub enum Cue {
     DuelCancel,
     DuelCocking,
     DuelSkull,
+    StickyWild,
 }
 #[derive(Clone, Copy, Default, Debug)]
 pub struct LineWin {
@@ -776,7 +777,9 @@ impl Game {
             self.award(now);
         }
     }
-    fn emit_cue(&mut self, cue: Cue) {
+    /// Presentation controllers publish reference events without changing the
+    /// committed grid, outcome RNG, or credit accounting.
+    pub fn emit_cue(&mut self, cue: Cue) {
         if self.cue_count == self.cues.len() {
             // Simulation callers may leave audio undrained. Evict the oldest
             // stale event, with an observable counter rather than a panic or

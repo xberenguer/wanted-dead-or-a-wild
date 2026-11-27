@@ -1,0 +1,36 @@
+{
+  "source_version": "1.75.1",
+  "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "source_offset": 1810625,
+  "literal_method": "_0.update=function(){_0.frameCount++;var e=Un.now()/1e3;_0.elapsedTime=e-_0.lastTimeStamp,_0.lastTimeStamp=e,_0.elapsedTime<_0.maxDeltaTime?(e=_0.elapsedTime,_0.currentDT=e+_0.smoothFactor*(_0.currentDT-e)):_0.elapsedTime=1/_0.wantedFPS,_0.dt=_0.currentDT}",
+  "method_sha256": "0fc881e60f4f7bc8b8bad6778b86333a9f41d16cac971f7709ae89c4ecc3344b",
+  "cases": [
+    {
+      "name": "steady60",
+      "samples": 121
+    },
+    {
+      "name": "steady30",
+      "samples": 101
+    },
+    {
+      "name": "jitter",
+      "samples": 16
+    },
+    {
+      "name": "long_gaps",
+      "samples": 11
+    },
+    {
+      "name": "thresholds",
+      "samples": 9
+    },
+    {
+      "name": "zero_updates",
+      "samples": 120
+    }
+  ],
+  "total_samples": 378,
+  "fixture_sha256": "2f7d112bfb2d73343011ea6a75b85fc092fa30930296cbe137f8ccb649d46bfe",
+  "method": "Executed the pinned original Timer.update function with a deterministic Un.now and original defaults. Fixture stores observed pre-update timestamp delta and original post-update dt; no Rust clock was called."
+}

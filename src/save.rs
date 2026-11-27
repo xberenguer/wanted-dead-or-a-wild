@@ -5,9 +5,11 @@ use crate::{
 };
 pub const SIZE: usize = 512;
 const MOTION: usize = 368;
+const EFFECT_TIMER: usize = 357;
 const STAKE: usize = 402;
 const AUTOPLAY: usize = 408;
 const DUELS: usize = 420;
+const STICKIES: usize = 450;
 // WANTSV01 originally stored only an index into this exact15-item list. Freeze
 // it here so inserting supported stakes never changes a resumed actual amount.
 const LEGACY_BETS: [u32; 15] = [
@@ -18,7 +20,9 @@ const LEGACY_BETS: [u32; 15] = [
 /// from the saved sequence entry or later settings checkpoint; encoding itself
 /// retains exact current progress for callers and transactional resume tests.
 pub fn same_checkpoint(a: &[u8; SIZE], b: &[u8; SIZE]) -> bool {
-    a[..DUELS + 17] == b[..DUELS + 17] && a[DUELS + 24..SIZE - 4] == b[DUELS + 24..SIZE - 4]
+    a[..EFFECT_TIMER] == b[..EFFECT_TIMER]
+        && a[MOTION..DUELS + 17] == b[MOTION..DUELS + 17]
+        && a[DUELS + 24..STICKIES] == b[DUELS + 24..STICKIES]
 }
 pub fn crc(data: &[u8]) -> u32 {
     let mut c = !0u32;
@@ -92,6 +96,8 @@ pub fn encode(a: &App) -> [u8; SIZE] {
     b[p + 1] = a.music as u8;
     b[p + 2] = a.volume;
     b[p + 3] = a.brightness;
+    b[EFFECT_TIMER..EFFECT_TIMER + 3].copy_from_slice(b"DT1");
+    b[EFFECT_TIMER + 3..MOTION].copy_from_slice(&a.effect_timer.snapshot().to_le_bytes());
     // Optional tail extension preserves compatibility with existing WANTSV01
     // records while allowing a resumed spin to replay from its previous grid.
     b[MOTION..MOTION + 8].copy_from_slice(b"REELMV01");
@@ -119,6 +125,13 @@ pub fn encode(a: &App) -> [u8; SIZE] {
     for (i, action) in g.duels.actions[..g.duels.count as usize].iter().enumerate() {
         b[DUELS + 24 + i] = action.row * 5 + action.column | (u8::from(action.bottom_wins) << 5);
     }
+    // Canonicalize a copy so direct engine mutations cannot save a new sticky
+    // mask with stale visual cells. This queues only new bits, consumes no RNG
+    // and never advances an existing clock during serialization.
+    let mut sticky_clocks = a.sticky_clocks;
+    let _ = sticky_clocks.sync(g.sticky, g.mode);
+    b[STICKIES..STICKIES + 8].copy_from_slice(b"STICKY01");
+    b[STICKIES + 8..SIZE - 4].copy_from_slice(&sticky_clocks.compact_snapshot());
     // Outgoing cleanup lasts at most200ms, overlaps an already saved new spin,
     // and is deliberately omitted on reboot. Current/held VS poses are retained.
     let c = crc(&b[..SIZE - 4]);
@@ -219,6 +232,27 @@ pub fn decode(b: &[u8; SIZE], now: u32) -> Option<App> {
     a.music = b[p + 1] != 0;
     a.volume = b[p + 2].min(100);
     a.brightness = b[p + 3].clamp(40, 240);
+    if &b[EFFECT_TIMER..EFFECT_TIMER + 3] == b"DT1" {
+        a.effect_timer = crate::sticky_presentation::SourceTimer::restore(f64::from_le_bytes(
+            b[EFFECT_TIMER + 3..MOTION].try_into().ok()?,
+        ))
+        .ok()?;
+    } else if b[EFFECT_TIMER..MOTION].iter().any(|&v| v != 0) {
+        return None;
+    }
+    if &b[STICKIES..STICKIES + 8] == b"STICKY01" {
+        let mask = if g.mode == Mode::Train { g.sticky } else { 0 };
+        a.sticky_clocks = crate::sticky_presentation::StickyClocks::restore_compact(
+            mask,
+            g.mode,
+            b[STICKIES + 8..SIZE - 4].try_into().ok()?,
+        )
+        .ok()?;
+    } else if b[STICKIES..SIZE - 4].iter().any(|&v| v != 0) {
+        return None;
+    } else {
+        a.sticky_clocks.sync(g.sticky, g.mode).ok()?;
+    }
     if &b[AUTOPLAY..AUTOPLAY + 8] == b"AUTOPL01" {
         a.auto_choice = b[AUTOPLAY + 8] as usize;
         a.loss_choice = b[AUTOPLAY + 9] as usize;

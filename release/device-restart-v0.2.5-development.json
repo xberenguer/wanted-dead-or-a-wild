@@ -1,0 +1,42 @@
+{
+  "version": "0.2.5",
+  "power_loss_test": false,
+  "entry": {
+    "committed": {
+      "dt_us": 45028,
+      "compact": "00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, ff, 7f, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00"
+    },
+    "restored_before_first_update": {
+      "mask": 4096,
+      "active": 0,
+      "pending": 4096,
+      "center": 65535,
+      "dt_us": 45028,
+      "compact": "00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, ff, 7f, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00"
+    },
+    "before": "WANTED ms=2549 frames=5 mode=Train phase=Ready credits=19742260 bet=200 win=120000 remaining=2 wilds=0 mult=1 audio_samples=11520 underruns=0 codec=true volume=1 sound=true music=true screen=Game selected=0 auto=0 render_us=38595 push_us=20531 motion_frames=1 motion_avg_us=48090 motion_worst_us=48090 panel_frames=4 panel_motion_count=0 panel_motion_avg_us=0 panel_motion_worst_us=0 vs_count=0 vs_completed=0 vs_source_us=0 vs_rate=1 vs_frames=5 vs_errors=0 store_writes=1 vs_panel_count=0 vs_panel_avg_us=0 vs_panel_worst_us=0 turbo=false vs_body_us=0 vs_numeric_us=0 vs_select_us=0 vs_numeric_pixels=0 fx_errors=0 fx_decodes=0 fx_draws=0 fx_rows=0 fx_mask=0 fx_frame=65535 fx_clock_errors=0 effect_dt_us=47503 qa_sticky_hold=true pipeline=dual-core Rust\n",
+    "resumed": "WANTED ms=2181 frames=2 mode=Train phase=Ready credits=19742260 bet=200 win=120000 remaining=2 wilds=0 mult=1 audio_samples=3584 underruns=0 codec=true volume=1 sound=true music=true screen=Game selected=0 auto=0 render_us=45861 push_us=24051 motion_frames=0 motion_avg_us=0 motion_worst_us=0 panel_frames=1 panel_motion_count=0 panel_motion_avg_us=0 panel_motion_worst_us=0 vs_count=0 vs_completed=0 vs_source_us=0 vs_rate=1 vs_frames=2 vs_errors=0 store_writes=0 vs_panel_count=0 vs_panel_avg_us=0 vs_panel_worst_us=0 turbo=false vs_body_us=0 vs_numeric_us=0 vs_select_us=0 vs_numeric_pixels=0 fx_errors=0 fx_decodes=0 fx_draws=0 fx_rows=0 fx_mask=0 fx_frame=65535 fx_clock_errors=0 effect_dt_us=45027 qa_sticky_hold=false pipeline=dual-core Rust\n",
+    "clock_only_writes": 0,
+    "second_buy_debit": false
+  },
+  "settings": {
+    "committed": {
+      "dt_us": 35664,
+      "compact": "08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0"
+    },
+    "restored_before_first_update": {
+      "mask": 33554431,
+      "active": 33554431,
+      "pending": 0,
+      "center": 24,
+      "dt_us": 35664,
+      "compact": "08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0, 08, b0"
+    },
+    "before": "WANTED ms=10907 frames=239 mode=Train phase=Ready credits=19726260 bet=200 win=0 remaining=2 wilds=0 mult=1 audio_samples=195840 underruns=0 codec=true volume=1 sound=true music=true screen=Game selected=11 auto=0 render_us=43276 push_us=23730 motion_frames=208 motion_avg_us=30186 motion_worst_us=73525 panel_frames=238 panel_motion_count=201 panel_motion_avg_us=29553 panel_motion_worst_us=46993 vs_count=0 vs_completed=0 vs_source_us=0 vs_rate=1 vs_frames=226 vs_errors=0 store_writes=10 vs_panel_count=0 vs_panel_avg_us=0 vs_panel_worst_us=0 turbo=false vs_body_us=0 vs_numeric_us=0 vs_select_us=0 vs_numeric_pixels=0 fx_errors=0 fx_decodes=303 fx_draws=824 fx_rows=0 fx_mask=33554431 fx_frame=18 fx_clock_errors=0 effect_dt_us=36269 qa_sticky_hold=true pipeline=dual-core Rust\n",
+    "resumed": "WANTED ms=2204 frames=2 mode=Train phase=Ready credits=19726260 bet=200 win=0 remaining=2 wilds=0 mult=1 audio_samples=4608 underruns=0 codec=true volume=1 sound=true music=true screen=Game selected=0 auto=0 render_us=66066 push_us=24061 motion_frames=0 motion_avg_us=0 motion_worst_us=0 panel_frames=1 panel_motion_count=0 panel_motion_avg_us=0 panel_motion_worst_us=0 vs_count=0 vs_completed=0 vs_source_us=0 vs_rate=1 vs_frames=2 vs_errors=0 store_writes=0 vs_panel_count=0 vs_panel_avg_us=0 vs_panel_worst_us=0 turbo=false vs_body_us=0 vs_numeric_us=0 vs_select_us=0 vs_numeric_pixels=0 fx_errors=0 fx_decodes=1 fx_draws=50 fx_rows=0 fx_mask=33554431 fx_frame=24 fx_clock_errors=0 effect_dt_us=37381 qa_sticky_hold=false pipeline=dual-core Rust\n",
+    "volume_preserved": 1
+  },
+  "final": "WANTED ms=8738 frames=131 mode=Base phase=Ready credits=19846260 bet=200 win=120000 remaining=0 wilds=0 mult=1 audio_samples=147200 underruns=0 codec=true volume=1 sound=true music=true screen=Game selected=0 auto=0 render_us=16667 push_us=17750 motion_frames=113 motion_avg_us=46470 motion_worst_us=71861 panel_frames=131 panel_motion_count=107 panel_motion_avg_us=45842 panel_motion_worst_us=48127 vs_count=0 vs_completed=0 vs_source_us=0 vs_rate=1 vs_frames=128 vs_errors=0 store_writes=7 vs_panel_count=0 vs_panel_avg_us=0 vs_panel_worst_us=0 turbo=false vs_body_us=0 vs_numeric_us=0 vs_select_us=0 vs_numeric_pixels=0 fx_errors=0 fx_decodes=123 fx_draws=3200 fx_rows=0 fx_mask=0 fx_frame=65535 fx_clock_errors=0 effect_dt_us=46484 qa_sticky_hold=false pipeline=dual-core Rust\n",
+  "passed": true,
+  "app_sha256": "75d23161afb764cde400aadd8edd222a788ac3a2fbe48d55f771e87b1ae82f62"
+}

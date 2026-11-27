@@ -68,6 +68,7 @@ pub enum Tag {
     GunShot,
     DuelSkull,
     ModeEntry,
+    StickyWild,
 }
 #[derive(Clone, Copy)]
 struct Voice {
@@ -108,6 +109,7 @@ pub struct Mixer<'a> {
     last_vs: Option<u64>,
     last_gun: Option<u64>,
     last_skull: Option<u64>,
+    last_sticky: Option<u64>,
 }
 pub fn decode_mulaw(v: u8) -> i16 {
     let v = !v;
@@ -135,6 +137,7 @@ impl<'a> Mixer<'a> {
             last_vs: None,
             last_gun: None,
             last_skull: None,
+            last_sticky: None,
         };
         m.set_music(0);
         m
@@ -266,6 +269,20 @@ impl<'a> Mixer<'a> {
     }
     pub fn cue(&mut self, cue: Cue) {
         match cue {
+            Cue::StickyWild => {
+                // Original stickWild is one immediate playSound, gain .15,
+                // maxrate 100 ms. Its action starts before the separate 100 ms
+                // visual queue delay. A simultaneous 25-cell burst produces
+                // one sound; later accepted one-shots may overlap naturally.
+                if self.rate_limited(self.last_sticky, 100) {
+                    return;
+                }
+                self.last_sticky = Some(self.samples);
+                if let Some(c) = self.extras.sticky_wild {
+                    self.play(c, 150, 0, false, Tag::StickyWild);
+                }
+                return;
+            }
             Cue::DuelTrigger => {
                 if let Some(c) = self.extras.duel_flute {
                     self.play(c, 300, 700, false, Tag::DuelFlute);
@@ -331,7 +348,12 @@ impl<'a> Mixer<'a> {
             Cue::Mult => (15, 200, false, Tag::Effect),
             Cue::Showdown => (16, 200, false, Tag::Effect),
             Cue::Button => (17, 350, false, Tag::Effect),
-            Cue::DuelTrigger | Cue::DuelCancel | Cue::DuelCocking | Cue::Gun | Cue::DuelSkull => {
+            Cue::DuelTrigger
+            | Cue::DuelCancel
+            | Cue::DuelCocking
+            | Cue::Gun
+            | Cue::DuelSkull
+            | Cue::StickyWild => {
                 return;
             }
         };

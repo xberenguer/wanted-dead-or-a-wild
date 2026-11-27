@@ -32,6 +32,8 @@ jobs:
           target/host-checks/buttons
           rustc +stable --edition=2024 --test firmware/src/te_probe.rs -o target/host-checks/te-probe
           target/host-checks/te-probe
+          rustc +stable --edition=2024 --test firmware/src/frame_dump.rs -o target/host-checks/frame-dump
+          target/host-checks/frame-dump
 
 # This workflow checks source and included assets only. It does not build or
 # flash Xtensa firmware, measure the device, create tags, or publish releases.

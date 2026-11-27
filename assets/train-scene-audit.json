@@ -1,0 +1,253 @@
+{
+  "conclusion": {
+    "base_wood_surround_absent_is_source_correct": true,
+    "static_train_bank_wrong": false,
+    "frame_clipped_by_round_fit": false,
+    "full_original_train_gameplay_scene_present_in_capture": false,
+    "reason": "Official reel_bg_train overlay intentionally has no Base wooden surround. Original train carriage/rails/focus scenery persists during Train gameplay but is not in the current static background composite. Do not substitute the Base frame."
+  },
+  "screenshot": {
+    "path": "outputs/wanted-round/release/framebuffer-25-stickies-v0.2.5-dev.png",
+    "sha256": "1dd785ceb3af0623ec5153a0ea4114b6be51185010d9d354e08ae36aa19177a1",
+    "unobstructed_static_pixels_compared": 47427,
+    "exact_rgb565_matches": 47427,
+    "differences": 0,
+    "mask": "strict circle radius232 center233; exclude x60..407,y90..395 glow/reel area and y>=398 HUD; allremaining47427pixels compared"
+  },
+  "production_bank": {
+    "manifest_image": [
+      "bg_train",
+      434376,
+      466,
+      466
+    ],
+    "full_217156_pixels_equal_independent_recomposition_of_original_png_jpg": true,
+    "render_mode_mapping": "src/render.rs Mode::Train =>1",
+    "packer": "tools/pack_assets.py lines23..37 source bg_train.jpg + reel_bg_train.png, BICUBIC transform then alpha composite"
+  },
+  "layout": {
+    "display_size": 466,
+    "cell_pitch": [
+      61,
+      55
+    ],
+    "grid_origin": [
+      80,
+      103
+    ],
+    "grid_size": [
+      305,
+      275
+    ],
+    "cabinet_center": [
+      233,
+      224
+    ],
+    "static_side": 64,
+    "static_origin_delta": [
+      -1,
+      -5
+    ],
+    "win_side": 96,
+    "win_origin_delta": [
+      -17,
+      -21
+    ],
+    "client_reference_size": 512,
+    "client_cell_world_units": [
+      0.55,
+      0.5
+    ],
+    "client_cabinet_scale": 1.6,
+    "client_cabinet_y": 0.15,
+    "fit_alpha_threshold": 90,
+    "fit_note": "Complete original cabinet outline, translated upward to use the upper corners; integer cell pitches preserve the reference aspect ratio within pixel rounding."
+  },
+  "round_fit_train": [
+    {
+      "pitch": [
+        61,
+        55
+      ],
+      "center": [
+        233,
+        224
+      ],
+      "mode": "reel_bg_train.png",
+      "alpha_threshold": 90,
+      "radius": 232,
+      "outside_pixels": 0,
+      "maximum_raster_radius": 217.0829334609241
+    }
+  ],
+  "client": {
+    "path": "work/animation-reference/main.js",
+    "sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+    "source_url": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
+    "exact_evidence": "work/train-cabinet-audit/source-evidence.json",
+    "base_plane": {
+      "offset": 1229024,
+      "image": "reel_bg",
+      "scale": 1.6,
+      "position_y": 0.15,
+      "position_z": -0.02
+    },
+    "train_overlay_swap": {
+      "offset": 1210537,
+      "image": "reel_bg_train",
+      "scale": 1.6,
+      "background": "bg_train",
+      "sets_overlay_reels_alpha0_during_splash": true
+    },
+    "train_gameplay_reveal": {
+      "offset": 1214367,
+      "train_move_z": [
+        2.5,
+        -0.45
+      ],
+      "arrival_seconds": 2.5,
+      "then_train_clip": "idle",
+      "idle_maps_to": "less_shaking loop",
+      "overlay_and_reels_alpha": [
+        0,
+        1
+      ],
+      "alpha_delay": 0.25,
+      "alpha_duration": 0.3,
+      "post_arrival_wait": 1,
+      "next_state_B_": "hacksaw.games.wanted.states.FreespinTrainSpinState"
+    },
+    "persistent_scenery": {
+      "offset": 1215902,
+      "train_spine": "train",
+      "train_scale": 1.68,
+      "train_xyz": [
+        0.1,
+        -2.65,
+        -0.45
+      ],
+      "train_rgb": [
+        0.75,
+        0.75,
+        0.8
+      ],
+      "train_visible": true,
+      "train_follows": "reel actor object",
+      "rails_spine": "moving_rails",
+      "rails_scale": 1.9,
+      "rails_yz": [
+        -2.5,
+        -0.5
+      ],
+      "rails_clip": "animation loop",
+      "focus": "AnimeFocusShader additive layer; original algorithm not audited here"
+    },
+    "lifetime": "TrainEnter.exit removes splash but does not dispose carriage/rails. FreespinTrainExitState.exit disposes both and clears gameModel.trainRobberyElements, after feature exit. Thus carriage idle and rails are steady gameplay layers, not intro-only."
+  },
+  "original_resources": {
+    "train.json": {
+      "path": "work/train-cabinet-audit/train.json",
+      "bytes": 2130,
+      "sha256": "e0323bbb733a40b29b81e0bf7f790add23d3c7eb35d29f4a9fc286bc11642802",
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/spine/train.json"
+    },
+    "train.atlas": {
+      "path": "work/train-cabinet-audit/train.atlas",
+      "bytes": 179,
+      "sha256": "0cc8e37f00b1f3671b44aecf6b49f1f40f31f22e8d1836e05d7b3c6319dec132",
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/spine/train.atlas"
+    },
+    "train.ktx2": {
+      "path": "work/train-cabinet-audit/train.ktx2",
+      "bytes": 179441,
+      "sha256": "5c8f23b0468da288ee73601d7c81ffd5f42c0752c93a38f8e479a71ca563456c",
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/spine/train.ktx2"
+    },
+    "moving_rails.json": {
+      "path": "work/train-cabinet-audit/moving_rails.json",
+      "bytes": 1454,
+      "sha256": "e950f67dcbf0be42f86962f676918916995fff7c2e700c93c63563c7cca24bc3",
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/spine/moving_rails.json"
+    },
+    "moving_rails.atlas": {
+      "path": "work/train-cabinet-audit/moving_rails.atlas",
+      "bytes": 292,
+      "sha256": "5e83c493f7892d0e0a75dcdcb51e85ea5c0d1ee240c307507079658aa65294c4",
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/spine/moving_rails.atlas"
+    },
+    "moving_rails.ktx2": {
+      "path": "work/train-cabinet-audit/moving_rails.ktx2",
+      "bytes": 133840,
+      "sha256": "a3ca89504e136930566581e4cde8da6c14113f2f46ba8f6e384f0b19734e9fe1",
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/spine/moving_rails.ktx2"
+    },
+    "reel_bg.png": {
+      "cached_path": "/var/folders/dc/_yxg4g414936gj6p0_kr28xr0000gn/T/browser-use/assets/f3460661-1dc3-4e58-acbe-6b6b60ba8d62/bcd0abee2b905157.png",
+      "bytes": 162231,
+      "sha256": "e214f19b16099c961c3030921dbabf6502fd4ad26f73371cb545bf95c39e9981",
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/image/reel_bg.png",
+      "rgba_alpha_bbox": [
+        19,
+        13,
+        988,
+        1038
+      ]
+    },
+    "reel_bg_train.png": {
+      "cached_path": "/var/folders/dc/_yxg4g414936gj6p0_kr28xr0000gn/T/browser-use/assets/f3460661-1dc3-4e58-acbe-6b6b60ba8d62/99a008b1ec717aeb.png",
+      "bytes": 47278,
+      "sha256": "5be585d5f20dd3dd3cb9e3fd434461eb2ca033e3ad265919ee6252b41270121b",
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/image/reel_bg_train.png",
+      "rgba_alpha_bbox": [
+        62,
+        21,
+        947,
+        1003
+      ]
+    },
+    "bg_train.jpg": {
+      "cached_path": "/var/folders/dc/_yxg4g414936gj6p0_kr28xr0000gn/T/browser-use/assets/f3460661-1dc3-4e58-acbe-6b6b60ba8d62/e5a0fddc3a36affd.jpg",
+      "bytes": 70952,
+      "sha256": "89eebaaa5f0a7c237b92a9c1aedb7002057ad7a15fa1dac93aae427dc8de0463",
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/image/bg_train.jpg",
+      "rgba_alpha_bbox": [
+        0,
+        0,
+        1400,
+        788
+      ]
+    }
+  },
+  "train_spine": {
+    "spine_version": "3.8.99",
+    "attachment_count": 1,
+    "attachment": "Layer1 rear carriage image1334x1343, roof/windows/fence/steps; no Base wood reel cabinet",
+    "setup_train_drive_y": 712.21,
+    "less_shaking_last_key_seconds": 2.3333,
+    "more_shaking_last_key_seconds": 2.3333,
+    "decoded_png": "work/train-cabinet-audit/train-atlas.png"
+  },
+  "rails_spine": {
+    "animations": [
+      "animation"
+    ],
+    "animation_last_key_seconds": 0.5,
+    "decoded_png": "work/train-cabinet-audit/moving_rails-atlas.png",
+    "atlas_header_size": [
+      2048,
+      1024
+    ],
+    "decoded_ktx_size": [
+      2048,
+      2048
+    ],
+    "limit": "Resolve original texture/page normalization before a future bake; no exact rails projection supplied by this audit."
+  },
+  "recommendation": "Keep current source-correct Train overlay selection. Implement original persistent train/rails/focus layers and their feature lifecycle; this is a missing scene-layer implementation, not an asset-bank/frame-crop fix. Use the genuine resources already fetched, not a fabricated or Base wooden frame.",
+  "limits": [
+    "No production files or device state changed.",
+    "No original GPU frame captured here; no exact train/rails screen coordinates or final blended pixel identity asserted.",
+    "Current independent recomposition verifies the static image bank only, not the missing animated scenery.",
+    "Original init/splash transition motion remains separately incomplete; adding only intro animation would still omit steady idle scenery."
+  ]
+}

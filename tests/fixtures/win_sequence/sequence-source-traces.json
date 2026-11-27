@@ -1,0 +1,470 @@
+[
+  {
+    "name": "summarized-zero",
+    "execution": {
+      "_hx_index": 2,
+      "delay": 0,
+      "center": true,
+      "allowMultipliers": true,
+      "groupConfig": null
+    },
+    "phase": 4,
+    "repeat": null,
+    "trace": [
+      [
+        "summarize",
+        true,
+        true,
+        null
+      ],
+      [
+        "show",
+        "1",
+        "Individual",
+        false
+      ],
+      [
+        "onWin",
+        "1"
+      ],
+      [
+        "lineWin",
+        1
+      ],
+      [
+        "show",
+        "2",
+        "Individual",
+        false
+      ],
+      [
+        "onWin",
+        "2"
+      ],
+      [
+        "lineWin",
+        2
+      ],
+      [
+        "show",
+        "TOTAL",
+        "Summary",
+        false
+      ],
+      [
+        "onWin",
+        "TOTAL"
+      ],
+      [
+        "lineWin",
+        3
+      ],
+      [
+        "checkpoint",
+        "started",
+        false
+      ],
+      [
+        "resolve",
+        2
+      ],
+      [
+        "checkpoint",
+        "resolved",
+        false
+      ],
+      [
+        "resolve",
+        1
+      ],
+      [
+        "checkpoint",
+        "resolved",
+        false
+      ],
+      [
+        "resolve",
+        0
+      ],
+      [
+        "unsubscribe"
+      ],
+      [
+        "complete"
+      ],
+      [
+        "checkpoint",
+        "resolved",
+        true
+      ]
+    ],
+    "created": 3,
+    "complete": true
+  },
+  {
+    "name": "serial",
+    "execution": {
+      "_hx_index": 1,
+      "groupConfig": null
+    },
+    "phase": 4,
+    "repeat": null,
+    "trace": [
+      [
+        "show",
+        "1",
+        "None",
+        false
+      ],
+      [
+        "onWin",
+        "1"
+      ],
+      [
+        "lineWin",
+        1
+      ],
+      [
+        "checkpoint",
+        "started",
+        false
+      ],
+      [
+        "resolve",
+        0
+      ],
+      [
+        "show",
+        "2",
+        "None",
+        false
+      ],
+      [
+        "onWin",
+        "2"
+      ],
+      [
+        "lineWin",
+        2
+      ],
+      [
+        "checkpoint",
+        "resolved",
+        false
+      ],
+      [
+        "resolve",
+        1
+      ],
+      [
+        "unsubscribe"
+      ],
+      [
+        "complete"
+      ],
+      [
+        "checkpoint",
+        "resolved",
+        true
+      ]
+    ],
+    "created": 2,
+    "complete": true
+  },
+  {
+    "name": "init-parallel-phase",
+    "execution": {
+      "_hx_index": 1,
+      "groupConfig": null
+    },
+    "phase": 3,
+    "repeat": null,
+    "trace": [
+      [
+        "show",
+        "1",
+        "None",
+        false
+      ],
+      [
+        "onWin",
+        "1"
+      ],
+      [
+        "show",
+        "2",
+        "None",
+        false
+      ],
+      [
+        "onWin",
+        "2"
+      ],
+      [
+        "checkpoint",
+        "started",
+        false
+      ],
+      [
+        "resolve",
+        1
+      ],
+      [
+        "checkpoint",
+        "resolved",
+        false
+      ],
+      [
+        "resolve",
+        0
+      ],
+      [
+        "unsubscribe"
+      ],
+      [
+        "complete"
+      ],
+      [
+        "checkpoint",
+        "resolved",
+        true
+      ]
+    ],
+    "created": 2,
+    "complete": true
+  },
+  {
+    "name": "summarized-deferred-end",
+    "execution": {
+      "_hx_index": 2,
+      "delay": 0,
+      "center": true,
+      "allowMultipliers": true,
+      "delayEndPresentations": true,
+      "groupConfig": null
+    },
+    "phase": 4,
+    "repeat": null,
+    "trace": [
+      [
+        "summarize",
+        true,
+        true,
+        null
+      ],
+      [
+        "show",
+        "1",
+        "Individual",
+        true
+      ],
+      [
+        "onWin",
+        "1"
+      ],
+      [
+        "lineWin",
+        1
+      ],
+      [
+        "show",
+        "2",
+        "Individual",
+        true
+      ],
+      [
+        "onWin",
+        "2"
+      ],
+      [
+        "lineWin",
+        2
+      ],
+      [
+        "show",
+        "TOTAL",
+        "Summary",
+        true
+      ],
+      [
+        "onWin",
+        "TOTAL"
+      ],
+      [
+        "lineWin",
+        3
+      ],
+      [
+        "checkpoint",
+        "started",
+        false
+      ],
+      [
+        "resolve",
+        0
+      ],
+      [
+        "checkpoint",
+        "resolved",
+        false
+      ],
+      [
+        "resolve",
+        1
+      ],
+      [
+        "checkpoint",
+        "resolved",
+        false
+      ],
+      [
+        "resolve",
+        2
+      ],
+      [
+        "unsubscribe"
+      ],
+      [
+        "complete"
+      ],
+      [
+        "checkpoint",
+        "resolved",
+        true
+      ]
+    ],
+    "created": 3,
+    "complete": true
+  },
+  {
+    "name": "cancel-serial-pending",
+    "execution": {
+      "_hx_index": 1,
+      "groupConfig": null
+    },
+    "phase": 4,
+    "repeat": null,
+    "trace": [
+      [
+        "show",
+        "1",
+        "None",
+        false
+      ],
+      [
+        "onWin",
+        "1"
+      ],
+      [
+        "lineWin",
+        1
+      ],
+      [
+        "checkpoint",
+        "started",
+        false
+      ],
+      [
+        "clear"
+      ],
+      [
+        "cancelComplete"
+      ],
+      [
+        "checkpoint",
+        "cancelled",
+        false
+      ],
+      [
+        "resolve",
+        0
+      ],
+      [
+        "unsubscribe"
+      ],
+      [
+        "complete"
+      ],
+      [
+        "checkpoint",
+        "resolved",
+        true
+      ]
+    ],
+    "created": 1,
+    "complete": true
+  },
+  {
+    "name": "serial-group-merge",
+    "execution": {
+      "_hx_index": 1,
+      "groupConfig": {
+        "merge": true,
+        "groupMultipliers": false
+      }
+    },
+    "phase": 4,
+    "repeat": null,
+    "trace": [
+      [
+        "show",
+        "1",
+        "None",
+        false
+      ],
+      [
+        "onWin",
+        "1"
+      ],
+      [
+        "lineWin",
+        1
+      ],
+      [
+        "checkpoint",
+        "started",
+        false
+      ],
+      [
+        "resolve",
+        0
+      ],
+      [
+        "show",
+        "2",
+        "None",
+        false
+      ],
+      [
+        "onWin",
+        "2"
+      ],
+      [
+        "lineWin",
+        2
+      ],
+      [
+        "checkpoint",
+        "resolved",
+        false
+      ],
+      [
+        "resolve",
+        1
+      ],
+      [
+        "unsubscribe"
+      ],
+      [
+        "complete"
+      ],
+      [
+        "checkpoint",
+        "resolved",
+        true
+      ]
+    ],
+    "created": 2,
+    "complete": true
+  }
+]

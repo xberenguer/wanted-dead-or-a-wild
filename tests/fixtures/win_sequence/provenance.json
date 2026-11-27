@@ -1,0 +1,47 @@
+{
+  "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "verification": {
+    "host_tests": 10,
+    "standalone_no_std": true,
+    "portable_replay_byte_identical": true,
+    "device_tested": false
+  },
+  "files": {
+    "src/win_sequence.rs": {
+      "bytes": 23733,
+      "sha256": "107a49322a3a7133f336343762844c78eb4b3c936b0b21012650d6141a50e968"
+    },
+    "tests/win_sequence.rs": {
+      "bytes": 13718,
+      "sha256": "c84c08b113e18b12c002689ddf0b4e28c8c86a9531786af2bf18f7d4e04750aa"
+    },
+    "tests/fixtures/win_sequence/README.md": {
+      "bytes": 8574,
+      "sha256": "7b841459bec9255e147c765fc6d599734c5af88bcdc91b867c943f63d76e4661"
+    },
+    "tests/fixtures/win_sequence/replay_source.cjs": {
+      "bytes": 9073,
+      "sha256": "1e32a3638df00fe47bed0e2649380f66278ade4f713613f963cbb42ea2b04280"
+    },
+    "tests/fixtures/win_sequence/sequence-source-traces.json": {
+      "bytes": 6383,
+      "sha256": "f497d0acc0c0bfb986a15f8dcab30983c83692017d0117c988af3844f8536077"
+    },
+    "tests/fixtures/win_sequence/sequence-traces.bin": {
+      "bytes": 79,
+      "sha256": "92a359ea060f5fb773256cd1c052a3baf38425154ac7187bffa9c5a09889dcfa"
+    },
+    "tests/fixtures/win_sequence/source-evidence.json": {
+      "bytes": 95405,
+      "sha256": "cac676b7e06e70230fc9007f3380f2b4e632c222a75cd7a0dfd7226a71371418"
+    },
+    "tests/fixtures/win_sequence/text-configs.bin": {
+      "bytes": 701,
+      "sha256": "fd361a40dccdf5575b3b6cba5f6152565ff569badc12da939bccc2427e91ed07"
+    },
+    "tests/fixtures/win_sequence/text-source-configs.json": {
+      "bytes": 6306,
+      "sha256": "94e3dcf15b415a73739843a60c3b53b3f62bc48b003cd4993701f77f08f1a866"
+    }
+  }
+}

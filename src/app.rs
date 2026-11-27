@@ -51,6 +51,8 @@ pub const MENU: [&str; 15] = [
 ];
 pub struct App {
     pub game: Game,
+    pub effect_timer: crate::sticky_presentation::SourceTimer,
+    pub sticky_clocks: crate::sticky_presentation::StickyClocks,
     pub screen: Screen,
     pub selected: usize,
     pub info_page: usize,
@@ -77,6 +79,8 @@ impl App {
     pub fn new(seed: u64) -> Self {
         Self {
             game: Game::new(seed),
+            effect_timer: crate::sticky_presentation::SourceTimer::new(),
+            sticky_clocks: crate::sticky_presentation::StickyClocks::new(),
             screen: Screen::Game,
             selected: 0,
             info_page: 0,
@@ -101,6 +105,25 @@ impl App {
     pub fn stop_autoplay(&mut self) {
         self.auto = 0;
         self.auto_finishing_round = false;
+    }
+    /// One engine update, independently of how many framebuffer passes follow.
+    /// Menu visibility is not an implicit pause in the original scene clock.
+    pub fn advance_effects(
+        &mut self,
+        wall_seconds: f64,
+    ) -> Result<crate::sticky_presentation::Update, crate::sticky_presentation::Error> {
+        if !wall_seconds.is_finite() || wall_seconds < 0. {
+            return Err(crate::sticky_presentation::Error::Delta);
+        }
+        let changes = self.sticky_clocks.sync(self.game.sticky, self.game.mode)?;
+        let delta = self.effect_timer.elapsed(wall_seconds)?;
+        if changes.added != 0 {
+            // Original immediate stickWild Action precedes the separate
+            // 100ms tile-animation queue. One batch cue preserves its100ms
+            // sound rate limit without filling the game event queue.
+            self.game.emit_cue(crate::game::Cue::StickyWild);
+        }
+        self.sticky_clocks.advance_once(delta)
     }
     pub fn start_autoplay(&mut self, rounds: u16) {
         self.auto = rounds;

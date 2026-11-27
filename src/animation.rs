@@ -112,6 +112,21 @@ pub fn draw_frame_clipped(
     let Some(index) = frame_index(symbol, elapsed_ms) else {
         return false;
     };
+    draw_index_clipped(pixels, symbol, index, x, y, scissor)
+}
+/// Paint the explicit frame chosen by the source accumulator. This does not
+/// advance, clamp, loop or restart an animation when a framebuffer is drawn.
+pub fn draw_index_clipped(
+    pixels: &mut [u16; CANVAS * CANVAS],
+    symbol: u8,
+    index: usize,
+    x: i32,
+    y: i32,
+    scissor: (i32, i32, i32, i32),
+) -> bool {
+    if frame_count(symbol).is_none_or(|count| index >= count) {
+        return false;
+    }
     let (cx, cy, cw, ch) = scissor;
     let left = (x as i64).max(cx as i64).clamp(0, CANVAS as i64) as usize;
     let top = (y as i64).max(cy as i64).clamp(0, CANVAS as i64) as usize;

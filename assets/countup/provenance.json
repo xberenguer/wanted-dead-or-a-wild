@@ -1,0 +1,360 @@
+{
+  "asset": "Original Wanted Dead Or a Wild countup digits",
+  "game_id": 1067,
+  "source_version": "1.75.1",
+  "official_source_route": {
+    "official_page": {
+      "url": "https://www.hacksawgaming.com/games/wanted-dead-or-a-wild",
+      "local_path": "work/countup-fonts/official-page.html",
+      "sha256": "709f9e72760ef3c78fb90c9028d8e25d78b8af290f54dbf6056bd3d901bb8295"
+    },
+    "official_page_bundle": {
+      "url": "https://www.hacksawgaming.com/dist/bundle.min.js?v=94z3M8vkA7eOUboJ_jwmoGuWjkaU8NuaT53p_IMv1ek",
+      "local_path": "work/countup-fonts/official-bundle.js",
+      "sha256": "f78cf733cbe403b78e51ba09fe3c26a06b968e4694f0db9a4f9de9fc832fd5e9"
+    },
+    "launcher": {
+      "url": "https://static-live.hacksawgaming.com/launcher/hacksaw-launcher.min.js",
+      "local_path": "work/bet-settlement/hacksaw-launcher.min.js",
+      "sha256": "c488ad3a9098a9851b315040ed95199eaed88474afb94fd58b5b3d2741c28022",
+      "route_expression": "staticContent + gameid + /version.json; then staticContent + gameid + / + version + /index.html"
+    },
+    "observed_version": {
+      "url": "https://static-live.hacksawgaming.com/1067/version.json",
+      "local_path": "work/countup-fonts/official-version.json",
+      "sha256": "2287f013aed189ce1cdf7f2529e6354970fb926b627deac218a5854f0c53d60b",
+      "version": "1.75.1",
+      "activationDate": "2026-11-24",
+      "observed_date": "2026-11-27"
+    },
+    "client": {
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
+      "local_path": "work/animation-reference/main.js",
+      "sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d"
+    }
+  },
+  "source_files": {
+    "digits.atlas": {
+      "sha256": "d58d0a773c1bd23aa602292e7a392df88ee45179918fe1f2b23ba92c9f54fe8a",
+      "bytes": 1406,
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/digits.atlas",
+      "local_path": "work/countup-fonts/digits.atlas"
+    },
+    "digits.ktx2": {
+      "sha256": "0ef56d146d1ea6863535a77b6887010dd4de8a14bf083912c29a3eb7916d3fe6",
+      "bytes": 370435,
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/digits.ktx2",
+      "local_path": "work/countup-fonts/digits.ktx2"
+    },
+    "digits_winline.atlas": {
+      "sha256": "ed86ee89698352aed2332daf3cd2d367ebdbc1d6bab0f2d4f50c2a2fd947e5cd",
+      "bytes": 1361,
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/digits_winline.atlas",
+      "local_path": "work/countup-fonts/digits_winline.atlas"
+    },
+    "digits_winline.ktx2": {
+      "sha256": "25fc0ee2e469992072281b49e69bf1b23e635f87eea9dd15a665020e1d4d44a7",
+      "bytes": 64076,
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/digits_winline.ktx2",
+      "local_path": "work/countup-fonts/digits_winline.ktx2"
+    }
+  },
+  "extraction": {
+    "atlas_decode": "Existing Basis KTX2 transcoder, RGBA8 target13 through work/animation-reference/decode.cjs; no synthesized glyph pixels.",
+    "digits_atlas_size": [
+      1024,
+      1024
+    ],
+    "digits_winline_atlas_size": [
+      512,
+      512
+    ],
+    "glyph_count": 26,
+    "characters_per_font": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      ",",
+      ".",
+      "x"
+    ],
+    "atlas_trim": "Original xy/trim/orig and bottom-left offset restored into original full transparent canvas; per-glyph complete PNGs and RGBA CRCs are in metadata.json.",
+    "retains_rgb_when_alpha_zero": true,
+    "packed_format": "WCOUNT01 losslessRGBA8 rowRLE; retains colored alpha0 pixels; atlas-trim coordinates in original fullcanvas"
+  },
+  "payload": {
+    "path": "assets/countup/fonts.bin",
+    "bytes": 2844714,
+    "sha256": "debecb6f7846a7042fe1a6de7a1818cad9c691d1a277d169d12651831a2d6700",
+    "header": "WCOUNT01",
+    "header_bytes": 64,
+    "proposed_flash_base": "0x1d12000",
+    "proposed_flash_end_exclusive": "0x1fc882a",
+    "proposed_erase_end_exclusive": "0x1fc9000",
+    "flash_status": "proposed only; no hardware writes"
+  },
+  "geometry": {
+    "reference_size": 512,
+    "character_scale": 0.7,
+    "world_spacing": [
+      -0.08,
+      -0.02
+    ],
+    "kerning": "No pair-specific kerning in source TileCharacters; explicit charSpacing after each glyph.",
+    "font_binding": "variants0..4:digits; variants5..10:digits_winline",
+    "source_offsets_unicode_characters": {
+      "addCountup:function": 686422,
+      "addMultiplier:function": 687070,
+      "prepareResources:function": 973638,
+      "showChars:function": 978078,
+      "getStepBounds:function": 704077
+    },
+    "source_semantics": "Source full-canvas centered glyph planes, width/height divided by512 then scaled0.7; charSpacing added in world units. Centered _lastW persists across ordinary clear/show and resets only with source reset=true.",
+    "pair_kerning": "None in TileCharacters; no BMFont pair-kerning invented.",
+    "amount_number_config": "new NumberConfig(null,true,null,null,MoneyHelper.getDecimalSeparator(),config.thousandSeparator,MoneyHelper.getDecimalDigits(),null)",
+    "multiplier_number_config": "new NumberConfig(null,false,null,\"x\",null,null,null,null)"
+  },
+  "streaming": {
+    "graphics_caller_sram_scratch_bytes": 2720,
+    "decoded_row_buffers": 2,
+    "bytes_per_decoded_row_buffer": 932,
+    "max_encoded_row_bytes": 856,
+    "atlas_psram_bytes": 0,
+    "reader": "body_player::ReadAt; wrapper addresses payload offset0 at proposed flash base. Each read must restore caches before returning; scratch on internal SRAM, framebuffer may be exclusively owned PSRAM.",
+    "other_memory": "Small local header/index stack buffers, metadata and caller text/layout/format buffers are additional;2720 is the graphics scratch contract, not total app SRAM.",
+    "row_offset_optimization": "Not applied; current production module still streams 8-byte index then row payload."
+  },
+  "verification": {
+    "host_test_command": "cargo +stable test --release --locked --offline --test countup --test countup_assets",
+    "command_cwd": "outputs/wanted-round",
+    "log": "work/countup-fonts/tests.log",
+    "log_sha256": "003be5dae694187508d52ea6d91e41b74bdf812e5be9bf9e1d94581e7d05a46e",
+    "countup_tests_passed": 4,
+    "countup_assets_tests_passed": 7,
+    "glyph_full_canvas_rgba8_crc_cases": 26,
+    "independent_png_f32_compositor_fixtures": 30,
+    "literal_showchars_layout_cases": 18,
+    "literal_set_value_format_cases": 1305,
+    "literal_update_format_comparisons": 7820,
+    "documented_precision_rejections": 10,
+    "malformed_and_bounds_checks": true,
+    "no_std_warnings_denied": true,
+    "isolated_xtensa_warnings_denied": true,
+    "xtensa_log": "work/countup-fonts/xtensa-build.log",
+    "xtensa_log_sha256": "9af7b3ffeb6d482a4507bab85f18cdde926e086f387568a98417d77d7096d554",
+    "device_measured": false,
+    "engine_initialization_cases": 6,
+    "engine_fixture": "work/countup-fonts/engine_probe.cjs",
+    "engine_fixture_scope": "Source first-owner scene predicate, hidden clone countTo/update, zero clone F tween/updateComplete, and second MultiplyAdd measurement; geometry stand-ins, fitting disabled. Parent F does not reset vectors atinit."
+  },
+  "reproduction_scripts": {
+    "pack.py": {
+      "path": "work/countup-fonts/pack.py",
+      "sha256": "0e3446fb8fdab3814e7a3c5426f23976a6b362b8f861b423cbba8eb476b217f0"
+    },
+    "layout_probe.cjs": {
+      "path": "work/countup-fonts/layout_probe.cjs",
+      "sha256": "0f1e5492a588bdeea5823513e775c345f249c62481afcf3e33c17fdfbdd05582"
+    },
+    "pixel_oracle.py": {
+      "path": "work/countup-fonts/pixel_oracle.py",
+      "sha256": "42df0cfaad036a1120708e19601f9d7221fcffebb03144a098f36725c8f3df71"
+    },
+    "make_tests.py": {
+      "path": "work/countup-fonts/make_tests.py",
+      "sha256": "ff1007a207f47da2c99968bbc4ee7a11899c185f4d9595f172de959aa14643e0"
+    },
+    "format/probe.cjs": {
+      "path": "work/countup-fonts/format/probe.cjs",
+      "sha256": "64101aae6fb707d979456247dff1bda0854697067dd55f5fec0f7b34acb5908a"
+    },
+    "format/generate.py": {
+      "path": "work/countup-fonts/format/generate.py",
+      "sha256": "cbf4e3d9ca3c7d40d2060100a2ceafe1760e26f4cd635ad43012dfe9a9b5a25f"
+    }
+  },
+  "limitations": [
+    "Not integrated into the current firmware renderer/asset blob and not flashed by this work.",
+    "Original glyph RGBA8 and TileCharacters geometry are preserved; CPU f32 bilinear sampling, byte opacity and RGB565 over blending are tested adaptations, not original GPU framebuffer identity.",
+    "Fitting/camera/text parent transform and win actor placement remain caller-owned; actual world text bounds and signed parent scale must be forwarded to countup::Controller.set_bounds at the source update point.",
+    "Formats use MoneyHelper runtime decimal digits/separator and config thousand separator; no hardcoded USD/EUR assumptions. Multiplier source prefix is lowercase x, with decimals disabled.",
+    "Only original 0..9, comma, dot and lowercase x glyphs exist. The renderer also supports source ASCII space spacing; unavailable currency signs/other glyphs error rather than substitute.",
+    "Formatter subset rejects negative/nonfinite values, non-printable/non-ASCII strings, decimalDigits>9, scaled values beyond exact JS integers and insufficient output space.",
+    "Guarded upper-flash streaming throughput, IRQ/core-parking overhead, on-device frame cadence/audio continuity and physical digit appearance remain unmeasured.",
+    "The current reader performs an 8-byte row-index read and a separate encoded-row read of at most856 bytes per decoded nonblank row; compiled row offsets are an unimplemented optimization, not a measured result.",
+    "CPU bilinear full-canvas sampling is not an original GPU capture; shader edge-clamp/domain behavior and output RGB565 differ from an exact RGBA GPU framebuffer claim."
+  ],
+  "decode_tools": {
+    "work/animation-reference/decode.cjs": {
+      "path": "work/animation-reference/decode.cjs",
+      "bytes": 852,
+      "sha256": "5d710f16e353a545a0bfa2ce12cb3d5896705240ce996c028b385df142ca1412"
+    },
+    "work/animation-reference/basis_transcoder.js": {
+      "path": "work/animation-reference/basis_transcoder.js",
+      "bytes": 57529,
+      "sha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1"
+    },
+    "work/animation-reference/basis_transcoder.wasm": {
+      "path": "work/animation-reference/basis_transcoder.wasm",
+      "bytes": 527333,
+      "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a"
+    }
+  },
+  "production_source_artifacts": {
+    "outputs/wanted-round/src/countup_assets.rs": {
+      "path": "outputs/wanted-round/src/countup_assets.rs",
+      "bytes": 27256,
+      "sha256": "2c9246145775426033fc7b0f041bd643efb88b15c65671d0a1b19bd5b59e7eb5"
+    },
+    "outputs/wanted-round/tests/countup_assets.rs": {
+      "path": "outputs/wanted-round/tests/countup_assets.rs",
+      "bytes": 842513,
+      "sha256": "95957cb3a6efffe849cb034a2f837698510007a32e8a6b393abc85caef7233c6"
+    },
+    "outputs/wanted-round/assets/countup/metadata.json": {
+      "path": "outputs/wanted-round/assets/countup/metadata.json",
+      "bytes": 10883,
+      "sha256": "41dae23ca1616cf0ec7e52cf4a4d130b22225cf07422333f3558c45a190b3a43"
+    }
+  },
+  "full_canvas_pngs": {
+    "digits-0.png": {
+      "path": "outputs/wanted-round/assets/countup/digits-0.png",
+      "bytes": 70288,
+      "sha256": "1c11d5e5cd27ea58a97b12113949ca8f5ce5b38e0316db805969788978487c94"
+    },
+    "digits-1.png": {
+      "path": "outputs/wanted-round/assets/countup/digits-1.png",
+      "bytes": 48005,
+      "sha256": "41955f37d4026e84797079d65a46872da7c0ab8ef92f005f23ba0258a3735120"
+    },
+    "digits-10.png": {
+      "path": "outputs/wanted-round/assets/countup/digits-10.png",
+      "bytes": 14102,
+      "sha256": "84f95e7d4b84bc539c9e40fe60a3d6804e00f37f96631903a07ef96a5c899e10"
+    },
+    "digits-11.png": {
+      "path": "outputs/wanted-round/assets/countup/digits-11.png",
+      "bytes": 10623,
+      "sha256": "a74a82faeb0fb84f790255ceffdd8c5c0d38750087795cd66d7449dcd46c9ad1"
+    },
+    "digits-2.png": {
+      "path": "outputs/wanted-round/assets/countup/digits-2.png",
+      "bytes": 66165,
+      "sha256": "920239cdd18d84cb5d31ba37996eea5f17f06eb9bdf8e0b2c0b8cd7746e4fc5d"
+    },
+    "digits-3.png": {
+      "path": "outputs/wanted-round/assets/countup/digits-3.png",
+      "bytes": 68998,
+      "sha256": "d812502572c2e1522dd471f5e575e87e1507a21c35c9eec71dd87636c5f41aeb"
+    },
+    "digits-4.png": {
+      "path": "outputs/wanted-round/assets/countup/digits-4.png",
+      "bytes": 66270,
+      "sha256": "5f0c39de5de29e0c5ec34d299f61b594d2f0dff2019a7be8d1388e96053c61c4"
+    },
+    "digits-5.png": {
+      "path": "outputs/wanted-round/assets/countup/digits-5.png",
+      "bytes": 59990,
+      "sha256": "5ada6f1d813d449ce90ba6e8dae0f5b6f85b3e57a8145c5cdd554f6d4fd53170"
+    },
+    "digits-6.png": {
+      "path": "outputs/wanted-round/assets/countup/digits-6.png",
+      "bytes": 69069,
+      "sha256": "0161d0d81c206167f11ed670277112dc35d264d0beb6ef83da1c7e02e19a44d5"
+    },
+    "digits-7.png": {
+      "path": "outputs/wanted-round/assets/countup/digits-7.png",
+      "bytes": 57040,
+      "sha256": "471424fa91d36b6be48bacff492784204c5199739d45b9462d97c80a0f858020"
+    },
+    "digits-8.png": {
+      "path": "outputs/wanted-round/assets/countup/digits-8.png",
+      "bytes": 72473,
+      "sha256": "29b029bff08804ec70e13f443403305e2f39d0ea9657b05984b3c2305e500975"
+    },
+    "digits-9.png": {
+      "path": "outputs/wanted-round/assets/countup/digits-9.png",
+      "bytes": 69836,
+      "sha256": "c6774b888f20e8dba25c075df8865b207a011b25a34c4d553c1462d261672b7d"
+    },
+    "digits-x.png": {
+      "path": "outputs/wanted-round/assets/countup/digits-x.png",
+      "bytes": 52891,
+      "sha256": "c31c36af48a66db0b9688cac03f617d4a4b0110d541491e8f838dd48d05b4f51"
+    },
+    "digits_winline-0.png": {
+      "path": "outputs/wanted-round/assets/countup/digits_winline-0.png",
+      "bytes": 13597,
+      "sha256": "998701536122de63f3cc660f099e69b61e50eb0d3348246ffaaf56f95df36ac9"
+    },
+    "digits_winline-1.png": {
+      "path": "outputs/wanted-round/assets/countup/digits_winline-1.png",
+      "bytes": 9446,
+      "sha256": "170cf68efc5d13baf10541303c550659fc5d141cea0540edd89308372d90904e"
+    },
+    "digits_winline-10.png": {
+      "path": "outputs/wanted-round/assets/countup/digits_winline-10.png",
+      "bytes": 3026,
+      "sha256": "3c0fcfb57e84636eed0d57e6246596f39a35994aaccfd50a6cb85709208db53a"
+    },
+    "digits_winline-11.png": {
+      "path": "outputs/wanted-round/assets/countup/digits_winline-11.png",
+      "bytes": 2305,
+      "sha256": "f30c421cbaf3ef6035e72c25b09a309e4aadaacea42f0078003e548037a3e22a"
+    },
+    "digits_winline-2.png": {
+      "path": "outputs/wanted-round/assets/countup/digits_winline-2.png",
+      "bytes": 12741,
+      "sha256": "22a1913309c6815d4e30f3962fedd0a93dc51c5985d095258b6d5746d6edd8ed"
+    },
+    "digits_winline-3.png": {
+      "path": "outputs/wanted-round/assets/countup/digits_winline-3.png",
+      "bytes": 13212,
+      "sha256": "704250445ad4520db4be19e75f84776f34e6295f9962ffa0469f2ff3c22b594a"
+    },
+    "digits_winline-4.png": {
+      "path": "outputs/wanted-round/assets/countup/digits_winline-4.png",
+      "bytes": 13083,
+      "sha256": "70e2323c68c01704436f8975db376e47a22827bee0dde64f4382c79e5d338680"
+    },
+    "digits_winline-5.png": {
+      "path": "outputs/wanted-round/assets/countup/digits_winline-5.png",
+      "bytes": 11628,
+      "sha256": "fc73fd05db67fe4c4c72f146c08e5b54b8cbb5ef55dcb03f8ff69023d2cc523c"
+    },
+    "digits_winline-6.png": {
+      "path": "outputs/wanted-round/assets/countup/digits_winline-6.png",
+      "bytes": 13765,
+      "sha256": "ed3baa3c6ea17b2dddb48228175effe9a41f2e94489f29e7a13a36955884f4dd"
+    },
+    "digits_winline-7.png": {
+      "path": "outputs/wanted-round/assets/countup/digits_winline-7.png",
+      "bytes": 11643,
+      "sha256": "76157c509e400ee4b6d2903e532963d36a87498b3796574a9296080813577393"
+    },
+    "digits_winline-8.png": {
+      "path": "outputs/wanted-round/assets/countup/digits_winline-8.png",
+      "bytes": 14263,
+      "sha256": "2a9ee26556affb8f1c5dc057db4c29debd4cf62e6dc59cea98a5890b7a91a41f"
+    },
+    "digits_winline-9.png": {
+      "path": "outputs/wanted-round/assets/countup/digits_winline-9.png",
+      "bytes": 13722,
+      "sha256": "5d3558d3439e5f7d85470ffa295fef7a94920b0421a32a7ba5bbb22ad272a874"
+    },
+    "digits_winline-x.png": {
+      "path": "outputs/wanted-round/assets/countup/digits_winline-x.png",
+      "bytes": 10516,
+      "sha256": "9552859caf29ecd0887a5a08a15163dd59268796cee2183e26ed3078909e7402"
+    }
+  }
+}
