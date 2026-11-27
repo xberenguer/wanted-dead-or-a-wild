@@ -1,0 +1,48 @@
+   Compiling wanted-round v0.2.5 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.75s
+     Running tests/feature_intro.rs (target/debug/deps/feature_intro-93a00995c2a0c5bf)
+
+running 6 tests
+test directory_bounds_overlap_gap_flags_and_decoded_shapes_fail_before_lz4 ... ok
+test mixed_block_filters_and_audio_poll_match_no_poll_with_bounded_callbacks ... ok
+test exact_full_plate_uses_the_existing_canvas_circle_mask_after_copy ... ok
+test every_truncation_and_header_identity_or_reserved_mutation_is_rejected ... ok
+test compressed_crc_decoded_crc_and_full_frame_crc_are_separate_checks ... ok
+test all_filters_restore_every565_value_and_last_partial_block_exactly ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.84s
+
+     Running tests/feature_resident.rs (target/debug/deps/feature_resident-b16cbc8bd5f6187b)
+
+running 2 tests
+test corrupt_or_truncated_native_appendices_fail_before_any_drawing ... ok
+test resident_source_art_matches_independent_plate_and_keeps_base_offsets ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.41s
+
+     Running tests/green_logo.rs (target/debug/deps/green_logo-0857721abf1a5967)
+
+running 2 tests
+test source_fixture_coordinates_and_live_reel_translation_are_separate ... ok
+test genuine_logo_and_overlapped_footer_survive_all_rolling_stages_on_both_buffers ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.27s
+
+     Running tests/render_motion.rs (target/debug/deps/render_motion-47743d198346a83f)
+
+running 12 tests
+test each_strip_uses_authored_bounce_and_staggered_offline_deadline ... ok
+test authored_strip_preserves_signed_back_kick_and_overshoot_without_splicing_jumps ... ok
+test scaled_sprite_scissor_contains_every_write_including_negative_origins ... ok
+test reference_sprite_does_not_write_outside_its_cell_or_transparent_background ... ok
+test source_train_backing_has_no_sticky_position_holes ... ok
+test rolling_reels_do_not_slice_opaque_pixels_at_fixed_row_boundaries ... ok
+test sticky_foreground_is_stationary_but_its_transparent_area_keeps_the_moving_backing ... ok
+test all_game_overlays_stay_inside_reels_and_clear_with_a_reel_update ... ok
+test cached_symbols_match_psram_symbols_and_work_without_the_asset_slice ... ok
+test bonus_frames_preserve_the_original_wanted_logo_instead_of_overpainting_a_header ... ok
+test reel_only_updates_equal_full_render_and_preserve_caps_and_rng ... ok
+test dynamic_game_updates_match_full_frames_across_phase_changes_without_spill ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.54s
+

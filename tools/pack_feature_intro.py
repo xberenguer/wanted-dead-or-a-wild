@@ -11,7 +11,7 @@ import lz4.block
 base = Path(__file__).resolve().parents[1] / 'assets/feature-intro'
 raw = (base / 'duel-golden.rgb565').read_bytes()
 assert len(raw) == 466 * 466 * 2
-assert hashlib.sha256(raw).hexdigest() == 'c59141c5d0b8b283f64bc4e5caad0507e927b07729feebd5752e417db83133be'
+assert hashlib.sha256(raw).hexdigest() == '11b8ebe2bb0f78a81faef4dc477acca32d53f1cfa4dddc9a1f02ecc94f137630'
 result = bytearray(1008)
 result[:8] = b'WFSPL001'
 struct.pack_into('<IHHHBBII', result, 8, 0, 466, 466, 59, 2, 8, 1008, zlib.crc32(raw))

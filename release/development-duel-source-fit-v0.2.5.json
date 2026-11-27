@@ -1,0 +1,56 @@
+{
+  "status": "Installed/readback verified; native static source-fit frame PASS",
+  "version": "0.2.5 development",
+  "base_code_commit": "6f210a4",
+  "changes": "Literal original466-squareCameraFit replaces rejected independentplacements; userselectedmiddle; all40560dialogalpha pixelsinsidecircle",
+  "app_sha256": "fcac75443f16330d0beeef3f3721882774f3f4a2b13a9cd6abdaa432d42c1c62",
+  "app_bytes": 1066256,
+  "art_sha256": "87adc352034c51aa0d9e1c5b3abbea785b48c213e7ab7d866ef27dda91207ee8",
+  "art_bytes": 267471,
+  "header_sha256": "5faeb9435cbed8602b33eec5428c7b431ad45b065796113ffa8401853cc040fa",
+  "source_fit_crc32": "e77fe0a9",
+  "checks": [
+    "corrected source-fit art/header opens on native boot",
+    "all217156 native pixels equal independent source-fit565 golden aftercirclemask",
+    "complete434312-byte pinned capture sourceCRC matched",
+    "one200x bonus debit; arming/opening do not debit; tenFS retained",
+    "volume1% sound/music true; zero software audio/VS/FX/clock errors",
+    "leftonDuelIntroforuser; animatedmascot/fades not implemented"
+  ],
+  "native_pixels_matched": 217156,
+  "native_snapshot": [
+    {
+      "name": "middle-source-fit",
+      "slot": 1,
+      "sequence": 16,
+      "crc32": "bcde8dc6",
+      "bytes": 434312
+    }
+  ],
+  "volume_percent": 1,
+  "source_derived_geometry": "Original90/170/50/60 styles, sourceanchors,3linewrap,VS350canvas/253x235trim, exactCameraFit; noadditionalcircleenlargement",
+  "reserved_spare_psram_bytes": 96868,
+  "prior_validation": "287host+33standalone beforethisassetchange;22targetedasset/render checks plus6 sourcefit proofs passed; noGame/RNG change",
+  "limitations": [
+    "staticpose only; four-second native mascot animation stagedseparately",
+    "originalfades/flicker/audio/continuationchoreography incomplete",
+    "CPU-MSDF/outline/RGB565 conversions do notestablishoriginalGPU pixels",
+    "startup/live-mode/funding workflow notimplemented yet"
+  ],
+  "collector_retries": [
+    "initialUSBportnotyetreenumerated; no gameactions",
+    "nextcollectorresumedpaidBaseSpin and stoppedreadonly; finalcollectorwaitednaturallyforReady"
+  ],
+  "evidence_sha256": {
+    "source-manifest.json": "3f49bdf909e98d1f205028fff685d0fdd19547a309e9cb5a427c33772681a05f",
+    "boot.log": "f4b994d216a933b6d3e29e81250f8f326253d42574be390c53f04c50f0ed03f1",
+    "middle-native.png": "88551a0f52e9da5b7f00493f4d269ec75d07028765f967f98c82bc69804ff806",
+    "app-install.json": "97f21d22cae245d21c0baf519ee7750820bc54823a1e64b41f1ba07b4791d641",
+    "sdk-build.log": "aa4854f30534ed75e42277de6d5b6c701525e8ad9fdd5467d06f2145396ffa9a",
+    "art-install.json": "d67a1cf7725d2b938d3a6c3d775bde13cbc7e9d203ad8a3a8c7b920795d1c3bc",
+    "host-tests.log": "b65dac764790dbf30c695c10a06c7feca27418e2d2aafdd009d54e31f6595e72",
+    "device-checks.json": "6a1bd7ef1f80c960eea044e79d2c42e514ff35134aa51df011a5f387f1f04845",
+    "device-serial.log": "1c9d99740cd9f2ab3de7207be2f7ce2a85a692df5022bd697a56cdd8d6e0c1f7",
+    "guard-proof.json": "b9657bedcd7f7109f2048f9b858bad8e75faffe4b0866e2fa6f99176e0325463"
+  }
+}

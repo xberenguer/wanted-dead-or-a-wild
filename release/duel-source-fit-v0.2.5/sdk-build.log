@@ -1,0 +1,272 @@
+   Compiling compiler_builtins v0.1.160 (/Users/xyz/.rustup/toolchains/roulette-esp/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/Users/xyz/.rustup/toolchains/roulette-esp/lib/rustlib/src/rust/library/core)
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling litrs v1.0.1
+   Compiling esp-metadata-generated v0.5.3
+   Compiling hashbrown v0.17.1
+   Compiling equivalent v1.0.3
+   Compiling ident_case v1.0.1
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling embedded-io-async v0.6.1
+   Compiling somni-parser v0.3.1
+   Compiling version_check v0.9.5
+   Compiling embedded-hal-async v1.0.0
+   Compiling ryu v1.0.23
+   Compiling itoa v1.0.19
+   Compiling unsafe-libyaml v0.2.11
+   Compiling heapless v0.9.3
+   Compiling document-features v0.2.12
+   Compiling esp-rom-sys v0.1.5
+   Compiling heapless v0.8.0
+   Compiling generic-array v0.14.7
+   Compiling indexmap v2.14.2
+   Compiling portable-atomic v1.15.0
+   Compiling embassy-sync v0.8.0
+   Compiling autocfg v1.5.1
+   Compiling fnv v1.0.7
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling embassy-time-driver v0.2.2
+   Compiling winnow v1.0.5
+   Compiling strsim v0.11.1
+   Compiling num-traits v0.2.19
+   Compiling object v0.37.3
+   Compiling xtensa-lx-rt v0.23.0
+   Compiling embassy-sync v0.6.2
+   Compiling embassy-sync v0.7.2
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling esp32s3 v0.36.0
+   Compiling embassy-hal-internal v0.4.0
+   Compiling somni-expr v0.3.2
+   Compiling esp-sync v0.3.0
+   Compiling paste v1.0.15
+   Compiling memchr v2.8.3
+   Compiling heck v0.5.0
+   Compiling termcolor v1.4.1
+   Compiling jiff-core v0.1.5
+   Compiling indoc v2.0.8
+   Compiling esp-storage v0.10.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/firmware/storage-patch)
+   Compiling somni-template v0.3.2
+   Compiling toml_parser v1.1.5+spec-1.1.0
+   Compiling log v0.4.35
+   Compiling esp-metadata-generated v0.4.0
+   Compiling esp-println v0.17.0
+   Compiling toml_edit v0.25.19+spec-1.1.0
+   Compiling jiff v0.2.43
+   Compiling proc-macro-crate v3.5.0
+   Compiling darling_core v0.24.1
+   Compiling darling_core v0.21.3
+   Compiling serde_derive v1.0.229
+   Compiling bitfield-macros v0.19.5
+   Compiling xtensa-lx-rt-proc-macros v0.5.0
+   Compiling strum_macros v0.27.2
+   Compiling delegate v0.13.5
+   Compiling esp-hal-procmacros v0.23.0
+   Compiling darling_macro v0.21.3
+   Compiling darling_macro v0.24.1
+   Compiling darling v0.21.3
+   Compiling enumset_derive v0.15.1
+   Compiling darling v0.24.1
+   Compiling instability v0.3.14
+   Compiling serde_yaml v0.9.34+deprecated
+   Compiling esp-config v0.8.0
+   Compiling esp-hal v1.2.2 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/firmware/hal-patch)
+   Compiling esp-bootloader-esp-idf v0.6.0
+   Compiling stable_deref_trait v1.2.1
+   Compiling typenum v1.20.1
+   Compiling critical-section v1.2.0
+   Compiling byteorder v1.5.0
+   Compiling cfg-if v1.0.5
+   Compiling futures-core v0.3.34
+   Compiling nb v1.1.0
+   Compiling embedded-io v0.6.1
+   Compiling futures-sink v0.3.34
+   Compiling embedded-io v0.7.1
+   Compiling embedded-hal v1.0.0
+   Compiling nb v0.1.3
+   Compiling void v1.0.2
+   Compiling as-slice v0.2.1
+   Compiling hash32 v0.3.1
+   Compiling embedded-io-async v0.7.0
+   Compiling embedded-hal v0.2.7
+   Compiling futures-task v0.3.34
+   Compiling pin-project-lite v0.2.17
+   Compiling futures-util v0.3.34
+   Compiling aligned v0.4.3
+   Compiling xtensa-lx v0.13.0
+   Compiling vcell v0.1.3
+   Compiling embedded-storage v0.3.2
+   Compiling embassy-time v0.5.1
+   Compiling embedded-storage-async v0.4.2
+   Compiling block-device-driver v0.2.0
+   Compiling embassy-usb-driver v0.2.2
+   Compiling embassy-futures v0.1.2
+   Compiling gcd v2.3.0
+   Compiling hybrid-array v0.4.15
+   Compiling fugit v0.5.0
+   Compiling sdio v0.5.3
+   Compiling static_cell v2.1.1
+   Compiling embedded-can v0.4.1
+   Compiling rand_core v0.6.4
+   Compiling rand_core v0.9.5
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling rand_core v0.10.1
+   Compiling digest v0.10.7
+   Compiling strum v0.27.2
+   Compiling bytemuck v1.25.2
+   Compiling ufmt-write v0.1.0
+   Compiling embassy-usb-synopsys-otg v0.4.0
+   Compiling embassy-embedded-hal v0.6.0
+   Compiling enumset v1.1.15
+   Compiling bitfield v0.19.5
+   Compiling wanted-round v0.2.5 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.1
+   Compiling wanted-waveshare v0.2.5 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/firmware)
+warning: unused import: `self`
+ --> src/vs_assets.rs:7:23
+  |
+7 |     numeric_overlay::{self, NumericPlayer},
+  |                       ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: multiple fields are never read
+  --> src/power.rs:8:9
+   |
+ 3 | pub struct Power {
+   |            ----- fields in this struct
+...
+ 8 |     pub led_off: bool,
+   |         ^^^^^^^
+ 9 |     pub led_config: u8,
+   |         ^^^^^^^^^^
+10 |     pub led_drive: u8,
+   |         ^^^^^^^^^
+11 |     pub amp_on: bool,
+12 |     pub amp_output: bool,
+   |         ^^^^^^^^^^
+13 |     pub amp_mode: u8,
+   |         ^^^^^^^^
+14 |     pub amp_drive: u8,
+   |         ^^^^^^^^^
+15 |     pub amp_function: u8,
+   |         ^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `keep_status_led_off` and `verify_amplifier` are never used
+  --> src/power.rs:95:12
+   |
+18 | impl Power {
+   | ---------- methods in this implementation
+...
+95 |     pub fn keep_status_led_off(&mut self) {} // No M5PM1 on this board; never write its addresses.
+   |            ^^^^^^^^^^^^^^^^^^^
+96 |     pub fn verify_amplifier(&mut self) {
+   |            ^^^^^^^^^^^^^^^^
+
+warning: constant `TILE_WIDTH` is never used
+ --> src/round_panel_layout.rs:7:11
+  |
+7 | pub const TILE_WIDTH: usize = 64;
+  |           ^^^^^^^^^^
+
+warning: constant `TILE_HEIGHT` is never used
+ --> src/round_panel_layout.rs:8:11
+  |
+8 | pub const TILE_HEIGHT: usize = 56;
+  |           ^^^^^^^^^^^
+
+warning: constant `MAX_TILE_BYTES` is never used
+ --> src/round_panel_layout.rs:9:11
+  |
+9 | pub const MAX_TILE_BYTES: usize = TILE_WIDTH * TILE_HEIGHT * 2;
+  |           ^^^^^^^^^^^^^^
+
+warning: methods `right`, `bytes`, and `contains` are never used
+  --> src/round_panel_layout.rs:20:18
+   |
+19 | impl LogicalRect {
+   | ---------------- methods in this implementation
+20 |     pub const fn right(self) -> usize {
+   |                  ^^^^^
+...
+26 |     pub const fn bytes(self) -> usize {
+   |                  ^^^^^
+...
+29 |     pub const fn contains(self, x: usize, y: usize) -> bool {
+   |                  ^^^^^^^^
+
+warning: constant `BONUS_HEADER` is never used
+  --> src/round_panel_layout.rs:60:11
+   |
+60 | pub const BONUS_HEADER: LogicalRect = LogicalRect {
+   |           ^^^^^^^^^^^^
+
+warning: function `logical_index` is never used
+   --> src/round_panel_layout.rs:125:14
+    |
+125 | pub const fn logical_index(native_x: usize, native_y: usize, flipped: bool) -> usize {
+    |              ^^^^^^^^^^^^^
+
+warning: function `wire_pixel` is never used
+   --> src/round_panel_layout.rs:132:8
+    |
+132 | pub fn wire_pixel(pixels: &[u16], native_x: usize, native_y: usize, flipped: bool) -> [u8; 2] {
+    |        ^^^^^^^^^^
+
+warning: function `pack_tile` is never used
+   --> src/round_panel_layout.rs:141:8
+    |
+141 | pub fn pack_tile(
+    |        ^^^^^^^^^
+
+warning: fields `line`, `rows`, `line_segments`, and `line_pixels` are never read
+   --> src/win_assets.rs:181:5
+    |
+179 | pub struct DeviceEffects<'a, 'f> {
+    |            ------------- fields in this struct
+180 |     sticky: DevicePlayer<'a, 'f>,
+181 |     line: DevicePlayer<'a, 'f>,
+    |     ^^^^
+...
+184 |     rows: RowCache<'a>,
+    |     ^^^^
+...
+190 |     pub line_segments: u32,
+    |         ^^^^^^^^^^^^^
+191 |     pub line_pixels: u32,
+    |         ^^^^^^^^^^^
+
+warning: methods `draw_sticky`, `draw_sticky_staged`, `draw_line_segment`, and `line_row_slots` are never used
+   --> src/win_assets.rs:216:12
+    |
+195 | impl DeviceEffects<'_, '_> {
+    | -------------------------- methods in this implementation
+...
+216 |     pub fn draw_sticky(
+    |            ^^^^^^^^^^^
+...
+248 |     pub fn draw_sticky_staged(
+    |            ^^^^^^^^^^^^^^^^^^
+...
+321 |     pub fn draw_line_segment(
+    |            ^^^^^^^^^^^^^^^^^
+...
+352 |     pub fn line_row_slots(&self) -> usize {
+    |            ^^^^^^^^^^^^^^
+
+warning: `wanted-waveshare` (bin "wanted-waveshare") generated 13 warnings (run `cargo fix --bin "wanted-waveshare" -p wanted-waveshare` to apply 1 suggestion)
+    Finished `release` profile [optimized + debuginfo] target(s) in 59.30s
+esptool.py v4.9.0
+Creating esp32s3 image...
+Merged 2 ELF sections
+Successfully created esp32s3 image.
+{"bytes": 1066256, "sha256": "fcac75443f16330d0beeef3f3721882774f3f4a2b13a9cd6abdaa432d42c1c62"}

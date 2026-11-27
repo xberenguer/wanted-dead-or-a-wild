@@ -27,7 +27,7 @@ fn resident_source_art_matches_independent_plate_and_keeps_base_offsets() {
     assert_eq!(&data[..BASE.len()], BASE);
     assert_eq!(
         intro::Pack::open(INTRO).unwrap().header().frame_crc32,
-        0x6d0084e1
+        0xe77fe0a9
     );
     let mut app = App::new(345);
     assert!(app.game.buy(Mode::Duel, 0));

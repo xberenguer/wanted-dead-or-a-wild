@@ -1,0 +1,17 @@
+{
+  "accepted_apps": [
+    "3b67c692169558e4898a30ca40daf9a4d4d960aec6126debcb0ea8ee007da432",
+    "7bb117ed4084520a204eebf3b469116498bd93ddab1db82ca1902dbf7fb7d599"
+  ],
+  "original_guard_cases": 16,
+  "physical_prefix_cases_retained": 880,
+  "new_known7bb_corrected_pack_model": "PASS",
+  "unknown_app_rejected": "PASS",
+  "pack_sha256": "87adc352034c51aa0d9e1c5b3abbea785b48c213e7ab7d866ef27dda91207ee8",
+  "script_sha256": {
+    "work/install_duel_intro.py": "34542336017662d11519eee45b274f4512b6f56fae38d08e2fb10a3e41dcf824",
+    "work/test_duel_intro_install.py": "9d746458b216056b2e97de0199f0af9882c8847b9e7e652b688bac69e293ad5a",
+    "work/duel-intro-install/frozen-dual-appendix-guard.py": "492c7d3f3e833d4e8398a22d0cb2001cfcc1aa3ad887fac1abc40d689302c043",
+    "work/duel-intro-install/frozen-dual-appendix-tests.py": "9d746458b216056b2e97de0199f0af9882c8847b9e7e652b688bac69e293ad5a"
+  }
+}

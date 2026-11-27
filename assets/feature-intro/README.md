@@ -1,16 +1,20 @@
 # Duel static introduction plate
 
-This is a static milestone, not the completed animated introduction. It uses
-the genuine Duel background, the correct mascot pose3, VS emblem, source font
-atlases, English wording, and palette. The dialog is fitted for the round
-screen. The source camera projection and font conversion are recorded in
-projection.json; source.json records provenance and hashes.
+This static milestone uses the genuine Duel background, correct mascot pose3,
+VS emblem, source font atlases, English wording and palette. The layout is the
+literal original CameraFit for a466-square viewport, preserving the original
+anchors,90/170/50/60 text styles, three-line body and trimmed VS350canvas.
+The user selected this middle reference preview. No additional circular fit,
+independent role placement or enlargement is applied: all40,560 nonzero dialog
+alpha pixels already fit the circle, including over15 pixels of reserve.
 
-The independent source-art565 golden is the packing input. Reproduce and compare
+projection.json records literal text/camera replay, source identities, visibility
+proof and CPU-MSDF/outline conversion limits. source.json records hashes. The
+independent source-art565 golden is the packing input. Reproduce and compare
 with `python tools/pack_feature_intro.py` using Python lz4. The target stores
-duel.bin at 0xd1b000 and loads it into a separate immutable PSRAM appendix before
-audio starts. The executable includes only its 64-byte identity header.
+duel.bin at0xd1b000 and loads it into a separate immutable PSRAM appendix before
+audio starts. The executable includes only its64-byte identity header.
 
-Moving mascot, original fades, and all remaining feature introductions are
-still outstanding. This file does not assert pixel-identical original GPU
-rasterization or completed feature coverage.
+This does not yet animate the four-second mascot loop or reproduce the original
+fades/flicker, audio and complete transition choreography. CPU conversion and a
+single pose do not establish original GPU pixel or complete animation parity.

@@ -1,5 +1,5 @@
 {
-  "status": "Static source-art plate; animated mascot and enter/exit choreography remain incomplete",
+  "status": "Static genuine source-art plate using literal original466-squareCameraFit; userselectedmiddle; mascotmotion/fades stillunfinished",
   "source": {
     "source_url": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
     "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
@@ -228,8 +228,8 @@
       "main_scene_background_may_pulse_under_opaque_splash": true
     }
   },
-  "packed_sha256": "ddfb9f6de1235f54fd444cb1744b0d45ea896c88de72b93d3d891e85bbce75dc",
-  "rgb565_sha256": "c59141c5d0b8b283f64bc4e5caad0507e927b07729feebd5752e417db83133be",
-  "raw_crc32": 1828750561,
-  "layout": "Round adaptation; original fonts, artwork, English wording, and palette; see projection.json"
+  "packed_sha256": "87adc352034c51aa0d9e1c5b3abbea785b48c213e7ab7d866ef27dda91207ee8",
+  "rgb565_sha256": "11b8ebe2bb0f78a81faef4dc477acca32d53f1cfa4dddc9a1f02ecc94f137630",
+  "raw_crc32": 3883917481,
+  "layout": "Literal original camera/text metrics/styles/anchors/wrapping; noextra circularfit or manual roleplacement. All40560dialogalpha pixels fitroundglass. Seeprojection.json."
 }
