@@ -1,0 +1,54 @@
+{
+  "scope": "frozen burger-free HUD plus slim credit selection; reviewed host previews, native QA owned by root",
+  "runtime_source_sha256": "fbd078088ce89f11a90991fa25a4c759088a40014edd3edf91c48de2e6624ee2",
+  "credits_model_sha256": "f089937c1db9805c9f6e19442b8ef0a2766a7c005546166a87ae40d0a4c45f65",
+  "focused_tests": 54,
+  "warning_clean_focused": true,
+  "suites": {
+    "render_hud": 8,
+    "render_motion": 12,
+    "green_logo": 2,
+    "credits_app": 22,
+    "credits_display": 5,
+    "credits_editor": 5
+  },
+  "hud": {
+    "value_start_x": 110,
+    "ordinary_balance_and_win_each": 96,
+    "equal_field_budgets_by_bet_width": {
+      "41": 96,
+      "50": 91,
+      "59": 87
+    },
+    "end_x_max": 355,
+    "all17_bets_native16": true,
+    "icon_asset_poisoning_has_no_output_effect": true,
+    "partial_full_mode_stake_cases": 85,
+    "HUD_rect_badge_transfer_bounds_fonts_cabinet_reels_unchanged": true
+  },
+  "credits": "selected green; unselected neutral; 1px dark border; no arrows; bold text and four integer digits retained",
+  "preview_sha256": {
+    "release/previews/hud-base-no-menu-v0.2.5.png": "ed037f4e20ce5b7d96542e5456ad8d0f66166c61de24c8fd593f497cbd6e6f13",
+    "release/previews/hud-duel-no-menu-v0.2.5.png": "e266034c42e234949562ab49ddefca25a87341ddf49d7bcf8e935934102c7ebe",
+    "release/previews/hud-train-no-menu-v0.2.5.png": "6b3d14bc318a88a8f5e04a5a84a8e7833fc05e33f405dab973e65c8d5855acd4",
+    "release/previews/hud-max-money-v0.2.5.png": "a0e8857deb4b46bbd89d0e28f79e9dbbfde81c2cb907bcafbe34e2df2eade9a0",
+    "release/previews/credits-insert-slim-v0.2.5.png": "f23539fb7b45fcfa2bc14914af607f3c7bfe5c38b6e356999b3dfb2b9d995b71",
+    "release/previews/credits-cancel-slim-v0.2.5.png": "c6cc1ed57ffe60fcd189de5b0c3f54cff24806c2373d416fc8143852587933e3",
+    "release/previews/credits-entry-slim-v0.2.5.png": "d681d7549a4dcd216f93da90cd29a4c2edf1fb6fdf140a631f94c8df7d9bd66e",
+    "release/previews/startup-slim-v0.2.5.png": "358727fba8e8dfef9e57054719ddcb63c51d0f98c077be0132ebc36ef360b9c4"
+  },
+  "no_new_runtime_assets_or_psram": true,
+  "full_host_tests_passed": 343,
+  "test_executables": 44,
+  "failed": 0,
+  "ignored": 0,
+  "full_warning_clean": false,
+  "existing_warnings": [
+    "warning: methods `run`, `generation`, and `id` are never used",
+    "warning: variant `InvalidState` is never constructed",
+    "warning: methods `phase` and `cancelled` are never used",
+    "warning: unused import: `self`"
+  ],
+  "stale_expected_rectangle_fix": "tests/stake_migration.rs WIN pixel extent272..355\u2192259..355; settlement/history/RNG checks unchanged",
+  "required_command": "CARGO_TARGET_DIR=work/host-target RUSTFLAGS='' cargo +stable test --manifest-path outputs/wanted-round/Cargo.toml --release --locked --offline --all-targets"
+}

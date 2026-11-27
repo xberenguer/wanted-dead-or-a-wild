@@ -1,0 +1,21 @@
+   Compiling wanted-round v0.2.5 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `release` profile [optimized] target(s) in 9.66s
+     Running tests/autoplay.rs (work/host-target/release/deps/autoplay-163d35d957f77b6c)
+
+running 13 tests
+test hold_and_default_menu_start_infinite_and_clear_legacy_limits ... ok
+test autoplay_keeps_presentation_gates_without_the_25_second_idle_click_wait ... ok
+test every_complete_bonus_returns_to_infinite_base_play_without_a_button_press ... ok
+test bought_free_spins_continue_without_funds_and_only_stop_at_next_paid_round ... ok
+test insufficient_balance_stops_infinite_without_extra_debit ... ok
+test manual_stop_and_volume_menu_remain_available_during_a_feature_pause ... ok
+test ready_uses_source_150ms_and_bet_edits_keep_the_ui_500ms_gate ... ok
+test natural_base_triggers_finish_all_ten_free_spins_then_continue_forever ... ok
+test save_choices_are_compatible_and_never_restart_active_autoplay_on_boot ... ok
+test saved_infinite_preference_can_resume_auto_through_the_saved_bonus ... ok
+test the_last_finite_round_still_completes_its_triggered_bonus_then_stops ... ok
+test manual_hold_or_menu_stop_remains_effective_in_every_actual_phase ... ok
+test infinite_run_passes_every_finite_count_and_old_default_loss_boundary ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

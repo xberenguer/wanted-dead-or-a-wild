@@ -1,0 +1,51 @@
+{
+  "version": "0.2.5 development credit-entry checkpoint",
+  "source_commit": "b686bf4",
+  "app_sha256": "c89bf1d29d362e7365d803092f138ab4a52c87ffcbb8c6999162dbc9de9de16b",
+  "app_bytes": 1076608,
+  "installed": true,
+  "readback_verified": true,
+  "native_passed": true,
+  "native_evidence": "fresh-credits-v0.2.5/device-checks.json",
+  "host_tests": 335,
+  "standalone_tests": 33,
+  "quiet_preferences": {
+    "volume_percent": 1,
+    "sound": true,
+    "music": false
+  },
+  "checks": [
+    "freshzero boot; preferences retained",
+    "startup oneSelect opens credits",
+    "zero insertion rejected andcancel leavesbalance0",
+    "1000 insertion no wager; nextinput remainsseparate",
+    "menu additional4000 exactlyonce; balance5000",
+    "quiet volume1to0to1; channels unchanged",
+    "firstpaidspin single200minor debit",
+    "full10FS Duel infiniteauto to nextpaidBaseSpin",
+    "controlledUSBreset dropsgame/credits/history andkeepsquietprefs",
+    "fourfullnativeUIframes match217156 hostreferencepixels each"
+  ],
+  "native_crc_matched_captures": 6,
+  "performance_scope": "This checkpoint only; motion/VS counters include instrumented normalDuel run, not heavyTrain or optical acceptance.",
+  "known_limits": [
+    "Full original startup preloader,featureintro motion/cinematics not implemented",
+    "Custom credit entry is a Phoenix-derived offline adaptation",
+    "Original probabilities remain unavailable; provisional engine unchanged"
+  ],
+  "evidence_sha256": {
+    "standalone-checks.json": "c83b73ea19ee60c1fa1bdc88ca2129e6f83bbead89220479987298d3fee8f319",
+    "boot.log": "c07465a1bbe327f7bd491def37a886e5062f079ae5c3f02e47af086dd7f4d51a",
+    "app-install.json": "26a48c8152cbbb31261d89cb9fa05cba7f67173d66c0fc40e762ec6b9463e25e",
+    "sdk-build.log": "e862a528650dc00e5dd620f05ac901eb67efb8eec58a70a513ae52e75747fdb2",
+    "independent-review.md": "a607db226e6c9843f680a5bf42d9bdefc249ed59084c9057d12fcd173e9ed583",
+    "host-checks.json": "1be32372a88b27c38ec953ac42170dc431e57e2a855f108fa8eb1c16211160f0",
+    "host-tests.log": "eaaabd4a69db1e9ecaac55a62301d227856bd7e3dd1f4ee663d8060e5d63b0ad",
+    "source-files.json": "f780ba85e5d8ba48831940e89c001d32da5463509fb7002ff7b3c89adc084c5e",
+    "device-checks.json": "de6978533ffae49eb99b1b18f700fe3d695fbd8664fb61b92458c116ac3a307e",
+    "device-serial.log": "e281ca068dcf55c4ea4c520ccc160d6d61257130469f47977806717bd8114de8"
+  },
+  "host_reference_ui_pixels_each": 217156,
+  "host_reference_ui_frames": 4,
+  "host_reference_scope": "Independent host run of the Rust funding renderer versus native framebuffer, not an original casino-form or GPU reference."
+}

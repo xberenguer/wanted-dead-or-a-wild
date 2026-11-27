@@ -21,7 +21,7 @@
       "opening menu",
       "insufficient balance"
     ],
-    "reboot": "Active autoplay remains stopped after reboot. Only menu selections are stored in the optional AUTOPL01 save tail. Existing saves retain credits, outcomes, motion data and volume."
+    "reboot": "User override: each device boot resets credits, game, bonuses and history to zero/new gameplay. Sound/music/volume/brightness/stake/Turbo/menu preferences remain; active autoplay is off."
   },
   "source_timing_evidence": [
     {
@@ -72,12 +72,19 @@
   ],
   "offline_phase_policy": {
     "ready_base_delay_ms": 150,
-    "train_intro_ms": 31250,
-    "duel_and_collection_intro_ms": 26500,
+    "train_intro_ms": 6250,
+    "duel_and_collection_intro_ms": 1500,
     "showdown_intro_ms": 3300,
-    "feature_summary_ms": 26250,
-    "scope": "The compact engine currently folds the reference dialog and scene transitions into Intro/Summary. These deadlines are explicit sums of the source gates, preserving full scene time. They are not a claim that all original cinematic layers are rendered or that external casino result/network readiness is identical.",
+    "feature_summary_ms": 1250,
+    "scope": "Explicit user override removes the extra25-second click fallback from native autoplay. Current compact Intro/Summary phases retain these local presentation gates. Full original cinematic/countup sequencing is unfinished; these values are not complete original-screen timing parity.",
     "existing_animation_phases": "Spin, VS and Award timings are unchanged. Autoplay never calls quick-stop or manually skips their animations.",
     "finite_last_round": "When the final finite wager has started, autoplay continues its triggered bonus through Intro/Showdown/Summary before ending. It never places an extra base wager."
+  },
+  "user_overrides": {
+    "dialog_idle_wait_ms": 0,
+    "autoplay_default": "Infinite",
+    "active_after_boot": false,
+    "native_proof": "release/development-continuous-auto-v0.2.5.json",
+    "original_source_timing_below": "Source25-second fallback evidence retained unchanged as reference, not current native policy."
   }
 }

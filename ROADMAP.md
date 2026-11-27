@@ -1,53 +1,46 @@
 # Roadmap
 
-This is the planned sequence supplied for v0.2.2 through v0.2.26. It is an implementation plan, not a completion record. Work may move between versions when reference comparison or device testing exposes dependencies. GitHub uploads are scheduled every tenth patch version, beginning at v0.2.10.
+The user requested first publication **now at v0.2.5**, under `xberenguer/wanted-dead-or-a-wild`, private by default. The next milestones are **v0.2.10, v0.2.20, v0.2.30 and every tenth patch thereafter**. [release/current.json](release/current.json) records the actual source, release artifacts, installation, checks and publication state; a version number does not prove any of those outcomes.
 
-These first 25 versions are an initial planning window, not a cap. Development continues beyond v0.2.26 for as many versions as needed toward the full-fidelity goal, with no fixed completion version or date promised. GitHub uploads continue every tenth patch version, starting at v0.2.10.
+The original v0.2.2–v0.2.26 sequence is an initial planning window, not a cap or a promised completion date. Work can move between versions when source/reference comparison, hardware capacity or device evidence establishes a dependency. Continue beyond v0.2.26 for as many substantive versions as the full-fidelity goal requires. All evidenced screens and transitions are in scope, including startup, every feature, results, win tiers and common menus; unavailable server configuration stays explicit.
 
-## Verified baseline
+## Current checkpoint
 
-The last completed verification milestone is **v0.2.4**, with 167 host/standalone checks passing and final app readback verified. Its historical normal/Turbo/five-VS panel-completion averages were 31.74 / 31.58 / 31.38 FPS; the broader 1,981-interval motion run averaged 35.54 FPS, with a 100.382 ms worst interval and zero audio underruns or VS decoder errors. Music and the user's 1% volume were preserved. Controlled hard-reset entry/settings/award recovery checks passed without a second stake or duplicate payout. Full/scene transfers and USB snapshots are excluded, and averages do not establish a 30 FPS minimum or tear-free output. See [release/verification-v0.2.4.json](release/verification-v0.2.4.json).
+**v0.2.5 development** includes genuine VS playback/audio, source-corrected sticky/backing composition, title/card fixes, the installed source-fitted static Duel plate, continuous infinite autoplay, hybrid quiet volume controls, the custom credit workflow, calm action selection and the wider burger-free HUD. Every boot intentionally resets credits, active/owed gameplay and history while retaining preferences. This user instruction supersedes the earlier full-session-resume goal; legacy checkpoint tests remain historical compatibility evidence.
 
-The installed build is now **v0.2.5 development**, with source-corrected Train sticky/backing composition, original sticky glow and sound, expanded effect transfers and compatible visual saves. It passes 254 host checks, with 33 checks retained for unchanged standalone modules, plus quiet regular/Train device checks. Audio is serviced between sticky draws; the repeated muted diagnostic drops from two underruns to zero. Heavy Train runs at 16.579 FPS for 25 synchronized glows, below target; performance, complete ordinary wins/countups, moving-object depth/lifecycle, bonus cinematics, lighting, music/audio synchronization and optical acceptance remain unfinished. See [current development evidence](release/development-audio-poll-v0.2.5.json). Proprietary ordered reel strips, outcome probabilities and server action order are unknown; provisional weights and local left-to-right VS action order remain explicit. Earlier version measurements remain historical evidence.
+The current app has passed SDK compilation, complete app readback and native interface/workflow checks; **343 host tests and 33 unchanged standalone checks pass**. The final native scope covers zero-boot/funding/cancel/quiet controls/ten-free-spin autoplay/reset checks, nine CRC captures and five complete host/native UI comparisons. Consult [current interface evidence](release/development-interface-v0.2.5.json) for exact identity and scope. Host snapshots establish declared converted targets, not original GPU or optical identity.
 
-VS work originally assigned to v0.2.6–v0.2.8 was consolidated into v0.2.4. Those rows record work done early, not three additional releases of the same feature. Later unimplemented work can move forward as device/reference checks establish the next scope; version numbers must not be padded to preserve the initial allocation.
+The corrected static Duel image is installed; its original four-second mascot loop, flicker/fades and complete entry choreography are unfinished. The genuine Train blue overlay still lacks its separate carriage/rails/fog/focus scene. Full ordinary wins, green paylines/countups, moving-object lifecycle/depth, other feature cinematics, lighting, audio synchronization and optical acceptance remain open. The historical corrected 25-glow Train sample averaged about **16.6 FPS**, below target. The final normal-mode instrumented Duel VS subset averaged about **28.10 FPS** over 380 intervals; it does not remeasure heavy Train performance or establish a minimum rate.
 
-The latest source includes a measured [math audit](docs/MATH_AUDIT.md), original
-bonus-buy card, static Duel introduction and source Reel-offset correction. The title/card app and icon data are now installed/readback verified, with quiet native captures and controls passing; see [current evidence](release/development-title-card-v0.2.5.json). The static Duel draft failed proportion review and is deliberately uninstalled. Train carriage/rails have an isolated
-source-derived textured-quad prototype; the installed blue scene remains incomplete.
-Original probabilities are still unavailable, and the measured local model has
-large RTP discrepancies. Probability fidelity remains a separate outstanding task.
+The measured [native math audit](docs/MATH_AUDIT.md) remains materially different from the original: Base 104.7073%, Train/Duel/Dead buys 14.3139%/56.5300%/202.0446%. Original weighted strips, probabilities and ordered server actions are unavailable. Visual/UI progress does not calibrate those probabilities.
 
-## Planned versions
+## Substantive next work
 
-| Version | Intended work | Status |
+Original VS body, numeral motion and cue-routing scopes initially allocated to v0.2.6–v0.2.8 were delivered early in v0.2.4. Do not reserve duplicate releases for them. Choose the next implementation slots from remaining work and record their actual scope/evidence.
+
+| Version/window | Intended remaining work | Status and limits |
 | --- | --- | --- |
-| v0.2.2 | Maximum cabinet fit, reel proportions, icons, HUD, and reel seam fix. | Installed and tested; larger HUD values requested for the next update |
-| v0.2.3 | Larger 16px HUD values and 9px labels, separate FREE SPINS badge, direct left/right Volume editor, button-chord handling; investigate physical tearing and measure the display TE signal. | Installed and device-tested; 122 checks, 37.35 FPS recorded, 1% preserved, startup TE measured; user visual feedback remains open |
-| v0.2.4 | Integrate original VS body/numerals/choreography/audio, resume state, upper-flash staging, exact copy/mask optimizations, and two-buffer RAMWRC streaming. | Installed/readback verified; 167 checks, normal/Turbo/five-VS and controlled restart checks passed; 100 ms peaks and optical/audio acceptance remain open |
-| v0.2.5 | Replace improvised win presentation with original green payline/sticky assets and source sequencing; correct reference-backed HUD/bet gaps and investigate heavy frame-time peaks. | Development installed/readback verified; original sticky art/clock/sound and corrected backing/stencil/order/overflow are active. Source grouping/fonts/ordinary-win actors are staged; green lines and full countups remain unconnected. Heavy30FPS and reference acceptance remain open |
-| v0.2.6 (original allocation) | Play the original VS body animation. | Installed early in v0.2.4; no separate duplicate release reserved |
-| v0.2.7 (original allocation) | Match VS digit placement and motion. | Installed early in v0.2.4; device/reference acceptance remains part of its validation |
-| v0.2.8 (original allocation) | Match VS cue timing. | Routing/choreography installed early in v0.2.4; physical audio validation pending |
-| v0.2.9 | Match regular-win sequencing and overlays. | Planned |
-| **v0.2.10** | **First GitHub upload:** documentation, changelog, validation evidence, and explicit gaps. | Planned; no repository upload recorded |
-| v0.2.11 | Train intro presentation. | Planned |
-| v0.2.12 | Train sticky-wild visuals. | Original glow/clock/sound integrated early in v0.2.5 development; persistent carriage/rails/focus and complete scene presentation remain |
-| v0.2.13 | Train audio, music, and completion presentation. | Planned |
-| v0.2.14 | Duel intro presentation. | Planned |
-| v0.2.15 | Duel free-spin presentation. | Planned |
-| v0.2.16 | Dead Man's Hand intro presentation. | Planned |
-| v0.2.17 | Collection, multiplier, and respin presentation. | Planned |
-| v0.2.18 | Showdown presentation. | Planned |
-| v0.2.19 | Bonus exit presentation. | Planned |
-| **v0.2.20** | **Second GitHub upload:** matching source, release evidence, and device validation. | Planned |
-| v0.2.21 | Win counting and win tiers. | Planned |
-| v0.2.22 | Music layers, transitions, relative levels, and quiet volume control. | Planned |
-| v0.2.23 | HUD and menu typography closer to the original style. | Planned |
-| v0.2.24 | Resume coverage for every implemented phase. | Planned |
-| v0.2.25 | Extended performance, audio, and autoplay testing. | Planned |
-| v0.2.26 | Full reference comparison and corrections. | Planned; does not imply unavailable proprietary math can be recovered |
+| v0.2.2–v0.2.4 | Cabinet/reel fit, larger HUD, quiet controls, TE measurement, source VS body/numerals/choreography/audio and streaming panel path. | Historical installed/device-tested foundations; see CHANGELOG and their verification records. Average rates do not prove a frame minimum or tear-free output. |
+| v0.2.5 | Source-layer/title/card fixes, sticky audio service, corrected static Duel fit, infinite continuation, fresh-zero funding, refined credit/volume controls and a wider burger-free HUD. | Current development checkpoint; full fidelity, original math and heavy-effects 30 FPS are not complete. |
+| v0.2.6–v0.2.9 | Next substantive ordinary-win, feature-scene or performance work selected from the remaining tasks. | No padded VS re-releases; exact allocation follows reference and device results. |
+| **v0.2.10** | **Next publication milestone:** coherent source/artifacts, current evidence, changelog and explicit gaps. | Follows the first v0.2.5 publication policy; not the first upload. |
+| v0.2.11 | Train intro, blackout, carriage/rails arrival and reveal. | Source-derived prototype/evidence exists; complete native presentation remains. |
+| v0.2.12 | Complete Train sticky/scenery/focus presentation. | Glow, clocks, sound and separate backing are integrated; surrounding scene, lighting and full reference acceptance remain. |
+| v0.2.13 | Train music/audio transitions and completion presentation. | Planned; preserve current quiet preferences. |
+| v0.2.14 | Complete Duel intro animation and transitions. | Corrected static source-fit plate is installed; mascot loop/fades/flicker remain. |
+| v0.2.15 | Complete Duel free-spin event presentation. | Core VS mechanics/playback exist; other source layers, counts and scene timing remain. |
+| v0.2.16 | Dead Man's Hand intro presentation. | Planned. |
+| v0.2.17 | Collection, multiplier, bullet/reset and respin presentation. | Rules/counters exist; original pickup/cannon/focus choreography remains. |
+| v0.2.18 | Showdown entry and play presentation. | Rules exist; original skull/text/glow/placement/cannon sequencing remains. |
+| v0.2.19 | Bonus exits and total-win presentation. | Source fades, countups, click/future gates and cleanup still need complete rendering. |
+| **v0.2.20** | **Following publication milestone:** matching source/artifacts and device/reference evidence. | Record actual scope rather than imply all earlier planned rows are complete. |
+| v0.2.21 | Main win counting, tiers and ordinary-win backend connection. | Authentic assets/controller/font proofs exist; full gameplay connection remains. |
+| v0.2.22 | Music layers, transitions, relative levels and reference listening. | Hybrid quiet volume controls are implemented; original complete mixing/synchronization remains. |
+| v0.2.23 | Common HUD/menu/info/history presentation and typography. | Match evidenced original surfaces while retaining explicit round-device adaptations. |
+| v0.2.24 | Fresh-zero boot and preference durability across all saved phases/fault cases. | Core requested policy is implemented in v0.2.5; extend validation without restoring prior credits or owed rounds. Full-session resume is no longer the requested boot behavior. |
+| v0.2.25 | Extended performance/audio/autoplay testing and hitch analysis. | Include worst feature loads, staggered clocks and long runs; historical 25-glow 16.6 FPS and 100 ms peaks remain unresolved. |
+| v0.2.26 and beyond | Full-screen/reference timeline comparison and corrections. | Uncapped continuation; no assertion that unavailable proprietary math can be recovered. |
 
 ## Completion rule
 
-Change a row's status only after the implemented behavior, relevant host checks, physical-device observations, and reference comparison are recorded. Link the evidence and state remaining differences. Use [RELEASE_PROCESS.md](RELEASE_PROCESS.md) for milestone checks. Later GitHub milestones continue at v0.2.30, v0.2.40, and so on; their feature scope is not assigned here.
+Change a task's status only when implemented behavior, relevant host checks, device observations and reference comparison are recorded. Preserve provenance and distinguish original-source proof, converted CPU pixels, SDK build/readback, physical display/audio and publication. Use [RELEASE_PROCESS.md](RELEASE_PROCESS.md) for milestone evidence. Publication does not complete the full-fidelity goal.

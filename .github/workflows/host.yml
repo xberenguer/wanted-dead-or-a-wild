@@ -33,6 +33,8 @@ jobs:
         run: cargo +stable test --locked --all-targets
       - name: Verify safe build-cache cleanup
         run: python3 tools/test_cleanup_builds.py
+      - name: Check current release and capture evidence
+        run: python3 tools/check_current_release.py
       - name: Test panel rotation and framebuffer ownership on the host
         shell: bash
         run: |

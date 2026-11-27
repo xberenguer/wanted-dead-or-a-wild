@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "version": "0.2.5",
+  "channel": "development preview",
+  "repository": "https://github.com/xberenguer/wanted-dead-or-a-wild",
+  "tag": "v0.2.5",
+  "source": {
+    "commit": "c694345514754bfa8ed78b197bbd2100e09c5a9b",
+    "fingerprints": "release/interface-v0.2.5/source-files.json",
+    "scope": "Exact production source fingerprints recorded before and after the SDK build. Documentation/evidence are committed separately."
+  },
+  "firmware": {
+    "filename": "wanted-waveshare-v0.2.5.bin",
+    "sha256": "396abab56d820f9549267bd47bbde5f6d652c615360e93a2e09445bf6f2fe5ef",
+    "bytes": 1076320,
+    "app_offset": "0xef0000",
+    "app_limit_bytes": 1114112
+  },
+  "device": {
+    "target": "Waveshare ESP32-S3-Touch-AMOLED-1.75C",
+    "display_pixels": [
+      466,
+      466
+    ],
+    "flash_bytes": 33554432,
+    "psram_bytes": 8388608,
+    "installation_scope": "App-only update for the existing verified custom layout; not a generic clean-device installer."
+  },
+  "installation": {
+    "readback_verified": true,
+    "evidence": "release/interface-v0.2.5/app-install.json",
+    "protected_assets": "Pinned asset headers/protected regions checked by the updater. Earlier full asset readbacks remain separate evidence; this app-only update does not reread every asset payload."
+  },
+  "checks": {
+    "host": {
+      "passed": true,
+      "tests": 343,
+      "test_executables": 44,
+      "warning_clean": false,
+      "warning_categories": [
+        "warning: methods `run`, `generation`, and `id` are never used",
+        "warning: variant `InvalidState` is never constructed",
+        "warning: methods `phase` and `cancelled` are never used",
+        "warning: unused import: `self`"
+      ],
+      "evidence": "release/interface-v0.2.5/host-checks.json"
+    },
+    "standalone": {
+      "passed": true,
+      "tests": 33,
+      "additional_checks": [
+        "three compare-only Node source replays",
+        "four Python cleanup safety tests"
+      ],
+      "evidence": "release/interface-v0.2.5/standalone-checks.json"
+    },
+    "native": {
+      "passed": true,
+      "evidence": "release/interface-v0.2.5/device-checks.json",
+      "checks": [
+        "freshzero boot; preferences retained",
+        "startup oneSelect opens credits",
+        "zero insertion rejected andcancel leavesbalance0",
+        "1000 insertion no wager; nextinput remainsseparate",
+        "menu additional4000 exactlyonce; balance5000",
+        "quiet volume1to0to1; channels unchanged",
+        "firstpaidspin single200minor debit",
+        "full10FS Duel infiniteauto to nextpaidBaseSpin",
+        "controlledUSBreset dropsgame/credits/history andkeepsquietprefs",
+        "five native UI frames match217156 host reference pixels each; slim focus has no arrows; paid spin preserves942 original green title pixels"
+      ],
+      "host_native_hud_pixels": 9797,
+      "original_green_title_pixels_in_paid_spin": 942,
+      "crc_matched_frames": 9,
+      "host_reference_matched_frames": 5,
+      "reference_scope": "Rust host funding UI versus native framebuffer; not an original casino-form or GPU identity claim."
+    }
+  },
+  "quiet_test_settings": {
+    "volume_percent": 1,
+    "sound": true,
+    "music": false,
+    "physical_audio_acceptance": "Not independently established by software counters."
+  },
+  "boot_policy": "Each boot resets credits, active rounds, bonuses and history to zero/new gameplay; preferences remain and autoplay is off.",
+  "credit_ui": {
+    "minimum_integer_digits": 4,
+    "maximum_insert_minor": 999999999,
+    "input_source": "Phoenix 6de826e4421e2371b6180d7154537bad46bef0fe",
+    "presentation": "User-requested offline funding adaptation with original Wanted background/fonts and clear selected-action markers."
+  },
+  "performance": {
+    "scope": "Firmware panel-motion/VS counters during normal-mode instrumented Duel QA; no minimum-FPS, heavy Train or optical acceptance claim.",
+    "panel_motion": {
+      "count": 1682,
+      "avg_us": 28772,
+      "worst_us": 77151
+    },
+    "vs_panel_subset": {
+      "count": 380,
+      "avg_us": 35589,
+      "worst_us": 77151
+    },
+    "summary_to_base_wall_seconds": 1.49
+  },
+  "required_assets": {
+    "assets/wanted-assets.bin": {
+      "offset": "0x800000",
+      "bytes": 5350420,
+      "sha256": "a3dd60838765722213cba5f6717df751e51b3ecb2ceaee9de2d8b89e8d3c4cf7"
+    },
+    "assets/feature-intro/duel.bin": {
+      "offset": "0xd1b000",
+      "bytes": 267471,
+      "sha256": "87adc352034c51aa0d9e1c5b3abbea785b48c213e7ab7d866ef27dda91207ee8"
+    },
+    "assets/vs/header.bin": {
+      "offset": "0x1000000",
+      "bytes": 4096,
+      "sha256": "b0503682946326139d781d3862263dc18d44763dbbd17d11b6c936515ee8d4ae"
+    },
+    "assets/vs/body.bin": {
+      "offset": "0x1001000",
+      "bytes": 13138568,
+      "sha256": "f7807fd8085debace9b2b00a8fdc3c5b535aceb0d740a6672432986269ac9474"
+    },
+    "assets/vs/metadata.bin": {
+      "offset": "0x1c89000",
+      "bytes": 72932,
+      "sha256": "9b467a34bf3ee79791a1ac18380c6c0231fb13c90f283a923404938a89703b73"
+    },
+    "assets/vs/glyphs.bin": {
+      "offset": "0x1c9b000",
+      "bytes": 196916,
+      "sha256": "d4d12805a1240eb6fd93fd304b203367cde6b6a870b6db2ec51963c3feac8584"
+    },
+    "assets/winfx/header.bin": {
+      "offset": "0x1ccc000",
+      "bytes": 4096,
+      "sha256": "de1eb12495c6f91222cbd56bb7775e361e17c2101c9d9cfbd0ea719bdfcbce1b"
+    },
+    "assets/winfx/sticky.bin": {
+      "offset": "0x1ccd000",
+      "bytes": 245864,
+      "sha256": "c6371264986a8da584b61dfb5da14664b3f1cbad1dfe02afb3347f7bf7fc06d5"
+    },
+    "assets/winfx/winline.bin": {
+      "offset": "0x1d0a000",
+      "bytes": 28896,
+      "sha256": "a11539b04b6063200a9d99b53b37e8f405e61a4fac3544698b00a4b9d0e264d5"
+    },
+    "assets/countup/fonts.bin": {
+      "offset": "0x1d12000",
+      "bytes": 2844714,
+      "sha256": "debecb6f7846a7042fe1a6de7a1818cad9c691d1a277d169d12651831a2d6700"
+    },
+    "assets/feature-buy/art.bin": {
+      "offset": "0x1fc9000",
+      "bytes": 71531,
+      "sha256": "09fef2fd8912be91aabc96821fdf2dbbfbd4e05e75def3146c0b1aef21c7de03"
+    }
+  },
+  "known_gaps": [
+    "Original proprietary outcome probabilities/reel strips are unavailable; measured provisional model differs materially from original RTP.",
+    "Original startup/preloader, animated bonus introductions/reveals/results and broader sound synchronization remain unfinished.",
+    "Train carriage/rails/focus, background lighting and full ordinary green-line/countup sequencing remain unfinished.",
+    "Earlier heavy Train checkpoint averaged 16.579 FPS; consistent 30 FPS and optical/reference acceptance are not established.",
+    "Current firmware build still depends on local ESP toolchain/linker/vendor setup; clean-clone firmware builds are not verified."
+  ],
+  "evidence_sha256": {
+    "release/interface-v0.2.5/standalone-checks.json": "c83b73ea19ee60c1fa1bdc88ca2129e6f83bbead89220479987298d3fee8f319",
+    "release/interface-v0.2.5/boot.log": "24e978d53d65705c80cb893d486bc8b32ecf9fabd0e9d3591b7cbe4da911acc1",
+    "release/interface-v0.2.5/independent-review.json": "c6f803cfd3a4926e9f33805232507c6b42a36f225951119bd5182d423943a719",
+    "release/interface-v0.2.5/focused-tests.log": "66c37942e970198a8eab51a384819fab9a427fb6f104d0caf3c11fcf8b8768f1",
+    "release/interface-v0.2.5/app-install.json": "f6227a8388e220f4e619ad0a5ff8880119dbcb87383ec962a94b10d51d72454f",
+    "release/interface-v0.2.5/sdk-build.log": "dba7b5c918a395db4e5f02bdc79b0d5f42ef205e77ff7c7705802b88b2163989",
+    "release/interface-v0.2.5/hud-pixel-proof.json": "484b85d967c3541a39408060c0c73b67c29017320b9f5672de54ba80e55ca8c9",
+    "release/interface-v0.2.5/host-checks.json": "756836d9436d98bc8b150f78e2bd5679e52afac52bf59b3c07687ada687ab38a",
+    "release/interface-v0.2.5/host-tests.log": "8de183015ec7331ba6d85768bb90876a60138e3b543859178b7ad1a48e54cddf",
+    "release/interface-v0.2.5/source-files.json": "c2fd5be7cf9c8ce200be90920d250e721878078ffb9aa27fcb9d7be7b5feacd3",
+    "release/interface-v0.2.5/device-checks.json": "cbda068d6af21be04e192193b004d44bab72cf8ddbbb392e97994fcd3dfe304d",
+    "release/interface-v0.2.5/device-serial.log": "4d0375a777c666bcb1f8877f4104ae6469a2a25ec52603aa456bacc8b55afc21"
+  }
+}

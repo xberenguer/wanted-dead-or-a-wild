@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "app_sha256": "396abab56d820f9549267bd47bbde5f6d652c615360e93a2e09445bf6f2fe5ef",
+  "host_native_hud_pixels_matched": 9797,
+  "rects": [
+    [
+      108,
+      399,
+      251,
+      31
+    ],
+    [
+      185,
+      433,
+      96,
+      21
+    ]
+  ],
+  "scope": "Current Rust host HUD versus native funded Base; no burger icon; no original GPU identity claim."
+}

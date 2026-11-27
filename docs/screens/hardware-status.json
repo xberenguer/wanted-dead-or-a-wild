@@ -1,5 +1,7 @@
 {
-  "source": "root hardware handoff during this audit",
+  "historical_snapshot": true,
+  "current_record": "../../release/current.json",
+  "source": "historical root hardware handoff at title/card audit; later builds are in current_record",
   "production_source_commit": "650089d",
   "installed_last_verified_app_sha256": "7bb117ed4084520a204eebf3b469116498bd93ddab1db82ca1902dbf7fb7d599",
   "candidate_app_sha256": "7bb117ed4084520a204eebf3b469116498bd93ddab1db82ca1902dbf7fb7d599",

@@ -1,0 +1,49 @@
+{
+  "status": "Installed and full readback verified; native full Duel autoplay continuation PASS",
+  "version": "0.2.5 development",
+  "app_sha256": "dae172ebe3242234b5d7ab83f60d9376464b18e63b94c818bce2f117375fa33f",
+  "app_bytes": 1066256,
+  "source_basis": "d8dc291 source-fit assets and earlier game/render code, App AUTO_DIALOG_WAIT_MS=0 and firmware USB a starts AUTO_INFINITE. Hybrid volume and fresh-zero credit UI not part of this image.",
+  "evidence": "continuous-auto-v0.2.5/device-checks.json",
+  "changes": [
+    "Infinite autoplay accepts completed bonus presentations without extra25-second idle wait",
+    "USB diagnostic start now defaults infinite, matching physical hold"
+  ],
+  "actual_native_coverage": [
+    "Duel Intro",
+    "ten free spins, remaining10 through0",
+    "VS and awards",
+    "Summary followed by next paid Base spin",
+    "manual stop and infinite restart"
+  ],
+  "summary_to_base_wall_seconds": 1.367,
+  "volume_percent": 1,
+  "sound": true,
+  "music": false,
+  "audio_underruns": 0,
+  "vs_errors": 0,
+  "fx_errors": 0,
+  "fx_clock_errors": 0,
+  "panel_motion": {
+    "count": 1283,
+    "average_us": 26831,
+    "worst_us": 88883
+  },
+  "vs_panel_subset": {
+    "count": 125,
+    "average_us": 36014,
+    "worst_us": 88883
+  },
+  "limits": [
+    "User-selected infinite continuation policy overrides original idle-click behavior",
+    "Music was disabled by current saved preference; not enabled for this QA",
+    "No claim of30FPS minimum, optical tear-free output or full original animation parity"
+  ],
+  "evidence_sha256": {
+    "app-install.json": "9bd479ff1c91c8179b68fa36dbe5cd69578475b6b1b92d8ef6501383e2df6cc4",
+    "sdk-build.log": "52ddee3931456ef5a37645db7bbc215692f8b0ff0660d8a3f86f68095da84af8",
+    "host-tests.log": "594e13a490dc88471f097019166dfd0f0df8261b10b8e855cd2e5b90c50c23dd",
+    "device-checks.json": "18a39e0f0aed62a11016091fe280070ae27c6d2693bfe1875fd7d9e30d238696",
+    "device-serial.log": "46889d6afdee3645113e721efff7fafc4843d6b42ee8ac18f063a47a3a83c2c3"
+  }
+}

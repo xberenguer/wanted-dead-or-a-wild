@@ -1,0 +1,92 @@
+   Compiling wanted-round v0.2.5 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `release` profile [optimized] target(s) in 16.10s
+     Running tests/credits_app.rs (work/host-target/release/deps/credits_app-6d7c33fdb65bc003)
+
+running 22 tests
+test buttons::tests::exactly_two_seconds_does_not_reset ... ok
+test buttons::tests::chord_latch_survives_repressing_one_button ... ok
+test buttons::tests::hold_and_reset_timers_work_across_clock_wrap ... ok
+test buttons::tests::hold_during_release_debounce_retains_previous_firmware_timing ... ok
+test buttons::tests::hold_fires_at_700ms_once_and_suppresses_release_tap ... ok
+test buttons::tests::joining_a_pending_single_press_consumes_both_buttons ... ok
+test buttons::tests::long_chord_suppresses_holds_until_both_buttons_are_up ... ok
+test buttons::tests::more_than_two_seconds_resets_only_when_either_button_releases ... ok
+test buttons::tests::raw_chord_shorter_than_debounce_still_consumes_release_bounces ... ok
+test buttons::tests::short_bounces_do_not_become_a_tap ... ok
+test buttons::tests::short_chord_consumes_both_taps_and_rearms_after_release ... ok
+test buttons::tests::tap_waits_for_both_debounce_edges_and_fires_once ... ok
+test fresh_startup_settings_preserve_the_users_quiet_volume_and_music_choice ... ok
+test genuine_saved_preferences_survive_fresh_boot_but_an_owed_feature_does_not ... ok
+test menu_can_add_to_funded_balance_and_keeps_all_other_saved_state_identical ... ok
+test physical_holds_move_back_or_cancel_and_consume_their_release ... ok
+test physical_startup_edit_insert_and_release_consume_one_event_each ... ok
+test save_format_stays_compatible_and_does_not_persist_draft_or_screen ... ok
+test startup_and_unfunded_game_open_directly_and_cancel_to_their_origin ... ok
+test fresh_boot_resets_every_game_phase_while_retaining_only_preferences ... ok
+test zero_overflow_capacity_and_bonus_admission_fail_without_a_partial_deposit ... ok
+test credit_screens_stay_inside_round_canvas_and_poll_without_mutating_state ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/credits_display.rs (work/host-target/release/deps/credits_display-4b437d405b7adae6)
+
+running 5 tests
+test cents_dollars_and_wider_amounts_have_correct_adapted_places ... ok
+test all_focus_rows_keep_four_integer_digits_and_the_first_increment_has_no_jump ... ok
+test display_helpers_do_not_mutate_the_draft_or_credit_backend ... ok
+test selected_actions_have_a_slim_dark_outline_green_fill_and_no_side_arrows ... ok
+test every_source_digit_index_underlines_its_actual_displayed_place ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/credits_editor.rs (work/host-target/release/deps/credits_editor-09084e8ec8a176db)
+
+running 5 tests
+test highest_amount_and_cancel_never_touch_balance ... ok
+test identity_is_stable_while_editing_changes_on_open_and_has_no_rng_input ... ok
+test insert_is_additive_once_consumes_event_and_rejections_stay_open ... ok
+test source_default_digit_places_wrap_and_leading_zero_visibility ... ok
+test exact_current_public_source_40_cases_7529_snapshots ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/green_logo.rs (work/host-target/release/deps/green_logo-14cb1ca109b29b84)
+
+running 2 tests
+test source_fixture_coordinates_and_live_reel_translation_are_separate ... ok
+test genuine_logo_and_overlapped_footer_survive_all_rolling_stages_on_both_buffers ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/render_hud.rs (work/host-target/release/deps/render_hud-34a644b2955624ba)
+
+running 8 tests
+test returning_to_base_clears_the_complete_free_spins_badge_from_original_background ... ok
+test base_fields_are_independent_and_feature_only_values_do_not_leak_into_base_win ... ok
+test burger_free_footer_fits_the_round_panel_and_existing_partial_transfer ... ok
+test all_features_show_accumulated_total_and_the_source_free_spin_counter ... ok
+test ordinary_money_and_every_selectable_bet_keep_native_16px_glyphs ... ok
+test original_menu_icon_asset_is_not_sampled_and_its_old_area_now_contains_balance ... ok
+test every_stake_has_equal_wider_money_fields_and_max_values_stay_inside_them ... ok
+test direct_partial_hud_updates_equal_full_frames_for_all_modes_and_stakes ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/render_motion.rs (work/host-target/release/deps/render_motion-54a79172366d8b0c)
+
+running 12 tests
+test each_strip_uses_authored_bounce_and_staggered_offline_deadline ... ok
+test authored_strip_preserves_signed_back_kick_and_overshoot_without_splicing_jumps ... ok
+test scaled_sprite_scissor_contains_every_write_including_negative_origins ... ok
+test reference_sprite_does_not_write_outside_its_cell_or_transparent_background ... ok
+test sticky_foreground_is_stationary_but_its_transparent_area_keeps_the_moving_backing ... ok
+test source_train_backing_has_no_sticky_position_holes ... ok
+test cached_symbols_match_psram_symbols_and_work_without_the_asset_slice ... ok
+test all_game_overlays_stay_inside_reels_and_clear_with_a_reel_update ... ok
+test bonus_frames_preserve_the_original_wanted_logo_instead_of_overpainting_a_header ... ok
+test rolling_reels_do_not_slice_opaque_pixels_at_fixed_row_boundaries ... ok
+test reel_only_updates_equal_full_render_and_preserve_caps_and_rng ... ok
+test dynamic_game_updates_match_full_frames_across_phase_changes_without_spill ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+

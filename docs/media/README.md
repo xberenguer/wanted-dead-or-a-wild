@@ -1,0 +1,9 @@
+# Native capture provenance
+
+All 24 files are real device framebuffer captures. `manifest.json` retains each capture's build, sequence, raw CRC/SHA, PNG hash, conversion and scope.
+
+Nine current **396abab5** frames show startup, credit entry, Insert/Cancel focus, zero rejection, two amounts ready to insert, the funded Base game and a real paid spin. Every full 434,312-byte raw frame passed source CRC/SHA. The PNGs use exact 5/6/5 bit replication with no resize, crop, mask or scene editing; reopening the PNGs recovers every original RGB565 word. Five full UI frames additionally match 217,156 host-reference pixels each. The paid spin preserves 942 original green title pixels; the HUD/badge proof matches 9,797 reference pixels.
+
+Six earlier c89 credit captures and six earlier title/card captures retain their checkpoint identities. The source-fit Duel PNG is static. The historical VS image is diagnostic; a natural occurrence is not established. The 25-sticky image is a forced stress test.
+
+None of these pictures is optical photography, a video, or proof of original odds, GPU identity or a frame-rate minimum. [Gameplay gallery](../GAMEPLAY.md) · [Current build](../../release/current.json) · [Per-capture manifest](manifest.json)

@@ -1,0 +1,59 @@
+{
+  "status": "production source and reviewed host previews frozen; required full host suite PASS",
+  "full_all_target_tests_passed": 335,
+  "test_executables": 43,
+  "failed": 0,
+  "ignored": 0,
+  "full_suite_warning_clean": false,
+  "pre_existing_warnings": [
+    "warning: methods `run`, `generation`, and `id` are never used",
+    "warning: variant `InvalidState` is never constructed",
+    "warning: methods `phase` and `cancelled` are never used",
+    "warning: unused import: `self`"
+  ],
+  "required_command": "CARGO_TARGET_DIR=work/host-target RUSTFLAGS='' cargo +stable test --manifest-path outputs/wanted-round/Cargo.toml --release --locked --offline --all-targets",
+  "focused_warning_clean_tests": 70,
+  "focused_suites": {
+    "credits_app": 22,
+    "credits_editor": 5,
+    "autoplay": 13,
+    "volume_controls": 21,
+    "bonus_buy_ui": 9
+  },
+  "source_editor_oracle": {
+    "upstream_commit": "6de826e4421e2371b6180d7154537bad46bef0fe",
+    "cases": 40,
+    "snapshots": 7529
+  },
+  "source_bank_cap": {
+    "minor_units": 1000000000000000,
+    "anchor": "https://github.com/xberenguer/phoenix-link-confucius-say/blob/6de826e4421e2371b6180d7154537bad46bef0fe/firmware/src/phoenix_engine.h#L78",
+    "admission_anchor": "https://github.com/xberenguer/phoenix-link-confucius-say/blob/6de826e4421e2371b6180d7154537bad46bef0fe/firmware/src/phoenix_engine.h#L676",
+    "scope": "reused upstream external funding cap; not originalWantedmath"
+  },
+  "fresh_boot": "everybootresetcredits/activeorowedfeature/history/RNG, retainvalidateduserpreferences; App::new fixtures unchanged",
+  "save_layout_changed": false,
+  "new_external_assets_or_psram_arenas": false,
+  "runtime_source_sha256": {
+    "src/app.rs": "b9db6140b09a9c548d25ce5008986db00bec6c177ecdf3913cb4222d386c54f6",
+    "src/credits.rs": "678f1dc537ecb02543a11dffbce19ccaea582c8b09c40ee9af2d7a7170bae538",
+    "src/render.rs": "67e3a204cd7efc000388681fe2499e7b086902bc87cf3e2f10f9067bb4426812",
+    "src/lib.rs": "cbc2123246218aabd18218a76d3a73bde2d410931451d9ef9c38c82f740904d0"
+  },
+  "test_sha256": {
+    "tests/credits_app.rs": "317ceac2469604d527140c3670f6b02d69561ca655086ed1e511823303d03f38",
+    "tests/credits_editor.rs": "e5be2d57e39b5cbfbcf55db3ed46b465a0909ed8771c4a5512f4601c5d0d4364",
+    "tests/fixtures/credits/phoenix-6de826e.tsv": "5ace037141bf2d8295656d63edbd3acec74a3a0f2367c7a4fe6b75ba4de37a73",
+    "tests/fixtures/credits/source-proof.json": "166404b5708051778af1536ac97e0b7d3cfb1ec114fa7c3ac349be03d4839c4c",
+    "tests/rules.rs": "b167a5acd9d77a46d74266c3dd5b1fe5ff95e91a6bdd5285f993455941e86d53"
+  },
+  "host_preview_paths": [
+    "release/previews/startup-credits-v0.2.5.png",
+    "release/previews/credits-entry-v0.2.5.png",
+    "release/previews/credits-insert-v0.2.5.png",
+    "release/previews/credits-maximum-v0.2.5.png"
+  ],
+  "native_status": "Root-owned SDK/readback/native QA; no childhardwareaccess",
+  "production_edits_after_source_freeze": false,
+  "superseded_test_correction": "tests/rules.rs high100\u219299 expectation replacedby100\u219290; name now directional_hybrid_steps; all lowrange and hold checks retained"
+}

@@ -1,54 +1,44 @@
-# Milestone releases
+# Publication and releases
 
-The requested GitHub milestones are **v0.2.10, v0.2.20, v0.2.30, and every tenth patch version thereafter**. Intermediate versions remain local development updates. Reaching a version number does not mean its validation has passed. The first repository upload and release are planned for v0.2.10; this document does not record an upload, repository creation, or publication.
+The user requested **publication now**, under `xberenguer/wanted-dead-or-a-wild`. This overrides the earlier plan to wait for v0.2.10 before the first upload. Publish the current coherent **v0.2.5 development** checkpoint with its actual evidence and unfinished scope. Keep the repository **private by default** unless the user chooses otherwise.
 
-Use a **private repository by default** if visibility has not been specified. The simulator contains converted original game art, fonts, animation, and audio. Private development does not establish permission to redistribute those materials publicly. Preserve source attribution and third-party notices, and record any separate decision about public distribution. Do not label original game assets as original simulator work or apply a new source-code licence to them.
+Future milestone releases remain **v0.2.10, v0.2.20, v0.2.30, and every tenth patch thereafter**. Intermediate development updates may be pushed without claiming a completed milestone. Version numbers do not establish validation, and publishing does not complete the full-fidelity goal.
 
-## Required evidence for each milestone
+## Keep the front page current
 
-- [ ] Finish the intended version scope, or list each deferred item explicitly. Update [ROADMAP.md](ROADMAP.md) using evidence; planned work stays planned until checked.
-- [ ] Match the version in both Cargo manifests and lockfiles, the boot log, release notes, and verification record. Record the source commit and any local modifications used to build the image.
-- [ ] Pass `cargo +stable test --locked --all-targets` and the standalone display, worker, button, and TE checks listed below. Run the GitHub host workflow on the actual milestone commit once a repository exists.
-- [ ] Build the actual Xtensa firmware with a recorded Rust toolchain, linker, SDK dependencies, and command. Record firmware size against its actual app partition, flash offsets, and SHA-256 hashes for every changed firmware or asset image.
-- [ ] Flash the intended device using its verified partition layout and verify readback hashes. Record the exact installed build separately from a compiled or uploaded build. Retain the full recovery backup outside Git and release attachments.
-- [ ] Measure actual panel-transfer completion intervals on the device. Record sample count, average, worst interval, tested phases, normal/turbo/autoplay settings, and excluded transitions. Test the 30 FPS target in the animated cases included in this milestone. If any case misses it, fix it or identify the measured gap explicitly; do not imply every phase meets a minimum from a base-game average.
-- [ ] Check audio on the physical device: quiet boot/default volume, mute, saved volume, relative effect/music levels, transitions, and underrun counters under the tested load. State whether music was enabled. Zero software underruns alone does not prove the output level or sound quality.
-- [ ] Inspect the real display while spinning and stopping, including all five reel tops, maximum-size grid corners, seams, overlays, and changed bonus scenes. Compare a stable framebuffer capture with the physical display when diagnosing clipping or tearing. Record observed visual defects and untested cases.
-- [ ] Exercise controls and save/resume for changed phases. Test recovery from reset without changing unrelated device partitions.
-- [ ] Write a changelog from actual changes and results. For each reference-derived change, record the official demo/version or source asset, transformation, original timeline retained or modified, offline timing policy, and known deviations. Preserve the distinction between implemented rules and unknown proprietary reel weights/probabilities; do not claim original RTP or complete 1:1 behavior.
-- [ ] Review the files staged for upload. Exclude full flash backups, private device data, machine caches, credentials, source-download scratch data, and obsolete firmware images. Check third-party HAL licence/notice requirements and asset provenance. Keep useful verification logs and metadata.
+`release/current.json` is the current-build pointer. Update it in the same checkpoint as changes to the installed build or acceptance status. It must distinguish:
 
-## Host commands
+- Current source commit/version and any modifications used for the build.
+- Latest compiled candidate versus actually installed app/asset hashes.
+- Readback verification versus completed native/physical/reference checks.
+- Current limitations and links to the exact evidence files.
+- The historical v0.2.4 rollback baseline, separately labelled.
 
-Run from the repository root, intended to be this `wanted-round` directory:
+README and the gameplay guide link this pointer. Captures keep their own build/version in `docs/media/manifest.json`; an older picture must not silently acquire a newer capture label. Update current headlines when a new verified screen replaces an old rejected draft. Historical evidence stays historical.
 
-```sh
-cargo +stable test --locked --all-targets
-mkdir -p target/host-checks
-rustc +stable --edition=2024 --test firmware/src/round_panel_layout.rs -o target/host-checks/panel-layout
-target/host-checks/panel-layout
-rustc +stable --edition=2024 --test firmware/src/panel_worker.rs -o target/host-checks/panel-worker
-target/host-checks/panel-worker
-rustc +stable --edition=2024 --test firmware/src/buttons.rs -o target/host-checks/buttons
-target/host-checks/buttons
-rustc +stable --edition=2024 --test firmware/src/te_probe.rs -o target/host-checks/te-probe
-target/host-checks/te-probe
-```
+`release/wanted-waveshare.bin` currently names the **frozen v0.2.4 rollback image**, SHA256 `12984dbad78d19526146ef2b7cec5b21670e8be51e2614e2064f9c0b00edccd8`. It is not the latest development image. Never select an upload merely by this generic filename. Release attachments need explicit version/build names, hashes and matching metadata.
 
-The [host workflow](.github/workflows/host.yml) runs these checks on pushes, pull requests, and manual dispatch. It has read-only repository permissions and does not publish releases. It relies on the committed converted assets used by `include_bytes!`; an asset-free source export needs a separate test-fixture plan.
+## Before each publication
 
-## Firmware build portability gap
+- [ ] Finish a coherent source checkpoint. Record unfinished features; do not include another agent's half-integrated source change.
+- [ ] Match both Cargo versions/lockfiles, boot version, changelog and current-build record. Record the source commit and dirty-build details where relevant.
+- [ ] Run `cargo +stable test --locked --all-targets`, the host workflow's compare-only Node fixtures and standalone firmware-module checks. After pushing, inspect CI on that actual commit.
+- [ ] For a firmware attachment, record the real Xtensa toolchain/linker/dependencies, command, partition/asset ABI, image bytes and SHA256. A source push does not establish a portable firmware build.
+- [ ] Identify the installed device/app/assets separately. Flash/readback evidence must name the exact image; retain the recovery backup outside Git/release attachments.
+- [ ] Record native checks by phase, settings and sample count. Include worst panel interval and excluded transfers. State music on/off. Average FPS or zero software underruns does not establish a 30 FPS minimum, optical tearing or physical audio quality.
+- [ ] Exercise changed controls, autoplay/bonus continuation and save/resume. Distinguish a controlled restart from brownout endurance.
+- [ ] Refresh README/current evidence/gameplay captions. Use genuine captures; label forced diagnostics, historical builds and source-only prototypes. Do not manufacture an outcome sequence for a showcase.
+- [ ] Review staged files and history for secrets, unrelated personal/device data, backups and build caches. Retain asset attribution and the bundled HAL/storage notices. Keep original-asset distribution scope separate from the Rust project license.
+- [ ] Preserve provisional-math disclosures. Original strips/probabilities/server order are unavailable; local model measurements are not original RTP.
 
-Host CI does **not** establish a portable firmware build. At preparation time, `firmware/rust-toolchain.toml` names the locally installed `roulette-esp` toolchain. `firmware/.cargo/config.toml` contains absolute paths to an Xtensa linker and an external offline vendor cache. `tools/build.py` also defaults to local esptool/Python locations and writes to a workspace-relative `work/firmware-build` directory. Its ELF conversion and size check assume the current device layout.
+The [host workflow](.github/workflows/host.yml) has read-only permissions. It tests source and included converted assets; it does not build/flash Xtensa firmware, create tags, or publish releases. [GitHub/build details](docs/GITHUB.md) list remaining portability work.
 
-Before adding firmware CI, provide a reproducible ESP toolchain installation, portable linker/dependency configuration, explicit build-output location, and documented image/partition configuration. Keep the included HAL patch and its provenance. Validate those changes on a clean machine. The existing local build can continue while this gap is documented; it must not be described as a verified clean-clone firmware build.
+## Publish and verify
 
-## Upload procedure at v0.2.10 and subsequent milestones
+1. Prepare source, documentation, current metadata, capture manifest and release notes locally.
+2. Push the reviewed coherent checkpoint to the requested private repository and inspect host CI.
+3. If creating a release, mark unfinished v0.2.5 as development/prerelease. Tag only the reviewed commit; do not retag a published version to different content. Later tenth-version milestones use their actual versions.
+4. Attach only explicitly matched firmware/assets/checksums/instructions for the intended device layout. Keep recovery backups and unrelated applications out of attachments.
+5. Verify the remote commit/tag and uploaded attachment hashes. Record repository publication, binary publication, device installation and acceptance as separate facts.
 
-1. Collect the required evidence and prepare release notes, changelog, verification metadata, and matching firmware/asset hashes locally.
-2. For the first milestone, create or select the requested private GitHub repository. Inspect exactly what will be uploaded before the initial commit/push. Keep the source repository rooted at `wanted-round`, so the workflow paths are correct.
-3. Upload the milestone source, run host CI, and inspect its result. Tag the validated commit `v0.2.10` (then `v0.2.20`, etc.). Do not retag an already published version to different content.
-4. Attach the matching firmware, changed asset images if redistribution is permitted for that repository, checksums, device-specific flashing instructions, and validation results to the milestone release. Describe any limitations plainly. Keep the repository and release private unless a different visibility has been explicitly decided.
-5. Confirm the remote commit/tag and release attachments match the reviewed local hashes. Record upload status separately from device installation and physical validation.
-
-No workflow automatically uploads every development version or publishes on every commit. [Display validation](docs/DISPLAY_VALIDATION.md) records the current evidence and its limits.
+There is no automatic publish-on-every-commit workflow. The source goal and all known fidelity/performance/math gaps remain open after this first publication.

@@ -1,0 +1,49 @@
+{
+  "status": "runtime frozen; focused and fullrequiredsuitePASS; independentvisualreviewPASS",
+  "focused_tests": 66,
+  "focused_warning_clean": true,
+  "full_tests": 340,
+  "full_test_executables": 44,
+  "full_failed": 0,
+  "full_ignored": 0,
+  "full_warning_clean": false,
+  "existing_warning_categories": [
+    "warning: unused import: `self`",
+    "warning: methods `run`, `generation`, and `id` are never used",
+    "warning: variant `InvalidState` is never constructed",
+    "warning: methods `phase` and `cancelled` are never used"
+  ],
+  "source_editor_input_unchanged": true,
+  "literal_model_snapshots_unchanged": 7529,
+  "min_integer_digits": 4,
+  "all9_digit_indices_have_correct_underline": true,
+  "font_digit_advances_tabular": true,
+  "selected_action": "greenfill+3pxblackoutline+2blacksidearrows+explicitactionhint; inactive neutralfill",
+  "runtime_files": [
+    "src/credits.rs",
+    "src/render.rs"
+  ],
+  "test_files": [
+    "tests/credits_display.rs",
+    "tests/credits_app.rs"
+  ],
+  "runtime_sha256": {
+    "src/credits.rs": "f089937c1db9805c9f6e19442b8ef0a2766a7c005546166a87ae40d0a4c45f65",
+    "src/render.rs": "2634dcc18d9cd315902b7fb90a461725de352948d0fe63ae126594bab8184921"
+  },
+  "preview_files": [
+    "release/previews/startup-focus-v0.2.5.png",
+    "release/previews/credits-four-digits-v0.2.5.png",
+    "release/previews/credits-insert-focus-v0.2.5.png",
+    "release/previews/credits-cancel-focus-v0.2.5.png",
+    "release/previews/credits-one-cent-v0.2.5.png",
+    "release/previews/credits-one-dollar-v0.2.5.png",
+    "release/previews/credits-max-focus-v0.2.5.png",
+    "release/previews/credits-zero-focus-v0.2.5.png",
+    "release/previews/credits-expanded-digit-v0.2.5.png"
+  ],
+  "review": "work/credits-display-review/{REPORT.md,proof.json}",
+  "no_new_assets_or_psram": true,
+  "game_input_RNG_save_prefs_unchanged": true,
+  "hardware_or_SDK_by_child": false
+}
