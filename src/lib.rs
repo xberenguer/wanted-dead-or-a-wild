@@ -6,6 +6,7 @@ pub mod audio;
 pub mod body_player;
 pub mod countup;
 pub mod countup_assets;
+pub mod credits;
 pub mod duel;
 pub mod feature_art;
 pub mod feature_intro;

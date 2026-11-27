@@ -616,6 +616,18 @@ impl Canvas<'_> {
         self.draw_with_effects(app, now, &mut NoReelEffects);
     }
     pub fn draw_with_effects(&mut self, app: &App, now: u32, effects: &mut dyn ReelEffects) {
+        if matches!(app.screen, Screen::Startup | Screen::Credits) {
+            effects.poll();
+            self.image(0, 0, 0, W, W);
+            effects.poll();
+            if app.screen == Screen::Startup {
+                self.draw_startup_with_poll(app, || effects.poll());
+            } else {
+                self.draw_credits_with_poll(app, || effects.poll());
+            }
+            self.mask_round_panel();
+            return;
+        }
         let g = &app.game;
         let bg = match g.mode {
             Mode::Train => 1,
@@ -1083,6 +1095,168 @@ impl Canvas<'_> {
             );
         }
         self.center("HOLD RIGHT: BACK", 428, assets::UI, rgb(248, 249, 250));
+    }
+    fn credit_card(&mut self, y: i32, height: i32) {
+        for row in 0..height {
+            let inset = match row.min(height - 1 - row) {
+                0 => 3,
+                1 => 1,
+                _ => 0,
+            };
+            self.rect(80 + inset, y + row, 306 - 2 * inset, 1, rgb(255, 255, 255));
+        }
+    }
+    fn credit_button(&mut self, label: &str, y: i32, focused: bool, primary: bool) {
+        let fill = if focused {
+            rgb(67, 160, 71)
+        } else if primary {
+            rgb(76, 175, 80)
+        } else {
+            rgb(233, 236, 239)
+        };
+        self.rect(102, y, 262, 35, fill);
+        if focused {
+            self.border(102, y, 262, 35, rgb(0, 0, 0));
+        }
+        self.center(
+            label,
+            y + 10,
+            assets::HUD_VALUE,
+            if focused || primary {
+                rgb(255, 255, 255)
+            } else {
+                rgb(0, 0, 0)
+            },
+        );
+    }
+    pub fn draw_startup_with_poll(&mut self, app: &App, mut poll: impl FnMut()) {
+        // Existing genuine background/logo; this is a device funding screen,
+        // not a replacement for the original game's still-pending splash.
+        self.credit_card(154, 218);
+        self.center("READY TO PLAY", 176, assets::HUD_VALUE, rgb(0, 0, 0));
+        self.center("BALANCE", 211, assets::HUD, rgb(73, 80, 87));
+        self.credit_amount(hud_money(app.game.credits).str(), 230, None, 0);
+        self.center("INSERT CREDITS TO START", 289, assets::HUD, rgb(73, 80, 87));
+        self.credit_button("INSERT CREDITS", 316, true, true);
+        poll();
+        self.center("LEFT: SELECT", 392, assets::UI, rgb(255, 255, 255));
+        self.center("RIGHT: SETTINGS", 419, assets::HUD, rgb(255, 255, 255));
+    }
+    fn credit_amount(&mut self, amount: &str, y: i32, focus: Option<u8>, first_digit: u8) {
+        // The 32px volume face contains only digits/%; the existing native 16px
+        // bold money face also has currency punctuation. Scale that complete
+        // source face 2x rather than silently dropping $, comma or decimal point.
+        let font = assets::HUD_VALUE;
+        let mut x = (W as i32 - Self::text_width(amount, font) * 2) / 2;
+        let mut digit = first_digit;
+        for c in amount.bytes() {
+            let Some(g) = font.iter().find(|g| g.c == c) else {
+                continue;
+            };
+            let advance = g.advance * 2;
+            if c.is_ascii_digit() {
+                if focus == Some(digit) {
+                    self.rect(x - 2, y - 2, advance + 4, 36, rgb(226, 244, 229));
+                    self.rect(x, y + 37, advance, 2, rgb(67, 160, 71));
+                }
+                digit += 1;
+            }
+            let im = assets::IMAGES[g.image];
+            for row in 0..im.h {
+                for column in 0..im.w {
+                    let at = im.offset + (row * im.w + column) * 2;
+                    if u16::from_le_bytes([self.data[at], self.data[at + 1]]) != 0xf81f {
+                        self.rect(
+                            x + (g.x + column as i32) * 2,
+                            y + (g.y + row as i32) * 2,
+                            2,
+                            2,
+                            rgb(0, 0, 0),
+                        );
+                    }
+                }
+            }
+            x += advance;
+        }
+    }
+    pub fn draw_credits_with_poll(&mut self, app: &App, mut poll: impl FnMut()) {
+        let ink = rgb(0, 0, 0);
+        let muted = rgb(73, 80, 87);
+        self.credit_card(118, 284);
+        self.center("INSERT CREDITS", 131, assets::HUD_VALUE, ink);
+        self.center("BALANCE", 155, assets::HUD, muted);
+        self.center(
+            hud_money(app.game.credits).str(),
+            170,
+            assets::HUD_VALUE,
+            ink,
+        );
+        self.rect(104, 191, 258, 1, rgb(222, 226, 230));
+        self.center("AMOUNT", 199, assets::HUD, muted);
+        poll();
+        let mut buffer = [0; 16];
+        let amount = app.credit_editor.amount_ascii(&mut buffer);
+        self.credit_amount(
+            amount,
+            217,
+            Some(app.credit_editor.focus()),
+            app.credit_editor.first_visible_digit(),
+        );
+        let mut words_buffer = [0; 128];
+        let words = app.credit_editor.amount_words(&mut words_buffer);
+        let (mut start, mut line) = (0, 0);
+        while start < words.len() && line < 3 {
+            let mut end = words.len();
+            while Self::text_width(&words[start..end], assets::HUD) > 278 {
+                let Some(space) = words[start..end].rfind(' ') else {
+                    break;
+                };
+                end = start + space;
+            }
+            self.center(&words[start..end], 266 + line * 13, assets::HUD, muted);
+            start = (end + 1).min(words.len());
+            line += 1;
+            poll();
+        }
+        let notice = match app.credit_editor.notice() {
+            crate::credits::Notice::AboveZero => "ENTER AN AMOUNT ABOVE ZERO",
+            crate::credits::Notice::AdditionUnavailable if app.funding_ready() => {
+                "BALANCE LIMIT REACHED"
+            }
+            crate::credits::Notice::AdditionUnavailable => "FINISH CURRENT PLAY",
+            crate::credits::Notice::None => "",
+        };
+        self.center(notice, 306, assets::HUD, ink);
+        self.credit_button(
+            "INSERT",
+            323,
+            app.credit_editor.focus() == crate::credits::INSERT,
+            true,
+        );
+        self.credit_button(
+            "CANCEL",
+            363,
+            app.credit_editor.focus() == crate::credits::CANCEL,
+            false,
+        );
+        poll();
+        self.center(
+            if app.credit_editor.focus() < crate::credits::DIGITS {
+                "LEFT: +1   RIGHT: NEXT"
+            } else {
+                "LEFT: SELECT   RIGHT: NEXT"
+            },
+            415,
+            assets::HUD,
+            rgb(255, 255, 255),
+        );
+        self.center(
+            "HOLD LEFT: PREVIOUS DIGIT",
+            431,
+            assets::HUD,
+            rgb(255, 255, 255),
+        );
+        self.center("HOLD RIGHT: CANCEL", 447, assets::HUD, rgb(255, 255, 255));
     }
     fn overlay(&mut self, app: &App, now: u32) {
         if app.screen == Screen::Confirm {

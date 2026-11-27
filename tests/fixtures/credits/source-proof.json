@@ -1,0 +1,81 @@
+{
+  "commit": "6de826e4421e2371b6180d7154537bad46bef0fe",
+  "cases": 40,
+  "snapshots": 7529,
+  "source_functions": [
+    {
+      "file": "firmware/src/ui.cpp",
+      "signature": "uint32_t cosmetic(uint32_t& s)",
+      "sha256": "486c5fe0f0b862802806132ba81c935663687e09c7a4d0ab36333a83c13da812"
+    },
+    {
+      "file": "firmware/src/ui.cpp",
+      "signature": "bool uiAddCredits(uint32_t amountMinor)",
+      "sha256": "e8065959becf265c419dff2599cbf9a00232d624f71d68a268292d40b1777e39"
+    },
+    {
+      "file": "firmware/src/game_values_editor201.inc",
+      "signature": "unsigned voucherFirstDigit142()",
+      "sha256": "ffeb04cf0803dcb46240dd88aeb80112a04a2baca15837ce45b9baa487613fde"
+    },
+    {
+      "file": "firmware/src/game_values_editor201.inc",
+      "signature": "void valuesNotice201(",
+      "sha256": "3ba771fb643c51f6c4091a1fe0f28dcbee4c235224acc6e282a7be8e91c45f89"
+    },
+    {
+      "file": "firmware/src/game_values_editor201.inc",
+      "signature": "void valuesBack201()",
+      "sha256": "67a9e3944f8053494cd3f2245835169daa9e11bd9c0443d961a7374110f173a2"
+    },
+    {
+      "file": "firmware/src/game_values_editor201.inc",
+      "signature": "void valuesSelect201()",
+      "sha256": "2e00bc1e91a32924931b4f5e140bf3ea600da62d3b2b2f133120a7a4f54413d5"
+    },
+    {
+      "file": "firmware/src/game_values_editor201.inc",
+      "signature": "void valuesNext201()",
+      "sha256": "7d9027ffcd96bafa21424a28c1239fe445345dc0ad6efb9c0a3ae3a066872e21"
+    },
+    {
+      "file": "firmware/src/game_values_editor201.inc",
+      "signature": "std::string ticketInteger142(",
+      "sha256": "7d35c7ef55a1c0242e430488438cb7fdd93b46fb07784665b43ae507b9064275"
+    },
+    {
+      "file": "firmware/src/game_values_editor201.inc",
+      "signature": "std::string ticketAmountWords142(",
+      "sha256": "6dd68441baf2a644bdae1ecc732401aeb9c2d48d91c191184ece727a53229131"
+    },
+    {
+      "file": "firmware/src/game_values_editor201.inc",
+      "signature": "void openCreditVoucher143(",
+      "sha256": "19c0f04df8ea9e87f9c74147a181eace5973e48db32777da33c406d43173d3ea"
+    },
+    {
+      "file": "firmware/src/phoenix_engine.h",
+      "signature": "bool addCredits(int64_t amountMinor)",
+      "sha256": "f28ad4a3c028aa95403bf86b8acdbebff6bc3bbcbf26e4390f874e1285c87c49"
+    }
+  ],
+  "scope": "literal upstream voucher/format/credit-admission bodies compiled with unrelated editor/runtime-health stubs; not fullApp/native validation",
+  "columns": [
+    "case",
+    "step",
+    "event",
+    "amount",
+    "focus",
+    "open",
+    "notice",
+    "cue",
+    "balance",
+    "creditRevision",
+    "lastAddedMinor",
+    "amountAscii",
+    "amountWords",
+    "identityCode",
+    "admissionMask"
+  ],
+  "traces_sha256": "5ace037141bf2d8295656d63edbd3acec74a3a0f2367c7a4fe6b75ba4de37a73"
+}

@@ -1,6 +1,7 @@
 use wanted_round::{
     app::{
-        AUTO_CHOICES, AUTO_INFINITE, AUTO_ROUND_DELAY_MS, App, Screen, autoplay_presentation_ms,
+        AUTO_CHOICES, AUTO_DIALOG_WAIT_MS, AUTO_INFINITE, AUTO_ROUND_DELAY_MS, App, Screen,
+        autoplay_presentation_ms,
     },
     game::{BLANK, Mode, Phase, TRAIN},
     save,
@@ -80,11 +81,12 @@ fn insufficient_balance_stops_infinite_without_extra_debit() {
 }
 
 #[test]
-fn autoplay_waits_for_source_dialog_and_scene_gates_without_shortening_them() {
+fn autoplay_keeps_presentation_gates_without_the_25_second_idle_click_wait() {
+    assert_eq!(AUTO_DIALOG_WAIT_MS, 0);
     for (mode, wait) in [
-        (Mode::Train, 31_250),
-        (Mode::Duel, 26_500),
-        (Mode::Collect, 26_500),
+        (Mode::Train, 6_250),
+        (Mode::Duel, 1_500),
+        (Mode::Collect, 1_500),
         (Mode::Showdown, 3_300),
     ] {
         assert_eq!(autoplay_presentation_ms(mode, Phase::Intro), Some(wait));
@@ -108,7 +110,7 @@ fn autoplay_waits_for_source_dialog_and_scene_gates_without_shortening_them() {
     app.game.phase = Phase::Summary;
     app.start_autoplay(AUTO_INFINITE);
     let wait = autoplay_presentation_ms(Mode::Train, Phase::Summary).unwrap();
-    assert_eq!(wait, 26_250);
+    assert_eq!(wait, 1_250);
     app.tick(wait - 1);
     assert_eq!(app.game.phase, Phase::Summary);
     app.tick(wait);
@@ -279,4 +281,189 @@ fn save_choices_are_compatible_and_never_restart_active_autoplay_on_boot() {
     legacy.large_button(true, 90_000);
     assert_eq!(legacy.auto, AUTO_INFINITE);
     assert_eq!((legacy.loss_choice, legacy.win_choice), (0, 0));
+}
+
+fn drain_cues(app: &mut App) {
+    while app.game.take_cue().is_some() {}
+}
+
+#[test]
+fn natural_base_triggers_finish_all_ten_free_spins_then_continue_forever() {
+    // Frozen seeds use the public unchanged game RNG and actual landed grids.
+    // Neither scatter triggers nor bonus results are injected in this test.
+    for (mode, seed) in [(Mode::Train, 1267), (Mode::Duel, 2373)] {
+        let mut app = App::new(seed);
+        let opening_credits = app.game.credits;
+        let bet = app.game.bet() as u64;
+        app.large_button(true, 0);
+        let (mut free_spins, mut intro_at, mut summary_at) = (0, None, None);
+        let mut returned = None;
+        for now in (0..1_000_000u32).step_by(50) {
+            let before = (app.game.mode, app.game.phase);
+            app.tick(now);
+            drain_cues(&mut app);
+            assert_eq!(app.auto, AUTO_INFINITE);
+            if app.game.spins > 0 {
+                assert_eq!(app.game.spins, 1, "extra paid spin before bonus exit");
+                assert_eq!(app.game.credits, opening_credits - bet + app.game.round_win);
+            }
+            if app.game.mode == mode {
+                if app.game.phase == Phase::Intro {
+                    let entered = *intro_at.get_or_insert(app.game.since);
+                    assert!(
+                        now.wrapping_sub(entered)
+                            < autoplay_presentation_ms(mode, Phase::Intro).unwrap()
+                    );
+                }
+                if app.game.phase == Phase::Spin && before != (mode, Phase::Spin) {
+                    free_spins += 1;
+                }
+                if app.game.phase == Phase::Summary {
+                    let entered = *summary_at.get_or_insert(app.game.since);
+                    assert!(now.wrapping_sub(entered) < 1_250);
+                }
+            }
+            if before == (mode, Phase::Intro) && app.game.phase == Phase::Ready {
+                let age = now.wrapping_sub(intro_at.unwrap());
+                assert!(age >= autoplay_presentation_ms(mode, Phase::Intro).unwrap());
+                assert!(age < autoplay_presentation_ms(mode, Phase::Intro).unwrap() + 50);
+            }
+            if summary_at.is_some() && app.game.mode == Mode::Base {
+                assert_eq!(app.game.phase, Phase::Ready);
+                assert!(now.wrapping_sub(summary_at.unwrap()) < 1_300);
+                returned = Some(now);
+                break;
+            }
+        }
+        let now = returned.expect("natural bonus failed to return to Base");
+        assert!(intro_at.is_some());
+        assert_eq!(free_spins, 10, "{mode:?} did not play its ten free spins");
+        assert_eq!(app.game.history_at, 1);
+        assert_eq!(app.game.history[0], app.game.round_win);
+        let credits = app.game.credits;
+        app.tick(now + AUTO_ROUND_DELAY_MS - 1);
+        assert_eq!(app.game.spins, 1);
+        app.tick(now + AUTO_ROUND_DELAY_MS);
+        assert_eq!((app.game.mode, app.game.phase), (Mode::Base, Phase::Spin));
+        assert_eq!(app.game.spins, 2);
+        assert_eq!(app.game.credits, credits - bet);
+        assert_eq!(app.auto, AUTO_INFINITE);
+    }
+}
+
+#[test]
+fn bought_free_spins_continue_without_funds_and_only_stop_at_next_paid_round() {
+    for mode in [Mode::Train, Mode::Duel, Mode::Collect] {
+        let mut app = App::new(49);
+        app.game.credits = app.game.bet() as u64 * mode.price() as u64;
+        assert!(app.game.buy(mode, 0));
+        assert_eq!(app.game.credits, 0);
+        app.large_button(true, 0);
+        let mut returned = None;
+        for now in (0..200_000u32).step_by(50) {
+            if app.game.phase == Phase::Spin {
+                // A no-payout boundary isolates funding admission: owed free
+                // spins must never require a second stake or buy debit.
+                app.game.grid = [[BLANK; 5]; 5];
+            }
+            app.tick(now);
+            drain_cues(&mut app);
+            assert_eq!(app.game.credits, 0);
+            assert_eq!(app.auto, AUTO_INFINITE);
+            assert_eq!(app.game.spins, 0);
+            if app.game.mode == Mode::Base {
+                returned = Some(now);
+                break;
+            }
+        }
+        let now = returned.expect("unfunded bonus stalled before returning to Base");
+        assert_eq!(app.game.phase, Phase::Ready);
+        assert_eq!(app.game.history_at, 1);
+        app.tick(now + AUTO_ROUND_DELAY_MS);
+        assert_eq!((app.auto, app.auto_finishing_round), (0, false));
+        assert_eq!(app.game.phase, Phase::Ready);
+        assert_eq!(app.game.credits, 0);
+        assert_eq!(app.game.spins, 0);
+        assert_eq!(app.message, "LOW BALANCE");
+    }
+}
+
+fn actual_app_at_phase(phase: Phase, feature: bool) -> (App, u32) {
+    let mut app = App::new(if phase == Phase::Duel { 2 } else { 1 });
+    if feature {
+        assert!(app.game.buy(Mode::Train, 0));
+    }
+    app.start_autoplay(AUTO_INFINITE);
+    for now in (0..500_000u32).step_by(50) {
+        if app.game.phase == phase {
+            return (app, now);
+        }
+        app.tick(now);
+        drain_cues(&mut app);
+    }
+    panic!("failed to reach actual {phase:?} feature={feature}")
+}
+
+#[test]
+fn manual_hold_or_menu_stop_remains_effective_in_every_actual_phase() {
+    for (phase, feature) in [
+        (Phase::Ready, false),
+        (Phase::Intro, true),
+        (Phase::Ready, true),
+        (Phase::Spin, false),
+        (Phase::Duel, false),
+        (Phase::Award, false),
+        (Phase::Summary, true),
+    ] {
+        for use_menu in [false, true] {
+            let (mut app, now) = actual_app_at_phase(phase, feature);
+            let spins = app.game.spins;
+            if use_menu {
+                app.small_button(false, now);
+                assert_eq!(app.screen, Screen::Menu);
+                app.small_button(true, now + 1);
+                assert_eq!(app.screen, Screen::Game);
+            } else {
+                app.large_button(true, now);
+            }
+            assert_eq!((app.auto, app.auto_finishing_round), (0, false));
+            for age in (50..100_000u32).step_by(50) {
+                app.tick(now.wrapping_add(age));
+                drain_cues(&mut app);
+                assert_eq!((app.auto, app.auto_finishing_round), (0, false));
+                assert_eq!(
+                    app.game.spins, spins,
+                    "manual stop placed another paid spin"
+                );
+            }
+            if matches!(phase, Phase::Intro | Phase::Summary) {
+                assert_eq!(
+                    app.game.phase, phase,
+                    "stopped continuation screen dismissed itself"
+                );
+            }
+        }
+    }
+}
+
+#[test]
+fn saved_infinite_preference_can_resume_auto_through_the_saved_bonus() {
+    let mut app = App::new(49);
+    app.volume = 1;
+    assert!(app.game.buy(Mode::Duel, 0));
+    app.start_autoplay(AUTO_INFINITE);
+    let bytes = save::encode(&app);
+    let mut restored = save::decode(&bytes, 90_000).unwrap();
+    assert_eq!(restored.auto_choice, 0);
+    assert_eq!(restored.auto, 0); // A reboot still requires a deliberate restart.
+    assert_eq!(restored.volume, 1);
+    let credits = restored.game.credits;
+    restored.large_button(true, 90_000);
+    assert_eq!(restored.auto, AUTO_INFINITE);
+    restored.tick(90_000 + 1_499);
+    assert_eq!(restored.game.phase, Phase::Intro);
+    restored.tick(90_000 + 1_500);
+    assert_eq!(restored.game.phase, Phase::Ready);
+    assert_eq!(restored.game.credits, credits);
+    assert_eq!(restored.volume, 1);
 }

@@ -4,12 +4,13 @@ pub const AUTO_INFINITE: u16 = u16::MAX;
 pub const AUTO_CHOICES: [u16; 6] = [AUTO_INFINITE, 10, 25, 50, 100, 250];
 /// Wanted passes null for Ui's autoplayRoundDelay override; Ui defaults to150ms.
 pub const AUTO_ROUND_DELAY_MS: u32 = 150;
-/// The client races feature-dialog clicks against after(25), in seconds.
-pub const AUTO_DIALOG_WAIT_MS: u32 = 25_000;
+/// User policy: autoplay accepts continuation as soon as presentation finishes.
+/// Do not add the original 25-second fallback wait for a click to this policy.
+pub const AUTO_DIALOG_WAIT_MS: u32 = 0;
 
-/// The offline engine folds the reference's dialog/scene gates into Intro and
-/// Summary. These waits preserve their full presentation time; they do not
-/// accelerate the existing reel, VS, or award phases. See autoplay-policy.json.
+/// The offline engine folds the reference's presentation/scene gates into
+/// Intro and Summary. Keep those durations, while omitting the 25-second idle
+/// click timeout at the user's request. Reel, VS and award timings are unchanged.
 pub const fn autoplay_presentation_ms(mode: Mode, phase: Phase) -> Option<u32> {
     match phase {
         Phase::Intro => Some(match mode {
@@ -26,6 +27,8 @@ pub const fn autoplay_presentation_ms(mode: Mode, phase: Phase) -> Option<u32> {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Screen {
     Game,
+    Startup,
+    Credits,
     Menu,
     Confirm,
     Info,
@@ -48,7 +51,7 @@ impl BuyAction {
         }
     }
 }
-pub const MENU: [&str; 15] = [
+pub const MENU: [&str; 16] = [
     "RETURN TO GAME",
     "BET",
     "THE GREAT TRAIN ROBBERY",
@@ -64,12 +67,16 @@ pub const MENU: [&str; 15] = [
     "BRIGHTNESS",
     "PAYTABLE & RULES",
     "HISTORY",
+    "INSERT CREDITS",
 ];
 pub struct App {
     pub game: Game,
     pub effect_timer: crate::sticky_presentation::SourceTimer,
     pub sticky_clocks: crate::sticky_presentation::StickyClocks,
     pub screen: Screen,
+    /// Transient draft. Only a confirmed insertion changes Game.credits.
+    pub credit_editor: crate::credits::Editor,
+    credit_cancel_screen: Screen,
     pub selected: usize,
     pub info_page: usize,
     pub confirm: Mode,
@@ -104,6 +111,8 @@ impl App {
             effect_timer: crate::sticky_presentation::SourceTimer::new(),
             sticky_clocks: crate::sticky_presentation::StickyClocks::new(),
             screen: Screen::Game,
+            credit_editor: crate::credits::Editor::new(),
+            credit_cancel_screen: Screen::Game,
             selected: 0,
             info_page: 0,
             confirm: Mode::Train,
@@ -128,9 +137,96 @@ impl App {
             message: "",
         }
     }
+    /// Device boot policy requested by the user: new unfunded gameplay every
+    /// boot, retaining settings only. App::new remains the fixture constructor.
+    pub fn fresh_boot(seed: u64, saved_preferences: Option<&App>) -> Self {
+        let mut app = Self::new(seed);
+        app.game.credits = 0;
+        app.screen = Screen::Startup;
+        if let Some(saved) = saved_preferences {
+            app.sound = saved.sound;
+            app.music = saved.music;
+            app.volume = saved.volume.min(100);
+            app.brightness = saved.brightness.clamp(40, 240);
+            if saved.game.bet_index < crate::game::BETS.len() {
+                app.game.bet_index = saved.game.bet_index;
+            }
+            app.game.turbo = saved.game.turbo;
+            app.auto_choice = saved.auto_choice.min(AUTO_CHOICES.len() - 1);
+            app.loss_choice = saved.loss_choice.min(4);
+            app.win_choice = saved.win_choice.min(4);
+        }
+        app
+    }
+    pub fn funding_ready(&self) -> bool {
+        self.game.mode == Mode::Base
+            && self.game.phase == Phase::Ready
+            && self.game.pending == Mode::Base
+            && self.game.remaining == 0
+    }
+    pub fn open_credits(&mut self, now: u32) -> bool {
+        if !self.funding_ready() {
+            self.message = "FINISH CURRENT PLAY";
+            self.message_until = now.wrapping_add(1800);
+            return false;
+        }
+        if self.screen == Screen::Credits {
+            return false;
+        }
+        self.stop_autoplay();
+        self.credit_cancel_screen = self.screen;
+        self.credit_editor = crate::credits::Editor::new();
+        self.screen = Screen::Credits;
+        true
+    }
+    fn credit_input(&mut self, input: crate::credits::Input) {
+        let allowed = self.funding_ready();
+        let balance = &mut self.game.credits;
+        let reply = self.credit_editor.input(input, |amount| {
+            if !allowed {
+                return false;
+            }
+            let Some(next) = crate::credits::added_balance(*balance, amount) else {
+                return false;
+            };
+            *balance = next;
+            true
+        });
+        match reply.effect {
+            crate::credits::Effect::Inserted { .. } => {
+                self.stop_autoplay();
+                self.screen = Screen::Game;
+                self.message = "";
+                self.message_until = 0;
+            }
+            crate::credits::Effect::Cancelled => {
+                self.stop_autoplay();
+                self.screen = self.credit_cancel_screen;
+            }
+            crate::credits::Effect::None => {}
+        }
+        // The dispatching match consumes this input even when insertion moves
+        // back to Game. It cannot also call Game::activate/place a wager.
+    }
     pub fn stop_autoplay(&mut self) {
         self.auto = 0;
         self.auto_finishing_round = false;
+    }
+    fn adjust_volume(&mut self, louder: bool) {
+        let current = self.volume.min(100);
+        // Phoenix's next/previous-grid rule, with the user's requested 10%
+        // upper grid replacing Phoenix's 5%. Keep 1% steps through 10%.
+        self.volume = if louder {
+            if current < 10 {
+                current + 1
+            } else {
+                ((current / 10 + 1) * 10).min(100)
+            }
+        } else if current <= 10 {
+            current.saturating_sub(1)
+        } else {
+            ((current - 1) / 10) * 10
+        };
     }
     pub fn buy_price(&self) -> u64 {
         self.game.bet() as u64 * self.confirm.price() as u64
@@ -183,6 +279,16 @@ impl App {
     /// Physical small grey/right button: menu and navigation.
     pub fn small_button(&mut self, hold: bool, now: u32) {
         match self.screen {
+            Screen::Startup => {
+                self.stop_autoplay();
+                self.screen = Screen::Menu;
+                self.selected = 11;
+            }
+            Screen::Credits => self.credit_input(if hold {
+                crate::credits::Input::HoldNext
+            } else {
+                crate::credits::Input::Next
+            }),
             Screen::Game => {
                 self.stop_autoplay();
                 self.screen = Screen::Menu;
@@ -219,7 +325,7 @@ impl App {
                     self.screen = Screen::Menu;
                     self.selected = 11;
                 } else {
-                    self.volume = self.volume.saturating_add(1).min(100);
+                    self.adjust_volume(true);
                 }
             }
         }
@@ -228,6 +334,14 @@ impl App {
     /// Physical large/left button: spin, select, and hold for autoplay.
     pub fn large_button(&mut self, hold: bool, now: u32) {
         match self.screen {
+            Screen::Startup => {
+                self.open_credits(now);
+            }
+            Screen::Credits => self.credit_input(if hold {
+                crate::credits::Input::HoldSelect
+            } else {
+                crate::credits::Input::Select
+            }),
             Screen::Game => {
                 if hold {
                     if self.auto > 0 || self.auto_finishing_round {
@@ -237,13 +351,13 @@ impl App {
                     }
                 } else {
                     self.stop_autoplay();
-                    if !self.game.activate(now)
-                        && self.game.mode == Mode::Base
+                    if self.game.mode == Mode::Base
                         && self.game.phase == Phase::Ready
                         && self.game.credits < self.game.bet() as u64
                     {
-                        self.message = "LOW BALANCE";
-                        self.message_until = now.wrapping_add(1800);
+                        self.open_credits(now);
+                    } else {
+                        self.game.activate(now);
                     }
                 }
             }
@@ -291,6 +405,9 @@ impl App {
                     self.info_page = 0
                 }
                 14 => self.screen = Screen::History,
+                15 => {
+                    self.open_credits(now);
+                }
                 _ => {}
             },
             Screen::Confirm => {
@@ -347,7 +464,7 @@ impl App {
                 }
             }
             Screen::Info | Screen::History => self.screen = Screen::Game,
-            Screen::Volume => self.volume = self.volume.saturating_sub(1),
+            Screen::Volume => self.adjust_volume(false),
         }
     }
     /// Legacy protocol alias for menu/navigation.

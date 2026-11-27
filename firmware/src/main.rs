@@ -296,13 +296,18 @@ fn main() -> ! {
     power.amplifier(true);
     let mut usb = UsbSerialJtag::new(p.USB_DEVICE);
     let rng = esp_hal::rng::Rng::new();
-    let mut app = App::new(((rng.random() as u64) << 32) | rng.random() as u64);
+    let game_seed = ((rng.random() as u64) << 32) | rng.random() as u64;
     let (mut store, saved) = store::Store::new(&mut flash, ms());
-    if let Some(saved) = saved {
-        app = saved;
-    }
-    // Printed before the first engine update so restart QA can inspect the
-    // restored presentation independently of asset-load and USB latency.
+    // User policy: each boot starts a new, unfunded game. The existing journal
+    // supplies preferences only; credits, rounds, bonuses and history reset.
+    let mut app = App::fresh_boot(game_seed, saved.as_ref());
+    esp_println::println!(
+        "WANTED SESSION fresh=true preferences={} credits={} history={}",
+        saved.is_some(),
+        app.game.credits,
+        app.game.history_at
+    );
+    // Printed before the first engine update for fresh-session restart QA.
     esp_println::println!(
         "WANTED FX restored mask={} active={} pending={} frame_center={} effect_dt_us={} compact={:02x?}",
         app.sticky_clocks.mask(),
@@ -339,7 +344,7 @@ fn main() -> ! {
         );
     }
     // Loading/validating streamed assets is startup work, not authored playback.
-    // Resume the saved progress only once its renderer is available.
+    // Start game clocks only once the renderer is available.
     let resume_now = ms();
     app.game.since = resume_now;
     app.game.duels.clock_ms = resume_now;
@@ -426,7 +431,7 @@ fn main() -> ! {
                     }
                     b'a' => {
                         app.screen = wanted_round::app::Screen::Game;
-                        app.start_autoplay(6);
+                        app.start_autoplay(wanted_round::app::AUTO_INFINITE);
                         dirty = true;
                     }
                     b'z' => {
@@ -755,7 +760,7 @@ fn main() -> ! {
         }
         if now.wrapping_sub(next_status) > 3000 && frame_at.is_none() {
             esp_println::println!(
-                "WANTED ms={} frames={} mode={:?} phase={:?} credits={} bet={} win={} remaining={} wilds={} mult={} audio_samples={} underruns={} codec={} volume={} sound={} music={} screen={:?} selected={} auto={} render_us={} push_us={} motion_frames={} motion_avg_us={} motion_worst_us={} panel_frames={} panel_motion_count={} panel_motion_avg_us={} panel_motion_worst_us={} vs_count={} vs_completed={} vs_source_us={} vs_rate={} vs_frames={} vs_errors={} store_writes={} vs_panel_count={} vs_panel_avg_us={} vs_panel_worst_us={} turbo={} vs_body_us={} vs_numeric_us={} vs_select_us={} vs_numeric_pixels={} fx_errors={} fx_decodes={} fx_draws={} fx_rows={} fx_mask={} fx_frame={} fx_clock_errors={} effect_dt_us={} qa_sticky_hold={} pipeline=dual-core Rust",
+                "WANTED ms={} frames={} mode={:?} phase={:?} credits={} bet={} win={} remaining={} wilds={} mult={} audio_samples={} underruns={} codec={} volume={} sound={} music={} screen={:?} selected={} auto={} render_us={} push_us={} motion_frames={} motion_avg_us={} motion_worst_us={} panel_frames={} panel_motion_count={} panel_motion_avg_us={} panel_motion_worst_us={} vs_count={} vs_completed={} vs_source_us={} vs_rate={} vs_frames={} vs_errors={} store_writes={} vs_panel_count={} vs_panel_avg_us={} vs_panel_worst_us={} turbo={} vs_body_us={} vs_numeric_us={} vs_select_us={} vs_numeric_pixels={} fx_errors={} fx_decodes={} fx_draws={} fx_rows={} fx_mask={} fx_frame={} fx_clock_errors={} effect_dt_us={} qa_sticky_hold={} credit_focus={} credit_amount={} pipeline=dual-core Rust",
                 now,
                 frames,
                 app.game.mode,
@@ -814,7 +819,9 @@ fn main() -> ! {
                     .map_or(65535, |draw| draw.frame),
                 effect_clock_errors,
                 (app.effect_timer.dt() * 1_000_000.) as u32,
-                qa_sticky_hold
+                qa_sticky_hold,
+                app.credit_editor.focus(),
+                app.credit_editor.amount_minor()
             );
             next_status = now;
         }
