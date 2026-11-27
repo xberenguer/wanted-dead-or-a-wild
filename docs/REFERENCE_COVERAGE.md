@@ -22,9 +22,9 @@ Reference material comes from the official [Wanted Dead or a Wild](https://www.h
 
 ## Current evidence
 
-- [Selected interface native check](../release/development-interface-v0.2.5.json): **396abab5**, full app readback verified; calmer four-digit credit controls, fresh-zero boot, zero/cancel no addition,1,000+4,000 exactly once, separate first wager, quiet preferences and full Duel10FS→Summary→paidBase. Five UI frames match 217,156 host pixels each; 9,797 HUD/badge pixels and 942 green title pixels match their references. All 9 capture CRCs pass. VS subset 380 intervals averages 35.589 ms, worst 77.151 ms; no 30 FPS minimum/heavy/optical claim.
+- [Selected interface native check](../release/development-credit-start-v0.2.5.json): **c4d5866b**, full app readback verified; consistent four-zero startup/header/amount formatting and calmer credit controls, fresh-zero boot, zero/cancel no addition,1,000+4,000 exactly once, separate first wager, quiet preferences and full Duel10FS→Summary→paidBase. Five UI frames match 217,156 host pixels each; 9,797 HUD/badge pixels and 942 green title pixels match their references. All 9 capture CRCs pass. VS subset 254 intervals averages 35.423 ms, worst 78.605 ms; no 30 FPS minimum/heavy/optical claim.
 - [Corrected static Duel fit](../release/development-duel-source-fit-v0.2.5.json): complete native capture matches the independent source-fit565reference. Mascot motion/fades remain absent.
-- [Actual device gallery](GAMEPLAY.md) and [capture provenance](media/manifest.json): selected 396abab5 startup/credit UI and paid spin, earlier real spins, buy menus and the static intro; historical/forced diagnostic captures are labelled.
+- [Actual device gallery](GAMEPLAY.md) and [capture provenance](media/manifest.json): selected c4d5866b startup/credit UI and paid spin, earlier real spins, buy menus and the static intro; historical/forced diagnostic captures are labelled.
 - [Math audit](MATH_AUDIT.md):23million unchanged-engine paid transactions with substantial local RTP discrepancies. No original probability model or retuning is claimed.
 
 The current record may identify a newer installed candidate than these named checks. Each result applies to its own hash/settings/phase; do not silently transfer acceptance to changed code.

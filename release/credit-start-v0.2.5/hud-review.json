@@ -1,0 +1,212 @@
+{
+  "result": "no blocker within audited scope",
+  "render_sha256": "fbd078088ce89f11a90991fa25a4c759088a40014edd3edf91c48de2e6624ee2",
+  "protected_files_unchanged": {
+    "src/app.rs": true,
+    "src/layout.rs": true,
+    "assets/round-layout.json": true,
+    "assets/wanted-assets.bin": true,
+    "assets/hacksawui_regular.ttf": true,
+    "assets/hacksawui_bold.ttf": true,
+    "assets/dead-counter/projection.json": true,
+    "firmware/src/round_panel_layout.rs": true
+  },
+  "selectable_stakes": [
+    {
+      "bet_minor": 20,
+      "formatted": "$0.20",
+      "native_width": 41,
+      "balance_width": 96,
+      "bet_x": 212,
+      "win_x": 259,
+      "win_right_exclusive": 355
+    },
+    {
+      "bet_minor": 40,
+      "formatted": "$0.40",
+      "native_width": 41,
+      "balance_width": 96,
+      "bet_x": 212,
+      "win_x": 259,
+      "win_right_exclusive": 355
+    },
+    {
+      "bet_minor": 60,
+      "formatted": "$0.60",
+      "native_width": 41,
+      "balance_width": 96,
+      "bet_x": 212,
+      "win_x": 259,
+      "win_right_exclusive": 355
+    },
+    {
+      "bet_minor": 80,
+      "formatted": "$0.80",
+      "native_width": 41,
+      "balance_width": 96,
+      "bet_x": 212,
+      "win_x": 259,
+      "win_right_exclusive": 355
+    },
+    {
+      "bet_minor": 100,
+      "formatted": "$1.00",
+      "native_width": 41,
+      "balance_width": 96,
+      "bet_x": 212,
+      "win_x": 259,
+      "win_right_exclusive": 355
+    },
+    {
+      "bet_minor": 120,
+      "formatted": "$1.20",
+      "native_width": 41,
+      "balance_width": 96,
+      "bet_x": 212,
+      "win_x": 259,
+      "win_right_exclusive": 355
+    },
+    {
+      "bet_minor": 160,
+      "formatted": "$1.60",
+      "native_width": 41,
+      "balance_width": 96,
+      "bet_x": 212,
+      "win_x": 259,
+      "win_right_exclusive": 355
+    },
+    {
+      "bet_minor": 200,
+      "formatted": "$2.00",
+      "native_width": 41,
+      "balance_width": 96,
+      "bet_x": 212,
+      "win_x": 259,
+      "win_right_exclusive": 355
+    },
+    {
+      "bet_minor": 300,
+      "formatted": "$3.00",
+      "native_width": 41,
+      "balance_width": 96,
+      "bet_x": 212,
+      "win_x": 259,
+      "win_right_exclusive": 355
+    },
+    {
+      "bet_minor": 400,
+      "formatted": "$4.00",
+      "native_width": 41,
+      "balance_width": 96,
+      "bet_x": 212,
+      "win_x": 259,
+      "win_right_exclusive": 355
+    },
+    {
+      "bet_minor": 500,
+      "formatted": "$5.00",
+      "native_width": 41,
+      "balance_width": 96,
+      "bet_x": 212,
+      "win_x": 259,
+      "win_right_exclusive": 355
+    },
+    {
+      "bet_minor": 800,
+      "formatted": "$8.00",
+      "native_width": 41,
+      "balance_width": 96,
+      "bet_x": 212,
+      "win_x": 259,
+      "win_right_exclusive": 355
+    },
+    {
+      "bet_minor": 1000,
+      "formatted": "$10.00",
+      "native_width": 50,
+      "balance_width": 91,
+      "bet_x": 207,
+      "win_x": 263,
+      "win_right_exclusive": 354
+    },
+    {
+      "bet_minor": 2000,
+      "formatted": "$20.00",
+      "native_width": 50,
+      "balance_width": 91,
+      "bet_x": 207,
+      "win_x": 263,
+      "win_right_exclusive": 354
+    },
+    {
+      "bet_minor": 2500,
+      "formatted": "$25.00",
+      "native_width": 50,
+      "balance_width": 91,
+      "bet_x": 207,
+      "win_x": 263,
+      "win_right_exclusive": 354
+    },
+    {
+      "bet_minor": 5000,
+      "formatted": "$50.00",
+      "native_width": 50,
+      "balance_width": 91,
+      "bet_x": 207,
+      "win_x": 263,
+      "win_right_exclusive": 354
+    },
+    {
+      "bet_minor": 10000,
+      "formatted": "$100.00",
+      "native_width": 59,
+      "balance_width": 87,
+      "bet_x": 203,
+      "win_x": 268,
+      "win_right_exclusive": 355
+    }
+  ],
+  "contained_regions": {
+    "HUD": {
+      "rect": [
+        108,
+        399,
+        251,
+        31
+      ],
+      "max_radius_pixels": 232.46720198772127,
+      "inside_circle": true,
+      "inside_existing_GAME_HUD": true
+    },
+    "FREE_SPINS": {
+      "rect": [
+        185,
+        433,
+        96,
+        21
+      ],
+      "max_radius_pixels": 225.1754871206011,
+      "inside_circle": true,
+      "inside_existing_GAME_HUD": true
+    }
+  },
+  "partial_transport": "HUD y399..405 is in EFFECTS(64,90,340,316); y406..453 is in GAME_HUD_TAIL(108,406,252,60). Existing main repaints draw_hud after reels in each partial frame.",
+  "fonts": "Authentic HacksawUI regular9 labels/bold16 values; asset bank and source TTFs unchanged.",
+  "controls": "src/app.rs unchanged; physical small/right tap or hold opens Menu and focuses Volume.",
+  "test_evidence": "Panel-owned release -Dwarnings log:54 PASS (HUD8,motion12,green-logo2,credits32); independently inspected, not rerun. Includes85 mode/stake full-vs-partial cases and all17 native-size bet checks.",
+  "visual_previews_reviewed": [
+    "work/hud-slim-focus/base.png",
+    "work/hud-slim-focus/train.png",
+    "work/hud-slim-focus/duel.png",
+    "work/hud-slim-focus/dead.png",
+    "work/hud-slim-focus/maximum-base.png",
+    "work/hud-slim-focus/maximum-bonus.png",
+    "work/credits-slim-focus/empty.png",
+    "work/credits-slim-focus/zero.png",
+    "work/credits-slim-focus/cancel.png"
+  ],
+  "limitations": [
+    "Host pixels/code review only; root owns physical validation.",
+    "Extreme balance values retain the existing in-field shrinking policy, down to roughly8px at funding cap; ordinary examples and all stakes use native16px and no field overlaps."
+  ]
+}

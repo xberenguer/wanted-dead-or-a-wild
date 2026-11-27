@@ -1,0 +1,37 @@
+{
+  "result": "no blocker in the two-screen zero-balance fix",
+  "render_sha256": "df1421a16592ff6524e97eaba3eb445cfaddbdfc4e7db2cc0630bfc3e7ec8b1b",
+  "independent_before_after_pixels": {
+    "startup": {
+      "changed_pixels": 1784,
+      "diff_bounds_exclusive": [
+        163,
+        236,
+        305,
+        270
+      ],
+      "only_balance_readout_changed": true
+    },
+    "editor": {
+      "changed_pixels": 443,
+      "diff_bounds_exclusive": [
+        198,
+        173,
+        269,
+        190
+      ],
+      "only_balance_readout_changed": true
+    }
+  },
+  "inspected_previews": [
+    "funded-startup",
+    "startup",
+    "funded-editor",
+    "editor",
+    "maximum-editor",
+    "maximum-startup"
+  ],
+  "scope": "Private pure formatter only; exactly two callers in Startup/Credits. Zero returns $0,000.00; every nonzero calls existing hud_money. No App/input/save/wager/audio changes.",
+  "tests": "Panel42focusedPASS inspected, no duplicate Cargo/device access. Source-atlas expectations literal and independent of production formatter.",
+  "known_fixture_limit": "Artificial maximum-funded Startup extends beyond the white card exactly as before; normal fresh-zero Startup cannot enter that state through these controls. No new funded-format change."
+}

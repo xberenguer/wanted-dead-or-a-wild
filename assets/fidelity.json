@@ -7,17 +7,17 @@
     "source_version": "0.2.5 development checkpoint; full fidelity remains incomplete",
     "source": "Source Reel/title and sticky/backing corrections, original buy cards and corrected source-fitted static Duel plate are installed at recorded development checkpoints. Current interface adds fresh-zero funding, continuous autoplay, hybrid volume controls, four-digit credit display, calm action focus and a burger-free HUD. Full scene presentation remains incomplete.",
     "current_firmware": {
-      "commit": "c694345514754bfa8ed78b197bbd2100e09c5a9b",
-      "app_sha256": "396abab56d820f9549267bd47bbde5f6d652c615360e93a2e09445bf6f2fe5ef",
-      "app_bytes": 1076320,
+      "commit": "24846fe290e51cf61ba9c1637d883697c50e0bab",
+      "app_sha256": "c4d5866babf401951c98cd4167b519e358a56f7ba7d8251f8cbf1880a0a28707",
+      "app_bytes": 1076544,
       "sdk_build": "passed",
-      "host_tests_passed": 343,
+      "host_tests_passed": 345,
       "unchanged_standalone_checks_passed": 33,
       "host_warnings": "Four pre-existing warning categories remain; the full suite is not warning-clean.",
-      "evidence": "release/development-interface-v0.2.5.json",
-      "installation_and_native_status": "Installed and independently read back; native interface/workflow checks passed. release/current.json is the authoritative release pointer.",
+      "evidence": "release/development-credit-start-v0.2.5.json",
+      "installation_and_native_status": "Installed and independently read back; final credit-start/workflow checks passed. release/current.json is the authoritative release pointer.",
       "full_app_readback": "passed",
-      "native_interface_and_workflow_checks": "passed; exact scope in release/development-interface-v0.2.5.json"
+      "native_credit_start_and_workflow_checks": "passed; exact scope in release/development-credit-start-v0.2.5.json"
     },
     "historical_baseline": {
       "version": "0.2.4",
@@ -31,7 +31,8 @@
       "release/development-duel-source-fit-v0.2.5.json",
       "release/development-continuous-auto-v0.2.5.json",
       "release/development-fresh-credits-v0.2.5.json",
-      "release/development-credits-focus-v0.2.5.json"
+      "release/development-credits-focus-v0.2.5.json",
+      "release/development-interface-v0.2.5.json"
     ]
   },
   "verified_reference_material": {
@@ -58,7 +59,7 @@
     "Infinite autoplay is the default when enabled, with manual stop and low-credit admission preserved. The user overrides the original extra 25-second click-idle wait through bonus/result screens; existing folded presentation and animation gates remain. Active autoplay is off after boot.",
     "Every device boot intentionally starts with zero credits, fresh outcome/session state, no active or owed feature and clean history. Volume, music and other preferences survive. This explicit user request supersedes the earlier full-game-resume goal.",
     "Custom offline credit entry uses the actual game balance and a Phoenix-derived digit/action editor from public commit 6de826e4421e2371b6180d7154537bad46bef0fe. It is a device funding adaptation, not original Wanted casino UI or a separate demo wallet. One consumed Insert event adds checked credit once, without a wager or outcome-RNG advance; zero, overflow and cancellation cannot partially fund.",
-    "Credit presentation always reserves at least four integer digits, including Insert/Cancel rows, and expands for wider values or earlier selected digits. Selected actions use green fill, a slim one-pixel dark outline, existing bold text and an action hint, with no side arrows. These display changes preserve the literal source editor input/amount model.",
+    "Zero BALANCE readouts on Startup and Credits show $0,000.00; funded balance formatting is unchanged. Editable credit presentation always reserves at least four integer digits, including Insert/Cancel rows, and expands for wider values or earlier selected digits. Selected actions use green fill, a slim one-pixel dark outline, existing bold text and an action hint, with no side arrows. These display changes preserve the literal source editor input/amount model.",
     "The offline generator uses at most one VS action per column in local left-to-right order. Original server action ordering is unavailable; current weights and RTP are provisional and uncalibrated."
   ],
   "hardware_evidence": {
@@ -68,7 +69,10 @@
     "v0.2.4_panel_path": "Historical installed one-window RAMWRC/2x4KB DMA path. Normal/Turbo/five-VS averages 31.74/31.58/31.38 FPS; broader motion 35.54 FPS over 1,981 intervals; worst 100.382 ms. Zero audio/VS errors, volume 1%, music true at that checkpoint. Full/scene transfers and USB snapshots were excluded; averages are not a minimum.",
     "v0.2.4_restart": "Historical controlled USB hard-reset checks covered entry/settings/award checkpoints, no extra stake and no duplicate payout. Not brownout/power-loss endurance; current device boot intentionally resets gameplay instead of resuming it.",
     "title_card_v0.2.5": "Historical full app/icon readbacks passed; three rolling snapshots preserved all 942 green-letter pixels across both buffers, three icon crops matched independent PNG goldens and six full captures matched source CRCs. Volume 1%, sound/music true at that checkpoint; zero audio/VS/FX/clock errors. Short 279-interval Base sample averaged 34.471 FPS, worst 54.105 ms; no heavy-load or optical claim.",
-    "current_interface": {
+    "source_fit_duel_v0.2.5": "Corrected static Duel plate installed/read back; all 217,156 native pixels matched the independent source-fit conversion. Static-image geometry only; motion/fades and original GPU raster equivalence remain open.",
+    "fresh_credits_v0.2.5": "Historical complete native fresh-zero/funding/cancel/quiet-control/ten-free-spin infinite-autoplay/reset checks passed, with single admission/debit and preserved preferences. Earlier focus UI and hashes are preserved in their own evidence; consult current interface evidence for the final style.",
+    "heavy_train_v0.2.5": "Historical corrected source-layer/audio-poll build: 25 synchronized glows averaged 16.579 FPS over 84 intervals; one glow averaged 36.561 FPS. These are below-target heavy-load evidence, not measurements of the latest UI build. Roughly 100 ms intervals remain in historical runs.",
+    "interface_v0.2.5_historical": {
       "evidence": "release/development-interface-v0.2.5.json",
       "authoritative_pointer": "release/current.json",
       "full_app_readback": "passed",
@@ -93,11 +97,37 @@
         "average_us": 35589,
         "worst_us": 77151
       },
-      "limits": "Current identities and acceptance are separate from historical checkpoints. This scoped normal-Duel sample establishes no minimum FPS, heavy Train rate, optical acceptance, original GPU identity or physical reference-audio acceptance. Host/native parity compares the declared converted target."
+      "limits": "Current identities and acceptance are separate from historical checkpoints. This scoped normal-Duel sample establishes no minimum FPS, heavy Train rate, optical acceptance, original GPU identity or physical reference-audio acceptance. Host/native parity compares the declared converted target.",
+      "scope": "Historical 396abab interface checkpoint; the final zero-balance refinement is recorded separately in credit-start evidence."
     },
-    "source_fit_duel_v0.2.5": "Corrected static Duel plate installed/read back; all 217,156 native pixels matched the independent source-fit conversion. Static-image geometry only; motion/fades and original GPU raster equivalence remain open.",
-    "fresh_credits_v0.2.5": "Historical complete native fresh-zero/funding/cancel/quiet-control/ten-free-spin infinite-autoplay/reset checks passed, with single admission/debit and preserved preferences. Earlier focus UI and hashes are preserved in their own evidence; consult current interface evidence for the final style.",
-    "heavy_train_v0.2.5": "Historical corrected source-layer/audio-poll build: 25 synchronized glows averaged 16.579 FPS over 84 intervals; one glow averaged 36.561 FPS. These are below-target heavy-load evidence, not measurements of the latest UI build. Roughly 100 ms intervals remain in historical runs."
+    "current_credit_start": {
+      "evidence": "release/development-credit-start-v0.2.5.json",
+      "authoritative_pointer": "release/current.json",
+      "full_app_readback": "passed",
+      "native_workflow": "Fresh-zero startup, consistent four-zero initial balance readouts, credit insert/cancel with no extra wager, quiet 1% to 0% to 1% controls, complete ten-free-spin Duel infinite continuation through Summary into the next paid Base spin, and controlled USB reset retaining preferences passed.",
+      "crc_matched_frames": 9,
+      "full_host_native_ui_comparisons": 5,
+      "pixels_per_full_comparison": 217156,
+      "host_native_hud_pixels": 9797,
+      "original_title_pixels_preserved_in_paid_spin": 942,
+      "quiet_test_settings": {
+        "volume_percent": 1,
+        "sound": true,
+        "music": false
+      },
+      "normal_mode_instrumented_duel_panel_motion": {
+        "intervals": 1507,
+        "average_us": 28246,
+        "worst_us": 78605
+      },
+      "normal_mode_instrumented_duel_vs_subset": {
+        "intervals": 254,
+        "average_us": 35423,
+        "worst_us": 78605
+      },
+      "summary_to_base_wall_seconds": 1.352,
+      "limits": "Two zero BALANCE readouts now match the four-integer-digit editable amount. Funded formatting, editor input/model and game/save/RNG fields are unchanged. This scoped normal-Duel sample establishes no minimum FPS, heavy Train rate, optical acceptance, original GPU identity or physical reference-audio acceptance. Earlier interface captures/measurements remain historical."
+    }
   },
   "known_unmatched_or_unverified": [
     "Original proprietary outcome probabilities/reel weights and ordered server actions are unavailable. The 23-million-transaction native audit measured material RTP discrepancies, especially the 202.0446% Dead buy; no odds were retuned or certification established.",

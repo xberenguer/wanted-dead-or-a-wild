@@ -1,0 +1,43 @@
+{
+  "status": "Installed, full app readback verified, native credit/focus/autoplay/reset checks passed",
+  "version": "0.2.5",
+  "source_commit": "24846fe290e51cf61ba9c1637d883697c50e0bab",
+  "app_sha256": "c4d5866babf401951c98cd4167b519e358a56f7ba7d8251f8cbf1880a0a28707",
+  "app_bytes": 1076544,
+  "host_tests": 345,
+  "standalone_tests": 33,
+  "evidence": "release/credit-start-v0.2.5/device-checks.json",
+  "checks": [
+    "freshzero boot; preferences retained",
+    "startup oneSelect opens credits",
+    "zero insertion rejected andcancel leavesbalance0",
+    "1000 insertion no wager; nextinput remainsseparate",
+    "menu additional4000 exactlyonce; balance5000",
+    "quiet volume1to0to1; channels unchanged",
+    "firstpaidspin single200minor debit",
+    "full10FS Duel infiniteauto to nextpaidBaseSpin",
+    "controlledUSBreset dropsgame/credits/history andkeepsquietprefs",
+    "five native UI frames match217156 host reference pixels each; all initial funding zero readouts show four integer digits; slim focus has no arrows; paid spin preserves942 original green title pixels"
+  ],
+  "performance": {
+    "scope": "Firmware panel-motion/VS counters during normal-mode instrumented Duel QA; no minimum-FPS, heavy Train or optical acceptance claim.",
+    "panel_motion": {
+      "count": 1507,
+      "avg_us": 28246,
+      "worst_us": 78605
+    },
+    "vs_panel_subset": {
+      "count": 254,
+      "avg_us": 35423,
+      "worst_us": 78605
+    },
+    "summary_to_base_wall_seconds": 1.352
+  },
+  "limits": [
+    "Original proprietary outcome probabilities/reel strips are unavailable; measured provisional model differs materially from original RTP.",
+    "Original startup/preloader, animated bonus introductions/reveals/results and broader sound synchronization remain unfinished.",
+    "Train carriage/rails/focus, background lighting and full ordinary green-line/countup sequencing remain unfinished.",
+    "Earlier heavy Train checkpoint averaged 16.579 FPS; consistent 30 FPS and optical/reference acceptance are not established.",
+    "Current firmware build still depends on local ESP toolchain/linker/vendor setup; clean-clone firmware builds are not verified."
+  ]
+}

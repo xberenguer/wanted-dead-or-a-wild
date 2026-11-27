@@ -16,7 +16,7 @@ A Rust, offline, play-money recreation of **Wanted Dead or a Wild**. The current
 |---|---|
 | ![Duel bonus-buy card](docs/media/buy-duel.png) | ![Static Duel introduction](docs/media/duel-intro.png) |
 
-These are actual framebuffer captures, not generated gameplay or panel photos. The first four pictures are from the selected **396abab5** build; the buy-card and static-intro pictures retain their earlier checkpoint identities. [All 24 captures, versions and checksums](docs/media/manifest.json)
+These are actual framebuffer captures, not generated gameplay or panel photos. The first four pictures are from the selected **c4d5866b** build; the buy-card and static-intro pictures retain their earlier checkpoint identities. [All 24 captures, versions and checksums](docs/media/manifest.json)
 
 ## What works
 
@@ -30,11 +30,11 @@ These are actual framebuffer captures, not generated gameplay or panel photos. T
 
 ## Verified device work
 
-The installed **396abab5** app is **1,076,320 bytes**, built from code checkpoint **c694345**, with full app readback verified. **343 host tests and 33 standalone tests pass.** Native checks cover fresh-zero boot, clear four-digit credit entry, zero rejection, cancellation, exactly-once addition and a separate first wager. Five UI frames each match all **217,156** host-reference pixels; all nine captures pass source CRC/SHA. The wider HUD matches **9,797** reference pixels, and the real paid-spin capture preserves all **942** original green title pixels. [Current build](release/current.json) · [Native evidence](release/development-interface-v0.2.5.json)
+The installed **c4d5866b** app is **1,076,544 bytes**, built from code checkpoint **24846fe**, with full app readback verified. **345 host tests and 33 standalone tests pass.** Native checks cover fresh-zero boot, four-zero startup/header/amount formatting and clear credit entry, zero rejection, cancellation, exactly-once addition and a separate first wager. Five UI frames each match all **217,156** host-reference pixels; all nine captures pass source CRC/SHA. The wider HUD matches **9,797** reference pixels, and the real paid-spin capture preserves all **942** original green title pixels. [Current build](release/current.json) · [Native evidence](release/development-credit-start-v0.2.5.json)
 
-Infinite autoplay completes Duel intro → all 10 free spins → Summary → the next paid Base spin; Summary-to-Base measured **1.49 seconds** in this run. With **sound on, music off, volume 1%**, 1,682 panel-motion intervals averaged about **34.76 FPS**; the 380-interval VS subset averaged **28.10 FPS**, worst **77.151 ms**. These samples do not establish a 30 FPS minimum, heavy-Train performance or optical acceptance.
+Infinite autoplay completes Duel intro → all 10 free spins → Summary → the next paid Base spin; Summary-to-Base measured **1.352 seconds** in this run. With **sound on, music off, volume 1%**, 1,507 panel-motion intervals averaged about **35.40 FPS**; the 254-interval VS subset averaged **28.23 FPS**, worst **78.605 ms**. These samples do not establish a 30 FPS minimum, heavy-Train performance or optical acceptance.
 
-Volume **1% → mute → 1%** and controlled fresh-zero reboot pass, with tested preferences retained. The credit display keeps at least four integer digits; selected actions use green/neutral fill, a slim border and bold text. Wider balance/WIN fields retain 16px values. Menu remains on the small right button.
+Volume **1% → mute → 1%** and controlled fresh-zero reboot pass, with tested preferences retained. Startup BALANCE, credit-header BALANCE and the amount editor display **$0,000.00** at zero. Selected actions use green/neutral fill, a slim border and bold text. Wider balance/WIN fields retain 16px values. Menu remains on the small right button.
 
 The source-fitted static Duel introduction is installed; mascot motion/fades remain unfinished. The startup/funding screen is a custom Phoenix-derived simulator interface. Original Wanted startup mascot/preloader presentation is still unfinished.
 

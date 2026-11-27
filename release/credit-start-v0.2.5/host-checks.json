@@ -1,0 +1,51 @@
+{
+  "runtime_files": [
+    "outputs/wanted-round/src/render.rs"
+  ],
+  "test_files": [
+    "outputs/wanted-round/tests/credits_display.rs"
+  ],
+  "scope": "Only Startup and Credits BALANCE zero readouts change to $0,000.00. All nonzero formatting, editable amount, editor model/input, balance, save and RNG behavior remain unchanged.",
+  "source_sha256": {
+    "outputs/wanted-round/src/render.rs": "df1421a16592ff6524e97eaba3eb445cfaddbdfc4e7db2cc0630bfc3e7ec8b1b",
+    "outputs/wanted-round/tests/credits_display.rs": "d255bfce7c4a383775006cfed7782f84d06c60e48fe22aba50eb564795f6c823"
+  },
+  "focused": {
+    "passed": true,
+    "tests": 42,
+    "executables": 4,
+    "log": "tests.log"
+  },
+  "independent_atlas_checks": [
+    "Both BALANCE labels and zero readouts use original glyph pixels",
+    "Opening Editor retains identical scaled zero amount glyphs",
+    "Funded values $0.01 through the 1e15-minor balance maximum retain normal format",
+    "All checked glyphs fit the physical circle",
+    "Rendering polls and does not mutate save/model state"
+  ],
+  "preserved_regressions": [
+    "40 literal Phoenix cases / 7529 snapshots",
+    "Slim selected action border and no arrows",
+    "All source digit focus/underline mapping",
+    "Burger-free wider HUD; all stakes and partial-update equality"
+  ],
+  "golden_frames": "previews.json",
+  "native_acceptance": "Owned and recorded by root; not inferred from host renderings.",
+  "full_host": {
+    "passed": true,
+    "tests": 345,
+    "executables": 44,
+    "failed": 0,
+    "ignored": 0,
+    "warning_categories": [
+      "methods `run`, `generation`, and `id` are never used",
+      "variant `InvalidState` is never constructed",
+      "methods `phase` and `cancelled` are never used",
+      "unused import: `self`"
+    ],
+    "warning_clean": false,
+    "log": "full-host-tests.log",
+    "sha256": "2c9825497cc94379abcfe6c66b5f0a90f23bbbcdd0dba60e250caceba2fc389a"
+  },
+  "independent_readonly_review": "work/hud-reflow-review/zero-balance-proof.json"
+}

@@ -24,7 +24,9 @@ native = json.loads((ROOT / current['checks']['native']['evidence']).read_text()
 assert native['passed'] and native['app_sha256'] == firmware['sha256'], 'Native evidence mismatch'
 assert current['checks']['host']['passed'] and current['checks']['standalone']['passed']
 host = json.loads((ROOT / current['checks']['host']['evidence']).read_text())
-assert host['full_host_tests_passed'] == current['checks']['host']['tests'] and host['failed'] == 0, 'Host evidence mismatch'
+host_result = host.get('full_host', host)
+host_count = host_result.get('tests', host_result.get('full_host_tests_passed'))
+assert host_count == current['checks']['host']['tests'] and host_result['failed'] == 0, 'Host evidence mismatch'
 standalone = json.loads((ROOT / current['checks']['standalone']['evidence']).read_text())
 assert standalone['passed'] and standalone['standalone_tests'] == current['checks']['standalone']['tests'], 'Standalone evidence mismatch'
 for path, expected in current['required_assets'].items():

@@ -1,7 +1,7 @@
 use wanted_round::{
-    app::App,
+    app::{App, Screen},
     assets,
-    credits::{CANCEL, Editor, INSERT, Input},
+    credits::{CANCEL, Editor, INSERT, Input, MAX_BALANCE_MINOR},
     render::{Canvas, PIXELS, W, rgb},
     save,
 };
@@ -29,6 +29,133 @@ fn frame(app: &App) -> Box<[u16; PIXELS]> {
     .draw(app, 1000);
     assert_eq!(save::encode(app), before);
     out
+}
+fn widget(app: &App) -> Box<[u16; PIXELS]> {
+    let before = save::encode(app);
+    let mut out: Box<[u16; PIXELS]> = vec![rgb(255, 255, 255); PIXELS]
+        .into_boxed_slice()
+        .try_into()
+        .unwrap();
+    let mut canvas = Canvas {
+        pixels: &mut out,
+        data: include_bytes!("../assets/wanted-assets.bin"),
+        sprites: None,
+    };
+    let mut polls = 0;
+    match app.screen {
+        Screen::Startup => canvas.draw_startup_with_poll(app, || polls += 1),
+        Screen::Credits => canvas.draw_credits_with_poll(app, || polls += 1),
+        _ => panic!("not a credit-entry screen"),
+    }
+    assert!(polls > 0);
+    assert_eq!(save::encode(app), before);
+    out
+}
+// Independent source-atlas mask: the expected strings do not pass through
+// the production money formatter, text renderer or credit-amount helper.
+fn assert_source_text(
+    pixels: &[u16; PIXELS],
+    text: &str,
+    font: &[assets::Glyph],
+    y: i32,
+    scale: i32,
+    color: u16,
+    rows: usize,
+) {
+    let data = include_bytes!("../assets/wanted-assets.bin");
+    let width: i32 = text
+        .bytes()
+        .map(|c| font.iter().find(|g| g.c == c).unwrap().advance * scale)
+        .sum();
+    let mut x = (W as i32 - width) / 2;
+    let mut expected = vec![false; PIXELS];
+    for c in text.bytes() {
+        let g = font.iter().find(|g| g.c == c).unwrap();
+        let image = assets::IMAGES[g.image];
+        for row in 0..image.h {
+            for column in 0..image.w {
+                let at = image.offset + (row * image.w + column) * 2;
+                if u16::from_le_bytes([data[at], data[at + 1]]) == 0xf81f {
+                    continue;
+                }
+                for dy in 0..scale {
+                    for dx in 0..scale {
+                        let px = x + (g.x + column as i32) * scale + dx;
+                        let py = y + (g.y + row as i32) * scale + dy;
+                        assert!((0..W as i32).contains(&px));
+                        assert!((y..y + rows as i32).contains(&py));
+                        assert!((px - 233).pow(2) + (py - 233).pow(2) <= 233 * 233);
+                        expected[py as usize * W + px as usize] = true;
+                    }
+                }
+            }
+        }
+        x += g.advance * scale;
+    }
+    assert!(expected.iter().any(|&p| p));
+    for py in y as usize..y as usize + rows {
+        for px in 0..W {
+            assert_eq!(
+                pixels[py * W + px] == color,
+                expected[py * W + px],
+                "{text:?} at ({px},{py})"
+            );
+        }
+    }
+}
+#[test]
+fn initial_startup_and_editor_balance_readouts_share_the_four_zero_display() {
+    let mut app = App::fresh_boot(734, None);
+    assert_eq!(app.screen, Screen::Startup);
+    let startup = widget(&app);
+    assert_source_text(
+        &startup,
+        "BALANCE",
+        assets::HUD,
+        211,
+        1,
+        rgb(73, 80, 87),
+        12,
+    );
+    assert_source_text(&startup, "$0,000.00", assets::HUD_VALUE, 230, 2, 0, 40);
+    app.large_button(false, 100);
+    assert_eq!(app.screen, Screen::Credits);
+    assert_eq!(app.game.credits, 0);
+    assert_eq!(app.credit_editor.amount_minor(), 0);
+    let editor = widget(&app);
+    assert_source_text(&editor, "BALANCE", assets::HUD, 155, 1, rgb(73, 80, 87), 12);
+    assert_source_text(&editor, "$0,000.00", assets::HUD_VALUE, 170, 1, 0, 20);
+    assert_source_text(&editor, "$0,000.00", assets::HUD_VALUE, 217, 2, 0, 40);
+    let full_startup = frame(&App::fresh_boot(734, None));
+    let full_editor = frame(&app);
+    for dy in 0..40 {
+        for x in 80..386 {
+            assert_eq!(
+                full_startup[(230 + dy) * W + x] == 0,
+                full_editor[(217 + dy) * W + x] == 0,
+                "entry amount glyph changed while opening editor"
+            );
+        }
+    }
+}
+#[test]
+fn funded_balances_keep_normal_currency_format_and_fit_the_circle() {
+    for (balance, text) in [
+        (1, "$0.01"),
+        (10, "$0.10"),
+        (100, "$1.00"),
+        (99_999, "$999.99"),
+        (100_000, "$1,000.00"),
+        (500_000, "$5,000.00"),
+        (MAX_BALANCE_MINOR, "$10,000,000,000,000.00"),
+    ] {
+        let mut app = App::fresh_boot(735, None);
+        app.game.credits = balance;
+        assert_source_text(&widget(&app), text, assets::HUD_VALUE, 230, 2, 0, 40);
+        app.large_button(false, 100);
+        assert_source_text(&widget(&app), text, assets::HUD_VALUE, 170, 1, 0, 20);
+        assert_eq!(app.game.credits, balance);
+    }
 }
 #[test]
 fn all_focus_rows_keep_four_integer_digits_and_the_first_increment_has_no_jump() {

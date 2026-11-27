@@ -1,0 +1,68 @@
+   Compiling wanted-round v0.2.5 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `release` profile [optimized] target(s) in 9.26s
+     Running tests/credits_app.rs (work/host-target/release/deps/credits_app-1eb21d9818f157ab)
+
+running 22 tests
+test buttons::tests::chord_latch_survives_repressing_one_button ... ok
+test buttons::tests::exactly_two_seconds_does_not_reset ... ok
+test buttons::tests::hold_and_reset_timers_work_across_clock_wrap ... ok
+test buttons::tests::hold_fires_at_700ms_once_and_suppresses_release_tap ... ok
+test buttons::tests::hold_during_release_debounce_retains_previous_firmware_timing ... ok
+test buttons::tests::joining_a_pending_single_press_consumes_both_buttons ... ok
+test buttons::tests::long_chord_suppresses_holds_until_both_buttons_are_up ... ok
+test buttons::tests::more_than_two_seconds_resets_only_when_either_button_releases ... ok
+test buttons::tests::raw_chord_shorter_than_debounce_still_consumes_release_bounces ... ok
+test buttons::tests::short_bounces_do_not_become_a_tap ... ok
+test buttons::tests::short_chord_consumes_both_taps_and_rearms_after_release ... ok
+test buttons::tests::tap_waits_for_both_debounce_edges_and_fires_once ... ok
+test fresh_startup_settings_preserve_the_users_quiet_volume_and_music_choice ... ok
+test physical_startup_edit_insert_and_release_consume_one_event_each ... ok
+test physical_holds_move_back_or_cancel_and_consume_their_release ... ok
+test menu_can_add_to_funded_balance_and_keeps_all_other_saved_state_identical ... ok
+test genuine_saved_preferences_survive_fresh_boot_but_an_owed_feature_does_not ... ok
+test save_format_stays_compatible_and_does_not_persist_draft_or_screen ... ok
+test startup_and_unfunded_game_open_directly_and_cancel_to_their_origin ... ok
+test zero_overflow_capacity_and_bonus_admission_fail_without_a_partial_deposit ... ok
+test fresh_boot_resets_every_game_phase_while_retaining_only_preferences ... ok
+test credit_screens_stay_inside_round_canvas_and_poll_without_mutating_state ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/credits_display.rs (work/host-target/release/deps/credits_display-7f60836889309257)
+
+running 7 tests
+test cents_dollars_and_wider_amounts_have_correct_adapted_places ... ok
+test all_focus_rows_keep_four_integer_digits_and_the_first_increment_has_no_jump ... ok
+test display_helpers_do_not_mutate_the_draft_or_credit_backend ... ok
+test initial_startup_and_editor_balance_readouts_share_the_four_zero_display ... ok
+test selected_actions_have_a_slim_dark_outline_green_fill_and_no_side_arrows ... ok
+test every_source_digit_index_underlines_its_actual_displayed_place ... ok
+test funded_balances_keep_normal_currency_format_and_fit_the_circle ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/credits_editor.rs (work/host-target/release/deps/credits_editor-005b9094748b2c1e)
+
+running 5 tests
+test highest_amount_and_cancel_never_touch_balance ... ok
+test identity_is_stable_while_editing_changes_on_open_and_has_no_rng_input ... ok
+test insert_is_additive_once_consumes_event_and_rejections_stay_open ... ok
+test source_default_digit_places_wrap_and_leading_zero_visibility ... ok
+test exact_current_public_source_40_cases_7529_snapshots ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/render_hud.rs (work/host-target/release/deps/render_hud-69f3f74ad1bcff23)
+
+running 8 tests
+test returning_to_base_clears_the_complete_free_spins_badge_from_original_background ... ok
+test base_fields_are_independent_and_feature_only_values_do_not_leak_into_base_win ... ok
+test all_features_show_accumulated_total_and_the_source_free_spin_counter ... ok
+test ordinary_money_and_every_selectable_bet_keep_native_16px_glyphs ... ok
+test burger_free_footer_fits_the_round_panel_and_existing_partial_transfer ... ok
+test original_menu_icon_asset_is_not_sampled_and_its_old_area_now_contains_balance ... ok
+test every_stake_has_equal_wider_money_fields_and_max_values_stay_inside_them ... ok
+test direct_partial_hud_updates_equal_full_frames_for_all_modes_and_stakes ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

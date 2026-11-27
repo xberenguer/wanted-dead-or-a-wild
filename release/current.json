@@ -5,14 +5,14 @@
   "repository": "https://github.com/xberenguer/wanted-dead-or-a-wild",
   "tag": "v0.2.5",
   "source": {
-    "commit": "c694345514754bfa8ed78b197bbd2100e09c5a9b",
-    "fingerprints": "release/interface-v0.2.5/source-files.json",
+    "commit": "24846fe290e51cf61ba9c1637d883697c50e0bab",
+    "fingerprints": "release/credit-start-v0.2.5/source-files.json",
     "scope": "Exact production source fingerprints recorded before and after the SDK build. Documentation/evidence are committed separately."
   },
   "firmware": {
     "filename": "wanted-waveshare-v0.2.5.bin",
-    "sha256": "396abab56d820f9549267bd47bbde5f6d652c615360e93a2e09445bf6f2fe5ef",
-    "bytes": 1076320,
+    "sha256": "c4d5866babf401951c98cd4167b519e358a56f7ba7d8251f8cbf1880a0a28707",
+    "bytes": 1076544,
     "app_offset": "0xef0000",
     "app_limit_bytes": 1114112
   },
@@ -28,22 +28,22 @@
   },
   "installation": {
     "readback_verified": true,
-    "evidence": "release/interface-v0.2.5/app-install.json",
+    "evidence": "release/credit-start-v0.2.5/app-install.json",
     "protected_assets": "Pinned asset headers/protected regions checked by the updater. Earlier full asset readbacks remain separate evidence; this app-only update does not reread every asset payload."
   },
   "checks": {
     "host": {
       "passed": true,
-      "tests": 343,
+      "tests": 345,
       "test_executables": 44,
       "warning_clean": false,
       "warning_categories": [
-        "warning: methods `run`, `generation`, and `id` are never used",
-        "warning: variant `InvalidState` is never constructed",
-        "warning: methods `phase` and `cancelled` are never used",
-        "warning: unused import: `self`"
+        "methods `run`, `generation`, and `id` are never used",
+        "variant `InvalidState` is never constructed",
+        "methods `phase` and `cancelled` are never used",
+        "unused import: `self`"
       ],
-      "evidence": "release/interface-v0.2.5/host-checks.json"
+      "evidence": "release/credit-start-v0.2.5/host-checks.json"
     },
     "standalone": {
       "passed": true,
@@ -52,11 +52,11 @@
         "three compare-only Node source replays",
         "four Python cleanup safety tests"
       ],
-      "evidence": "release/interface-v0.2.5/standalone-checks.json"
+      "evidence": "release/credit-start-v0.2.5/standalone-checks.json"
     },
     "native": {
       "passed": true,
-      "evidence": "release/interface-v0.2.5/device-checks.json",
+      "evidence": "release/credit-start-v0.2.5/device-checks.json",
       "checks": [
         "freshzero boot; preferences retained",
         "startup oneSelect opens credits",
@@ -67,7 +67,7 @@
         "firstpaidspin single200minor debit",
         "full10FS Duel infiniteauto to nextpaidBaseSpin",
         "controlledUSBreset dropsgame/credits/history andkeepsquietprefs",
-        "five native UI frames match217156 host reference pixels each; slim focus has no arrows; paid spin preserves942 original green title pixels"
+        "five native UI frames match217156 host reference pixels each; all initial funding zero readouts show four integer digits; slim focus has no arrows; paid spin preserves942 original green title pixels"
       ],
       "host_native_hud_pixels": 9797,
       "original_green_title_pixels_in_paid_spin": 942,
@@ -92,16 +92,16 @@
   "performance": {
     "scope": "Firmware panel-motion/VS counters during normal-mode instrumented Duel QA; no minimum-FPS, heavy Train or optical acceptance claim.",
     "panel_motion": {
-      "count": 1682,
-      "avg_us": 28772,
-      "worst_us": 77151
+      "count": 1507,
+      "avg_us": 28246,
+      "worst_us": 78605
     },
     "vs_panel_subset": {
-      "count": 380,
-      "avg_us": 35589,
-      "worst_us": 77151
+      "count": 254,
+      "avg_us": 35423,
+      "worst_us": 78605
     },
-    "summary_to_base_wall_seconds": 1.49
+    "summary_to_base_wall_seconds": 1.352
   },
   "required_assets": {
     "assets/wanted-assets.bin": {
@@ -168,17 +168,19 @@
     "Current firmware build still depends on local ESP toolchain/linker/vendor setup; clean-clone firmware builds are not verified."
   ],
   "evidence_sha256": {
-    "release/interface-v0.2.5/standalone-checks.json": "c83b73ea19ee60c1fa1bdc88ca2129e6f83bbead89220479987298d3fee8f319",
-    "release/interface-v0.2.5/boot.log": "24e978d53d65705c80cb893d486bc8b32ecf9fabd0e9d3591b7cbe4da911acc1",
-    "release/interface-v0.2.5/independent-review.json": "c6f803cfd3a4926e9f33805232507c6b42a36f225951119bd5182d423943a719",
-    "release/interface-v0.2.5/focused-tests.log": "66c37942e970198a8eab51a384819fab9a427fb6f104d0caf3c11fcf8b8768f1",
-    "release/interface-v0.2.5/app-install.json": "f6227a8388e220f4e619ad0a5ff8880119dbcb87383ec962a94b10d51d72454f",
-    "release/interface-v0.2.5/sdk-build.log": "dba7b5c918a395db4e5f02bdc79b0d5f42ef205e77ff7c7705802b88b2163989",
-    "release/interface-v0.2.5/hud-pixel-proof.json": "484b85d967c3541a39408060c0c73b67c29017320b9f5672de54ba80e55ca8c9",
-    "release/interface-v0.2.5/host-checks.json": "756836d9436d98bc8b150f78e2bd5679e52afac52bf59b3c07687ada687ab38a",
-    "release/interface-v0.2.5/host-tests.log": "8de183015ec7331ba6d85768bb90876a60138e3b543859178b7ad1a48e54cddf",
-    "release/interface-v0.2.5/source-files.json": "c2fd5be7cf9c8ce200be90920d250e721878078ffb9aa27fcb9d7be7b5feacd3",
-    "release/interface-v0.2.5/device-checks.json": "cbda068d6af21be04e192193b004d44bab72cf8ddbbb392e97994fcd3dfe304d",
-    "release/interface-v0.2.5/device-serial.log": "4d0375a777c666bcb1f8877f4104ae6469a2a25ec52603aa456bacc8b55afc21"
+    "release/credit-start-v0.2.5/standalone-checks.json": "c83b73ea19ee60c1fa1bdc88ca2129e6f83bbead89220479987298d3fee8f319",
+    "release/credit-start-v0.2.5/boot.log": "c4166438e85815ae976653ce200f08318cbd06dc34c741c807ad8e356e09702d",
+    "release/credit-start-v0.2.5/independent-review.json": "23e2dcfc4b9dc9c2d4aad619709bd2dc961bc5093ac935c17d1e7c2b0621974f",
+    "release/credit-start-v0.2.5/focused-tests.log": "257bf85bf3180e2b451844de463837c3e1af382ce7ca45f29a5f9a4edc905a96",
+    "release/credit-start-v0.2.5/app-install.json": "454043fb75a9691d6caaaa0064287239d5026ae3e15e1282fbab39923f71fa3c",
+    "release/credit-start-v0.2.5/sdk-build.log": "18cb07dd2fdf2a8a6c98fd44bfae0f8b4aadc2405bab15534fb03568ac574bcd",
+    "release/credit-start-v0.2.5/hud-pixel-proof.json": "608b06e7d9f786d87ce6c39156cd71f9d5a07989d0945971a1f258eea952256e",
+    "release/credit-start-v0.2.5/host-checks.json": "7d44fcd6b011cc4a947723568bccc16505249c79753a6376f0359f1b2721172e",
+    "release/credit-start-v0.2.5/host-tests.log": "2c9825497cc94379abcfe6c66b5f0a90f23bbbcdd0dba60e250caceba2fc389a",
+    "release/credit-start-v0.2.5/source-files.json": "1a35cac5955d2841c08e63500c423243bc68eeba92639484f0f3c4f06b22914e",
+    "release/credit-start-v0.2.5/startup-native.png": "1cb7faefc4e022c67aac5398e1753dfb46033a3ea8e5c1640b02fa2ab71adc1b",
+    "release/credit-start-v0.2.5/device-checks.json": "36b1eb99927948834a68dbd03edf93fb6660a8da2598da9117d89c5c5a2a30af",
+    "release/credit-start-v0.2.5/hud-review.json": "c6f803cfd3a4926e9f33805232507c6b42a36f225951119bd5182d423943a719",
+    "release/credit-start-v0.2.5/device-serial.log": "c969a2104266802d7f7a590515c265c97a7fc1f14b83cfa0a64cfd6d8f44ed2a"
   }
 }
