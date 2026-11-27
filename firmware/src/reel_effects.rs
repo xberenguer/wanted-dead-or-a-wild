@@ -14,6 +14,7 @@ pub struct Frame<'s, 'a, 'f> {
     pub data: &'s [u8],
     pub sprites: Option<&'s [u8]>,
     visible: bool,
+    poll: Option<&'s mut dyn FnMut()>,
 }
 impl<'s, 'a, 'f> Frame<'s, 'a, 'f> {
     pub fn new(
@@ -28,7 +29,14 @@ impl<'s, 'a, 'f> Frame<'s, 'a, 'f> {
             data,
             sprites,
             visible: app.game.mode == Mode::Train,
+            poll: None,
         }
+    }
+    /// Keep streaming audio serviced between bounded cell draws. This callback
+    /// cannot advance the presentation clocks or change the retained draw order.
+    pub fn with_poll(mut self, poll: &'s mut dyn FnMut()) -> Self {
+        self.poll = Some(poll);
+        self
     }
 }
 impl ReelEffects for Frame<'_, '_, '_> {
@@ -93,6 +101,9 @@ impl ReelEffects for Frame<'_, '_, '_> {
                     render::W as i32,
                     render::W as i32,
                 );
+            }
+            if let Some(poll) = self.poll.as_deref_mut() {
+                poll();
             }
         }
     }

@@ -1,0 +1,82 @@
+{
+  "status": "unfinished v0.2.5 development; full-fidelity goal active",
+  "graphics_checkpoint": "release/development-source-layers-v0.2.5.json",
+  "regular_image": {
+    "path": "release/wanted-waveshare-v0.2.5-audio-poll-development.bin",
+    "sha256": "3b67c692169558e4898a30ca40daf9a4d4d960aec6126debcb0ea8ee007da432",
+    "bytes": 1001984,
+    "app_offset": "0xef0000",
+    "installed_readback_verified": true,
+    "temporary_profiler_running": false
+  },
+  "change": "Service the existing streaming mixer after every bounded sticky draw or static fallback. Preserve pixels, reverse-cell order, engine clocks, RNG and save state.",
+  "source_hashes": "release/audio-poll-v0.2.5/source-hashes.json",
+  "host": {
+    "passed": 254,
+    "evidence": "release/audio-poll-v0.2.5/host.log",
+    "new_check": "25 independently staggered/pending cells and optional-pack absence retain identical pixels/saves while polling exactly once per displayed cell"
+  },
+  "unchanged_standalone": {
+    "passed": 33,
+    "evidence": "release/source-layers-v0.2.5/standalone.log",
+    "scope": "unchanged panel/ownership/buttons/TE/frame-dump modules"
+  },
+  "native_controlled_audio_comparison": {
+    "cases": [
+      "one_sync",
+      "25_sync",
+      "25_stagger",
+      "25_stagger_rolling"
+    ],
+    "duration_ms": 8160,
+    "before_underrun_delta": 2,
+    "after_underrun_delta": 0,
+    "amplifier_muted_during_stress": true,
+    "sound_and_music_enabled": true,
+    "saved_volume_percent": 1,
+    "model_unchanged": true,
+    "journal_writes": 0,
+    "amplifier_restored": true,
+    "before": "release/source-layers-v0.2.5/profile-diagnostic.json",
+    "after": "release/audio-poll-v0.2.5/profile-diagnostic.json",
+    "scope": "One bounded device A/B repeat; no claim of complete original audio or physical listening acceptance"
+  },
+  "regular_device_qa": {
+    "evidence": "release/audio-poll-v0.2.5/train-device.json",
+    "one_glow_cadence": {
+      "panel_intervals": 190,
+      "average_interval_us": 27351.221,
+      "average_fps": 36.561,
+      "cumulative_worst_us": 31493
+    },
+    "25_synchronized_glows_cadence": {
+      "panel_intervals": 84,
+      "average_interval_us": 60316.0,
+      "average_fps": 16.579,
+      "cumulative_worst_us": 98516
+    },
+    "zero_underruns": true,
+    "fx_errors": 0,
+    "clock_errors": 0,
+    "animation_only_flash_writes": 0,
+    "crc_captures": 4,
+    "bytes_per_capture": 434312,
+    "hold_left_infinite_and_manual_stop": true,
+    "short_two_FS_Summary_to_Base": true,
+    "final_status": "WANTED ms=54559 frames=1068 mode=Base phase=Ready credits=24344500 bet=200 win=120000 remaining=0 wilds=0 mult=1 audio_samples=1157376 underruns=0 codec=true volume=1 sound=true music=true screen=Game selected=0 auto=0 render_us=47345 push_us=20234 motion_frames=852 motion_avg_us=41866 motion_worst_us=89295 panel_frames=1068 panel_motion_count=845 panel_motion_avg_us=41714 panel_motion_worst_us=98516 vs_count=0 vs_completed=0 vs_source_us=0 vs_rate=1 vs_frames=872 vs_errors=0 store_writes=11 vs_panel_count=0 vs_panel_avg_us=0 vs_panel_worst_us=0 turbo=false vs_body_us=0 vs_numeric_us=0 vs_select_us=0 vs_numeric_pixels=0 fx_errors=0 fx_decodes=879 fx_draws=13886 fx_rows=0 fx_mask=0 fx_frame=65535 fx_clock_errors=0 effect_dt_us=59687 qa_sticky_hold=false pipeline=dual-core Rust\n"
+  },
+  "performance": "Heavy synchronized Train remains about16.6FPS, below30FPS. Staggered decode/cache costs remain. This audio scheduling change is not a performance improvement claim.",
+  "remaining": [
+    "Moving5\u00d77 pool/deque/UID/depth event bridge",
+    "Complete ordinary green paylines, win actors, original font fitting/compositor/countups/audio/save orchestration",
+    "Train persistent carriage/rails/focus and other feature scenes",
+    "Background lighting, win-tier movies and remaining audio transitions",
+    "Measured cache/blend optimization, heavy30FPS, optical/reference acceptance",
+    "Proprietary original outcome weights/reel strips/event order remain unavailable"
+  ],
+  "publication": {
+    "first_github_upload": "v0.2.10",
+    "then_every_tenth": true,
+    "remote": null
+  }
+}

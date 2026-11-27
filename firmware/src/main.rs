@@ -583,8 +583,10 @@ fn main() -> ! {
                     None
                 };
                 {
+                    let mut poll_audio = || sound.pump();
                     let mut effects =
-                        reel_effects::Frame::new(fx.as_mut(), &app, assets, Some(sprites));
+                        reel_effects::Frame::new(fx.as_mut(), &app, assets, Some(sprites))
+                            .with_poll(&mut poll_audio);
                     let mut canvas = Canvas {
                         pixels: frame.pixels(),
                         data: assets,

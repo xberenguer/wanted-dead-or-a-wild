@@ -1,0 +1,519 @@
+warning: unused import: `self`
+ --> tests/../firmware/src/vs_assets.rs:7:23
+  |
+7 |     numeric_overlay::{self, NumericPlayer},
+  |                       ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `wanted-round` (test "numeric_alignment") generated 1 warning (run `cargo fix --test "numeric_alignment" -p wanted-round` to apply 1 suggestion)
+warning: methods `run`, `generation`, and `id` are never used
+  --> tests/../src/win_sequence.rs:54:12
+   |
+53 | impl Token {
+   | ---------- methods in this implementation
+54 |     pub fn run(self) -> u32 {
+   |            ^^^
+...
+57 |     pub fn generation(self) -> u32 {
+   |            ^^^^^^^^^^
+...
+60 |     pub fn id(self) -> u8 {
+   |            ^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: variant `InvalidState` is never constructed
+  --> tests/../src/win_sequence.rs:68:5
+   |
+65 | pub enum Error {
+   |          ----- variant in this enum
+...
+68 |     InvalidState,
+   |     ^^^^^^^^^^^^
+   |
+   = note: `Error` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: methods `phase` and `cancelled` are never used
+   --> tests/../src/win_sequence.rs:203:12
+    |
+155 | impl Sequence {
+    | ------------- methods in this implementation
+...
+203 |     pub fn phase(&self) -> Phase {
+    |            ^^^^^
+...
+209 |     pub fn cancelled(&self) -> bool {
+    |            ^^^^^^^^^
+
+warning: `wanted-round` (test "win_sequence") generated 3 warnings
+    Finished `release` profile [optimized] target(s) in 0.01s
+     Running unittests src/lib.rs (outputs/wanted-round/target/release/deps/wanted_round-ba16935c020bc153)
+
+running 3 tests
+test numeric_overlay::optimization_tests::rounded_255_matches_every_possible_blend_numerator ... ok
+test numeric_overlay::optimization_tests::backward_rgba_expansion_preserves_every_rgb565_color_and_alpha ... ok
+test numeric_overlay::optimization_tests::exact_blend_short_paths_and_randomized_inputs_match_old_integer_math ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests tools/preview.rs (outputs/wanted-round/target/release/deps/preview-a05ae8e89dc57974)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/animation_decode.rs (outputs/wanted-round/target/release/deps/animation_decode-ff3ce9569df70114)
+
+running 6 tests
+test thirty_five_fps_timeline_includes_repeated_indices_and_holds_the_end ... ok
+test unsupported_symbols_and_invalid_indices_fail_without_drawing ... ok
+test oversized_win_effects_respect_the_reel_stencil_and_leave_hud_untouched ... ok
+test negative_and_outside_image_coordinates_are_clipped_without_other_writes ... ok
+test every_frame_draw_preserves_transparency_and_canvas_sentinels ... ok
+test every_original_timeline_frame_matches_independent_python_decode ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/animation_golden.rs (outputs/wanted-round/target/release/deps/animation_golden-8d91aca671a7955d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/audio_reference.rs (outputs/wanted-round/target/release/deps/audio_reference-a03606c188313659)
+
+running 11 tests
+test appended_reference_fx_are_byte_exact_in_bounds_and_match_asset_header ... ok
+test invalid_clips_are_rejected_and_voice_pressure_preserves_looping_rumble ... ok
+test g711_mulaw_matches_published_reference_extrema_and_zero_codes ... ok
+test overlapping_effects_are_preserved_instead_of_restarting_one_voice ... ok
+test polyphony_cannot_raise_the_prior_output_ceiling_or_resume_muted_old_effects ... ok
+test reference_cue_gains_scale_source_amplitude_before_global_volume ... ok
+test rumble_loops_during_spin_then_stops_on_reels_end ... ok
+test win_count_loop_stops_when_award_is_skipped_or_completed ... ok
+test mode_intro_uses_reference_half_second_delay_and_is_not_duplicated ... ok
+test delayed_flute_requires_explicit_cancel_not_a_phase_change ... ok
+test actual_appended_clips_mix_without_exceeding_user_two_percent_peak ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/autoplay.rs (outputs/wanted-round/target/release/deps/autoplay-e1476f0e1c974808)
+
+running 9 tests
+test autoplay_waits_for_source_dialog_and_scene_gates_without_shortening_them ... ok
+test hold_and_default_menu_start_infinite_and_clear_legacy_limits ... ok
+test manual_stop_and_volume_menu_remain_available_during_a_feature_pause ... ok
+test every_complete_bonus_returns_to_infinite_base_play_without_a_button_press ... ok
+test ready_uses_source_150ms_and_bet_edits_keep_the_ui_500ms_gate ... ok
+test insufficient_balance_stops_infinite_without_extra_debit ... ok
+test the_last_finite_round_still_completes_its_triggered_bonus_then_stops ... ok
+test save_choices_are_compatible_and_never_restart_active_autoplay_on_boot ... ok
+test infinite_run_passes_every_finite_count_and_old_default_loss_boundary ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/countup.rs (outputs/wanted-round/target/release/deps/countup-4bd39e6802cdb828)
+
+running 4 tests
+test bad_input_and_unproven_overlapping_show_do_not_create_guessed_futures ... ok
+test bounds_callback_after_amount_child_can_start_quiet_program ... ok
+test outer_rendering_callback_starts_next_show_before_children_but_after_timer_bank ... ok
+test literal_original_controller_traces_match_every_event_value_transform_and_future_frame ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/countup_assets.rs (outputs/wanted-round/target/release/deps/countup_assets-1ee0580e95790940)
+
+running 9 tests
+test source_showchars_bounds_and_retained_centering_match ... ok
+test literal_number_format::bounded_and_unsupported_are_explicit ... ok
+test literal_number_format::literal_set_value_strings ... ok
+test polled_rendering::zero_work_and_failure_callbacks_are_bounded_and_leave_reads_unchanged ... ok
+test corrupt_rows_short_scratch_and_unavailable_glyphs_are_errors ... ok
+test literal_number_format::literal_update_changed_text_and_center_reset ... ok
+test independent_original_png_pixel_goldens_cover_fonts_overlap_alpha_mirrors_and_clipping ... ok
+test polled_rendering::polled_draw_matches_all_independent_png_goldens_exact_reads_stats_and_row_count ... ok
+test all_original_png_canvases_decode_byte_exact_including_alpha0_rgb ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/countup_firmware.rs (outputs/wanted-round/target/release/deps/countup_firmware-ff90a5c8555fee95)
+
+running 2 tests
+test absent_pack_and_every_changed_header_byte_fail_closed ... ok
+test streaming_from_the_appended_range_preserves_both_original_fonts ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/dead_counters.rs (outputs/wanted-round/target/release/deps/dead_counters-c8c0181ffe60bdd9)
+
+running 4 tests
+test shortening_both_counter_values_erases_old_glyphs_without_a_full_draw ... ok
+test collection_and_showdown_match_independent_raw_source_png_goldens ... ok
+test base_train_and_duel_never_draw_dead_counter_art_or_clear_their_cabinet ... ok
+test counter_updates_are_bounded_and_preserve_the_complete_central_logo ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/duel_choreography.rs (outputs/wanted-round/target/release/deps/duel_choreography-3feb47039568195b)
+
+running 9 tests
+test clicks_accelerate_current_progress_and_next_action_resets_its_rate ... ok
+test landed_grid_is_retained_while_evaluation_expands_and_held_overlay_fades_during_next_spin ... ok
+test all_five_initially_force_normal_even_in_turbo_and_keep_actual_rows ... ok
+test exact_authored_events_and_final_pose_on_both_winner_sides ... ok
+test presentation_rng_is_independent_and_tap_emits_cancel_without_skipping_endpoint ... ok
+test animation_updates_do_not_request_flash_erases_but_awards_and_settings_do ... ok
+test legacy_active_duel_recovers_real_row_but_legacy_expanded_award_never_invents_one ... ok
+test save_retains_rows_sides_authored_progress_and_landed_grid_without_autoplay ... ok
+test corrupted_visual_extension_is_rejected_even_with_recomputed_record_crc ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/integrated_reel_motion.rs (outputs/wanted-round/target/release/deps/integrated_reel_motion-dae732155b2e49d7)
+
+running 6 tests
+test engine_waits_for_authored_bounces_before_reveal_and_latches_spin_speed ... ok
+test explicit_quick_stop_preserves_the_chosen_result_and_debits_only_once ... ok
+test motion_extension_preserves_previous_grid_latched_speed_and_two_percent_volume ... ok
+test pre_motion_v1_saves_load_without_losing_credits_or_low_volume ... ok
+test bonus_modes_keep_the_same_authored_motion_and_capped_results ... ok
+test first_start_frame_keeps_the_previous_display_and_lands_all_five_result_rows ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/native_sprites.rs (outputs/wanted-round/target/release/deps/native_sprites-80e0cf79bf5b08e6)
+
+running 2 tests
+test every_rgb565_value_preserves_key_and_color_on_aligned_and_odd_sources ... ok
+test all_17_native_sprites_both_backings_cache_and_clipping_are_identical ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/numeric_alignment.rs (outputs/wanted-round/target/release/deps/numeric_alignment-8adc87f0cc2e3bfd)
+
+running 2 tests
+test actual_firmware_prefix_and_all_glyph_slots_have_the_required_word_alignment ... ok
+test unaligned_byte_fallback_matches_word_reads_at_authentic_live_and_final_poses ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/panel_layout.rs (outputs/wanted-round/target/release/deps/panel_layout-f82bc18621581cf0)
+
+running 16 tests
+test all25_win_and_static_canvases_fit_exact_effect_envelope ... ok
+test layout::tests::empty_or_outside_rectangles_do_not_produce_windows ... ok
+test layout::tests::native_color_channels_survive_the_contiguous_source_transpose ... ok
+test layout::tests::rgb565_is_converted_exactly_once ... ok
+test ideal_round_glass_corner_padding_is_transferred_without_changing_circle_mask ... ok
+test layout::tests::rotation_is_bijective_and_matches_seeder ... ok
+test pack_strip::tests::unaligned_framebuffer_pointer_uses_correct_scalar_fallback ... ok
+test game_windows_are_disjoint_exact_union_with_current_hud_and_header ... ok
+test layout::tests::partial_reel_tiles_preserve_the_native_color_sequence ... ok
+test transport_padding_is_only_two_bounded_columns ... ok
+test pack_strip::tests::odd_shapes_and_unaligned_output_match_reference_without_spill ... ok
+test pack_strip::tests::full_width_stream_is_exact_for_all_pixels_both_orientations ... ok
+test layout::tests::tiled_transfer_matches_every_reference_pixel_in_both_orientations ... ok
+test layout::tests::partial_native_rectangles_touch_exactly_the_requested_logical_pixels ... ok
+test rotated_effect_strip_stream_covers_all_corners_and_padding_without_spill ... ok
+test all_authored_opaque_animation_pixels_at_every_cell_are_transferred ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/panel_stream.rs (outputs/wanted-round/target/release/deps/panel_stream-f08fdc486faa640a)
+
+running 6 tests
+test strip_counts_and_last_rows_match_actual_rectangles ... ok
+test pack_strip::tests::unaligned_framebuffer_pointer_uses_correct_scalar_fallback ... ok
+test pack_strip::tests::full_width_stream_is_exact_for_all_pixels_both_orientations ... ok
+test pack_strip::tests::odd_shapes_and_unaligned_output_match_reference_without_spill ... ok
+test ping_pong_reuse_restores_capacity_across_short_strips_and_rectangle_changes ... ok
+test continuous_gram_matches_reference_full_reels_and_caps_both_orientations ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/reference_reel_motion.rs (outputs/wanted-round/target/release/deps/reference_reel_motion-dd349fe116bbbddd)
+
+running 7 tests
+test authored_curves_match_isolated_original_javascript_samples ... ok
+test exceptional_normalized_inputs_are_bounded_but_authored_extrema_are_retained ... ok
+test bonus_buy_reveals_remove_stagger_without_inventing_a_spin_duration ... ok
+test each_reel_waits_for_its_own_start_then_samples_the_signed_kick ... ok
+test bounce_preserves_authored_overshoot_and_lands_exactly_at_its_end ... ok
+test reference_normal_and_turbo_are_separate_timings ... ok
+test signed_endpoint_direction_is_preserved_for_either_screen_projection ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/render_copy_mask.rs (outputs/wanted-round/target/release/deps/render_copy_mask-4b303bb8f9667ce3)
+
+running 5 tests
+test round_mask_matches_the_original_squared_distance_for_every_framebuffer_pixel ... ok
+test native_copy_preserves_every_rgb565_bit_pattern_including_the_transparency_key ... ok
+test all_four_backgrounds_copy_exactly_from_aligned_and_unaligned_backing_data ... ok
+test complete_frames_match_an_independent_byte_decode_and_original_circle_predicate ... ok
+test clipped_native_background_copies_match_independent_source_coordinates_and_preserve_other_pixels ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/render_hud.rs (outputs/wanted-round/target/release/deps/render_hud-8d9b0420fe346cb9)
+
+running 5 tests
+test returning_to_base_clears_the_complete_free_spins_badge_from_original_background ... ok
+test all_features_show_accumulated_total_and_the_source_free_spin_counter ... ok
+test base_fields_are_independent_and_feature_only_values_do_not_leak_into_base_win ... ok
+test ordinary_money_and_every_selectable_bet_keep_native_16px_glyphs ... ok
+test footer_including_original_menu_glyph_fits_the_round_panel_and_partial_transfer ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/render_motion.rs (outputs/wanted-round/target/release/deps/render_motion-f3446c3b9606ef86)
+
+running 12 tests
+test authored_strip_preserves_signed_back_kick_and_overshoot_without_splicing_jumps ... ok
+test each_strip_uses_authored_bounce_and_staggered_offline_deadline ... ok
+test scaled_sprite_scissor_contains_every_write_including_negative_origins ... ok
+test reference_sprite_does_not_write_outside_its_cell_or_transparent_background ... ok
+test sticky_foreground_is_stationary_but_its_transparent_area_keeps_the_moving_backing ... ok
+test source_train_backing_has_no_sticky_position_holes ... ok
+test all_game_overlays_stay_inside_reels_and_clear_with_a_reel_update ... ok
+test cached_symbols_match_psram_symbols_and_work_without_the_asset_slice ... ok
+test rolling_reels_do_not_slice_opaque_pixels_at_fixed_row_boundaries ... ok
+test bonus_frames_preserve_the_original_wanted_logo_instead_of_overpainting_a_header ... ok
+test dynamic_game_updates_match_full_frames_across_phase_changes_without_spill ... ok
+test reel_only_updates_equal_full_render_and_preserve_caps_and_rng ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/rules.rs (outputs/wanted-round/target/release/deps/rules-4d808035c012186e)
+
+running 33 tests
+test all_reel_stops_and_the_winning_cue_survive_a_single_reveal_tick ... ok
+test autoplay_single_win_limit_checks_whole_bonus_round ... ok
+test autoplay_limited_to_selected_count ... ok
+test cannot_buy_during_spin_or_with_low_balance ... ok
+test collection_multiplier_only_uses_the_distinct_reference_landing_cue ... ok
+test changing_idle_bet_does_not_invalidate_previous_win_save ... ok
+test duel_acceleration_does_not_claim_insufficient_balance ... ok
+test five_wild_reels_with_42x_meet_max_win_threshold ... ok
+test bonus_prices_and_lengths_match_reference ... ok
+test landed_scatter_trigger_survives_vs_expansion ... ok
+test large_left_button_tap_spins_and_hold_toggles_autoplay_without_extra_spin ... ok
+test leading_wilds_choose_best_single_award ... ok
+test mixed_collection_pickups_keep_both_distinct_sounds_after_the_reel_stops ... ok
+test multiplier_on_nonwinning_reel_does_not_apply ... ok
+test natural_scatter_trigger_enters_the_matching_bonus ... ok
+test new_autoplay_does_not_apply_win_limit_to_the_preceding_manual_round ... ok
+test original_cabinet_reel_geometry_preserves_aspect_and_fits_inside_panel ... ok
+test paytable_uses_total_bet_not_line_bet ... ok
+test reaching_round_cap_cancels_pending_bonus ... ok
+test resume_record_restores_bonus_without_recharging ... ok
+test scatters_and_vs_do_not_substitute ... ok
+test resumed_collection_and_unrevealed_spins_have_no_winning_lines ... ok
+test small_grey_button_opens_volume_menu_on_tap_or_hold_without_spinning ... ok
+test torn_resume_record_is_rejected ... ok
+test train_sticky_wilds_never_disappear ... ok
+test turbo_after_a_long_pause_does_not_overflow_timing ... ok
+test undrained_audio_is_bounded_and_diagnosable_without_losing_new_win_events ... ok
+test verified_paylines_have_expected_routes ... ok
+test volume_defaults_to_ten_percent_and_can_be_lowered ... ok
+test volume_screen_has_directional_one_percent_controls_without_hold_to_raise ... ok
+test vs_only_expands_when_potential_win_uses_it ... ok
+test winning_reel_multipliers_add_per_line ... ok
+test full_bonus_sequences_terminate_and_preserve_cap ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/stake_migration.rs (outputs/wanted-round/target/release/deps/stake_migration-477b710d77d1f2b7)
+
+running 11 tests
+test new_stakes_select_and_debit_normally_without_changing_the_outcome_stream ... ok
+test supported_stakes_add_observed_eight_and_twenty_five_without_losing_old_levels ... ok
+test stake_extension_changes_are_durable_checkpoints ... ok
+test summary_exit_updates_base_win_without_settling_or_recording_the_round_twice ... ok
+test encoded_legacy_hint_preserves_old_amounts_and_rejects_new_only_stakes_on_downgrade ... ok
+test all_seventeen_new_stakes_roundtrip_with_the_adjacent_extensions_unchanged ... ok
+test old_records_without_any_motion_extension_still_use_the_frozen_stake_indices ... ok
+test summary_aggregate_reaches_only_the_base_win_value_on_the_hud ... ok
+test every_legacy_index_migrates_to_its_actual_amount_and_preserves_money_history ... ok
+test unsupported_amounts_and_malformed_nonzero_tails_never_fall_back_to_an_index ... ok
+test tagged_amount_is_authoritative_even_when_the_stored_index_is_stale_or_invalid ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/sticky_audio.rs (outputs/wanted-round/target/release/deps/sticky_audio-bb655aea839a7419)
+
+running 10 tests
+test frozen_original_event_has_the_verified_clip_gain_and_rate_without_a_pool_or_visual_delay ... ok
+test accepted_later_one_shots_overlap_naturally_and_survive_phase_or_mode_changes ... ok
+test missing_invalid_muted_clips_do_not_fallback_or_raise_global_controls ... ok
+test one_public_presentation_cue_preserves_outcomes_credits_and_existing_queue_order ... ok
+test reference_sound_starts_immediately_at_gain_point15_without_changing_quiet_volume ... ok
+test sticky_rate_is_independent_from_vs_rate_and_unrelated_effects_remain_queued ... ok
+test native_batch_emits_one_immediate_action_before_the_separate_visual_delay ... ok
+test native_resume_preserves_quiet_settings_without_replaying_sticky_start_actions ... ok
+test twenty_five_simultaneous_stickies_make_one_voice_and_rate_limit_accepts_exact_100ms ... ok
+test installed_original_sticky_clip_is_bounded_and_the_complete_playback_keeps_the_one_percent_ceiling ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/sticky_cache.rs (outputs/wanted-round/target/release/deps/sticky_cache-3711d6cfcd0e5082)
+
+running 9 tests
+test a_ready_empty_frame_copies_as_ready_without_reading_or_drawing_old_words ... ok
+test malformed_capacity_and_destination_fail_without_publishing_a_partial_or_stale_cache ... ok
+test copying_an_unready_source_invalidates_the_destination_instead_of_reusing_stale_art ... ok
+test every_opaque_rgb565_value_roundtrips_without_color_changes_or_outside_writes ... ok
+test one_cache_preserves_mixed_frame_overlaps_in_the_callers_cell_order ... ok
+test staging_copy_keeps_its_pixels_after_the_source_is_repopulated_or_invalidated ... ok
+test variable_alpha_and_opacity_match_the_uncached_integer_oracle_for_all_rgb565_sources ... ok
+test all25_actual_frames_fit_the_frozen_maximum_and_half_opacity_matches_uncached_all_cells ... ok
+test all1286_frozen_independent_png_rasters_match_the_staged_private_word_copy ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.04s
+
+     Running tests/sticky_presentation.rs (outputs/wanted-round/target/release/deps/sticky_presentation-95fe0c047985cb33)
+
+running 8 tests
+test compact_codec_preserves_the_held_last_frame_when_the_source_loop_discards_overshoot ... ok
+test source_timer_matches_six_literal_original_js_traces_and_exact_native_dt_resume ... ok
+test invalid_input_and_snapshot_encodings_are_rejected_without_partial_updates ... ok
+test unchanged_cells_survive_spin_sync_while_new_removed_and_readded_cells_keep_own_births ... ok
+test compact_codec_retains_every_displayed_frame_and_declares_bounded_phase_and_delay_error ... ok
+test draw_access_never_advances_clocks_and_iteration_preserves_row_major_overlap_order ... ok
+test exact_ram_snapshot_restores_all_individual_accumulators_and_future_frames ... ok
+test compact_roundtrips_natural_jittered_cadences_and_changing_masks_without_invalid_phase_words ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/sticky_save.rs (outputs/wanted-round/target/release/deps/sticky_save-b36a7c0e0969a9ce)
+
+running 6 tests
+test all_cells_retain_displayed_frames_and_exact_global_delta_without_repaying_awards ... ok
+test encoding_a_new_mask_queues_only_new_cells_without_advancing_live_clocks ... ok
+test clock_progress_does_not_write_flash_while_mask_settings_and_phase_still_checkpoint ... ok
+test old_zero_tails_upgrade_without_changing_stakes_outcomes_or_quiet_settings ... ok
+test mode_exit_clears_sticky_visuals_and_cannot_keep_a_stale_tail_on_the_next_feature ... ok
+test malformed_timer_and_sticky_extensions_are_rejected_even_with_valid_crc ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/volume_controls.rs (outputs/wanted-round/target/release/deps/volume_controls-3e33800f892873a9)
+
+running 4 tests
+test right_hold_only_returns_to_menu_and_left_hold_only_lowers ... ok
+test volume_adjustments_pause_game_state_and_are_persisted_at_one_percent_resolution ... ok
+test selecting_volume_never_changes_saved_level_or_starts_playback ... ok
+test volume_percentage_uses_the_full_native_32px_bold_face ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/vs_assets.rs (outputs/wanted-round/target/release/deps/vs_assets-2e85b7b7781aa8e1)
+
+running 9 tests
+test all_original_clip_timelines_and_terminal_rate_gates_are_retained ... ok
+test malformed_external_assets_and_forged_selections_fail_before_blitting ... ok
+test body_overscan_crosses_columns_but_obeys_the_overall_grid_clip ... ok
+test held_frame_cache_and_cleanup_opacity_preserve_the_underlay_and_endpoints ... ok
+test numeric_public_draw_rejects_unsupported_values_and_never_escapes_the_grid ... ok
+test all_26_glyphs_decode_through_public_draw_into_the_caller_owned_cache ... ok
+test numeric_mask_filters_global_pixels_before_sampling_without_changing_other_pixels ... ok
+test numeric_80_independent_canvas_goldens_preserve_source_blend_and_draw_order ... ok
+test every_production_body_block_matches_independent_uncompressed_source_crc ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/vs_audio.rs (outputs/wanted-round/target/release/deps/vs_audio-64ac77292cc1e7a6)
+
+running 9 tests
+test base_seven_is_the_current_packed_original_gun_cocking_clip ... ok
+test landed_vs_has_only_landed_sound_and_a_100ms_wall_rate_limit ... ok
+test skull_uses_210gain_and_its_own_150ms_pool_limit ... ok
+test trigger_has_no_landing_sound_and_flute_starts_after_700ms ... ok
+test source_cocking_waits_1000ms_and_survives_cancel_phase_and_mode ... ok
+test rate_limited_gun_events_do_not_consume_pool_items_or_rng ... ok
+test separately_queued_cocking_callbacks_do_not_replace_each_other ... ok
+test cancel_stops_pending_and_playing_flute_without_other_vs_sounds ... ok
+test gun_pool_uses_each_of_three_original_variants_once_per_shuffled_cycle ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/vs_compositor.rs (outputs/wanted-round/target/release/deps/vs_compositor-ebd0f306dce0f255)
+
+running 2 tests
+test skipping_only_provably_covered_static_ink_preserves_the_complete_reel_composition ... ok
+test full_compositor_pixels_match_frozen_preoptimization_baseline ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.31s
+
+     Running tests/win_assets.rs (outputs/wanted-round/target/release/deps/win_assets-111ce660447d227c)
+
+running 8 tests
+test a_checked_decoded_cache_can_be_reused_without_flash_or_lz4 ... ok
+test source_shader_and_world_perpendicular_geometry_are_not_guessed_screen_lines ... ok
+test native_winline_streams_two_rows_without_a_whole_texture_allocation ... ok
+test malformed_packs_and_undersized_caller_arenas_fail_before_drawing ... ok
+test source_loop_and_start_delay_boundaries_and_clipped_underlay_are_preserved ... ok
+test all_original_projected_frames_and_native_line_rows_match_png_pixels ... ok
+test green_texture_shader_and_projected_quads_match_140_independent_png_rasters ... ok
+test authentic_sticky_projection_matches_1286_independent_png_rasters ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.91s
+
+     Running tests/win_firmware.rs (outputs/wanted-round/target/release/deps/win_firmware-ba953f6f5b34a0db)
+
+running 9 tests
+test damaged_payload_and_bad_draw_arguments_are_observable_failures ... ok
+test short_and_misaligned_arenas_are_rejected_before_reading_flash ... ok
+test missing_or_bad_inner_packs_disable_the_optional_effects_without_panicking ... ok
+test sticky_draws_match_the_player_and_reuse_only_the_encountered_decoded_frame ... ok
+test missing_and_corrupt_optional_effects_preserve_the_static_wild_in_the_complete_grid ... ok
+test train_composition_keeps_backings_uses_literal_depth_order_and_never_double_ticks ... ok
+test audio_polling_between_staggered_and_pending_cells_preserves_pixels_and_clocks ... ok
+test line_row_miss_counter_matches_actual_payload_reads_and_preserves_sticky_cache ... ok
+test checked_header_rejects_every_changed_identity_byte_even_with_valid_new_crc ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+
+     Running tests/win_groups.rs (outputs/wanted-round/target/release/deps/win_groups-67cb7688266d00f2)
+
+running 2 tests
+test invalid_native_shapes_fail_without_touching_the_inputs ... ok
+test all_literal_source_groups_amounts_masks_counts_order_and_truthiness_match ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/win_presentation.rs (outputs/wanted-round/target/release/deps/win_presentation-ab9e90eaa5e37ed9)
+
+running 6 tests
+test frame_selection_and_inputs_cannot_restart_or_corrupt_a_clip ... ok
+test future_gate_and_reveal_completion_are_independent_and_end_is_once ... ok
+test natural_line_gate_resolves_at_reveal_not_at_an_arbitrary_award_age ... ok
+test ordinary_showwin_dispatches_end_then_completes_while_idle_waits ... ok
+test ordinary_turbo_flash_matches_original_nt_update_at_four_cadences ... ok
+test tile_clock_matches_literal_symbol_queue_and_animator_cadence ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/win_sequence.rs (outputs/wanted-round/target/release/deps/win_sequence-b6bcbb1a469857c2)
+
+running 10 tests
+test cancellation_does_not_fake_visual_tail_completion ... ok
+test distinct_runs_reject_late_tokens_and_capacity_bounds ... ok
+test idle_uses_end_futures_real_initial_gate_and_gap ... ok
+test literal_original_sequence_future_traces ... ok
+test init_is_parallel_and_zero_phases_require_future ... ok
+test original_evaluated_text_constructor_goldens ... ok
+test registration_filters_preserve_wild_and_super_reduced_factor ... ok
+test serial_source_starts_next_only_after_real_future ... ok
+test summarized_source_order_and_join ... ok
+test train_minimum_is_constructed_concurrently_not_trailing ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests wanted_round
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

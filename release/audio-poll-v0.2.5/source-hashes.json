@@ -1,0 +1,5 @@
+{
+  "firmware/src/main.rs": "b6679f36a79c5aea7078261eec89e9488872229e99a46ea3310bd484a0eb9684",
+  "firmware/src/reel_effects.rs": "d2d2d8579c19dd4a4294f4da7ec1d2277c619250ffc141ca00e1738a655d6e8c",
+  "tests/win_firmware.rs": "15329db0a91a4bc3c70f202b0b93c91c81de7739695e77fede958542bbbb2667"
+}

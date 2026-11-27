@@ -401,6 +401,66 @@ fn train_composition_keeps_backings_uses_literal_depth_order_and_never_double_ti
     assert_eq!(assets.errors, 0);
 }
 #[test]
+fn audio_polling_between_staggered_and_pending_cells_preserves_pixels_and_clocks() {
+    use wanted_round::{
+        game::Mode,
+        render::Canvas,
+        sticky_presentation::{StickyClocks, StickySnapshot},
+        win_presentation::TileClock,
+    };
+    let mut app = sticky_app();
+    app.game.sticky = (1 << 25) - 1;
+    let cells = core::array::from_fn(|i| {
+        let mut clock = TileClock::new(25, 30, true, 0.).unwrap();
+        clock.advance((i as f64 + 0.5) / 30.).unwrap();
+        Some(clock.snapshot())
+    });
+    app.sticky_clocks = StickyClocks::restore(StickySnapshot {
+        mode: Mode::Train,
+        mask: app.game.sticky,
+        cells,
+    })
+    .unwrap();
+    // Add a source-delay cell alongside the independently staggered playback.
+    let mut snapshot = app.sticky_clocks.snapshot();
+    snapshot.cells[23] = Some(TileClock::new(25, 30, true, 0.1).unwrap().snapshot());
+    app.sticky_clocks = StickyClocks::restore(snapshot).unwrap();
+    assert!(app.sticky_clocks.frame(4, 3).is_none());
+    let saved = wanted_round::save::encode(&app);
+    for optional_pack in [true, false] {
+        let flash = FlashStorage::original();
+        let mut arena = Arena::new();
+        let mut assets = win_assets::try_open(&flash, arena.data()).unwrap();
+        let mut expected = frame();
+        let mut actual = frame();
+        for (pixels, polled) in [(&mut expected, false), (&mut actual, true)] {
+            let mut polls = 0;
+            let mut poll = || polls += 1;
+            {
+                let mut view = reel_effects::Frame::new(
+                    optional_pack.then_some(&mut assets),
+                    &app,
+                    BASE_DATA,
+                    None,
+                );
+                if polled {
+                    view = view.with_poll(&mut poll);
+                }
+                Canvas {
+                    pixels,
+                    data: BASE_DATA,
+                    sprites: None,
+                }
+                .draw_reels_layers_with_effects(&app, 700, 0, None, &mut view);
+            }
+            assert_eq!(polls, if polled { 25 } else { 0 });
+            assert_eq!(wanted_round::save::encode(&app), saved);
+        }
+        assert_eq!(actual, expected, "pack available={optional_pack}");
+        assert_eq!(assets.errors, 0);
+    }
+}
+#[test]
 fn missing_and_corrupt_optional_effects_preserve_the_static_wild_in_the_complete_grid() {
     use wanted_round::render::Canvas;
     let mut app = sticky_app();
