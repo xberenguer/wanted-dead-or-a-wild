@@ -96,6 +96,8 @@ fn validate_header(header: &[u8; HEADER_BYTES], computed_crc: u32) -> Result<(),
             return Err(OpenError::HeaderFields);
         }
     }
+    // Immutable source-bank geometry identifies the frozen art, not live Reel
+    // placement. Runtime transforms are applied to draw origins separately.
     for (i, expected) in [61u16, 55, 80, 103, 305, 275].into_iter().enumerate() {
         let at = 36 + i * 2;
         if u16::from_le_bytes([header[at], header[at + 1]]) != expected {
@@ -252,7 +254,7 @@ impl DeviceEffects<'_, '_> {
         pixels: &mut [u16; PIXELS],
         stage: &mut StickyStage<'_>,
     ) -> bool {
-        self.draw_sticky_staged_clipped(frame, column, row, opacity, pixels, stage, fx::GRID)
+        self.draw_sticky_staged_placed(frame, column, row, opacity, pixels, stage, fx::GRID, false)
     }
     /// Source Train sticky tiles have no installed grid stencil. The caller
     /// supplies the appropriate target bounds and restores/transfers their
@@ -267,7 +269,25 @@ impl DeviceEffects<'_, '_> {
         stage: &mut StickyStage<'_>,
         clip: fx::Rect,
     ) -> bool {
-        let Some(origin) = fx::sticky_origin(column, row) else {
+        self.draw_sticky_staged_placed(frame, column, row, opacity, pixels, stage, clip, true)
+    }
+    fn draw_sticky_staged_placed(
+        &mut self,
+        frame: usize,
+        column: u8,
+        row: u8,
+        opacity: u8,
+        pixels: &mut [u16; PIXELS],
+        stage: &mut StickyStage<'_>,
+        clip: fx::Rect,
+        runtime: bool,
+    ) -> bool {
+        let origin = if runtime {
+            fx::runtime_sticky_origin(column, row)
+        } else {
+            fx::sticky_origin(column, row)
+        };
+        let Some(origin) = origin else {
             return self.failed();
         };
         if self.sticky.decoded_len(frame).is_none() {
@@ -315,7 +335,7 @@ impl DeviceEffects<'_, '_> {
             pixels,
             W,
             W,
-            fx::GRID,
+            fx::RUNTIME_GRID,
             self.compressed,
             &mut self.rows,
         );

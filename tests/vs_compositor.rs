@@ -42,10 +42,18 @@ impl Arenas {
 // Keep allocation/constructor adaptation in this one helper when the production
 // cache API adds an arena. The frozen pixels and case ordering must stay fixed.
 fn renderer(arenas: &mut Arenas) -> TestRenderer<'_> {
+    renderer_at(arenas, true)
+}
+fn renderer_at(arenas: &mut Arenas, source: bool) -> TestRenderer<'_> {
     let body = Player::open(SliceReader(BODY), &mut arenas.dictionary).unwrap();
     let numeric =
         NumericPlayer::open(SliceReader(METADATA), SliceReader(GLYPHS), body.clips()).unwrap();
-    Renderer::new(
+    let construct = if source {
+        Renderer::new_source
+    } else {
+        Renderer::new
+    };
+    construct(
         body,
         numeric,
         &mut arenas.compressed,
@@ -304,7 +312,7 @@ fn skipping_only_provably_covered_static_ink_preserves_the_complete_reel_composi
     let start = assets::IMAGES[5].offset;
     let sprites = &DATA[start..start + 17 * 64 * 64 * 2];
     let mut arenas = Arenas::new();
-    let mut renderer = renderer(&mut arenas);
+    let mut renderer = renderer_at(&mut arenas, false);
     let mut app = App::new(123);
     let mut reference = framebuffer();
     let mut optimized = framebuffer();

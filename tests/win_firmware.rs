@@ -359,7 +359,7 @@ fn train_composition_keeps_backings_uses_literal_depth_order_and_never_double_ti
                         &mut expected[..],
                         W,
                         W,
-                        fx::sticky_origin(c as u8, r as u8).unwrap(),
+                        fx::runtime_sticky_origin(c as u8, r as u8).unwrap(),
                         fx::Rect {
                             left: 0,
                             top: 0,
@@ -383,8 +383,8 @@ fn train_composition_keeps_backings_uses_literal_depth_order_and_never_double_ti
         }
         .image(
             5 + symbol as usize,
-            80 + c as i32 * 61 + render::STATIC_DX,
-            103 + r as i32 * 55 + render::STATIC_DY,
+            render::REEL_X + c as i32 * render::REEL_PITCH_X + render::STATIC_DX,
+            render::REEL_Y + r as i32 * render::REEL_PITCH_Y + render::STATIC_DY,
             64,
             64,
         );

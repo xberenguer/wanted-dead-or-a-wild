@@ -17,11 +17,22 @@ pub const FPS: u16 = 35;
 /// It is earlier than163/35s; the final sample must be selected at this time.
 pub const DURATION_US: u32 = 4_633_300;
 pub const BODY_X_OFFSET: i32 = -44;
-pub const GRID: Rect = Rect {
+/// Frozen pack/source-raster coordinates. Asset validation and source pixel
+/// goldens retain this rectangle; it is not the runtime Reel transform.
+pub const SOURCE_GRID: Rect = Rect {
     left: 80,
     top: 103,
     right: 385,
     bottom: 378,
+};
+/// Compatibility alias for callers drawing the immutable source fixture.
+pub const GRID: Rect = SOURCE_GRID;
+/// Source Reel(+.01,-.07) projected onto the local integer layout.
+pub const RUNTIME_GRID: Rect = Rect {
+    left: crate::layout::REEL_X,
+    top: crate::layout::REEL_Y,
+    right: crate::layout::REEL_X + crate::layout::REEL_WIDTH,
+    bottom: crate::layout::REEL_Y + crate::layout::REEL_HEIGHT,
 };
 
 /// Offsets are relative to the beginning of the pack, not absolute flash.

@@ -82,13 +82,15 @@ fn main() -> ! {
         },
     );
     let (ptr, len) = memory.raw_parts();
-    assert!(len > ASSET_BYTES + PIXELS * 4 + 63);
+    let resident_bytes =
+        wanted_round::feature_intro::RESIDENT_OFFSET + wanted_round::feature_intro::PACK_BYTES;
+    assert!(len > resident_bytes + PIXELS * 4 + 63);
     let mut flash = FlashStorage::new(p.FLASH).multicore_auto_park();
     let mut scratch = Scratch([0; 4096]);
     // Only owned, disjoint PSRAM ranges are exposed as slices. Flash reads use
     // internal SRAM staging because ROM operations temporarily disable caches.
-    let assets = unsafe { core::slice::from_raw_parts_mut(ptr, ASSET_BYTES) };
-    for (i, chunk) in assets.chunks_mut(4096).enumerate() {
+    let assets = unsafe { core::slice::from_raw_parts_mut(ptr, resident_bytes) };
+    for (i, chunk) in assets[..ASSET_BYTES].chunks_mut(4096).enumerate() {
         let n = chunk.len();
         flash
             .read_nor(0x800000 + (i * 4096) as u32, &mut scratch.0[..n])
@@ -96,6 +98,67 @@ fn main() -> ! {
         chunk.copy_from_slice(&scratch.0[..n]);
     }
     assert_eq!(&assets[..8], b"WANTED01");
+    let buy_data = &mut assets[ASSET_BYTES..ASSET_BYTES + wanted_round::feature_art::PACK_BYTES];
+    let mut buy_ok = flash
+        .read_cached_4b_sram(
+            wanted_round::feature_art::FLASH_OFFSET,
+            &mut scratch.0[..80],
+        )
+        .is_ok()
+        && scratch.0[..80] == wanted_round::feature_art::EXPECTED_HEADER[..];
+    if buy_ok {
+        for (i, chunk) in buy_data.chunks_mut(4096).enumerate() {
+            let n = chunk.len();
+            if flash
+                .read_cached_4b_sram(
+                    wanted_round::feature_art::FLASH_OFFSET + (i * 4096) as u32,
+                    &mut scratch.0[..n],
+                )
+                .is_err()
+            {
+                buy_ok = false;
+                break;
+            }
+            chunk.copy_from_slice(&scratch.0[..n]);
+        }
+        buy_ok &= wanted_round::feature_art::Pack::open(buy_data).is_ok();
+    }
+    if !buy_ok {
+        buy_data.fill(0);
+    }
+    esp_println::println!("WANTED BUY ready={} bytes={}", buy_ok, buy_data.len());
+    let intro_data = &mut assets[wanted_round::feature_intro::RESIDENT_OFFSET..];
+    let mut intro_ok = flash
+        .read_cached_4b_sram(
+            wanted_round::feature_intro::FLASH_OFFSET,
+            &mut scratch.0[..64],
+        )
+        .is_ok()
+        && scratch.0[..64] == wanted_round::feature_intro::EXPECTED_HEADER[..];
+    if intro_ok {
+        for (i, chunk) in intro_data.chunks_mut(4096).enumerate() {
+            let n = chunk.len();
+            // The final source block has an unaligned byte length. The
+            // reversible cache reader handles that tail without a ROM4-byte
+            // read-alignment error or reading into a different allocation.
+            if flash
+                .read_cached_4b_sram(
+                    wanted_round::feature_intro::FLASH_OFFSET + (i * 4096) as u32,
+                    &mut scratch.0[..n],
+                )
+                .is_err()
+            {
+                intro_ok = false;
+                break;
+            }
+            chunk.copy_from_slice(&scratch.0[..n]);
+        }
+        intro_ok &= wanted_round::feature_intro::Pack::open(intro_data).is_ok();
+    }
+    if !intro_ok {
+        intro_data.fill(0);
+    }
+    esp_println::println!("WANTED INTRO ready={} bytes={}", intro_ok, intro_data.len());
     let assets: &'static [u8] = assets;
     // A single owner initializes this internal-SRAM cache before rendering.
     // The cached reference is immutable for the rest of the program lifetime.
@@ -108,7 +171,7 @@ fn main() -> ! {
     let sprite_len = sprites.len();
     sprites.copy_from_slice(&assets[start..start + sprite_len]);
     let sprites: &'static [u8] = sprites;
-    let offset = (ASSET_BYTES + 63) & !63;
+    let offset = (resident_bytes + 63) & !63;
     // Two disjoint zero-copy exchange slots. USB pins one completed immutable
     // slot while the other continues rendering; no third framebuffer is needed.
     let first = unsafe { ptr.add(offset).cast::<[u16; PIXELS]>() };
@@ -569,7 +632,10 @@ fn main() -> ! {
                 }
                 previous_frame_us = frame_us;
                 let same_game = scene.0 == wanted_round::app::Screen::Game
-                    && last_scene[index].is_some_and(|p| p.0 == scene.0 && p.1 == scene.1)
+                    && last_scene[index].is_some_and(|p| {
+                        p.0 == scene.0 && p.1 == scene.1 && p.2 != wanted_round::game::Phase::Intro
+                    })
+                    && scene.2 != wanted_round::game::Phase::Intro
                     && !visible
                     && !message_visible[index];
                 let occluded = if partial {
@@ -599,7 +665,10 @@ fn main() -> ! {
                             occluded,
                             uncovered,
                             &mut effects,
-                        )
+                        );
+                        // Source reel effects extend into the adapted footer.
+                        // Restore its foreground labels in both exchange slots.
+                        canvas.draw_hud(&app);
                     } else if same_game {
                         canvas.draw_game_with_effects(&app, now, &mut effects)
                     } else {

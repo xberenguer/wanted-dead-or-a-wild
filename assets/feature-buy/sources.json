@@ -1,0 +1,25 @@
+{
+  "original_client": "1.75.1",
+  "images": [
+    {
+      "mode": "train",
+      "source_url": "https://static-live.hacksawgaming.com/1067/1.75.1/gameinfoassets/feature_buy_freespins_train.png",
+      "source_file": "train.png",
+      "sha256": "759b780d2a3192e5709c813dc8c400797573809bd98434dff768788e28264850"
+    },
+    {
+      "mode": "duel",
+      "source_url": "https://static-live.hacksawgaming.com/1067/1.75.1/gameinfoassets/feature_buy_freespins_duel.png",
+      "source_file": "duel.png",
+      "sha256": "566a9d4e01ce98fbd6f598f5004237645c3fbfe7e1f1e23d2b20cdb46fa63f2a"
+    },
+    {
+      "mode": "dead",
+      "source_url": "https://static-live.hacksawgaming.com/1067/1.75.1/gameinfoassets/feature_buy_freespins_dead.png",
+      "source_file": "dead.png",
+      "sha256": "306e1bed812e96c699a17e735431505b06f72cb9a91011f7b595658cbeabec55"
+    }
+  ],
+  "runtime_height": 110,
+  "conversion": "originalRGBA image resized with Lanczos to110px height; RGB565+A8 nonzero-alpha row spans; retains all8-bit alpha, no synthetic art"
+}

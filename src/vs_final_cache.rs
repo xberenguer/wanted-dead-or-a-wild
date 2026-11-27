@@ -84,7 +84,14 @@ impl<'a> Cache<'a> {
     /// Called after the source body and all numeral layers were drawn at their
     /// actual GLOBAL coordinates into initialized private scratch. This avoids
     /// changing floating-point edge rounding by translating rasterization.
-    pub fn bake(&mut self, slot: usize, key: Key, scratch: &[u16; PIXELS], origin_x: i32) {
+    pub fn bake(
+        &mut self,
+        slot: usize,
+        key: Key,
+        scratch: &[u16; PIXELS],
+        origin_x: i32,
+        origin_y: i32,
+    ) {
         let size = self.sizes[slot];
         let entry = &mut self.arena[slot * ENTRY..(slot + 1) * ENTRY];
         let (raw, rest) = entry.split_at_mut(RAW);
@@ -101,7 +108,7 @@ impl<'a> Cache<'a> {
                 wide[target..target + 2].copy_from_slice(&word.to_le_bytes());
                 target += 2;
                 if op & 128 == 0 {
-                    let at = (body_player::GRID.top as usize + y) * W
+                    let at = (origin_y as usize + y) * W
                         + (origin_x + body_player::BODY_X_OFFSET) as usize
                         + x;
                     for color in &scratch[at..at + n] {
@@ -117,7 +124,13 @@ impl<'a> Cache<'a> {
         debug_assert_eq!(target, size * 2);
         self.keys[slot] = Some(key);
     }
-    pub fn blit(&self, slot: usize, dst: &mut [u16; PIXELS], origin_x: i32) {
+    pub fn blit(
+        &self,
+        slot: usize,
+        dst: &mut [u16; PIXELS],
+        origin_x: i32,
+        grid: body_player::Rect,
+    ) {
         let wide = &self.arena[slot * ENTRY + RAW..slot * ENTRY + RAW + self.sizes[slot] * 2];
         let mut cursor = 0;
         for y in 0..usize::from(body_player::HEIGHT) {
@@ -128,12 +141,12 @@ impl<'a> Cache<'a> {
                 let n = usize::from(op & 0x7fff) + 1;
                 if op & 0x8000 == 0 {
                     let left = origin_x + body_player::BODY_X_OFFSET + x as i32;
-                    let begin = left.max(body_player::GRID.left);
-                    let end = (left + n as i32).min(body_player::GRID.right);
+                    let begin = left.max(grid.left);
+                    let end = (left + n as i32).min(grid.right);
                     if end > begin {
                         let count = (end - begin) as usize;
                         let source = cursor + (begin - left) as usize * 2;
-                        let target = (body_player::GRID.top as usize + y) * W + begin as usize;
+                        let target = (grid.top as usize + y) * W + begin as usize;
                         copy_rgb565_le(
                             &mut dst[target..target + count],
                             &wide[source..source + count * 2],
@@ -146,9 +159,9 @@ impl<'a> Cache<'a> {
         }
     }
 }
-pub fn opaque(mask: &[u8], origin_x: i32, x: usize, y: usize) -> bool {
+pub fn opaque(mask: &[u8], origin_x: i32, origin_y: i32, x: usize, y: usize) -> bool {
     let local_x = x as i32 - origin_x - body_player::BODY_X_OFFSET;
-    let local_y = y as i32 - body_player::GRID.top;
+    let local_y = y as i32 - origin_y;
     if local_x < 0
         || local_x >= i32::from(body_player::WIDTH)
         || local_y < 0

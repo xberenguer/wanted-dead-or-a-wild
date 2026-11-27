@@ -1,5 +1,5 @@
 use crate::{
-    app::{App, MENU, Screen},
+    app::{App, BuyAction, MENU, Screen},
     assets::{self, Glyph},
     game::{self, Mode, Phase},
 };
@@ -9,6 +9,9 @@ use core::fmt::Write;
 /// either exchange buffer. This interface preserves the source layer order:
 /// textured paylines below tiles, then active tiles/stickies above static art.
 pub trait ReelEffects {
+    /// Service native streaming audio during bounded full-scene decoding.
+    /// This callback never advances presentation or gameplay state.
+    fn poll(&mut self) {}
     /// Cells whose current original effect replaces their ordinary static art.
     fn replaced_symbols(&self) -> u32 {
         0
@@ -624,7 +627,11 @@ impl Canvas<'_> {
         self.mask_round_panel();
         if app.screen != Screen::Game {
             self.draw_dead_counters(&app.game);
-            self.overlay(app, now);
+            if app.screen == Screen::Confirm {
+                self.draw_buy_confirm_with_poll(app, now, || effects.poll());
+            } else {
+                self.overlay(app, now);
+            }
             return;
         }
         self.draw_game_with_effects(app, now, effects);
@@ -639,6 +646,13 @@ impl Canvas<'_> {
             return;
         }
         let g = &app.game;
+        if g.mode == Mode::Duel
+            && g.phase == Phase::Intro
+            && crate::feature_intro::draw_duel_plate(self.pixels, self.data, || effects.poll())
+        {
+            self.mask_round_panel();
+            return;
+        }
         self.draw_reels_layers_with_effects(app, now, 0, None, effects);
         self.draw_hud(app);
         if matches!(g.phase, Phase::Intro | Phase::Summary) {
@@ -926,7 +940,155 @@ impl Canvas<'_> {
             self.game_center(money(g.round_win).str(), 244, assets::SANCREEK, IVORY);
         }
     }
+    /// The user's current reference uses white cards and flat green buttons,
+    /// overriding the cached UI stylesheet's default mint/green gradients.
+    /// One focused card preserves readable original artwork on the
+    /// round display; physical-button focus is an explicit local adaptation.
+    pub fn draw_buy_confirm(&mut self, app: &App, now: u32) {
+        self.draw_buy_confirm_with_poll(app, now, || {});
+    }
+    pub fn draw_buy_confirm_with_poll(&mut self, app: &App, now: u32, mut poll: impl FnMut()) {
+        let ink = rgb(0, 0, 0);
+        let muted = rgb(73, 80, 87);
+        // Source5px corner radius; pure white matches the supplied screenshot.
+        for row in 0..324 {
+            let inset = match row.min(323 - row) {
+                0 => 3,
+                1 => 1,
+                _ => 0,
+            };
+            self.rect(97 + inset, 76 + row, 272 - 2 * inset, 1, rgb(255, 255, 255));
+        }
+        self.center("BET", 86, assets::HUD, muted);
+        self.center(
+            hud_money(app.game.bet() as u64).str(),
+            102,
+            assets::HUD_VALUE,
+            ink,
+        );
+        for (x, label, action, enabled) in [
+            (116, "-", BuyAction::DecreaseBet, app.game.bet_index > 0),
+            (
+                314,
+                "+",
+                BuyAction::IncreaseBet,
+                app.game.bet_index + 1 < game::BETS.len(),
+            ),
+        ] {
+            let focused = !app.buy_armed && app.buy_action == action;
+            self.rect(
+                x,
+                88,
+                36,
+                32,
+                if focused {
+                    rgb(97, 97, 97)
+                } else {
+                    rgb(66, 66, 66)
+                },
+            );
+            self.text(
+                label,
+                x + (36 - Self::text_width(label, assets::HUD_VALUE)) / 2,
+                96,
+                assets::HUD_VALUE,
+                if enabled && app.buy_ready() {
+                    rgb(255, 255, 255)
+                } else {
+                    rgb(173, 181, 189)
+                },
+            );
+        }
+        match app.confirm {
+            Mode::Train => {
+                self.center("THE GREAT TRAIN", 130, assets::HUD_VALUE, ink);
+                self.center("ROBBERY", 148, assets::HUD_VALUE, ink);
+            }
+            _ => self.center(app.confirm.title(), 139, assets::HUD_VALUE, ink),
+        }
+        if let Some((width, _)) = crate::feature_art::buy_icon_size(app.confirm) {
+            crate::feature_art::draw_buy_icon_with_assets_and_poll(
+                self.pixels,
+                self.data,
+                app.confirm,
+                (W - width) as i32 / 2,
+                171,
+                &mut poll,
+            );
+        }
+        let volatility = match app.confirm {
+            Mode::Train => "VOLATILITY: MEDIUM",
+            Mode::Duel => "VOLATILITY: VERY HIGH",
+            Mode::Collect => "VOLATILITY: HIGH",
+            _ => "",
+        };
+        self.center(volatility, 287, assets::HUD, muted);
+        self.center(
+            if app.buy_armed {
+                "CONFIRM PURCHASE"
+            } else {
+                "BUY BONUS"
+            },
+            306,
+            assets::HUD,
+            ink,
+        );
+        self.center(
+            hud_money(app.buy_price()).str(),
+            322,
+            assets::HUD_VALUE,
+            ink,
+        );
+        // Supplied current reference: #4CAF50, #43A047 when focused/selected,
+        // and bold white labels. No invented inset border or gradient.
+        let button_color = if app.buy_armed || app.buy_action == BuyAction::Buy {
+            rgb(67, 160, 71)
+        } else {
+            rgb(76, 175, 80)
+        };
+        for row in 0..43 {
+            let inset = match 42 - row {
+                0 => 3,
+                1 => 1,
+                _ => 0,
+            };
+            self.rect(97 + inset, 357 + row, 272 - 2 * inset, 1, button_color);
+        }
+        self.center(
+            if !app.buy_ready() {
+                "UNAVAILABLE"
+            } else if !app.buy_affordable() {
+                "LOW BALANCE"
+            } else if app.buy_armed {
+                "CONFIRM"
+            } else {
+                "BUY"
+            },
+            370,
+            assets::HUD_VALUE,
+            rgb(255, 255, 255),
+        );
+        if now.wrapping_sub(app.message_until) > u32::MAX / 2 && !app.message.is_empty() {
+            self.center(app.message, 408, assets::HUD, rgb(248, 249, 250));
+        } else {
+            self.center(
+                if app.buy_armed {
+                    "LEFT: CONFIRM   RIGHT: CANCEL"
+                } else {
+                    "RIGHT: NEXT   LEFT: SELECT"
+                },
+                408,
+                assets::HUD,
+                rgb(248, 249, 250),
+            );
+        }
+        self.center("HOLD RIGHT: BACK", 428, assets::UI, rgb(248, 249, 250));
+    }
     fn overlay(&mut self, app: &App, now: u32) {
+        if app.screen == Screen::Confirm {
+            self.draw_buy_confirm(app, now);
+            return;
+        }
         self.panel(112, 272);
         match app.screen {
             Screen::Menu => {
@@ -992,18 +1154,7 @@ impl Canvas<'_> {
                 self.center("RIGHT: LOUDER", 298, assets::UI, text);
                 self.center("HOLD RIGHT: BACK", 348, assets::UI, rgb(173, 181, 189));
             }
-            Screen::Confirm => {
-                self.center("BUY BONUS", 128, assets::SANCREEK, GOLD);
-                self.center(app.confirm.title(), 185, assets::UI, IVORY);
-                self.center(
-                    money(app.game.bet() as u64 * app.confirm.price() as u64).str(),
-                    223,
-                    assets::SANCREEK,
-                    GOLD,
-                );
-                self.center("SIMULATED CREDITS", 260, assets::UI, GREEN);
-                self.center("RIGHT: CANCEL   LEFT: BUY", 332, assets::UI, IVORY);
-            }
+            Screen::Confirm => unreachable!(),
             Screen::History => {
                 self.center("RECENT ROUND WINS", 126, assets::UI, GOLD);
                 for n in 0..app.game.history_at.min(8) {

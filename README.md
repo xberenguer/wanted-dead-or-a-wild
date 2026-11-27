@@ -19,19 +19,34 @@ Volume defaults to 10%, startup volume is capped at 10%, and the codec output ga
 - Bonus buys use simulated credits: Train 80×, Duel 200×, Dead Man's Hand 400×.
 - Autoplay defaults to INFINITE. Finite counts and stake-based loss/single-win limits remain selectable. Hold left on its menu row to change the count; a new infinite run clears old limits. Active autoplay stops on reboot.
 
-The complete original wooden cabinet, logo, and reel backdrop are scaled together and moved upward to fill the round screen. Its 5×5 grid is 305×275 pixels, with 61×55 cells; the original cell ratio is preserved within integer-pixel rounding. All four cabinet variants retain their opaque wooden outlines inside the display. See `assets/round-layout.json` and `assets/cabinet-fit-validation.json`.
+The original Base wooden cabinet and logo are fitted to the round screen. Its 5×5 grid is 305×275 pixels, with 61×55 cells; the original cell ratio is preserved within integer rounding. Train uses its blue scene and a separate carriage/rails assembly rather than the Base wooden border. That assembly is still missing from the installed build. See `assets/round-layout.json` and `assets/cabinet-fit-validation.json`.
 
 The v0.2.3 footer keeps the original HacksawUI typefaces and colors, with larger 16px bold amounts and 9px regular labels. Adaptive field widths keep all selectable bet amounts and ordinary balances/wins at full size; longer monetary values fit within their own field. FREE SPINS moves to a separate centered badge below the amounts. These size and position changes are intentional, user-authorized adaptations for readability on the round display; the cabinet and reels stay unchanged.
 
 ## Implemented rules
 
-5×5 grid; all 15 reference payline routes; the reference symbol payouts; wild substitution; conditional VS expansion; 2×–100× multipliers that add across winning reels; three matching scatter triggers; 10-spin Duel at Dawn; 10-spin Train with sticky wilds; Dead Man's Hand collection respins resetting to three and then three showdown spins; bonus buys; 12,500× whole-round cap; turbo; autoplay; history; sound/music/volume/brightness controls; versioned CRC-protected wear-levelled resume records.
+5×5 grid; 15 implemented payline routes; the implemented symbol payout table (full numeric parity remains unverified); wild substitution; conditional VS expansion; 2×–100× multipliers that add across winning reels; three matching scatter triggers; 10-spin Duel at Dawn; 10-spin Train with sticky wilds; Dead Man's Hand collection respins resetting to three and then three showdown spins; bonus buys; 12,500× whole-round cap; turbo; autoplay; history; sound/music/volume/brightness controls; versioned CRC-protected wear-levelled resume records.
 
 Reference art, fonts, and 38 mono audio clips are converted from the official public demo assets. All 415 original regular-symbol win frames are retained in a compressed palette/RLE atlas with the original 35 FPS timeline. Static icons use the original 350×350 trim canvas projected through the client's actual texture/world/cell dimensions, with a 64×64 runtime cache. Win effects retain a 96×96 canvas at the same scale, so their authored overflow is not squeezed into individual cells. The lower HUD uses the original HacksawUI regular/bold typefaces and icomoon menu glyph. The renderer and animation choreography are being reconstructed for this hardware. **This is not yet a complete animation-for-animation reproduction. The original proprietary outcome probabilities/reel weights are unavailable, so the simulator's RNG weights are explicitly provisional; its RTP is not the original game's RTP.** Touch control is not yet enabled; both physical buttons work.
 
 The verified v0.2.4 baseline integrates all ten original VS row/winner-side variants, full-grid body overscan, genuine multiplier textures and attachment transforms, source draw order/blending, sequential choreography, held final poses, cleanup fades, and VS audio events. It keeps landed symbols beneath transparent animation pixels and evaluates expanded wilds separately for payouts. Body animation uses 35 FPS samples with palette/RGB565 color and binary alpha; numeric layers use RGB565+A8 textures and quantized affine metadata. These conversions preserve source material and behavior, but do not reproduce the original GPU pixels exactly. The offline generator still uses provisional outcome weights and one action per VS column in local left-to-right order; the original server's action ordering is not known. Train, Duel, and Dead Man bonus presentation beyond the integrated VS/sticky effects remains incomplete. Train also needs its persistent animated car body and rails; the source Train overlay deliberately does not use the Base wooden frame.
 
 Reference: https://www.hacksawgaming.com/games/wanted-dead-or-a-wild and its official demo version 1.75.1. See `assets/manifest.json` for the converted asset inventory.
+
+The [23-million-transaction math audit](docs/MATH_AUDIT.md) measures the actual
+unchanged Rust engine, including complete bonuses and buy costs. Base returns
+104.7073%; the three buys return 14.3139%, 56.5300%, and 202.0446% respectively.
+These are material gaps from the original probability model. The report includes
+batch confidence intervals, reproducible tooling, accounting checks, primary
+research and unavailable original inputs. No probability retuning was performed.
+
+Current source also adds the genuine white/green bonus-buy card with live bet
+controls and separate purchase confirmation, a static source-art Duel introduction,
+and the missing original Reel translation that keeps moving symbols below the
+green title. Those changes await a new Waveshare installation and physical checks.
+The static introduction does not yet animate the mascot or reproduce its fades.
+
+The candidate passes 287 host checks, 33 standalone checks and 16 appendix-guard checks. Its 1,066,256-byte SDK image fits the app slot. No new physical-device test or flash has occurred; see [candidate verification](release/development-feature-screens-v0.2.5.json).
 
 ## Measured device state
 

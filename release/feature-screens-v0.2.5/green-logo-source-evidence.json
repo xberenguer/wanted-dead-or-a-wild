@@ -1,0 +1,158 @@
+{
+  "scope": "literal source transforms + source-PNG integer projection; no device or GPU pixel claim",
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "cabinet_source": {
+    "path": "/var/folders/dc/_yxg4g414936gj6p0_kr28xr0000gn/T/browser-use/assets/f3460661-1dc3-4e58-acbe-6b6b60ba8d62/bcd0abee2b905157.png",
+    "sha256": "e214f19b16099c961c3030921dbabf6502fd4ad26f73371cb545bf95c39e9981",
+    "size": [
+      1007,
+      1052
+    ]
+  },
+  "canonical_layout": {
+    "display_size": 466,
+    "cell_pitch": [
+      61,
+      55
+    ],
+    "grid_origin": [
+      80,
+      103
+    ],
+    "grid_size": [
+      305,
+      275
+    ],
+    "cabinet_center": [
+      233,
+      224
+    ],
+    "static_side": 64,
+    "static_origin_delta": [
+      -1,
+      -5
+    ],
+    "win_side": 96,
+    "win_origin_delta": [
+      -17,
+      -21
+    ],
+    "client_reference_size": 512,
+    "client_cell_world_units": [
+      0.55,
+      0.5
+    ],
+    "client_cabinet_scale": 1.6,
+    "client_cabinet_y": 0.15,
+    "fit_alpha_threshold": 90,
+    "fit_note": "Complete original cabinet outline, translated upward to use the upper corners; integer cell pitches preserve the reference aspect ratio within pixel rounding."
+  },
+  "anchors": {
+    "reel_translation": {
+      "offset": 1261189,
+      "source": "M.object.set_y(-.07),M.object.set_x(.01),M.object.set_z(0)"
+    },
+    "cabinet": {
+      "offset": 1229024,
+      "source": "function(e){var t=th.images.reel_bg,t=new Sa(new Ma(t,1.6,xl.Alpha,eo.Always,0|t.width,0|t.height,null));t.object.set_y(.15),t.object.set_z(-.02),this.gameModel.reelBg=(new He).add(t),e.addChild(this.gameModel.reelBg)}",
+      "sha256": "782d384fbdc1b9fa565f58d95dcfd1b8ff883d34c048114645d3628567ce111a"
+    },
+    "reel_init": {
+      "offset": 1395229,
+      "source": "function(){q_.prototype.init.call(this);var e=this._reelModel.get_symSize(),t=this._reelModel.get_initGrid(),n=t.mW*e.x,e=t.mH*e.y;this._config.useStencil&&this.addStencil(n,e,ve.to3dPoint(this._reelModel.get_stencilPos()),ve.to3dPoint(this._reelModel.get_stencilMargins())),this._origReelSize={x:n,y:e},this._reelModel.setGrid(t),this._reelModel.reelHolder=this.object.object}",
+      "sha256": "c01ee0d9428e676c04f999ffafa779231eb5bcd3539be4e9f0d64d93038510ac"
+    },
+    "stencil": {
+      "offset": 1393776,
+      "source": "function(e,t,n,i){var s=new mi(e,t,1e-4,!0);s.addNormals(),this._stencilMesh=new ko(s,null,this.object.get_parent()),(s=this._stencilMesh.material.mshader.color__).x=0,s.y=0,s.z=0,s.w=0,this._stencilMesh.material.set_blendMode(xl.None);(s=this._stencilMesh.material).set_castShadows(!1),s.set_receiveShadows(!1);var s=this._stencilMesh,a=n.x,r=n.y,n=n.z,s=(s.x!=a&&(s.flags|=1,0!=(131072&s.flags))&&(s.flags|=262144),s.x=a,s.y!=r&&(s.flags|=1,0!=(131072&s.flags))&&(s.flags|=262144),s.y=r,s.z!=n&&(s.flags|=1,0!=(131072&s.flags))&&(s.flags|=262144),s.z=n,this._stencilMesh),a=(e+2*i.x)/e;s.scaleX!=a&&(s.flags|=1,0!=(131072&s.flags))&&(s.flags|=262144),s.scaleX=a,(s=this._stencilMesh).scaleY!=(a=(t+2*i.y)/t)&&(s.flags|=1,0!=(131072&s.flags))&&(s.flags|=262144),s.scaleY=a;(s=this._stencilMesh).scaleZ!=(a=(1e-4+2*i.z)/1e-4)&&(s.flags|=1,0!=(131072&s.flags))&&(s.flags|=262144),s.scaleZ=a,this._stencilMesh.set_follow(this.object.object);r=this._stencilMesh.material.passes,r.set_depthWrite(!1),r.set_enableLights(!1),r.set_depthTest(eo.Always),n=new uo;n.setFunc(eo.Always,1,1,1),n.setOp(to.Keep,to.Keep,to.Replace),r.stencil=n}",
+      "sha256": "4c4468ada5a80775ca3d617cf5a7550afcfff6f220fd96acf1e98a3d78766d26"
+    },
+    "set_follow": {
+      "offset": 401515,
+      "source": "function(e){return this.follow!=e&&(this.flags|=1,0!=(131072&this.flags))&&(this.flags|=262144),this.follow=e}",
+      "sha256": "f4ff1c62ff28c016acf2ae1ad0944c8d02481170dd351042e9adb62f3cd40806"
+    },
+    "calc_abs": {
+      "offset": 401932,
+      "source": "function(){var e,t,n,i,s,a,r,l,o,h,u,c,_,d,p,m,f,g,x,A,w,y,b,v;this.calcPrevAbsPos(),this.qRot.toMatrix(this.absPos),this.absPos._11*=this.scaleX,this.absPos._12*=this.scaleX,this.absPos._13*=this.scaleX,this.absPos._21*=this.scaleY,this.absPos._22*=this.scaleY,this.absPos._23*=this.scaleY,this.absPos._31*=this.scaleZ,this.absPos._32*=this.scaleZ,this.absPos._33*=this.scaleZ,this.absPos._41=this.x,this.absPos._42=this.y,this.absPos._43=this.z,null!=this.follow?(this.follow.syncPos(),0!=(8&this.flags)?(e=this.absPos,t=this.absPos,n=this.parent.absPos,i=t._11,r=t._21,l=t._22,o=t._23,h=t._31,u=t._32,c=t._33,_=t._41,d=t._42,p=t._43,m=n._11,f=n._12,g=n._13,A=n._22,w=n._23,b=n._32,v=n._33,e._11=i*m+(s=t._12)*(x=n._21)+(a=t._13)*(y=n._31),e._12=i*f+s*A+a*b,e._13=i*g+s*w+a*v,e._14=0,e._21=r*m+l*x+o*y,e._22=r*f+l*A+o*b,e._23=r*g+l*w+o*v,e._24=0,e._31=h*m+u*x+c*y,e._32=h*f+u*A+c*b,e._33=h*g+u*w+c*v,e._34=0,e._41=_*m+d*x+p*y+n._41,e._42=_*f+d*A+p*b+n._42,e._43=_*g+d*w+p*v+n._43,e._44=1,this.absPos._41=this.x+this.follow.absPos._41,this.absPos._42=this.y+this.follow.absPos._42,this.absPos._43=this.z+this.follow.absPos._43):this.absPos.multiply3x4(this.absPos,this.follow.absPos)):null!=this.parent&&0==(2048&this.flags)&&(e=this.absPos,t=this.absPos,n=this.parent.absPos,i=t._11,r=t._21,l=t._22,o=t._23,h=t._31,u=t._32,c=t._33,_=t._41,d=t._42,p=t._43,m=n._11,f=n._12,g=n._13,A=n._22,w=n._23,b=n._32,v=n._33,e._11=i*m+(s=t._12)*(x=n._21)+(a=t._13)*(y=n._31),e._12=i*f+s*A+a*b,e._13=i*g+s*w+a*v,e._14=0,e._21=r*m+l*x+o*y,e._22=r*f+l*A+o*b,e._23=r*g+l*w+o*v,e._24=0,e._31=h*m+u*x+c*y,e._32=h*f+u*A+c*b,e._33=h*g+u*w+c*v,e._34=0,e._41=_*m+d*x+p*y+n._41,e._42=_*f+d*A+p*b+n._42,e._43=_*g+d*w+p*v+n._43,e._44=1),null!=this.defaultTransform&&(e=this.absPos,t=this.defaultTransform,n=this.absPos,i=t._11,r=t._21,l=t._22,o=t._23,h=t._31,u=t._32,c=t._33,_=t._41,d=t._42,p=t._43,m=n._11,f=n._12,g=n._13,A=n._22,w=n._23,b=n._32,v=n._33,e._11=i*m+(s=t._12)*(x=n._21)+(a=t._13)*(y=n._31),e._12=i*f+s*A+a*b,e._13=i*g+s*w+a*v,e._14=0,e._21=r*m+l*x+o*y,e._22=r*f+l*A+o*b,e._23=r*g+l*w+o*v,e._24=0,e._31=h*m+u*x+c*y,e._32=h*f+u*A+c*b,e._33=h*g+u*w+c*v,e._34=0,e._41=_*m+d*x+p*y+n._41,e._42=_*f+d*A+p*b+n._42,e._43=_*g+d*w+p*v+n._43,e._44=1),null!=this.invPos&&(this.invPos._44=0)}",
+      "sha256": "d72adc89aa93a922407e68b38f8d6688675037772ba89129776c8a228790fc2b"
+    },
+    "multiply3x4": {
+      "offset": 351827,
+      "source": "function(e,t){var n=e._11,i=e._12,s=e._13,a=e._21,r=e._22,l=e._23,o=e._31,h=e._32,u=e._33,c=e._41,_=e._42,e=e._43,d=t._11,p=t._12,m=t._13,f=t._21,g=t._22,x=t._23,A=t._31,w=t._32,y=t._33;this._11=n*d+i*f+s*A,this._12=n*p+i*g+s*w,this._13=n*m+i*x+s*y,this._14=0,this._21=a*d+r*f+l*A,this._22=a*p+r*g+l*w,this._23=a*m+r*x+l*y,this._24=0,this._31=o*d+h*f+u*A,this._32=o*p+h*g+u*w,this._33=o*m+h*x+u*y,this._34=0,this._41=c*d+_*f+e*A+t._41,this._42=c*p+_*g+e*w+t._42,this._43=c*m+_*x+e*y+t._43,this._44=1}",
+      "sha256": "52eb0a0a61c85a4ce3af175d6f169001078359208de85aecd0866626fb86d710"
+    }
+  },
+  "logo_mask": {
+    "predicate": "native alpha>=90,G>=60,G>=R+12,G>=B+5 inside[135,85,335,108)",
+    "bbox_exclusive": [
+      161,
+      85,
+      312,
+      107
+    ],
+    "pixels": 942,
+    "inside_current_grid": 107,
+    "intersecting_row_counts": {
+      "103": 52,
+      "104": 28,
+      "105": 22,
+      "106": 5
+    },
+    "sha256": "a3e378cb111b7ff3ef27b0ab05b7a388eedccd54839a7ab04e2090d27b62ddfe"
+  },
+  "source_camera_projection_with_current_cabinet_anchor": {
+    "stencil_continuous_top_left": [
+      81.60911990044602,
+      110.66708358596105
+    ],
+    "stencil_continuous_bottom_right": [
+      386.60910373545175,
+      385.6670859784663
+    ],
+    "first_symbol_center": [
+      112.10911073519783,
+      138.16707701896223
+    ],
+    "cabinet_world": [
+      0,
+      0.15,
+      -0.02
+    ],
+    "reel_world": [
+      0.01,
+      -0.07,
+      0
+    ],
+    "note": "Original camera perspective retained; X/Y calibration matches local61x55 pitch atZ0. Existing native cabinet bake is affine and ignores its0.2% perspective scale difference."
+  },
+  "minimal_existing_quantization_policy": {
+    "grid_origin": [
+      81,
+      111
+    ],
+    "first_symbol_integer_anchor": [
+      112,
+      138
+    ],
+    "static_origin_delta": [
+      -1,
+      -5
+    ],
+    "win_origin_delta": [
+      -17,
+      -21
+    ],
+    "effects_rect": [
+      64,
+      90,
+      340,
+      316
+    ],
+    "hud_overlap_y_exclusive": [
+      399,
+      406
+    ],
+    "note": "Preserves existing integer anchor convention; not a claim of exact GPU edge coverage. A stricter left-edge raster policy may choose82 and separately adjust the static/win anchor deltas."
+  }
+}

@@ -1,12 +1,9 @@
 #![allow(dead_code)]
-#[path = "../src/body_player.rs"]
-mod body_player;
-#[path = "../src/countup_assets.rs"]
-mod countup_assets;
 use body_player::SliceReader;
 use countup_assets::{
     DrawParams, Font, GLYPHS, MAX_ENCODED_ROW_BYTES, MAX_ROW_BYTES, Measure, Player, SCRATCH_BYTES,
 };
+use wanted_round::{body_player, countup_assets};
 const PAYLOAD: &[u8] = include_bytes!("../assets/countup/fonts.bin");
 fn font(i: u8) -> Font {
     if i == 0 { Font::Digits } else { Font::Winline }

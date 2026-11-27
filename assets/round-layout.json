@@ -1,7 +1,7 @@
 {
   "display_size": 466,
   "cell_pitch": [61, 55],
-  "grid_origin": [80, 103],
+  "grid_origin": [81, 111],
   "grid_size": [305, 275],
   "cabinet_center": [233, 224],
   "static_side": 64,
@@ -13,5 +13,5 @@
   "client_cabinet_scale": 1.6,
   "client_cabinet_y": 0.15,
   "fit_alpha_threshold": 90,
-  "fit_note": "Complete original cabinet outline, translated upward to use the upper corners; integer cell pitches preserve the reference aspect ratio within pixel rounding."
+  "fit_note": "Complete original cabinet outline, translated upward to use the upper corners; integer cell pitches preserve the reference aspect ratio within pixel rounding. Runtime grid includes the source Reel renderer translation(+.01,-.07), independent of cabinet(0,+.15,-.02); frozen asset coordinates remain80,103."
 }

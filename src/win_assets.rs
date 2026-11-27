@@ -378,11 +378,19 @@ pub struct Rect {
     pub right: i32,
     pub bottom: i32,
 }
-pub const GRID: Rect = Rect {
+/// Frozen asset/source fixture coordinates, independent of runtime placement.
+pub const SOURCE_GRID: Rect = Rect {
     left: 80,
     top: 103,
     right: 385,
     bottom: 378,
+};
+pub const GRID: Rect = SOURCE_GRID;
+pub const RUNTIME_GRID: Rect = Rect {
+    left: crate::layout::REEL_X,
+    top: crate::layout::REEL_Y,
+    right: crate::layout::REEL_X + crate::layout::REEL_WIDTH,
+    bottom: crate::layout::REEL_Y + crate::layout::REEL_HEIGHT,
 };
 /// Ideal age-based phase only. Production source cadence uses
 /// win_presentation::TileClock, including its loop/end/delay update behavior.
@@ -398,6 +406,18 @@ pub fn sticky_origin(column: u8, row: u8) -> Option<[i32; 2]> {
     (column < 5 && row < 5).then_some([
         80 + i32::from(column) * 61 - 17,
         103 + i32::from(row) * 55 - 21,
+    ])
+}
+/// Live game placement includes the source Reel renderer's world translation;
+/// sticky_origin remains the frozen source-coordinate fixture API.
+pub fn runtime_sticky_origin(column: u8, row: u8) -> Option<[i32; 2]> {
+    (column < 5 && row < 5).then_some([
+        crate::layout::REEL_X
+            + i32::from(column) * crate::layout::REEL_PITCH_X
+            + crate::layout::WIN_DX,
+        crate::layout::REEL_Y
+            + i32::from(row) * crate::layout::REEL_PITCH_Y
+            + crate::layout::WIN_DY,
     ])
 }
 pub struct Frame<'a> {
@@ -586,4 +606,17 @@ pub fn payline_segments(rows: [u8; 5]) -> Option<[[[f32; 2]; 2]; 4]> {
             ],
         ]
     }))
+}
+/// Same frozen Full-mode path, placed at the source-correct live Reel origin.
+pub fn runtime_payline_segments(rows: [u8; 5]) -> Option<[[[f32; 2]; 2]; 4]> {
+    let mut segments = payline_segments(rows)?;
+    let dx = (crate::layout::REEL_X - SOURCE_GRID.left) as f32;
+    let dy = (crate::layout::REEL_Y - SOURCE_GRID.top) as f32;
+    for segment in &mut segments {
+        for point in segment {
+            point[0] += dx;
+            point[1] += dy;
+        }
+    }
+    Some(segments)
 }

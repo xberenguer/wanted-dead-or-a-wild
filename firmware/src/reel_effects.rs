@@ -40,6 +40,11 @@ impl<'s, 'a, 'f> Frame<'s, 'a, 'f> {
     }
 }
 impl ReelEffects for Frame<'_, '_, '_> {
+    fn poll(&mut self) {
+        if let Some(poll) = self.poll.as_deref_mut() {
+            poll();
+        }
+    }
     fn handles_sticky_foreground(&self) -> bool {
         true
     }

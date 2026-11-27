@@ -1,0 +1,42 @@
+{
+  "scope": "host-only; no SDK build or hardware by this agent",
+  "result": "PASS",
+  "focused_tests": {
+    "green_logo": 2,
+    "render_motion": 12,
+    "vs_compositor": 2,
+    "win_firmware": 9,
+    "panel_layout": 16
+  },
+  "vs_frozen_cases": 1390,
+  "vs_runtime_canvas_cases": 360,
+  "genuine_green_mask_pixels": 942,
+  "runtime_grid_origin": [
+    81,
+    111
+  ],
+  "effect_transfer": [
+    64,
+    90,
+    340,
+    316
+  ],
+  "source_grid_origin_preserved": [
+    80,
+    103
+  ],
+  "log": "work/logo-focused-tests.log",
+  "files": {
+    "src/layout.rs": "506e2bf2c72dc86c8214b5b954a2c2bef7a5c2b9c74ff6e266a16b0de2d5ba5a",
+    "assets/round-layout.json": "63e5c59f3070afb01e0f605fff0d0097ce58c4be6860e16e00c72c8a2eb871dd",
+    "src/body_player.rs": "1c93d9b6fc8b241b90ce6059ff2dfd5e81d8f34af23b4f24590613439b07f337",
+    "src/vs_renderer.rs": "ff3ca7a2d750456611cc451d9e47dc1a78a0fa2d0222f1e01e52485bc881d957",
+    "src/vs_final_cache.rs": "fa5bb15cf1444862166dd5c70f79d6d69f4b5b21c697beef0f1e55afa383c954",
+    "src/win_assets.rs": "c700ffe158f0ad09e142a16b1bab7213f7e3d7dfdead9b554e58cb2621844041",
+    "firmware/src/round_panel_layout.rs": "74051ed1fa4e1756f3cd7382e26e4e1460d877da06b02c5db8f64e9fbae0e9f0",
+    "firmware/src/win_assets.rs": "1dc1de86bf0618a7cbbaf79c03fda5148f7d39550b75fe703e0860cf26f7f1fe",
+    "tests/green_logo.rs": "6c6910dacc2c96d2d6a1aaddefe751a466a95e41081259bea04ce2f6c22d2237",
+    "tests/fixtures/logo/green-mask.bin": "ec826fff266b7afe74ce500724ed2cfbeb23db2542520358ba5b11d452c64e5a",
+    "tests/fixtures/vs/compositor-crc.u32le": "9b36fc5d17de4f6d20f2419609be6c69e14e594e98b4109a3b7bd1ad6a630bd6"
+  }
+}

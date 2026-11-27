@@ -194,6 +194,14 @@ fn exercise_partial(phase: Phase, mode: Mode, now: u32) {
         data: DATA,
     }
     .draw_reels(&app, now);
+    // Live partial frames repaint the HUD where the translated source effect
+    // bounds now overlap its first rows; panel upload already covers them.
+    Canvas {
+        sprites: None,
+        pixels: &mut partial,
+        data: DATA,
+    }
+    .draw_hud(&app);
     Canvas {
         sprites: None,
         pixels: &mut full,
@@ -295,7 +303,7 @@ fn cached_symbols_match_psram_symbols_and_work_without_the_asset_slice() {
 }
 
 fn dynamic_area(x: usize, y: usize, mode: Mode) -> bool {
-    in_rect(x, y, (REEL_X, REEL_Y, REEL_WIDTH, REEL_HEIGHT))
+    in_rect(x, y, REEL_EFFECTS_RECT)
         || in_rect(x, y, (108, 398, 252, 68))
         || (matches!(mode, Mode::Collect | Mode::Showdown) && in_rect(x, y, DEAD_COUNTER_RECT))
 }
@@ -323,6 +331,11 @@ fn bonus_frames_preserve_the_original_wanted_logo_instead_of_overpainting_a_head
             Phase::Summary,
         ] {
             app.game.phase = phase;
+            // The genuine Duel intro is a separate full scene, not a mode
+            // banner over the cabinet; main forces full draws entering/leaving.
+            if mode == Mode::Duel && phase == Phase::Intro {
+                continue;
+            }
             let mut output = frame(0);
             Canvas {
                 pixels: &mut output,
@@ -415,12 +428,18 @@ fn dynamic_game_updates_match_full_frames_across_phase_changes_without_spill() {
         app.game.multiplier = 1234;
         app.game.collected = 25;
         app.auto = 50;
-        Canvas {
+        let full_scene =
+            mode == Mode::Duel && (before_phase == Phase::Intro || after_phase == Phase::Intro);
+        let mut canvas = Canvas {
             pixels: &mut partial,
             data: DATA,
             sprites: None,
+        };
+        if full_scene {
+            canvas.draw(&app, 700);
+        } else {
+            canvas.draw_game(&app, 700);
         }
-        .draw_game(&app, 700);
         Canvas {
             pixels: &mut full,
             data: DATA,
@@ -433,7 +452,7 @@ fn dynamic_game_updates_match_full_frames_across_phase_changes_without_spill() {
         );
         for y in 0..W {
             for x in 0..W {
-                if !dynamic_area(x, y, mode) {
+                if !full_scene && !dynamic_area(x, y, mode) {
                     assert_eq!(
                         partial[y * W + x],
                         before[y * W + x],

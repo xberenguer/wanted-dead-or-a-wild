@@ -1,10 +1,11 @@
-//! Full source-canvas transport; moving GRID remains unchanged.
+//! Full source-canvas transport at the corrected runtime Reel transform.
 #[path = "../firmware/src/round_panel_layout.rs"]
 mod layout;
 #[path = "../firmware/src/pack_strip.rs"]
 mod pack_strip;
 use layout::{
-    BONUS_HEADER, BONUS_HEADER_CAP, EFFECTS, EFFECTS_TRANSFER, GAME_HUD, PIXELS, W, game_regions,
+    BONUS_HEADER, BONUS_HEADER_CAP, EFFECTS, EFFECTS_TRANSFER, GAME_HUD, GAME_HUD_TAIL, PIXELS, W,
+    game_regions,
 };
 use wanted_round::{animation, layout as source};
 #[test]
@@ -26,7 +27,7 @@ fn all25_win_and_static_canvases_fit_exact_effect_envelope() {
             source::REEL_WIDTH,
             source::REEL_HEIGHT
         ),
-        (80, 103, 305, 275)
+        (81, 111, 305, 275)
     );
     assert_eq!((source::WIN_DX, source::WIN_DY), (-17, -21));
     let mut min = [usize::MAX; 2];
@@ -99,7 +100,8 @@ fn game_windows_are_disjoint_exact_union_with_current_hud_and_header() {
         )
     );
     assert_eq!(BONUS_HEADER_CAP.bottom(), EFFECTS.y);
-    assert_eq!(EFFECTS.bottom(), GAME_HUD.y);
+    assert_eq!(EFFECTS.bottom(), GAME_HUD_TAIL.y);
+    assert!(GAME_HUD.y < EFFECTS.bottom());
     for bonus in [false, true] {
         let regions = game_regions(bonus);
         let mut n = 0;
@@ -120,7 +122,7 @@ fn game_windows_are_disjoint_exact_union_with_current_hud_and_header() {
                 n += copies;
             }
         }
-        assert_eq!(n * 2, if bonus { 257_856 } else { 250_416 });
+        assert_eq!(n * 2, if bonus { 257_520 } else { 245_120 });
     }
     assert_eq!(EFFECTS.bytes(), 214_880);
     assert_eq!(EFFECTS.bytes() - 305 * 275 * 2, 47_130);
@@ -141,9 +143,9 @@ fn rotated_effect_strip_stream_covers_all_corners_and_padding_without_spill() {
         assert_eq!(
             (rect.x, rect.y, rect.width, rect.height),
             if flipped {
-                (82, 62, 316, 342)
+                (90, 62, 316, 340)
             } else {
-                (68, 62, 316, 342)
+                (60, 64, 316, 340)
             }
         );
         assert!(rect.width.is_multiple_of(2) && rect.y.is_multiple_of(2));
@@ -226,20 +228,15 @@ fn ideal_round_glass_corner_padding_is_transferred_without_changing_circle_mask(
 }
 
 #[test]
-fn transport_padding_is_only_two_bounded_columns() {
-    assert_eq!(EFFECTS_TRANSFER.y, EFFECTS.y);
-    assert_eq!(EFFECTS_TRANSFER.bottom(), EFFECTS.bottom());
-    assert_eq!(EFFECTS_TRANSFER.x + 1, EFFECTS.x);
-    assert_eq!(EFFECTS_TRANSFER.right() - 1, EFFECTS.right());
+fn transport_is_the_minimal_word_aligned_effect_rectangle() {
+    assert_eq!(EFFECTS_TRANSFER, EFFECTS);
     assert!(EFFECTS_TRANSFER.right() <= W && EFFECTS_TRANSFER.bottom() <= W);
-    assert_eq!(EFFECTS_TRANSFER.bytes(), 216_144);
-    assert_eq!(EFFECTS_TRANSFER.bytes() - EFFECTS.bytes(), 1_264);
-    for y in 0..W {
-        for x in 0..W {
-            if EFFECTS_TRANSFER.contains(x, y) && !EFFECTS.contains(x, y) {
-                assert!(x == 62 || x == 403);
-                assert!((82..398).contains(&y));
-            }
-        }
+    assert_eq!(EFFECTS_TRANSFER.bytes(), 214_880);
+    for flipped in [false, true] {
+        let native =
+            layout::native_rect(EFFECTS.x, EFFECTS.y, EFFECTS.width, EFFECTS.height, flipped)
+                .unwrap();
+        assert_eq!(native.y % 2, 0);
+        assert_eq!(native.height % 2, 0);
     }
 }

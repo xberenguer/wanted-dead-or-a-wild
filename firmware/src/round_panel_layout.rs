@@ -30,30 +30,32 @@ impl LogicalRect {
         x >= self.x && x < self.right() && y >= self.y && y < self.bottom()
     }
 }
-/// All 25 complete 96px canvases: grid(80,103), pitch(61,55), WINoffset(-17,-21).
-/// Static 64px canvases are contained. Native(false)=(68,63,316,340),214880B.
+/// All25 complete96px canvases: live grid(81,111), pitch(61,55), WIN(-17,-21).
+/// Static64px canvases are contained. Native(false)=(60,64,316,340),214880B.
 /// GRAM includes rectangular padding outside the round glass; do not crop
 /// away any source pixel inside the display square or outside-grid glow erase.
 pub const EFFECTS: LogicalRect = LogicalRect {
-    x: 63,
-    y: 82,
+    x: 64,
+    y: 90,
     width: 340,
     height: 316,
 };
-/// One extra column on each side aligns native Y for the existing 2x2 word
-/// packer in both orientations. 632 extra pixels / 1264B (+0.588% vs EFFECTS).
-/// Restore this SAME padded rectangle in the renderer before reusing a frame.
-pub const EFFECTS_TRANSFER: LogicalRect = LogicalRect {
-    x: 62,
-    y: 82,
-    width: 342,
-    height: 316,
-};
+/// The corrected live effect rectangle is already word-aligned in both panel
+/// orientations. Restore this exact rectangle before reusing an exchange buffer.
+pub const EFFECTS_TRANSFER: LogicalRect = EFFECTS;
 pub const GAME_HUD: LogicalRect = LogicalRect {
     x: 108,
     y: 398,
     width: 252,
     height: 68,
+};
+/// The top8 HUD rows are already present in the effect upload. Main repaints
+/// the HUD after reel drawing; only this disjoint tail needs a second window.
+pub const GAME_HUD_TAIL: LogicalRect = LogicalRect {
+    x: GAME_HUD.x,
+    y: EFFECTS.bottom(),
+    width: GAME_HUD.width,
+    height: GAME_HUD.bottom() - EFFECTS.bottom(),
 };
 pub const BONUS_HEADER: LogicalRect = LogicalRect {
     x: 88,
@@ -61,18 +63,18 @@ pub const BONUS_HEADER: LogicalRect = LogicalRect {
     width: 310,
     height: 33,
 };
-/// The header y82..103 is covered by EFFECTS; only its uncovered cap remains.
+/// Header y90..103 is covered by EFFECTS; only its uncovered cap remains.
 pub const BONUS_HEADER_CAP: LogicalRect = LogicalRect {
     x: 88,
     y: 70,
     width: 310,
-    height: 12,
+    height: 20,
 };
-/// Padded disjoint union: 250416B, or 257856B with header (fullscreen 434312B).
+/// Disjoint union245120B, or257520B with header (fullscreen434312B).
 pub const fn game_regions(bonus_header: bool) -> [Option<LogicalRect>; 3] {
     [
         Some(EFFECTS_TRANSFER),
-        Some(GAME_HUD),
+        Some(GAME_HUD_TAIL),
         if bonus_header {
             Some(BONUS_HEADER_CAP)
         } else {

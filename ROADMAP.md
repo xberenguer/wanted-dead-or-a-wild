@@ -12,6 +12,13 @@ The installed build is now **v0.2.5 development**, with source-corrected Train s
 
 VS work originally assigned to v0.2.6–v0.2.8 was consolidated into v0.2.4. Those rows record work done early, not three additional releases of the same feature. Later unimplemented work can move forward as device/reference checks establish the next scope; version numbers must not be padded to preserve the initial allocation.
 
+The latest source includes a measured [math audit](docs/MATH_AUDIT.md), original
+bonus-buy card, static Duel introduction and source Reel-offset correction. They
+await the next Waveshare installation. Train carriage/rails have an isolated
+source-derived textured-quad prototype; the installed blue scene remains incomplete.
+Original probabilities are still unavailable, and the measured local model has
+large RTP discrepancies. Probability fidelity remains a separate outstanding task.
+
 ## Planned versions
 
 | Version | Intended work | Status |

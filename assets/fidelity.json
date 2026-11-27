@@ -5,23 +5,30 @@
   "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
   "implementation_status": {
     "source_version": "0.2.5 in progress",
-    "source": "Original win-effect players/lifecycle and reference-backed bet/HUD corrections in progress; not installed. Verified v0.2.4 source is local commitb29a33d.",
+    "source": "v0.2.5 development: original sticky art/audio/backing fixes installed; next source Reel-offset correction, buy card and static Duel plate await device installation. Full presentation incomplete.",
     "installed_verified_baseline": "0.2.4",
-    "v0.2.4_device_validation": "Final app readback SHA matched. Normal/Turbo/five-VS, tap acceleration, quiet controls, continuous autoplay and controlled entry/settings/award restart checks passed; optical/audio acceptance remains open."
+    "v0.2.4_device_validation": "Final app readback SHA matched. Normal/Turbo/five-VS, tap acceleration, quiet controls, continuous autoplay and controlled entry/settings/award restart checks passed; optical/audio acceptance remains open.",
+    "installed_development": {
+      "commit": "0feed40",
+      "app_sha256": "3b67c692169558e4898a30ca40daf9a4d4d960aec6126debcb0ea8ee007da432",
+      "evidence": "release/development-audio-poll-v0.2.5.json"
+    }
   },
   "verified_reference_material": {
-    "cabinet": "Original reel_bg.png plus Train/Duel/Dead variants, including wood, logo and reel backdrop.",
+    "cabinet": "Original reel_bg.png and mode-specific overlays. Train does not use the Base wood; its original separate carriage/rails are still missing on device.",
     "symbols": "Original 350x350 atlas trim canvas. Source texture size/512 gives world units; cell dimensions .55x.5.",
     "regular_win_animation": "All 415 source timeline frames at 35 FPS; palette/RGB565/RLE conversion. Full 96px effect canvas.",
     "hud_typeface": "Original English HacksawUI regular/bold TTF, identified from live DOM font-face declarations.",
     "reel_motion": "Original normal/turbo start, speed, stagger and bounce curves. Offline result-readiness schedule separately documented.",
     "audio": "18 base and 20 additional official mono clips; 22050 Hz G.711 mu-law conversion. Public client cue routes and delays inform the mixer.",
-    "rules": "Public official game information and client presentation code; 15 paylines, payouts, feature lengths/prices, and the 12500x cap.",
+    "rules": "Public official information confirms15 paylines, multiplier value set, feature structure/lengths and12500x cap; user screenshot confirms80/200/400x buy costs. Complete numeric paytable and server probability configuration remain unverified.",
     "autoplay_presentation": "Reference 150 ms round-ready delay, 500 ms post-bet-edit gate, and feature-dialog auto-continuation waits; folded offline phases documented in autoplay-policy.json.",
     "dead_counters": "Genuine original 66x118 digit canvases and labels fitted from the original 48px Sancreek font, and source world positions; four independent RGB565 fixture tests.",
     "vs_body_and_numeric": "All ten original row/winner-side variants, 1,300 unique body blocks, 1,640 timeline samples at 35 FPS, and 26 genuine regular/light numeral textures. Source attachment transforms, draw order, colors, blend modes and overscan retained in the v0.2.4 source.",
     "vs_choreography": "Source sequential triggers, independent cosmetic side choice, five-action force-normal rule, progress-preserving click acceleration, held final overlays and cleanup fade integrated.",
-    "vs_audio": "Original VS event routes, delays, cancellation and cleanup integrated with the existing quiet mixer. Broader physical/reference acceptance remains pending."
+    "vs_audio": "Original VS event routes, delays, cancellation and cleanup integrated with the existing quiet mixer. Broader physical/reference acceptance remains pending.",
+    "bonus_buy_card": "Genuine public feature-buy icons, original white/green reference card design and live80/200/400x costs; round focus/navigation adaptation, source tests passed; not yet installed.",
+    "duel_static_intro": "Correct pose3 mascot/background/VS/font assets and original English dialog; static round-fitted565 plate with independent golden. Animated mascot/fades unfinished; not yet installed."
   },
   "adaptations": [
     "Artwork scaled and rasterized for a 466x466 RGB565 round AMOLED; cannot be bit-identical to original GPU rendering.",
@@ -46,9 +53,21 @@
     "Other bonus cinematics, train/rails, mascots, collection/bullet/glow effects, win tiers and scene lighting/transitions remain incomplete; this is not complete game-presentation parity.",
     "Audio mixing limits, remaining music layers and every bonus phase still require broader device/reference validation.",
     "Physical tearing remains unresolved. Software fixed-row cuts were reproduced and corrected; startup TE timing was measured and RAMWRC completion cadence is recorded, but live-content synchronization is not optically validated.",
-    "Original win presentation still differs: green distressed paylines, sticky-wild glow, non-loop/Turbo symbol behavior and source sequencing are staged for integration.",
+    "Original sticky glow is installed; green distressed paylines, ordinary non-loop/Turbo symbol behavior and complete source win sequencing remain unconnected.",
     "Heavy numeric poses and cache/phase boundaries can produce100ms intervals despite representative averages above30FPS.",
-    "Complete server-supplied bet ladder and ordered reel-strip arrays have not been obtained. Reference screenshots prove8.00 and25.00 stakes absent from the current ladder."
+    "Complete server-supplied bet ladder and ordered reel-strip arrays have not been obtained. Observed8.00 and25.00 stakes are added in v0.2.5 development."
   ],
-  "release_policy": "First GitHub upload v0.2.10, then every tenth patch. The 25-version roadmap is not a cap."
+  "release_policy": "First GitHub upload v0.2.10, then every tenth patch. The 25-version roadmap is not a cap.",
+  "mathematics_audit": {
+    "report": "docs/MATH_AUDIT.md",
+    "paid_base_rounds": 20000000,
+    "paid_buys_per_mode": 1000000,
+    "rtp_percent": {
+      "base": 104.7073,
+      "buy_train": 14.3139,
+      "buy_duel": 56.53,
+      "buy_dead": 202.0446
+    },
+    "status": "Unchanged provisional native policy; material discrepancies. No original-model parity or certification."
+  }
 }

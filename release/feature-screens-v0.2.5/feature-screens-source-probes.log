@@ -1,0 +1,9 @@
+11 literal camera/gridZ/mixed alpha/emit-tie/layer cases passed
+3 actual-source material paths + 3 animation configs + stencil-copy assertions passed
+PASS literal pool + fresh25 + two setGrid replacements + active refs/reinsert + reset queue/pool reuse + delayed dispatch + controlled sticky/backing branches 566 events
+PASS controlled Train sticky/backing stencil targets across two source callback waves 237 events
+Native order TSV matches 132 literal pass-sort entries
+Scene order and Train lifecycle replay passed (compare only)
+11 literal camera/gridZ/mixed alpha/emit-tie/layer cases passed
+Native stopped-grid/Train foreground source order matched
+{"cases":250,"source_failures":35,"bytes":101656,"sha256":"db87e294d1675e15392ddc1663dda1b53c2d8e4f7f63b6559a441c0c9ba467f4"}

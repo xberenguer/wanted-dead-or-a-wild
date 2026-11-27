@@ -5,7 +5,7 @@ use crate::{
     duel::Sequence,
     game::{Game, Phase},
     numeric_overlay::{self, DrawParams, GlyphCache, NumericPlayer},
-    render::{PIXELS, REEL_PITCH_X, REEL_X, REEL_Y, W},
+    render::{PIXELS, REEL_PITCH_X, W},
     vs_final_cache::{self, Cache, Key},
 };
 pub const FINAL_CACHE_SLOTS: usize = vs_final_cache::SLOTS;
@@ -21,6 +21,7 @@ pub struct Renderer<'a, B: ReadAt, M: ReadAt, G: ReadAt> {
     final_cache: Cache<'a>,
     background_rows: crate::underlay::Rows<'a>,
     composite: &'a mut [u16; PIXELS],
+    grid: body_player::Rect,
     pub frames: u32,
     pub errors: u32,
     pub body_us: u64,
@@ -61,6 +62,7 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
             final_cache: Cache::new(finals)?,
             background_rows: crate::underlay::Rows::new(background_rows),
             composite,
+            grid: body_player::RUNTIME_GRID,
             frames: 0,
             errors: 0,
             body_us: 0,
@@ -74,6 +76,26 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
             skip_mask: 0,
             skip_valid: false,
         })
+    }
+    /// Replay immutable source-raster fixtures at their original80/103 origin.
+    /// Live rendering uses new(), including the corrected source Reel transform.
+    pub fn new_source(
+        body: Player<'a, B>,
+        numeric: NumericPlayer<M, G>,
+        compressed: &'a mut [u8],
+        decoded: &'a mut [u8],
+        glyphs: &'a mut [u8],
+        finals: &'a mut [u8],
+        composite: &'a mut [u16; PIXELS],
+    ) -> Option<Self> {
+        let mut renderer = Self::new(
+            body, numeric, compressed, decoded, glyphs, finals, composite,
+        )?;
+        renderer.grid = body_player::SOURCE_GRID;
+        Some(renderer)
+    }
+    pub fn grid(&self) -> body_player::Rect {
+        self.grid
     }
     pub fn draw(&mut self, game: &Game, now: u32, pixels: &mut [u16; PIXELS]) -> bool {
         self.draw_profiled(game, now, pixels, || 0)
@@ -103,7 +125,7 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
                 continue;
             };
             let column = usize::from(action.column);
-            let origin = REEL_X + column as i32 * REEL_PITCH_X;
+            let origin = self.grid.left + column as i32 * REEL_PITCH_X;
             let coverage = self.final_cache.mask(slot);
             for row in 0..5 {
                 let symbol = usize::from(game.grid[row][column]);
@@ -114,14 +136,14 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
                 'pixels: for yy in 0..64 {
                     for xx in 0..64 {
                         let px = origin + crate::layout::STATIC_DX + xx as i32;
-                        let py = REEL_Y
+                        let py = self.grid.top
                             + row as i32 * crate::layout::REEL_PITCH_Y
                             + crate::layout::STATIC_DY
                             + yy as i32;
-                        if px < body_player::GRID.left
-                            || px >= body_player::GRID.right
-                            || py < body_player::GRID.top
-                            || py >= body_player::GRID.bottom
+                        if px < self.grid.left
+                            || px >= self.grid.right
+                            || py < self.grid.top
+                            || py >= self.grid.bottom
                         {
                             continue;
                         }
@@ -129,7 +151,13 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
                         if u16::from_le_bytes([sprites[at], sprites[at + 1]]) == 0xf81f {
                             continue;
                         }
-                        if !vs_final_cache::opaque(coverage, origin, px as usize, py as usize) {
+                        if !vs_final_cache::opaque(
+                            coverage,
+                            origin,
+                            self.grid.top,
+                            px as usize,
+                            py as usize,
+                        ) {
                             covered = false;
                             break 'pixels;
                         }
@@ -148,9 +176,12 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
                 return None;
             }
             let action = game.duels.actions[i];
-            self.final_cache
-                .for_action(action)
-                .map(|slot| (slot, REEL_X + i32::from(action.column) * REEL_PITCH_X))
+            self.final_cache.for_action(action).map(|slot| {
+                (
+                    slot,
+                    self.grid.left + i32::from(action.column) * REEL_PITCH_X,
+                )
+            })
         });
         for y in 0..crate::underlay::ROWS {
             let mut ranges = [[0u16; 2]; crate::underlay::MAX_SPANS];
@@ -161,8 +192,9 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
                     vs_final_cache::opaque(
                         self.final_cache.mask(slot),
                         origin,
-                        (REEL_X + i32::from(x)) as usize,
-                        (REEL_Y as usize) + y,
+                        self.grid.top,
+                        (self.grid.left + i32::from(x)) as usize,
+                        (self.grid.top as usize) + y,
                     )
                 })
             };
@@ -271,7 +303,7 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
             let Ok(selection) = self.body.at_time(clip, time, body_player::Rate::NORMAL) else {
                 return false;
             };
-            let origin_x = REEL_X + i32::from(action.column) * REEL_PITCH_X;
+            let origin_x = self.grid.left + i32::from(action.column) * REEL_PITCH_X;
             let body_at = clock();
             self.select_us += body_at.saturating_sub(select_at);
             let mut cached_slot = None;
@@ -298,8 +330,8 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
                             W,
                             W,
                             origin_x + body_player::BODY_X_OFFSET,
-                            REEL_Y,
-                            body_player::GRID,
+                            self.grid.top,
+                            self.grid,
                         )
                         .is_err()
                     {
@@ -313,9 +345,9 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
                                 winner_value: action.winner,
                                 opponent_value: action.loser,
                                 origin_x,
-                                origin_y: REEL_Y,
+                                origin_y: self.grid.top,
                                 opacity: 255,
-                                clip: body_player::GRID,
+                                clip: self.grid,
                             },
                             self.composite,
                             W,
@@ -327,11 +359,12 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
                     {
                         return false;
                     }
-                    self.final_cache.bake(slot, key, self.composite, origin_x);
+                    self.final_cache
+                        .bake(slot, key, self.composite, origin_x, self.grid.top);
                     slot
                 };
                 if alpha == 255 {
-                    self.final_cache.blit(slot, pixels, origin_x);
+                    self.final_cache.blit(slot, pixels, origin_x, self.grid);
                     cached_slot = Some(slot);
                 } else {
                     let Ok(frame) = self
@@ -346,8 +379,8 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
                             W,
                             W,
                             origin_x + body_player::BODY_X_OFFSET,
-                            REEL_Y,
-                            body_player::GRID,
+                            self.grid.top,
+                            self.grid,
                             alpha,
                         )
                         .is_err()
@@ -365,8 +398,8 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
                         W,
                         W,
                         origin_x + body_player::BODY_X_OFFSET,
-                        REEL_Y,
-                        body_player::GRID,
+                        self.grid.top,
+                        self.grid,
                         alpha,
                     )
                     .is_err()
@@ -383,16 +416,20 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
                     winner_value: action.winner,
                     opponent_value: action.loser,
                     origin_x,
-                    origin_y: REEL_Y,
+                    origin_y: self.grid.top,
                     opacity: alpha,
-                    clip: body_player::GRID,
+                    clip: self.grid,
                 },
                 pixels,
                 W,
                 W,
                 self.compressed,
                 &mut self.glyph_cache,
-                |x, y| mask.is_none_or(|mask| !vs_final_cache::opaque(mask, origin_x, x, y)),
+                |x, y| {
+                    mask.is_none_or(|mask| {
+                        !vs_final_cache::opaque(mask, origin_x, self.grid.top, x, y)
+                    })
+                },
             );
             self.numeric_us += clock().saturating_sub(numeric_at);
             match drawn {

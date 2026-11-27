@@ -32,6 +32,22 @@ pub enum Screen {
     History,
     Volume,
 }
+/// Physical-button focus for the reference feature-buy card's bet and buy controls.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum BuyAction {
+    DecreaseBet,
+    IncreaseBet,
+    Buy,
+}
+impl BuyAction {
+    fn next(self) -> Self {
+        match self {
+            Self::DecreaseBet => Self::IncreaseBet,
+            Self::IncreaseBet => Self::Buy,
+            Self::Buy => Self::DecreaseBet,
+        }
+    }
+}
 pub const MENU: [&str; 15] = [
     "RETURN TO GAME",
     "BET",
@@ -57,6 +73,12 @@ pub struct App {
     pub selected: usize,
     pub info_page: usize,
     pub confirm: Mode,
+    pub buy_action: BuyAction,
+    /// The source card opens a separate confirmation before accepting a buy.
+    /// This transient state is intentionally never resumed from a save.
+    pub buy_armed: bool,
+    buy_quoted_stake: u32,
+    buy_quoted_mode: Mode,
     pub auto: u16,
     /// Keep the final finite autoplay round's bonus presentations automatic.
     pub auto_finishing_round: bool,
@@ -85,6 +107,10 @@ impl App {
             selected: 0,
             info_page: 0,
             confirm: Mode::Train,
+            buy_action: BuyAction::Buy,
+            buy_armed: false,
+            buy_quoted_stake: 0,
+            buy_quoted_mode: Mode::Train,
             auto: 0,
             auto_finishing_round: false,
             auto_choice: 0,
@@ -105,6 +131,23 @@ impl App {
     pub fn stop_autoplay(&mut self) {
         self.auto = 0;
         self.auto_finishing_round = false;
+    }
+    pub fn buy_price(&self) -> u64 {
+        self.game.bet() as u64 * self.confirm.price() as u64
+    }
+    pub fn buy_ready(&self) -> bool {
+        self.game.mode == Mode::Base && self.game.phase == Phase::Ready && self.confirm.price() != 0
+    }
+    pub fn buy_affordable(&self) -> bool {
+        self.buy_ready() && self.game.credits >= self.buy_price()
+    }
+    fn buy_message(&mut self, now: u32) {
+        self.message = if self.buy_ready() {
+            "LOW BALANCE"
+        } else {
+            "BONUS UNAVAILABLE"
+        };
+        self.message_until = now.wrapping_add(1800);
     }
     /// One engine update, independently of how many framebuffer passes follow.
     /// Menu visibility is not an implicit pause in the original scene clock.
@@ -153,7 +196,16 @@ impl App {
                     self.selected = (self.selected + 1) % MENU.len()
                 }
             }
-            Screen::Confirm => self.screen = Screen::Menu,
+            Screen::Confirm => {
+                if hold {
+                    self.buy_armed = false;
+                    self.screen = Screen::Menu;
+                } else if self.buy_armed {
+                    self.buy_armed = false;
+                } else {
+                    self.buy_action = self.buy_action.next();
+                }
+            }
             Screen::Info => {
                 if hold {
                     self.screen = Screen::Menu
@@ -207,6 +259,9 @@ impl App {
                 2..=4 => {
                     if self.game.mode == Mode::Base && self.game.phase == Phase::Ready {
                         self.confirm = [Mode::Train, Mode::Duel, Mode::Collect][self.selected - 2];
+                        self.stop_autoplay();
+                        self.buy_action = BuyAction::Buy;
+                        self.buy_armed = false;
                         self.screen = Screen::Confirm
                     }
                 }
@@ -239,11 +294,56 @@ impl App {
                 _ => {}
             },
             Screen::Confirm => {
-                if self.game.buy(self.confirm, now) {
-                    self.screen = Screen::Game
+                // Holds are not purchase gestures. Release is consumed by the
+                // board button state machine, so it cannot buy on the way back.
+                if hold {
+                    return;
+                }
+                if self.buy_armed {
+                    self.buy_armed = false;
+                    // Revalidate the live stake, credits, and round gate here;
+                    // the engine owns the single debit and12500x round cap.
+                    if self.buy_quoted_stake != self.game.bet()
+                        || self.buy_quoted_mode != self.confirm
+                    {
+                        self.message = "BET CHANGED";
+                        self.message_until = now.wrapping_add(1800);
+                    } else if self.game.buy(self.confirm, now) {
+                        self.screen = Screen::Game;
+                    } else {
+                        self.buy_message(now);
+                    }
                 } else {
-                    self.message = "LOW BALANCE";
-                    self.message_until = now.wrapping_add(1800);
+                    match self.buy_action {
+                        BuyAction::Buy => {
+                            if self.buy_affordable() {
+                                self.buy_armed = true;
+                                self.buy_quoted_stake = self.game.bet();
+                                self.buy_quoted_mode = self.confirm;
+                            } else {
+                                self.buy_message(now);
+                            }
+                        }
+                        BuyAction::DecreaseBet | BuyAction::IncreaseBet => {
+                            let before = self.game.bet_index;
+                            // The original +/- controls stop at min/maxBetReached.
+                            // The main menu's legacy wrapping ladder is separate.
+                            if self.buy_ready()
+                                && ((self.buy_action == BuyAction::DecreaseBet && before > 0)
+                                    || (self.buy_action == BuyAction::IncreaseBet
+                                        && before + 1 < crate::game::BETS.len()))
+                            {
+                                self.game.change_bet(
+                                    if self.buy_action == BuyAction::DecreaseBet {
+                                        -1
+                                    } else {
+                                        1
+                                    },
+                                );
+                                self.bet_change_since = Some(now);
+                            }
+                        }
+                    }
                 }
             }
             Screen::Info | Screen::History => self.screen = Screen::Game,

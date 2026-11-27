@@ -1,0 +1,235 @@
+{
+  "status": "Static source-art plate; animated mascot and enter/exit choreography remain incomplete",
+  "source": {
+    "source_url": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
+    "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+    "evidence": [
+      {
+        "name": "DuelEnter",
+        "offset": 1193748,
+        "source": "enter:function(){var n=this,i=(this.appModel.resizeSignal.emit({width:this.appModel.stageSize.x,height:this.appModel.stageSize.y}),this.casinoModel.getEventData()),e=(this.publish(\"casino\",\"updateFeatureTotalWin\",{totalWinAmount:this.casinoModel.accumulatedWin}),tr.parseInt(i.bonusFeatureCount));this.publish(\"casino\",\"updateFeatureCounter\",{counterValue:e}),this.casinoModel.featureCounter=e,this.casinoModel.gameMode=\"freespins\",this.showFreespinDialog().handle(function(){var e=n.slotModel.reelActor.get_revealActions(),t=n.slotModel.reelActor.owner._compMap,t=null!=t?t.h[kd.BASE_NAME]:null;e.setReel(i.bonusFeatureWon,null,(t instanceof kd?t:null).currentGrid),n.casinoModel.popEvent(),n.featureEnterSceneTransition().handle(function(){n.sceneModel.removeScene(\"featureSplash\"),n.fsm.goto(C_)})})}",
+        "sha256": "ff5253c7b65a907b3ffdf7ef6510bad2368dee61a299d1021da5ed063dba0b7a"
+      },
+      {
+        "name": "DuelDialogFlow",
+        "offset": 1194552,
+        "source": "showFreespinDialog:function(){var l=this;return G.async(function(n){var e=Vc(l.sceneModel),i=Nc(l.gameModel.freespinMode),s=(e.addChild((new He).add(i)),th.images.reel_bg_duel),a=th.images.bg_duel,r=(Gc(e,a,l.gameModel),l.createDialog(e)),e=(l.next().handle(function(){i.object.set_visible(!0),z.tween(i.object,[we.Color(new ye(ve.fromBacking(new be(null,null,null,1)),ve.fromBacking(new be(null,null,null,0)),null,.25,null,null,null,null,null,null,null))]),r.object.set_visible(!0);var e=we.Color(new ye(ve.fromBacking(new be(null,null,null,1)),ve.fromBacking(new be(null,null,null,0)),null,.25,null,function(e){return Math.random()*e*(1-e)+e},null,null,null,null,null));z.tween(r.object,[e])}),l.gameModel.fsSplashBackground._compMap),e=null!=e?e.h[ha.BASE_NAME]:null;z.colorTo((e instanceof ha?e:null).object,new ye(ve.fromBacking(new be(null,null,null,1)),ve.fromBacking(new be(null,null,null,0)),null,1,null,null,null,null,null,null,null)).handle(function(){var e=l.gameModel.background._compMap,t=null!=e?e.h[ha.BASE_NAME]:null;(t instanceof ha?t:null).swapBackground(a);((t=null!=(e=l.gameModel.reelBg._compMap)?e.h[Sa.BASE_NAME]:null)instanceof Sa?t:null).setTile(s,1.6);e=l.subOnce(\"casino\",\"clickScreen\");(l.casinoModel.autoplay&&!l.casinoModel.stopAutoplayOnFeature?G.or(e,l.after(25)):e).handle(function(){var e=new ye(ve.fromBacking(new be(null,null,null,0)),ve.fromBacking(new be(null,null,null,1)),null,.25,null,function(e){return Math.random()*e*(1-e)+e},null,null,null,null,null);z.colorTo(r.object,e),z.colorTo(i.object,new ye(ve.fromBacking(new be(null,null,null,0)),ve.fromBacking(new be(null,null,null,1)),null,.25,null,null,null,null,null,null,null)).handle(function(){n(null)})})})})}",
+        "sha256": "4ce36a2f91fee7ae8d85cd8fdc3baad852672b28c3525f2f4f98f42790a4ac2c"
+      },
+      {
+        "name": "DuelDialogWrapper",
+        "offset": 1196260,
+        "source": "createDialog:function(e){var t=this.createDuelDialog(),n=new ut(new _t(new ct(.05,.05,0,0),null,null,null,null,null,null,null));return t.object.set_visible(!1),e.addChild((new He).add(n).addChild((new He).add(t))),t}",
+        "sha256": "e8f7292cfb4f1e317486fea2c109bb884ac9d1e86305c78404e3b013ab639bbb"
+      },
+      {
+        "name": "DuelDialogContents",
+        "offset": 1196477,
+        "source": "createDuelDialog:function(){var e=this.gameModel.styleData.text.featureDuelWonCount,t=th.bitmapFonts.h[e.font].toSdfFont(e.size,4),n=this.gameModel.styleData.text.featureNameDuel,i=th.bitmapFonts.h[n.font].toSdfFont(n.size,4),s=this.gameModel.styleData.text.featureDuelBody,a=th.bitmapFonts.h[s.font].toSdfFont(s.size,4,.5,.125),r=this.gameModel.styleData.text.featureFooter,l=th.bitmapFonts.h[r.font].toSdfFont(r.size,4),o=yh.Tile({t:Ml.fromColor(0,1500,1500,0),width:1500,height:1500}),h=[new sa(new ia(yh.Tile(gc.getContents(th.atlases.symbols,\"duel\")),null,null,null),null,null,ve.fromBacking(new be(0,-.2,.55,null)),null,function(){},null,null,null,null,null)],t=Hh.FontCharacters(t,Zh.fromDynamic(e),null,Sl.Center,!1,1300),e=new Ie;return e.h.freespins=this.casinoModel.featureCounter,new Ah(new wh(o,null,[new bh(t,hacksawCasino.Translation.game(\"you_won_x_freespins_uc\",e),xl.Alpha,ve.fromBacking(new be(0,.7,.55,null))),new bh(Hh.FontCharacters(i,Zh.fromDynamic(n),null,Sl.Center,!1,1500),hacksawCasino.Translation.game(\"duel_at_dawn_uc\"),xl.Alpha,ve.fromBacking(new be(0,.4,.55,null))),new bh(Hh.FontCharacters(a,Zh.fromDynamic(s),null,Sl.MultilineCenter,!0,1400),hacksawCasino.Translation.game(\"fs_splash_duel_body\"),xl.Alpha,ve.fromBacking(new be(0,-.8,.55,null)))],{onClick:null,text:new bh(Hh.FontCharacters(l,Zh.fromDynamic(r),null,Sl.Center,!1,700),hacksawCasino.Translation.game(\"click_to_continue_uc\"),xl.Alpha,ve.fromBacking(new be(0,-1.3,.51,null)))},h,null,null,null,null))}",
+        "sha256": "d1f1ed827d11c5fc363c9a895fe04136b608b264da2cc8bc690d9c875fc00487"
+      },
+      {
+        "name": "DuelEnterTransition",
+        "offset": 1197974,
+        "source": "featureEnterSceneTransition:function(){var s=this;return G.async(function(e){s.slotModel.reelActor.presentSpecial(\"fullColor\");var t=[we.Color(new ye(ve.fromBacking(new be(null,null,null,1)),ve.fromBacking(new be(null,null,null,0)),null,.25,null,null,null,null,null,null,null))],n=s.gameModel.reelBg._compMap,i=null!=n?n.h[Sa.BASE_NAME]:null;z.tween((i instanceof Sa?i:null).object,t);i=null!=(n=s.slotModel.reelActor.owner._compMap)?n.h[J_.BASE_NAME]:null;z.tween((i instanceof J_?i:null).object,t);i=null!=(n=s.gameModel.fsSplashBackground._compMap)?n.h[ha.BASE_NAME]:null;z.colorTo((i instanceof ha?i:null).object,new ye(ve.fromBacking(new be(null,null,null,0)),ve.fromBacking(new be(null,null,null,1)),null,.25,null,null,null,null,null,null,null)).handle(function(){e(null)})})}",
+        "sha256": "5ec051e0b5b041c7f220bf6f7f5b0e261ddc6275030aeb794cd210e643336fbc"
+      },
+      {
+        "name": "FeatureSplashMascot",
+        "offset": 1154259,
+        "source": "function Nc(e){var t,n=new Dr(th.spines.mascot_anim,null,3,xl.Alpha,null,null,null,null,null,null,null,null,null,null),i=new Ie,s=(i.h.pose1=new Tr(\"pose1\",!0,null,null,0,null,null,null,null,null,null,null,null,null,null),i.h.pose2=new Tr(\"pose2\",!0,null,null,0,null,null,null,null,null,null,null,null,null,null),i.h.pose3=new Tr(\"pose3\",!0,null,null,0,null,null,null,null,null,null,null,null,null,null),new wa(new ya(n,i)));switch(s.object.set_z(.5),s.object.set_y(-1.5),s.object.set_x(.5),s.object.set_visible(!1),e._hx_index){case 0:t=\"pose2\";break;case 1:t=\"pose1\",z.colorTo(s.object,new ye(ve.fromBacking(new be(.8,null,.8,null)),null,null,.25,null,null,null,null,null,null,null));break;case 2:t=\"pose3\"}return s.play(t,!0),s}",
+        "sha256": "8ccbb2495e5ad7b84658c10c3c1a69398928e9afb5aa29faec9281c6dd2ff21e"
+      },
+      {
+        "name": "FeatureSplashBackground",
+        "offset": 1154990,
+        "source": "function Gc(e,t,n){t=new ha(new ca(t,null,null,null)),z.colorTo(t.object,new ye(ve.fromBacking(new be(null,null,null,0)),null,null,0,null,null,null,null,null,null,null)),t.object.set_z(.1),t=(new He).add(t);e.addChild(t),n.fsSplashBackground=t}",
+        "sha256": "b6a3311360694e4ae6b992d18f660e62ec352b33fc5535191aec603ffc3bcf66"
+      },
+      {
+        "name": "FeatureSplashScene",
+        "offset": 1155234,
+        "source": "function Vc(e){var e=e.addScene(new ae(\"featureSplash\",!0,null,!1,null,null)),t=e._compMap,t=null!=t?t.h[pt.BASE_NAME]:null,t=(t instanceof pt?t:null).scene3d,t=(e.add(new J(new $(null,null,null,ve.fromBacking(new be(0,0,10,null)),null,null,null,45,null,null,null))),ir.__cast(t.lightSystem,Eo).ambientLight);return t.x=1,t.y=1,t.z=1,e}",
+        "sha256": "c1205abf894979b196537a1df9ee4eedb9f49871a5c8cae1cb808d3e49f5e752"
+      },
+      {
+        "name": "featureDuelWonCount",
+        "offset": 1139975,
+        "source": "this.featureDuelWonCount={wordWrap:null,spaceWidth:null,maxHeight:null,translationId:null,shadowAngle:0,offset:null,letterSpacing:null,strings:[\"you_won_x_freespins_uc\"],backgroundMargins:null,sdfSmoothing:null,shadowColor:-16777216,outlineMultAlpha:!0,color:\"0xFFDE9600\",size:90,shadowDistance:null,shadowHardness:.5,outlineMultAlpha3:!0,outlineColor2:null,highlightColor:-1,outlineWidth:4,outlineColor:\"0xFF100E06\",maxWidth:null,outlineMultAlpha2:!0,textureMargins:null,shadowRadius:0,sdfScaleFactor:1,gradient:null,textAlign:null,font:\"sancreek_regular\",outlineColor3:null,rotation:null,lineSpacing:null,enabled:!0,outlineWidth3:null,locale:null,shadowAlpha:.6,outlineWidth2:null,outlineStrength:.95}",
+        "sha256": "0aa646138ea4de859ea9917a40d5ccde68e7d124ff1a8f4d331ca67002f3afd8"
+      },
+      {
+        "name": "featureNameDuel",
+        "offset": 1140679,
+        "source": "this.featureNameDuel={wordWrap:null,spaceWidth:null,maxHeight:null,translationId:null,shadowAngle:0,offset:null,letterSpacing:null,strings:[\"duel_at_dawn_uc\"],backgroundMargins:null,sdfSmoothing:null,shadowColor:-16777216,outlineMultAlpha:!0,color:\"0xFFE9BF00\",size:170,shadowDistance:null,shadowHardness:.5,outlineMultAlpha3:!0,outlineColor2:null,highlightColor:-1,outlineWidth:10,outlineColor:\"0xFF100E06\",maxWidth:null,outlineMultAlpha2:!0,textureMargins:null,shadowRadius:0,sdfScaleFactor:1,gradient:null,textAlign:null,font:\"sancreek_regular\",outlineColor3:null,rotation:null,lineSpacing:-20,enabled:!0,outlineWidth3:null,locale:null,shadowAlpha:.6,outlineWidth2:null,outlineStrength:.95}",
+        "sha256": "b4560084d425e5f88c49351bbd9671324bc1fe088ad66d2a0368846f7ce8cb87"
+      },
+      {
+        "name": "featureDuelBody",
+        "offset": 1139277,
+        "source": "this.featureDuelBody={wordWrap:null,spaceWidth:null,maxHeight:null,translationId:null,shadowAngle:0,offset:null,letterSpacing:null,strings:[\"fs_splash_duel_body\"],backgroundMargins:null,sdfSmoothing:null,shadowColor:-16777216,outlineMultAlpha:!0,color:\"0xFFEABF00\",size:50,shadowDistance:null,shadowHardness:.5,outlineMultAlpha3:!0,outlineColor2:null,highlightColor:-1,outlineWidth:6,outlineColor:\"0xFF100E06\",maxWidth:null,outlineMultAlpha2:!0,textureMargins:{x:0,y:20},shadowRadius:0,sdfScaleFactor:1,gradient:null,textAlign:null,font:\"baloo_regular\",outlineColor3:null,rotation:null,lineSpacing:20,enabled:!0,outlineWidth3:null,locale:null,shadowAlpha:.6,outlineWidth2:null,outlineStrength:.95}",
+        "sha256": "752a2d53b84dcdd4eb299f53f8318455b143f58ac02c3e104fcb2756045a8140"
+      },
+      {
+        "name": "featureFooter",
+        "offset": 1143461,
+        "source": "this.featureFooter={wordWrap:null,spaceWidth:null,maxHeight:null,translationId:null,shadowAngle:0,offset:null,letterSpacing:null,strings:[\"click_to_continue_uc\",\"freespins_played\"],backgroundMargins:null,sdfSmoothing:null,shadowColor:-16777216,outlineMultAlpha:!0,color:\"0xffebefe7\",size:60,shadowDistance:null,shadowHardness:.5,outlineMultAlpha3:!0,outlineColor2:null,highlightColor:-1,outlineWidth:7.01,outlineColor:\"0xff272726\",maxWidth:null,outlineMultAlpha2:!0,textureMargins:null,shadowRadius:0,sdfScaleFactor:1,gradient:null,textAlign:null,font:\"sancreek_regular\",outlineColor3:null,rotation:null,lineSpacing:null,enabled:!0,outlineWidth3:null,locale:null,shadowAlpha:.6,outlineWidth2:null,outlineStrength:.95}",
+        "sha256": "4f980c9807daf304aaed238cfa0e375589a214960ab8fd37f4a665b4d479dcbe"
+      },
+      {
+        "name": "FreespinModeEnum",
+        "offset": 1151303,
+        "source": "Be[\"hacksaw.games.wanted.components.model.FreespinMode\"]={__ename__:!0,__constructs__:null,TRAIN_ROBBERY:{_hx_name:\"TRAIN_ROBBERY\",_hx_index:0,__enum__:\"hacksaw.games.wanted.components.model.FreespinMode\",toString:o},DEAD_MANS_HAND:{_hx_name:\"DEAD_MANS_HAND\",_hx_index:1,__enum__:\"hacksaw.games.wanted.components.model.FreespinMode\",toString:o},DUEL_AT_DAWN:{_hx_name:\"DUEL_AT_DAWN\",_hx_index:2,__enum__:\"hacksaw.games.wanted.components.model.FreespinMode\",toString:o}})",
+        "sha256": "8f7db596203dfb298df872fc6cef34efd4343db8d94b40deba75a539510b6d21"
+      },
+      {
+        "name": "SpineCreateMeshScale",
+        "offset": 933874,
+        "source": "function(e){var t,n=oo.current.createMaterial(),i=(n.set_props(n.getDefaultProps()),n.passes.set_depthTest(this._config.depthTest),n.set_blendMode(this._config.blendMode),n.passes.set_culling(this._config.culling),n.passes.set_enableLights(this._config.enableLights),this._config.shadows),n=(n.set_castShadows(i),n.set_receiveShadows(i),n.set_texture(co.fromColor(0,0)),new Qu(this._config.useDarkTint,n,this._config.parent,e,this._config.usePremultipliedAlpha)),e=(this._config.replaceMeshBounds?n.flags|=512:n.flags&=-513,n.setupMesh(),n.mapClippingAttachments(this._config.exposedClippingAttachments),1/ar.REFERENCE_SIZE),i=(n.scaleX!=e&&(n.flags|=1,0!=(131072&n.flags))&&(n.flags|=262144),n.scaleX=e,n.scaleY!=e&&(n.flags|=1,0!=(131072&n.flags))&&(n.flags|=262144),n.scaleY=e,n.scaleZ!=e&&(n.flags|=1,0!=(131072&n.flags))&&(n.flags|=262144),n.scaleZ=e,n.flags|=1,0!=(131072&n.flags)&&(n.flags|=262144),this._config.scale),e=n.scaleX*i,e=(n.scaleX!=e&&(n.flags|=1,0!=(131072&n.flags))&&(n.flags|=262144),n.scaleX=e,n.scaleY*i),e=(n.scaleY!=e&&(n.flags|=1,0!=(131072&n.flags))&&(n.flags|=262144),n.scaleY=e,n.scaleZ*i);return n.scaleZ!=e&&(n.flags|=1,0!=(131072&n.flags))&&(n.flags|=262144),n.scaleZ=e,n.flags|=1,0!=(131072&n.flags)&&(n.flags|=262144),null!=this._config.offset&&(i=this._config.offset.x,e=this._config.offset.y,t=this._config.offset.y,this.x!=i&&(this.flags|=1,0!=(131072&this.flags))&&(this.flags|=262144),this.x=i,this.y!=e&&(this.flags|=1,0!=(131072&this.flags))&&(this.flags|=262144),this.y=e,this.z!=t&&(this.flags|=1,0!=(131072&this.flags))&&(this.flags|=262144),this.z=t),n}",
+        "sha256": "9d6c9415acb1dcdcbb9a933808ab0e53e7a2adaac579ef495cb9359392e2f28c"
+      },
+      {
+        "name": "BackgroundInit",
+        "offset": 744509,
+        "source": "function(){var t=this;this._scene=this.owner.getFromParentsByName(pt.BASE_NAME,pt).scene3d,this._background=ju.create(new Yu(this._config.background,null,null,null,null,null,null,null,null,null,null,null,this.object.object,null)),null!=this._config.shader&&this.addBackgroundShader(this._config.shader),null!=this._config.scenery&&(this._scenery=new ra(this._config.scenery),this.owner.addChild((new He).add(this._scenery))),null!=this._config.particles&&this.addParticles(),this.object.set_visible(!1),this.layout().handle(function(e){t.object.set_visible(!0)})}",
+        "sha256": "d56831c00e5d8c3c6672787d2b5edbbb4ac4f80fe02a8b282f5774ba36885b00"
+      },
+      {
+        "name": "BackgroundLayout",
+        "offset": 745381,
+        "source": "function(){var h=this,u=new B1;return this.when(function(){return h.inited}).handle(function(){h._scene.syncOnly(0);var e=h._scene.camera.unproject(1,1,1),t=h._scene.camera.unproject(-1,-1,1);1!=(n=h._background).scaleX&&(n.flags|=1,0!=(131072&n.flags))&&(n.flags|=262144),(n.scaleX=1)!=n.scaleY&&(n.flags|=1,0!=(131072&n.flags))&&(n.flags|=262144),(n.scaleY=1)!=n.scaleZ&&(n.flags|=1,0!=(131072&n.flags))&&(n.flags|=262144),n.scaleZ=1,n.flags|=1,0!=(131072&n.flags)&&(n.flags|=262144),0!=(n=h._background).x&&(n.flags|=1,0!=(131072&n.flags))&&(n.flags|=262144);(n.x=0)!=(n=h._background).y&&(n.flags|=1,0!=(131072&n.flags))&&(n.flags|=262144),n.y=0;var n=h._background,i=e.z+.01,s=(n.z!=i&&(n.flags|=1,0!=(131072&n.flags))&&(n.flags|=262144),n.z=i,h._backgroundBounds),s=null==s?h._background.getBounds():s,a=(h._backgroundBounds=s,e.x-t.x),r=e.y-t.y,l=a,o=r;null!=h._scenery?h._scenery.layout().handle(function(e){l=e.x,o=e.y;var t=h._background,n=Math.max(l/(h._backgroundBounds.xMax-h._backgroundBounds.xMin),o/(h._backgroundBounds.yMax-h._backgroundBounds.yMin)),i=(t.scaleX!=n&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.scaleX=n,t.scaleY!=n&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.scaleY=n,t.scaleZ!=n&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.scaleZ=n,t.flags|=1,0!=(131072&t.flags)&&(t.flags|=262144),.5*h._config.scenery.screens|0);switch(h._config.scenery.axis._hx_index){case 0:t=h._background,n=i*r*.5;t.y!=n&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.y=n;break;case 1:t=h._background,n=i*a*.5;t.x!=n&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.x=n}u.trigger(null)}):(n=h._background,i=Math.max(l/(h._backgroundBounds.xMax-h._backgroundBounds.xMin),o/(h._backgroundBounds.yMax-h._backgroundBounds.yMin)),n.scaleX!=i&&(n.flags|=1,0!=(131072&n.flags))&&(n.flags|=262144),n.scaleX=i,n.scaleY!=i&&(n.flags|=1,0!=(131072&n.flags))&&(n.flags|=262144),n.scaleY=i,n.scaleZ!=i&&(n.flags|=1,0!=(131072&n.flags))&&(n.flags|=262144),n.scaleZ=i,n.flags|=1,0!=(131072&n.flags)&&(n.flags|=262144),u.trigger(null))}),u}",
+        "sha256": "943ec814b7c2a679b5a3cdce5ccf47ffb32d9a6a1e51357aaf185c463df6cc42"
+      },
+      {
+        "name": "MainBackgroundPulseOnly",
+        "offset": 1228411,
+        "source": "function(t){var e=new ha(new ca(th.images.bg_splash,null,null,null)),n=(new He).add(e),i=(t.addChild(n),this.gameModel.background=n,z.tween(e.object,[we.Color(new ye(ve.fromBacking(new be(1.5,1.5,1.5,null)),ve.fromBacking(new be(1,1,1,null)),null,10,null,function(e){return Math.sin(e*Math.PI)},null,null,!0,null,null))]),!1);this.sub(\"game\",\"reelAttentionEnterStart\",!0).listen(function(e){i||(i=!0,t.add(new ih(new sh(ve.fromBacking(new be(.3,.3,.3,null)),.8,null,null))))}),this.sub(\"game\",\"scatterComplete\",!0).listen(function(e){i=!1,t.add(new ih(new sh(ve.fromBacking(new be(1,1,1,null)),.8,null,null)))})}",
+        "sha256": "43bbb9f265cd4b6cb91bd3471b78000283a3b0b93023b99a1eea1ca26866d3b9"
+      }
+    ],
+    "art": {
+      "duel": {
+        "name": "duel",
+        "rotate": "false",
+        "xy": "598, 244",
+        "size": "253, 235",
+        "orig": "350, 350",
+        "offset": "49, 59",
+        "index": "-1"
+      },
+      "file": "duel-original.png",
+      "rgba_sha256": "e2a0c2fcb980a1f49bb0968e618e45363183ad998b794714adc76704c66b9be2",
+      "source_atlas": "assets/default/common/atlas/symbols.atlas",
+      "source_texture": "assets/default/common/atlas/symbols.ktx2"
+    },
+    "translation_values_verified": false,
+    "no_english_copy_invented": true,
+    "camera_extra": {
+      "viewport_set_fov": {
+        "offset": 114529,
+        "source": "function(e){return this.fov=e,this._s3d.camera.setFovX(this.fov,this.fovRatio),e}",
+        "sha256": "2d8673f61b642741471c8c2641db8514987c9f9197c9c66c1142195ea43fe28c"
+      },
+      "viewport_set_fov_ratio": {
+        "offset": 114624,
+        "source": "function(e){return this.fovRatio=e,this.set_fov(this.fov),e}",
+        "sha256": "1e2a3c02dc7850a13240563e278a304b85abc6b369227029110ba218d663a015"
+      },
+      "camera_set_fov_x": {
+        "offset": 338048,
+        "source": "function(e,t){var n=Math.PI/180;this.fovY=2*Math.atan(Math.tan(.5*e*n)/t)/n}",
+        "sha256": "b85a3ffe4c169fb51f7d86216c1e07e79a58bf1f895e1fff7fdb7732db35f719"
+      }
+    },
+    "mode_mapping": {
+      "Train": {
+        "enum_index": 0,
+        "clip": "pose2",
+        "rgb": [
+          1,
+          1,
+          1
+        ]
+      },
+      "Dead": {
+        "enum_index": 1,
+        "clip": "pose1",
+        "rgb": [
+          0.8,
+          1,
+          0.8
+        ]
+      },
+      "Duel": {
+        "enum_index": 2,
+        "clip": "pose3",
+        "rgb": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "resources": [
+      {
+        "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/spine/mascot_anim.json",
+        "file": "mascot_anim.json",
+        "bytes": 64226,
+        "sha256": "c98530065c599d2b338fd32c0005f0ea8ebec650a6169b2a4afb8856f18ca953"
+      },
+      {
+        "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/spine/mascot_anim.atlas",
+        "file": "mascot_anim.atlas",
+        "bytes": 1780,
+        "sha256": "811534df1e5ae781481ec343617c9c995cc5fcdefa4386aa73da7ee83a0d41c7"
+      },
+      {
+        "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/spine/mascot_anim.ktx2",
+        "file": "mascot_anim.ktx2",
+        "bytes": 160200,
+        "sha256": "80b5b581c121ccfcda71105d4d94b37038a0b3dbc2023c21f4f4c60de0739c0f"
+      }
+    ],
+    "decoded_texture": {
+      "size": [
+        2048,
+        2048
+      ],
+      "original_atlas_page": [
+        1940,
+        1360
+      ],
+      "alpha_bbox": [
+        2,
+        3,
+        1940,
+        1360
+      ],
+      "note": "Source KTX2 is padded to2048; content keeps originalatlascoordinates withoutstretch. TextureAtlas uses actualtexture2048 UVdenominator."
+    },
+    "fully_shown_background": {
+      "resource": "assets/default/common/image/bg_duel.jpg",
+      "file": "bg_duel-original.jpg",
+      "sha256": "072eb49b8fb5510157f4d6d95cd27323606e5748c74d762a95f396f7eabe5c10",
+      "source_size": [
+        1400,
+        788
+      ],
+      "layout": "centered uniform cover from ha.layout, no scenery/shader",
+      "world_parent_z": 0.1,
+      "background_local_z": "camera.unproject(1,1,1).z+.01",
+      "rgb": [
+        1,
+        1,
+        1
+      ],
+      "alpha_fade_seconds": 1,
+      "pulse": false,
+      "main_scene_background_may_pulse_under_opaque_splash": true
+    }
+  },
+  "packed_sha256": "ddfb9f6de1235f54fd444cb1744b0d45ea896c88de72b93d3d891e85bbce75dc",
+  "rgb565_sha256": "c59141c5d0b8b283f64bc4e5caad0507e927b07729feebd5752e417db83133be",
+  "raw_crc32": 1828750561,
+  "layout": "Round adaptation; original fonts, artwork, English wording, and palette; see projection.json"
+}

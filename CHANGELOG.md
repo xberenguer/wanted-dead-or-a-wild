@@ -4,6 +4,15 @@ Completed versions record verified work. An explicitly marked in-progress entry 
 
 ## v0.2.5 — development, incomplete
 
+Source changes awaiting the next device installation:
+
+The candidate passes 287 host checks, 33 standalone checks and 16 appendix-guard checks. Its 1,066,256-byte SDK image fits the app slot. No new physical-device test or flash has occurred; see [candidate verification](release/development-feature-screens-v0.2.5.json).
+
+- Correct the omitted original Reel translation, including its followed moving stencil, source-body/cache placement and effect transfer bounds. Preserve the original cabinet placement and repaint the adapted HUD foreground where effect restoration overlaps it.
+- Add the original bonus-buy icons and white/green card, live bet/pricing controls, explicit single-debit confirmation and cancellation/reboot safeguards. Keep the art in a checked external appendix rather than exceeding the app slot.
+- Add a static Duel introductory plate using the original background, correct mascot pose, VS emblem, font atlases, wording and palette, fitted to the round screen. Animated mascot and source transition choreography remain unfinished.
+- Audit 23 million complete paid transactions through the actual public Rust engine. Measured Base RTP 104.7073%; Train/Duel/Dead buys 14.3139%/56.5300%/202.0446%. Publish reproducible results, 95% batch intervals and original-math gaps in [the math audit](docs/MATH_AUDIT.md). No odds were retuned.
+
 - Integrated the genuine 25-frame, 30 FPS sticky WILD glow with its source delay, per-cell clocks and original sound cue. Corrected Train to retain a separate stationary sticky over the still-moving visible backing, including its static foreground during the animation delay. Removed the unmatched gold sticky-cell border.
 - Service streaming audio after each sticky draw or static fallback. In the repeated four-case, 8.16-second muted device diagnostic, software audio underruns dropped from two to zero while preserving the real game state and settings. Host checks verify identical pixels, saved clocks and draw order with 25 staggered/pending cells and an absent optional pack.
 - Applied the source camera/alpha-pass order: audited equal-stage cells draw bottom-right first, top-left last. Settled tiles and retained Train stickies follow the source null-stencil path; moving backings retain their spin window. Expanded background restoration and panel effect transfers to preserve the authored overflow and prevent trails. Quiet regular-game and heavy Train device checks pass for the c4 candidate; original GPU/optical acceptance and the heavy-effects performance target remain open.

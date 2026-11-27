@@ -1,0 +1,42 @@
+{
+  "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "scope": "literal addStencil/set_follow/calcAbsPos/multiply3x4, dependency stubs; no GPU raster claim",
+  "cases": [
+    {
+      "positionOnly": false,
+      "sibling_parent_translation": [
+        7,
+        8,
+        9
+      ],
+      "follow_translation": [
+        0.01,
+        -0.07,
+        0
+      ],
+      "stencil_world_translation": [
+        0.01,
+        -0.07,
+        0
+      ]
+    },
+    {
+      "positionOnly": true,
+      "sibling_parent_translation": [
+        7,
+        8,
+        9
+      ],
+      "follow_translation": [
+        0.01,
+        -0.07,
+        0
+      ],
+      "stencil_world_translation": [
+        0.01,
+        -0.07,
+        0
+      ]
+    }
+  ]
+}
