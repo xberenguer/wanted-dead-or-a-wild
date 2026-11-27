@@ -168,6 +168,15 @@ fn hud_money(v: u64) -> Text {
     let _ = write!(value, ".{:02}", v % 100);
     value
 }
+fn credit_balance(v: u64) -> Text {
+    if v == 0 {
+        let mut value = Text::new();
+        let _ = value.write_str("$0,000.00");
+        value
+    } else {
+        hud_money(v)
+    }
+}
 impl Canvas<'_> {
     pub fn pixel(&mut self, x: i32, y: i32, c: u16) {
         if x >= 0 && y >= 0 && x < W as i32 && y < W as i32 {
@@ -1134,7 +1143,7 @@ impl Canvas<'_> {
         self.credit_card(154, 218);
         self.center("READY TO PLAY", 176, assets::HUD_VALUE, rgb(0, 0, 0));
         self.center("BALANCE", 211, assets::HUD, rgb(73, 80, 87));
-        self.credit_amount(hud_money(app.game.credits).str(), 230, None, 0);
+        self.credit_amount(credit_balance(app.game.credits).str(), 230, None, 0);
         self.center("INSERT CREDITS TO START", 289, assets::HUD, rgb(73, 80, 87));
         self.credit_button("INSERT CREDITS", 316, true, true);
         poll();
@@ -1185,7 +1194,7 @@ impl Canvas<'_> {
         self.center("INSERT CREDITS", 131, assets::HUD_VALUE, ink);
         self.center("BALANCE", 155, assets::HUD, muted);
         self.center(
-            hud_money(app.game.credits).str(),
+            credit_balance(app.game.credits).str(),
             170,
             assets::HUD_VALUE,
             ink,
