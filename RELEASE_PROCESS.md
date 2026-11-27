@@ -8,7 +8,7 @@ Use a **private repository by default** if visibility has not been specified. Th
 
 - [ ] Finish the intended version scope, or list each deferred item explicitly. Update [ROADMAP.md](ROADMAP.md) using evidence; planned work stays planned until checked.
 - [ ] Match the version in both Cargo manifests and lockfiles, the boot log, release notes, and verification record. Record the source commit and any local modifications used to build the image.
-- [ ] Pass `cargo +stable test --locked --all-targets` and both standalone panel checks listed below. Run the GitHub host workflow on the actual milestone commit once a repository exists.
+- [ ] Pass `cargo +stable test --locked --all-targets` and the standalone display, worker, button, and TE checks listed below. Run the GitHub host workflow on the actual milestone commit once a repository exists.
 - [ ] Build the actual Xtensa firmware with a recorded Rust toolchain, linker, SDK dependencies, and command. Record firmware size against its actual app partition, flash offsets, and SHA-256 hashes for every changed firmware or asset image.
 - [ ] Flash the intended device using its verified partition layout and verify readback hashes. Record the exact installed build separately from a compiled or uploaded build. Retain the full recovery backup outside Git and release attachments.
 - [ ] Measure actual panel-transfer completion intervals on the device. Record sample count, average, worst interval, tested phases, normal/turbo/autoplay settings, and excluded transitions. Test the 30 FPS target in the animated cases included in this milestone. If any case misses it, fix it or identify the measured gap explicitly; do not imply every phase meets a minimum from a base-game average.
@@ -29,6 +29,10 @@ rustc +stable --edition=2024 --test firmware/src/round_panel_layout.rs -o target
 target/host-checks/panel-layout
 rustc +stable --edition=2024 --test firmware/src/panel_worker.rs -o target/host-checks/panel-worker
 target/host-checks/panel-worker
+rustc +stable --edition=2024 --test firmware/src/buttons.rs -o target/host-checks/buttons
+target/host-checks/buttons
+rustc +stable --edition=2024 --test firmware/src/te_probe.rs -o target/host-checks/te-probe
+target/host-checks/te-probe
 ```
 
 The [host workflow](.github/workflows/host.yml) runs these checks on pushes, pull requests, and manual dispatch. It has read-only repository permissions and does not publish releases. It relies on the committed converted assets used by `include_bytes!`; an asset-free source export needs a separate test-fixture plan.

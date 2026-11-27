@@ -1,7 +1,6 @@
 //! CO5300 QSPI driver. Native panel orientation, software CW90, RGB565 big-endian.
-use crate::round_panel_layout::{
-    MAX_TILE_BYTES, PIXELS, TILE_HEIGHT, TILE_WIDTH, W, native_rect, pack_tile,
-};
+use crate::pack_strip::pack_strip;
+use crate::round_panel_layout::{PIXELS, W, native_rect};
 use esp_hal::{
     Blocking,
     delay::Delay,
@@ -9,11 +8,11 @@ use esp_hal::{
     gpio::Output,
     spi::master::{Address, Command, DataMode, SpiDma},
 };
-const DMA_BYTES: usize = 8192;
-const _: () = assert!(MAX_TILE_BYTES <= DMA_BYTES);
+const DMA_BYTES: usize = 4096;
 pub struct Panel {
     spi: Option<SpiDma<'static, Blocking>>,
     pixels: Option<DmaTxBuf>,
+    spare: Option<DmaTxBuf>,
     on: bool,
     brightness: u8,
 }
@@ -21,11 +20,13 @@ impl Panel {
     pub fn new(
         spi: SpiDma<'static, Blocking>,
         pixels: DmaTxBuf,
+        spare: DmaTxBuf,
         reset: &mut Output<'static>,
     ) -> Self {
         let mut p = Self {
             spi: Some(spi),
             pixels: Some(pixels),
+            spare: Some(spare),
             on: false,
             brightness: 0,
         };
@@ -109,50 +110,99 @@ impl Panel {
         } else {
             native_rect(0, 0, W, W, flipped).unwrap()
         };
-        let right = rect.x + rect.width;
+        // One persistent native window. RAMWRC payloads advance its address
+        // counter continuously across whole native rows, even across CS gaps.
+        let xa = (rect.x + 6) as u16;
+        let xb = (rect.x + rect.width + 5) as u16;
+        let ya = rect.y as u16;
+        let yb = (rect.y + rect.height - 1) as u16;
+        self.reg(
+            0x2a,
+            &[(xa >> 8) as u8, xa as u8, (xb >> 8) as u8, xb as u8],
+        );
+        self.reg(
+            0x2b,
+            &[(ya >> 8) as u8, ya as u8, (yb >> 8) as u8, yb as u8],
+        );
+        self.reg(0x2c, &[]);
+
+        let rows_per_strip = DMA_BYTES / (rect.width * 2);
+        // Native bounds ensure width <=466 and thus at least four rows fit.
         let bottom = rect.y + rect.height;
-        for y in (rect.y..bottom).step_by(TILE_HEIGHT) {
-            let h = TILE_HEIGHT.min(bottom - y);
-            for x in (rect.x..right).step_by(TILE_WIDTH) {
-                let w = TILE_WIDTH.min(right - x);
-                let xa = (x + 6) as u16;
-                let xb = (x + w + 5) as u16;
-                let ya = y as u16;
-                let yb = (y + h - 1) as u16;
-                self.reg(
-                    0x2a,
-                    &[(xa >> 8) as u8, xa as u8, (xb >> 8) as u8, xb as u8],
-                );
-                self.reg(
-                    0x2b,
-                    &[(ya >> 8) as u8, ya as u8, (yb >> 8) as u8, yb as u8],
-                );
-                self.reg(0x2c, &[]);
-                let mut buf = self.pixels.take().unwrap();
-                buf.set_length(DMA_BYTES);
-                let n = pack_tile(fb, x, y, w, h, flipped, buf.as_mut_slice());
-                poll();
-                buf.set_length(n);
-                let spi = self.spi.take().unwrap();
-                let transfer = spi
-                    .half_duplex_write_buffer(
-                        DataMode::Quad,
-                        Command::_8Bit(0x32, DataMode::SingleTwoDataLines),
-                        Address::_24Bit(0x003c00, DataMode::SingleTwoDataLines),
-                        0,
-                        n,
-                        buf,
-                    )
-                    .unwrap_or_else(|(e, _, _)| panic!("CO5300 DMA {e:?}"));
-                while !transfer.is_done() {
-                    poll();
-                }
-                let (spi, buf) = transfer.wait();
-                self.spi = Some(spi);
-                self.pixels = Some(buf);
+        let mut active = self.pixels.take().unwrap();
+        let mut spare = self.spare.take().unwrap();
+        let first_height = rows_per_strip.min(rect.height);
+        // Restore the full writable capacity explicitly before packing, even
+        // after this buffer last carried a short final strip or smaller rect.
+        active.set_length(DMA_BYTES);
+        let n = pack_strip(
+            fb,
+            rect.x,
+            rect.y,
+            rect.width,
+            first_height,
+            flipped,
+            active.as_mut_slice(),
+        );
+        active.set_length(n);
+        poll();
+        let spi = self.spi.take().unwrap();
+        let mut transfer = spi
+            .half_duplex_write_buffer(
+                DataMode::Quad,
+                Command::_8Bit(0x32, DataMode::SingleTwoDataLines),
+                Address::_24Bit(0x003c00, DataMode::SingleTwoDataLines),
+                0,
+                n,
+                active,
+            )
+            .unwrap_or_else(|(e, _, _)| panic!("CO5300 DMA {e:?}"));
+
+        let mut y = rect.y + first_height;
+        while y < bottom {
+            let height = rows_per_strip.min(bottom - y);
+            // The transfer exclusively owns SPI and the active SRAM buffer.
+            // Only the independent spare is writable during this DMA. `fb`
+            // stays immutably borrowed until the final payload is drained.
+            spare.set_length(DMA_BYTES);
+            let n = pack_strip(
+                fb,
+                rect.x,
+                y,
+                rect.width,
+                height,
+                flipped,
+                spare.as_mut_slice(),
+            );
+            spare.set_length(n);
+            poll();
+            while !transfer.is_done() {
                 poll();
             }
+            let (spi, reusable) = transfer.wait();
+            // No CASET/RASET/RAMWR here: preserve the window and continue its
+            // GRAM address counter with the next complete row strip.
+            transfer = spi
+                .half_duplex_write_buffer(
+                    DataMode::Quad,
+                    Command::_8Bit(0x32, DataMode::SingleTwoDataLines),
+                    Address::_24Bit(0x003c00, DataMode::SingleTwoDataLines),
+                    0,
+                    n,
+                    spare,
+                )
+                .unwrap_or_else(|(e, _, _)| panic!("CO5300 DMA {e:?}"));
+            spare = reusable;
+            y += height;
         }
+        while !transfer.is_done() {
+            poll();
+        }
+        let (spi, active) = transfer.wait();
+        self.spi = Some(spi);
+        self.pixels = Some(active);
+        self.spare = Some(spare);
+        poll();
         if !self.on {
             self.reg(0x29, &[]);
             self.on = true;

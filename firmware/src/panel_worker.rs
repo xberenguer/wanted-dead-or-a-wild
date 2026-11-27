@@ -15,6 +15,7 @@ pub enum Update {
     Full,
     Game { bonus_header: bool },
     Reels,
+    ReelsVs,
 }
 #[derive(Clone, Copy)]
 struct Job {
@@ -54,6 +55,9 @@ static LAST_PUSH_US: AtomicU32 = AtomicU32::new(0);
 static MOTION_COUNT: AtomicU32 = AtomicU32::new(0);
 static MOTION_AVG_US: AtomicU32 = AtomicU32::new(0);
 static MOTION_WORST_US: AtomicU32 = AtomicU32::new(0);
+static VS_COUNT: AtomicU32 = AtomicU32::new(0);
+static VS_AVG_US: AtomicU32 = AtomicU32::new(0);
+static VS_WORST_US: AtomicU32 = AtomicU32::new(0);
 #[derive(Default)]
 struct CompletionCadence {
     previous: Option<u64>,
@@ -237,11 +241,20 @@ pub fn cadence() -> (u32, u32, u32) {
         MOTION_WORST_US.load(Ordering::Relaxed),
     )
 }
+pub fn vs_cadence() -> (u32, u32, u32) {
+    let count = VS_COUNT.load(Ordering::Acquire);
+    (
+        count,
+        VS_AVG_US.load(Ordering::Relaxed),
+        VS_WORST_US.load(Ordering::Relaxed),
+    )
+}
 #[cfg(not(test))]
 pub fn run(mut panel: crate::panel::Panel) -> ! {
     use esp_hal::{delay::Delay, time::Instant};
     use wanted_round::render::{DEAD_COUNTER_RECT, REEL_HEIGHT, REEL_WIDTH, REEL_X, REEL_Y};
     let mut cadence = CompletionCadence::default();
+    let mut vs_cadence = CompletionCadence::default();
     loop {
         if let Some(frame) = take_job() {
             let start = Instant::now();
@@ -249,7 +262,7 @@ pub fn run(mut panel: crate::panel::Panel) -> ! {
             let pixels = frame.pixels();
             match frame.job.update {
                 Update::Full => panel.present(pixels, false, || {}),
-                Update::Reels => panel.present_logical_rect(
+                Update::Reels | Update::ReelsVs => panel.present_logical_rect(
                     pixels,
                     false,
                     REEL_X as usize,
@@ -285,13 +298,27 @@ pub fn run(mut panel: crate::panel::Panel) -> ! {
             }
             LAST_PUSH_US.store(start.elapsed().as_micros() as u32, Ordering::Relaxed);
             let completed_us = Instant::now().duration_since_epoch().as_micros();
-            if cadence.record(completed_us, matches!(frame.job.update, Update::Reels)) {
+            if cadence.record(
+                completed_us,
+                matches!(frame.job.update, Update::Reels | Update::ReelsVs),
+            ) {
                 MOTION_AVG_US.store(
                     (cadence.sum / cadence.count as u64).min(u32::MAX as u64) as u32,
                     Ordering::Relaxed,
                 );
                 MOTION_WORST_US.store(cadence.worst.min(u32::MAX as u64) as u32, Ordering::Relaxed);
                 MOTION_COUNT.store(cadence.count, Ordering::Release);
+            }
+            if vs_cadence.record(completed_us, matches!(frame.job.update, Update::ReelsVs)) {
+                VS_AVG_US.store(
+                    (vs_cadence.sum / vs_cadence.count as u64).min(u32::MAX as u64) as u32,
+                    Ordering::Relaxed,
+                );
+                VS_WORST_US.store(
+                    vs_cadence.worst.min(u32::MAX as u64) as u32,
+                    Ordering::Relaxed,
+                );
+                VS_COUNT.store(vs_cadence.count, Ordering::Release);
             }
             COMMITTED.fetch_add(1, Ordering::Release);
             drop(frame);

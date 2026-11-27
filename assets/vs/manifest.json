@@ -1,0 +1,27 @@
+{
+  "source": "Official client 1.75.1 vs_spine and genuine multiplier textures",
+  "geometry": "round-layout.json pitch61x55, full-grid overscan159x275",
+  "limits": "35FPS sampled/palette RGB565 body with binary alpha; numeric RGB565+A8 affine compositing. Source geometry, not GPU pixel identity.",
+  "files": {
+    "body.bin": {
+      "bytes": 13138568,
+      "sha256": "f7807fd8085debace9b2b00a8fdc3c5b535aceb0d740a6672432986269ac9474",
+      "offset": "0x1001000"
+    },
+    "metadata.bin": {
+      "bytes": 72932,
+      "sha256": "9b467a34bf3ee79791a1ac18380c6c0231fb13c90f283a923404938a89703b73",
+      "offset": "0x1c89000"
+    },
+    "glyphs.bin": {
+      "bytes": 196916,
+      "sha256": "d4d12805a1240eb6fd93fd304b203367cde6b6a870b6db2ec51963c3feac8584",
+      "offset": "0x1c9b000"
+    }
+  },
+  "header": {
+    "offset": "0x1000000",
+    "bytes": 4096,
+    "sha256": "b0503682946326139d781d3862263dc18d44763dbbd17d11b6c936515ee8d4ae"
+  }
+}

@@ -1,12 +1,12 @@
-# Local esp-hal1.2.2 correction
+# Imported esp-hal 1.2.2 changes
 
-Source copied into this project from the installed official esp-hal1.2.2 package. Original licenses and source retained. Cargo home and other projects remain untouched.
+This directory was copied from the installed official `esp-hal` 1.2.2 package. Its preserved `.cargo_vcs_info.json` identifies upstream commit `915465df59aee91b627fe538f0b442e56c7f4fc9`, path `esp-hal`. Attribution and the matching upstream license files are in [NOTICE.md](NOTICE.md).
 
-Two changes:
+The local code differs from that installed package in two files:
 
-1. `ld/esp32s3/esp32s3.x`: `.rwdata_dummy` now reserves `ABSOLUTE(_rwtext_end) - ORIGIN(vectors_seg)` bytes. This measures the entire actual aliased IRAM span including vectors, alignment and RAM code. On the installed Xtensa GCC8.4 linker, the original sum of `SIZEOF` expressions produced only0x2660 bytes despite vectors adding another0x400. The resulting IRAM load40378000..4037aa60 aliases DRAM3fc88000..3fc8aa60, while `.data` began3fc8a660. The bootloader consequently overwrote the first1024 bytes of Rust data/switch tables with RAM instructions. Actual-device effects included invalid I2S WS widths and exception recursion while formatting an enum.
-2. `src/i2s/master/mod.rs`: `TdmConfig::diagnostic_numbers` returns raw TX/RX format discriminants, data-bit getter results, channel counts and the metadata WS limit. Firmware logs only these primitive public hardware parameters before I2S initialization.
+1. `ld/esp32s3/esp32s3.x`: `.rwdata_dummy` reserves `ABSOLUTE(_rwtext_end) - ORIGIN(vectors_seg)` bytes. This accounts for the complete aliased IRAM span before DRAM `.data`, including alignment. The imported correction originated in an earlier board-support project that diagnosed overlapping IRAM/DRAM load ranges with the installed Xtensa linker. Addresses and memory-proof results from that earlier project are historical and are not current Wanted build evidence.
+2. `src/i2s/master/mod.rs`: `TdmConfig::diagnostic_numbers` exposes seven primitive format, bit-width, channel-count, and WS-limit diagnostics. The change is diagnostic; the source note and public getter remain preserved.
 
-The corrected ELF has `.rwdata_dummy`0x2a60 and `.data`3fc8aa60. `tools/build.py` independently reads actual ELF sections and refuses packaging if any IRAM physical alias intersects actual DRAM data, BSS, noinit or stack. It separately rejects main frames≥32KB and requires CPU0 stack≥256KB. No stack guard is disabled.
+The current Wanted build helper, `../../tools/build.py`, runs the configured offline firmware build, converts its ELF with esptool, and asserts that the resulting application is smaller than its `0x110000`-byte slot. It does not perform a separate ELF alias audit, stack-frame audit, or stack-size proof. The current `../.cargo/config.toml` requests a 131,072-byte main stack. The earlier project's `build/memory-proof.json` is not included here.
 
-See `build/memory-proof.json` for exact current ranges. Device validation is recorded separately by the installing agent.
+Current installation, functional checks, and measured performance belong to the Wanted release verification record. Successful compilation or the imported linker correction alone does not establish complete memory or device validation.

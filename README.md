@@ -4,13 +4,14 @@ Offline recreation of **Wanted Dead or a Wild**, for the ESP32-S3 Waveshare ESP3
 
 ## Play
 
-These controls describe the v0.2.3 source update, which is awaiting device validation. The recorded installed build is still v0.2.2.
+The recorded installed build is **v0.2.4**, with original VS presentation, source-based choreography/audio, and measured hardware checks. The full-fidelity goal remains incomplete.
 
 Volume defaults to 10%, startup volume is capped at 10%, and the codec output gain is reduced. USB commands `m` mute immediately, `v` selects 10%, and `-` / `+` adjust by two points.
 
 - Large left tap in the game: spin, stop reels early, skip an award, or continue a bonus screen. In the Menu, left selects the highlighted item.
 - Small right tap or hold in the game: open the Menu directly on Volume. In the Menu, right tap advances and right hold returns to the game.
 - Large left hold in the game: toggle continuous autoplay. Infinite mode clears stop limits and has no run-count limit; finite counts remain available in the menu. Turbo is available in the menu.
+- During a VS duel, left tap accelerates the current animation while preserving its progress; it does not skip the whole sequence. Each subsequent duel selects its own starting speed. Five-duel sequences initially run at normal speed even when Turbo is enabled.
 - Select the Volume row with left to open its editor; entering does not change the saved level. In the editor, left tap or hold lowers by 1% down to mute, right tap raises by 1%, and right hold returns to the Menu without changing the level. The editor shows a large percentage and the button directions. Your chosen low volume is saved.
 - Both buttons held two seconds: restart. Game state resumes from flash.
 - Bonus buys use simulated credits: Train 80×, Duel 200×, Dead Man's Hand 400×.
@@ -26,17 +27,23 @@ The v0.2.3 footer keeps the original HacksawUI typefaces and colors, with larger
 
 Reference art, fonts, and 38 mono audio clips are converted from the official public demo assets. All 415 original regular-symbol win frames are retained in a compressed palette/RLE atlas with the original 35 FPS timeline. Static icons use the original 350×350 trim canvas projected through the client's actual texture/world/cell dimensions, with a 64×64 runtime cache. Win effects retain a 96×96 canvas at the same scale, so their authored overflow is not squeezed into individual cells. The lower HUD uses the original HacksawUI regular/bold typefaces and icomoon menu glyph. The renderer and animation choreography are being reconstructed for this hardware. **This is not yet a complete animation-for-animation reproduction. The original proprietary outcome probabilities/reel weights are unavailable, so the simulator's RNG weights are explicitly provisional; its RTP is not the original game's RTP.** Touch control is not yet enabled; both physical buttons work.
 
+The installed v0.2.4 build integrates all ten original VS row/winner-side variants, full-grid body overscan, genuine multiplier textures and attachment transforms, source draw order/blending, sequential choreography, held final poses, cleanup fades, and VS audio events. It keeps landed symbols beneath transparent animation pixels and evaluates expanded wilds separately for payouts. Body animation uses 35 FPS samples with palette/RGB565 color and binary alpha; numeric layers use RGB565+A8 textures and quantized affine metadata. These conversions preserve source material and behavior, but do not reproduce the original GPU pixels exactly. The offline generator still uses provisional outcome weights and one action per VS column in local left-to-right order; the original server's action ordering is not known. Train, Duel, and Dead Man bonus cinematics beyond the integrated VS presentation remain incomplete.
+
 Reference: https://www.hacksawgaming.com/games/wanted-dead-or-a-wild and its official demo version 1.75.1. See `assets/manifest.json` for the converted asset inventory.
 
 ## Measured device state
 
-v0.2.3 is installed and hash-verified. All 122 host and standalone checks passed. The Volume editor preserved the user's 1% setting, with music enabled. An autoplay run recorded 654 steady panel intervals: 26.772 ms average (37.35 FPS), 30.952 ms worst, and zero audio underruns. Full/scene-change transfers are excluded. See `release/verification.json` and `release/device-timing.log`.
+v0.2.4 is installed and full app readback matched its SHA-256. All 167 host/standalone checks passed. Normal/Turbo/five-VS panel-completion averages were 31.74 / 31.58 / 31.38 FPS; the Turbo sample contains only 25 intervals. The broader motion run averaged 35.54 FPS over 1,981 intervals with zero audio underruns, zero VS decoder errors, music enabled and the user's 1% volume preserved. The worst recorded interval was 100.382 ms: heavy numeric poses and cache/phase boundaries still need work. Full/scene transfers and USB snapshots are excluded. See [release/verification.json](release/verification.json) and [release/device-checks-v0.2.4.json](release/device-checks-v0.2.4.json).
+
+Controlled USB hard resets exercised saved sequence entry, a later settings checkpoint, and award recovery without a second stake or duplicate payout. This is not brownout/power-loss endurance coverage. Optical tearing and physical/reference audio acceptance remain open.
 
 The startup display probe recorded 32 TE cycles: 16.876 ms average period (about 59.26 Hz), 0.627 ms average blank pulse, and 15 µs maximum polling gap. It ran on a black frame with the amplifier muted, then disabled TE again. This measurement does not establish tear-free playback. The previous Train-intro→10-free-spins→summary→base autoplay test remains in `release/verification-v0.2.2.json`.
 
 The HUD has 16px bold values, 9px labels, adaptive amount fields, and a centered FREE SPINS badge. Original Dead counter glyphs and source-derived labels/positions replace the temporary banner that overlapped the logo. These readability and control adaptations were explicitly requested.
 
-Normal/turbo reels now use the authored original start, cruise and elastic-stop curves. `assets/reel-motion-offline-policy.json` explicitly identifies the local result-readiness and whole-symbol stop schedule; original network-dependent total-spin timing is not claimed. Full original VS and bonus cinematic playback remain in progress.
+Normal/turbo reels now use the authored original start, cruise and elastic-stop curves. `assets/reel-motion-offline-policy.json` explicitly identifies the local result-readiness and whole-symbol stop schedule; original network-dependent total-spin timing is not claimed.
+
+Independent checks cover all 1,300 VS body blocks, 1,640 timeline samples, 26 numeral textures and 80 source-derived numeric composites, plus 1,390 frozen full-composite checks and 360 complete underlay/occlusion comparisons. These checks establish the declared target conversions; they do not establish original GPU pixel identity or complete presentation parity.
 
 ## Build and validation
 
@@ -44,11 +51,13 @@ Normal/turbo reels now use the authored original start, cruise and elastic-stop 
 
 `python3 tools/build.py` builds the bare-metal Xtensa firmware using the installed `roulette-esp` Rust toolchain and converts its ELF with esptool. The firmware configuration currently points to the user's local offline SDK vendor cache. On another machine install the ESP Rust toolchain, change `rust-toolchain.toml` to its toolchain name, set the linker path, and remove the source replacement in `.cargo/config.toml` to use crates.io. The ESP32-S3 HAL patch is included. `ESP_PYTHON` and `ESPTOOL_PY` override the local build helpers.
 
-The asset builder expects the original source assets downloaded into the recorded browser bundle plus `work/reference`; the generated `wanted-assets.bin` is included, so rebuilding firmware does not require downloading or repacking assets.
+The asset builder expects the original source assets downloaded into the recorded browser bundle plus `work/reference`; the generated `wanted-assets.bin` and `assets/vs` packs are included, so rebuilding firmware does not require downloading or repacking assets.
+
+The installed v0.2.4 panel path keeps one native address window and streams whole-row RAMWRC strips through two 4 KB SRAM DMA buffers. Host checks verify packing, bounds, and ownership; measured device cadence is above. Exact background-copy, native-sprite, circle-mask and completed-overlay optimizations retain frozen pixel comparisons. Optical tearing is still unverified.
 
 ## Flash layout and recovery
 
-The added app lives at `0xef0000`, assets at `0x800000`, and save records at `0xd60000`. The old Phoenix app slot is replaced by the asset/save partitions with the user’s authorization; the other existing entries retain their offsets. The ROM flash driver has a 24-bit address limit, so all active application data remains below 16 MB. Initial installation adds those entries and boots the new OTA slot. Update only the app for code-only changes; update the asset image whenever generated asset offsets change. Never erase the entire chip for an update.
+The added app lives at `0xef0000`, base assets at `0x800000`, and save records at `0xd60000`. The old Phoenix app slot is replaced by the asset/save partitions with the user’s authorization; the other existing entries retain their offsets. The ordinary ROM flash path has a 24-bit address limit. The v0.2.4 source adds a separate four-byte cached reader with SRAM staging for VS data above 16 MB: its header is at `0x1000000`, body at `0x1001000`, metadata at `0x1c89000`, and numeral textures at `0x1c9b000`. See [assets/vs/manifest.json](assets/vs/manifest.json). The installed layout has matching partition, VS data, and application images; all changed regions were independently read back and verified. Subsequent code-only updates can replace just the app when their asset layout is unchanged. Never erase the entire chip for an update.
 
 The full 32 MB pre-install backup is retained in the project's `work/device-before-wanted.bin`; SHA256 `480ce9c08481c7edfafbbe3b081c11f4a13d338950abe33f2e95bcdf1b5f75e7`. `release/boot-casino.bin` selects the existing factory casino launcher when written at `0x10d000`. `release/boot-wanted.bin` selects Wanted using the new two-OTA partition table. These selection files are specific to this verified device layout.
 

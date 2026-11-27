@@ -1,0 +1,54 @@
+{
+  "schema": "WANTED_VS_COMPOSITOR_CRC_V1",
+  "role": "Regression baseline from production compositor before final-layer cache optimization; independent original body/numeric oracles remain separate in vs_assets.rs.",
+  "baseline_version": "0.2.4 source before optimization",
+  "byte_order": "u32 little-endian CRC32/ISO-HDLC over full466x466 RGB565 pixels encoded little-endian",
+  "total_cases": 1390,
+  "fixture_bytes": 5560,
+  "fixture_sha256": "9b36fc5d17de4f6d20f2419609be6c69e14e594e98b4109a3b7bd1ad6a630bd6",
+  "baseline_sources": {
+    "src/vs_renderer.rs": "7002af0a68dc3cc3d66d1d9bd76c8174d585f6d90f8fa33a72f7305d95b9b4d5",
+    "src/body_player.rs": "5353f9ac6ee4ecd31aa7540e7cc69deade574e819e10b2e53f13c12bfcf9b7e5",
+    "src/numeric_overlay.rs": "bf06b61a43660c332f994e514afe305594606bfbd668690cb65db8ff66df01b8",
+    "src/duel.rs": "6b49520a38510a5fe8beeb4b8f3a7e4bc705cf87307da24d78003cbfd333657b",
+    "src/layout.rs": "8ef4604069a667129075cc4745931dd8f1753265ffaa78c64aa7213f5b8a2171",
+    "assets/round-layout.json": "381b2f317ac7cba0f0c53c08f4766233a2e2cab5858b10e62a28f5da9ea38d8f",
+    "assets/vs/body.bin": "f7807fd8085debace9b2b00a8fdc3c5b535aceb0d740a6672432986269ac9474",
+    "assets/vs/metadata.bin": "9b467a34bf3ee79791a1ac18380c6c0231fb13c90f283a923404938a89703b73",
+    "assets/vs/glyphs.bin": "d4d12805a1240eb6fd93fd304b203367cde6b6a870b6db2ec51963c3feac8584"
+  },
+  "case_order": [
+    {
+      "group": "final",
+      "start": 0,
+      "count": 1300,
+      "order": "row0..4,side top then bottom,column0..4,pair0..12,underlay0then1; winner VALUES[pair],opponent VALUES[(pair*5+3)%13]"
+    },
+    {
+      "group": "completed-prefix-and-active",
+      "start": 1300,
+      "count": 70,
+      "order": "completed0..4,time0/150000/900000/2750000/2800000/4233300/4600000us,underlay0then1"
+    },
+    {
+      "group": "all-five-held",
+      "start": 1370,
+      "count": 2,
+      "order": "underlay0then1"
+    },
+    {
+      "group": "cache-hit-changing-underlay-and-values",
+      "start": 1372,
+      "count": 6,
+      "order": "patterns2..7,same row2/top final body andwinner VALUES[frame*3%13]"
+    },
+    {
+      "group": "outgoing-five-layer-fade",
+      "start": 1378,
+      "count": 12,
+      "order": "elapsed0/1/33/100/199/200ms,underlay0then1; alpha255/253/212/127/1/0"
+    }
+  ],
+  "update": "Explicit UPDATE_VS_COMPOSITOR_GOLDENS=1 only; CI never updates. Review baseline source changes before deliberate regeneration. Constructor helper alone may adapt to new arena API.",
+  "generator_test_sha256": "b1a0c44ab08836037a36fbfce7522297608438674feacf3df9511706d0767704"
+}

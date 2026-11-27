@@ -6,6 +6,53 @@ use crate::{
 use core::fmt::Write;
 pub const W: usize = 466;
 pub const PIXELS: usize = W * W;
+// Same integer center/radius and inclusive edge as the original pixel test.
+// Compute the two clear spans once at compile time instead of squaring every
+// coordinate on every full scene redraw. u16 keeps the table under2KiB.
+const ROUND_SPANS: [[u16; 2]; W] = round_spans();
+const fn round_spans() -> [[u16; 2]; W] {
+    let mut spans = [[0; 2]; W];
+    let mut y = 0;
+    while y < W {
+        let dy = y as i32 - 233;
+        let mut inside = 0;
+        let mut outside = 234;
+        while inside + 1 < outside {
+            let dx = (inside + outside) / 2;
+            if dx * dx + dy * dy <= 233 * 233 {
+                inside = dx;
+            } else {
+                outside = dx;
+            }
+        }
+        let right = 234 + inside as usize;
+        spans[y] = [
+            (233 - inside) as u16,
+            if right < W { right } else { W } as u16,
+        ];
+        y += 1;
+    }
+    spans
+}
+
+pub(crate) fn copy_rgb565_le(target: &mut [u16], bytes: &[u8]) {
+    #[cfg(target_endian = "little")]
+    {
+        // SAFETY: every u16 bit pattern is valid. align_to returns an aligned,
+        // in-bounds immutable view; its lifetime remains tied to bytes. Only
+        // use the view when it covers the complete even-sized source span.
+        let (prefix, words, suffix) = unsafe { bytes.align_to::<u16>() };
+        if prefix.is_empty() && suffix.is_empty() {
+            target.copy_from_slice(words);
+            return;
+        }
+    }
+    // The byte path supports unaligned data and big-endian host tools without
+    // unaligned u16 loads or interpreting little-endian bytes as native words.
+    for (dst, src) in target.iter_mut().zip(bytes.chunks_exact(2)) {
+        *dst = u16::from_le_bytes([src[0], src[1]]);
+    }
+}
 pub const HUD_RECT: (i32, i32, i32, i32) = (108, 399, 251, 31);
 pub const FREE_SPINS_RECT: (i32, i32, i32, i32) = (185, 433, 96, 21);
 pub const DEAD_COUNTER_RECT: (i32, i32, i32, i32) = (88, 70, 310, 33);
@@ -163,9 +210,7 @@ impl Canvas<'_> {
         // checks. Copy contiguous RGB565 spans instead of dividing per pixel.
         if id < 4 && x == 0 && y == 0 && w == W && h == W {
             let bytes = &self.data[im.offset..im.offset + PIXELS * 2];
-            for (dst, src) in self.pixels.iter_mut().zip(bytes.chunks_exact(2)) {
-                *dst = u16::from_le_bytes([src[0], src[1]]);
-            }
+            copy_rgb565_le(self.pixels, bytes);
             return;
         }
         self.image_clipped(id, x, y, w, h, 0, 0, W as i32, W as i32);
@@ -208,11 +253,43 @@ impl Canvas<'_> {
             return;
         }
         if w == im.w && h == im.h {
+            #[cfg(target_endian = "little")]
+            {
+                // SAFETY: u16 accepts every bit pattern. align_to supplies an
+                // aligned immutable view bounded by bytes and with its lifetime.
+                // Check the COMPLETE image once, before any clipped row loop.
+                let (prefix, words, suffix) = unsafe { bytes.align_to::<u16>() };
+                if prefix.is_empty() && suffix.is_empty() {
+                    for dy in top..bottom {
+                        let begin = (dy - y) as usize * im.w + (left - x) as usize;
+                        let end = begin + (right - left) as usize;
+                        let target = &mut self.pixels
+                            [dy as usize * W + left as usize..dy as usize * W + right as usize];
+                        let source = &words[begin..end];
+                        if id < 4 {
+                            target.copy_from_slice(source);
+                        } else {
+                            for (dst, &color) in target.iter_mut().zip(source) {
+                                if color != 0xf81f {
+                                    *dst = color;
+                                }
+                            }
+                        }
+                    }
+                    return;
+                }
+            }
             for dy in top..bottom {
                 let begin = ((dy - y) as usize * im.w + (left - x) as usize) * 2;
                 let end = begin + (right - left) as usize * 2;
                 let target = &mut self.pixels
                     [dy as usize * W + left as usize..dy as usize * W + right as usize];
+                if id < 4 {
+                    // The four native backgrounds are opaque, including when
+                    // restoring only the reel viewport or a stationary cap.
+                    copy_rgb565_le(target, &bytes[begin..end]);
+                    continue;
+                }
                 for (dst, src) in target.iter_mut().zip(bytes[begin..end].chunks_exact(2)) {
                     let c = u16::from_le_bytes([src[0], src[1]]);
                     if c != 0xf81f {
@@ -494,6 +571,13 @@ impl Canvas<'_> {
             self.hud_value(remaining.str(), 246, 433, 30, 20);
         }
     }
+    /// Preserve the exact round-panel silhouette, clearing only outside pixels.
+    pub fn mask_round_panel(&mut self) {
+        for (row, &[left, right]) in self.pixels.chunks_exact_mut(W).zip(&ROUND_SPANS) {
+            row[..left as usize].fill(0);
+            row[right as usize..].fill(0);
+        }
+    }
     pub fn draw(&mut self, app: &App, now: u32) {
         let g = &app.game;
         let bg = match g.mode {
@@ -503,13 +587,7 @@ impl Canvas<'_> {
             _ => 0,
         };
         self.image(bg, 0, 0, W, W);
-        for y in 0..W {
-            for x in 0..W {
-                if (x as i32 - 233).pow(2) + (y as i32 - 233).pow(2) > 233 * 233 {
-                    self.pixels[y * W + x] = 0
-                }
-            }
-        }
+        self.mask_round_panel();
         if app.screen != Screen::Game {
             self.draw_dead_counters(&app.game);
             self.overlay(app, now);
@@ -666,6 +744,18 @@ impl Canvas<'_> {
         }
     }
     pub fn draw_reels(&mut self, app: &App, now: u32) {
+        self.draw_reels_occluded(app, now, 0);
+    }
+    pub fn draw_reels_occluded(&mut self, app: &App, now: u32, occluded: u32) {
+        self.draw_reels_layers(app, now, occluded, None);
+    }
+    pub fn draw_reels_layers(
+        &mut self,
+        app: &App,
+        now: u32,
+        occluded: u32,
+        uncovered: Option<&crate::underlay::Rows<'_>>,
+    ) {
         let g = &app.game;
         let background = match g.mode {
             Mode::Base => 0,
@@ -673,17 +763,34 @@ impl Canvas<'_> {
             Mode::Duel => 2,
             _ => 3,
         };
-        self.image_clipped(
-            background,
-            0,
-            0,
-            W,
-            W,
-            REEL_X,
-            REEL_Y,
-            REEL_WIDTH,
-            REEL_HEIGHT,
-        );
+        if let Some(rows) = uncovered {
+            let im = assets::IMAGES[background];
+            if let Some(bytes) = self.data.get(im.offset..im.offset + PIXELS * 2) {
+                for y in 0..crate::underlay::ROWS {
+                    for (start, end) in rows.spans(y) {
+                        let begin =
+                            (REEL_Y as usize + y) * W + REEL_X as usize + usize::from(start);
+                        let count = usize::from(end - start);
+                        copy_rgb565_le(
+                            &mut self.pixels[begin..begin + count],
+                            &bytes[begin * 2..(begin + count) * 2],
+                        );
+                    }
+                }
+            }
+        } else {
+            self.image_clipped(
+                background,
+                0,
+                0,
+                W,
+                W,
+                REEL_X,
+                REEL_Y,
+                REEL_WIDTH,
+                REEL_HEIGHT,
+            );
+        }
         let travel = core::array::from_fn::<_, 5, _>(|column| {
             g.reel_travel(now.wrapping_sub(g.since), column)
         });
@@ -693,19 +800,20 @@ impl Canvas<'_> {
                 let y = REEL_Y + r as i32 * REEL_PITCH_Y;
                 let mask = 1 << (r * 5 + c);
                 let sticky = g.mode == Mode::Train && g.sticky & mask != 0;
-                if g.phase == Phase::Duel && g.vs_reels & (1 << c) != 0 {
-                    continue;
-                }
                 let moving = g.phase == Phase::Spin && c >= g.stopped as usize && !sticky;
                 if moving {
                     // Draw after all five row backgrounds, without per-cell
                     // clipping seams through the moving reel.
                 } else {
                     let symbol = g.grid[r][c];
-                    let won = g.phase == Phase::Award && g.result.mask & mask != 0;
+                    let won = g.phase == Phase::Award
+                        && g.result.mask & mask != 0
+                        && g.duels.mask() & (1 << c) == 0;
                     // Draw win effects after every cell background. Their
                     // authored canvas extends past the individual cell.
-                    if !won || crate::animation::frame_count(symbol).is_none() {
+                    if occluded & mask == 0
+                        && (!won || crate::animation::frame_count(symbol).is_none())
+                    {
                         self.image_clipped(
                             5 + symbol as usize,
                             x + STATIC_DX,
@@ -722,7 +830,11 @@ impl Canvas<'_> {
                 if sticky {
                     self.border(x + 1, y + 1, REEL_PITCH_X - 2, REEL_PITCH_Y - 2, GOLD)
                 }
-                if g.phase == Phase::Award && g.result.mask & mask != 0 && now / 250 % 2 == 0 {
+                if g.phase == Phase::Award
+                    && g.result.mask & mask != 0
+                    && g.duels.mask() & (1 << c) == 0
+                    && now / 250 % 2 == 0
+                {
                     self.border(x + 1, y + 1, REEL_PITCH_X - 2, REEL_PITCH_Y - 2, GOLD)
                 }
             }
@@ -731,7 +843,7 @@ impl Canvas<'_> {
         if g.phase == Phase::Award {
             for r in 0..5 {
                 for c in 0..5 {
-                    if g.result.mask & (1 << (r * 5 + c)) != 0 {
+                    if g.result.mask & (1 << (r * 5 + c)) != 0 && g.duels.mask() & (1 << c) == 0 {
                         crate::animation::draw_frame_clipped(
                             self.pixels,
                             g.grid[r][c],
@@ -741,56 +853,6 @@ impl Canvas<'_> {
                             (REEL_X, REEL_Y, REEL_WIDTH, REEL_HEIGHT),
                         );
                     }
-                }
-            }
-        }
-        if g.phase == Phase::Duel {
-            let age = now.wrapping_sub(g.since);
-            for c in 0..5 {
-                if g.vs_reels & (1 << c) == 0 {
-                    continue;
-                }
-                let x = REEL_X + c as i32 * REEL_PITCH_X;
-                self.rect(x, REEL_Y, REEL_PITCH_X, REEL_HEIGHT, rgb(33, 52, 42));
-                self.border(x, REEL_Y, REEL_PITCH_X, REEL_HEIGHT, GOLD);
-                self.image_clipped(
-                    16,
-                    x + 2,
-                    201,
-                    60,
-                    60,
-                    REEL_X,
-                    REEL_Y,
-                    REEL_WIDTH,
-                    REEL_HEIGHT,
-                );
-                let mut a = Text::new();
-                let _ = write!(a, "{}x", g.mults[c]);
-                let mut b = Text::new();
-                let _ = write!(b, "{}x", g.opponents[c]);
-                self.text_clipped(
-                    a.str(),
-                    x + 8,
-                    125,
-                    assets::SANCREEK,
-                    IVORY,
-                    (REEL_X, REEL_Y, REEL_WIDTH, REEL_HEIGHT),
-                );
-                if age < 1100 {
-                    self.text_clipped(
-                        b.str(),
-                        x + 8,
-                        310,
-                        assets::SANCREEK,
-                        IVORY,
-                        (REEL_X, REEL_Y, REEL_WIDTH, REEL_HEIGHT),
-                    )
-                } else {
-                    self.line(x + 8, 310, x + 56, 342, GOLD);
-                    self.line(x + 56, 310, x + 8, 342, GOLD)
-                }
-                if (1100..1220).contains(&age) {
-                    self.rect(x + 2, REEL_Y + 1, REEL_PITCH_X - 4, REEL_HEIGHT - 2, IVORY)
                 }
             }
         }

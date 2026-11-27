@@ -21,6 +21,29 @@ fn main() {
                 app.game.vs_reels = 10;
                 app.game.mults = [0, 5, 0, 25, 0];
                 app.game.opponents = [0, 50, 0, 3, 0];
+                app.game.grid[1][1] = wanted_round::game::VS;
+                app.game.grid[3][3] = wanted_round::game::VS;
+                app.game.duels = wanted_round::duel::Sequence::new(
+                    &[
+                        wanted_round::duel::Duel {
+                            column: 1,
+                            row: 1,
+                            bottom_wins: true,
+                            winner: 5,
+                            loser: 50,
+                        },
+                        wanted_round::duel::Duel {
+                            column: 3,
+                            row: 3,
+                            bottom_wins: false,
+                            winner: 25,
+                            loser: 3,
+                        },
+                    ],
+                    false,
+                    0,
+                );
+                app.game.duels.tick(now, false);
             }
             "train" => {
                 app.game.mode = Mode::Train;
@@ -60,6 +83,38 @@ fn main() {
         data: &data,
     }
     .draw(&app, now);
+    if app.screen == Screen::Game && app.game.duels.count != 0 {
+        use wanted_round::{
+            body_player::{self, Player, SliceReader},
+            numeric_overlay::NumericPlayer,
+            vs_renderer::{self, Renderer},
+        };
+        let body = fs::read("assets/vs/body.bin").unwrap();
+        let metadata = fs::read("assets/vs/metadata.bin").unwrap();
+        let glyphs = fs::read("assets/vs/glyphs.bin").unwrap();
+        let mut dictionary = vec![0u8; body_player::DICTIONARY_BYTES];
+        let body = Player::open(SliceReader(&body), &mut dictionary).unwrap();
+        let numeric =
+            NumericPlayer::open(SliceReader(&metadata), SliceReader(&glyphs), body.clips())
+                .unwrap();
+        let mut compressed = vec![0; body_player::MAX_COMPRESSED_BYTES];
+        let mut decoded = vec![0; body_player::MAX_RLE_BYTES];
+        let mut cache = vec![0; vs_renderer::GLYPH_CACHE_BYTES];
+        let mut finals = vec![0; vs_renderer::FINAL_CACHE_BYTES];
+        let mut composite: Box<[u16; PIXELS]> =
+            vec![0; PIXELS].into_boxed_slice().try_into().unwrap();
+        let mut vs = Renderer::new(
+            body,
+            numeric,
+            &mut compressed,
+            &mut decoded,
+            &mut cache,
+            &mut finals,
+            &mut composite,
+        )
+        .unwrap();
+        assert!(vs.draw(&app.game, now, &mut pixels));
+    }
     let mut out =
         fs::File::create(args.get(2).map(String::as_str).unwrap_or("preview.ppm")).unwrap();
     write!(out, "P6\n466 466\n255\n").unwrap();

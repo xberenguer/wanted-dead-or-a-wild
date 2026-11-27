@@ -24,7 +24,6 @@ fn reference_cue_gains_scale_source_amplitude_before_global_volume() {
         (Cue::Spin, 100),
         (Cue::Stop, 115),
         (Cue::Vs, 200),
-        (Cue::Gun, 300),
         (Cue::Button, 350),
         (Cue::Collect, 200),
         (Cue::Mult, 200),
@@ -117,7 +116,7 @@ fn win_count_loop_stops_when_award_is_skipped_or_completed() {
     assert_eq!(m.active_voices(Tag::WinCount), 0);
 }
 #[test]
-fn delayed_flute_is_cancelled_when_duel_ends() {
+fn delayed_flute_requires_explicit_cancel_not_a_phase_change() {
     let data = [0x80; 2];
     let mut m = mixer(&data);
     m.set_extras(ExtraClips {
@@ -128,9 +127,11 @@ fn delayed_flute_is_cancelled_when_duel_ends() {
         ..ExtraClips::NONE
     });
     m.phase(Phase::Duel);
-    m.cue(Cue::Vs);
+    m.cue(Cue::DuelTrigger);
     assert_eq!(m.active_voices(Tag::DuelFlute), 1);
     m.phase(Phase::Award);
+    assert_eq!(m.active_voices(Tag::DuelFlute), 1);
+    m.cue(Cue::DuelCancel);
     for _ in 0..RATE {
         m.next_sample();
     }

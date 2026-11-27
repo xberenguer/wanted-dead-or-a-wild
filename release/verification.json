@@ -1,55 +1,130 @@
 {
-  "version": "0.2.3",
+  "version": "0.2.4",
   "installed": true,
   "port": "/dev/cu.usbmodem101",
-  "app_offset": "0xef0000",
-  "asset_offset": "0x800000",
-  "save_offset": "0xd60000",
-  "app_bytes": 914560,
-  "app_sha256": "7b561e7f426e2827203ce651acc181f47ff834757dc46b56cf4944d123170da9",
-  "asset_bytes": 5350420,
-  "asset_sha256": "a3dd60838765722213cba5f6717df751e51b3ecb2ceaee9de2d8b89e8d3c4cf7",
-  "flash_verification": "Both images passed esptool device-side hash checks.",
-  "host_tests": 96,
-  "standalone_tests": 26,
-  "total_tests": 122,
   "device": {
     "volume_preserved": 1,
+    "sound_enabled": true,
     "music_enabled": true,
-    "left_quieter_right_louder_hold_right_back": true,
-    "volume_entry_unchanged": true,
-    "infinite_autoplay_and_manual_stop": true,
     "audio_underruns": 0,
-    "steady_reel_panel_intervals": 654,
-    "panel_interval_average_us": 26772,
-    "panel_interval_worst_us": 30952,
-    "average_fps": 37.352,
-    "worst_interval_fps": 32.308
+    "vs_decoder_errors": 0,
+    "volume_entry_unchanged": true,
+    "volume_right_louder_left_quieter_hold_right_back": true,
+    "normal_turbo_and_five_vs": true,
+    "tap_acceleration": true,
+    "infinite_autoplay_and_manual_stop": true,
+    "controlled_hard_reset_resume": true,
+    "metrics": {
+      "normal_single_vs": {
+        "panel_intervals": 143,
+        "average_interval_us": 31507.0,
+        "average_fps": 31.739,
+        "wall_seconds_after_first_observation": 4.557,
+        "observed_completed_indices": [
+          0
+        ]
+      },
+      "turbo_single_vs": {
+        "panel_intervals": 25,
+        "average_interval_us": 31668.28,
+        "average_fps": 31.577,
+        "wall_seconds_after_first_observation": 0.905,
+        "observed_completed_indices": [
+          0
+        ]
+      },
+      "five_vs_forces_normal_in_turbo": {
+        "panel_intervals": 724,
+        "average_interval_us": 31864.884,
+        "average_fps": 31.383,
+        "wall_seconds_after_first_observation": 23.249,
+        "observed_completed_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "whole_motion_run": {
+        "panel_intervals": 1981,
+        "average_interval_us": 28135,
+        "average_fps": 35.543,
+        "worst_interval_us": 100382
+      }
+    }
   },
-  "te_startup_measurement": {
-    "samples": 32,
-    "elapsed_us": 584295,
-    "rises": 35,
-    "falls": 34,
-    "warmup": 2,
-    "rejected": 0,
-    "max_poll_gap_us": 15,
-    "period_min_us": 16859,
-    "period_avg_us": 16876,
-    "period_max_us": 16894,
-    "high_min_us": 626,
-    "high_avg_us": 627,
-    "high_max_us": 629,
-    "low_min_us": 16233,
-    "low_avg_us": 16249,
-    "low_max_us": 16267,
-    "te_hz_milli": 59255
+  "app_offset": "0xef0000",
+  "app_partition_bytes": 1114112,
+  "app_bytes": 980320,
+  "app_sha256": "12984dbad78d19526146ef2b7cec5b21670e8be51e2614e2064f9c0b00edccd8",
+  "asset_offset": "0x800000",
+  "save_offset": "0xd60000",
+  "asset_bytes": 5350420,
+  "asset_sha256": "a3dd60838765722213cba5f6717df751e51b3ecb2ceaee9de2d8b89e8d3c4cf7",
+  "partitions": {
+    "offset": "0x8000",
+    "bytes": 3072,
+    "sha256": "01559cbfa7d900073bed5db41ed15543b878f2648f93eda3a347a10f53f85551"
+  },
+  "upper_flash_images": {
+    "body.bin": {
+      "bytes": 13138568,
+      "sha256": "f7807fd8085debace9b2b00a8fdc3c5b535aceb0d740a6672432986269ac9474",
+      "offset": "0x1001000"
+    },
+    "metadata.bin": {
+      "bytes": 72932,
+      "sha256": "9b467a34bf3ee79791a1ac18380c6c0231fb13c90f283a923404938a89703b73",
+      "offset": "0x1c89000"
+    },
+    "glyphs.bin": {
+      "bytes": 196916,
+      "sha256": "d4d12805a1240eb6fd93fd304b203367cde6b6a870b6db2ec51963c3feac8584",
+      "offset": "0x1c9b000"
+    },
+    "header.bin": {
+      "offset": "0x1000000",
+      "bytes": 4096,
+      "sha256": "b0503682946326139d781d3862263dc18d44763dbbd17d11b6c936515ee8d4ae"
+    }
+  },
+  "flash_verification": {
+    "initial_v024_install": "Partition, app, VS header/body/metadata/glyphs independently read back and SHA-verified in guarded full install; existing lower assets unchanged from verified v0.2.3.",
+    "final_app_update": "Previous app SHA preflight; final app full readback SHA matched after write; WANTED boot0.2.4/VS ready/ready observed.",
+    "full_chip_erased": false,
+    "save_partition_overwritten": false
+  },
+  "host_tests": 141,
+  "standalone_tests": 26,
+  "total_tests": 167,
+  "source_files": "source-files-v0.2.4.json",
+  "source_files_manifest_sha256": "6a8312a7ea2a7154204a34d804084122d2ba6a83adf4ef9ed8c1fea8047f4bfb",
+  "build": {
+    "command": "python3 tools/build.py",
+    "toolchain": "roulette-esp: rustc1.97.0-nightly 8ea53bcd7257011cbf96f6398551bdc650b04334 2026-07-08; LLVM21.1.3",
+    "profile": "release opt3 fatLTO codegen-units1 panicabort",
+    "target": "xtensa-esp32s3-none-elf",
+    "main_stack_minimum": 131072,
+    "worker_stack_bytes": 16384,
+    "portable_clean_machine_build": false
+  },
+  "independent_visual_checks": {
+    "vs_body_blocks": 1300,
+    "vs_timeline_samples": 1640,
+    "numeric_textures": 26,
+    "numeric_source_canvas_composites": 80,
+    "frozen_preoptimization_full_composites": 1390,
+    "full_canvas_occlusion_comparisons": 360,
+    "native_sprite_clipping_comparisons": 3264,
+    "all_rgb565_values": 65536
   },
   "limits": [
-    "FPS covers recorded steady reel updates; full/scene-change transfers are excluded.",
-    "TE was measured on a black startup frame with amplifier muted, then disabled; synchronization and refresh settings are unchanged.",
-    "Maximum GPIO polling gap15us; live-content timing remains unmeasured.",
-    "USB snapshots capture the framebuffer, not optical tearing or display calibration.",
-    "Original outcome probabilities remain unknown; VS and other cinematic fidelity work continues."
+    "Recorded frame rates measure panel-completion cadence; full/scene transfers and USB snapshots are excluded. Subsets are derived from cumulative counters with integer-rounded averages. Turbo sample is small.",
+    "Worst recorded animated interval is100.382ms; averages above30FPS do not establish a minimum30FPS for every frame. Heavy numeric poses and cache/phase-boundary hitches remain.",
+    "Controlled USB hard reset is restart-recovery evidence, not a brownout/power-loss endurance test. Animation-only checkpoints are deferred: restart replays the saved entry or a later settings checkpoint without another stake.",
+    "Framebuffer snapshots and zero decoder errors do not prove optical tearing is fixed or original GPU pixel identity. Physical visual/audio acceptance is pending.",
+    "VS samples/colors/alpha and numeric affine compositing are explicit target conversions. Proprietary weights, ordered reel strips and server action order are unknown; RNG weights and offline left-to-right order remain provisional/local.",
+    "Other bonus cinematics, original green winlines/sticky effects, lighting, win tiers and broader music/audio synchronization remain incomplete."
   ]
 }

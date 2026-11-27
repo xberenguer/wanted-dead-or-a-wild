@@ -2,6 +2,20 @@
 
 Completed versions record verified work. An explicitly marked in-progress entry may describe implemented source changes while identifying outstanding validation. Planned versions are in [ROADMAP.md](ROADMAP.md).
 
+## v0.2.4 — installed and device-tested
+
+- Integrated all ten original VS body variants, 1,300 unique body blocks with 1,640 timeline samples, and 26 genuine multiplier textures. Retained authored full-grid overscan, row/side selection, numeric transforms, color, blend modes, and draw order.
+- Added sequential duel choreography, source normal/Turbo/click-acceleration behavior, held final poses through award/idle, and cleanup fading during the next spin. Landed visual symbols remain beneath transparent overlays; expanded-wild evaluation remains separate.
+- Integrated source VS audio events, delays, cancellation, and cleanup. Preserved the user's saved 1% volume, reduced codec gain, sound and music settings.
+- Added compatible `VSDUEL01` resume state for source rows, cosmetic winner sides, action progress, speed, and presentation RNG. Animation-only progress does not write flash; restart replays the saved entry or a later settings checkpoint. Startup clocks are rebased after asset initialization, and failed journal writes remain pending for retry.
+- Installed and independently read back the upper-flash VS header/body/metadata/glyphs and matching partition table. Added checked four-byte cached reads with SRAM staging and bounded body/glyph caches.
+- Streamed each panel rectangle through one native address window and two 4 KB SRAM DMA buffers using RAMWRC. Optimized native sprite reads, RGB565 background copying, circle masking, and completed-VS compositing. Background/symbol work is omitted only where cached original artwork provably covers it.
+- Added 1,390 frozen pre-optimization full-composite comparisons, 360 complete underlay/occlusion comparisons, all-color/alignment sprite checks, and panel-stream ownership/packing coverage. Recorded vendored HAL/storage licenses and patch provenance.
+
+All **167 checks** passed (141 host and 26 standalone). The final 980,320-byte app was flashed and independently read back. Actual panel-completion averages were **31.74 FPS** for one normal VS, **31.58 FPS** for one Turbo VS (25 intervals), and **31.38 FPS** over 724 intervals in the five-VS sequence. The broader motion run averaged **35.54 FPS** over 1,981 intervals, with zero audio underruns or VS decoder errors. The worst interval was **100.382 ms**; heavy numeric poses and cache/phase boundaries still require work. Full/scene transfers and USB snapshots are excluded from these rates.
+
+Controlled hard-reset tests verify entry/settings checkpoints, no second stake, and no duplicate payout; they are not brownout/power-loss endurance tests. Optical tearing, physical audio acceptance, other bonus cinematics, lighting and original win presentation remain open. Body samples use 35 FPS palette/RGB565 and binary alpha; numeric textures use RGB565+A8 and quantized affine metadata. Original GPU pixel identity and proprietary outcome probabilities are not established. See [release/verification-v0.2.4.json](release/verification-v0.2.4.json).
+
 ## v0.2.3 — installed and device-tested
 
 - Enlarged footer amounts to 16px bold and labels to 9px regular while retaining the original HacksawUI faces, colors, dollar formatting, and menu glyph. Adaptive widths preserve native-size ordinary amounts and all selectable bets; larger values remain confined to their own field.

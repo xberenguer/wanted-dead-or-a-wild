@@ -1,0 +1,11 @@
+
+running 7 tests
+test tests::empty_or_outside_rectangles_do_not_produce_windows ... ok
+test tests::native_color_channels_survive_the_contiguous_source_transpose ... ok
+test tests::rgb565_is_converted_exactly_once ... ok
+test tests::partial_reel_tiles_preserve_the_native_color_sequence ... ok
+test tests::rotation_is_bijective_and_matches_seeder ... ok
+test tests::tiled_transfer_matches_every_reference_pixel_in_both_orientations ... ok
+test tests::partial_native_rectangles_touch_exactly_the_requested_logical_pixels ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s

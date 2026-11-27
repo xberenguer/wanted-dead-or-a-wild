@@ -234,10 +234,10 @@ fn landed_scatter_trigger_survives_vs_expansion() {
     g.tick(3000);
     assert_eq!(g.phase, Phase::Duel);
     assert_eq!(g.pending, Mode::Collect);
-    g.tick(5000);
+    g.tick(7634);
     assert_eq!(g.phase, Phase::Award);
-    assert_eq!(g.grid.iter().flatten().filter(|&&s| s == DEAD).count(), 2);
-    g.tick(8000);
+    assert_eq!(g.grid.iter().flatten().filter(|&&s| s == DEAD).count(), 3);
+    g.tick(11000);
     assert_eq!(g.mode, Mode::Collect);
     assert_eq!(g.phase, Phase::Intro);
 }
@@ -276,13 +276,17 @@ fn autoplay_single_win_limit_checks_whole_bonus_round() {
 }
 
 #[test]
-fn ignored_duel_tap_does_not_claim_insufficient_balance() {
+fn duel_acceleration_does_not_claim_insufficient_balance() {
     let mut a = App::new(41);
-    a.game.phase = Phase::Duel;
-    a.right(false, 100);
+    a.game.grid = blank();
+    a.game.grid[0] = [1, VS, 1, BLANK, BLANK];
+    a.game.phase = Phase::Spin;
+    a.game.tick(3000);
+    a.right(false, 3100);
     assert_eq!(a.message, "");
     assert_eq!(a.message_until, 0);
     assert_eq!(a.game.phase, Phase::Duel);
+    assert_eq!(a.game.duels.rate, 500);
 }
 
 #[test]
@@ -311,6 +315,23 @@ fn resumed_collection_and_unrevealed_spins_have_no_winning_lines() {
         a.game.grid = [[WILD; 5]; 5];
         a.game.mode = mode;
         a.game.phase = phase;
+        if phase == Phase::Duel {
+            a.game.grid[2][2] = VS;
+            a.game.vs_reels = 4;
+            a.game.mults[2] = 25;
+            a.game.opponents[2] = 3;
+            a.game.duels = wanted_round::duel::Sequence::new(
+                &[wanted_round::duel::Duel {
+                    column: 2,
+                    row: 2,
+                    bottom_wins: true,
+                    winner: 25,
+                    loser: 3,
+                }],
+                false,
+                0,
+            );
+        }
         let restored = save::decode(&save::encode(&a), 1000).unwrap();
         assert_eq!(restored.game.result.count, 0);
         assert_eq!(restored.game.result.mask, 0);

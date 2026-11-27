@@ -6,6 +6,14 @@ use crate::{
 pub const SIZE: usize = 512;
 const MOTION: usize = 368;
 const AUTOPLAY: usize = 408;
+const DUELS: usize = 420;
+/// Keep flash erase/program operations out of an ongoing VS sequence. Durable
+/// outcome/phase/settings changes still checkpoint normally. A reboot replays
+/// from the saved sequence entry or later settings checkpoint; encoding itself
+/// retains exact current progress for callers and transactional resume tests.
+pub fn same_checkpoint(a: &[u8; SIZE], b: &[u8; SIZE]) -> bool {
+    a[..DUELS + 17] == b[..DUELS + 17] && a[DUELS + 24..SIZE - 4] == b[DUELS + 24..SIZE - 4]
+}
 pub fn crc(data: &[u8]) -> u32 {
     let mut c = !0u32;
     for &b in data {
@@ -84,6 +92,17 @@ pub fn encode(a: &App) -> [u8; SIZE] {
     b[AUTOPLAY + 8] = a.auto_choice as u8;
     b[AUTOPLAY + 9] = a.loss_choice as u8;
     b[AUTOPLAY + 10] = a.win_choice as u8;
+    b[DUELS..DUELS + 8].copy_from_slice(b"VSDUEL01");
+    b[DUELS + 8..DUELS + 16].copy_from_slice(&g.visual_rng.to_le_bytes());
+    b[DUELS + 16] = g.duels.count;
+    b[DUELS + 17] = g.duels.completed;
+    b[DUELS + 18..DUELS + 20].copy_from_slice(&g.duels.rate.to_le_bytes());
+    b[DUELS + 20..DUELS + 24].copy_from_slice(&g.duels.source_us.to_le_bytes());
+    for (i, action) in g.duels.actions[..g.duels.count as usize].iter().enumerate() {
+        b[DUELS + 24 + i] = action.row * 5 + action.column | (u8::from(action.bottom_wins) << 5);
+    }
+    // Outgoing cleanup lasts at most200ms, overlaps an already saved new spin,
+    // and is deliberately omitted on reboot. Current/held VS poses are retained.
     let c = crc(&b[..SIZE - 4]);
     b[SIZE - 4..].copy_from_slice(&c.to_le_bytes());
     b
@@ -203,9 +222,76 @@ pub fn decode(b: &[u8; SIZE], now: u32) -> Option<App> {
     }
     g.since = now;
     g.stopped = if g.phase == Phase::Spin { 0 } else { 5 };
+    if &b[DUELS..DUELS + 8] == b"VSDUEL01" {
+        g.visual_rng = u64::from_le_bytes(b[DUELS + 8..DUELS + 16].try_into().ok()?);
+        let count = b[DUELS + 16];
+        let completed = b[DUELS + 17];
+        let rate = u16::from_le_bytes(b[DUELS + 18..DUELS + 20].try_into().ok()?);
+        let progress = u32::from_le_bytes(b[DUELS + 20..DUELS + 24].try_into().ok()?);
+        if count > 5
+            || completed > count
+            || ![1, 5, 500].contains(&rate)
+            || progress > crate::duel::DURATION_US
+            || g.visual_rng == 0
+        {
+            return None;
+        }
+        let mut seen = 0u8;
+        let mut actions = [crate::duel::Duel::EMPTY; 5];
+        for i in 0..count as usize {
+            let pos = b[DUELS + 24 + i];
+            let cell = pos & 31;
+            if cell >= 25 || pos & 0xc0 != 0 {
+                return None;
+            }
+            let column = cell % 5;
+            let row = cell / 5;
+            let mask = 1 << column;
+            if seen & mask != 0
+                || g.vs_reels & mask == 0
+                || g.grid[row as usize][column as usize] != crate::game::VS
+                || !crate::game::MULTIPLIERS.contains(&g.mults[column as usize])
+                || !crate::game::MULTIPLIERS.contains(&g.opponents[column as usize])
+            {
+                return None;
+            }
+            seen |= mask;
+            actions[i] = crate::duel::Duel {
+                column,
+                row,
+                bottom_wins: pos & 32 != 0,
+                winner: g.mults[column as usize],
+                loser: g.opponents[column as usize],
+            };
+        }
+        g.duels = crate::duel::Sequence {
+            actions,
+            count,
+            completed,
+            source_us: progress,
+            rate,
+            clock_ms: now,
+        };
+        if g.phase == Phase::Duel && (count == 0 || completed == count) {
+            return None;
+        }
+    } else if g.phase == Phase::Duel {
+        // Legacy active duels still contain landed symbols: replay their genuine
+        // row variants. Old awards have already lost those rows, so have no VS
+        // overlay instead of fabricating a middle-row clip or cosmetic winner.
+        g.resume_legacy_duels(now);
+    }
     if g.mode != Mode::Collect && g.phase != Phase::Spin && g.phase != Phase::Duel {
+        let mut evaluated = g.grid;
+        for column in 0..5 {
+            if g.vs_reels & (1 << column) != 0 {
+                for row in &mut evaluated {
+                    row[column] = crate::game::WILD;
+                }
+            }
+        }
         g.result = evaluate(
-            &g.grid,
+            &evaluated,
             &g.mults,
             g.bet(),
             if g.mode == Mode::Showdown {

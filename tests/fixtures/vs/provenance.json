@@ -1,0 +1,27 @@
+{
+  "reference": "Official Wanted client1.75.1 Spine assets, original runtime poses and original numeral texture conversions",
+  "body_rle_sha256": "8dc1d6d6ae4e37fcdbc0ebe2be3d4783084385f72fb9fc4452ee49a234baac47",
+  "glyph_expected_sha256": "107784008a5eaa4ef33c2301ce104a66d3970c954eba73edbffde91eaa900174",
+  "numeric_source": "Original Spine3.8 worldvertices/RGBA/draworder/blends, nativeCanvas2D affine/bilinear compositor, format-matched RGB565A8glyphs, exact indexedbodyunderlay. Destination retains8bits/channel through layers, then converts toRGB565.",
+  "numeric_limits": [
+    "Encoded glyphRGB565and Lanczosdownsampling already applied.",
+    "Rust framebuffer quantizes toRGB565 aftereachlayer; Canvasgolden quantizes once at end.",
+    "NativeCanvas antialiasing/premultipliedsampling differs from Rust straightRGBA bilinear sampling.",
+    "Metadata quantizes sourcepositions/basis/colors; nativegolden uses originalfloat poses/colors."
+  ],
+  "counts": {
+    "unique_body_blocks": 1300,
+    "timeline_samples": 1640,
+    "glyphs": 26,
+    "numeric_cases": 80,
+    "numeric_changed_pixels": 261528
+  },
+  "fixture_sha256": {
+    "numeric-delta.bin": "93c54d6bc1bc5a5d4edd1aad696d6b2c1fcd24ed1c1b2b46547ded6bac6f8183",
+    "body-timeline.u16le": "1100be0e98a65d353c1a6bca558f821b83f3c16c2102c3b38286d106aa3b217c",
+    "source.rs": "e27c88a472849460e8a109e63ecddba939bfec39f2f34e60cec4584f57325e06",
+    "body-crc.u32le": "c37b8675edb94a2d8cdbe00fb86dd3d2573c939d0998ad24da6b73cb18f630a9",
+    "body-lengths.u16le": "9ab9b42978fa3d4111f56c4db77c2a88325caa88eec1cba132f9f8652319a5ba"
+  },
+  "portable_ci": "Tests consume only checked-in fixtures and assets/vs packs. No work directory, Canvas package, Python, filesystem download or private unit test module is needed."
+}

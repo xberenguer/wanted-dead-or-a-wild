@@ -48,10 +48,10 @@ impl Store {
         }
         (out, saved)
     }
-    pub fn update(&mut self, flash: &mut FlashStorage<'_>, app: &App) {
+    pub fn update(&mut self, flash: &mut FlashStorage<'_>, app: &App) -> bool {
         let state = save::encode(app);
         if state == self.previous {
-            return;
+            return true;
         }
         let slot = (self.slot + 1) % 16;
         let mut rec = Record([0xff; 1024]);
@@ -69,8 +69,10 @@ impl Store {
             self.slot = slot;
             self.sequence += 1;
             self.writes += 1;
+            true
         } else {
             self.errors += 1;
+            false
         }
     }
 }

@@ -6,9 +6,11 @@ These first 25 versions are an initial planning window, not a cap. Development c
 
 ## Verified baseline
 
-The recorded installed baseline is v0.2.2, with both flash images hash-verified. Its extended autoplay run continued from Train intro through all ten free spins and the summary into base play, then stopped on command. Across 1,562 steady reel-display completion intervals it averaged 27.502 ms (36.36 FPS), with a 33.708 ms worst interval and zero audio underruns; the user's 3% volume was preserved. Full and scene-change transfers are excluded. These results do not establish a 30 FPS minimum for every animation or every future build. The earlier v0.2.1 base-only result remains historical comparison evidence. See [display validation](docs/DISPLAY_VALIDATION.md) and [release/verification.json](release/verification.json).
+The recorded installed build is **v0.2.4**, with 167 host/standalone checks passing and final app readback verified. Normal/Turbo/five-VS panel-completion averages were 31.74 / 31.58 / 31.38 FPS; the broader 1,981-interval motion run averaged 35.54 FPS, with a 100.382 ms worst interval and zero audio underruns or VS decoder errors. Music and the user's 1% volume were preserved. Controlled hard-reset entry/settings/award recovery checks passed without a second stake or duplicate payout. Full/scene transfers and USB snapshots are excluded, and averages do not establish a 30 FPS minimum or tear-free output. See [release/verification-v0.2.4.json](release/verification-v0.2.4.json).
 
-The current code contains the Rust simulator, dual-core framebuffer pipeline, physical-button controls, quiet volume handling, persistence, converted original static assets and regular-symbol win animation frames, and reference-derived normal/turbo motion curves. Full original VS/bonus presentation and exact original outcome probabilities are not verified. The original proprietary reel weights and probabilities remain unknown; simulator math must continue to be identified as provisional.
+Other bonus cinematics, authentic green winlines/sticky glow, lighting, win tiers, broader music/audio synchronization, remaining frame-time peaks and optical acceptance are unfinished. Proprietary ordered reel strips, outcome probabilities and server action order are unknown; provisional weights and local left-to-right VS action order remain explicit. Earlier v0.2.1–v0.2.3 measurements are historical evidence.
+
+VS work originally assigned to v0.2.6–v0.2.8 was consolidated into v0.2.4. Those rows record work done early, not three additional releases of the same feature. Later unimplemented work can move forward as device/reference checks establish the next scope; version numbers must not be padded to preserve the initial allocation.
 
 ## Planned versions
 
@@ -16,11 +18,11 @@ The current code contains the Rust simulator, dual-core framebuffer pipeline, ph
 | --- | --- | --- |
 | v0.2.2 | Maximum cabinet fit, reel proportions, icons, HUD, and reel seam fix. | Installed and tested; larger HUD values requested for the next update |
 | v0.2.3 | Larger 16px HUD values and 9px labels, separate FREE SPINS badge, direct left/right Volume editor, button-chord handling; investigate physical tearing and measure the display TE signal. | Installed and device-tested; 122 checks, 37.35 FPS recorded, 1% preserved, startup TE measured; user visual feedback remains open |
-| v0.2.4 | Compare normal reel motion against the original reference. | Planned |
-| v0.2.5 | Compare turbo and quick-stop behavior against the original reference. | Planned |
-| v0.2.6 | Play the original VS body animation. | Planned |
-| v0.2.7 | Match VS digit placement and motion. | Planned |
-| v0.2.8 | Match VS cue timing. | Planned |
+| v0.2.4 | Integrate original VS body/numerals/choreography/audio, resume state, upper-flash staging, exact copy/mask optimizations, and two-buffer RAMWRC streaming. | Installed/readback verified; 167 checks, normal/Turbo/five-VS and controlled restart checks passed; 100 ms peaks and optical/audio acceptance remain open |
+| v0.2.5 | Replace improvised win presentation with original green payline/sticky assets and source sequencing; correct reference-backed HUD/bet gaps and investigate heavy numeric frame-time peaks. | In preparation; original texture players, source timing/depth audit and independent raster fixtures staged; not yet integrated or flashed |
+| v0.2.6 (original allocation) | Play the original VS body animation. | Installed early in v0.2.4; no separate duplicate release reserved |
+| v0.2.7 (original allocation) | Match VS digit placement and motion. | Installed early in v0.2.4; device/reference acceptance remains part of its validation |
+| v0.2.8 (original allocation) | Match VS cue timing. | Routing/choreography installed early in v0.2.4; physical audio validation pending |
 | v0.2.9 | Match regular-win sequencing and overlays. | Planned |
 | **v0.2.10** | **First GitHub upload:** documentation, changelog, validation evidence, and explicit gaps. | Planned; no repository upload recorded |
 | v0.2.11 | Train intro presentation. | Planned |

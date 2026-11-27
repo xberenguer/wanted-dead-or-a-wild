@@ -2,6 +2,7 @@
 #![no_main]
 mod buttons;
 mod extra_audio;
+mod pack_strip;
 mod panel;
 mod panel_worker;
 mod power;
@@ -9,6 +10,8 @@ mod round_panel_layout;
 mod speaker;
 mod store;
 mod te_probe;
+mod vs_assets;
+use core::cell::RefCell;
 use esp_hal::{
     clock::CpuClock,
     delay::Delay,
@@ -132,7 +135,12 @@ fn main() -> ! {
     .with_dma(p.DMA_CH0)
     .with_buffers(dma_rx_buffer!(4).unwrap(), dma_tx_buffer!(64).unwrap());
     let mut reset = Output::new(p.GPIO1, Level::High, OutputConfig::default());
-    let mut panel = panel::Panel::new(spi, dma_tx_buffer!(8192).unwrap(), &mut reset);
+    let mut panel = panel::Panel::new(
+        spi,
+        dma_tx_buffer!(4096).unwrap(),
+        dma_tx_buffer!(4096).unwrap(),
+        &mut reset,
+    );
     panel.set_brightness(150);
     // One bounded startup diagnostic, before I2S and core1 exist. The hardware
     // amplifier stays low; no saved state, gain, refresh, or transfer sync changes.
@@ -229,6 +237,23 @@ fn main() -> ! {
     if let Some(saved) = saved {
         app = saved;
     }
+    let flash = RefCell::new(flash);
+    let vs_offset = (offset + PIXELS * 6 + 63) & !63;
+    assert!(vs_offset + vs_assets::MEMORY_BYTES <= len);
+    let vs_arena =
+        unsafe { core::slice::from_raw_parts_mut(ptr.add(vs_offset), vs_assets::MEMORY_BYTES) };
+    let mut vs = vs_assets::open(&flash, vs_arena).expect("VS assets/header/decoder");
+    // Loading/validating streamed assets is startup work, not authored playback.
+    // Resume the saved progress only once its renderer is available.
+    let resume_now = ms();
+    app.game.since = resume_now;
+    app.game.duels.clock_ms = resume_now;
+    esp_println::println!(
+        "WANTED VS ready body_bytes={} psram_arena={} spare_psram={} source_frames=164 clips=10",
+        vs_assets::BODY_BYTES,
+        vs_assets::MEMORY_BYTES,
+        len - vs_offset - vs_assets::MEMORY_BYTES
+    );
     app.volume = app.volume.min(10);
     let mut buttons = buttons::Buttons::new();
     let mut dirty = true;
@@ -244,6 +269,8 @@ fn main() -> ! {
     )>; 2] = [None, None];
     let mut message_visible = [false; 2];
     let mut last_saved = [0u8; wanted_round::save::SIZE];
+    let mut save_pending = false;
+    let mut save_retry_at = 0u32;
     // The blocking SPI2/DMA0 driver is moved exclusively to core1. Main keeps
     // I2S/DMA1, rendering, controls and USB on core0. The guard remains alive
     // for the lifetime of this non-returning function.
@@ -312,8 +339,8 @@ fn main() -> ! {
                         frames_pool.wait_idle(|| sound.pump());
                         let mut low = [0u8; 16];
                         let mut high = [0u8; 16];
-                        let lo = flash.read_encrypted(0x290000, &mut low);
-                        let hi = flash.read_encrypted(0x1290000, &mut high);
+                        let lo = flash.borrow_mut().read_encrypted(0x290000, &mut low);
+                        let hi = flash.borrow_mut().read_encrypted(0x1290000, &mut high);
                         esp_println::println!(
                             "WANTED FLASH32 low_result={:?} low={:02x?} high_result={:?} high={:02x?}",
                             lo,
@@ -341,6 +368,27 @@ fn main() -> ! {
                         dirty = true;
                     }
                     b'?' => next_status = 0,
+                    b'J' | b'K' => {
+                        // USB-only deterministic QA result. Never used by the
+                        // outcome generator, physical controls or autoplay.
+                        app.stop_autoplay();
+                        if app.game.phase == wanted_round::game::Phase::Ready
+                            && app.screen == wanted_round::app::Screen::Game
+                            && app.game.spin(now)
+                        {
+                            app.game.grid = [[1, 2, 3, 4, 5]; 5];
+                            app.game.grid[0] = [1; 5];
+                            if c == b'K' {
+                                for column in 0..5 {
+                                    app.game.grid[(column + 1) % 5][column] =
+                                        wanted_round::game::VS;
+                                }
+                            } else {
+                                app.game.grid[2][2] = wanted_round::game::VS;
+                            }
+                            dirty = true;
+                        }
+                    }
                     b'f' => {
                         frames_pool.snapshot(snapshot);
                         let _ = usb.write(b"WANTED_FRAME 466 466 RGB565LE\n");
@@ -351,17 +399,25 @@ fn main() -> ! {
             }
         }
         dirty |= app.tick(now);
-        if dirty {
+        if dirty || (save_pending && now.wrapping_sub(save_retry_at) >= 2000) {
             let saved = wanted_round::save::encode(&app);
-            if saved != last_saved {
+            if !wanted_round::save::same_checkpoint(&saved, &last_saved)
+                && (!save_pending || now.wrapping_sub(save_retry_at) >= 2000)
+            {
                 // Never park core1 in the middle of an SDK lock. Drain panel
                 // jobs first; documented auto-park keeps the idle core from
                 // fetching flash/PSRAM while ROM erases/programs the journal.
                 frames_pool.wait_idle(|| sound.pump());
                 sound.pump();
-                store.update(&mut flash, &app);
+                let stored = store.update(&mut flash.borrow_mut(), &app);
                 sound.pump();
-                last_saved = saved;
+                if stored {
+                    last_saved = saved;
+                    save_pending = false;
+                } else {
+                    save_pending = true;
+                    save_retry_at = now;
+                }
             }
         }
         sound.mode(app.game.mode);
@@ -406,6 +462,16 @@ fn main() -> ! {
                     && last_scene[index].is_some_and(|p| p.0 == scene.0 && p.1 == scene.1)
                     && !visible
                     && !message_visible[index];
+                let occluded = if partial {
+                    vs.occluded_symbols(&app.game, sprites)
+                } else {
+                    0
+                };
+                let uncovered = if partial {
+                    vs.background_rows(&app.game)
+                } else {
+                    None
+                };
                 {
                     let mut canvas = Canvas {
                         pixels: frame.pixels(),
@@ -413,17 +479,26 @@ fn main() -> ! {
                         sprites: Some(sprites),
                     };
                     if partial {
-                        canvas.draw_reels(&app, now)
+                        canvas.draw_reels_layers(&app, now, occluded, uncovered)
                     } else if same_game {
                         canvas.draw_game(&app, now)
                     } else {
                         canvas.draw(&app, now)
                     }
                 }
+                if app.screen == wanted_round::app::Screen::Game {
+                    let _ = vs.draw_profiled(&app.game, now, frame.pixels(), || {
+                        Instant::now().duration_since_epoch().as_micros()
+                    });
+                }
                 render_us = start.elapsed().as_micros();
                 sound.pump();
                 let update = if partial {
-                    panel_worker::Update::Reels
+                    if app.game.phase == wanted_round::game::Phase::Duel {
+                        panel_worker::Update::ReelsVs
+                    } else {
+                        panel_worker::Update::Reels
+                    }
                 } else if same_game {
                     panel_worker::Update::Game {
                         bonus_header: matches!(
@@ -452,6 +527,7 @@ fn main() -> ! {
         let push_us = panel_push_us as u64;
         let (panel_motion_count, panel_motion_avg_us, panel_motion_worst_us) =
             panel_worker::cadence();
+        let (vs_count, vs_avg_us, vs_worst_us) = panel_worker::vs_cadence();
         if let Some(at) = frame_at {
             let mut at = at;
             for _ in 0..1024 {
@@ -471,7 +547,7 @@ fn main() -> ! {
         }
         if now.wrapping_sub(next_status) > 3000 && frame_at.is_none() {
             esp_println::println!(
-                "WANTED ms={} frames={} mode={:?} phase={:?} credits={} bet={} win={} remaining={} wilds={} mult={} audio_samples={} underruns={} codec={} volume={} sound={} music={} screen={:?} selected={} auto={} render_us={} push_us={} motion_frames={} motion_avg_us={} motion_worst_us={} panel_frames={} panel_motion_count={} panel_motion_avg_us={} panel_motion_worst_us={} pipeline=dual-core Rust",
+                "WANTED ms={} frames={} mode={:?} phase={:?} credits={} bet={} win={} remaining={} wilds={} mult={} audio_samples={} underruns={} codec={} volume={} sound={} music={} screen={:?} selected={} auto={} render_us={} push_us={} motion_frames={} motion_avg_us={} motion_worst_us={} panel_frames={} panel_motion_count={} panel_motion_avg_us={} panel_motion_worst_us={} vs_count={} vs_completed={} vs_source_us={} vs_rate={} vs_frames={} vs_errors={} store_writes={} vs_panel_count={} vs_panel_avg_us={} vs_panel_worst_us={} turbo={} vs_body_us={} vs_numeric_us={} vs_select_us={} vs_numeric_pixels={} pipeline=dual-core Rust",
                 now,
                 frames,
                 app.game.mode,
@@ -503,7 +579,22 @@ fn main() -> ! {
                 panel_frames,
                 panel_motion_count,
                 panel_motion_avg_us,
-                panel_motion_worst_us
+                panel_motion_worst_us,
+                app.game.duels.count,
+                app.game.duels.completed,
+                app.game.duels.source_us,
+                app.game.duels.rate,
+                vs.frames,
+                vs.errors,
+                store.writes,
+                vs_count,
+                vs_avg_us,
+                vs_worst_us,
+                app.game.turbo,
+                vs.body_us,
+                vs.numeric_us,
+                vs.select_us,
+                vs.numeric_pixels
             );
             next_status = now;
         }

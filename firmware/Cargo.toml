@@ -1,6 +1,6 @@
 [package]
 name="wanted-waveshare"
-version="0.2.3"
+version="0.2.4"
 edition="2024"
 [dependencies]
 wanted-round={path=".."}
@@ -10,6 +10,7 @@ esp-println={version="=0.17.0",default-features=false,features=["esp32s3","jtag-
 esp-storage={version="=0.10.0",features=["esp32s3"]}
 [patch.crates-io]
 esp-hal={path="hal-patch"}
+esp-storage={path="storage-patch"}
 [profile.release]
 opt-level=3
 lto="fat"

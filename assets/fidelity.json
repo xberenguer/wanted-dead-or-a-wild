@@ -3,6 +3,12 @@
   "reference": "https://www.hacksawgaming.com/games/wanted-dead-or-a-wild",
   "client_source": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
   "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "implementation_status": {
+    "source_version": "0.2.4",
+    "source": "VS body/numeric/choreography/audio/resume, bounded upper-flash reader and exact rendering optimizations installed. 167 checks pass.",
+    "installed_verified_baseline": "0.2.4",
+    "v0.2.4_device_validation": "Final app readback SHA matched. Normal/Turbo/five-VS, tap acceleration, quiet controls, continuous autoplay and controlled entry/settings/award restart checks passed; optical/audio acceptance remains open."
+  },
   "verified_reference_material": {
     "cabinet": "Original reel_bg.png plus Train/Duel/Dead variants, including wood, logo and reel backdrop.",
     "symbols": "Original 350x350 atlas trim canvas. Source texture size/512 gives world units; cell dimensions .55x.5.",
@@ -12,22 +18,37 @@
     "audio": "18 base and 20 additional official mono clips; 22050 Hz G.711 mu-law conversion. Public client cue routes and delays inform the mixer.",
     "rules": "Public official game information and client presentation code; 15 paylines, payouts, feature lengths/prices, and the 12500x cap.",
     "autoplay_presentation": "Reference 150 ms round-ready delay, 500 ms post-bet-edit gate, and feature-dialog auto-continuation waits; folded offline phases documented in autoplay-policy.json.",
-    "dead_counters": "Genuine original66x118 digit canvases, fitted Sancreek48 labels, and source world positions;4 independent RGB565 fixture tests."
+    "dead_counters": "Genuine original 66x118 digit canvases and labels fitted from the original 48px Sancreek font, and source world positions; four independent RGB565 fixture tests.",
+    "vs_body_and_numeric": "All ten original row/winner-side variants, 1,300 unique body blocks, 1,640 timeline samples at 35 FPS, and 26 genuine regular/light numeral textures. Source attachment transforms, draw order, colors, blend modes and overscan retained in the v0.2.4 source.",
+    "vs_choreography": "Source sequential triggers, independent cosmetic side choice, five-action force-normal rule, progress-preserving click acceleration, held final overlays and cleanup fade integrated.",
+    "vs_audio": "Original VS event routes, delays, cancellation and cleanup integrated with the existing quiet mixer. Broader physical/reference acceptance remains pending."
   },
   "adaptations": [
-    "Artwork scaled and rasterized for466x466RGB565roundAMOLED; cannot be bit-identical to originalGPUrendering.",
-    "HUD/menu positions and density adapted to circular display withuserauthorization.",
-    "Quiet hardware DAC gain,10percent default/startupcap,1percentvolume steps requestedbyuser.",
+    "Artwork scaled and rasterized for a 466x466 RGB565 round AMOLED; cannot be bit-identical to original GPU rendering.",
+    "VS body is sampled at 35 FPS with a palette/RGB565 and binary alpha. Numeric textures use RGB565+A8, quantized affine metadata and framebuffer compositing. These are explicit conversions, not original GPU pixel identity.",
+    "HUD/menu positions and density adapted to the circular display with user authorization.",
+    "Quiet hardware DAC gain, 10 percent default/startup cap and 1 percent volume steps requested by the user.",
     "Continuous autoplay with no run-count limit was explicitly requested by the user. Active autoplay remains stopped after reboot.",
-    "Larger16px HUD values,9px labels, separate FREE SPINS badge, and direct left/right Volume editor were explicitly requested for physical readability and usability."
+    "Larger 16px HUD values, 9px labels, a separate FREE SPINS badge and direct left/right Volume editor were explicitly requested for physical readability and usability.",
+    "The offline generator uses at most one VS action per column in local left-to-right order. Original server action ordering is unavailable; outcome weights remain provisional."
   ],
+  "hardware_evidence": {
+    "installed_v0.2.3": "Hash-verified; music-enabled autoplay averaged 37.35 FPS across 654 steady reel-panel intervals with zero audio underruns and 1 percent volume preserved. Full/scene-change transfers were excluded.",
+    "te_v0.2.3": "Measured 32 startup TE cycles on a black frame with the amplifier muted: 16.876 ms average period and 0.627 ms average high pulse. TE was disabled before gameplay; no tear-free playback claim follows.",
+    "upper_flash_reader_probe": "512 high-flash cases and 128 PSRAM staging comparisons passed, with cache/MMU profiles restored; v0.2.3 was then restored and verified. This is an isolated reader probe, not complete v0.2.4 validation.",
+    "v0.2.4_panel_path": "Installed one-window RAMWRC/2x4KB DMA path. Normal/Turbo/five-VS average31.74/31.58/31.38FPS; broader motion35.54FPS over1981 intervals; worst100.382ms; zeroaudio/VSerrors, volume1%, musictrue. Full/scene transfers and USB snapshots excluded; averages are not a frame minimum.",
+    "v0.2.4_restart": "Controlled USB hard resets test entry/settings/award checkpoints, no extra stake and no duplicate payout; not brownout/power-loss endurance."
+  },
   "known_unmatched_or_unverified": [
-    "Original proprietary outcome probabilities/reelweights unavailable; current weights provisional and RTP not original.",
+    "Original proprietary outcome probabilities/reel weights are unavailable; current weights are provisional and RTP is not the original game's RTP.",
     "Exact network-dependent total spin duration unavailable; local scheduling is explicit in reel-motion-offline-policy.json.",
-    "Full VS playback and other bonus cinematics are not integrated; current temporary presentation does not establish1to1fidelity.",
-    "Original continuous Spine animation sampled todeviceframes; palette and binaryalpha conversions differ from GPU rendering.",
-    "Audio mixing limits andeverybonusphase timing still require broader device/reference validation.",
-    "Reported physical topedge tearing not yet isolated; software fixed-row cuts reproduced and corrected, TE not yet measured."
+    "VS programmatic device checks pass; optical/reference visual and physical audio acceptance remain pending.",
+    "Other bonus cinematics, train/rails, mascots, collection/bullet/glow effects, win tiers and scene lighting/transitions remain incomplete; this is not complete game-presentation parity.",
+    "Audio mixing limits, remaining music layers and every bonus phase still require broader device/reference validation.",
+    "Physical tearing remains unresolved. Software fixed-row cuts were reproduced and corrected; startup TE timing was measured and RAMWRC completion cadence is recorded, but live-content synchronization is not optically validated.",
+    "Original win presentation still differs: green distressed paylines, sticky-wild glow, non-loop/Turbo symbol behavior and source sequencing are staged for integration.",
+    "Heavy numeric poses and cache/phase boundaries can produce100ms intervals despite representative averages above30FPS.",
+    "Complete server-supplied bet ladder and ordered reel-strip arrays have not been obtained. Reference screenshots prove8.00 and25.00 stakes absent from the current ladder."
   ],
   "release_policy": "First GitHub upload v0.2.10, then every tenth patch. The 25-version roadmap is not a cap."
 }

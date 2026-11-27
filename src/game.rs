@@ -96,6 +96,10 @@ pub enum Cue {
     Mult,
     Showdown,
     Button,
+    DuelTrigger,
+    DuelCancel,
+    DuelCocking,
+    DuelSkull,
 }
 #[derive(Clone, Copy, Default, Debug)]
 pub struct LineWin {
@@ -202,6 +206,10 @@ pub struct Game {
     pub cue_overflows: u32,
     pub turbo: bool,
     pub duel_shot: bool,
+    pub duels: crate::duel::Sequence,
+    pub outgoing_duels: crate::duel::Fade,
+    /// Independent presentation RNG: side choices never change outcome draws.
+    pub visual_rng: u64,
 }
 impl Game {
     pub fn new(seed: u64) -> Self {
@@ -239,6 +247,9 @@ impl Game {
             cue_overflows: 0,
             turbo: false,
             duel_shot: false,
+            duels: crate::duel::Sequence::EMPTY,
+            outgoing_duels: crate::duel::Fade::EMPTY,
+            visual_rng: seed.rotate_left(29).wrapping_add(0x9e3779b97f4a7c15).max(1),
         };
         g.fill();
         g.previous_grid = g.grid;
@@ -356,6 +367,8 @@ impl Game {
         true
     }
     fn enter(&mut self, mode: Mode, now: u32) {
+        self.duels = crate::duel::Sequence::EMPTY;
+        self.outgoing_duels = crate::duel::Fade::EMPTY;
         self.mode = mode;
         self.pending = Mode::Base;
         self.bonus_win = 0;
@@ -380,6 +393,8 @@ impl Game {
                 self.mode = Mode::Base;
                 self.sticky = 0;
                 self.mults = [0; 5];
+                self.duels = crate::duel::Sequence::EMPTY;
+                self.outgoing_duels = crate::duel::Fade::EMPTY;
                 self.set(Phase::Ready, now);
                 true
             }
@@ -392,7 +407,14 @@ impl Game {
                 self.finish(now);
                 true
             }
-            _ => false,
+            Phase::Duel => {
+                self.tick_duels(now);
+                if self.phase == Phase::Duel {
+                    self.duels.accelerate();
+                    self.emit_cue(Cue::DuelCancel);
+                }
+                true
+            }
         }
     }
     pub fn spin(&mut self, now: u32) -> bool {
@@ -414,6 +436,12 @@ impl Game {
         } else {
             self.remaining -= 1
         }
+        self.outgoing_duels = crate::duel::Fade {
+            sequence: self.duels,
+            since: now,
+            duration_ms: if self.turbo { 0 } else { crate::duel::FADE_MS },
+        };
+        self.duels = crate::duel::Sequence::EMPTY;
         self.duel_shot = false;
         self.last_win = 0;
         self.mults = [0; 5];
@@ -490,8 +518,11 @@ impl Game {
                     (1 + (age - first_end) / cfg.reel_stagger_ms.max(1)).min(5) as u8
                 };
                 if stop > self.stopped {
-                    for _ in self.stopped..stop {
+                    for column in self.stopped..stop {
                         self.emit_cue(Cue::Stop);
+                        if (0..5).any(|row| self.grid[row][column as usize] == VS) {
+                            self.emit_cue(Cue::Vs);
+                        }
                     }
                     self.stopped = stop;
                 }
@@ -501,19 +532,7 @@ impl Game {
                 true
             }
             Phase::Duel => {
-                if age >= 1900 {
-                    for c in 0..5 {
-                        if self.vs_reels & (1 << c) != 0 {
-                            for r in 0..5 {
-                                self.grid[r][c] = WILD
-                            }
-                        }
-                    }
-                    self.award(now);
-                } else if age >= 1100 && !self.duel_shot {
-                    self.duel_shot = true;
-                    self.emit_cue(Cue::Gun)
-                }
+                self.tick_duels(now);
                 true
             }
             Phase::Award => {
@@ -613,13 +632,10 @@ impl Game {
                     if reels & (1 << c) != 0 {
                         self.mults[c] = self.pick_mult();
                         self.opponents[c] = self.pick_mult();
-                        if self.opponents[c] == self.mults[c] {
-                            self.opponents[c] = if self.mults[c] == 2 { 3 } else { 2 }
-                        }
                     }
                 }
                 self.set(Phase::Duel, now);
-                self.emit_cue(Cue::Vs);
+                self.start_duels(now);
                 return;
             }
         }
@@ -641,8 +657,16 @@ impl Game {
         MULTIPLIERS[i]
     }
     fn award(&mut self, now: u32) {
+        let mut evaluation_grid = self.grid;
+        for column in 0..5 {
+            if self.vs_reels & (1 << column) != 0 {
+                for row in &mut evaluation_grid {
+                    row[column] = WILD;
+                }
+            }
+        }
         self.result = evaluate(
-            &self.grid,
+            &evaluation_grid,
             &self.mults,
             self.bet(),
             if self.mode == Mode::Showdown {
@@ -694,6 +718,58 @@ impl Game {
     fn record(&mut self) {
         self.history[self.history_at % 12] = self.round_win;
         self.history_at = self.history_at.wrapping_add(1);
+    }
+    pub(crate) fn resume_legacy_duels(&mut self, now: u32) {
+        self.start_duels(now);
+    }
+    fn start_duels(&mut self, now: u32) {
+        let mut actions = [crate::duel::Duel::EMPTY; 5];
+        let mut count = 0;
+        for column in 0..5 {
+            if self.vs_reels & (1 << column) == 0 {
+                continue;
+            }
+            // Legacy expanded-WILD saves have lost this row. Do not invent one.
+            let Some(row) = (0..5).find(|&r| self.grid[r][column] == VS) else {
+                continue;
+            };
+            self.visual_rng ^= self.visual_rng >> 12;
+            self.visual_rng ^= self.visual_rng << 25;
+            self.visual_rng ^= self.visual_rng >> 27;
+            actions[count] = crate::duel::Duel {
+                column: column as u8,
+                row: row as u8,
+                bottom_wins: self.visual_rng.wrapping_mul(2685821657736338717) >> 63 != 0,
+                winner: self.mults[column],
+                loser: self.opponents[column],
+            };
+            count += 1;
+        }
+        self.duels = crate::duel::Sequence::new(&actions[..count], self.turbo, now);
+        if count != 0 {
+            self.emit_cue(Cue::DuelTrigger);
+        } else {
+            self.award(now);
+        }
+    }
+    fn tick_duels(&mut self, now: u32) {
+        let events = self.duels.tick(now, self.turbo);
+        if events.shot {
+            self.duel_shot = true;
+            self.emit_cue(Cue::Gun);
+        }
+        if events.normal_shot {
+            self.emit_cue(Cue::DuelCocking);
+        }
+        if events.skull {
+            self.emit_cue(Cue::DuelSkull);
+        }
+        if events.next {
+            self.emit_cue(Cue::DuelTrigger);
+        }
+        if events.finished || self.duels.count == 0 {
+            self.award(now);
+        }
     }
     fn emit_cue(&mut self, cue: Cue) {
         if self.cue_count == self.cues.len() {

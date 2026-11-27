@@ -1,0 +1,43 @@
+// Generated independent source CRCs/probes; no production decoder used.
+pub const SOURCE_CLIPS: &[(&str, u8, bool)] = &[
+    ("expand_v_1_3_bottom", 1, false),
+    ("expand_v_1_3_top", 1, true),
+    ("expand_v_2_2_bottom", 2, false),
+    ("expand_v_2_2_top", 2, true),
+    ("expand_v_3_1_bottom", 3, false),
+    ("expand_v_3_1_top", 3, true),
+    ("expand_v_4_0_bottom", 4, false),
+    ("expand_v_4_0_top", 4, true),
+    ("expand_v_0_4_bottom", 0, false),
+    ("expand_v_0_4_top", 0, true),
+];
+pub const OVERSCAN_FRAME: u16 = 4;
+pub const PALETTE_CRC: u32 = 0xa1b4ae37;
+pub const GLYPHS: &[(u16, bool, usize, u32, u8, u16)] = &[
+    (2, false, 10416, 0x226a23c4, 0, 36),
+    (3, false, 10584, 0x4612b7f3, 0, 36),
+    (4, false, 10416, 0x40fcdf5d, 0, 36),
+    (5, false, 10431, 0x0f26d58b, 0, 36),
+    (6, false, 10962, 0x9e9705d9, 0, 36),
+    (7, false, 11136, 0xa2c320d0, 0, 36),
+    (8, false, 10773, 0xd49ccc19, 0, 36),
+    (9, false, 10962, 0x074936da, 0, 36),
+    (10, false, 13572, 0x80905c3d, 0, 36),
+    (20, false, 14535, 0x8cb1c673, 0, 36),
+    (25, false, 14616, 0x355c480c, 0, 36),
+    (50, false, 15048, 0x5c80dc98, 0, 36),
+    (100, false, 17922, 0xfb1c4e6e, 0, 36),
+    (2, true, 10416, 0xfdd88784, 0, 125),
+    (3, true, 10584, 0xb0439942, 0, 125),
+    (4, true, 10416, 0x63f63ca0, 0, 125),
+    (5, true, 10431, 0x32414768, 0, 125),
+    (6, true, 10962, 0x34abfafd, 0, 125),
+    (7, true, 11136, 0x9f5ffc1c, 0, 125),
+    (8, true, 10773, 0x262d87a1, 0, 125),
+    (9, true, 10962, 0x88c52df2, 0, 125),
+    (10, true, 13572, 0x6b9838a2, 0, 125),
+    (20, true, 14535, 0x0d16ee2a, 0, 125),
+    (25, true, 14616, 0xdf655dbd, 0, 125),
+    (50, true, 15048, 0x960a1cf9, 0, 125),
+    (100, true, 17922, 0x6292d894, 0, 125),
+];

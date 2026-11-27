@@ -64,6 +64,9 @@ pub enum Tag {
     Rumble,
     WinCount,
     DuelFlute,
+    DuelCocking,
+    GunShot,
+    DuelSkull,
     ModeEntry,
 }
 #[derive(Clone, Copy)]
@@ -100,6 +103,11 @@ pub struct Mixer<'a> {
     mode: Mode,
     phase: Phase,
     pool: u32,
+    gun_order: [u8; 3],
+    gun_next: u8,
+    last_vs: Option<u64>,
+    last_gun: Option<u64>,
+    last_skull: Option<u64>,
 }
 pub fn decode_mulaw(v: u8) -> i16 {
     let v = !v;
@@ -122,6 +130,11 @@ impl<'a> Mixer<'a> {
             mode: Mode::Base,
             phase: Phase::Ready,
             pool: 0x37a26c51,
+            gun_order: [0, 1, 2],
+            gun_next: 3,
+            last_vs: None,
+            last_gun: None,
+            last_skull: None,
         };
         m.set_music(0);
         m
@@ -168,7 +181,6 @@ impl<'a> Mixer<'a> {
             self.set_music(id);
         }
         self.stop(Tag::ModeEntry);
-        self.stop(Tag::DuelFlute);
         if let Some(c) = match mode {
             Mode::Train => self.extras.train_intro,
             Mode::Duel | Mode::Collect => self.extras.fs_dialog,
@@ -186,9 +198,6 @@ impl<'a> Mixer<'a> {
         if self.phase == Phase::Award && phase != Phase::Award {
             self.stop(Tag::WinCount);
         }
-        if self.phase == Phase::Duel && phase != Phase::Duel {
-            self.stop(Tag::DuelFlute);
-        }
         self.phase = phase;
     }
     pub fn stop(&mut self, tag: Tag) {
@@ -202,8 +211,9 @@ impl<'a> Mixer<'a> {
         if !self.valid(clip) || gain == 0 {
             return;
         }
-        // Dedicated looping tags cannot accidentally stack on repeated state events.
-        if tag != Tag::Effect {
+        // These state-owned loops/entry cues cannot stack. Source VS one-shots
+        // and delayed cocking remain independent until an explicit stop cue.
+        if matches!(tag, Tag::Rumble | Tag::WinCount | Tag::ModeEntry) {
             self.stop(tag);
         }
         let slot = self
@@ -228,12 +238,91 @@ impl<'a> Mixer<'a> {
             tag,
         };
     }
+    /// Sound pools use an audio-only PRNG, independent of game outcome draws.
+    fn pool_random(&mut self) -> u32 {
+        self.pool ^= self.pool << 13;
+        self.pool ^= self.pool >> 17;
+        self.pool ^= self.pool << 5;
+        self.pool
+    }
+    fn next_gun_variant(&mut self) -> u8 {
+        if self.gun_next >= 3 {
+            self.gun_order = [0, 1, 2];
+            for i in (1..3).rev() {
+                let j = self.pool_random() as usize % (i + 1);
+                self.gun_order.swap(i, j);
+            }
+            self.gun_next = 0;
+        }
+        let variant = self.gun_order[self.gun_next as usize];
+        self.gun_next += 1;
+        variant
+    }
+    fn rate_limited(&self, last: Option<u64>, milliseconds: u64) -> bool {
+        last.is_some_and(|at| {
+            // Keep fractional-sample boundaries: 150ms is 3307.5 samples.
+            self.samples.wrapping_sub(at).saturating_mul(1000) < RATE * milliseconds
+        })
+    }
     pub fn cue(&mut self, cue: Cue) {
+        match cue {
+            Cue::DuelTrigger => {
+                if let Some(c) = self.extras.duel_flute {
+                    self.play(c, 300, 700, false, Tag::DuelFlute);
+                }
+                return;
+            }
+            Cue::DuelCancel => {
+                // Cancels both delayed and already playing flute voices only.
+                self.stop(Tag::DuelFlute);
+                return;
+            }
+            Cue::DuelCocking => {
+                // Base 7 is original gun_cocking. This is the unscaled wall
+                // delay from a shot delivered at track speed 1, not a VS phase
+                // timer. Later cancel/phase/mode changes do not cancel it.
+                if let Some(c) = self.base(7) {
+                    self.play(c, 500, 1000, false, Tag::DuelCocking);
+                }
+                return;
+            }
+            Cue::Gun => {
+                if self.rate_limited(self.last_gun, 150) {
+                    return;
+                }
+                self.last_gun = Some(self.samples);
+                let (clip, gain) = match self.next_gun_variant() {
+                    0 => (self.base(8), 300),
+                    1 => (self.extras.revolver_shot_2, 210),
+                    _ => (self.extras.revolver_shot_3, 300),
+                };
+                if let Some(c) = clip {
+                    self.play(c, gain, 0, false, Tag::GunShot);
+                }
+                return;
+            }
+            Cue::DuelSkull => {
+                if self.rate_limited(self.last_skull, 150) {
+                    return;
+                }
+                self.last_skull = Some(self.samples);
+                if let Some(c) = self.extras.duel_skull {
+                    self.play(c, 210, 0, false, Tag::DuelSkull);
+                }
+                return;
+            }
+            Cue::Vs => {
+                if self.rate_limited(self.last_vs, 100) {
+                    return;
+                }
+                self.last_vs = Some(self.samples);
+            }
+            _ => {}
+        }
         let (id, gain, looped, tag) = match cue {
             Cue::Spin => (4, 100, false, Tag::Effect),
             Cue::Stop => (5, 115, false, Tag::Effect),
             Cue::Vs => (6, 200, false, Tag::Effect),
-            Cue::Gun => (8, 300, false, Tag::Effect),
             Cue::Win => (9, 50, self.phase == Phase::Award, Tag::WinCount),
             Cue::Train => (11, 150, false, Tag::Effect),
             Cue::Duel => (12, 150, false, Tag::Effect),
@@ -242,40 +331,16 @@ impl<'a> Mixer<'a> {
             Cue::Mult => (15, 200, false, Tag::Effect),
             Cue::Showdown => (16, 200, false, Tag::Effect),
             Cue::Button => (17, 350, false, Tag::Effect),
-        };
-        let mut clip = self.base(id);
-        let mut gain = gain;
-        if cue == Cue::Gun {
-            // Independent audio-only PRNG; do not perturb the saved gameplay RNG.
-            self.pool ^= self.pool << 13;
-            self.pool ^= self.pool >> 17;
-            self.pool ^= self.pool << 5;
-            match self.pool % 3 {
-                1 => {
-                    if self.extras.revolver_shot_2.is_some() {
-                        clip = self.extras.revolver_shot_2;
-                        gain = 210;
-                    }
-                }
-                2 => {
-                    if self.extras.revolver_shot_3.is_some() {
-                        clip = self.extras.revolver_shot_3;
-                    }
-                }
-                _ => {}
+            Cue::DuelTrigger | Cue::DuelCancel | Cue::DuelCocking | Cue::Gun | Cue::DuelSkull => {
+                return;
             }
-        }
-        if let Some(c) = clip {
+        };
+        if let Some(c) = self.base(id) {
             self.play(c, gain, 0, looped, tag);
         }
         if cue == Cue::Spin && self.phase == Phase::Spin {
             if let Some(c) = self.extras.rumble {
                 self.play(c, 15, 0, true, Tag::Rumble);
-            }
-        }
-        if cue == Cue::Vs {
-            if let Some(c) = self.extras.duel_flute {
-                self.play(c, 300, 700, false, Tag::DuelFlute);
             }
         }
     }

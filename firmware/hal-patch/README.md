@@ -8,6 +8,8 @@
 
 Bare-metal (`no_std`) hardware abstraction layer for Espressif devices.
 
+This vendored copy includes local Wanted board-support changes described in [STARDUST-PATCH.md](STARDUST-PATCH.md). Upstream revision and license provenance are in [NOTICE.md](NOTICE.md).
+
 Implements a number of blocking and, where applicable, async traits from the various packages in the [embedded-hal] repository.
 
 For help getting started with this HAL, please refer to [The Rust on ESP Book] and the [documentation].
@@ -241,8 +243,8 @@ This crate is guaranteed to compile when using the latest stable Rust version at
 
 Licensed under either of:
 
-- Apache License, Version 2.0 ([LICENSE-APACHE](../LICENSE-APACHE) or http://www.apache.org/licenses/LICENSE-2.0)
-- MIT license ([LICENSE-MIT](../LICENSE-MIT) or http://opensource.org/licenses/MIT)
+- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE) or http://www.apache.org/licenses/LICENSE-2.0)
+- MIT license ([LICENSE-MIT](LICENSE-MIT) or http://opensource.org/licenses/MIT)
 
 at your option.
 
