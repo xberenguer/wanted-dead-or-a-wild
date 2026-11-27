@@ -11,6 +11,7 @@ mod panel_worker;
 mod power;
 mod reel_effects;
 mod round_panel_layout;
+mod runtime_metrics;
 mod speaker;
 mod store;
 mod te_probe;
@@ -37,7 +38,7 @@ use esp_storage::FlashStorage;
 use wanted_round::{
     app::App,
     assets::ASSET_BYTES,
-    preferences::DurablePreferences,
+    preferences::{DurablePreferences, Error as PreferenceError, Update as PreferenceUpdate},
     render::{Canvas, PIXELS},
 };
 esp_bootloader_esp_idf::esp_app_desc!();
@@ -387,10 +388,9 @@ fn main() -> ! {
         )
         .expect("panel core1 start");
     let mut render_us = 0;
-    let mut previous_frame_us = 0u64;
-    let mut motion_sum_us = 0u64;
-    let mut motion_intervals = 0u32;
-    let mut motion_worst_us = 0u64;
+    let mut producer_cadence = runtime_metrics::CompletionCadence::default();
+    let mut save_metrics = runtime_metrics::SaveMetrics::default();
+    let mut panel_sample = runtime_metrics::PanelMetrics::default();
     esp_println::println!(
         "WANTED ready codec={} assets={} Rust=bare-metal controls=right-menu,left-spin,hold-left-auto",
         power.codec,
@@ -572,19 +572,43 @@ fn main() -> ! {
             }
         }
         if dirty || durable_preferences.retry_due(now) {
+            let save_start = Instant::now();
+            let mut save_commit = None;
             let result = durable_preferences.update(&app, now, |canonical| {
                 // Never park core1 in the middle of an SDK lock. Drain panel
                 // jobs first; documented auto-park keeps the idle core from
                 // fetching flash/PSRAM while ROM erases/programs the journal.
+                let drain_start = Instant::now();
                 frames_pool.wait_idle(|| sound.pump());
+                let drain_us = drain_start.elapsed().as_micros();
+                let pump_start = Instant::now();
                 sound.pump();
+                let before_pump_us = pump_start.elapsed().as_micros();
+                let store_start = Instant::now();
                 let stored = store.update(&mut flash.borrow_mut(), canonical);
+                let store_us = store_start.elapsed().as_micros();
+                let pump_start = Instant::now();
                 sound.pump();
+                save_commit = Some(runtime_metrics::SaveCommit {
+                    drain_us,
+                    store_us,
+                    pump_us: before_pump_us + pump_start.elapsed().as_micros(),
+                });
                 stored
             });
-            if let Err(error) = result {
-                esp_println::println!("WANTED PREFS invalid={:?}", error);
-            }
+            let outcome = match result {
+                Ok(PreferenceUpdate::Unchanged) => runtime_metrics::SaveOutcome::Unchanged,
+                Ok(PreferenceUpdate::Deferred) => runtime_metrics::SaveOutcome::Deferred,
+                Ok(PreferenceUpdate::Stored) => runtime_metrics::SaveOutcome::Stored,
+                Ok(PreferenceUpdate::Failed) => runtime_metrics::SaveOutcome::Failed,
+                Err(error) => runtime_metrics::SaveOutcome::Invalid(match error {
+                    PreferenceError::Stake => 1,
+                    PreferenceError::Volume => 2,
+                    PreferenceError::Brightness => 3,
+                    PreferenceError::AutoplayOption => 4,
+                }),
+            };
+            save_metrics.record(save_start.elapsed().as_micros(), save_commit, outcome);
         }
         sound.mode(app.game.mode);
         sound.phase(app.game.phase);
@@ -621,13 +645,9 @@ fn main() -> ! {
                     && last_scene[index] == Some(scene)
                     && !visible
                     && !message_visible[index];
-                if partial && previous_frame_us != 0 {
-                    let gap = frame_us - previous_frame_us;
-                    motion_sum_us += gap;
-                    motion_intervals += 1;
-                    motion_worst_us = motion_worst_us.max(gap);
-                }
-                previous_frame_us = frame_us;
+                // Match the worker's consecutive-motion admission rule.
+                // The first partial frame after a scene prime is not an interval.
+                producer_cadence.record(frame_us, partial);
                 let same_game = scene.0 == wanted_round::app::Screen::Game
                     && last_scene[index].is_some_and(|p| {
                         p.0 == scene.0 && p.1 == scene.1 && p.2 != wanted_round::game::Phase::Intro
@@ -709,11 +729,6 @@ fn main() -> ! {
                 }
             }
         }
-        let (panel_frames, panel_push_us) = panel_worker::metrics();
-        let push_us = panel_push_us as u64;
-        let (panel_motion_count, panel_motion_avg_us, panel_motion_worst_us) =
-            panel_worker::cadence();
-        let (vs_count, vs_avg_us, vs_worst_us) = panel_worker::vs_cadence();
         if let Some(at) = frame_at {
             let mut at = at;
             // Keep draining while the host services USB, instead of sending a
@@ -751,8 +766,25 @@ fn main() -> ! {
             sound.pump();
         }
         if now.wrapping_sub(next_status) > 3000 && frame_at.is_none() {
+            // A bounded read cannot wait on the other core. Retain the last
+            // coherent sample and mark it stale if publication races this read.
+            let panel_stats_stale = if let Some(sample) = panel_worker::try_metrics() {
+                panel_sample = sample;
+                false
+            } else {
+                true
+            };
+            let panel_frames = panel_sample.frames;
+            let push_us = panel_sample.last_push_us;
+            let panel_motion_count = panel_sample.motion_count;
+            let panel_motion_avg_us = panel_sample.motion_average_us();
+            let panel_motion_worst_us = panel_sample.motion_worst_us;
+            let vs_count = panel_sample.vs_count;
+            let vs_avg_us = panel_sample.vs_average_us();
+            let vs_worst_us = panel_sample.vs_worst_us;
+
             esp_println::println!(
-                "WANTED ms={} frames={} mode={:?} phase={:?} credits={} bet={} win={} remaining={} wilds={} mult={} audio_samples={} underruns={} codec={} volume={} sound={} music={} screen={:?} selected={} auto={} render_us={} push_us={} motion_frames={} motion_avg_us={} motion_worst_us={} panel_frames={} panel_motion_count={} panel_motion_avg_us={} panel_motion_worst_us={} vs_count={} vs_completed={} vs_source_us={} vs_rate={} vs_frames={} vs_errors={} store_writes={} vs_panel_count={} vs_panel_avg_us={} vs_panel_worst_us={} turbo={} vs_body_us={} vs_numeric_us={} vs_select_us={} vs_numeric_pixels={} fx_errors={} fx_decodes={} fx_draws={} fx_rows={} fx_mask={} fx_frame={} fx_clock_errors={} effect_dt_us={} qa_sticky_hold={} credit_focus={} credit_amount={} pipeline=dual-core Rust",
+                "WANTED ms={} frames={} mode={:?} phase={:?} credits={} bet={} win={} remaining={} wilds={} mult={} audio_samples={} underruns={} codec={} volume={} sound={} music={} screen={:?} selected={} auto={} render_us={} push_us={} motion_frames={} motion_avg_us={} motion_worst_us={} panel_frames={} panel_motion_count={} panel_motion_avg_us={} panel_motion_worst_us={} vs_count={} vs_completed={} vs_source_us={} vs_rate={} vs_frames={} vs_errors={} store_writes={} vs_panel_count={} vs_panel_avg_us={} vs_panel_worst_us={} turbo={} vs_body_us={} vs_numeric_us={} vs_select_us={} vs_numeric_pixels={} fx_errors={} fx_decodes={} fx_draws={} fx_rows={} fx_mask={} fx_frame={} fx_clock_errors={} effect_dt_us={} qa_sticky_hold={} credit_focus={} credit_amount={} panel_last_seq={} panel_stats_stale={} panel_motion_total_us={} vs_panel_total_us={} store_errors={} pref_checks={} pref_attempts={} pref_stored={} pref_failed={} pref_deferred={} pref_invalid={} pref_last_invalid={} pref_gate_total_us={} pref_gate_worst_us={} pref_drain_total_us={} pref_store_total_us={} pref_pump_total_us={} pref_accounting_errors={} pipeline=dual-core Rust",
                 now,
                 frames,
                 app.game.mode,
@@ -774,13 +806,13 @@ fn main() -> ! {
                 app.auto,
                 render_us,
                 push_us,
-                motion_intervals,
-                if motion_intervals > 0 {
-                    motion_sum_us / motion_intervals as u64
+                producer_cadence.count,
+                if producer_cadence.count > 0 {
+                    producer_cadence.sum / u64::from(producer_cadence.count)
                 } else {
                     0
                 },
-                motion_worst_us,
+                producer_cadence.worst,
                 panel_frames,
                 panel_motion_count,
                 panel_motion_avg_us,
@@ -813,7 +845,25 @@ fn main() -> ! {
                 (app.effect_timer.dt() * 1_000_000.) as u32,
                 qa_sticky_hold,
                 app.credit_editor.focus(),
-                app.credit_editor.amount_minor()
+                app.credit_editor.amount_minor(),
+                panel_sample.last_sequence,
+                u8::from(panel_stats_stale),
+                panel_sample.motion_total_us,
+                panel_sample.vs_total_us,
+                store.errors,
+                save_metrics.checks,
+                save_metrics.attempts,
+                save_metrics.stored,
+                save_metrics.failed,
+                save_metrics.deferred,
+                save_metrics.invalid,
+                save_metrics.last_invalid,
+                save_metrics.total_us,
+                save_metrics.worst_us,
+                save_metrics.drain_us,
+                save_metrics.store_us,
+                save_metrics.pump_us,
+                save_metrics.accounting_errors
             );
             next_status = now;
         }

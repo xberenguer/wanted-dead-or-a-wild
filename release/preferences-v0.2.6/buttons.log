@@ -1,0 +1,17 @@
+
+running 12 tests
+test tests::chord_latch_survives_repressing_one_button ... ok
+test tests::exactly_two_seconds_does_not_reset ... ok
+test tests::joining_a_pending_single_press_consumes_both_buttons ... ok
+test tests::hold_fires_at_700ms_once_and_suppresses_release_tap ... ok
+test tests::long_chord_suppresses_holds_until_both_buttons_are_up ... ok
+test tests::hold_during_release_debounce_retains_previous_firmware_timing ... ok
+test tests::hold_and_reset_timers_work_across_clock_wrap ... ok
+test tests::more_than_two_seconds_resets_only_when_either_button_releases ... ok
+test tests::raw_chord_shorter_than_debounce_still_consumes_release_bounces ... ok
+test tests::short_bounces_do_not_become_a_tap ... ok
+test tests::short_chord_consumes_both_taps_and_rearms_after_release ... ok
+test tests::tap_waits_for_both_debounce_edges_and_fires_once ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

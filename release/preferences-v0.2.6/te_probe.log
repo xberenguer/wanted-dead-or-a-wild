@@ -1,0 +1,10 @@
+
+running 5 tests
+test tests::excludes_initial_partial_pulse_and_two_complete_warmup_cycles ... ok
+test tests::retains_partial_result_and_measures_only_complete_periods ... ok
+test tests::stuck_high_and_low_both_return_at_the_finite_deadline ... ok
+test tests::zero_width_noise_is_rejected_instead_of_becoming_a_refresh_sample ... ok
+test tests::live_capture_stops_after_exactly_32_complete_samples_without_assuming_60_hz ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

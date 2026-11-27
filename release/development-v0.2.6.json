@@ -1,10 +1,10 @@
 {
   "version": "0.2.6",
-  "status": "local development; not flashed or published; diagnostics integration ongoing",
+  "status": "compiled and locally checked; not flashed or published; physical acceptance pending",
   "published_and_installed": "0.2.5",
   "device_connection": "unplugged by user",
   "first_candidate": {
-    "filename": "wanted-waveshare-v0.2.6.bin",
+    "filename": "wanted-waveshare-v0.2.6-preferences.bin",
     "sha256": "baf7cab0c1e83ca0d7aba24f616575ac39d837bb4b1dc68155512c6c59185272",
     "bytes": 1079664,
     "maximum_app_bytes": 1114112,
@@ -20,19 +20,64 @@
     "publication_gate": {
       "passed": false,
       "reason": "release/current.json correctly remains installed v0.2.5; development version0.2.6 has no native acceptance evidence."
-    }
+    },
+    "standalone_tests": 40,
+    "standalone_failed": 0,
+    "source_replays": 3,
+    "cleanup_safety_tests": 4,
+    "independent_reviews": {
+      "preferences": "release/preferences-v0.2.6/independent-integration-review.json",
+      "timing": "release/preferences-v0.2.6/timing-independent-review.json",
+      "blockers": 0
+    },
+    "warning_clean": false,
+    "sdk_warning_count": 13
   },
   "evidence_sha256": {
+    "release/preferences-v0.2.6/buttons.log": "5b79e7042889820c038b935721f07c6b16b22cf5d989cfe8dd0dade599728644",
+    "release/preferences-v0.2.6/final-build.json": "81fc7874569622e504e2b1466d544dd1e34ee0e27a0cf4b16ccd6d911fc046f6",
     "release/preferences-v0.2.6/first-build.json": "e1dfde9348dbc37fd8cd602c63855be3951649dce3d640e6926496b6fc5b0458",
+    "release/preferences-v0.2.6/frame_dump.log": "b7ae2f64bfdcb29759520e15534f22f80ef83a79724c954e5d5def9803fa6927",
     "release/preferences-v0.2.6/host-checks.json": "8fdbd486c66ffcbcfa85b4f8c5fa9506de7afeb8f66c1f1947a982537680b2f1",
     "release/preferences-v0.2.6/host.log": "b58cec8bbe1adea214f45543f7604371bc353a68250d0fc868c6127c9b8e883b",
     "release/preferences-v0.2.6/independent-integration-review.json": "2eb5b366fc38bf498a5bc417bea32306f9d1d2efb3a5e1fd282e436ea13c666e",
     "release/preferences-v0.2.6/independent-integration-review.md": "f57ca44258cff8e8279632d78e492786030956f5681ed6e4781caa6563ee8e54",
-    "release/preferences-v0.2.6/source-and-cleanup-checks.json": "ba07d901e678c1248a4084c71002bce55c3a2867c6ef44496e023cb01b0c7267"
+    "release/preferences-v0.2.6/panel_worker.log": "8de54be0c67b478c27f2a3d31a1e166bb2b28c0c31a6f64da0a76a966bbfc9d2",
+    "release/preferences-v0.2.6/pending-native-qa.md": "d8ac1a0f79e98b47aea9e55ebd8e40a392f97e28ba4099aa1bdb658bc05cf1e7",
+    "release/preferences-v0.2.6/round_panel_layout.log": "82880cbd39d03d0255382970d00324652877b0daff46b44faf97a824735f6a30",
+    "release/preferences-v0.2.6/sdk-build.log": "33dd9058650454ccef45cacf6a85e246a1600c6afc4b21417c7e4ca7dbda022c",
+    "release/preferences-v0.2.6/source-and-cleanup-checks.json": "ba07d901e678c1248a4084c71002bce55c3a2867c6ef44496e023cb01b0c7267",
+    "release/preferences-v0.2.6/standalone-and-source-checks.json": "090095362173d4e9170a51ff9a9d24d0c07dfe35e6ce1bece97b9773b30bd905",
+    "release/preferences-v0.2.6/te_probe.log": "a5d9adf609ea3abf6a1084f23c4c5a770a615021dd07f32c4fd8c14f2a2beaae",
+    "release/preferences-v0.2.6/timing-design.md": "9bcf3ca0033a6e4781247dc033742cbe9a239fcdd1d24a94f7870d1bbd81c139",
+    "release/preferences-v0.2.6/timing-independent-review.json": "d63f31ccb1dc092843962cd586ec26774ef82fa61c57ef6e8d42f68798c6d0f5",
+    "release/preferences-v0.2.6/timing-independent-review.md": "2e425a851bc60ea58233a78e38c797997fc84ee02159837a3eab728081377f8e",
+    "release/preferences-v0.2.6/timing-prototype-checks.json": "39a6bb2155aed329d7909bb30b7a5a6de9f2c41249643f64ba3af44b0ce36212"
   },
   "limits": [
     "No new native FPS or flash-endurance measurement",
     "Reset before successful retry can restore a complete unacknowledged preference record",
     "Current v0.2.5 native evidence does not validate v0.2.6"
-  ]
+  ],
+  "candidate": {
+    "filename": "wanted-waveshare-v0.2.6.bin",
+    "sha256": "87cdbf0195f36e16cee1d241dfb8e4332f02d35c5a225c4f4b730e7656586ef0",
+    "bytes": 1086624,
+    "maximum_app_bytes": 1114112,
+    "app_limit_spare_bytes": 27488,
+    "build_evidence": "release/preferences-v0.2.6/final-build.json",
+    "source_file_count": 53,
+    "source_equivalent_commit": null,
+    "flashed": false,
+    "published": false
+  },
+  "diagnostics": {
+    "panel_snapshot_coherent": true,
+    "main_reader_bounded": true,
+    "legacy_status_fields_retained": true,
+    "additional_periodic_fields": 18,
+    "raw_panel_sums_available": true,
+    "counter_scope": "Cumulative admitted completion gaps; worst is lifetime. App phase/render stage and last panel job are separate pipeline samples.",
+    "save_scope": "Full gate includes canonical creation and actual callback; drain includes its polls, Store includes encoding/CRC/flash, standalone pumps disjoint."
+  }
 }

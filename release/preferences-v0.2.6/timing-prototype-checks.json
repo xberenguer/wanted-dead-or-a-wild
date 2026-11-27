@@ -1,0 +1,85 @@
+{
+  "status": "FROZEN WORK CANDIDATE; independently reviewed and adopted by root; no edits to production by this agent",
+  "baseline_commit": "e330266a580534c7bfc0870ff7ec11ea7ae797c7",
+  "baseline_sha256": {
+    "main.rs": "126d6fc0635329b12e05819a70104d455b29f8f7c04fdb35095b07dc15f48d57",
+    "panel_worker.rs": "15f3f83b54de262b19b26f67d185e7c74f5488f372e5030b53b613cc78603feb"
+  },
+  "candidate_sha256": {
+    "main.rs": "644ee694ba76472d6ab04f3af6ac8eba87ed7ef66114c4679c1afd8d95f3165d",
+    "panel_worker.rs": "91e5b427e3f537fbde20fa84c85fc690f1d2148cffaefbc1138ac3c41767dd38",
+    "runtime_metrics.rs": "dca389b9218fb8279dd6cf3850adc946d4cfaaf0d58cd52384d66f7cb3f8ef46",
+    "panel_worker_host.rs": "df67f7d3f13359301b167ad9bd4c741a87715724cd1dcf74ad31c94e6b1a1a97",
+    "host.yml": "eafd0cb8de9f556de92f85c0aaaf4d1538ed09102874a1ed5183d8a16b73684b"
+  },
+  "root_adopted_source_identity": {
+    "firmware/src/main.rs": true,
+    "firmware/src/panel_worker.rs": true,
+    "firmware/src/runtime_metrics.rs": true,
+    "firmware/src/panel_worker_host.rs": true,
+    ".github/workflows/host.yml": true
+  },
+  "patch_sha256": "9e394add4498f097f01fcb118bd8293bba9aafbfc76ea1bb56b29eb355e07873",
+  "host_checks": {
+    "tests.log": {
+      "passed": 14,
+      "failed": 0,
+      "distinct_test_note": "Same 7 new +7 unchanged cases in two invocations; do not add these counts.",
+      "sha256": "038636d267bb4b7c86b7f8d4de9495c422b636ca9c0742ca9e2b258068ed2a27"
+    },
+    "standalone-tests.log": {
+      "passed": 14,
+      "failed": 0,
+      "distinct_test_note": "Same 7 new +7 unchanged cases in two invocations; do not add these counts.",
+      "sha256": "9e7e63c3dcf060ce07c9614f780249442e6ab702be7b06f56422f0c16ba82219"
+    }
+  },
+  "no_std_host_check": {
+    "passed": true,
+    "warnings_denied": true,
+    "sha256": "be51396a9c69d31b24ac526776a3788df654e4abdf830ab77a874bc5cf827771"
+  },
+  "status_format": {
+    "placeholders": 72,
+    "arguments": 72,
+    "new_fields": [
+      "panel_last_seq",
+      "panel_stats_stale",
+      "panel_motion_total_us",
+      "vs_panel_total_us",
+      "store_errors",
+      "pref_checks",
+      "pref_attempts",
+      "pref_stored",
+      "pref_failed",
+      "pref_deferred",
+      "pref_invalid",
+      "pref_last_invalid",
+      "pref_gate_total_us",
+      "pref_gate_worst_us",
+      "pref_drain_total_us",
+      "pref_store_total_us",
+      "pref_pump_total_us",
+      "pref_accounting_errors"
+    ]
+  },
+  "patch_pre_adoption_apply_check_passed": true,
+  "single_publisher": "core1 only; explicit precondition; SeqCst atomic payload/generation",
+  "reader_bound": "one try_snapshot per status; None retains older coherent sample and sets stale=1",
+  "concurrency_test": "100000 writes; reader ACK checkpoints every1024 guarantee checked overlap; generation wrap/high raw word tested",
+  "admission": "Consecutive motion events only; producer boundary corrected; worker scope unchanged; no elapsed-time filtering",
+  "accounting": "Real callback Option + outcome; disjoint drain/Store/standalone pumps; invalid preferences aggregated rather than printed per dirty update",
+  "native_build": "Not run by this agent; root owns SDK compile/link verification",
+  "native_performance_claim": false,
+  "device_access": false,
+  "independent_review": {
+    "report": "work/v026-timing-review/REPORT.json",
+    "sha256": "d63f31ccb1dc092843962cd586ec26774ef82fa61c57ef6e8d42f68798c6d0f5",
+    "result": "PASS within scope; no blocker; review pins all five adopted source identities"
+  },
+  "historical_profile_sources": {
+    "work/sticky-profile/analysis.json": "8310232922ca744d50c7542637f82499e454a95d138bba4e1491e849fc61733e",
+    "work/audio-poll-profile-device/checks.json": "4d359649a956281ffb9c43de57cfdf6518ee739a5d2ae1ad6aaf650e6904a39e",
+    "work/sticky-profile/scalar-elf.json": "454cdeadd5cdb8dcbbb88060bd7028372191674bb2da58fa2c4bcaf4b678699a"
+  }
+}

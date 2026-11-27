@@ -1,10 +1,13 @@
 //! Two-buffer, zero-copy framebuffer handoff between the rendering CPU and
 //! panel CPU. A snapshot may share an immutable queued/reading frame and keeps
 //! it pinned after the worker finishes, while the other slot keeps rendering.
+use crate::runtime_metrics::{CompletionCadence, PanelMetrics, PanelPublication};
+#[cfg(test)]
+use core::sync::atomic::AtomicU32;
 use core::{
     cell::UnsafeCell,
     marker::PhantomData,
-    sync::atomic::{AtomicBool, AtomicU8, AtomicU32, AtomicUsize, Ordering},
+    sync::atomic::{AtomicBool, AtomicU8, AtomicUsize, Ordering},
 };
 const PIXELS: usize = 466 * 466;
 const FREE: u8 = 0;
@@ -80,39 +83,7 @@ unsafe impl Sync for Slot {}
 static SLOTS: [Slot; 2] = [Slot::new(), Slot::new()];
 static INITIALIZED: AtomicBool = AtomicBool::new(false);
 static SNAPSHOT_HELD: AtomicBool = AtomicBool::new(false);
-static COMMITTED: AtomicU32 = AtomicU32::new(0);
-static LAST_PUSH_US: AtomicU32 = AtomicU32::new(0);
-static MOTION_COUNT: AtomicU32 = AtomicU32::new(0);
-static MOTION_AVG_US: AtomicU32 = AtomicU32::new(0);
-static MOTION_WORST_US: AtomicU32 = AtomicU32::new(0);
-static VS_COUNT: AtomicU32 = AtomicU32::new(0);
-static VS_AVG_US: AtomicU32 = AtomicU32::new(0);
-static VS_WORST_US: AtomicU32 = AtomicU32::new(0);
-#[derive(Default)]
-struct CompletionCadence {
-    previous: Option<u64>,
-    previous_motion: bool,
-    sum: u64,
-    count: u32,
-    worst: u64,
-}
-impl CompletionCadence {
-    /// Only consecutive completed reel-only transfers count. Full/Game jobs
-    /// break the motion sequence, excluding idle/scene transitions. No large
-    /// motion gap is silently filtered out: actual stalls remain measurable.
-    fn record(&mut self, completed_us: u64, motion: bool) -> bool {
-        let measured = motion && self.previous_motion;
-        if measured {
-            let gap = completed_us - self.previous.unwrap();
-            self.sum += gap;
-            self.count += 1;
-            self.worst = self.worst.max(gap);
-        }
-        self.previous = Some(completed_us);
-        self.previous_motion = motion;
-        measured
-    }
-}
+static METRICS: PanelPublication = PanelPublication::new();
 pub struct FramePool {
     next: usize,
     sequence: u32,
@@ -347,33 +318,50 @@ impl Drop for ReadFrame {
         SLOTS[self.slot].state.fetch_and(PINNED, Ordering::Release);
     }
 }
+/// One bounded, coherent snapshot. None means publication raced the read;
+/// retain the previous snapshot rather than block streaming audio.
+pub fn try_metrics() -> Option<PanelMetrics> {
+    METRICS.try_snapshot()
+}
+// Compatibility getters for existing host fixtures. Native main uses the
+// bounded API above; these legacy getters retry only the short atomic publish.
+#[allow(dead_code)]
+fn coherent_metrics() -> PanelMetrics {
+    loop {
+        if let Some(value) = try_metrics() {
+            return value;
+        }
+        core::hint::spin_loop();
+    }
+}
+#[allow(dead_code)]
 pub fn metrics() -> (u32, u32) {
-    let frames = COMMITTED.load(Ordering::Acquire);
-    (frames, LAST_PUSH_US.load(Ordering::Relaxed))
+    let value = coherent_metrics();
+    (value.frames, value.last_push_us)
 }
-/// Intervals between actual panel-transfer completions, not render starts or
-/// queued frames. Values are (interval count, average microseconds, worst gap).
+/// Cumulative intervals between consecutive reel-transfer completions, not
+/// render starts/queued frames. Full/Game jobs break the sequence; no elapsed
+/// gap is filtered. Values are (count, average microseconds, lifetime worst).
+#[allow(dead_code)]
 pub fn cadence() -> (u32, u32, u32) {
-    let count = MOTION_COUNT.load(Ordering::Acquire);
+    let value = coherent_metrics();
     (
-        count,
-        MOTION_AVG_US.load(Ordering::Relaxed),
-        MOTION_WORST_US.load(Ordering::Relaxed),
+        value.motion_count,
+        value.motion_average_us(),
+        value.motion_worst_us,
     )
 }
+#[allow(dead_code)]
 pub fn vs_cadence() -> (u32, u32, u32) {
-    let count = VS_COUNT.load(Ordering::Acquire);
-    (
-        count,
-        VS_AVG_US.load(Ordering::Relaxed),
-        VS_WORST_US.load(Ordering::Relaxed),
-    )
+    let value = coherent_metrics();
+    (value.vs_count, value.vs_average_us(), value.vs_worst_us)
 }
 #[cfg(not(test))]
 pub fn run(mut panel: crate::panel::Panel) -> ! {
     use esp_hal::{delay::Delay, time::Instant};
     let mut cadence = CompletionCadence::default();
     let mut vs_cadence = CompletionCadence::default();
+    let mut completed_frames = 0u32;
     loop {
         if let Some(frame) = take_job() {
             let start = Instant::now();
@@ -386,31 +374,25 @@ pub fn run(mut panel: crate::panel::Panel) -> ! {
                     panel.present_game(pixels, false, bonus_header, || {})
                 }
             }
-            LAST_PUSH_US.store(start.elapsed().as_micros() as u32, Ordering::Relaxed);
+            let push_us = start.elapsed().as_micros() as u32;
             let completed_us = Instant::now().duration_since_epoch().as_micros();
-            if cadence.record(
+            cadence.record(
                 completed_us,
                 matches!(frame.job.update, Update::Reels | Update::ReelsVs),
-            ) {
-                MOTION_AVG_US.store(
-                    (cadence.sum / cadence.count as u64).min(u32::MAX as u64) as u32,
-                    Ordering::Relaxed,
-                );
-                MOTION_WORST_US.store(cadence.worst.min(u32::MAX as u64) as u32, Ordering::Relaxed);
-                MOTION_COUNT.store(cadence.count, Ordering::Release);
-            }
-            if vs_cadence.record(completed_us, matches!(frame.job.update, Update::ReelsVs)) {
-                VS_AVG_US.store(
-                    (vs_cadence.sum / vs_cadence.count as u64).min(u32::MAX as u64) as u32,
-                    Ordering::Relaxed,
-                );
-                VS_WORST_US.store(
-                    vs_cadence.worst.min(u32::MAX as u64) as u32,
-                    Ordering::Relaxed,
-                );
-                VS_COUNT.store(vs_cadence.count, Ordering::Release);
-            }
-            COMMITTED.fetch_add(1, Ordering::Release);
+            );
+            vs_cadence.record(completed_us, matches!(frame.job.update, Update::ReelsVs));
+            completed_frames = completed_frames.wrapping_add(1);
+            METRICS.publish(PanelMetrics {
+                frames: completed_frames,
+                last_sequence: frame.job.sequence,
+                last_push_us: push_us,
+                motion_count: cadence.count,
+                motion_total_us: cadence.sum,
+                motion_worst_us: cadence.worst.min(u64::from(u32::MAX)) as u32,
+                vs_count: vs_cadence.count,
+                vs_total_us: vs_cadence.sum,
+                vs_worst_us: vs_cadence.worst.min(u64::from(u32::MAX)) as u32,
+            });
             drop(frame);
         } else {
             Delay::new().delay_micros(20);

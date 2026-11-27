@@ -1,0 +1,162 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "round_panel_layout-build",
+      "passed": true,
+      "command": [
+        "rustc",
+        "+stable",
+        "--edition=2024",
+        "--test",
+        "firmware/src/round_panel_layout.rs",
+        "-o",
+        "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/preferences-release-checks/round_panel_layout"
+      ],
+      "test_counts": []
+    },
+    {
+      "check": "round_panel_layout",
+      "passed": true,
+      "command": [
+        "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/preferences-release-checks/round_panel_layout"
+      ],
+      "test_counts": [
+        7
+      ]
+    },
+    {
+      "check": "panel_worker-build",
+      "passed": true,
+      "command": [
+        "rustc",
+        "+stable",
+        "--edition=2024",
+        "--test",
+        "firmware/src/panel_worker_host.rs",
+        "-o",
+        "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/preferences-release-checks/panel_worker"
+      ],
+      "test_counts": []
+    },
+    {
+      "check": "panel_worker",
+      "passed": true,
+      "command": [
+        "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/preferences-release-checks/panel_worker"
+      ],
+      "test_counts": [
+        14
+      ]
+    },
+    {
+      "check": "buttons-build",
+      "passed": true,
+      "command": [
+        "rustc",
+        "+stable",
+        "--edition=2024",
+        "--test",
+        "firmware/src/buttons.rs",
+        "-o",
+        "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/preferences-release-checks/buttons"
+      ],
+      "test_counts": []
+    },
+    {
+      "check": "buttons",
+      "passed": true,
+      "command": [
+        "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/preferences-release-checks/buttons"
+      ],
+      "test_counts": [
+        12
+      ]
+    },
+    {
+      "check": "te_probe-build",
+      "passed": true,
+      "command": [
+        "rustc",
+        "+stable",
+        "--edition=2024",
+        "--test",
+        "firmware/src/te_probe.rs",
+        "-o",
+        "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/preferences-release-checks/te_probe"
+      ],
+      "test_counts": []
+    },
+    {
+      "check": "te_probe",
+      "passed": true,
+      "command": [
+        "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/preferences-release-checks/te_probe"
+      ],
+      "test_counts": [
+        5
+      ]
+    },
+    {
+      "check": "frame_dump-build",
+      "passed": true,
+      "command": [
+        "rustc",
+        "+stable",
+        "--edition=2024",
+        "--test",
+        "firmware/src/frame_dump.rs",
+        "-o",
+        "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/preferences-release-checks/frame_dump"
+      ],
+      "test_counts": []
+    },
+    {
+      "check": "frame_dump",
+      "passed": true,
+      "command": [
+        "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/preferences-release-checks/frame_dump"
+      ],
+      "test_counts": [
+        2
+      ]
+    },
+    {
+      "check": "source-scene",
+      "passed": true,
+      "command": [
+        "node",
+        "tests/fixtures/scene_order/check.cjs"
+      ],
+      "test_counts": []
+    },
+    {
+      "check": "native-order",
+      "passed": true,
+      "command": [
+        "node",
+        "tests/fixtures/scene_order/native-render.cjs"
+      ],
+      "test_counts": []
+    },
+    {
+      "check": "win-groups",
+      "passed": true,
+      "command": [
+        "node",
+        "tests/fixtures/win_groups/replay.cjs"
+      ],
+      "test_counts": []
+    },
+    {
+      "check": "cleanup-safety",
+      "passed": true,
+      "command": [
+        "python3",
+        "tools/test_cleanup_builds.py"
+      ],
+      "test_counts": []
+    }
+  ],
+  "standalone_tests": 40
+}

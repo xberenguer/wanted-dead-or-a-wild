@@ -1,0 +1,46 @@
+{
+  "result": "No blocker found in frozen timing patch or actual integrated production diff",
+  "review": "Read-only source/diff/candidate-hash/test-log review; no duplicate Cargo/rustc/SDK or hardware run",
+  "files": {
+    "firmware/src/main.rs": {
+      "sha256": "644ee694ba76472d6ab04f3af6ac8eba87ed7ef66114c4679c1afd8d95f3165d",
+      "matches_frozen_candidate": true
+    },
+    "firmware/src/panel_worker.rs": {
+      "sha256": "91e5b427e3f537fbde20fa84c85fc690f1d2148cffaefbc1138ac3c41767dd38",
+      "matches_frozen_candidate": true
+    },
+    "firmware/src/runtime_metrics.rs": {
+      "sha256": "dca389b9218fb8279dd6cf3850adc946d4cfaaf0d58cd52384d66f7cb3f8ef46",
+      "matches_frozen_candidate": true
+    },
+    "firmware/src/panel_worker_host.rs": {
+      "sha256": "df67f7d3f13359301b167ad9bd4c741a87715724cd1dcf74ad31c94e6b1a1a97",
+      "matches_frozen_candidate": true
+    },
+    ".github/workflows/host.yml": {
+      "sha256": "eafd0cb8de9f556de92f85c0aaaf4d1538ed09102874a1ed5183d8a16b73684b",
+      "matches_frozen_candidate": true
+    }
+  },
+  "single_publisher": "Exactly one native METRICS.publish site in worker run, after blocking transfer completes and before releasing ReadFrame. No callback/wait inside publication.",
+  "snapshot": "Generation odd\u219211 atomic words\u2192even uses SeqCst throughout. Main tries once per periodic status:1load if busy,otherwise13loads; never retries/spins. Old coherent sample is retained and stale flag set onrace. Legacy unbounded getters are not called by main.",
+  "cadence": "Worker motion and VS counters/sums are lifetime totals over consecutive admitted jobs; Full/Game breaks motion, nonReelsVs breaksVS. No large admitted gap filtering. Producer now uses same consecutive partial admission logic at render starts.",
+  "save_span": "save_start wraps typedgate/canonicalbuild/synchronouscallback/outcome map. Drain includes sound.pump insidewait_idle. Standalone before/afterpumps are disjoint. Store span includesRefCellborrow,encode,CRC,erase/program,driverguards. SaveMetrics.record andperiodicprinting are outside measuredgate span.",
+  "save_safety": "Typedpreference gate/retry andStoreuncertainty unchanged by timing patch. framepooldrain, pre/postaudio pump andexclusiveflashborrow preserved. No rendering/game/sourceclock scheduling or partition change.",
+  "ci": "host.yml compiles panel_worker_host.rs. That declares runtime_metrics once; worker imports same module. WorkCargoautotests=false, libtest=false, oneexplicit hostwrapper target;7helper+7pool/cadence=14distincttests perrunner, not28newtests.",
+  "evidence_reviewed": {
+    "work_cargo_release": "14PASS",
+    "standalone_rustc_Dwarnings": "same14PASS",
+    "no_std_library_check": "PASS",
+    "status_format": "72placeholders/72arguments compilecheckPASS",
+    "git_diff_check": "PASS"
+  },
+  "interpretation_limits": [
+    "Panel snapshot coherence does not synchronize currentApp phase/render_us with lastcompletedpanel sequence",
+    "render_us andpush_us may describe differentpipelineframes; do not sum as matchedframe latency",
+    "Exactwindow averages use delta(rawpaneltotal)/delta(panelcount); worst remains lifetimeworst",
+    "Producer legacyavg isrounded andno producer rawsum isoutput, soavg\u00d7count isnot exactwindowtotal",
+    "Newnative SDK/root suite/device validation are root-owned; no nativeFPS, opticaltearing oraudioacceptance result inferred"
+  ]
+}
