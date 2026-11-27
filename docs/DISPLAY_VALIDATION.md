@@ -2,9 +2,15 @@
 
 This records observed evidence and a read-only driver audit. It does not claim the whole game is tear-free or always runs above 30 FPS.
 
-## Recorded v0.2.1 hardware result
+## Recorded installed v0.2.2 result
 
-[release/verification.json](../release/verification.json) and [release/device-timing.log](../release/device-timing.log) record a short base-game autoplay test on the Waveshare ESP32-S3-Touch-AMOLED-1.75C:
+[release/verification-v0.2.2.json](../release/verification-v0.2.2.json) and [release/device-timing.log](../release/device-timing.log) record the hash-verified installed build. Autoplay continued from a saved Train intro through ten free spins and the summary into base play, then stopped on command. Its 1,562 steady reel-display completion intervals averaged 27,502 microseconds (36.36 FPS), with a worst interval of 33,708 microseconds and zero audio underruns. The user's 3% volume was preserved. Full and scene-change transfers are excluded, and the result does not establish a 30 FPS minimum for every frame.
+
+v0.2.3 is installed and device-tested. It passed 122 host/standalone checks. The new Volume editor preserved 1% while music was enabled. Its recorded steady run spans 654 panel-completion intervals: 26.772 ms average (37.35 FPS), 30.952 ms worst, and zero audio underruns. Full/scene changes are excluded. See [its verification](../release/verification-v0.2.3.json). Startup TE measurements are recorded separately: 32 samples, 16.876 ms average period, 0.627 ms high pulse, and 15 µs maximum polling gap; the screen was black and amplifier muted, then TE was disabled. This establishes timing evidence, not an optical tearing fix or a live-content rate guarantee.
+
+## Historical v0.2.1 hardware result
+
+[release/verification-v0.2.1.json](../release/verification-v0.2.1.json) and [release/device-timing-v0.2.1.log](../release/device-timing-v0.2.1.log) record a short base-game autoplay test on the Waveshare ESP32-S3-Touch-AMOLED-1.75C:
 
 | Measurement | Recorded result |
 | --- | --- |
@@ -18,7 +24,9 @@ These are actual transfer-completion intervals, not producer/render-start or que
 
 ## Panel addressing and transfer audit
 
-The CO5300 has a native 466 by 466 canvas. The driver applies a software 90-degree rotation and a six-column controller offset. The maximum reel update is the logical rectangle `(70, 70, 327, 327)`, containing the 325-square reel grid and frame. In the current unflipped orientation, this maps exactly to native `(69, 70, 327, 327)`.
+The CO5300 has a native 466 by 466 canvas. The driver applies a software 90-degree rotation and a six-column controller offset. The current canonical reel rectangle is logical `(80, 103, 305, 275)`, mapping to native `(88, 80, 275, 305)` in the unflipped orientation. Cabinet geometry remains unchanged for the v0.2.3 readability update.
+
+The earlier audit below used logical `(70, 70, 327, 327)`, containing the then-current 325-square grid and frame, mapping to native `(69, 70, 327, 327)`. Its seven-row edge-tile discussion is historical geometry evidence, not the current reel bounds.
 
 The transfer uses native tiles up to 64 by 56 pixels. Host checks cover all 217,156 framebuffer pixels, both orientations, RGB565 byte order, partial-rectangle bounds, and edge tiles. All seven checks passed during the read-only audit on 2026-11-27. This supports the packing/address calculation; it does not test panel electrical timing or scanout.
 

@@ -1,0 +1,137 @@
+{
+  "wordWrap": false,
+  "wordWrapProof": "Wu.prepareResources case2: omitted resource wordWrap becomes null!=a&&a=false.",
+  "methodOffsets": {
+    "splitRawText": 178420,
+    "initGlyphs": 180227,
+    "applyStyleTile": 1077119,
+    "resizeTo": 255023
+  },
+  "layouts": [
+    {
+      "text": "WILDS",
+      "initialLines": [
+        "WILDS"
+      ],
+      "initialWidth": 122,
+      "initialHeight": 73,
+      "fittedSize": 48,
+      "fontScale": 1,
+      "heightScale": 1,
+      "finalLines": [
+        "WILDS"
+      ],
+      "maxWidthAfterHeightFit": 150,
+      "textureSize": [
+        150,
+        100
+      ],
+      "textOffset": [
+        14,
+        13.5
+      ],
+      "placements": [
+        {
+          "id": 87,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": 73,
+          "x": 42,
+          "y": 0
+        },
+        {
+          "id": 76,
+          "x": 56,
+          "y": 0
+        },
+        {
+          "id": 68,
+          "x": 74,
+          "y": 0
+        },
+        {
+          "id": 83,
+          "x": 100,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "text": "MULTIPLIER",
+      "initialLines": [
+        "MULTIPLIER"
+      ],
+      "initialWidth": 214,
+      "initialHeight": 53.3125,
+      "fittedSize": 33,
+      "fontScale": 0.6875,
+      "heightScale": 1,
+      "finalLines": [
+        "MULTIPLIER"
+      ],
+      "maxWidthAfterHeightFit": 150,
+      "textureSize": [
+        150,
+        100
+      ],
+      "textOffset": [
+        4.5625,
+        23.34375
+      ],
+      "placements": [
+        {
+          "id": 77,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": 85,
+          "x": 22.0625,
+          "y": 0
+        },
+        {
+          "id": 76,
+          "x": 40.6875,
+          "y": 0
+        },
+        {
+          "id": 84,
+          "x": 50.375,
+          "y": 0
+        },
+        {
+          "id": 73,
+          "x": 63.5,
+          "y": 0
+        },
+        {
+          "id": 80,
+          "x": 72.5,
+          "y": 0
+        },
+        {
+          "id": 76,
+          "x": 87.6875,
+          "y": 0
+        },
+        {
+          "id": 73,
+          "x": 99.4375,
+          "y": 0
+        },
+        {
+          "id": 69,
+          "x": 108.4375,
+          "y": 0
+        },
+        {
+          "id": 82,
+          "x": 123.625,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

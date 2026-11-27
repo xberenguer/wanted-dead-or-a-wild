@@ -1,0 +1,399 @@
+{
+  "reference": "https://static-live.hacksawgaming.com/1067/1.75.1/",
+  "official_paths": [
+    "assets/desc.json",
+    "assets/default/common/atlas/dead_mans_digits.atlas",
+    "assets/default/common/atlas/dead_mans_digits.ktx2"
+  ],
+  "decode": "Existing decode.cjs and Basis KTX2 transcoder, RGBA8 target13; no synthesized pixels.",
+  "source_sha256": {
+    "desc.json": "bcf02db38be482d14ce4a6d6803f80326de0ca94e972b2fd68cff9651bdedcd1",
+    "dead_mans_digits.atlas": "f1554ffd9eec4aa38a3d63a931cb5ec727495a03e50fc91dd6020c41bfa316aa",
+    "dead_mans_digits.ktx2": "8c2a55cc9974d5408f1430a500c8ad3ce38db1717d61b89d2ec743082c0265fb",
+    "dead_mans_digits.rgba": "a0d89a6cf4afd454ac3871bc224a7b5c6b55d262dda5b745a7f6cfd3c0365e70"
+  },
+  "sheet_size": [
+    512,
+    512
+  ],
+  "glyphs": [
+    {
+      "name": "0",
+      "char": "0",
+      "xy": [
+        1,
+        113
+      ],
+      "trim_size": [
+        66,
+        92
+      ],
+      "original_size": [
+        66,
+        118
+      ],
+      "offset_bottom_left": [
+        0,
+        11
+      ],
+      "offset_top_left": [
+        0,
+        15,
+        66,
+        107
+      ],
+      "canvas_png": "0.png"
+    },
+    {
+      "name": "1",
+      "char": "1",
+      "xy": [
+        53,
+        394
+      ],
+      "trim_size": [
+        38,
+        90
+      ],
+      "original_size": [
+        66,
+        118
+      ],
+      "offset_bottom_left": [
+        14,
+        12
+      ],
+      "offset_top_left": [
+        14,
+        16,
+        52,
+        106
+      ],
+      "canvas_png": "1.png"
+    },
+    {
+      "name": "2",
+      "char": "2",
+      "xy": [
+        111,
+        1
+      ],
+      "trim_size": [
+        51,
+        91
+      ],
+      "original_size": [
+        66,
+        118
+      ],
+      "offset_bottom_left": [
+        7,
+        12
+      ],
+      "offset_top_left": [
+        7,
+        15,
+        58,
+        106
+      ],
+      "canvas_png": "2.png"
+    },
+    {
+      "name": "3",
+      "char": "3",
+      "xy": [
+        1,
+        394
+      ],
+      "trim_size": [
+        50,
+        91
+      ],
+      "original_size": [
+        66,
+        118
+      ],
+      "offset_bottom_left": [
+        8,
+        11
+      ],
+      "offset_top_left": [
+        8,
+        16,
+        58,
+        107
+      ],
+      "canvas_png": "3.png"
+    },
+    {
+      "name": "4",
+      "char": "4",
+      "xy": [
+        69,
+        95
+      ],
+      "trim_size": [
+        58,
+        91
+      ],
+      "original_size": [
+        66,
+        118
+      ],
+      "offset_bottom_left": [
+        4,
+        11
+      ],
+      "offset_top_left": [
+        4,
+        16,
+        62,
+        107
+      ],
+      "canvas_png": "4.png"
+    },
+    {
+      "name": "5",
+      "char": "5",
+      "xy": [
+        55,
+        1
+      ],
+      "trim_size": [
+        54,
+        92
+      ],
+      "original_size": [
+        66,
+        118
+      ],
+      "offset_bottom_left": [
+        6,
+        11
+      ],
+      "offset_top_left": [
+        6,
+        15,
+        60,
+        107
+      ],
+      "canvas_png": "5.png"
+    },
+    {
+      "name": "6",
+      "char": "6",
+      "xy": [
+        56,
+        207
+      ],
+      "trim_size": [
+        59,
+        91
+      ],
+      "original_size": [
+        66,
+        118
+      ],
+      "offset_bottom_left": [
+        3,
+        11
+      ],
+      "offset_top_left": [
+        3,
+        16,
+        62,
+        107
+      ],
+      "canvas_png": "6.png"
+    },
+    {
+      "name": "7",
+      "char": "7",
+      "xy": [
+        63,
+        300
+      ],
+      "trim_size": [
+        53,
+        89
+      ],
+      "original_size": [
+        66,
+        118
+      ],
+      "offset_bottom_left": [
+        6,
+        11
+      ],
+      "offset_top_left": [
+        6,
+        18,
+        59,
+        107
+      ],
+      "canvas_png": "7.png"
+    },
+    {
+      "name": "8",
+      "char": "8",
+      "xy": [
+        1,
+        207
+      ],
+      "trim_size": [
+        53,
+        92
+      ],
+      "original_size": [
+        66,
+        118
+      ],
+      "offset_bottom_left": [
+        6,
+        11
+      ],
+      "offset_top_left": [
+        6,
+        15,
+        59,
+        107
+      ],
+      "canvas_png": "8.png"
+    },
+    {
+      "name": "9",
+      "char": "9",
+      "xy": [
+        1,
+        301
+      ],
+      "trim_size": [
+        60,
+        91
+      ],
+      "original_size": [
+        66,
+        118
+      ],
+      "offset_bottom_left": [
+        3,
+        11
+      ],
+      "offset_top_left": [
+        3,
+        16,
+        63,
+        107
+      ],
+      "canvas_png": "9.png"
+    },
+    {
+      "name": "slash",
+      "char": "/",
+      "xy": [
+        1,
+        1
+      ],
+      "trim_size": [
+        52,
+        110
+      ],
+      "original_size": [
+        66,
+        118
+      ],
+      "offset_bottom_left": [
+        7,
+        2
+      ],
+      "offset_top_left": [
+        7,
+        6,
+        59,
+        116
+      ],
+      "canvas_png": "slash.png"
+    },
+    {
+      "name": "x",
+      "char": "x",
+      "xy": [
+        117,
+        188
+      ],
+      "trim_size": [
+        45,
+        63
+      ],
+      "original_size": [
+        66,
+        118
+      ],
+      "offset_bottom_left": [
+        10,
+        21
+      ],
+      "offset_top_left": [
+        10,
+        34,
+        55,
+        97
+      ],
+      "canvas_png": "x.png"
+    }
+  ],
+  "source": {
+    "main_js_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+    "addDeadHandScenery_offset": 1171949,
+    "parent": "Holder child of gameModel.reelBg; reelBg world y+.15 at main.js1229203.",
+    "labels": {
+      "wilds_position_world": [
+        -1.12,
+        1.33,
+        0.1
+      ],
+      "multiplier_position_world": [
+        1.13,
+        1.33,
+        0.1
+      ],
+      "font": "sancreek_regular",
+      "size": 48,
+      "color": "#C79A39",
+      "letter_spacing": -2,
+      "align": "MultilineCenter",
+      "multiline": true,
+      "max_size": [
+        150,
+        100
+      ],
+      "wilds_scale": 1,
+      "multiplier_scale": 1.2,
+      "raster_fit_note": "Exact kc.applyStyleTile fitting and shadow raster not reproduced by this extraction."
+    },
+    "values": {
+      "wilds_position_world": [
+        -1.12,
+        1.2,
+        0.1
+      ],
+      "multiplier_position_world": [
+        1.13,
+        1.2,
+        0.1
+      ],
+      "initial_wilds": 0,
+      "initial_multiplier": 1,
+      "multiplier_suffix": "x",
+      "scale": 0.7,
+      "resource": "TileCharacters(dead_mans_digits)",
+      "alignment": "Center (default in showText switch at971785)",
+      "space": 0,
+      "char_spacing": 0,
+      "prepareResources_offset": 973638,
+      "showChars_offset": 978078,
+      "reference_size": 512
+    },
+    "scale_warning": "Value glyph scale.7 is independent of cabinet image scale1.6. Restore66x118 atlas canvases and then apply the .7/512 world scale. Parent world coordinates share the canonical reel/cabinet projection."
+  }
+}

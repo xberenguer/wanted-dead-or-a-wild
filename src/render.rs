@@ -6,6 +6,9 @@ use crate::{
 use core::fmt::Write;
 pub const W: usize = 466;
 pub const PIXELS: usize = W * W;
+pub const HUD_RECT: (i32, i32, i32, i32) = (108, 399, 251, 31);
+pub const FREE_SPINS_RECT: (i32, i32, i32, i32) = (185, 433, 96, 21);
+pub const DEAD_COUNTER_RECT: (i32, i32, i32, i32) = (88, 70, 310, 33);
 pub use crate::layout::{
     REEL_HEIGHT, REEL_PITCH_X, REEL_PITCH_Y, REEL_WIDTH, REEL_X, REEL_Y, STATIC_DX, STATIC_DY,
     SYMBOL_SIDE, WIN_DX, WIN_DY,
@@ -299,23 +302,19 @@ impl Canvas<'_> {
             (REEL_X, REEL_Y, REEL_WIDTH, REEL_HEIGHT),
         );
     }
-    fn header_center(&mut self, s: &str, y: i32, font: &[Glyph], color: u16) {
-        let x = (W as i32 - Self::text_width(s, font)) / 2;
-        self.text_clipped(s, x, y, font, color, (92, 22, 282, 48));
-    }
-    fn hud_value(&mut self, s: &str, x: i32, width: i32) {
+    fn hud_value(&mut self, s: &str, x: i32, y: i32, width: i32, height: i32) {
         let font = assets::HUD_VALUE;
         let full_width = Self::text_width(s, font).max(1);
         let fitted_width = full_width.min(width);
         // The original UI reduces the font size for long values. Preserve
         // that behavior, including both dimensions and the value baseline.
-        let baseline = 433;
+        let baseline = y + 17; // HacksawUI Bold16 ascent.
         let mut cursor = 0;
         for c in s.bytes() {
             if let Some(g) = font.iter().find(|g| g.c == c) {
                 let im = assets::IMAGES[g.image];
                 let left = x + (cursor + g.x) * fitted_width / full_width;
-                let top = baseline + (g.y - 13) * fitted_width / full_width;
+                let top = baseline + (g.y - 17) * fitted_width / full_width;
                 let w = (im.w as i32 * fitted_width / full_width).max(1);
                 let h = (im.h as i32 * fitted_width / full_width).max(1);
                 for dy in 0..h {
@@ -327,7 +326,8 @@ impl Canvas<'_> {
                         let ink = u16::from_le_bytes([self.data[at], self.data[at + 1]]);
                         let px = left + dx;
                         let py = top + dy;
-                        if ink != 0xf81f && px >= x && px < x + width && (407..435).contains(&py) {
+                        if ink != 0xf81f && px >= x && px < x + width && py >= y && py < y + height
+                        {
                             self.pixel(px, py, rgb(250, 250, 250));
                         }
                     }
@@ -335,6 +335,53 @@ impl Canvas<'_> {
                 cursor += g.advance;
             }
         }
+    }
+    fn counter_value(&mut self, text: &str, center: (i32, i32)) {
+        let mut x = center.0 - Self::text_width(text, assets::COUNTER_VALUE) / 2;
+        let (cx, cy, cw, ch) = DEAD_COUNTER_RECT;
+        for c in text.bytes() {
+            if let Some(glyph) = assets::COUNTER_VALUE.iter().find(|g| g.c == c) {
+                let im = assets::IMAGES[glyph.image];
+                self.image_clipped(
+                    glyph.image,
+                    x,
+                    center.1 - im.h as i32 / 2,
+                    im.w,
+                    im.h,
+                    cx,
+                    cy,
+                    cw,
+                    ch,
+                );
+                x += glyph.advance;
+            }
+        }
+    }
+    /// Original Dead Man's Hand counter artwork and source-derived positions.
+    /// Restore the cabinet pixels before changing digits; never cover the logo
+    /// with a substitute panel or tint the genuine atlas glyphs as plain text.
+    pub fn draw_dead_counters(&mut self, g: &game::Game) {
+        if !matches!(g.mode, Mode::Collect | Mode::Showdown) {
+            return;
+        }
+        let (cx, cy, cw, ch) = DEAD_COUNTER_RECT;
+        self.image_clipped(3, 0, 0, W, W, cx, cy, cw, ch);
+        for (id, (x, y)) in [
+            (assets::DEAD_WILDS_LABEL, assets::DEAD_WILDS_LABEL_AT),
+            (
+                assets::DEAD_MULTIPLIER_LABEL,
+                assets::DEAD_MULTIPLIER_LABEL_AT,
+            ),
+        ] {
+            let im = assets::IMAGES[id];
+            self.image_clipped(id, x, y, im.w, im.h, cx, cy, cw, ch);
+        }
+        let mut wilds = Text::new();
+        let mut multiplier = Text::new();
+        let _ = write!(wilds, "{}", g.collected);
+        let _ = write!(multiplier, "{}x", g.multiplier);
+        self.counter_value(wilds.str(), assets::DEAD_WILDS_CENTER);
+        self.counter_value(multiplier.str(), assets::DEAD_MULTIPLIER_CENTER);
     }
     /// Original HTML HUD grouping, moved inward to fit the round panel.
     /// FeatureCounterLabel remains FREE SPINS in the official client, even
@@ -344,55 +391,107 @@ impl Canvas<'_> {
         let primary = rgb(13, 13, 13);
         let panel = rgb(38, 38, 38);
         let text = rgb(250, 250, 250);
-        self.rect(121, 406, 224, 30, primary);
-        self.rect(122, 407, 22, 28, panel);
-        self.rect(147, 407, 83, 28, panel);
-        self.rect(233, 407, 111, 28, panel);
+        let bet = hud_money(g.bet() as u64);
+        // All selectable bets retain their full16px font. The other two
+        // amounts share the remaining space; common balances/wins also fit
+        // at full size, and long values shrink only within their own field.
+        let bet_width = Self::text_width(bet.str(), assets::HUD_VALUE).max(41);
+        let balance_width = (207 - bet_width) / 2;
+        let bet_x = 136 + balance_width + 6;
+        let win_x = bet_x + bet_width + 6;
+        let win_width = 355 - win_x;
+        self.rect(HUD_RECT.0, HUD_RECT.1, HUD_RECT.2, HUD_RECT.3, primary);
+        self.rect(109, 400, 23, 29, panel);
+        self.rect(134, 400, win_x - 139, 29, panel);
+        self.rect(win_x - 2, 400, 357 - (win_x - 2), 29, panel);
         let icon = assets::IMAGES[assets::HUD_MENU_ICON];
         self.image_clipped(
             assets::HUD_MENU_ICON,
-            125,
-            415,
+            112,
+            408,
             icon.w,
             icon.h,
-            122,
-            407,
-            22,
-            28,
+            109,
+            400,
+            23,
+            29,
         );
-        self.text_clipped("BALANCE", 150, 407, assets::HUD, text, (150, 407, 46, 12));
-        self.text_clipped("BET", 201, 407, assets::HUD, text, (201, 407, 26, 12));
-        self.hud_value(hud_money(g.credits).str(), 150, 46);
-        self.hud_value(hud_money(g.bet() as u64).str(), 201, 26);
+        self.text_clipped(
+            "BALANCE",
+            136,
+            399,
+            assets::HUD,
+            text,
+            (136, 399, balance_width, 12),
+        );
+        self.text_clipped(
+            "BET",
+            bet_x,
+            399,
+            assets::HUD,
+            text,
+            (bet_x, 399, bet_width, 12),
+        );
+        self.hud_value(hud_money(g.credits).str(), 136, 409, balance_width, 21);
+        self.hud_value(bet.str(), bet_x, 409, bet_width, 21);
+        let background = match g.mode {
+            Mode::Base => 0,
+            Mode::Train => 1,
+            Mode::Duel => 2,
+            _ => 3,
+        };
+        // Clearing from the real background also removes a dismissed badge.
+        self.image_clipped(
+            background,
+            0,
+            0,
+            W,
+            W,
+            FREE_SPINS_RECT.0,
+            FREE_SPINS_RECT.1,
+            FREE_SPINS_RECT.2,
+            FREE_SPINS_RECT.3,
+        );
         // WIN is the current base spin; TOTAL WIN accumulates the feature.
         if g.mode == Mode::Base {
-            self.text_clipped("WIN", 237, 407, assets::HUD, text, (237, 407, 104, 12));
-            self.hud_value(hud_money(g.last_win).str(), 237, 104);
-        } else {
-            self.text_clipped("TOTAL WIN", 237, 407, assets::HUD, text, (237, 407, 51, 12));
             self.text_clipped(
-                "FREE SPINS",
-                296,
-                407,
+                "WIN",
+                win_x,
+                399,
                 assets::HUD,
                 text,
-                (296, 407, 46, 12),
+                (win_x, 399, win_width, 12),
             );
-            // Original divider color #adb5bd at 25% opacity over #262626.
-            self.rect(291, 411, 1, 20, rgb(72, 74, 76));
-            self.hud_value(hud_money(g.bonus_win).str(), 237, 51);
+            self.hud_value(hud_money(g.last_win).str(), win_x, 409, win_width, 21);
+        } else {
+            self.text_clipped(
+                "TOTAL WIN",
+                win_x,
+                399,
+                assets::HUD,
+                text,
+                (win_x, 399, win_width, 12),
+            );
+            self.rect(
+                FREE_SPINS_RECT.0,
+                FREE_SPINS_RECT.1,
+                FREE_SPINS_RECT.2,
+                FREE_SPINS_RECT.3,
+                primary,
+            );
+            self.rect(186, 434, 94, 19, panel);
+            self.text_clipped(
+                "FREE SPINS",
+                190,
+                438,
+                assets::HUD,
+                text,
+                (190, 438, 49, 12),
+            );
+            self.hud_value(hud_money(g.bonus_win).str(), win_x, 409, win_width, 21);
             let mut remaining = Text::new();
             let _ = write!(remaining, "{}", g.remaining);
-            self.hud_value(remaining.str(), 296, 46);
-        }
-    }
-    fn mask_circle_rect(&mut self, x: i32, y: i32, w: i32, h: i32) {
-        for yy in y.max(0)..(y + h).min(W as i32) {
-            for xx in x.max(0)..(x + w).min(W as i32) {
-                if (xx - 233) * (xx - 233) + (yy - 233) * (yy - 233) > 233 * 233 {
-                    self.pixels[yy as usize * W + xx as usize] = 0;
-                }
-            }
+            self.hud_value(remaining.str(), 246, 433, 30, 20);
         }
     }
     pub fn draw(&mut self, app: &App, now: u32) {
@@ -412,6 +511,7 @@ impl Canvas<'_> {
             }
         }
         if app.screen != Screen::Game {
+            self.draw_dead_counters(&app.game);
             self.overlay(app, now);
             return;
         }
@@ -424,30 +524,9 @@ impl Canvas<'_> {
             return;
         }
         let g = &app.game;
-        if g.mode != Mode::Base {
-            self.rect(92, 22, 282, 48, rgb(23, 19, 13));
-            self.header_center(g.mode.title(), 24, assets::UI, GOLD);
-        }
+        self.draw_dead_counters(g);
         self.draw_reels(app, now);
         self.draw_hud(app);
-        if g.mode != Mode::Base {
-            let mut t = Text::new();
-            if g.mode == Mode::Collect {
-                let _ = write!(
-                    t,
-                    "{} WILDS  {}x  {} LEFT",
-                    g.collected, g.multiplier, g.remaining
-                );
-            } else {
-                let _ = write!(
-                    t,
-                    "{} LEFT   TOTAL {}",
-                    g.remaining,
-                    money(g.bonus_win).str()
-                );
-            }
-            self.header_center(t.str(), 48, assets::UI, IVORY);
-        }
         if matches!(g.phase, Phase::Intro | Phase::Summary) {
             self.game_panel(178, 126);
             self.game_center(
@@ -483,9 +562,6 @@ impl Canvas<'_> {
         if now < app.message_until {
             self.game_panel(217, 34);
             self.game_center(app.message, 223, assets::UI, IVORY)
-        }
-        if g.mode != Mode::Base {
-            self.mask_circle_rect(92, 22, 282, 48);
         }
     }
     /// Copy one native symbol through the real cabinet window. The full
@@ -790,16 +866,19 @@ impl Canvas<'_> {
                     };
                     self.text(val.str(), 328, y, assets::UI, GREEN);
                 }
-                self.center(
-                    if app.selected == 11 {
-                        "LEFT: QUIETER  HOLD LEFT: LOUDER"
-                    } else {
-                        "RIGHT: NEXT   LEFT: SELECT"
-                    },
-                    355,
-                    assets::UI,
-                    GOLD,
-                );
+                self.center("RIGHT: NEXT   LEFT: SELECT", 355, assets::UI, GOLD);
+            }
+            Screen::Volume => {
+                let text = rgb(250, 250, 250);
+                self.rect(63, 112, 340, 272, rgb(13, 13, 13));
+                self.rect(84, 168, 298, 80, rgb(38, 38, 38));
+                self.center("VOLUME", 130, assets::UI, text);
+                let mut value = Text::new();
+                let _ = write!(value, "{}%", app.volume);
+                self.center(value.str(), 185, assets::SETTING_VALUE, text);
+                self.center("LEFT: QUIETER", 271, assets::UI, text);
+                self.center("RIGHT: LOUDER", 298, assets::UI, text);
+                self.center("HOLD RIGHT: BACK", 348, assets::UI, rgb(173, 181, 189));
             }
             Screen::Confirm => {
                 self.center("BUY BONUS", 128, assets::SANCREEK, GOLD);
@@ -871,7 +950,7 @@ impl Canvas<'_> {
                             "LEFT TAP: SPIN / CONTINUE",
                             "LEFT HOLD: AUTOPLAY / STOP",
                             "RIGHT TAP / HOLD: MENU",
-                            "VOLUME: 1% STEPS TO MUTE",
+                            "VOLUME: LEFT - / RIGHT +",
                             "BOTH HOLD 2 SEC: RESTART",
                             "MENU RIGHT: NEXT / HOLD BACK",
                             "MENU LEFT: SELECT / CHANGE",
@@ -898,7 +977,9 @@ impl Canvas<'_> {
             }
             _ => {}
         }
-        self.center("HOLD RIGHT TO RETURN", 400, assets::UI, IVORY);
+        if app.screen != Screen::Volume {
+            self.center("HOLD RIGHT TO RETURN", 400, assets::UI, IVORY);
+        }
         if now < app.message_until {
             self.panel(219, 32);
             self.center(app.message, 223, assets::UI, GOLD)

@@ -4,17 +4,21 @@ Offline recreation of **Wanted Dead or a Wild**, for the ESP32-S3 Waveshare ESP3
 
 ## Play
 
+These controls describe the v0.2.3 source update, which is awaiting device validation. The recorded installed build is still v0.2.2.
+
 Volume defaults to 10%, startup volume is capped at 10%, and the codec output gain is reduced. USB commands `m` mute immediately, `v` selects 10%, and `-` / `+` adjust by two points.
 
-- Large left tap: spin, stop reels early, skip an award, or continue a bonus screen. In menus it selects.
-- Small right tap or hold: open the menu directly on Volume. In menus right tap advances, right hold returns.
+- Large left tap in the game: spin, stop reels early, skip an award, or continue a bonus screen. In the Menu, left selects the highlighted item.
+- Small right tap or hold in the game: open the Menu directly on Volume. In the Menu, right tap advances and right hold returns to the game.
 - Large left hold in the game: toggle continuous autoplay. Infinite mode clears stop limits and has no run-count limit; finite counts remain available in the menu. Turbo is available in the menu.
-- On the Volume row, left taps lower by 1% down to mute; holding left raises by 1%. Your chosen low volume is saved.
+- Select the Volume row with left to open its editor; entering does not change the saved level. In the editor, left tap or hold lowers by 1% down to mute, right tap raises by 1%, and right hold returns to the Menu without changing the level. The editor shows a large percentage and the button directions. Your chosen low volume is saved.
 - Both buttons held two seconds: restart. Game state resumes from flash.
 - Bonus buys use simulated credits: Train 80×, Duel 200×, Dead Man's Hand 400×.
 - Autoplay defaults to INFINITE. Finite counts and stake-based loss/single-win limits remain selectable. Hold left on its menu row to change the count; a new infinite run clears old limits. Active autoplay stops on reboot.
 
-The complete original wooden cabinet, logo, and reel backdrop are scaled together and moved upward to fill the round screen. Its 5×5 grid is 305×275 pixels, with 61×55 cells; the original cell ratio is preserved within integer-pixel rounding. All four cabinet variants retain their opaque wooden outlines inside the display. Balance, bet, win/total win, and free spins sit beneath the cabinet in the original interface font, grouped inward to fit the lower cap. See `assets/round-layout.json` and `assets/cabinet-fit-validation.json`.
+The complete original wooden cabinet, logo, and reel backdrop are scaled together and moved upward to fill the round screen. Its 5×5 grid is 305×275 pixels, with 61×55 cells; the original cell ratio is preserved within integer-pixel rounding. All four cabinet variants retain their opaque wooden outlines inside the display. See `assets/round-layout.json` and `assets/cabinet-fit-validation.json`.
+
+The v0.2.3 footer keeps the original HacksawUI typefaces and colors, with larger 16px bold amounts and 9px regular labels. Adaptive field widths keep all selectable bet amounts and ordinary balances/wins at full size; longer monetary values fit within their own field. FREE SPINS moves to a separate centered badge below the amounts. These size and position changes are intentional, user-authorized adaptations for readability on the round display; the cabinet and reels stay unchanged.
 
 ## Implemented rules
 
@@ -26,7 +30,11 @@ Reference: https://www.hacksawgaming.com/games/wanted-dead-or-a-wild and its off
 
 ## Measured device state
 
-v0.2.2 is installed and hash-verified. An extended autoplay test continued from a saved Train intro through all ten free spins and its summary into base spins, then stopped on command. It recorded 1,562 steady reel-display intervals: 27.502 ms average (36.36 FPS), 33.708 ms worst, with zero audio underruns. Full/scene-change transfers are excluded; this is not a guaranteed 30 FPS minimum for every frame. The menu/volume path preserved the user's current 3% setting. See `release/verification.json` and `release/device-timing.log`. User feedback after installation requested larger HUD numbers; that refinement is next.
+v0.2.3 is installed and hash-verified. All 122 host and standalone checks passed. The Volume editor preserved the user's 1% setting, with music enabled. An autoplay run recorded 654 steady panel intervals: 26.772 ms average (37.35 FPS), 30.952 ms worst, and zero audio underruns. Full/scene-change transfers are excluded. See `release/verification.json` and `release/device-timing.log`.
+
+The startup display probe recorded 32 TE cycles: 16.876 ms average period (about 59.26 Hz), 0.627 ms average blank pulse, and 15 µs maximum polling gap. It ran on a black frame with the amplifier muted, then disabled TE again. This measurement does not establish tear-free playback. The previous Train-intro→10-free-spins→summary→base autoplay test remains in `release/verification-v0.2.2.json`.
+
+The HUD has 16px bold values, 9px labels, adaptive amount fields, and a centered FREE SPINS badge. Original Dead counter glyphs and source-derived labels/positions replace the temporary banner that overlapped the logo. These readability and control adaptations were explicitly requested.
 
 Normal/turbo reels now use the authored original start, cruise and elastic-stop curves. `assets/reel-motion-offline-policy.json` explicitly identifies the local result-readiness and whole-symbol stop schedule; original network-dependent total-spin timing is not claimed. Full original VS and bonus cinematic playback remain in progress.
 

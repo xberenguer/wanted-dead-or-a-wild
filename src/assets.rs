@@ -969,956 +969,1087 @@ pub const IMAGES: &[Image] = &[
     Image {
         offset: 1952528,
         w: 3,
-        h: 5,
+        h: 7,
     }, // 192 hud_33
     Image {
-        offset: 1952558,
+        offset: 1952570,
         w: 2,
-        h: 5,
+        h: 7,
     }, // 193 hud_34
     Image {
-        offset: 1952578,
+        offset: 1952598,
         w: 4,
-        h: 6,
+        h: 7,
     }, // 194 hud_35
     Image {
-        offset: 1952626,
+        offset: 1952654,
         w: 4,
         h: 9,
     }, // 195 hud_36
     Image {
-        offset: 1952698,
-        w: 5,
-        h: 5,
+        offset: 1952726,
+        w: 6,
+        h: 7,
     }, // 196 hud_37
     Image {
-        offset: 1952748,
+        offset: 1952810,
         w: 4,
-        h: 6,
+        h: 7,
     }, // 197 hud_38
     Image {
-        offset: 1952796,
+        offset: 1952866,
         w: 1,
-        h: 5,
+        h: 7,
     }, // 198 hud_39
     Image {
-        offset: 1952806,
+        offset: 1952880,
         w: 3,
-        h: 8,
+        h: 11,
     }, // 199 hud_40
     Image {
-        offset: 1952854,
-        w: 3,
-        h: 8,
+        offset: 1952946,
+        w: 4,
+        h: 11,
     }, // 200 hud_41
     Image {
-        offset: 1952902,
+        offset: 1953034,
         w: 4,
-        h: 6,
+        h: 7,
     }, // 201 hud_42
     Image {
-        offset: 1952950,
+        offset: 1953090,
         w: 5,
-        h: 5,
+        h: 6,
     }, // 202 hud_43
     Image {
-        offset: 1953000,
+        offset: 1953150,
         w: 2,
-        h: 2,
+        h: 3,
     }, // 203 hud_44
     Image {
-        offset: 1953008,
+        offset: 1953162,
         w: 3,
         h: 3,
     }, // 204 hud_45
     Image {
-        offset: 1953026,
+        offset: 1953180,
         w: 2,
         h: 1,
     }, // 205 hud_46
     Image {
-        offset: 1953030,
+        offset: 1953184,
         w: 4,
-        h: 6,
+        h: 7,
     }, // 206 hud_47
     Image {
-        offset: 1953078,
+        offset: 1953240,
         w: 5,
-        h: 5,
+        h: 7,
     }, // 207 hud_48
     Image {
-        offset: 1953128,
+        offset: 1953310,
         w: 5,
-        h: 5,
+        h: 7,
     }, // 208 hud_49
     Image {
-        offset: 1953178,
+        offset: 1953380,
         w: 5,
-        h: 5,
+        h: 7,
     }, // 209 hud_50
     Image {
-        offset: 1953228,
+        offset: 1953450,
         w: 5,
-        h: 5,
+        h: 7,
     }, // 210 hud_51
     Image {
-        offset: 1953278,
+        offset: 1953520,
         w: 5,
-        h: 5,
+        h: 7,
     }, // 211 hud_52
     Image {
-        offset: 1953328,
+        offset: 1953590,
         w: 5,
-        h: 5,
+        h: 7,
     }, // 212 hud_53
     Image {
-        offset: 1953378,
+        offset: 1953660,
         w: 5,
-        h: 5,
+        h: 7,
     }, // 213 hud_54
     Image {
-        offset: 1953428,
+        offset: 1953730,
         w: 5,
-        h: 5,
+        h: 7,
     }, // 214 hud_55
     Image {
-        offset: 1953478,
+        offset: 1953800,
         w: 5,
-        h: 5,
+        h: 7,
     }, // 215 hud_56
     Image {
-        offset: 1953528,
+        offset: 1953870,
         w: 5,
-        h: 5,
+        h: 7,
     }, // 216 hud_57
     Image {
-        offset: 1953578,
+        offset: 1953940,
         w: 2,
-        h: 4,
+        h: 5,
     }, // 217 hud_58
     Image {
-        offset: 1953594,
-        w: 3,
-        h: 6,
+        offset: 1953960,
+        w: 2,
+        h: 7,
     }, // 218 hud_59
     Image {
-        offset: 1953630,
+        offset: 1953988,
         w: 4,
-        h: 6,
+        h: 7,
     }, // 219 hud_60
     Image {
-        offset: 1953678,
-        w: 4,
-        h: 4,
+        offset: 1954044,
+        w: 5,
+        h: 5,
     }, // 220 hud_61
     Image {
-        offset: 1953710,
+        offset: 1954094,
         w: 4,
-        h: 6,
+        h: 7,
     }, // 221 hud_62
     Image {
-        offset: 1953758,
+        offset: 1954150,
         w: 4,
-        h: 5,
+        h: 7,
     }, // 222 hud_63
     Image {
-        offset: 1953798,
+        offset: 1954206,
         w: 4,
-        h: 6,
+        h: 7,
     }, // 223 hud_64
     Image {
-        offset: 1953846,
+        offset: 1954262,
         w: 6,
-        h: 5,
+        h: 7,
     }, // 224 hud_65
     Image {
-        offset: 1953906,
-        w: 5,
-        h: 5,
+        offset: 1954346,
+        w: 6,
+        h: 7,
     }, // 225 hud_66
     Image {
-        offset: 1953956,
+        offset: 1954430,
         w: 5,
-        h: 5,
+        h: 7,
     }, // 226 hud_67
     Image {
-        offset: 1954006,
-        w: 5,
-        h: 5,
+        offset: 1954500,
+        w: 6,
+        h: 7,
     }, // 227 hud_68
     Image {
-        offset: 1954056,
-        w: 5,
-        h: 5,
+        offset: 1954584,
+        w: 6,
+        h: 7,
     }, // 228 hud_69
     Image {
-        offset: 1954106,
-        w: 5,
-        h: 5,
+        offset: 1954668,
+        w: 6,
+        h: 7,
     }, // 229 hud_70
     Image {
-        offset: 1954156,
-        w: 5,
-        h: 5,
+        offset: 1954752,
+        w: 6,
+        h: 7,
     }, // 230 hud_71
     Image {
-        offset: 1954206,
+        offset: 1954836,
         w: 7,
-        h: 5,
+        h: 7,
     }, // 231 hud_72
     Image {
-        offset: 1954276,
+        offset: 1954934,
         w: 3,
-        h: 5,
+        h: 7,
     }, // 232 hud_73
-    Image {
-        offset: 1954306,
-        w: 5,
-        h: 5,
-    }, // 233 hud_74
-    Image {
-        offset: 1954356,
-        w: 6,
-        h: 5,
-    }, // 234 hud_75
-    Image {
-        offset: 1954416,
-        w: 5,
-        h: 5,
-    }, // 235 hud_76
-    Image {
-        offset: 1954466,
-        w: 8,
-        h: 5,
-    }, // 236 hud_77
-    Image {
-        offset: 1954546,
-        w: 7,
-        h: 5,
-    }, // 237 hud_78
-    Image {
-        offset: 1954616,
-        w: 5,
-        h: 5,
-    }, // 238 hud_79
-    Image {
-        offset: 1954666,
-        w: 5,
-        h: 5,
-    }, // 239 hud_80
-    Image {
-        offset: 1954716,
-        w: 5,
-        h: 6,
-    }, // 240 hud_81
-    Image {
-        offset: 1954776,
-        w: 6,
-        h: 5,
-    }, // 241 hud_82
-    Image {
-        offset: 1954836,
-        w: 5,
-        h: 5,
-    }, // 242 hud_83
-    Image {
-        offset: 1954886,
-        w: 5,
-        h: 5,
-    }, // 243 hud_84
-    Image {
-        offset: 1954936,
-        w: 4,
-        h: 5,
-    }, // 244 hud_85
     Image {
         offset: 1954976,
         w: 5,
-        h: 5,
+        h: 7,
+    }, // 233 hud_74
+    Image {
+        offset: 1955046,
+        w: 6,
+        h: 7,
+    }, // 234 hud_75
+    Image {
+        offset: 1955130,
+        w: 5,
+        h: 7,
+    }, // 235 hud_76
+    Image {
+        offset: 1955200,
+        w: 9,
+        h: 7,
+    }, // 236 hud_77
+    Image {
+        offset: 1955326,
+        w: 7,
+        h: 7,
+    }, // 237 hud_78
+    Image {
+        offset: 1955424,
+        w: 5,
+        h: 7,
+    }, // 238 hud_79
+    Image {
+        offset: 1955494,
+        w: 6,
+        h: 7,
+    }, // 239 hud_80
+    Image {
+        offset: 1955578,
+        w: 5,
+        h: 9,
+    }, // 240 hud_81
+    Image {
+        offset: 1955668,
+        w: 7,
+        h: 7,
+    }, // 241 hud_82
+    Image {
+        offset: 1955766,
+        w: 5,
+        h: 7,
+    }, // 242 hud_83
+    Image {
+        offset: 1955836,
+        w: 5,
+        h: 7,
+    }, // 243 hud_84
+    Image {
+        offset: 1955906,
+        w: 7,
+        h: 7,
+    }, // 244 hud_85
+    Image {
+        offset: 1956004,
+        w: 6,
+        h: 7,
     }, // 245 hud_86
     Image {
-        offset: 1955026,
-        w: 7,
-        h: 5,
+        offset: 1956088,
+        w: 8,
+        h: 7,
     }, // 246 hud_87
     Image {
-        offset: 1955096,
-        w: 5,
-        h: 5,
+        offset: 1956200,
+        w: 6,
+        h: 7,
     }, // 247 hud_88
     Image {
-        offset: 1955146,
-        w: 5,
-        h: 5,
+        offset: 1956284,
+        w: 7,
+        h: 7,
     }, // 248 hud_89
     Image {
-        offset: 1955196,
+        offset: 1956382,
         w: 6,
-        h: 5,
+        h: 7,
     }, // 249 hud_90
     Image {
-        offset: 1955256,
-        w: 2,
-        h: 8,
+        offset: 1956466,
+        w: 3,
+        h: 9,
     }, // 250 hud_91
     Image {
-        offset: 1955288,
+        offset: 1956520,
         w: 4,
-        h: 6,
+        h: 7,
     }, // 251 hud_92
     Image {
-        offset: 1955336,
-        w: 2,
-        h: 8,
+        offset: 1956576,
+        w: 3,
+        h: 9,
     }, // 252 hud_93
     Image {
-        offset: 1955368,
+        offset: 1956630,
         w: 4,
-        h: 6,
+        h: 7,
     }, // 253 hud_94
     Image {
-        offset: 1955416,
+        offset: 1956686,
         w: 4,
-        h: 6,
+        h: 7,
     }, // 254 hud_95
     Image {
-        offset: 1955464,
+        offset: 1956742,
         w: 4,
-        h: 6,
+        h: 7,
     }, // 255 hud_96
     Image {
-        offset: 1955512,
-        w: 4,
-        h: 4,
+        offset: 1956798,
+        w: 5,
+        h: 5,
     }, // 256 hud_97
     Image {
-        offset: 1955544,
-        w: 4,
-        h: 5,
+        offset: 1956848,
+        w: 5,
+        h: 7,
     }, // 257 hud_98
     Image {
-        offset: 1955584,
-        w: 4,
-        h: 4,
+        offset: 1956918,
+        w: 5,
+        h: 5,
     }, // 258 hud_99
     Image {
-        offset: 1955616,
-        w: 4,
-        h: 5,
+        offset: 1956968,
+        w: 5,
+        h: 7,
     }, // 259 hud_100
     Image {
-        offset: 1955656,
-        w: 5,
-        h: 4,
+        offset: 1957038,
+        w: 4,
+        h: 5,
     }, // 260 hud_101
     Image {
-        offset: 1955696,
+        offset: 1957078,
         w: 4,
-        h: 6,
+        h: 7,
     }, // 261 hud_102
     Image {
-        offset: 1955744,
-        w: 4,
-        h: 5,
+        offset: 1957134,
+        w: 5,
+        h: 7,
     }, // 262 hud_103
     Image {
-        offset: 1955784,
-        w: 4,
-        h: 5,
+        offset: 1957204,
+        w: 6,
+        h: 7,
     }, // 263 hud_104
     Image {
-        offset: 1955824,
-        w: 2,
-        h: 6,
-    }, // 264 hud_105
-    Image {
-        offset: 1955848,
+        offset: 1957288,
         w: 3,
         h: 7,
+    }, // 264 hud_105
+    Image {
+        offset: 1957330,
+        w: 3,
+        h: 9,
     }, // 265 hud_106
     Image {
-        offset: 1955890,
-        w: 4,
-        h: 5,
+        offset: 1957384,
+        w: 6,
+        h: 7,
     }, // 266 hud_107
     Image {
-        offset: 1955930,
-        w: 1,
-        h: 5,
+        offset: 1957468,
+        w: 3,
+        h: 7,
     }, // 267 hud_108
     Image {
-        offset: 1955940,
-        w: 7,
-        h: 4,
+        offset: 1957510,
+        w: 9,
+        h: 5,
     }, // 268 hud_109
     Image {
-        offset: 1955996,
-        w: 4,
-        h: 4,
+        offset: 1957600,
+        w: 6,
+        h: 5,
     }, // 269 hud_110
     Image {
-        offset: 1956028,
-        w: 4,
-        h: 4,
+        offset: 1957660,
+        w: 5,
+        h: 5,
     }, // 270 hud_111
     Image {
-        offset: 1956060,
-        w: 4,
-        h: 5,
+        offset: 1957710,
+        w: 5,
+        h: 7,
     }, // 271 hud_112
     Image {
-        offset: 1956100,
-        w: 4,
-        h: 5,
+        offset: 1957780,
+        w: 5,
+        h: 7,
     }, // 272 hud_113
     Image {
-        offset: 1956140,
-        w: 3,
-        h: 5,
+        offset: 1957850,
+        w: 4,
+        h: 6,
     }, // 273 hud_114
     Image {
-        offset: 1956170,
+        offset: 1957898,
         w: 5,
-        h: 4,
+        h: 5,
     }, // 274 hud_115
     Image {
-        offset: 1956210,
+        offset: 1957948,
         w: 3,
-        h: 5,
+        h: 6,
     }, // 275 hud_116
     Image {
-        offset: 1956240,
-        w: 4,
-        h: 4,
+        offset: 1957984,
+        w: 5,
+        h: 5,
     }, // 276 hud_117
     Image {
-        offset: 1956272,
-        w: 4,
-        h: 4,
+        offset: 1958034,
+        w: 5,
+        h: 5,
     }, // 277 hud_118
     Image {
-        offset: 1956304,
-        w: 6,
-        h: 4,
+        offset: 1958084,
+        w: 7,
+        h: 5,
     }, // 278 hud_119
     Image {
-        offset: 1956352,
-        w: 4,
-        h: 4,
+        offset: 1958154,
+        w: 5,
+        h: 5,
     }, // 279 hud_120
     Image {
-        offset: 1956384,
-        w: 4,
-        h: 5,
+        offset: 1958204,
+        w: 5,
+        h: 7,
     }, // 280 hud_121
     Image {
-        offset: 1956424,
+        offset: 1958274,
         w: 5,
-        h: 4,
+        h: 5,
     }, // 281 hud_122
     Image {
-        offset: 1956464,
+        offset: 1958324,
         w: 3,
         h: 9,
     }, // 282 hud_123
     Image {
-        offset: 1956518,
+        offset: 1958378,
         w: 4,
-        h: 6,
+        h: 7,
     }, // 283 hud_124
     Image {
-        offset: 1956566,
+        offset: 1958434,
         w: 3,
         h: 9,
     }, // 284 hud_125
     Image {
-        offset: 1956620,
+        offset: 1958488,
         w: 4,
-        h: 6,
+        h: 7,
     }, // 285 hud_126
     Image {
-        offset: 1956668,
-        w: 3,
+        offset: 1958544,
+        w: 4,
         h: 1,
     }, // 286 hud_value_32
     Image {
-        offset: 1956674,
-        w: 3,
-        h: 9,
+        offset: 1958552,
+        w: 4,
+        h: 12,
     }, // 287 hud_value_33
     Image {
-        offset: 1956728,
-        w: 5,
-        h: 10,
+        offset: 1958648,
+        w: 6,
+        h: 12,
     }, // 288 hud_value_34
     Image {
-        offset: 1956828,
-        w: 5,
-        h: 9,
-    }, // 289 hud_value_35
-    Image {
-        offset: 1956918,
+        offset: 1958792,
         w: 7,
         h: 12,
+    }, // 289 hud_value_35
+    Image {
+        offset: 1958960,
+        w: 10,
+        h: 16,
     }, // 290 hud_value_36
     Image {
-        offset: 1957086,
-        w: 10,
-        h: 9,
+        offset: 1959280,
+        w: 13,
+        h: 12,
     }, // 291 hud_value_37
     Image {
-        offset: 1957266,
-        w: 5,
-        h: 9,
+        offset: 1959592,
+        w: 7,
+        h: 12,
     }, // 292 hud_value_38
     Image {
-        offset: 1957356,
-        w: 3,
-        h: 10,
+        offset: 1959760,
+        w: 4,
+        h: 12,
     }, // 293 hud_value_39
     Image {
-        offset: 1957416,
-        w: 5,
-        h: 14,
+        offset: 1959856,
+        w: 6,
+        h: 18,
     }, // 294 hud_value_40
     Image {
-        offset: 1957556,
-        w: 4,
-        h: 14,
+        offset: 1960072,
+        w: 6,
+        h: 18,
     }, // 295 hud_value_41
     Image {
-        offset: 1957668,
-        w: 5,
-        h: 9,
+        offset: 1960288,
+        w: 7,
+        h: 12,
     }, // 296 hud_value_42
     Image {
-        offset: 1957758,
-        w: 8,
-        h: 8,
+        offset: 1960456,
+        w: 10,
+        h: 10,
     }, // 297 hud_value_43
     Image {
-        offset: 1957886,
-        w: 3,
-        h: 4,
+        offset: 1960656,
+        w: 4,
+        h: 5,
     }, // 298 hud_value_44
     Image {
-        offset: 1957910,
-        w: 5,
+        offset: 1960696,
+        w: 6,
         h: 6,
     }, // 299 hud_value_45
     Image {
-        offset: 1957970,
+        offset: 1960768,
         w: 4,
         h: 2,
     }, // 300 hud_value_46
     Image {
-        offset: 1957986,
-        w: 6,
-        h: 10,
+        offset: 1960784,
+        w: 7,
+        h: 13,
     }, // 301 hud_value_47
     Image {
-        offset: 1958106,
-        w: 7,
-        h: 9,
+        offset: 1960966,
+        w: 9,
+        h: 12,
     }, // 302 hud_value_48
     Image {
-        offset: 1958232,
-        w: 7,
-        h: 9,
+        offset: 1961182,
+        w: 9,
+        h: 12,
     }, // 303 hud_value_49
     Image {
-        offset: 1958358,
-        w: 7,
-        h: 9,
+        offset: 1961398,
+        w: 9,
+        h: 12,
     }, // 304 hud_value_50
     Image {
-        offset: 1958484,
-        w: 7,
-        h: 9,
+        offset: 1961614,
+        w: 9,
+        h: 12,
     }, // 305 hud_value_51
     Image {
-        offset: 1958610,
-        w: 7,
-        h: 9,
+        offset: 1961830,
+        w: 9,
+        h: 12,
     }, // 306 hud_value_52
     Image {
-        offset: 1958736,
-        w: 7,
-        h: 9,
+        offset: 1962046,
+        w: 9,
+        h: 12,
     }, // 307 hud_value_53
     Image {
-        offset: 1958862,
-        w: 7,
-        h: 9,
+        offset: 1962262,
+        w: 9,
+        h: 12,
     }, // 308 hud_value_54
     Image {
-        offset: 1958988,
-        w: 7,
-        h: 9,
+        offset: 1962478,
+        w: 9,
+        h: 12,
     }, // 309 hud_value_55
     Image {
-        offset: 1959114,
-        w: 7,
-        h: 9,
+        offset: 1962694,
+        w: 9,
+        h: 12,
     }, // 310 hud_value_56
     Image {
-        offset: 1959240,
-        w: 7,
-        h: 9,
+        offset: 1962910,
+        w: 9,
+        h: 12,
     }, // 311 hud_value_57
     Image {
-        offset: 1959366,
-        w: 3,
-        h: 7,
+        offset: 1963126,
+        w: 4,
+        h: 9,
     }, // 312 hud_value_58
     Image {
-        offset: 1959408,
+        offset: 1963198,
         w: 4,
-        h: 9,
+        h: 12,
     }, // 313 hud_value_59
     Image {
-        offset: 1959480,
-        w: 5,
-        h: 9,
+        offset: 1963294,
+        w: 7,
+        h: 12,
     }, // 314 hud_value_60
     Image {
-        offset: 1959570,
-        w: 7,
-        h: 7,
+        offset: 1963462,
+        w: 9,
+        h: 8,
     }, // 315 hud_value_61
     Image {
-        offset: 1959668,
-        w: 5,
-        h: 9,
+        offset: 1963606,
+        w: 7,
+        h: 12,
     }, // 316 hud_value_62
     Image {
-        offset: 1959758,
-        w: 7,
-        h: 9,
+        offset: 1963774,
+        w: 9,
+        h: 12,
     }, // 317 hud_value_63
     Image {
-        offset: 1959884,
-        w: 5,
-        h: 9,
+        offset: 1963990,
+        w: 7,
+        h: 12,
     }, // 318 hud_value_64
     Image {
-        offset: 1959974,
-        w: 9,
-        h: 9,
+        offset: 1964158,
+        w: 11,
+        h: 12,
     }, // 319 hud_value_65
     Image {
-        offset: 1960136,
-        w: 8,
-        h: 9,
+        offset: 1964422,
+        w: 10,
+        h: 12,
     }, // 320 hud_value_66
     Image {
-        offset: 1960280,
-        w: 8,
-        h: 9,
+        offset: 1964662,
+        w: 11,
+        h: 12,
     }, // 321 hud_value_67
     Image {
-        offset: 1960424,
-        w: 8,
-        h: 9,
+        offset: 1964926,
+        w: 11,
+        h: 12,
     }, // 322 hud_value_68
     Image {
-        offset: 1960568,
-        w: 7,
-        h: 9,
+        offset: 1965190,
+        w: 9,
+        h: 12,
     }, // 323 hud_value_69
     Image {
-        offset: 1960694,
-        w: 7,
-        h: 9,
+        offset: 1965406,
+        w: 9,
+        h: 12,
     }, // 324 hud_value_70
     Image {
-        offset: 1960820,
-        w: 9,
-        h: 9,
+        offset: 1965622,
+        w: 11,
+        h: 12,
     }, // 325 hud_value_71
     Image {
-        offset: 1960982,
-        w: 9,
-        h: 9,
+        offset: 1965886,
+        w: 11,
+        h: 12,
     }, // 326 hud_value_72
     Image {
-        offset: 1961144,
+        offset: 1966150,
         w: 4,
-        h: 9,
+        h: 12,
     }, // 327 hud_value_73
     Image {
-        offset: 1961216,
-        w: 7,
-        h: 9,
+        offset: 1966246,
+        w: 9,
+        h: 12,
     }, // 328 hud_value_74
     Image {
-        offset: 1961342,
-        w: 8,
-        h: 9,
+        offset: 1966462,
+        w: 11,
+        h: 12,
     }, // 329 hud_value_75
     Image {
-        offset: 1961486,
-        w: 7,
-        h: 9,
+        offset: 1966726,
+        w: 9,
+        h: 12,
     }, // 330 hud_value_76
     Image {
-        offset: 1961612,
-        w: 11,
-        h: 9,
+        offset: 1966942,
+        w: 14,
+        h: 12,
     }, // 331 hud_value_77
     Image {
-        offset: 1961810,
-        w: 9,
-        h: 9,
+        offset: 1967278,
+        w: 11,
+        h: 12,
     }, // 332 hud_value_78
     Image {
-        offset: 1961972,
-        w: 9,
-        h: 9,
+        offset: 1967542,
+        w: 12,
+        h: 12,
     }, // 333 hud_value_79
     Image {
-        offset: 1962134,
-        w: 8,
-        h: 9,
+        offset: 1967830,
+        w: 11,
+        h: 12,
     }, // 334 hud_value_80
     Image {
-        offset: 1962278,
-        w: 9,
-        h: 11,
+        offset: 1968094,
+        w: 12,
+        h: 14,
     }, // 335 hud_value_81
     Image {
-        offset: 1962476,
-        w: 8,
-        h: 9,
+        offset: 1968430,
+        w: 10,
+        h: 12,
     }, // 336 hud_value_82
     Image {
-        offset: 1962620,
-        w: 8,
-        h: 9,
+        offset: 1968670,
+        w: 11,
+        h: 12,
     }, // 337 hud_value_83
     Image {
-        offset: 1962764,
-        w: 9,
-        h: 9,
+        offset: 1968934,
+        w: 11,
+        h: 12,
     }, // 338 hud_value_84
     Image {
-        offset: 1962926,
-        w: 8,
-        h: 9,
+        offset: 1969198,
+        w: 11,
+        h: 12,
     }, // 339 hud_value_85
     Image {
-        offset: 1963070,
-        w: 8,
-        h: 9,
+        offset: 1969462,
+        w: 11,
+        h: 12,
     }, // 340 hud_value_86
     Image {
-        offset: 1963214,
-        w: 11,
-        h: 9,
+        offset: 1969726,
+        w: 14,
+        h: 12,
     }, // 341 hud_value_87
     Image {
-        offset: 1963412,
-        w: 8,
-        h: 9,
+        offset: 1970062,
+        w: 10,
+        h: 12,
     }, // 342 hud_value_88
     Image {
-        offset: 1963556,
-        w: 8,
-        h: 9,
+        offset: 1970302,
+        w: 10,
+        h: 12,
     }, // 343 hud_value_89
     Image {
-        offset: 1963700,
-        w: 8,
-        h: 9,
+        offset: 1970542,
+        w: 11,
+        h: 12,
     }, // 344 hud_value_90
     Image {
-        offset: 1963844,
-        w: 4,
-        h: 14,
+        offset: 1970806,
+        w: 5,
+        h: 17,
     }, // 345 hud_value_91
     Image {
-        offset: 1963956,
-        w: 5,
-        h: 9,
+        offset: 1970976,
+        w: 7,
+        h: 12,
     }, // 346 hud_value_92
     Image {
-        offset: 1964046,
-        w: 3,
-        h: 14,
+        offset: 1971144,
+        w: 5,
+        h: 17,
     }, // 347 hud_value_93
     Image {
-        offset: 1964130,
-        w: 5,
-        h: 9,
+        offset: 1971314,
+        w: 7,
+        h: 12,
     }, // 348 hud_value_94
     Image {
-        offset: 1964220,
-        w: 5,
-        h: 9,
+        offset: 1971482,
+        w: 7,
+        h: 12,
     }, // 349 hud_value_95
     Image {
-        offset: 1964310,
-        w: 5,
-        h: 9,
+        offset: 1971650,
+        w: 7,
+        h: 12,
     }, // 350 hud_value_96
     Image {
-        offset: 1964400,
-        w: 7,
-        h: 7,
+        offset: 1971818,
+        w: 9,
+        h: 9,
     }, // 351 hud_value_97
     Image {
-        offset: 1964498,
-        w: 7,
-        h: 10,
+        offset: 1971980,
+        w: 9,
+        h: 12,
     }, // 352 hud_value_98
     Image {
-        offset: 1964638,
-        w: 7,
-        h: 7,
+        offset: 1972196,
+        w: 9,
+        h: 9,
     }, // 353 hud_value_99
     Image {
-        offset: 1964736,
-        w: 7,
-        h: 10,
+        offset: 1972358,
+        w: 9,
+        h: 12,
     }, // 354 hud_value_100
     Image {
-        offset: 1964876,
-        w: 7,
-        h: 7,
+        offset: 1972574,
+        w: 9,
+        h: 9,
     }, // 355 hud_value_101
     Image {
-        offset: 1964974,
-        w: 6,
-        h: 10,
+        offset: 1972736,
+        w: 7,
+        h: 12,
     }, // 356 hud_value_102
     Image {
-        offset: 1965094,
-        w: 7,
-        h: 10,
+        offset: 1972904,
+        w: 10,
+        h: 12,
     }, // 357 hud_value_103
     Image {
-        offset: 1965234,
-        w: 7,
-        h: 10,
+        offset: 1973144,
+        w: 9,
+        h: 12,
     }, // 358 hud_value_104
     Image {
-        offset: 1965374,
-        w: 3,
-        h: 10,
+        offset: 1973360,
+        w: 4,
+        h: 12,
     }, // 359 hud_value_105
     Image {
-        offset: 1965434,
-        w: 4,
-        h: 13,
+        offset: 1973456,
+        w: 5,
+        h: 15,
     }, // 360 hud_value_106
     Image {
-        offset: 1965538,
-        w: 7,
-        h: 10,
+        offset: 1973606,
+        w: 9,
+        h: 12,
     }, // 361 hud_value_107
     Image {
-        offset: 1965678,
-        w: 3,
-        h: 10,
+        offset: 1973822,
+        w: 4,
+        h: 12,
     }, // 362 hud_value_108
     Image {
-        offset: 1965738,
-        w: 11,
-        h: 7,
+        offset: 1973918,
+        w: 14,
+        h: 9,
     }, // 363 hud_value_109
     Image {
-        offset: 1965892,
-        w: 7,
-        h: 7,
+        offset: 1974170,
+        w: 9,
+        h: 9,
     }, // 364 hud_value_110
     Image {
-        offset: 1965990,
-        w: 8,
-        h: 7,
+        offset: 1974332,
+        w: 10,
+        h: 9,
     }, // 365 hud_value_111
     Image {
-        offset: 1966102,
-        w: 7,
-        h: 10,
+        offset: 1974512,
+        w: 9,
+        h: 12,
     }, // 366 hud_value_112
     Image {
-        offset: 1966242,
-        w: 7,
-        h: 10,
+        offset: 1974728,
+        w: 9,
+        h: 12,
     }, // 367 hud_value_113
     Image {
-        offset: 1966382,
-        w: 5,
-        h: 8,
-    }, // 368 hud_value_114
-    Image {
-        offset: 1966462,
-        w: 7,
-        h: 7,
-    }, // 369 hud_value_115
-    Image {
-        offset: 1966560,
-        w: 6,
-        h: 9,
-    }, // 370 hud_value_116
-    Image {
-        offset: 1966668,
-        w: 7,
-        h: 7,
-    }, // 371 hud_value_117
-    Image {
-        offset: 1966766,
-        w: 6,
-        h: 7,
-    }, // 372 hud_value_118
-    Image {
-        offset: 1966850,
-        w: 9,
-        h: 7,
-    }, // 373 hud_value_119
-    Image {
-        offset: 1966976,
-        w: 7,
-        h: 7,
-    }, // 374 hud_value_120
-    Image {
-        offset: 1967074,
+        offset: 1974944,
         w: 7,
         h: 10,
+    }, // 368 hud_value_114
+    Image {
+        offset: 1975084,
+        w: 9,
+        h: 9,
+    }, // 369 hud_value_115
+    Image {
+        offset: 1975246,
+        w: 7,
+        h: 11,
+    }, // 370 hud_value_116
+    Image {
+        offset: 1975400,
+        w: 9,
+        h: 9,
+    }, // 371 hud_value_117
+    Image {
+        offset: 1975562,
+        w: 8,
+        h: 9,
+    }, // 372 hud_value_118
+    Image {
+        offset: 1975706,
+        w: 12,
+        h: 9,
+    }, // 373 hud_value_119
+    Image {
+        offset: 1975922,
+        w: 9,
+        h: 9,
+    }, // 374 hud_value_120
+    Image {
+        offset: 1976084,
+        w: 9,
+        h: 12,
     }, // 375 hud_value_121
     Image {
-        offset: 1967214,
-        w: 7,
-        h: 7,
+        offset: 1976300,
+        w: 9,
+        h: 9,
     }, // 376 hud_value_122
     Image {
-        offset: 1967312,
-        w: 5,
-        h: 13,
+        offset: 1976462,
+        w: 6,
+        h: 18,
     }, // 377 hud_value_123
     Image {
-        offset: 1967442,
-        w: 5,
-        h: 9,
+        offset: 1976678,
+        w: 7,
+        h: 12,
     }, // 378 hud_value_124
     Image {
-        offset: 1967532,
-        w: 4,
-        h: 13,
+        offset: 1976846,
+        w: 6,
+        h: 18,
     }, // 379 hud_value_125
     Image {
-        offset: 1967636,
-        w: 5,
-        h: 9,
+        offset: 1977062,
+        w: 7,
+        h: 12,
     }, // 380 hud_value_126
     Image {
-        offset: 1967726,
-        w: 16,
-        h: 13,
-    }, // 381 hud_menu_icon
+        offset: 1977230,
+        w: 18,
+        h: 22,
+    }, // 381 setting_value_48
+    Image {
+        offset: 1978022,
+        w: 18,
+        h: 22,
+    }, // 382 setting_value_49
+    Image {
+        offset: 1978814,
+        w: 18,
+        h: 22,
+    }, // 383 setting_value_50
+    Image {
+        offset: 1979606,
+        w: 18,
+        h: 22,
+    }, // 384 setting_value_51
+    Image {
+        offset: 1980398,
+        w: 18,
+        h: 22,
+    }, // 385 setting_value_52
+    Image {
+        offset: 1981190,
+        w: 18,
+        h: 22,
+    }, // 386 setting_value_53
+    Image {
+        offset: 1981982,
+        w: 18,
+        h: 22,
+    }, // 387 setting_value_54
+    Image {
+        offset: 1982774,
+        w: 18,
+        h: 22,
+    }, // 388 setting_value_55
+    Image {
+        offset: 1983566,
+        w: 18,
+        h: 22,
+    }, // 389 setting_value_56
+    Image {
+        offset: 1984358,
+        w: 18,
+        h: 22,
+    }, // 390 setting_value_57
+    Image {
+        offset: 1985150,
+        w: 23,
+        h: 22,
+    }, // 391 setting_value_37
+    Image {
+        offset: 1986162,
+        w: 20,
+        h: 16,
+    }, // 392 hud_menu_icon
+    Image {
+        offset: 1986802,
+        w: 10,
+        h: 18,
+    }, // 393 dead_counter_0
+    Image {
+        offset: 1987162,
+        w: 10,
+        h: 18,
+    }, // 394 dead_counter_1
+    Image {
+        offset: 1987522,
+        w: 10,
+        h: 18,
+    }, // 395 dead_counter_2
+    Image {
+        offset: 1987882,
+        w: 10,
+        h: 18,
+    }, // 396 dead_counter_3
+    Image {
+        offset: 1988242,
+        w: 10,
+        h: 18,
+    }, // 397 dead_counter_4
+    Image {
+        offset: 1988602,
+        w: 10,
+        h: 18,
+    }, // 398 dead_counter_5
+    Image {
+        offset: 1988962,
+        w: 10,
+        h: 18,
+    }, // 399 dead_counter_6
+    Image {
+        offset: 1989322,
+        w: 10,
+        h: 18,
+    }, // 400 dead_counter_7
+    Image {
+        offset: 1989682,
+        w: 10,
+        h: 18,
+    }, // 401 dead_counter_8
+    Image {
+        offset: 1990042,
+        w: 10,
+        h: 18,
+    }, // 402 dead_counter_9
+    Image {
+        offset: 1990402,
+        w: 10,
+        h: 18,
+    }, // 403 dead_counter_slash
+    Image {
+        offset: 1990762,
+        w: 10,
+        h: 18,
+    }, // 404 dead_counter_x
+    Image {
+        offset: 1991122,
+        w: 32,
+        h: 21,
+    }, // 405 dead_wilds_label
+    Image {
+        offset: 1992466,
+        w: 39,
+        h: 26,
+    }, // 406 dead_multiplier_label
 ];
-pub const ASSET_BYTES: usize = 5324068;
-pub const HUD_MENU_ICON: usize = 381;
+pub const ASSET_BYTES: usize = 5350420;
+pub const HUD_MENU_ICON: usize = 392;
+pub const DEAD_WILDS_LABEL: usize = 405;
+pub const DEAD_MULTIPLIER_LABEL: usize = 406;
+pub const DEAD_WILDS_LABEL_AT: (i32, i32) = (93, 67);
+pub const DEAD_MULTIPLIER_LABEL_AT: (i32, i32) = (339, 65);
+pub const DEAD_WILDS_CENTER: (i32, i32) = (109, 92);
+pub const DEAD_MULTIPLIER_CENTER: (i32, i32) = (358, 92);
 #[derive(Clone, Copy)]
 pub struct Glyph {
     pub c: u8,
@@ -3119,21 +3250,21 @@ pub const HUD: &[Glyph] = &[
         c: 32,
         image: 191,
         x: 0,
-        y: 9,
+        y: 10,
         advance: 2,
     },
     Glyph {
         c: 33,
         image: 192,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 3,
     },
     Glyph {
         c: 34,
         image: 193,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 2,
     },
     Glyph {
@@ -3154,8 +3285,8 @@ pub const HUD: &[Glyph] = &[
         c: 37,
         image: 196,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 3,
+        advance: 6,
     },
     Glyph {
         c: 38,
@@ -3168,22 +3299,22 @@ pub const HUD: &[Glyph] = &[
         c: 39,
         image: 198,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 1,
     },
     Glyph {
         c: 40,
         image: 199,
         x: 0,
-        y: 3,
-        advance: 2,
+        y: 2,
+        advance: 3,
     },
     Glyph {
         c: 41,
         image: 200,
-        x: -1,
-        y: 3,
-        advance: 2,
+        x: 0,
+        y: 2,
+        advance: 4,
     },
     Glyph {
         c: 42,
@@ -3203,98 +3334,98 @@ pub const HUD: &[Glyph] = &[
         c: 44,
         image: 203,
         x: -1,
-        y: 8,
+        y: 9,
         advance: 1,
     },
     Glyph {
         c: 45,
         image: 204,
         x: 0,
-        y: 6,
+        y: 7,
         advance: 2,
     },
     Glyph {
         c: 46,
         image: 205,
         x: 0,
-        y: 8,
+        y: 9,
         advance: 2,
     },
     Glyph {
         c: 47,
         image: 206,
         x: 0,
-        y: 4,
-        advance: 3,
+        y: 3,
+        advance: 4,
     },
     Glyph {
         c: 48,
         image: 207,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 5,
     },
     Glyph {
         c: 49,
         image: 208,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 5,
     },
     Glyph {
         c: 50,
         image: 209,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 5,
     },
     Glyph {
         c: 51,
         image: 210,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 5,
     },
     Glyph {
         c: 52,
         image: 211,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 5,
     },
     Glyph {
         c: 53,
         image: 212,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 5,
     },
     Glyph {
         c: 54,
         image: 213,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 5,
     },
     Glyph {
         c: 55,
         image: 214,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 5,
     },
     Glyph {
         c: 56,
         image: 215,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 5,
     },
     Glyph {
         c: 57,
         image: 216,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 5,
     },
     Glyph {
@@ -3307,9 +3438,9 @@ pub const HUD: &[Glyph] = &[
     Glyph {
         c: 59,
         image: 218,
-        x: -1,
+        x: 0,
         y: 5,
-        advance: 1,
+        advance: 2,
     },
     Glyph {
         c: 60,
@@ -3323,7 +3454,7 @@ pub const HUD: &[Glyph] = &[
         image: 220,
         x: 0,
         y: 5,
-        advance: 4,
+        advance: 5,
     },
     Glyph {
         c: 62,
@@ -3336,7 +3467,7 @@ pub const HUD: &[Glyph] = &[
         c: 63,
         image: 222,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 4,
     },
     Glyph {
@@ -3350,190 +3481,190 @@ pub const HUD: &[Glyph] = &[
         c: 65,
         image: 224,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 3,
+        advance: 6,
     },
     Glyph {
         c: 66,
         image: 225,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 3,
+        advance: 6,
     },
     Glyph {
         c: 67,
         image: 226,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 5,
     },
     Glyph {
         c: 68,
         image: 227,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 3,
+        advance: 6,
     },
     Glyph {
         c: 69,
         image: 228,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 5,
     },
     Glyph {
         c: 70,
         image: 229,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 5,
     },
     Glyph {
         c: 71,
         image: 230,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 3,
+        advance: 6,
     },
     Glyph {
         c: 72,
         image: 231,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 7,
     },
     Glyph {
         c: 73,
         image: 232,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 3,
     },
     Glyph {
         c: 74,
         image: 233,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 5,
     },
     Glyph {
         c: 75,
         image: 234,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 3,
+        advance: 6,
     },
     Glyph {
         c: 76,
         image: 235,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 5,
     },
     Glyph {
         c: 77,
         image: 236,
         x: 0,
-        y: 4,
-        advance: 8,
+        y: 3,
+        advance: 9,
     },
     Glyph {
         c: 78,
         image: 237,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 7,
     },
     Glyph {
         c: 79,
         image: 238,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 5,
     },
     Glyph {
         c: 80,
         image: 239,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 3,
+        advance: 6,
     },
     Glyph {
         c: 81,
         image: 240,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 5,
     },
     Glyph {
         c: 82,
         image: 241,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 3,
+        advance: 6,
     },
     Glyph {
         c: 83,
         image: 242,
-        x: -1,
-        y: 4,
-        advance: 4,
+        x: 0,
+        y: 3,
+        advance: 5,
     },
     Glyph {
         c: 84,
         image: 243,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 5,
     },
     Glyph {
         c: 85,
         image: 244,
         x: 0,
-        y: 4,
-        advance: 4,
+        y: 3,
+        advance: 7,
     },
     Glyph {
         c: 86,
         image: 245,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 3,
+        advance: 6,
     },
     Glyph {
         c: 87,
         image: 246,
         x: 0,
-        y: 4,
-        advance: 7,
+        y: 3,
+        advance: 8,
     },
     Glyph {
         c: 88,
         image: 247,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 3,
+        advance: 6,
     },
     Glyph {
         c: 89,
         image: 248,
-        x: 0,
-        y: 4,
+        x: -1,
+        y: 3,
         advance: 5,
     },
     Glyph {
         c: 90,
         image: 249,
         x: 0,
-        y: 4,
+        y: 3,
         advance: 6,
     },
     Glyph {
         c: 91,
         image: 250,
         x: 0,
-        y: 2,
-        advance: 2,
+        y: 3,
+        advance: 3,
     },
     Glyph {
         c: 92,
@@ -3546,8 +3677,8 @@ pub const HUD: &[Glyph] = &[
         c: 93,
         image: 252,
         x: 0,
-        y: 2,
-        advance: 2,
+        y: 3,
+        advance: 3,
     },
     Glyph {
         c: 94,
@@ -3575,14 +3706,14 @@ pub const HUD: &[Glyph] = &[
         image: 256,
         x: 0,
         y: 5,
-        advance: 4,
+        advance: 5,
     },
     Glyph {
         c: 98,
         image: 257,
         x: 0,
-        y: 4,
-        advance: 4,
+        y: 3,
+        advance: 5,
     },
     Glyph {
         c: 99,
@@ -3595,15 +3726,15 @@ pub const HUD: &[Glyph] = &[
         c: 100,
         image: 259,
         x: 0,
-        y: 4,
-        advance: 4,
+        y: 3,
+        advance: 5,
     },
     Glyph {
         c: 101,
         image: 260,
         x: 0,
         y: 5,
-        advance: 5,
+        advance: 4,
     },
     Glyph {
         c: 102,
@@ -3617,91 +3748,91 @@ pub const HUD: &[Glyph] = &[
         image: 262,
         x: 0,
         y: 5,
-        advance: 4,
+        advance: 5,
     },
     Glyph {
         c: 104,
         image: 263,
         x: 0,
-        y: 4,
-        advance: 4,
+        y: 3,
+        advance: 6,
     },
     Glyph {
         c: 105,
         image: 264,
         x: 0,
         y: 3,
-        advance: 1,
+        advance: 3,
     },
     Glyph {
         c: 106,
         image: 265,
-        x: -1,
+        x: 0,
         y: 3,
-        advance: 1,
+        advance: 3,
     },
     Glyph {
         c: 107,
         image: 266,
         x: 0,
-        y: 4,
-        advance: 4,
+        y: 3,
+        advance: 5,
     },
     Glyph {
         c: 108,
         image: 267,
         x: 0,
-        y: 4,
-        advance: 1,
+        y: 3,
+        advance: 3,
     },
     Glyph {
         c: 109,
         image: 268,
         x: 0,
         y: 5,
-        advance: 7,
+        advance: 9,
     },
     Glyph {
         c: 110,
         image: 269,
         x: 0,
         y: 5,
-        advance: 4,
+        advance: 6,
     },
     Glyph {
         c: 111,
         image: 270,
         x: 0,
         y: 5,
-        advance: 4,
+        advance: 5,
     },
     Glyph {
         c: 112,
         image: 271,
         x: 0,
         y: 5,
-        advance: 4,
+        advance: 5,
     },
     Glyph {
         c: 113,
         image: 272,
         x: 0,
         y: 5,
-        advance: 4,
+        advance: 5,
     },
     Glyph {
         c: 114,
         image: 273,
         x: 0,
         y: 4,
-        advance: 2,
+        advance: 4,
     },
     Glyph {
         c: 115,
         image: 274,
-        x: 0,
+        x: -1,
         y: 5,
-        advance: 5,
+        advance: 4,
     },
     Glyph {
         c: 116,
@@ -3715,7 +3846,7 @@ pub const HUD: &[Glyph] = &[
         image: 276,
         x: 0,
         y: 5,
-        advance: 4,
+        advance: 5,
     },
     Glyph {
         c: 118,
@@ -3729,7 +3860,7 @@ pub const HUD: &[Glyph] = &[
         image: 278,
         x: 0,
         y: 5,
-        advance: 6,
+        advance: 7,
     },
     Glyph {
         c: 120,
@@ -3756,7 +3887,7 @@ pub const HUD: &[Glyph] = &[
         c: 123,
         image: 282,
         x: 0,
-        y: 2,
+        y: 3,
         advance: 3,
     },
     Glyph {
@@ -3770,7 +3901,7 @@ pub const HUD: &[Glyph] = &[
         c: 125,
         image: 284,
         x: 0,
-        y: 2,
+        y: 3,
         advance: 3,
     },
     Glyph {
@@ -3786,685 +3917,850 @@ pub const HUD_VALUE: &[Glyph] = &[
         c: 32,
         image: 286,
         x: 0,
-        y: 13,
-        advance: 3,
+        y: 17,
+        advance: 4,
     },
     Glyph {
         c: 33,
         image: 287,
         x: 0,
-        y: 4,
-        advance: 3,
+        y: 5,
+        advance: 4,
     },
     Glyph {
         c: 34,
         image: 288,
         x: 0,
-        y: 3,
-        advance: 5,
+        y: 5,
+        advance: 6,
     },
     Glyph {
         c: 35,
         image: 289,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 5,
+        advance: 7,
     },
     Glyph {
         c: 36,
         image: 290,
         x: 0,
-        y: 2,
-        advance: 7,
+        y: 3,
+        advance: 10,
     },
     Glyph {
         c: 37,
         image: 291,
         x: 0,
-        y: 4,
-        advance: 10,
+        y: 5,
+        advance: 13,
     },
     Glyph {
         c: 38,
         image: 292,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 5,
+        advance: 7,
     },
     Glyph {
         c: 39,
         image: 293,
         x: 0,
-        y: 3,
-        advance: 3,
+        y: 5,
+        advance: 4,
     },
     Glyph {
         c: 40,
         image: 294,
         x: 0,
-        y: 2,
-        advance: 5,
+        y: 3,
+        advance: 6,
     },
     Glyph {
         c: 41,
         image: 295,
         x: 0,
-        y: 2,
-        advance: 4,
+        y: 3,
+        advance: 6,
     },
     Glyph {
         c: 42,
         image: 296,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 5,
+        advance: 7,
     },
     Glyph {
         c: 43,
         image: 297,
         x: 0,
-        y: 5,
-        advance: 8,
+        y: 7,
+        advance: 10,
     },
     Glyph {
         c: 44,
         image: 298,
         x: 0,
-        y: 11,
-        advance: 3,
+        y: 15,
+        advance: 4,
     },
     Glyph {
         c: 45,
         image: 299,
         x: 0,
-        y: 7,
-        advance: 5,
+        y: 11,
+        advance: 6,
     },
     Glyph {
         c: 46,
         image: 300,
         x: 0,
-        y: 11,
+        y: 15,
         advance: 4,
     },
     Glyph {
         c: 47,
         image: 301,
         x: -1,
-        y: 4,
-        advance: 4,
+        y: 5,
+        advance: 6,
     },
     Glyph {
         c: 48,
         image: 302,
         x: 0,
-        y: 4,
-        advance: 7,
+        y: 5,
+        advance: 9,
     },
     Glyph {
         c: 49,
         image: 303,
         x: 0,
-        y: 4,
-        advance: 7,
+        y: 5,
+        advance: 9,
     },
     Glyph {
         c: 50,
         image: 304,
         x: 0,
-        y: 4,
-        advance: 7,
+        y: 5,
+        advance: 9,
     },
     Glyph {
         c: 51,
         image: 305,
         x: 0,
-        y: 4,
-        advance: 7,
+        y: 5,
+        advance: 9,
     },
     Glyph {
         c: 52,
         image: 306,
         x: 0,
-        y: 4,
-        advance: 7,
+        y: 5,
+        advance: 9,
     },
     Glyph {
         c: 53,
         image: 307,
         x: 0,
-        y: 4,
-        advance: 7,
+        y: 5,
+        advance: 9,
     },
     Glyph {
         c: 54,
         image: 308,
         x: 0,
-        y: 4,
-        advance: 7,
+        y: 5,
+        advance: 9,
     },
     Glyph {
         c: 55,
         image: 309,
         x: 0,
-        y: 4,
-        advance: 7,
+        y: 5,
+        advance: 9,
     },
     Glyph {
         c: 56,
         image: 310,
         x: 0,
-        y: 4,
-        advance: 7,
+        y: 5,
+        advance: 9,
     },
     Glyph {
         c: 57,
         image: 311,
         x: 0,
-        y: 4,
-        advance: 7,
+        y: 5,
+        advance: 9,
     },
     Glyph {
         c: 58,
         image: 312,
         x: 0,
-        y: 6,
-        advance: 3,
+        y: 8,
+        advance: 4,
     },
     Glyph {
         c: 59,
         image: 313,
         x: 0,
-        y: 6,
+        y: 8,
         advance: 4,
     },
     Glyph {
         c: 60,
         image: 314,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 5,
+        advance: 7,
     },
     Glyph {
         c: 61,
         image: 315,
         x: 0,
-        y: 6,
-        advance: 7,
+        y: 9,
+        advance: 9,
     },
     Glyph {
         c: 62,
         image: 316,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 5,
+        advance: 7,
     },
     Glyph {
         c: 63,
         image: 317,
         x: 0,
-        y: 4,
-        advance: 7,
+        y: 5,
+        advance: 9,
     },
     Glyph {
         c: 64,
         image: 318,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 5,
+        advance: 7,
     },
     Glyph {
         c: 65,
         image: 319,
         x: 0,
-        y: 4,
-        advance: 8,
+        y: 5,
+        advance: 11,
     },
     Glyph {
         c: 66,
         image: 320,
         x: 0,
-        y: 4,
-        advance: 8,
+        y: 5,
+        advance: 10,
     },
     Glyph {
         c: 67,
         image: 321,
         x: 0,
-        y: 4,
-        advance: 8,
+        y: 5,
+        advance: 11,
     },
     Glyph {
         c: 68,
         image: 322,
         x: 0,
-        y: 4,
-        advance: 8,
+        y: 5,
+        advance: 11,
     },
     Glyph {
         c: 69,
         image: 323,
         x: 0,
-        y: 4,
-        advance: 7,
+        y: 5,
+        advance: 9,
     },
     Glyph {
         c: 70,
         image: 324,
         x: 0,
-        y: 4,
-        advance: 7,
+        y: 5,
+        advance: 9,
     },
     Glyph {
         c: 71,
         image: 325,
         x: 0,
-        y: 4,
-        advance: 9,
+        y: 5,
+        advance: 11,
     },
     Glyph {
         c: 72,
         image: 326,
         x: 0,
-        y: 4,
-        advance: 9,
+        y: 5,
+        advance: 11,
     },
     Glyph {
         c: 73,
         image: 327,
         x: 0,
-        y: 4,
+        y: 5,
         advance: 4,
     },
     Glyph {
         c: 74,
         image: 328,
         x: 0,
-        y: 4,
-        advance: 7,
+        y: 5,
+        advance: 9,
     },
     Glyph {
         c: 75,
         image: 329,
         x: 0,
-        y: 4,
-        advance: 8,
+        y: 5,
+        advance: 10,
     },
     Glyph {
         c: 76,
         image: 330,
         x: 0,
-        y: 4,
-        advance: 7,
+        y: 5,
+        advance: 9,
     },
     Glyph {
         c: 77,
         image: 331,
         x: 0,
-        y: 4,
-        advance: 11,
+        y: 5,
+        advance: 14,
     },
     Glyph {
         c: 78,
         image: 332,
         x: 0,
-        y: 4,
-        advance: 9,
+        y: 5,
+        advance: 11,
     },
     Glyph {
         c: 79,
         image: 333,
         x: 0,
-        y: 4,
-        advance: 9,
+        y: 5,
+        advance: 12,
     },
     Glyph {
         c: 80,
         image: 334,
         x: 0,
-        y: 4,
-        advance: 8,
+        y: 5,
+        advance: 11,
     },
     Glyph {
         c: 81,
         image: 335,
         x: 0,
-        y: 4,
-        advance: 9,
+        y: 5,
+        advance: 12,
     },
     Glyph {
         c: 82,
         image: 336,
         x: 0,
-        y: 4,
-        advance: 8,
+        y: 5,
+        advance: 10,
     },
     Glyph {
         c: 83,
         image: 337,
         x: 0,
-        y: 4,
-        advance: 8,
+        y: 5,
+        advance: 11,
     },
     Glyph {
         c: 84,
         image: 338,
         x: 0,
-        y: 4,
-        advance: 9,
+        y: 5,
+        advance: 11,
     },
     Glyph {
         c: 85,
         image: 339,
         x: 0,
-        y: 4,
-        advance: 8,
+        y: 5,
+        advance: 11,
     },
     Glyph {
         c: 86,
         image: 340,
         x: 0,
-        y: 4,
-        advance: 8,
+        y: 5,
+        advance: 10,
     },
     Glyph {
         c: 87,
         image: 341,
         x: 0,
-        y: 4,
-        advance: 11,
+        y: 5,
+        advance: 14,
     },
     Glyph {
         c: 88,
         image: 342,
         x: 0,
-        y: 4,
-        advance: 8,
+        y: 5,
+        advance: 10,
     },
     Glyph {
         c: 89,
         image: 343,
         x: 0,
-        y: 4,
-        advance: 8,
+        y: 5,
+        advance: 10,
     },
     Glyph {
         c: 90,
         image: 344,
         x: 0,
-        y: 4,
-        advance: 8,
+        y: 5,
+        advance: 11,
     },
     Glyph {
         c: 91,
         image: 345,
         x: 0,
-        y: 2,
-        advance: 4,
+        y: 3,
+        advance: 5,
     },
     Glyph {
         c: 92,
         image: 346,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 5,
+        advance: 7,
     },
     Glyph {
         c: 93,
         image: 347,
         x: 0,
-        y: 2,
-        advance: 3,
+        y: 3,
+        advance: 5,
     },
     Glyph {
         c: 94,
         image: 348,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 5,
+        advance: 7,
     },
     Glyph {
         c: 95,
         image: 349,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 5,
+        advance: 7,
     },
     Glyph {
         c: 96,
         image: 350,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 5,
+        advance: 7,
     },
     Glyph {
         c: 97,
         image: 351,
         x: 0,
-        y: 6,
-        advance: 7,
+        y: 8,
+        advance: 9,
     },
     Glyph {
         c: 98,
         image: 352,
         x: 0,
-        y: 3,
-        advance: 7,
+        y: 5,
+        advance: 9,
     },
     Glyph {
         c: 99,
         image: 353,
         x: 0,
-        y: 6,
-        advance: 7,
+        y: 8,
+        advance: 9,
     },
     Glyph {
         c: 100,
         image: 354,
         x: 0,
-        y: 3,
-        advance: 7,
+        y: 5,
+        advance: 9,
     },
     Glyph {
         c: 101,
         image: 355,
         x: 0,
-        y: 6,
-        advance: 7,
+        y: 8,
+        advance: 9,
     },
     Glyph {
         c: 102,
         image: 356,
         x: 0,
-        y: 3,
-        advance: 6,
+        y: 5,
+        advance: 7,
     },
     Glyph {
         c: 103,
         image: 357,
         x: 0,
-        y: 6,
-        advance: 7,
+        y: 8,
+        advance: 10,
     },
     Glyph {
         c: 104,
         image: 358,
         x: 0,
-        y: 3,
-        advance: 7,
+        y: 5,
+        advance: 9,
     },
     Glyph {
         c: 105,
         image: 359,
         x: 0,
-        y: 3,
-        advance: 3,
+        y: 5,
+        advance: 4,
     },
     Glyph {
         c: 106,
         image: 360,
         x: -1,
-        y: 3,
-        advance: 3,
+        y: 5,
+        advance: 4,
     },
     Glyph {
         c: 107,
         image: 361,
         x: 0,
-        y: 3,
-        advance: 7,
+        y: 5,
+        advance: 9,
     },
     Glyph {
         c: 108,
         image: 362,
         x: 0,
-        y: 3,
-        advance: 3,
+        y: 5,
+        advance: 4,
     },
     Glyph {
         c: 109,
         image: 363,
         x: 0,
-        y: 6,
-        advance: 11,
+        y: 8,
+        advance: 14,
     },
     Glyph {
         c: 110,
         image: 364,
         x: 0,
-        y: 6,
-        advance: 7,
+        y: 8,
+        advance: 9,
     },
     Glyph {
         c: 111,
         image: 365,
         x: 0,
-        y: 6,
-        advance: 8,
+        y: 8,
+        advance: 10,
     },
     Glyph {
         c: 112,
         image: 366,
         x: 0,
-        y: 6,
-        advance: 7,
+        y: 8,
+        advance: 9,
     },
     Glyph {
         c: 113,
         image: 367,
         x: 0,
-        y: 6,
-        advance: 7,
+        y: 8,
+        advance: 9,
     },
     Glyph {
         c: 114,
         image: 368,
         x: 0,
-        y: 5,
-        advance: 5,
+        y: 7,
+        advance: 7,
     },
     Glyph {
         c: 115,
         image: 369,
         x: 0,
-        y: 6,
-        advance: 7,
+        y: 8,
+        advance: 9,
     },
     Glyph {
         c: 116,
         image: 370,
         x: 0,
-        y: 4,
-        advance: 6,
+        y: 6,
+        advance: 7,
     },
     Glyph {
         c: 117,
         image: 371,
         x: 0,
-        y: 6,
-        advance: 7,
+        y: 8,
+        advance: 9,
     },
     Glyph {
         c: 118,
         image: 372,
         x: 0,
-        y: 6,
-        advance: 6,
+        y: 8,
+        advance: 8,
     },
     Glyph {
         c: 119,
         image: 373,
         x: 0,
-        y: 6,
-        advance: 9,
+        y: 8,
+        advance: 12,
     },
     Glyph {
         c: 120,
         image: 374,
         x: 0,
-        y: 6,
-        advance: 6,
+        y: 8,
+        advance: 8,
     },
     Glyph {
         c: 121,
         image: 375,
         x: 0,
-        y: 6,
-        advance: 6,
+        y: 8,
+        advance: 8,
     },
     Glyph {
         c: 122,
         image: 376,
         x: 0,
-        y: 6,
-        advance: 7,
+        y: 8,
+        advance: 9,
     },
     Glyph {
         c: 123,
         image: 377,
-        x: -1,
-        y: 2,
-        advance: 4,
+        x: 0,
+        y: 3,
+        advance: 6,
     },
     Glyph {
         c: 124,
         image: 378,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 5,
+        advance: 7,
     },
     Glyph {
         c: 125,
         image: 379,
-        x: 0,
-        y: 2,
-        advance: 4,
+        x: -1,
+        y: 3,
+        advance: 5,
     },
     Glyph {
         c: 126,
         image: 380,
         x: 0,
-        y: 4,
-        advance: 5,
+        y: 5,
+        advance: 7,
+    },
+];
+pub const SETTING_VALUE: &[Glyph] = &[
+    Glyph {
+        c: 48,
+        image: 381,
+        x: 0,
+        y: 12,
+        advance: 18,
+    },
+    Glyph {
+        c: 49,
+        image: 382,
+        x: 0,
+        y: 12,
+        advance: 18,
+    },
+    Glyph {
+        c: 50,
+        image: 383,
+        x: 0,
+        y: 12,
+        advance: 18,
+    },
+    Glyph {
+        c: 51,
+        image: 384,
+        x: 0,
+        y: 12,
+        advance: 18,
+    },
+    Glyph {
+        c: 52,
+        image: 385,
+        x: 0,
+        y: 12,
+        advance: 18,
+    },
+    Glyph {
+        c: 53,
+        image: 386,
+        x: 0,
+        y: 12,
+        advance: 18,
+    },
+    Glyph {
+        c: 54,
+        image: 387,
+        x: 0,
+        y: 12,
+        advance: 18,
+    },
+    Glyph {
+        c: 55,
+        image: 388,
+        x: 0,
+        y: 12,
+        advance: 18,
+    },
+    Glyph {
+        c: 56,
+        image: 389,
+        x: 0,
+        y: 12,
+        advance: 18,
+    },
+    Glyph {
+        c: 57,
+        image: 390,
+        x: 0,
+        y: 12,
+        advance: 18,
+    },
+    Glyph {
+        c: 37,
+        image: 391,
+        x: 0,
+        y: 12,
+        advance: 23,
+    },
+];
+pub const COUNTER_VALUE: &[Glyph] = &[
+    Glyph {
+        c: 48,
+        image: 393,
+        x: 0,
+        y: 0,
+        advance: 10,
+    },
+    Glyph {
+        c: 49,
+        image: 394,
+        x: 0,
+        y: 0,
+        advance: 10,
+    },
+    Glyph {
+        c: 50,
+        image: 395,
+        x: 0,
+        y: 0,
+        advance: 10,
+    },
+    Glyph {
+        c: 51,
+        image: 396,
+        x: 0,
+        y: 0,
+        advance: 10,
+    },
+    Glyph {
+        c: 52,
+        image: 397,
+        x: 0,
+        y: 0,
+        advance: 10,
+    },
+    Glyph {
+        c: 53,
+        image: 398,
+        x: 0,
+        y: 0,
+        advance: 10,
+    },
+    Glyph {
+        c: 54,
+        image: 399,
+        x: 0,
+        y: 0,
+        advance: 10,
+    },
+    Glyph {
+        c: 55,
+        image: 400,
+        x: 0,
+        y: 0,
+        advance: 10,
+    },
+    Glyph {
+        c: 56,
+        image: 401,
+        x: 0,
+        y: 0,
+        advance: 10,
+    },
+    Glyph {
+        c: 57,
+        image: 402,
+        x: 0,
+        y: 0,
+        advance: 10,
+    },
+    Glyph {
+        c: 47,
+        image: 403,
+        x: 0,
+        y: 0,
+        advance: 10,
+    },
+    Glyph {
+        c: 120,
+        image: 404,
+        x: 0,
+        y: 0,
+        advance: 10,
     },
 ];
 pub const AUDIO: &[(usize, usize)] = &[
-    (1968142, 384861),
-    (2353003, 352800),
-    (2705803, 798784),
-    (3504587, 373549),
-    (3878136, 16582),
-    (3894718, 4675),
-    (3899393, 10077),
-    (3909470, 8666),
-    (3918136, 22513),
-    (3940649, 4102),
-    (3944751, 17640),
-    (3962391, 34442),
-    (3996833, 66106),
-    (4062939, 20242),
-    (4083181, 46680),
-    (4129861, 65842),
-    (4195703, 97086),
-    (4292789, 3175),
+    (1994494, 384861),
+    (2379355, 352800),
+    (2732155, 798784),
+    (3530939, 373549),
+    (3904488, 16582),
+    (3921070, 4675),
+    (3925745, 10077),
+    (3935822, 8666),
+    (3944488, 22513),
+    (3967001, 4102),
+    (3971103, 17640),
+    (3988743, 34442),
+    (4023185, 66106),
+    (4089291, 20242),
+    (4109533, 46680),
+    (4156213, 65842),
+    (4222055, 97086),
+    (4319141, 3175),
 ];

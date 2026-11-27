@@ -1,13 +1,13 @@
 //! CO5300 QSPI driver. Native panel orientation, software CW90, RGB565 big-endian.
 use crate::round_panel_layout::{
-    native_rect, pack_tile, MAX_TILE_BYTES, PIXELS, TILE_HEIGHT, TILE_WIDTH, W,
+    MAX_TILE_BYTES, PIXELS, TILE_HEIGHT, TILE_WIDTH, W, native_rect, pack_tile,
 };
 use esp_hal::{
+    Blocking,
     delay::Delay,
     dma::DmaTxBuf,
     gpio::Output,
     spi::master::{Address, Command, DataMode, SpiDma},
-    Blocking,
 };
 const DMA_BYTES: usize = 8192;
 const _: () = assert!(MAX_TILE_BYTES <= DMA_BYTES);
@@ -66,6 +66,15 @@ impl Panel {
                 data,
             )
             .expect("CO5300 register write");
+    }
+    /// Diagnostic TE output only. Call after DISPON; this does not wait for
+    /// TE or alter refresh, scan direction, or the programmable scan line.
+    pub fn set_tear_output(&mut self, enabled: bool) {
+        if enabled {
+            self.reg(0x35, &[0x00]);
+        } else {
+            self.reg(0x34, &[]);
+        }
     }
     pub fn set_brightness(&mut self, value: u8) {
         if self.brightness == value {

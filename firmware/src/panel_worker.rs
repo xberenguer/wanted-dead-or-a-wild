@@ -3,7 +3,7 @@
 use core::{
     cell::UnsafeCell,
     marker::PhantomData,
-    sync::atomic::{AtomicBool, AtomicU32, AtomicU8, AtomicUsize, Ordering},
+    sync::atomic::{AtomicBool, AtomicU8, AtomicU32, AtomicUsize, Ordering},
 };
 const PIXELS: usize = 466 * 466;
 const FREE: u8 = 0;
@@ -103,9 +103,11 @@ impl FramePool {
         assert!(!first.is_null() && !second.is_null());
         assert!((first as usize).is_multiple_of(2) && (second as usize).is_multiple_of(2));
         assert!((first as usize).abs_diff(second as usize) >= PIXELS * 2);
-        assert!(INITIALIZED
-            .compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire)
-            .is_ok());
+        assert!(
+            INITIALIZED
+                .compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire)
+                .is_ok()
+        );
         SLOTS[0].address.store(first as usize, Ordering::Release);
         SLOTS[1].address.store(second as usize, Ordering::Release);
         Self {
@@ -238,7 +240,7 @@ pub fn cadence() -> (u32, u32, u32) {
 #[cfg(not(test))]
 pub fn run(mut panel: crate::panel::Panel) -> ! {
     use esp_hal::{delay::Delay, time::Instant};
-    use wanted_round::render::{REEL_X, REEL_Y, REEL_WIDTH, REEL_HEIGHT};
+    use wanted_round::render::{DEAD_COUNTER_RECT, REEL_HEIGHT, REEL_WIDTH, REEL_X, REEL_Y};
     let mut cadence = CompletionCadence::default();
     loop {
         if let Some(frame) = take_job() {
@@ -247,12 +249,37 @@ pub fn run(mut panel: crate::panel::Panel) -> ! {
             let pixels = frame.pixels();
             match frame.job.update {
                 Update::Full => panel.present(pixels, false, || {}),
-                Update::Reels => panel.present_logical_rect(pixels, false, REEL_X as usize, REEL_Y as usize, REEL_WIDTH as usize, REEL_HEIGHT as usize, || {}),
+                Update::Reels => panel.present_logical_rect(
+                    pixels,
+                    false,
+                    REEL_X as usize,
+                    REEL_Y as usize,
+                    REEL_WIDTH as usize,
+                    REEL_HEIGHT as usize,
+                    || {},
+                ),
                 Update::Game { bonus_header } => {
-                    panel.present_logical_rect(pixels, false, REEL_X as usize, REEL_Y as usize, REEL_WIDTH as usize, REEL_HEIGHT as usize, || {});
-                    panel.present_logical_rect(pixels, false, 110, 398, 246, 68, || {});
+                    panel.present_logical_rect(
+                        pixels,
+                        false,
+                        REEL_X as usize,
+                        REEL_Y as usize,
+                        REEL_WIDTH as usize,
+                        REEL_HEIGHT as usize,
+                        || {},
+                    );
+                    panel.present_logical_rect(pixels, false, 108, 398, 252, 68, || {});
                     if bonus_header {
-                        panel.present_logical_rect(pixels, false, 92, 22, 282, 48, || {});
+                        let (x, y, w, h) = DEAD_COUNTER_RECT;
+                        panel.present_logical_rect(
+                            pixels,
+                            false,
+                            x as usize,
+                            y as usize,
+                            w as usize,
+                            h as usize,
+                            || {},
+                        );
                     }
                 }
             }
@@ -352,17 +379,19 @@ mod tests {
         let done = AtomicBool::new(false);
         let read_count = AtomicU32::new(0);
         std::thread::scope(|scope| {
-            scope.spawn(|| loop {
-                if let Some(frame) = take_job() {
-                    let data = frame.pixels();
-                    let marker = data[0];
-                    assert_eq!(data[PIXELS - 1], marker ^ 0xffff);
-                    read_count.fetch_add(1, Ordering::Relaxed);
-                    drop(frame);
-                } else if done.load(Ordering::Acquire) {
-                    break;
-                } else {
-                    std::thread::yield_now();
+            scope.spawn(|| {
+                loop {
+                    if let Some(frame) = take_job() {
+                        let data = frame.pixels();
+                        let marker = data[0];
+                        assert_eq!(data[PIXELS - 1], marker ^ 0xffff);
+                        read_count.fetch_add(1, Ordering::Relaxed);
+                        drop(frame);
+                    } else if done.load(Ordering::Acquire) {
+                        break;
+                    } else {
+                        std::thread::yield_now();
+                    }
                 }
             });
             for marker in 0..4096u16 {

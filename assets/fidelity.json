@@ -11,13 +11,15 @@
     "reel_motion": "Original normal/turbo start, speed, stagger and bounce curves. Offline result-readiness schedule separately documented.",
     "audio": "18 base and 20 additional official mono clips; 22050 Hz G.711 mu-law conversion. Public client cue routes and delays inform the mixer.",
     "rules": "Public official game information and client presentation code; 15 paylines, payouts, feature lengths/prices, and the 12500x cap.",
-    "autoplay_presentation": "Reference 150 ms round-ready delay, 500 ms post-bet-edit gate, and feature-dialog auto-continuation waits; folded offline phases documented in autoplay-policy.json."
+    "autoplay_presentation": "Reference 150 ms round-ready delay, 500 ms post-bet-edit gate, and feature-dialog auto-continuation waits; folded offline phases documented in autoplay-policy.json.",
+    "dead_counters": "Genuine original66x118 digit canvases, fitted Sancreek48 labels, and source world positions;4 independent RGB565 fixture tests."
   },
   "adaptations": [
     "Artwork scaled and rasterized for466x466RGB565roundAMOLED; cannot be bit-identical to originalGPUrendering.",
     "HUD/menu positions and density adapted to circular display withuserauthorization.",
     "Quiet hardware DAC gain,10percent default/startupcap,1percentvolume steps requestedbyuser.",
-    "Continuous autoplay with no run-count limit was explicitly requested by the user. Active autoplay remains stopped after reboot."
+    "Continuous autoplay with no run-count limit was explicitly requested by the user. Active autoplay remains stopped after reboot.",
+    "Larger16px HUD values,9px labels, separate FREE SPINS badge, and direct left/right Volume editor were explicitly requested for physical readability and usability."
   ],
   "known_unmatched_or_unverified": [
     "Original proprietary outcome probabilities/reelweights unavailable; current weights provisional and RTP not original.",

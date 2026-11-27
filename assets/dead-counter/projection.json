@@ -1,0 +1,295 @@
+{
+  "reference_main_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "font_xml_sha256": "1d67767b95650097f582b275b00f490d0e0ab6859ae5dcb4d2f4e4ea5ecf2f9f",
+  "font_atlas_sha256": "68e0d757d023cf28b4d7cd63332cefc4cccf4e0f896453e948f806835e670aae",
+  "canonical_layout": {
+    "display_size": 466,
+    "cell_pitch": [
+      61,
+      55
+    ],
+    "grid_origin": [
+      80,
+      103
+    ],
+    "grid_size": [
+      305,
+      275
+    ],
+    "cabinet_center": [
+      233,
+      224
+    ],
+    "static_side": 64,
+    "static_origin_delta": [
+      -1,
+      -5
+    ],
+    "win_side": 96,
+    "win_origin_delta": [
+      -17,
+      -21
+    ],
+    "client_reference_size": 512,
+    "client_cell_world_units": [
+      0.55,
+      0.5
+    ],
+    "client_cabinet_scale": 1.6,
+    "client_cabinet_y": 0.15,
+    "fit_alpha_threshold": 90,
+    "fit_note": "Complete original cabinet outline, translated upward to use the upper corners; integer cell pitches preserve the reference aspect ratio within pixel rounding."
+  },
+  "projection_pixels_per_world_unit": [
+    110.9090909090909,
+    110.0
+  ],
+  "proof": {
+    "reelBg_parent_y": 0.15,
+    "reelBg_creation_offset": 1229203,
+    "setTile_mesh_only_scale_offset": 988863,
+    "note": "Canonical cabinet_center projects reelBg object origin, which already includes its worldy+.15. The image tile mesh scale1.6 does not scale child counter transforms.",
+    "text_config_default_anchor": "Je.NONE (enumindex4); TextDisplayConfig carries no explicit counter anchor override.",
+    "tile_character_prepareResources": 973638,
+    "tile_character_centering": 978078,
+    "value_vertical_anchor": "prepareResources builds centered Yu tile planes; showChars Je.NONE leaves y unchanged. The complete66x118 original atlas canvas is therefore centered vertically at the value worldy1.2.",
+    "reference_size": 512,
+    "word_wrap_normalization_offset": 974893,
+    "word_wrap_normalization": "Wu.prepareResources forwards omitted wordWrap as null!=a&&a=false; applyStyleTile therefore fits one line to150px.",
+    "text_config_default_anchor_offset": 776548
+  },
+  "labels": [
+    {
+      "text": "WILDS",
+      "initialLines": [
+        "WILDS"
+      ],
+      "initialWidth": 122,
+      "initialHeight": 73,
+      "fittedSize": 48,
+      "fontScale": 1,
+      "heightScale": 1,
+      "finalLines": [
+        "WILDS"
+      ],
+      "maxWidthAfterHeightFit": 150,
+      "textureSize": [
+        150,
+        100
+      ],
+      "textOffset": [
+        14,
+        13.5
+      ],
+      "placements": [
+        {
+          "id": 87,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": 73,
+          "x": 42,
+          "y": 0
+        },
+        {
+          "id": 76,
+          "x": 56,
+          "y": 0
+        },
+        {
+          "id": 68,
+          "x": 74,
+          "y": 0
+        },
+        {
+          "id": 83,
+          "x": 100,
+          "y": 0
+        }
+      ],
+      "scale": 1,
+      "position_world": [
+        -1.12,
+        1.33,
+        0.1
+      ],
+      "center_pixels": [
+        108.78181818181817,
+        77.69999999999999
+      ],
+      "continuous_projection_size": [
+        32.49289772727273,
+        21.484375
+      ],
+      "runtime_size": [
+        32,
+        21
+      ],
+      "runtime_top_left": [
+        93,
+        67
+      ],
+      "runtime_ink_bbox_local": [
+        3,
+        7,
+        29,
+        15
+      ],
+      "runtime_ink_bbox_screen": [
+        96,
+        74,
+        122,
+        82
+      ],
+      "png": "label-wilds.png"
+    },
+    {
+      "text": "MULTIPLIER",
+      "initialLines": [
+        "MULTIPLIER"
+      ],
+      "initialWidth": 214,
+      "initialHeight": 53.3125,
+      "fittedSize": 33,
+      "fontScale": 0.6875,
+      "heightScale": 1,
+      "finalLines": [
+        "MULTIPLIER"
+      ],
+      "maxWidthAfterHeightFit": 150,
+      "textureSize": [
+        150,
+        100
+      ],
+      "textOffset": [
+        4.5625,
+        23.34375
+      ],
+      "placements": [
+        {
+          "id": 77,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": 85,
+          "x": 22.0625,
+          "y": 0
+        },
+        {
+          "id": 76,
+          "x": 40.6875,
+          "y": 0
+        },
+        {
+          "id": 84,
+          "x": 50.375,
+          "y": 0
+        },
+        {
+          "id": 73,
+          "x": 63.5,
+          "y": 0
+        },
+        {
+          "id": 80,
+          "x": 72.5,
+          "y": 0
+        },
+        {
+          "id": 76,
+          "x": 87.6875,
+          "y": 0
+        },
+        {
+          "id": 73,
+          "x": 99.4375,
+          "y": 0
+        },
+        {
+          "id": 69,
+          "x": 108.4375,
+          "y": 0
+        },
+        {
+          "id": 82,
+          "x": 123.625,
+          "y": 0
+        }
+      ],
+      "scale": 1.2,
+      "position_world": [
+        1.13,
+        1.33,
+        0.1
+      ],
+      "center_pixels": [
+        358.3272727272727,
+        77.69999999999999
+      ],
+      "continuous_projection_size": [
+        38.99147727272727,
+        25.78125
+      ],
+      "runtime_size": [
+        39,
+        26
+      ],
+      "runtime_top_left": [
+        339,
+        65
+      ],
+      "runtime_ink_bbox_local": [
+        2,
+        9,
+        38,
+        17
+      ],
+      "runtime_ink_bbox_screen": [
+        341,
+        74,
+        377,
+        82
+      ],
+      "png": "label-multiplier.png"
+    }
+  ],
+  "values": {
+    "source_canvas": [
+      66,
+      118
+    ],
+    "scale": 0.7,
+    "source_canvas_continuous_projection": [
+      10.007812499999998,
+      17.74609375
+    ],
+    "runtime_canvas": [
+      10,
+      18
+    ],
+    "char_advance_world": 0.09023437499999999,
+    "char_advance_pixels": 10.007812499999998,
+    "wilds_center_pixels": [
+      108.78181818181817,
+      92.0
+    ],
+    "multiplier_center_pixels": [
+      358.3272727272727,
+      92.0
+    ],
+    "centering": "Use centered complete glyph canvases. Width = character_count * advance; top = center_y - canvas_height/2. Multiplier includes the genuine x suffix glyph.",
+    "initial_values": {
+      "wilds": "0",
+      "multiplier": "1x"
+    }
+  },
+  "conversion_limits": [
+    "Layout/wrap methods are replayed verbatim from the client against original BMFont advances, bearings, and kernings; ASCII charset helpers match the actual strings.",
+    "Wu.prepareResources case2 normalizes the omitted resource wordWrap tofalse before applyStyleTile. Both labels are one line; the replay applies the original integer font-size fit to150x100.",
+    "Raster follows the existing packer median RGB MSDF threshold>127 with4x placement precision, then Lanczos projection. This is not the original GPU SDF smoothing/linear-sampling pipeline.",
+    "No glyph artwork was synthesized; the runtime alpha90 threshold and RGB565 conversion remain packer adaptations.",
+    "Counter count-up scaling/cannon animations are not baked into these stationary label/digit assets."
+  ]
+}

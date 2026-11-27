@@ -2,7 +2,7 @@ use wanted_round::{
     app::App,
     assets,
     game::Mode,
-    render::{Canvas, PIXELS, W, rgb},
+    render::{Canvas, FREE_SPINS_RECT, HUD_RECT, PIXELS, W, rgb},
 };
 
 const DATA: &[u8] = include_bytes!("../assets/wanted-assets.bin");
@@ -59,8 +59,20 @@ fn footer_including_original_menu_glyph_fits_the_round_panel_and_partial_transfe
         for (i, &pixel) in output.iter().enumerate() {
             let (x, y) = (i % W, i / W);
             if pixel != MARKER {
-                assert!(inside(x, y, (121, 406, 224, 30)));
-                assert!(inside(x, y, (110, 398, 246, 68)));
+                let main = (
+                    HUD_RECT.0 as usize,
+                    HUD_RECT.1 as usize,
+                    HUD_RECT.2 as usize,
+                    HUD_RECT.3 as usize,
+                );
+                let badge = (
+                    FREE_SPINS_RECT.0 as usize,
+                    FREE_SPINS_RECT.1 as usize,
+                    FREE_SPINS_RECT.2 as usize,
+                    FREE_SPINS_RECT.3 as usize,
+                );
+                assert!(inside(x, y, main) || inside(x, y, badge));
+                assert!(inside(x, y, (108, 398, 252, 68)));
                 assert!((x as i32 - 233).pow(2) + (y as i32 - 233).pow(2) <= 233 * 233);
             }
         }
@@ -74,13 +86,13 @@ fn footer_including_original_menu_glyph_fits_the_round_panel_and_partial_transfe
                 let source = u16::from_le_bytes([DATA[at], DATA[at + 1]]);
                 if source != 0xf81f {
                     ink += 1;
-                    assert_eq!(output[(415 + y) * W + 125 + x], source);
+                    assert_eq!(output[(408 + y) * W + 112 + x], source);
                 }
             }
         }
         assert!(ink > 0);
-        assert_eq!(output[407 * W + 147], rgb(38, 38, 38));
-        assert_eq!(output[406 * W + 121], rgb(13, 13, 13));
+        assert_eq!(output[400 * W + 134], rgb(38, 38, 38));
+        assert_eq!(output[399 * W + 108], rgb(13, 13, 13));
     }
 }
 
@@ -91,15 +103,15 @@ fn base_fields_are_independent_and_feature_only_values_do_not_leak_into_base_win
     let mut next = app;
     next.game.credits = 29087;
     let balance = hud(&next);
-    changed_only_in(&before[..], &balance[..], (150, 420, 46, 15));
+    changed_only_in(&before[..], &balance[..], (136, 409, 83, 21));
     let before = balance;
     next.game.bet_index = (next.game.bet_index + 1) % wanted_round::game::BETS.len();
     let bet = hud(&next);
-    changed_only_in(&before[..], &bet[..], (201, 420, 26, 15));
+    changed_only_in(&before[..], &bet[..], (225, 409, 41, 21));
     let before = bet;
     next.game.last_win = 1_131_746;
     let win = hud(&next);
-    changed_only_in(&before[..], &win[..], (237, 420, 104, 15));
+    changed_only_in(&before[..], &win[..], (272, 409, 83, 21));
     next.game.bonus_win = 99_999_999;
     next.game.remaining = 10;
     assert_eq!(&*hud(&next), &*win);
@@ -128,10 +140,10 @@ fn all_features_show_accumulated_total_and_the_source_free_spin_counter() {
     }
     app.game.bonus_win = 29087;
     let award = hud(&app);
-    changed_only_in(&feature[..], &award[..], (237, 420, 51, 15));
+    changed_only_in(&feature[..], &award[..], (272, 409, 83, 21));
     app.game.remaining = 3;
     let counter = hud(&app);
-    changed_only_in(&award[..], &counter[..], (296, 420, 46, 15));
+    changed_only_in(&award[..], &counter[..], (246, 433, 30, 20));
     // The counter label is the official FREE SPINS translation, in the same
     // source font and relative size as the TOTAL WIN label.
     let mut label: Box<[u16; PIXELS]> = vec![rgb(38, 38, 38); PIXELS]
@@ -143,10 +155,94 @@ fn all_features_show_accumulated_total_and_the_source_free_spin_counter() {
         data: DATA,
         sprites: None,
     }
-    .text("FREE SPINS", 296, 407, assets::HUD, rgb(250, 250, 250));
-    for y in 407..419 {
-        for x in 296..342 {
+    .text("FREE SPINS", 190, 438, assets::HUD, rgb(250, 250, 250));
+    for y in 438..450 {
+        for x in 190..239 {
             assert_eq!(counter[y * W + x], label[y * W + x]);
+        }
+    }
+}
+
+fn assert_native_value(
+    output: &[u16],
+    text: &str,
+    x: usize,
+    y: usize,
+    width: usize,
+    height: usize,
+) {
+    let mut expected: Box<[u16; PIXELS]> = vec![rgb(38, 38, 38); PIXELS]
+        .into_boxed_slice()
+        .try_into()
+        .unwrap();
+    Canvas {
+        pixels: &mut expected,
+        data: DATA,
+        sprites: None,
+    }
+    .text(
+        text,
+        x as i32,
+        y as i32,
+        assets::HUD_VALUE,
+        rgb(250, 250, 250),
+    );
+    for yy in y..y + height {
+        for xx in x..x + width {
+            assert_eq!(
+                output[yy * W + xx],
+                expected[yy * W + xx],
+                "native16px value {text:?} shrank or clipped at ({xx},{yy})"
+            );
+        }
+    }
+}
+
+#[test]
+fn ordinary_money_and_every_selectable_bet_keep_native_16px_glyphs() {
+    let mut app = App::new(52);
+    app.game.credits = 472_520;
+    app.game.last_win = 1_131_746;
+    let output = hud(&app);
+    assert_native_value(&output[..], "$4,725.20", 136, 409, 83, 20);
+    assert_native_value(&output[..], "$11,317.46", 272, 409, 83, 20);
+    for (index, bet) in wanted_round::game::BETS.iter().copied().enumerate() {
+        app.game.bet_index = index;
+        let output = hud(&app);
+        let (x, width) = if bet < 1_000 {
+            (225, 41)
+        } else if bet < 10_000 {
+            (220, 50)
+        } else {
+            (216, 59)
+        };
+        let text = format!("${}.{:02}", bet / 100, bet % 100);
+        assert_native_value(&output[..], &text, x, 409, width, 20);
+    }
+}
+
+#[test]
+fn returning_to_base_clears_the_complete_free_spins_badge_from_original_background() {
+    let mut app = App::new(53);
+    app.game.mode = Mode::Train;
+    app.game.remaining = 10;
+    let mut output = hud(&app);
+    app.game.mode = Mode::Base;
+    Canvas {
+        pixels: &mut output,
+        data: DATA,
+        sprites: None,
+    }
+    .draw_hud(&app);
+    assert_eq!(&*output, &*hud(&app));
+    let background = assets::IMAGES[0];
+    for y in 433..454 {
+        for x in 185..281 {
+            let at = background.offset + (y * W + x) * 2;
+            assert_eq!(
+                output[y * W + x],
+                u16::from_le_bytes([DATA[at], DATA[at + 1]])
+            );
         }
     }
 }

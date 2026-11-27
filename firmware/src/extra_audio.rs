@@ -2,83 +2,83 @@
 use wanted_round::audio::{Clip, ExtraClips};
 pub const EXTRA_CLIPS: ExtraClips = ExtraClips {
     rumble: Some(Clip {
-        offset: 4295964,
+        offset: 4322316,
         samples: 177455,
     }),
     train_intro: Some(Clip {
-        offset: 4473419,
+        offset: 4499771,
         samples: 71089,
     }),
     fs_dialog: Some(Clip {
-        offset: 4544508,
+        offset: 4570860,
         samples: 170138,
     }),
     duel_flute: Some(Clip {
-        offset: 4714646,
+        offset: 4740998,
         samples: 176400,
     }),
     revolver_shot_2: Some(Clip {
-        offset: 4891046,
+        offset: 4917398,
         samples: 37970,
     }),
     revolver_shot_3: Some(Clip {
-        offset: 4929016,
+        offset: 4955368,
         samples: 18434,
     }),
     duel_skull: Some(Clip {
-        offset: 4947450,
+        offset: 4973802,
         samples: 44032,
     }),
     sticky_wild: Some(Clip {
-        offset: 4991482,
+        offset: 5017834,
         samples: 13936,
     }),
     multiply: Some(Clip {
-        offset: 5005418,
+        offset: 5031770,
         samples: 35920,
     }),
     counter_update: Some(Clip {
-        offset: 5041338,
+        offset: 5067690,
         samples: 19272,
     }),
     reload: Some(Clip {
-        offset: 5060610,
+        offset: 5086962,
         samples: 44100,
     }),
     win_end_bet_over: Some(Clip {
-        offset: 5104710,
+        offset: 5131062,
         samples: 17640,
     }),
     win_end_high: Some(Clip {
-        offset: 5122350,
+        offset: 5148702,
         samples: 27563,
     }),
     fs_dead_landed: Some(Clip {
-        offset: 5149913,
+        offset: 5176265,
         samples: 5248,
     }),
     fs_duel_landed: Some(Clip {
-        offset: 5155161,
+        offset: 5181513,
         samples: 16736,
     }),
     fs_train_landed: Some(Clip {
-        offset: 5171897,
+        offset: 5198249,
         samples: 34707,
     }),
     multiplier_cannon: Some(Clip {
-        offset: 5206604,
+        offset: 5232956,
         samples: 16538,
     }),
     wild_cannon: Some(Clip {
-        offset: 5223142,
+        offset: 5249494,
         samples: 38588,
     }),
     bullet: Some(Clip {
-        offset: 5261730,
+        offset: 5288082,
         samples: 3991,
     }),
     tier_change_2: Some(Clip {
-        offset: 5265721,
+        offset: 5292073,
         samples: 58345,
     }),
 };

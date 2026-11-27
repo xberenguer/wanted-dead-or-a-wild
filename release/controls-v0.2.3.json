@@ -1,0 +1,12 @@
+{
+  "version": "0.2.3",
+  "volume_entry_unchanged": true,
+  "left_down_right_up_hold_right_back": true,
+  "active_autoplay": "WANTED ms=37816 frames=650 mode=Base phase=Spin credits=379540 bet=200 win=0 remaining=0 wilds=0 mult=1 audio_samples=788480 underruns=0 codec=true volume=1 sound=true music=true screen=Game selected=11 auto=65535 render_us=24676 push_us=18841 motion_frames=604 motion_avg_us=26906 motion_worst_us=32632 panel_frames=649 panel_motion_count=592 panel_motion_avg_us=26816 panel_motion_worst_us=30952 pipeline=dual-core Rust",
+  "initial": "WANTED ms=5424 frames=2 mode=Base phase=Ready credits=380720 bet=200 win=20 remaining=0 wilds=0 mult=1 audio_samples=73728 underruns=0 codec=true volume=1 sound=true music=true screen=Game selected=0 auto=0 render_us=70647 push_us=44200 motion_frames=0 motion_avg_us=0 motion_worst_us=0 panel_frames=2 panel_motion_count=0 panel_motion_avg_us=0 panel_motion_worst_us=0 pipeline=dual-core Rust",
+  "stopped": "WANTED ms=42722 frames=716 mode=Base phase=Ready credits=379540 bet=200 win=0 remaining=0 wilds=0 mult=1 audio_samples=896256 underruns=0 codec=true volume=1 sound=true music=true screen=Game selected=11 auto=0 render_us=26639 push_us=20484 motion_frames=666 motion_avg_us=26864 motion_worst_us=32632 panel_frames=716 panel_motion_count=654 panel_motion_avg_us=26772 panel_motion_worst_us=30952 pipeline=dual-core Rust",
+  "volume_preserved": 1,
+  "audio_underruns": 0,
+  "te": "WANTED TE samples=32 timeout=false elapsed_us=584295 initial_high=false final_high=true rises=35 falls=34 warmup=2 rejected=0 max_poll_gap_us=15 period_min_us=16859 period_avg_us=16876 period_max_us=16894 high_min_us=626 high_avg_us=627 high_max_us=629 low_min_us=16233 low_avg_us=16249 low_max_us=16267 te_hz_milli=59255 amp_muted=true te_off_sent=true",
+  "note": "Timing samples precede snapshot transfer. Screenshots are USB framebuffers, not optical LCD measurements."
+}

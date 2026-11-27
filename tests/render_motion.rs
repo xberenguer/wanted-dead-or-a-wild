@@ -3,8 +3,8 @@ use wanted_round::{
     assets,
     game::{self, Mode, Phase},
     render::{
-        Canvas, PIXELS, REEL_HEIGHT, REEL_PITCH_X, REEL_PITCH_Y, REEL_WIDTH, REEL_X, REEL_Y,
-        STATIC_DX, STATIC_DY, SYMBOL_SIDE, W,
+        Canvas, DEAD_COUNTER_RECT, PIXELS, REEL_HEIGHT, REEL_PITCH_X, REEL_PITCH_Y, REEL_WIDTH,
+        REEL_X, REEL_Y, STATIC_DX, STATIC_DY, SYMBOL_SIDE, W,
     },
 };
 
@@ -293,8 +293,75 @@ fn cached_symbols_match_psram_symbols_and_work_without_the_asset_slice() {
 
 fn dynamic_area(x: usize, y: usize, mode: Mode) -> bool {
     in_rect(x, y, (REEL_X, REEL_Y, REEL_WIDTH, REEL_HEIGHT))
-        || in_rect(x, y, (110, 398, 246, 68))
-        || (mode != Mode::Base && in_rect(x, y, (92, 22, 282, 48)))
+        || in_rect(x, y, (108, 398, 252, 68))
+        || (matches!(mode, Mode::Collect | Mode::Showdown) && in_rect(x, y, DEAD_COUNTER_RECT))
+}
+
+#[test]
+fn bonus_frames_preserve_the_original_wanted_logo_instead_of_overpainting_a_header() {
+    for (mode, background) in [
+        (Mode::Train, 1),
+        (Mode::Duel, 2),
+        (Mode::Collect, 3),
+        (Mode::Showdown, 3),
+    ] {
+        let mut app = App::new(71);
+        app.game.mode = mode;
+        app.game.remaining = 7;
+        app.game.collected = 12;
+        app.game.multiplier = 55;
+        app.game.bonus_win = 123_456;
+        let bg = assets::IMAGES[background];
+        for phase in [
+            Phase::Ready,
+            Phase::Spin,
+            Phase::Award,
+            Phase::Intro,
+            Phase::Summary,
+        ] {
+            app.game.phase = phase;
+            let mut output = frame(0);
+            Canvas {
+                pixels: &mut output,
+                data: DATA,
+                sprites: None,
+            }
+            .draw(&app, 701);
+            // Source-backed Dead counters belong in the side wood panels.
+            // They never belong across this central original-logo region.
+            for y in 20..REEL_Y as usize {
+                for x in 150..316 {
+                    let at = bg.offset + (y * W + x) * 2;
+                    let expected = if (x as i32 - 233).pow(2) + (y as i32 - 233).pow(2) <= 233 * 233
+                    {
+                        u16::from_le_bytes([DATA[at], DATA[at + 1]])
+                    } else {
+                        0
+                    };
+                    assert_eq!(
+                        output[y * W + x],
+                        expected,
+                        "{mode:?}/{phase:?} covered the source cabinet logo at ({x},{y})"
+                    );
+                }
+            }
+            if matches!(mode, Mode::Train | Mode::Duel) {
+                let mut partial = frame(MARKER);
+                Canvas {
+                    pixels: &mut partial,
+                    data: DATA,
+                    sprites: None,
+                }
+                .draw_game(&app, 701);
+                assert!(
+                    partial[..REEL_Y as usize * W]
+                        .iter()
+                        .all(|&pixel| pixel == MARKER),
+                    "Train/Duel added an unreferenced mode/remaining banner"
+                );
+            }
+        }
+    }
 }
 
 #[test]

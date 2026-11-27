@@ -1,0 +1,176 @@
+   Compiling wanted-round v0.2.3 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.35s
+     Running unittests src/lib.rs (work/final-host-build/debug/deps/wanted_round-e9c038dc0ba44b74)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests tools/preview.rs (work/final-host-build/debug/deps/preview-932b733819135f8e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/animation_decode.rs (work/final-host-build/debug/deps/animation_decode-867d640204eb25fd)
+
+running 6 tests
+test thirty_five_fps_timeline_includes_repeated_indices_and_holds_the_end ... ok
+test unsupported_symbols_and_invalid_indices_fail_without_drawing ... ok
+test oversized_win_effects_respect_the_reel_stencil_and_leave_hud_untouched ... ok
+test negative_and_outside_image_coordinates_are_clipped_without_other_writes ... ok
+test every_frame_draw_preserves_transparency_and_canvas_sentinels ... ok
+test every_original_timeline_frame_matches_independent_python_decode ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.96s
+
+     Running tests/animation_golden.rs (work/final-host-build/debug/deps/animation_golden-96ac3bafdb1f48da)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/audio_reference.rs (work/final-host-build/debug/deps/audio_reference-c189efa4c852f70b)
+
+running 11 tests
+test invalid_clips_are_rejected_and_voice_pressure_preserves_looping_rumble ... ok
+test polyphony_cannot_raise_the_prior_output_ceiling_or_resume_muted_old_effects ... ok
+test reference_cue_gains_scale_source_amplitude_before_global_volume ... ok
+test overlapping_effects_are_preserved_instead_of_restarting_one_voice ... ok
+test g711_mulaw_matches_published_reference_extrema_and_zero_codes ... ok
+test rumble_loops_during_spin_then_stops_on_reels_end ... ok
+test win_count_loop_stops_when_award_is_skipped_or_completed ... ok
+test appended_reference_fx_are_byte_exact_in_bounds_and_match_asset_header ... ok
+test mode_intro_uses_reference_half_second_delay_and_is_not_duplicated ... ok
+test delayed_flute_is_cancelled_when_duel_ends ... ok
+test actual_appended_clips_mix_without_exceeding_user_two_percent_peak ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/autoplay.rs (work/final-host-build/debug/deps/autoplay-b5327968dd969065)
+
+running 9 tests
+test hold_and_default_menu_start_infinite_and_clear_legacy_limits ... ok
+test autoplay_waits_for_source_dialog_and_scene_gates_without_shortening_them ... ok
+test manual_stop_and_volume_menu_remain_available_during_a_feature_pause ... ok
+test insufficient_balance_stops_infinite_without_extra_debit ... ok
+test the_last_finite_round_still_completes_its_triggered_bonus_then_stops ... ok
+test ready_uses_source_150ms_and_bet_edits_keep_the_ui_500ms_gate ... ok
+test save_choices_are_compatible_and_never_restart_active_autoplay_on_boot ... ok
+test every_complete_bonus_returns_to_infinite_base_play_without_a_button_press ... ok
+test infinite_run_passes_every_finite_count_and_old_default_loss_boundary ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/dead_counters.rs (work/final-host-build/debug/deps/dead_counters-ccd957df458236dd)
+
+running 4 tests
+test base_train_and_duel_never_draw_dead_counter_art_or_clear_their_cabinet ... ok
+test shortening_both_counter_values_erases_old_glyphs_without_a_full_draw ... ok
+test collection_and_showdown_match_independent_raw_source_png_goldens ... ok
+test counter_updates_are_bounded_and_preserve_the_complete_central_logo ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/integrated_reel_motion.rs (work/final-host-build/debug/deps/integrated_reel_motion-b43957e14508d3a0)
+
+running 6 tests
+test explicit_quick_stop_preserves_the_chosen_result_and_debits_only_once ... ok
+test engine_waits_for_authored_bounces_before_reveal_and_latches_spin_speed ... ok
+test motion_extension_preserves_previous_grid_latched_speed_and_two_percent_volume ... ok
+test pre_motion_v1_saves_load_without_losing_credits_or_low_volume ... ok
+test bonus_modes_keep_the_same_authored_motion_and_capped_results ... ok
+test first_start_frame_keeps_the_previous_display_and_lands_all_five_result_rows ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/reference_reel_motion.rs (work/final-host-build/debug/deps/reference_reel_motion-89459f476a15b300)
+
+running 7 tests
+test authored_curves_match_isolated_original_javascript_samples ... ok
+test bonus_buy_reveals_remove_stagger_without_inventing_a_spin_duration ... ok
+test bounce_preserves_authored_overshoot_and_lands_exactly_at_its_end ... ok
+test exceptional_normalized_inputs_are_bounded_but_authored_extrema_are_retained ... ok
+test reference_normal_and_turbo_are_separate_timings ... ok
+test each_reel_waits_for_its_own_start_then_samples_the_signed_kick ... ok
+test signed_endpoint_direction_is_preserved_for_either_screen_projection ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/render_hud.rs (work/final-host-build/debug/deps/render_hud-e5a6f6217821aead)
+
+running 5 tests
+test returning_to_base_clears_the_complete_free_spins_badge_from_original_background ... ok
+test base_fields_are_independent_and_feature_only_values_do_not_leak_into_base_win ... ok
+test all_features_show_accumulated_total_and_the_source_free_spin_counter ... ok
+test footer_including_original_menu_glyph_fits_the_round_panel_and_partial_transfer ... ok
+test ordinary_money_and_every_selectable_bet_keep_native_16px_glyphs ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/render_motion.rs (work/final-host-build/debug/deps/render_motion-f96e624fbaff443a)
+
+running 11 tests
+test each_strip_uses_authored_bounce_and_staggered_offline_deadline ... ok
+test authored_strip_preserves_signed_back_kick_and_overshoot_without_splicing_jumps ... ok
+test reference_sprite_does_not_write_outside_its_cell_or_transparent_background ... ok
+test scaled_sprite_scissor_contains_every_write_including_negative_origins ... ok
+test continuous_motion_leaves_sticky_train_art_and_its_full_overhang_stationary ... ok
+test rolling_reels_do_not_slice_opaque_pixels_at_fixed_row_boundaries ... ok
+test all_game_overlays_stay_inside_reels_and_clear_with_a_reel_update ... ok
+test cached_symbols_match_psram_symbols_and_work_without_the_asset_slice ... ok
+test bonus_frames_preserve_the_original_wanted_logo_instead_of_overpainting_a_header ... ok
+test dynamic_game_updates_match_full_frames_across_phase_changes_without_spill ... ok
+test reel_only_updates_equal_full_render_and_preserve_caps_and_rng ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+
+     Running tests/rules.rs (work/final-host-build/debug/deps/rules-00c70e6e785837ae)
+
+running 33 tests
+test autoplay_single_win_limit_checks_whole_bonus_round ... ok
+test all_reel_stops_and_the_winning_cue_survive_a_single_reveal_tick ... ok
+test bonus_prices_and_lengths_match_reference ... ok
+test cannot_buy_during_spin_or_with_low_balance ... ok
+test collection_multiplier_only_uses_the_distinct_reference_landing_cue ... ok
+test five_wild_reels_with_42x_meet_max_win_threshold ... ok
+test autoplay_limited_to_selected_count ... ok
+test ignored_duel_tap_does_not_claim_insufficient_balance ... ok
+test leading_wilds_choose_best_single_award ... ok
+test landed_scatter_trigger_survives_vs_expansion ... ok
+test changing_idle_bet_does_not_invalidate_previous_win_save ... ok
+test large_left_button_tap_spins_and_hold_toggles_autoplay_without_extra_spin ... ok
+test mixed_collection_pickups_keep_both_distinct_sounds_after_the_reel_stops ... ok
+test multiplier_on_nonwinning_reel_does_not_apply ... ok
+test natural_scatter_trigger_enters_the_matching_bonus ... ok
+test new_autoplay_does_not_apply_win_limit_to_the_preceding_manual_round ... ok
+test original_cabinet_reel_geometry_preserves_aspect_and_fits_inside_panel ... ok
+test paytable_uses_total_bet_not_line_bet ... ok
+test reaching_round_cap_cancels_pending_bonus ... ok
+test resume_record_restores_bonus_without_recharging ... ok
+test scatters_and_vs_do_not_substitute ... ok
+test small_grey_button_opens_volume_menu_on_tap_or_hold_without_spinning ... ok
+test torn_resume_record_is_rejected ... ok
+test turbo_after_a_long_pause_does_not_overflow_timing ... ok
+test undrained_audio_is_bounded_and_diagnosable_without_losing_new_win_events ... ok
+test verified_paylines_have_expected_routes ... ok
+test resumed_collection_and_unrevealed_spins_have_no_winning_lines ... ok
+test volume_defaults_to_ten_percent_and_can_be_lowered ... ok
+test volume_screen_has_directional_one_percent_controls_without_hold_to_raise ... ok
+test vs_only_expands_when_potential_win_uses_it ... ok
+test train_sticky_wilds_never_disappear ... ok
+test winning_reel_multipliers_add_per_line ... ok
+test full_bonus_sequences_terminate_and_preserve_cap ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/volume_controls.rs (work/final-host-build/debug/deps/volume_controls-6018995727e2549c)
+
+running 4 tests
+test right_hold_only_returns_to_menu_and_left_hold_only_lowers ... ok
+test volume_adjustments_pause_game_state_and_are_persisted_at_one_percent_resolution ... ok
+test selecting_volume_never_changes_saved_level_or_starts_playback ... ok
+test volume_percentage_uses_the_full_native_32px_bold_face ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+

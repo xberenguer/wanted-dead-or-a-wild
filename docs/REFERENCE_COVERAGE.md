@@ -14,8 +14,8 @@ The target is the complete game presentation and behavior, rather than a fixed n
 | Dead Man's Hand | Rules implemented; original card collection, counter panels, bullets, focus/glow, showdown, and completion presentation remain. |
 | Win tiers | Original count-up, mascot, explosion, splatter, and fountain layers need complete sequencing and playback. |
 | Audio | 38 original clips converted; cue queue and mixer implemented. Remaining music layers, transitions, pitch, ducking, and exact synchronization need reference/device checks. |
-| HUD | Original HacksawUI fonts, menu glyph, colors, monetary formatting, feature totals, and counters. Positions adapted inward for the circular display. |
-| Menus and interaction | Physical button mapping and low-volume control implemented. Full original visual styling and all menu states still need comparison. |
+| HUD | Original HacksawUI faces, menu glyph, colors, monetary formatting, feature totals, and counters. The v0.2.3 source uses 16px bold amounts, 9px labels, adaptive fields, and a separate FREE SPINS badge as user-authorized readability changes. Targeted host checks passed; physical acceptance remains pending. |
+| Menus and interaction | Right navigates and left selects in the Menu. The v0.2.3 Volume editor opens unchanged, then uses left tap/hold to lower 1%, right tap to raise 1%, and right hold to return unchanged. Its large percentage and directional behavior have host coverage; device checking and broader original-menu comparison remain. |
 | Persistence | Versioned, CRC-protected journal implemented. Broader interrupted-phase and long-run tests remain. |
 | Original mathematics | Proprietary probabilities and reel weights are unavailable. Current weights are provisional; original RTP is not established. |
 | Display behavior | Continuous-strip software cuts corrected. Physical tearing and TE timing still need device measurement. |
@@ -36,3 +36,5 @@ These behaviors are confirmed in official client version 1.75.1. They are tracke
 Original focus-layer colors and parameters are known. Its animated shader pattern is still encoded; an invented replacement does not count as a match. The full source audit is retained in the development workspace with source hashes and offsets.
 
 The first 25 roadmap entries are only the initial planning window. Any uncovered behavior extends the roadmap; it does not get omitted to meet a version count.
+
+The v0.2.3 Dead counters use the genuine original atlas glyphs and fitted Sancreek label artwork at source-derived world positions. Their independent RGB565 fixtures also verify clearing long values and preserving the central logo.

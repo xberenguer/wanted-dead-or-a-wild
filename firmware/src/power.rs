@@ -1,5 +1,5 @@
 //! Waveshare1.75C audio only. Preserve AXP2101 rails, charging and power-key policy.
-use esp_hal::{delay::Delay, gpio::Output, i2c::master::I2c, Blocking};
+use esp_hal::{Blocking, delay::Delay, gpio::Output, i2c::master::I2c};
 pub struct Power {
     bus: I2c<'static, Blocking>,
     amp: Output<'static>,

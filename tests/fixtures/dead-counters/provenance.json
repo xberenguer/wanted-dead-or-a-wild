@@ -1,0 +1,59 @@
+{
+  "generator": "tools/generate_dead_counter_goldens.py",
+  "reference": "https://static-live.hacksawgaming.com/1067/1.75.1/",
+  "official_paths": [
+    "assets/desc.json",
+    "assets/default/common/atlas/dead_mans_digits.atlas",
+    "assets/default/common/atlas/dead_mans_digits.ktx2"
+  ],
+  "source_main_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "source_png_sha256": {
+    "0.png": "6aaa1a88b16379439b4bbfb970701403ddd70245756f6232f398301e012a1854",
+    "1.png": "c72f12d2bfd1f25c1a89c95d4878c3e9b36c59f7298e0494026e5f03408da8c8",
+    "2.png": "a5276840170634fea2c86e5afeb0b2c99ebef3de9af7fe050c9b0d8b4aaa421d",
+    "3.png": "36fa100cb824a2f265f51d8246c2bf79bc40474c8c8fdb0cbadb29d7a92ee4f0",
+    "4.png": "41e1cd89c7b28a21ba8104d22462a1b7b6db5612c19ff695386499529a0afaa7",
+    "5.png": "4d4332d1d54972f462401a1873cd5fddfee3b8fe0802a283b63d59a757922a35",
+    "6.png": "10178ed9a5e5de5fca073d83bc5e52ffb67cd10321ff180e262f40a8cb6e6783",
+    "7.png": "c9691ef348c7e6ab99db4677e6491d992ea4e7bb406ccb109423eff4cb12666a",
+    "8.png": "4dc7f52827eca2bc832e486d65d38a6696e7a8ebc6fa9ea6605b430aa9ed4e7b",
+    "9.png": "5f7d64ece12684c3286998ac0b69e3346a787c81725ffa96be004569470a9344",
+    "slash.png": "37d663c4113d4391e4d91cdbe2579cc35e4a2b1bf2595f133fcebf8438fc8676",
+    "x.png": "6e86a2925c858dc55e404f94e21843fa22349b992e174b6ebeac7861544d5104",
+    "wilds-label.png": "8dd9abffb659713ce36a01ca86807eaa8bed0da0f59322c792f82880e7d51110",
+    "multiplier-label.png": "49c67f456b294fda846250d3c3688eed14d9fe3e636e7bbfe68c7ad3a88ff7a4"
+  },
+  "projection_sha256": "071b1c5aad8b0d41f0f739c84776ec293f9d26a84f2ed48a5984c13581339672",
+  "background_rgb565_sha256": "8b8716e83969c1e0d4a92fbb357023959b6ef2d40a7ef5b6ad4adaca3fb29046",
+  "fixture_rect": [
+    80,
+    50,
+    320,
+    53
+  ],
+  "byte_order": "RGB565 little endian",
+  "method": "Source66x118 restored PNGs independently Lanczos-projected using canonical world scale. Original projected label PNGs. Source centers rounded to integer device pixels; complete native background retained under alpha. No Rust rendering or packed counter images/tables used.",
+  "fixtures": [
+    {
+      "wilds": 0,
+      "multiplier": 1,
+      "file": "wilds-0-multiplier-1.rgb565",
+      "bytes": 33920,
+      "sha256": "00780483274235c6fad6ff89d01828294611e073871b4b83603e3d1c6a1243bc"
+    },
+    {
+      "wilds": 7,
+      "multiplier": 21,
+      "file": "wilds-7-multiplier-21.rgb565",
+      "bytes": 33920,
+      "sha256": "058816bccaa80f20cbcaf1c3d31a3016ed6b7d84c4912a28c2cf84cf3084b360"
+    },
+    {
+      "wilds": 25,
+      "multiplier": 65535,
+      "file": "wilds-25-multiplier-65535.rgb565",
+      "bytes": 33920,
+      "sha256": "1b1f3a3c8e6a88be92a37792ece31f92417fbb3d0af98adb4fbc2ad2e075997f"
+    }
+  ]
+}

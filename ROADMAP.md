@@ -6,7 +6,7 @@ These first 25 versions are an initial planning window, not a cap. Development c
 
 ## Verified baseline
 
-The stored v0.2.1 device record reports 338 consecutive steady base-game reel-display completion intervals: 26.8 ms average (37.31 FPS), 27.652 ms worst, and zero audio underruns with volume at 2% and music disabled. Full and scene-change transfers are excluded. These results do not establish a 30 FPS minimum for every bonus or every future build. See [display validation](docs/DISPLAY_VALIDATION.md) and [release/verification.json](release/verification.json).
+The recorded installed baseline is v0.2.2, with both flash images hash-verified. Its extended autoplay run continued from Train intro through all ten free spins and the summary into base play, then stopped on command. Across 1,562 steady reel-display completion intervals it averaged 27.502 ms (36.36 FPS), with a 33.708 ms worst interval and zero audio underruns; the user's 3% volume was preserved. Full and scene-change transfers are excluded. These results do not establish a 30 FPS minimum for every animation or every future build. The earlier v0.2.1 base-only result remains historical comparison evidence. See [display validation](docs/DISPLAY_VALIDATION.md) and [release/verification.json](release/verification.json).
 
 The current code contains the Rust simulator, dual-core framebuffer pipeline, physical-button controls, quiet volume handling, persistence, converted original static assets and regular-symbol win animation frames, and reference-derived normal/turbo motion curves. Full original VS/bonus presentation and exact original outcome probabilities are not verified. The original proprietary reel weights and probabilities remain unknown; simulator math must continue to be identified as provisional.
 
@@ -15,7 +15,7 @@ The current code contains the Rust simulator, dual-core framebuffer pipeline, ph
 | Version | Intended work | Status |
 | --- | --- | --- |
 | v0.2.2 | Maximum cabinet fit, reel proportions, icons, HUD, and reel seam fix. | Installed and tested; larger HUD values requested for the next update |
-| v0.2.3 | Investigate physical tearing and measure the display TE signal. | Planned |
+| v0.2.3 | Larger 16px HUD values and 9px labels, separate FREE SPINS badge, direct left/right Volume editor, button-chord handling; investigate physical tearing and measure the display TE signal. | Installed and device-tested; 122 checks, 37.35 FPS recorded, 1% preserved, startup TE measured; user visual feedback remains open |
 | v0.2.4 | Compare normal reel motion against the original reference. | Planned |
 | v0.2.5 | Compare turbo and quick-stop behavior against the original reference. | Planned |
 | v0.2.6 | Play the original VS body animation. | Planned |

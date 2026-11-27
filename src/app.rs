@@ -30,6 +30,7 @@ pub enum Screen {
     Confirm,
     Info,
     History,
+    Volume,
 }
 pub const MENU: [&str; 15] = [
     "RETURN TO GAME",
@@ -138,6 +139,14 @@ impl App {
                 }
             }
             Screen::History => self.screen = Screen::Menu,
+            Screen::Volume => {
+                if hold {
+                    self.screen = Screen::Menu;
+                    self.selected = 11;
+                } else {
+                    self.volume = self.volume.saturating_add(1).min(100);
+                }
+            }
         }
         let _ = now;
     }
@@ -191,13 +200,7 @@ impl App {
                 8 => self.game.turbo = !self.game.turbo,
                 9 => self.sound = !self.sound,
                 10 => self.music = !self.music,
-                11 => {
-                    self.volume = if hold {
-                        self.volume.saturating_add(1).min(100)
-                    } else {
-                        self.volume.saturating_sub(1)
-                    };
-                }
+                11 => self.screen = Screen::Volume,
                 12 => {
                     self.brightness = if self.brightness >= 220 {
                         60
@@ -221,6 +224,7 @@ impl App {
                 }
             }
             Screen::Info | Screen::History => self.screen = Screen::Game,
+            Screen::Volume => self.volume = self.volume.saturating_sub(1),
         }
     }
     /// Legacy protocol alias for menu/navigation.

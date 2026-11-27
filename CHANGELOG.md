@@ -1,6 +1,17 @@
 # Changelog
 
-Only completed work belongs in this file. Planned versions are in [ROADMAP.md](ROADMAP.md).
+Completed versions record verified work. An explicitly marked in-progress entry may describe implemented source changes while identifying outstanding validation. Planned versions are in [ROADMAP.md](ROADMAP.md).
+
+## v0.2.3 — installed and device-tested
+
+- Enlarged footer amounts to 16px bold and labels to 9px regular while retaining the original HacksawUI faces, colors, dollar formatting, and menu glyph. Adaptive widths preserve native-size ordinary amounts and all selectable bets; larger values remain confined to their own field.
+- Moved FREE SPINS to a separate inward badge, leaving more space for WIN/TOTAL WIN. These readability changes were explicitly requested by the user; cabinet/reel geometry is unchanged.
+- Added a dedicated Volume editor with a 32px percentage. Selecting Volume preserves the saved level; left tap/hold lowers 1%, right tap raises 1%, and right hold returns to the Menu without also raising the level. Quiet startup/default handling and save format remain unchanged.
+- Integrated button-chord consumption so releasing both buttons cannot leak a tap or hold across screens; the existing debounce/hold/reset timing is retained and covered by 12 host tests.
+- Measured 32 display TE cycles at startup: 16.876 ms average period, 0.627 ms average high pulse, and 15 µs maximum polling gap. The amplifier stayed muted during measurement; TE was disabled before gameplay. Synchronization and refresh settings are unchanged.
+- Removed the temporary bonus banner that overlapped the original logo. Restored authentic Dead Man counter labels, digits, and source-derived positions, checked against independently generated source-pixel goldens.
+
+All 122 host and standalone checks passed. Both flash images passed device hash verification. Device Volume controls preserved the current 1% setting; an autoplay run with music enabled averaged 37.35 FPS over 654 steady reel intervals, with a 30.952 ms worst interval and zero audio underruns. User readability and optical tearing feedback remain open. See `release/verification-v0.2.3.json`.
 
 ## v0.2.2 — installed and device-tested
 

@@ -1,5 +1,6 @@
 #![no_std]
 #![no_main]
+mod buttons;
 mod extra_audio;
 mod panel;
 mod panel_worker;
@@ -7,6 +8,7 @@ mod power;
 mod round_panel_layout;
 mod speaker;
 mod store;
+mod te_probe;
 use esp_hal::{
     clock::CpuClock,
     delay::Delay,
@@ -132,6 +134,73 @@ fn main() -> ! {
     let mut reset = Output::new(p.GPIO1, Level::High, OutputConfig::default());
     let mut panel = panel::Panel::new(spi, dma_tx_buffer!(8192).unwrap(), &mut reset);
     panel.set_brightness(150);
+    // One bounded startup diagnostic, before I2S and core1 exist. The hardware
+    // amplifier stays low; no saved state, gain, refresh, or transfer sync changes.
+    power.amplifier(false);
+    let te_report = {
+        let te = Input::new(p.GPIO13, InputConfig::default().with_pull(Pull::None));
+        panel.set_brightness(0);
+        // Snapshot is a separate zero-initialized PSRAM canvas. This completes
+        // GRAM initialization and DISPON while the screen remains black.
+        panel.present(snapshot, false, || {});
+        // Measure under the original startup brightness profile; GRAM is all
+        // black, so the diagnostic still has no visible image or light flash.
+        panel.set_brightness(150);
+        esp_println::println!(
+            "WANTED TE begin gpio=13 target_periods={} warmup_cycles={} timeout_us={} amp_muted=true",
+            te_probe::TARGET_PERIODS,
+            te_probe::WARMUP_CYCLES,
+            te_probe::TIMEOUT_US
+        );
+        panel.set_tear_output(true);
+        let report = te_probe::measure(
+            || te.is_high(),
+            || Instant::now().duration_since_epoch().as_micros(),
+        );
+        // Cleanup applies on successful capture AND timeout. No TE wait or
+        // changed scan direction/refresh profile survives into the game.
+        panel.set_tear_output(false);
+        panel.set_brightness(150);
+        report
+    };
+    let te_period = te_report.period_stats();
+    let te_high = te_report.high_stats();
+    let te_low = te_report.low_stats();
+    esp_println::println!(
+        "WANTED TE samples={} timeout={} elapsed_us={} initial_high={} final_high={} rises={} falls={} warmup={} rejected={} max_poll_gap_us={} period_min_us={} period_avg_us={} period_max_us={} high_min_us={} high_avg_us={} high_max_us={} low_min_us={} low_avg_us={} low_max_us={} te_hz_milli={} amp_muted=true te_off_sent=true",
+        te_report.samples,
+        te_report.timed_out,
+        te_report.elapsed_us,
+        te_report.initial_high,
+        te_report.final_high,
+        te_report.rising_edges,
+        te_report.falling_edges,
+        te_report.discarded_warmup,
+        te_report.rejected_cycles,
+        te_report.max_poll_gap_us,
+        te_period.min,
+        te_period.average,
+        te_period.max,
+        te_high.min,
+        te_high.average,
+        te_high.max,
+        te_low.min,
+        te_low.average,
+        te_low.max,
+        if te_period.average > 0 {
+            1_000_000_000u64 / u64::from(te_period.average)
+        } else {
+            0
+        }
+    );
+    esp_println::println!(
+        "WANTED TE periods_us={:?}",
+        &te_report.period_us[..te_report.samples]
+    );
+    esp_println::println!(
+        "WANTED TE highs_us={:?}",
+        &te_report.high_us[..te_report.samples]
+    );
     let config = TdmConfig::new_tdm_philips()
         .with_sample_rate(Rate::from_hz(22050))
         .with_data_format(DataFormat::Data16Channel16)
@@ -161,16 +230,11 @@ fn main() -> ! {
         app = saved;
     }
     app.volume = app.volume.min(10);
-    let mut stable = [false; 2];
-    let mut raw = stable;
-    let mut changed = [0u32; 2];
-    let mut pressed = [0u32; 2];
-    let mut sent = [false; 2];
+    let mut buttons = buttons::Buttons::new();
     let mut dirty = true;
     let mut lastframe = 0;
     let mut frames = 0u32;
     let mut frame_at = None;
-    let mut both_at = None;
     let mut next_status = 0;
     let mut last_scene: [Option<(
         wanted_round::app::Screen,
@@ -203,43 +267,15 @@ fn main() -> ! {
     loop {
         let now = ms();
         let down = [left.is_high(), right.is_low()];
-        if down == [true; 2] {
-            if both_at.is_none() {
-                both_at = Some(now)
+        for event in buttons.update(down, now).into_iter().flatten() {
+            match event {
+                buttons::Event::LeftTap => app.large_button(false, now),
+                buttons::Event::LeftHold => app.large_button(true, now),
+                buttons::Event::RightTap => app.small_button(false, now),
+                buttons::Event::RightHold => app.small_button(true, now),
+                buttons::Event::Reset => esp_hal::system::software_reset(),
             }
-        } else if let Some(t) = both_at.take() {
-            if now.wrapping_sub(t) > 2000 {
-                esp_hal::system::software_reset()
-            }
-        }
-        for i in 0..2 {
-            if down[i] != raw[i] {
-                raw[i] = down[i];
-                changed[i] = now
-            }
-            if now.wrapping_sub(changed[i]) >= 24 && raw[i] != stable[i] {
-                stable[i] = raw[i];
-                if stable[i] {
-                    pressed[i] = now;
-                    sent[i] = false;
-                } else if !sent[i] && both_at.is_none() {
-                    if i == 0 {
-                        app.large_button(false, now)
-                    } else {
-                        app.small_button(false, now)
-                    }
-                    dirty = true;
-                }
-            }
-            if stable[i] && !sent[i] && down != [true; 2] && now.wrapping_sub(pressed[i]) >= 700 {
-                if i == 0 {
-                    app.large_button(true, now)
-                } else {
-                    app.small_button(true, now)
-                }
-                sent[i] = true;
-                dirty = true;
-            }
+            dirty = true;
         }
         if frame_at.is_none() {
             for _ in 0..16 {
@@ -261,16 +297,30 @@ fn main() -> ! {
                         app.large_button(true, now);
                         dirty = true
                     }
-                    b'a' => {app.screen=wanted_round::app::Screen::Game;app.start_autoplay(6);dirty=true;},
-                    b'z' => {app.stop_autoplay();dirty=true;},
+                    b'a' => {
+                        app.screen = wanted_round::app::Screen::Game;
+                        app.start_autoplay(6);
+                        dirty = true;
+                    }
+                    b'z' => {
+                        app.stop_autoplay();
+                        dirty = true;
+                    }
                     b'4' => {
                         // Read-only diagnostic: compare a low page and the known
                         // WANTED01 payload left above16MB by the first install.
-                        frames_pool.wait_idle(||sound.pump());
-                        let mut low=[0u8;16];let mut high=[0u8;16];
-                        let lo=flash.read_encrypted(0x290000,&mut low);
-                        let hi=flash.read_encrypted(0x1290000,&mut high);
-                        esp_println::println!("WANTED FLASH32 low_result={:?} low={:02x?} high_result={:?} high={:02x?}",lo,low,hi,high);
+                        frames_pool.wait_idle(|| sound.pump());
+                        let mut low = [0u8; 16];
+                        let mut high = [0u8; 16];
+                        let lo = flash.read_encrypted(0x290000, &mut low);
+                        let hi = flash.read_encrypted(0x1290000, &mut high);
+                        esp_println::println!(
+                            "WANTED FLASH32 low_result={:?} low={:02x?} high_result={:?} high={:02x?}",
+                            lo,
+                            low,
+                            hi,
+                            high
+                        );
                     }
                     b'm' => {
                         app.volume = 0;
@@ -376,7 +426,10 @@ fn main() -> ! {
                     panel_worker::Update::Reels
                 } else if same_game {
                     panel_worker::Update::Game {
-                        bonus_header: app.game.mode != wanted_round::game::Mode::Base,
+                        bonus_header: matches!(
+                            app.game.mode,
+                            wanted_round::game::Mode::Collect | wanted_round::game::Mode::Showdown
+                        ),
                     }
                 } else {
                     panel_worker::Update::Full
@@ -439,7 +492,18 @@ fn main() -> ! {
                 app.selected,
                 app.auto,
                 render_us,
-                push_us,motion_intervals,if motion_intervals>0{motion_sum_us/motion_intervals as u64}else{0},motion_worst_us,panel_frames,panel_motion_count,panel_motion_avg_us,panel_motion_worst_us
+                push_us,
+                motion_intervals,
+                if motion_intervals > 0 {
+                    motion_sum_us / motion_intervals as u64
+                } else {
+                    0
+                },
+                motion_worst_us,
+                panel_frames,
+                panel_motion_count,
+                panel_motion_avg_us,
+                panel_motion_worst_us
             );
             next_status = now;
         }

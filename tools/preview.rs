@@ -47,6 +47,10 @@ fn main() {
             "menu" => {
                 app.screen = Screen::Menu;
             }
+            "volume" => {
+                app.screen = Screen::Volume;
+                app.volume = 3;
+            }
             _ => {}
         }
     }
