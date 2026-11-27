@@ -31,6 +31,8 @@ jobs:
         run: rustup toolchain install stable --profile minimal
       - name: Test engine, assets, animation, audio, and rendering
         run: cargo +stable test --locked --all-targets
+      - name: Verify safe build-cache cleanup
+        run: python3 tools/test_cleanup_builds.py
       - name: Test panel rotation and framebuffer ownership on the host
         shell: bash
         run: |

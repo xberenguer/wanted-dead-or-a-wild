@@ -1,0 +1,22 @@
+# Disk hygiene
+
+The user requested ongoing cleanup of obsolete builds because the Mac nearly
+ran out of space. Check free space before large SDK builds, host builds or image
+bakes. After a validated milestone, remove inactive, regenerable build caches
+when useful; preserve the current firmware image and its rollback image first.
+Keep at least 10 GiB free when safe cache cleanup can achieve it.
+
+`tools/cleanup_builds.py` is dry-run by default. Inspect its plan, then add
+`--execute` for inactive Cargo caches. Normally use `--min-age-hours 168`; when
+free space is below 10 GiB, use 48. Pass the intended root explicitly, such as the
+workspace or `/Users/xyz/Documents/Codex`. It checks Cargo markers, metadata,
+age and advisory build locks. Explicitly exclude active agent/build directories.
+Immediate cleanup with age 0 is appropriate only after confirming all affected
+builds have stopped and archiving any needed ELF/binary evidence.
+
+Preserve all source checkouts, Git history, original/reference assets, test
+goldens, reports, deliverables, device backups, save journals, current flash
+candidate and rollback files. Never treat a directory named `build` or `target`
+alone as authorization to delete it. Do not delete personal files or system
+files. The daily app automation performs aged-cache checks; do the same during
+large development sessions rather than relying on the scheduled run alone.
