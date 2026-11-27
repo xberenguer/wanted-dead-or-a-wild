@@ -1,4 +1,5 @@
 #![no_std]
+#![cfg_attr(target_arch = "xtensa", feature(optimize_attribute))]
 pub mod animation;
 pub mod app;
 pub mod assets;

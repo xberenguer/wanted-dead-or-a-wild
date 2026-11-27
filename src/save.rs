@@ -24,6 +24,7 @@ pub fn same_checkpoint(a: &[u8; SIZE], b: &[u8; SIZE]) -> bool {
         && a[MOTION..DUELS + 17] == b[MOTION..DUELS + 17]
         && a[DUELS + 24..STICKIES] == b[DUELS + 24..STICKIES]
 }
+#[inline(never)]
 pub fn crc(data: &[u8]) -> u32 {
     let mut c = !0u32;
     for &b in data {
@@ -138,6 +139,9 @@ pub fn encode(a: &App) -> [u8; SIZE] {
     b[SIZE - 4..].copy_from_slice(&c.to_le_bytes());
     b
 }
+#[cfg_attr(target_arch = "xtensa", optimize(size))]
+#[cold]
+#[inline(never)]
 pub fn decode(b: &[u8; SIZE], now: u32) -> Option<App> {
     if &b[..8] != b"WANTSV01"
         || crc(&b[..SIZE - 4]) != u32::from_le_bytes(b[SIZE - 4..].try_into().ok()?)

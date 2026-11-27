@@ -83,6 +83,7 @@ pub fn translate(source: SourceOffset, bytes: usize) -> Result<ResidentOffset, F
     }
     Ok(ResidentOffset(source.0 - REMOVED_BYTES))
 }
+#[inline(never)]
 pub(crate) fn crc_update(mut crc: u32, bytes: &[u8]) -> u32 {
     for &b in bytes {
         crc ^= u32::from(b);

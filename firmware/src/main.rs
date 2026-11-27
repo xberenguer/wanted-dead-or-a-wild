@@ -1,4 +1,5 @@
 #![no_std]
+#![cfg_attr(target_arch = "xtensa", feature(optimize_attribute))]
 #![no_main]
 mod asset_source;
 mod buttons;
@@ -352,11 +353,12 @@ fn main() -> ! {
     let mut vs = vs_assets::open(&flash, vs_arena).expect("VS assets/header/decoder");
     let fx_offset = (vs_offset + vs_assets::MEMORY_BYTES + win_assets::ARENA_ALIGNMENT - 1)
         & !(win_assets::ARENA_ALIGNMENT - 1);
-    assert!(fx_offset + win_assets::MEMORY_BYTES <= len);
-    let fx_arena =
-        unsafe { core::slice::from_raw_parts_mut(ptr.add(fx_offset), win_assets::MEMORY_BYTES) };
-    let mut fx = win_assets::open(&flash, fx_arena);
-    let bg_offset = (fx_offset + win_assets::MEMORY_BYTES + 63) & !63;
+    assert!(fx_offset + win_assets::RESIDENT_MEMORY_BYTES <= len);
+    let fx_arena = unsafe {
+        core::slice::from_raw_parts_mut(ptr.add(fx_offset), win_assets::RESIDENT_MEMORY_BYTES)
+    };
+    let mut fx = win_assets::open_resident(&flash, fx_arena, || sound.pump());
+    let bg_offset = (fx_offset + win_assets::RESIDENT_MEMORY_BYTES + 63) & !63;
     assert!(bg_offset + ACTIVE_565_BYTES <= len);
     let bg_arena = unsafe { core::slice::from_raw_parts_mut(ptr.add(bg_offset), ACTIVE_565_BYTES) };
     let mut background = Original565Cache::new(bg_arena).expect("active original background arena");
@@ -391,12 +393,14 @@ fn main() -> ! {
         countup_fonts::FLASH_BYTES,
         wanted_round::countup_assets::SCRATCH_BYTES
     );
-    if fx.is_some() {
+    if let Some(effects) = &fx {
         esp_println::println!(
-            "WANTED FX ready arena={} spare_psram={} sticky_frames=25 line_rows={}",
-            win_assets::MEMORY_BYTES,
-            len - fx_offset - win_assets::MEMORY_BYTES,
-            win_assets::LINE_ROW_SLOTS
+            "WANTED FX ready arena={} spare_psram={} sticky_frames=25 line_rows={} resident={} warm_decodes={}",
+            win_assets::RESIDENT_MEMORY_BYTES,
+            len - bg_offset - ACTIVE_565_BYTES,
+            win_assets::LINE_ROW_SLOTS,
+            effects.resident_ready(),
+            effects.sticky_decodes
         );
     }
     // Loading/validating streamed assets is startup work, not authored playback.
@@ -881,7 +885,7 @@ fn main() -> ! {
             let vs_worst_us = panel_sample.vs_worst_us;
 
             esp_println::println!(
-                "WANTED ms={} frames={} mode={:?} phase={:?} credits={} bet={} win={} remaining={} wilds={} mult={} audio_samples={} underruns={} codec={} volume={} sound={} music={} screen={:?} selected={} auto={} render_us={} push_us={} motion_frames={} motion_avg_us={} motion_worst_us={} panel_frames={} panel_motion_count={} panel_motion_avg_us={} panel_motion_worst_us={} vs_count={} vs_completed={} vs_source_us={} vs_rate={} vs_frames={} vs_errors={} store_writes={} vs_panel_count={} vs_panel_avg_us={} vs_panel_worst_us={} turbo={} vs_body_us={} vs_numeric_us={} vs_select_us={} vs_numeric_pixels={} fx_errors={} fx_decodes={} fx_draws={} fx_rows={} fx_mask={} fx_frame={} fx_clock_errors={} effect_dt_us={} qa_sticky_hold={} credit_focus={} credit_amount={} panel_last_seq={} panel_stats_stale={} panel_motion_total_us={} vs_panel_total_us={} store_errors={} pref_checks={} pref_attempts={} pref_stored={} pref_failed={} pref_deferred={} pref_invalid={} pref_last_invalid={} pref_gate_total_us={} pref_gate_worst_us={} pref_drain_total_us={} pref_store_total_us={} pref_pump_total_us={} pref_accounting_errors={} bg_loads={} bg_load_errors={} bg_load_total_us={} bg_load_worst_us={} compact_frame_errors={} compact_last_error={:?} pipeline=dual-core Rust",
+                "WANTED ms={} frames={} mode={:?} phase={:?} credits={} bet={} win={} remaining={} wilds={} mult={} audio_samples={} underruns={} codec={} volume={} sound={} music={} screen={:?} selected={} auto={} render_us={} push_us={} motion_frames={} motion_avg_us={} motion_worst_us={} panel_frames={} panel_motion_count={} panel_motion_avg_us={} panel_motion_worst_us={} vs_count={} vs_completed={} vs_source_us={} vs_rate={} vs_frames={} vs_errors={} store_writes={} vs_panel_count={} vs_panel_avg_us={} vs_panel_worst_us={} turbo={} vs_body_us={} vs_numeric_us={} vs_select_us={} vs_numeric_pixels={} fx_errors={} fx_decodes={} fx_draws={} fx_rows={} fx_mask={} fx_frame={} fx_clock_errors={} effect_dt_us={} qa_sticky_hold={} credit_focus={} credit_amount={} panel_last_seq={} panel_stats_stale={} panel_motion_total_us={} vs_panel_total_us={} store_errors={} pref_checks={} pref_attempts={} pref_stored={} pref_failed={} pref_deferred={} pref_invalid={} pref_last_invalid={} pref_gate_total_us={} pref_gate_worst_us={} pref_drain_total_us={} pref_store_total_us={} pref_pump_total_us={} pref_accounting_errors={} bg_loads={} bg_load_errors={} bg_load_total_us={} bg_load_worst_us={} compact_frame_errors={} compact_last_error={:?} fx_resident={} fx_resident_lookups={} pipeline=dual-core Rust",
                 now,
                 frames,
                 app.game.mode,
@@ -966,7 +970,9 @@ fn main() -> ! {
                 bg_load_total_us,
                 bg_load_worst_us,
                 compact_frame_errors,
-                compact_last_error
+                compact_last_error,
+                fx.as_ref().is_some_and(|fx| fx.resident_ready()),
+                fx.as_ref().map_or(0, |fx| fx.resident_lookups)
             );
             next_status = now;
         }

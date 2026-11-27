@@ -215,6 +215,9 @@ pub struct Game {
     pub visual_rng: u64,
 }
 impl Game {
+    #[cfg_attr(target_arch = "xtensa", optimize(size))]
+    #[cold]
+    #[inline(never)]
     pub fn new(seed: u64) -> Self {
         let mut g = Self {
             grid: [[1; 5]; 5],

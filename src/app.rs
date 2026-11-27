@@ -105,6 +105,9 @@ pub struct App {
     pub message: &'static str,
 }
 impl App {
+    #[cfg_attr(target_arch = "xtensa", optimize(size))]
+    #[cold]
+    #[inline(never)]
     pub fn new(seed: u64) -> Self {
         Self {
             game: Game::new(seed),
@@ -139,6 +142,9 @@ impl App {
     }
     /// Device boot policy requested by the user: new unfunded gameplay every
     /// boot, retaining settings only. App::new remains the fixture constructor.
+    #[cfg_attr(target_arch = "xtensa", optimize(size))]
+    #[cold]
+    #[inline(never)]
     pub fn fresh_boot(seed: u64, saved_preferences: Option<&App>) -> Self {
         let mut app = Self::new(seed);
         app.game.credits = 0;

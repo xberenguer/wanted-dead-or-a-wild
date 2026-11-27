@@ -300,6 +300,68 @@ fn sticky_app() -> wanted_round::app::App {
     }
     app
 }
+
+#[test]
+fn compact_resident_train_frames_match_legacy_streaming_without_hot_reads_or_model_updates() {
+    // Constructed mixed/pending clocks exercise the two storage changes
+    // together; this is a diagnostic, not a recorded natural outcome.
+    use wanted_round::render::Canvas;
+    let status = Status::new();
+    let compact = support::compact(BackgroundMode::Train, &status);
+    let resident_flash = FlashStorage::original();
+    let streaming_flash = FlashStorage::original();
+    let mut resident_memory = vec![0; win_assets::RESIDENT_MEMORY_BYTES + 128];
+    let start = resident_memory.as_ptr().align_offset(64);
+    let mut resident = win_assets::try_open_resident(
+        &resident_flash,
+        &mut resident_memory[start..start + win_assets::RESIDENT_MEMORY_BYTES],
+        || {},
+    )
+    .unwrap();
+    let reads = resident_flash.borrow().reads.len();
+    let mut streaming_memory = Arena::new();
+    let mut streaming = win_assets::try_open(&streaming_flash, streaming_memory.data()).unwrap();
+    let mut app = sticky_app();
+    app.game.sticky |= 1 << 23;
+    app.game.grid[4][3] = wanted_round::game::WILD;
+    app.sticky_clocks
+        .sync(app.game.sticky, wanted_round::game::Mode::Train)
+        .unwrap();
+    let (mut actual, mut expected) = (frame(), frame());
+    for index in 0..12 {
+        status.begin_frame();
+        let before = wanted_round::save::encode(&app);
+        Canvas {
+            pixels: &mut actual,
+            data: compact,
+            sprites: None,
+        }
+        .draw_with_effects(
+            &app,
+            index * 33,
+            &mut reel_effects::Frame::new(Some(&mut resident), &app, compact, None),
+        );
+        Canvas {
+            pixels: &mut expected,
+            data: BASE_DATA,
+            sprites: None,
+        }
+        .draw_with_effects(
+            &app,
+            index * 33,
+            &mut reel_effects::Frame::new(Some(&mut streaming), &app, BASE_DATA, None),
+        );
+        assert_eq!(&*actual, &*expected, "diagnostic frame {index}");
+        assert!(status.good(), "{:?}", status.error());
+        assert_eq!(wanted_round::save::encode(&app), before);
+        app.advance_effects(0.033).unwrap();
+    }
+    assert_eq!(resident_flash.borrow().reads.len(), reads);
+    assert_eq!(resident.sticky_decodes, 25);
+    assert!(resident.resident_lookups > 0);
+    assert_eq!(resident.errors, 0);
+}
+
 #[test]
 fn train_composition_keeps_backings_uses_literal_depth_order_and_never_double_ticks() {
     let compact_status = Status::new();

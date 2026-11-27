@@ -34,6 +34,74 @@ const DECODED_START: usize = align4(COMPRESSED_START + COMPRESSED_BYTES);
 const ROWS_START: usize = align4(DECODED_START + DECODED_BYTES);
 const RGBA_START: usize = align4(ROWS_START + LINE_ROW_BYTES * LINE_ROW_SLOTS);
 pub const MEMORY_BYTES: usize = RGBA_START + sticky_cache::MEMORY_BYTES;
+pub const RESIDENT_FRAMES: usize = 25;
+pub const RESIDENT_EXTRA_BYTES: usize = (RESIDENT_FRAMES - 1) * sticky_cache::MEMORY_BYTES;
+pub const RESIDENT_MEMORY_BYTES: usize = MEMORY_BYTES + RESIDENT_EXTRA_BYTES;
+// Frozen full RGB565+A8 source-canvas CRCs; independent original-PNG fixture.
+const RESIDENT_RAW_CRC: [u32; RESIDENT_FRAMES] = [
+    1970203089, 3882990863, 735636296, 1601988140, 2515263614, 4018992078, 4221969446, 364486118,
+    3687971830, 4226997443, 977211226, 1298842469, 3968673658, 2226126718, 375888678, 2324339064,
+    2181444481, 3627225970, 4112877802, 244601914, 918723758, 1643218675, 321230908, 3659168200,
+    2273720303,
+];
+const fn crc_table() -> [u32; 256] {
+    let mut out = [0; 256];
+    let mut i = 0;
+    while i < 256 {
+        let mut c = i as u32;
+        let mut b = 0;
+        while b < 8 {
+            c = (c >> 1) ^ (0xedb88320 & 0u32.wrapping_sub(c & 1));
+            b += 1;
+        }
+        out[i] = c;
+        i += 1;
+    }
+    out
+}
+const RESIDENT_CRC_TABLE: [u32; 256] = crc_table();
+#[cfg_attr(target_arch = "xtensa", optimize(size))]
+#[cold]
+#[inline(never)]
+fn original_frame_crc(frame: &fx::Frame<'_>, poll: &mut impl FnMut()) -> Option<u32> {
+    let (mut crc, mut cursor, mut valid) = (!0u32, 0usize, true);
+    let mut feed = |value: u8| {
+        crc = (crc >> 8) ^ RESIDENT_CRC_TABLE[((crc ^ u32::from(value)) & 255) as usize];
+        cursor += 1;
+        if cursor % (96 * 3) == 0 {
+            poll();
+        }
+    };
+    // Feed row-major canonical transparent zeros exactly like copy_rgb565a8,
+    // without retaining another 27,648-byte full RGBA565 canvas.
+    let mut position = 0;
+    frame.visit(|x, y, bytes| {
+        let start = (y * 96 + x) * 3;
+        if x >= 96
+            || y >= 96
+            || bytes.len() % 3 != 0
+            || bytes.len() / 3 > 96 - x
+            || start < position
+        {
+            valid = false;
+            return;
+        }
+        while position < start {
+            feed(0);
+            position += 1;
+        }
+        for &b in bytes {
+            feed(b);
+            position += 1;
+        }
+    });
+    while position < 96 * 96 * 3 {
+        feed(0);
+        position += 1;
+    }
+    valid.then_some(!crc)
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(u8)]
 pub enum OpenError {
@@ -49,6 +117,8 @@ pub enum OpenError {
     RowCache = 10,
     PackLimits = 11,
     StickyCache = 12,
+    ResidentFrame = 13,
+    ResidentCrc = 14,
 }
 const STICKY_SHA256: [u8; 32] = [
     0xc6, 0x37, 0x12, 0x64, 0x98, 0x6a, 0x8d, 0xa5, 0x84, 0xb6, 0x1d, 0xfb, 0x5d, 0xa1, 0x46, 0x64,
@@ -183,19 +253,41 @@ pub struct DeviceEffects<'a, 'f> {
     decoded: &'a mut [u8],
     rows: RowCache<'a>,
     rgba: sticky_cache::Cache<'a>,
+    // Slot0 is rgba above; these24 UNIQUE disjoint slices never alias it.
+    resident: Option<[sticky_cache::Cache<'a>; RESIDENT_FRAMES - 1]>,
     decoded_sticky: Option<usize>,
     pub errors: u32,
     pub sticky_decodes: u32,
     pub sticky_draws: u32,
+    pub resident_lookups: u32,
     pub line_segments: u32,
     pub line_pixels: u32,
     /// Successful packed-line payload reads; excludes startup header/table reads.
     pub line_row_reads: u32,
 }
 impl DeviceEffects<'_, '_> {
+    fn rgba_for(&self, frame: usize) -> &sticky_cache::Cache<'_> {
+        if frame == 0 || self.resident.is_none() {
+            &self.rgba
+        } else {
+            &self.resident.as_ref().unwrap()[frame - 1]
+        }
+    }
+    pub fn resident_ready(&self) -> bool {
+        self.resident.is_some()
+    }
+    pub fn resident_frame_words(&self, frame: usize) -> Option<usize> {
+        (self.resident_ready() && frame < RESIDENT_FRAMES)
+            .then(|| self.rgba_for(frame).words_used())
+    }
+
     fn prepare_sticky(&mut self, frame: usize) -> bool {
         if self.sticky.decoded_len(frame).is_none() {
             return self.failed();
+        }
+        if self.resident.is_some() {
+            self.resident_lookups = self.resident_lookups.saturating_add(1);
+            return self.rgba_for(frame).is_ready();
         }
         if self.decoded_sticky != Some(frame) {
             self.decoded_sticky = None;
@@ -234,7 +326,7 @@ impl DeviceEffects<'_, '_> {
             return false;
         }
         let okay = self
-            .rgba
+            .rgba_for(frame)
             .draw(pixels, W, W, origin, fx::GRID, opacity)
             .is_ok();
         if okay {
@@ -301,7 +393,7 @@ impl DeviceEffects<'_, '_> {
             if !self.prepare_sticky(frame) {
                 return false;
             }
-            if stage.cache.copy_from(&self.rgba).is_err() {
+            if stage.cache.copy_from(self.rgba_for(frame)).is_err() {
                 return self.failed();
             }
             stage.frame = Some(frame);
@@ -466,12 +558,93 @@ pub fn try_open<'a, 'f>(
         decoded,
         rows,
         rgba,
+        resident: None,
         decoded_sticky: None,
         errors: 0,
         sticky_decodes: 0,
         sticky_draws: 0,
+        resident_lookups: 0,
         line_segments: 0,
         line_pixels: 0,
         line_row_reads: 0,
     })
+}
+
+/// Opt-in immutable all-frame bank. Any failed read, decode, CRC or populate
+/// returns Err without exposing a partially ready bank. Existing Frame(None)
+/// retains the original static sticky face; no fabricated blank frame is used.
+#[cfg_attr(target_arch = "xtensa", optimize(size))]
+#[cold]
+#[inline(never)]
+pub fn try_open_resident<'a, 'f>(
+    flash: &'a RefCell<FlashStorage<'f>>,
+    arena: &'a mut [u8],
+    mut poll: impl FnMut(),
+) -> Result<DeviceEffects<'a, 'f>, OpenError> {
+    validate_arena(arena.as_ptr() as usize, arena.len())?;
+    if arena.len() < RESIDENT_MEMORY_BYTES {
+        return Err(OpenError::ArenaSize);
+    }
+    let (base, tail) = arena[..RESIDENT_MEMORY_BYTES].split_at_mut(MEMORY_BYTES);
+    poll();
+    let mut effects = try_open(flash, base)?;
+    poll();
+    // Both base and offsets are four-aligned. Each u32 bit pattern is valid;
+    // split_at_mut gives one unique owner per slot, with no extra arena alias.
+    let mut remaining = unsafe {
+        core::slice::from_raw_parts_mut(tail.as_mut_ptr().cast::<u32>(), RESIDENT_EXTRA_BYTES / 4)
+    };
+    let slots = core::array::from_fn(|_| {
+        let (words, rest) = core::mem::take(&mut remaining).split_at_mut(sticky_cache::MAX_WORDS);
+        remaining = rest;
+        sticky_cache::Cache::new(words).unwrap()
+    });
+    effects.resident = Some(slots);
+    // RLE scratch ends on frame24, while rgba slot0 retains frame0. Never let a
+    // streaming decode key claim that those two buffers describe the same frame.
+    effects.decoded_sticky = None;
+    for frame in 0..RESIDENT_FRAMES {
+        poll();
+        let view = effects
+            .sticky
+            .decode(frame, effects.compressed, effects.decoded)
+            .map_err(|_| OpenError::ResidentFrame)?;
+        poll();
+        if original_frame_crc(&view, &mut poll) != Some(RESIDENT_RAW_CRC[frame]) {
+            return Err(OpenError::ResidentCrc);
+        }
+        let cache = if frame == 0 {
+            &mut effects.rgba
+        } else {
+            &mut effects.resident.as_mut().unwrap()[frame - 1]
+        };
+        let used = cache
+            .populate(&view)
+            .map_err(|_| OpenError::ResidentFrame)?;
+        if used == 0 {
+            return Err(OpenError::ResidentFrame);
+        }
+        effects.sticky_decodes = effects.sticky_decodes.saturating_add(1);
+        poll();
+    }
+    Ok(effects)
+}
+#[cfg_attr(target_arch = "xtensa", optimize(size))]
+#[cold]
+#[inline(never)]
+pub fn open_resident<'a, 'f>(
+    flash: &'a RefCell<FlashStorage<'f>>,
+    arena: &'a mut [u8],
+    poll: impl FnMut(),
+) -> Option<DeviceEffects<'a, 'f>> {
+    match try_open_resident(flash, arena, poll) {
+        Ok(effects) => Some(effects),
+        Err(error) => {
+            esp_println::println!(
+                "WANTED FX resident unavailable code={} static_fallback=true",
+                error as u8
+            );
+            None
+        }
+    }
 }

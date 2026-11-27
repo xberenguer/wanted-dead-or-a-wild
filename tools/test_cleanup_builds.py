@@ -76,6 +76,19 @@ class CleanupTests(unittest.TestCase):
         self.assertFalse(report['removed'])
         self.assertTrue(source.exists() and invalid.exists())
 
+    def test_cache_root_can_be_removed_and_still_returns_a_complete_report(self):
+        cache = self.cache('direct-cache-root')
+        sibling = self.root / 'source-to-keep'
+        sibling.write_text('preserved')
+        report = tool.clean(cache, min_age_hours=0, execute=True)
+        self.assertFalse(cache.exists())
+        self.assertEqual([row['path'] for row in report['removed']], [str(cache)])
+        self.assertGreater(report['free_before_bytes'], 0)
+        self.assertGreater(report['free_after_bytes'], 0)
+        self.assertIn('reclaimed_bytes', report)
+        self.assertEqual(sibling.read_text(), 'preserved')
+        json.dumps(report)
+
 
 if __name__ == '__main__':
     unittest.main()
