@@ -6,6 +6,7 @@
 - Bind the retained animator catalog from literal original constructors: 22 tile definitions over 15 atlas sequences, shared frame data with separate mutable descriptors, and ten separately resolved Spine names. Correct obsolete 64-pixel pack metadata. [Catalog contract](docs/SYMBOL_CATALOG.md).
 - Verify full app-envelope readback, protected regions and two fresh mapped boot proofs. Three menu pages match their host version/footer regions. All three genuine simulated feature buys, Dead Showdown and infinite-auto return to paid Base play pass with ownership faults 0 and audio underruns 0. Restore 10% through actual UI and fresh-zero boot. All 572 host tests and 43 standalone helper tests pass. [Evidence](docs/evidence/v0.2.14-symbol-assets/README.md).
 - Partial-motion counter samples in this generated run average 23.11/30.62/34.85 FPS for Train/Duel/Dead; Duel's VS subset averages 26.40. These exclude transitions/full frames and are not optical or minimum rates. The 30 FPS target and complete native source-timed scene remain unfinished. No GitHub publication before the next v0.2.20 checkpoint.
+- Reject a destination-row staging prototype after pixel-equivalent native tests measured 15.55% more CPU time. Restore and freshly verify the exact normal v0.2.14 image, 10% volume and zero-credit boot. Nine standalone raster-probe tests pass; full gameplay FPS remains unproven. [Experiment](docs/evidence/v0.2.14-train-row-staging/README.md).
 
 ## v0.2.13 — installed menu-corner development build
 

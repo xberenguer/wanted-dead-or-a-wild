@@ -1,0 +1,32 @@
+{
+  "baseline_commit": "7d082d434b9b2b90659a47087c17d495b41f46d7",
+  "production_source_modified": false,
+  "adopted": false,
+  "reason": "15.549746930492393% slower in the private paired CPU microbenchmark; all25 frame pairs slower",
+  "diagnostic_app_sha256": "69c0a51fb2c3ff01a6a638f587c5516ae00c60d8fbc7f71bcd293faf085e4e8e",
+  "diagnostic_elf_sha256": "f6817b960fa07e3e0f82facf9e6b715221dee0834dd7894d8a9171e7561c43ba",
+  "normal_app_sha256": "2f01e0289b67ca8768556717e11d687d5a64ac4081f9b81402bcd7d115a52c88",
+  "files": {
+    "cache-cleanup.json": "3faa1b6e7237ad64092243144a1c57a96854ffcbcdb32177fa4cf78ed0fcdaa6",
+    "normal-final-serial.log": "9c72702851f6f6196fd79f8dd2bf8aec743b19d2fc64c62379d6e812638ddfd9",
+    "collector-original-error.json": "f89e32c1ca7ef1db46fcb9084aa853ee2db783171e7f439be28558264ff2ebae",
+    "normal-restoration.json": "2e42db26b2d840bf5a6477edf9140de773b7db8874e5ae2b07fe77ae58705bb8",
+    "host-verification.json": "ee0208091849a55cec3d72974e0db1e71edeab19cf5b6e0131d7ce92bcb093f1",
+    "diagnostic.patch": "cb014c6330ecb6e5abad13bb67e90a5495ee5453280b661e0dc0db15b111ca64",
+    "README.md": "8bbebdf11eaa54b0ee4c7abdf297fab45c930e9d2a53b19621f2814a178a1760",
+    "normal-final-state.json": "d84c187f3e70c5cc2eff976a97029000d28436d01d71f474f3f54e73191ab8e5",
+    "reproduction-cache-cleanup.json": "301176fabd8230b5f3d2d76f44bc0f1a031894e064fd0d0dd9c0fc9ea2f1ea92",
+    "host-tests.log": "77bc2c08113b5a1d6cadcecb5dc0e4daa451fdd52c48ea5788a3c64d67e8540d",
+    "reproduction-tests.log": "f7deef77893baa8b5746ca1ae5bde6bfaf1212e86a988798e5016be727dabece",
+    "diagnostic-build.json": "47ce95e04752b35a3755677d7459059dd8f36740d4d30b60e0526c7af416b5bb",
+    "native-benchmark.json": "0a817cad73c51bdc59bb62866049490e026cb142a9e4a65b8d4aa1b6425bb363",
+    "native-serial.log": "2f862f10d30fa07fcdd0a2b20afc176f0c08ccb2022e33a693abdd22d70aab3f",
+    "probe/cache.rs": "1acdfd419636bf245ad17e9bc04b9b36f0f9e9d04bcae13f56622fd6a623af5e",
+    "probe/Cargo.toml": "ebb33269ff638bcd23876c8f5fdd87fd09e24f16806522708a87ebe3561a6003",
+    "probe/Cargo.lock": "e4f8781a4a26cef4f8700b82e8e82cebc3f49566cc8010e6179aaa4c294c2a1e",
+    "probe/tests/staged.rs": "9338a655e7d84c5287d00d4800c2ac518ee6c46c3a00490977bcf35a180d4a6b",
+    "probe/src/lib.rs": "c958578475f1401891bb57938968025c119989458ad2cb2d06049c7c465bf147"
+  },
+  "normal_restoration_verified": true,
+  "normal_final_state_verified": true
+}

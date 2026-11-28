@@ -1,0 +1,33 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/train-row-stage",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 8724480000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/train-row-stage/target",
+      "logical_bytes": 96195409,
+      "last_modified": 1795880962.9667554
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/train-row-stage/firmware-build",
+      "logical_bytes": 590185389,
+      "last_modified": 1795881076.6878724
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/train-row-stage/target",
+      "logical_bytes": 96195409,
+      "last_modified": 1795880962.9667554
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/train-row-stage/firmware-build",
+      "logical_bytes": 590185389,
+      "last_modified": 1795881076.6878724
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9379840000,
+  "reclaimed_bytes": 655360000
+}

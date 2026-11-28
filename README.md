@@ -6,6 +6,8 @@ A Rust, offline, play-money recreation of **Wanted Dead or a Wild** for the **Wa
 
 **Latest local device build: v0.2.14.** Adds 168 original wild/free-spin-symbol frames while preserving the existing 415 low/high frames. Awarded wilds can now use the original sequence. All three generated feature buys, Showdown and infinite-auto continuation pass on the device; saved 10% volume is restored. [Native checks and asset inspection](docs/evidence/v0.2.14-symbol-assets/README.md). The balanced local RTP model is unchanged from v0.2.12. Full source-timed renderer integration and the 30 FPS target remain open.
 
+The latest native performance experiment kept identical sticky-wild pixels but made its tested drawing path **15.55% slower**, so it was rejected and the exact normal v0.2.14 image was restored. [Measured comparison and fresh-boot verification](docs/evidence/v0.2.14-train-row-staging/README.md). This was an idle-panel CPU benchmark; it does not establish gameplay FPS.
+
 Gameplay, controls, feature descriptions, recordings, device galleries and RTP results are collected below.
 
 [Gameplay recordings](#animated-gameplay) · [Controls](#controls) · [Credits](#start-and-add-simulated-credits) · [Reels and VS](#reels-stakes-and-vs) · [Bonuses](#bonus-features) · [Autoplay and settings](#autoplay-menus-and-saves) · [RTP](#mathematics) · [Build](#build-and-installation)

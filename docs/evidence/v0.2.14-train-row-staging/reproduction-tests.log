@@ -1,0 +1,31 @@
+   Compiling libm v0.2.16
+   Compiling wanted-round v0.2.14 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+   Compiling wanted-train-row-probe v0.1.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/docs/evidence/v0.2.14-train-row-staging/probe)
+    Finished `test` profile [optimized] target(s) in 7.15s
+     Running unittests src/lib.rs (work/train-row-stage/reproduction-build/debug/deps/wanted_train_row_probe-7f8bd667b33ea037)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/staged.rs (work/train-row-stage/reproduction-build/debug/deps/staged-1ad6e0cff0ec2aef)
+
+running 9 tests
+test malformed_capacity_and_destination_fail_without_publishing_a_partial_or_stale_cache ... ok
+test every_opaque_rgb565_value_roundtrips_without_color_changes_or_outside_writes ... ok
+test a_ready_empty_frame_copies_as_ready_without_reading_or_drawing_old_words ... ok
+test copying_an_unready_source_invalidates_the_destination_instead_of_reusing_stale_art ... ok
+test one_cache_preserves_mixed_frame_overlaps_in_the_callers_cell_order ... ok
+test staging_copy_keeps_its_pixels_after_the_source_is_repopulated_or_invalidated ... ok
+test variable_alpha_and_opacity_match_the_uncached_integer_oracle_for_all_rgb565_sources ... ok
+test all25_actual_frames_fit_the_frozen_maximum_and_half_opacity_matches_uncached_all_cells ... ok
+test all1286_frozen_independent_png_rasters_match_the_staged_private_word_copy ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.07s
+
+   Doc-tests wanted_train_row_probe
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

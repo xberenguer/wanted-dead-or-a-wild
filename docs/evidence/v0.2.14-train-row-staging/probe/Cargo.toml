@@ -1,0 +1,10 @@
+[package]
+name="wanted-train-row-probe"
+version="0.1.0"
+edition="2024"
+[workspace]
+[dependencies]
+wanted-round={path="../../../.."}
+[profile.test]
+opt-level=2
+debug=0

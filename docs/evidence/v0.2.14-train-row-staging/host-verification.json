@@ -1,0 +1,22 @@
+{
+  "source_commit": "7d082d4",
+  "production_modified": false,
+  "candidate": {
+    "path": "cache.rs",
+    "sha256": "1acdfd419636bf245ad17e9bc04b9b36f0f9e9d04bcae13f56622fd6a623af5e"
+  },
+  "baseline": {
+    "source_sha256": "3fe6f45c18371bc585933c0c5ecf16e285160703a8475afc479289ef124b9d31"
+  },
+  "host_tests": {
+    "passed": 9,
+    "failed": 0,
+    "reference_rasters": 1286,
+    "scope": "Existing sticky-cache tests run using destination span staging"
+  },
+  "native_entry_stack_bytes": 45680,
+  "native_entry_stack_scope": "Entry allocation only; not a peak-stack measurement",
+  "extra_scratch_bytes": 192,
+  "persistent_psram_delta_bytes": 0,
+  "clocks_or_game_math_changed": false
+}

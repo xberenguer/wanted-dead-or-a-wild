@@ -1,0 +1,23 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/train-row-stage",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 9297920000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/train-row-stage/reproduction-build",
+      "logical_bytes": 95672781,
+      "last_modified": 1795881578.7139652
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/train-row-stage/reproduction-build",
+      "logical_bytes": 95672781,
+      "last_modified": 1795881578.7139652
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9379840000,
+  "reclaimed_bytes": 81920000
+}
