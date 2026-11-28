@@ -4,6 +4,7 @@
 //! Measurement must be resolved from real resource/world bounds at the exposed
 //! subtree callback; no guessed width or fixed number of elapsed milliseconds.
 pub mod fit;
+pub mod numbers;
 pub mod owners;
 mod timers;
 use crate::{
@@ -54,6 +55,7 @@ pub struct Measurement {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Event {
     Countup(countup::Event),
+    Number(countup::NumberEvent),
     /// Controller Component timers have run; parent F and Number children have not.
     BeforeParent,
     /// Hidden clone Number/F futures completed, before the quiet real program.
@@ -138,6 +140,10 @@ impl Actor {
     /// a financial Award. Filtering/zero-win exclusion belong to that caller.
     pub fn new(variant: TextVariant, input: Input) -> Result<Self, Error> {
         let binding = variant.binding();
+        let mut controller = countup::Controller::new(0.);
+        controller
+            .observe_numbers()
+            .map_err(|_| Error::Controller)?;
         if !input.amount.is_finite()
             || input.amount <= 0.
             || input.base_amount.is_some_and(|v| !v.is_finite() || v < 0.)
@@ -156,7 +162,7 @@ impl Actor {
         Ok(Self {
             binding,
             input,
-            controller: countup::Controller::new(0.),
+            controller,
             outer: text_tween::Object::new(),
             initialized: false,
             attached: false,
@@ -357,6 +363,15 @@ impl Actor {
         });
         Ok(())
     }
+    /// Refresh actual live glyph/world bounds at a Number callback, before
+    /// resuming its synchronous update-trigger futures (including multiplier
+    /// target capture). Unlike clone measurement this may occur every tick.
+    pub fn set_number_bounds(&mut self, bounds: countup::Bounds) -> Result<(), Error> {
+        if self.fault || self.removed {
+            return Err(Error::State);
+        }
+        self.controller.set_bounds(bounds).map_err(|_| Error::Input)
+    }
     pub fn resolve_measurement(&mut self, bounds: countup::Bounds) -> Result<(), Error> {
         if self.fault || !self.awaiting_measure || self.measured {
             return Err(Error::State);
@@ -401,12 +416,16 @@ impl Actor {
         }
         Ok(())
     }
-    fn controller_event(&mut self, e: countup::Event) -> Result<(), Error> {
+    fn controller_event(&mut self, e: countup::Event) -> Result<Option<Event>, Error> {
         if e == countup::Event::Complete {
             self.first_done = true;
-            self.joined()
+            self.joined()?;
+            Ok(None)
         } else {
-            self.emit(Event::Countup(e))
+            // Return the publication immediately. A following Set may already
+            // be in the controller FIFO; it must not pass this publication
+            // while crossing the retained Actor's callback boundary.
+            Ok(Some(Event::Countup(e)))
         }
     }
     fn continue_callback(&mut self, c: Continuation) -> Result<(), Error> {
@@ -470,6 +489,9 @@ impl Actor {
     }
     fn next_inner(&mut self) -> Result<Option<Event>, Error> {
         loop {
+            if let Some(e) = self.controller.pop_number_event() {
+                return Ok(Some(Event::Number(e)));
+            }
             if let Some(e) = self.pop() {
                 return Ok(Some(e));
             }
@@ -496,7 +518,12 @@ impl Actor {
                         .map_err(|_| Error::Controller)?;
                     self.update = Some(u);
                     if let Some(e) = event {
-                        self.controller_event(e)?;
+                        if let Some(event) = self.controller_event(e)? {
+                            return Ok(Some(event));
+                        }
+                        continue;
+                    }
+                    if self.controller.number_event_pending() {
                         continue;
                     }
                     if !self.controller.parent_update_pending() {
@@ -539,7 +566,12 @@ impl Actor {
                         .map_err(|_| Error::Controller)?;
                     self.update = Some(u);
                     if let Some(e) = e {
-                        self.controller_event(e)?;
+                        if let Some(event) = self.controller_event(e)? {
+                            return Ok(Some(event));
+                        }
+                        continue;
+                    }
+                    if self.controller.number_event_pending() {
                         continue;
                     }
                     if !self.controller.amount_update_pending() {
@@ -568,7 +600,12 @@ impl Actor {
                         .map_err(|_| Error::Controller)?;
                     self.update = Some(u);
                     if let Some(e) = e {
-                        self.controller_event(e)?;
+                        if let Some(event) = self.controller_event(e)? {
+                            return Ok(Some(event));
+                        }
+                        continue;
+                    }
+                    if self.controller.number_event_pending() {
                         continue;
                     }
                     self.update.as_mut().unwrap().part = Part::Done;

@@ -2,6 +2,7 @@
 
 ## v0.2.12 — in development, not flashed
 
+- Connect the retained text owners to explicit NumberElement set/update callbacks. Preserve forced redraws, unchanged-body suppression, source multiplier prefixes and retained glyph centering. Allow actual glyph bounds to update before synchronous multiplier-target capture; drawing does not advance the number clock. Match original formatting and TileCharacters layout in all 2,319 widget frames. Native compositor/gameplay integration remains unfinished.
 - Add retained original grid-text entities and shared registration delay/override queues, keeping natural tails and the exact measurement/start/countup/end future boundaries. Keep callback-created child order, mapped-key behavior and stale native handles explicit.
 - Execute the original gd.start/end functions in the portable widget replay: 42 cases / 2,319 poses match the existing independent bytes. Add 972 literal original box-fit cases and 180 shared-registration component frames. This is source ownership/fitting evidence with controlled resource/world leaves; native win orchestration, glyph/world measurement, audio routing and rendering are still pending.
 

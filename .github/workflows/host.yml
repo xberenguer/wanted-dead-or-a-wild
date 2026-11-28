@@ -33,6 +33,8 @@ jobs:
         run: node tests/fixtures/win_groups/replay.cjs
       - name: Compare original text ownership, fitting and registration fixtures
         run: python3 tests/fixtures/text_presentation/replay.py target/text-presentation-source
+      - name: Compare original retained NumberElement glyph fixtures
+        run: python3 tests/fixtures/number_text/replay.py target/number-resource-source
       - name: Install stable Rust
         run: rustup toolchain install stable --profile minimal
       - name: Test engine, assets, animation, audio, and rendering

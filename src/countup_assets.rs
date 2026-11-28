@@ -88,6 +88,9 @@ pub struct Measure {
     last_width: f64,
 }
 impl Measure {
+    pub const fn new() -> Self {
+        Self { last_width: 0. }
+    }
     pub fn last_width(&self) -> f64 {
         self.last_width
     }

@@ -95,6 +95,31 @@ pub enum Event {
     },
     Complete,
 }
+/// Resource-side NumberElement work, separate from game/audio publications.
+/// Drain synchronously when observation is enabled. A forced Set still rebuilds
+/// identical glyphs; an Update compares the original formatted bodies instead.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NumberPart {
+    Amount,
+    Multiplier,
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NumberAction {
+    Reset,
+    Set,
+    Update,
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct NumberEvent {
+    pub part: NumberPart,
+    pub action: NumberAction,
+    pub before: f64,
+    pub value: f64,
+    pub start: f64,
+    pub end: f64,
+    pub center_reset: bool,
+    pub suffix: Option<&'static str>,
+}
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Pose {
     pub x: f64,
@@ -345,9 +370,17 @@ impl Timer {
         generation: 0,
     };
 }
+#[derive(Clone, Copy, Debug)]
+enum Callback {
+    Publication(Event),
+    Number(NumberEvent),
+}
+
 /// `begin_update` + `next_update` are caller-resumable. Deliver each event
 /// synchronously before calling again, so a following show() may append timers
 /// during the same source Component.update, before its old timer is removed.
+/// With number observation enabled, None may mean a Number callback is pending;
+/// drain it and update actual glyph bounds before resuming this same traversal.
 #[derive(Clone, Debug)]
 pub struct Controller {
     style: Style,
@@ -369,13 +402,15 @@ pub struct Controller {
     generation: u32,
     update_part: u8,
     delta: f64,
-    events: [Option<Event>; 8],
+    events: [Option<Callback>; 8],
     event_count: usize,
     instant_timer: bool,
     instant_number: bool,
     groups: u8,
     aggregate: f64,
     remove_index: i8,
+    observe_numbers: bool,
+    pending_number_done: Option<bool>,
 }
 impl Controller {
     pub const fn new(initial_amount: f64) -> Self {
@@ -410,13 +445,91 @@ impl Controller {
             groups: 0,
             aggregate: 0.,
             remove_index: -1,
+            observe_numbers: false,
+            pending_number_done: None,
         }
+    }
+    /// Enable before the first show. Existing numerical/source publication
+    /// callers can keep observation disabled and retain their original API.
+    pub fn observe_numbers(&mut self) -> Result<(), Error> {
+        if self.stage != Stage::Idle || self.observe_numbers {
+            return Err(Error::Updating);
+        }
+        self.observe_numbers = true;
+        Ok(())
+    }
+    pub fn number_event_pending(&self) -> bool {
+        matches!(self.events[0], Some(Callback::Number(_))) && self.event_count != 0
+    }
+    pub fn pop_number_event(&mut self) -> Option<NumberEvent> {
+        if self.event_count == 0 {
+            return None;
+        }
+        let Some(Callback::Number(e)) = self.events[0] else {
+            return None;
+        };
+        self.events.copy_within(1..self.event_count, 0);
+        self.event_count -= 1;
+        self.events[self.event_count] = None;
+        Some(e)
+    }
+    fn number_event(
+        &mut self,
+        part: NumberPart,
+        action: NumberAction,
+        before: f64,
+    ) -> Result<(), Error> {
+        if !self.observe_numbers {
+            return Ok(());
+        }
+        if self.event_count == self.events.len() {
+            return Err(Error::Capacity);
+        }
+        let n = match part {
+            NumberPart::Amount => self.amount,
+            NumberPart::Multiplier => self.multiplier,
+        };
+        self.events[self.event_count] = Some(Callback::Number(NumberEvent {
+            part,
+            action,
+            before,
+            value: n.value,
+            start: n.format_start,
+            end: n.target,
+            center_reset: n.center_reset,
+            suffix: if part == NumberPart::Amount {
+                self.amount_suffix
+            } else {
+                None
+            },
+        }));
+        self.event_count += 1;
+        Ok(())
+    }
+    fn number_count_to(
+        &mut self,
+        part: NumberPart,
+        target: f64,
+        duration: f64,
+        wait: bool,
+    ) -> Result<(), Error> {
+        let n = match part {
+            NumberPart::Amount => &mut self.amount,
+            NumberPart::Multiplier => &mut self.multiplier,
+        };
+        let before = n.value;
+        let force = duration == 0. || before == target;
+        n.count_to(target, duration, wait);
+        if force {
+            self.number_event(part, NumberAction::Set, before)?;
+        }
+        Ok(())
     }
     fn emit(&mut self, event: Event) -> Result<(), Error> {
         if self.event_count == self.events.len() {
             return Err(Error::Capacity);
         }
-        self.events[self.event_count] = Some(event);
+        self.events[self.event_count] = Some(Callback::Publication(event));
         self.event_count += 1;
         Ok(())
     }
@@ -424,10 +537,24 @@ impl Controller {
         if self.event_count == 0 {
             return None;
         }
-        let result = self.events[0];
+        let Some(Callback::Publication(event)) = self.events[0] else {
+            return None;
+        };
         self.events.copy_within(1..self.event_count, 0);
         self.event_count -= 1;
-        result
+        self.events[self.event_count] = None;
+        Some(event)
+    }
+    fn number_completed(&mut self, multiplier: bool) -> Result<(), Error> {
+        if self.observe_numbers {
+            if self.pending_number_done.is_some() {
+                return Err(Error::Updating);
+            }
+            self.pending_number_done = Some(multiplier);
+            Ok(())
+        } else {
+            self.number_done(multiplier)
+        }
     }
     fn after(&mut self, seconds: f64, tag: u8) -> Result<(), Error> {
         if self.timer_count == self.timers.len() {
@@ -503,6 +630,7 @@ impl Controller {
         self.instant = instant;
         self.multiplied = multiplied;
         self.multiplier = Number::new(0.);
+        self.number_event(NumberPart::Multiplier, NumberAction::Reset, 0.)?;
         self.multiplier_object = Object::NEW;
         self.instant_number = false;
         self.instant_timer = false;
@@ -531,7 +659,7 @@ impl Controller {
             Style::Instant(duration) => {
                 self.amount_suffix = self.step.suffix;
                 self.stage = Stage::Instant;
-                self.amount.count_to(self.step.value, 0., true);
+                self.number_count_to(NumberPart::Amount, self.step.value, 0., true)?;
                 self.after(if self.instant { 0. } else { duration }, 2)
             }
             Style::MultiplyAdd { .. } => {
@@ -560,8 +688,7 @@ impl Controller {
                         self.remove_index = i as i8;
                     }
                 }
-                self.amount
-                    .count_to(self.step.base_value.unwrap(), 0., false);
+                self.number_count_to(NumberPart::Amount, self.step.base_value.unwrap(), 0., false)?;
                 self.stage = Stage::Base;
                 self.after(0.01, 3)
             }
@@ -611,7 +738,7 @@ impl Controller {
                 self.multiplier_object.pose.x = 0.;
                 self.multiplier_object.pose.y = 0.;
                 self.multiplier_object.pose.z = 0.;
-                self.multiplier.count_to(self.aggregate, 0., true);
+                self.number_count_to(NumberPart::Multiplier, self.aggregate, 0., true)?;
                 Ok(())
             }
             5 => {
@@ -756,8 +883,12 @@ impl Controller {
                 })?;
             }
             self.stage = Stage::RepeatBase;
-            self.amount
-                .count_to(self.step.base_value.unwrap(), self.duration(), true);
+            self.number_count_to(
+                NumberPart::Amount,
+                self.step.base_value.unwrap(),
+                self.duration(),
+                true,
+            )?;
         } else if self.step.count_to_sum {
             self.stage = Stage::Sum;
             if !self.instant && self.profile() != Profile::Default {
@@ -766,7 +897,7 @@ impl Controller {
                 self.amount_object.scale_z = true;
                 self.amount_object.pose.scale_z = self.amount_object.pose.scale;
             }
-            self.amount.count_to(self.step.value, 0., false);
+            self.number_count_to(NumberPart::Amount, self.step.value, 0., false)?;
             self.after(0., 6)?;
         } else {
             self.finish()?;
@@ -774,8 +905,11 @@ impl Controller {
         Ok(())
     }
     pub fn skip(&mut self) -> Result<(), Error> {
-        if self.amount.skip() {
-            self.number_done(false)?;
+        let before = self.amount.value;
+        let done = self.amount.skip();
+        self.number_event(NumberPart::Amount, NumberAction::Update, before)?;
+        if done {
+            self.number_completed(false)?;
         }
         // Multiplied steps keep this bookkeeping timer too; callback tests the
         // current step, matching skip()'s delayed mutable _currStep lookup.
@@ -812,7 +946,9 @@ impl Controller {
         }
     }
     pub fn begin_update(&mut self, delta: f64) -> Result<(), Error> {
-        if self.update_part != 0 {
+        if self.update_part != 0
+            || self.observe_numbers && (self.event_count != 0 || self.pending_number_done.is_some())
+        {
             return Err(Error::Updating);
         }
         if !delta.is_finite() || delta < 0. {
@@ -848,8 +984,15 @@ impl Controller {
     }
     fn next_update_inner(&mut self, stop_at: u8) -> Result<Option<Event>, Error> {
         loop {
+            if self.number_event_pending() {
+                return Ok(None);
+            }
             if let Some(event) = self.pop_event() {
                 return Ok(Some(event));
+            }
+            if let Some(multiplier) = self.pending_number_done.take() {
+                self.number_done(multiplier)?;
+                continue;
             }
             if stop_at != 0 && self.update_part == stop_at {
                 return Ok(None);
@@ -888,8 +1031,11 @@ impl Controller {
                 }
                 4 => {
                     self.update_part = 5;
-                    if self.amount.update(self.delta) {
-                        self.number_done(false)?;
+                    let before = self.amount.value;
+                    let done = self.amount.update(self.delta);
+                    self.number_event(NumberPart::Amount, NumberAction::Update, before)?;
+                    if done {
+                        self.number_completed(false)?;
                     }
                 }
                 5 => {
@@ -899,8 +1045,11 @@ impl Controller {
                 }
                 6 => {
                     self.update_part = 0;
-                    if self.multiplier.update(self.delta) {
-                        self.number_done(true)?;
+                    let before = self.multiplier.value;
+                    let done = self.multiplier.update(self.delta);
+                    self.number_event(NumberPart::Multiplier, NumberAction::Update, before)?;
+                    if done {
+                        self.number_completed(true)?;
                     }
                 }
                 _ => return Err(Error::Updating),

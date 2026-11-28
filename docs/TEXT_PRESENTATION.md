@@ -10,6 +10,32 @@ The portable replay now executes literal `gd.start` and `gd.end` along with the 
 
 These checks use declared geometry/resource leaves and do not establish live glyph/world bounds, original GPU pixels or device frame rate. The source font player, formatting and float RGBA checks remain separate dependencies. The actual device remains on the verified v0.2.11 image. No v0.2.12 firmware has been flashed.
 
+## Retained numerical resources
+
+`Actor` now emits `Event::Number` at the actual numerical work boundaries.
+The controller keeps numerical work and game publications in one ordered queue:
+an Apply publication cannot be reordered behind its following forced Set.
+Number update-trigger futures resume after the resource callback, so the caller
+can supply actual glyph/world widths with `set_number_bounds` before multiplier
+targets are captured. These callbacks consume no extra frame or elapsed time.
+
+`numbers::NumberText` applies these callbacks with the actual registration font
+and caller-supplied money configuration. Forced Set rebuilds even identical
+text; regular Update compares the original formatted bodies. It retains the
+original alignment width and returns font-plane bounds under explicit affine
+transforms. A rendering pass reads this retained state without formatting,
+recentering or advancing interpolation. Reset represents a newly replaced
+numerical backing object; cancelling interpolation does not clear its glyphs.
+
+The additional [source replay](../tests/fixtures/number_text/README.md) executes
+literal original NumberElement formatting and TileCharacters layout, comparing
+both strings and all retained layout fields for 42 cases / 2,319 frames. The
+declared money configuration and controlled controller geometry are explicit.
+This connects numerical resource work to retained text owners; the live native
+win coordinator, complete parent/camera transforms, fitting and draw pass are
+still pending. The earlier ownership-only evidence belongs to source checkpoint
+`2c05b32`; its logs and hashes remain unchanged.
+
 ## Earlier vector and font work
 
 Development for v0.2.10 now includes the original outer scale/color tween

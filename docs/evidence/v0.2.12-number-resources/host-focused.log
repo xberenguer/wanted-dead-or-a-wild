@@ -1,0 +1,90 @@
+   Compiling wanted-round v0.2.12 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.56s
+     Running tests/countup.rs (../../work/v012-host-build/debug/deps/countup-a734a2b249c1b658)
+
+running 5 tests
+test bad_input_and_unproven_overlapping_show_do_not_create_guessed_futures ... ok
+test outer_rendering_callback_starts_next_show_before_children_but_after_timer_bank ... ok
+test bounds_callback_after_amount_child_can_start_quiet_program ... ok
+test live_number_callbacks_precede_target_capture_and_keep_publication_order ... ok
+test literal_original_controller_traces_match_every_event_value_transform_and_future_frame ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/countup_assets.rs (../../work/v012-host-build/debug/deps/countup_assets-67ddd0b5eba98d55)
+
+running 9 tests
+test literal_number_format::bounded_and_unsupported_are_explicit ... ok
+test source_showchars_bounds_and_retained_centering_match ... ok
+test polled_rendering::zero_work_and_failure_callbacks_are_bounded_and_leave_reads_unchanged ... ok
+test corrupt_rows_short_scratch_and_unavailable_glyphs_are_errors ... ok
+test literal_number_format::literal_set_value_strings ... ok
+test literal_number_format::literal_update_changed_text_and_center_reset ... ok
+test independent_original_png_pixel_goldens_cover_fonts_overlap_alpha_mirrors_and_clipping ... ok
+test polled_rendering::polled_draw_matches_all_independent_png_goldens_exact_reads_stats_and_row_count ... ok
+test all_original_png_canvases_decode_byte_exact_including_alpha0_rgb ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
+
+     Running tests/countup_color.rs (../../work/v012-host-build/debug/deps/countup_color-5df2b6eb12db1f8c)
+
+running 1 test
+test authored_bright_color_and_float_alpha_match_independent_original_png_pixels ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests/countup_firmware.rs (../../work/v012-host-build/debug/deps/countup_firmware-9868f3f15662bb80)
+
+running 2 tests
+test absent_pack_and_every_changed_header_byte_fail_closed ... ok
+test streaming_from_the_appended_range_preserves_both_original_fonts ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/number_text.rs (../../work/v012-host-build/debug/deps/number_text-11b1c13937702f84)
+
+running 4 tests
+test forced_set_retains_no_guessing_and_draw_queries_never_advance_or_recenter ... ok
+test actor_publications_stay_before_their_following_forced_number_set ... ok
+test complete_callback_order_matches_original_publications_and_live_sets ... ok
+test retained_glyphs_match_literal_original_number_and_tilecharacters_in_all_widget_frames ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/text_fit.rs (../../work/v012-host-build/debug/deps/text_fit-13424dc157b0921f)
+
+running 2 tests
+test invalid_geometry_is_rejected_without_fabricating_a_fit ... ok
+test literal_original_fitting_matches_972_boxes_and_parent_transforms ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/text_owners.rs (../../work/v012-host-build/debug/deps/text_owners-e710863944fd61cf)
+
+running 6 tests
+test owner_update_does_not_allow_overlapping_registration_traversals ... ok
+test in_place_initialization_keeps_surrounding_memory_and_mapped_end_targets ... ok
+test child_birth_order_follows_delay_callbacks_not_request_or_slot_order ... ok
+test old_native_handles_cannot_end_a_reused_text_slot_and_capacity_does_not_end_old_lookup ... ok
+test shared_registration_queues_match_original_live_array_callbacks_and_null_triggers ... ok
+test duplicate_keys_end_old_owners_but_preserve_both_real_tails_and_delay_queues ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/text_presentation.rs (../../work/v012-host-build/debug/deps/text_presentation-65f440fe12edb3a9)
+
+running 3 tests
+test geometry_callback_pauses_the_same_traversal_and_rejects_invalid_bounds ... ok
+test early_end_waits_for_real_measurement_show_and_tail_completion ... ok
+test independent_original_entity_and_controller_widget_poses_and_signals ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/text_tween.rs (../../work/v012-host-build/debug/deps/text_tween-523ab2c5a64aa57e)
+
+running 2 tests
+test zero_tween_waits_for_a_later_object_update_and_invalid_requests_preserve_state ... ok
+test all_authored_text_vectors_and_future_order_match_literal_nt_replay ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

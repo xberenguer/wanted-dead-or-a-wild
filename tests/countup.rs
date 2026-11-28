@@ -4,6 +4,91 @@
 #[path = "../src/countup.rs"]
 mod countup;
 use countup::{Bounds, Controller, Event, Profile, Step, Style};
+#[test]
+fn live_number_callbacks_precede_target_capture_and_keep_publication_order() {
+    use countup::{NumberAction, NumberPart};
+    let mut c = Controller::new(0.);
+    c.observe_numbers().unwrap();
+    assert!(c.observe_numbers().is_err());
+    let mut step = Step::amount(10.);
+    step.base_value = Some(2.);
+    step.multipliers = [2., 3., 0., 0., 0.];
+    step.multiplier_count = 2;
+    step.has_multipliers = true;
+    c.show_with_trigger(
+        step,
+        Style::MultiplyAdd {
+            duration: 0.3,
+            profile: Profile::Default,
+        },
+        Bounds {
+            amount_width: 99.,
+            multiplier_width: 88.,
+            signed_parent_scale_x: 1.,
+        },
+        false,
+        true,
+        false,
+    )
+    .unwrap();
+    assert!(
+        c.begin_update(0.016).is_err(),
+        "pending glyph callbacks cannot be skipped"
+    );
+    let mut measured = false;
+    let mut applied = false;
+    let mut repeated_set = false;
+    let mut waiting_repeat_set = false;
+    for frame in 0..100 {
+        if frame != 0 {
+            c.begin_update(0.016).unwrap();
+        }
+        loop {
+            if let Some(e) = c.pop_number_event() {
+                if e.part == NumberPart::Multiplier
+                    && e.action == NumberAction::Update
+                    && e.value == 5.
+                    && !measured
+                {
+                    c.set_bounds(Bounds {
+                        amount_width: 0.8,
+                        multiplier_width: 0.4,
+                        signed_parent_scale_x: 2.,
+                    })
+                    .unwrap();
+                    measured = true;
+                }
+                if waiting_repeat_set {
+                    assert_eq!(e.part, NumberPart::Amount);
+                    assert_eq!(e.action, NumberAction::Set);
+                    assert_eq!(e.value, 2.);
+                    repeated_set = true;
+                    waiting_repeat_set = false;
+                }
+                continue;
+            }
+            match c.next_update().unwrap() {
+                Some(Event::MultiplierStart { .. }) => {
+                    assert!(measured, "glyph bounds precede the source number future")
+                }
+                Some(Event::Apply { .. }) => {
+                    let state = c.state();
+                    assert!((state.amount_pose.x + 0.1).abs() < 1e-12);
+                    assert!((state.multiplier_pose.x - 0.2).abs() < 1e-12);
+                    applied = true;
+                    waiting_repeat_set = true;
+                }
+                Some(_) => {}
+                None if c.number_event_pending() => continue,
+                None => break,
+            }
+        }
+        if c.complete() {
+            break;
+        }
+    }
+    assert!(measured && applied && repeated_set && c.complete());
+}
 const GOLDEN: &[u8] = &[
     67, 78, 84, 49, 1, 18, 0, 0, 0, 1, 255, 255, 0, 0, 0, 13, 0, 2, 0, 252, 169, 241, 210, 77, 98,
     144, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 154, 153, 153, 153, 153, 153, 201, 63, 0, 0, 0,
