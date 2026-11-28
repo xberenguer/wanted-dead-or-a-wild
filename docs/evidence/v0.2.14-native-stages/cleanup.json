@@ -1,0 +1,53 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/region-stages",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 5570560000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/region-stages/host-build",
+      "logical_bytes": 211353736,
+      "last_modified": 1795901326.9170194
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/region-stages/source-build",
+      "logical_bytes": 2593025420,
+      "last_modified": 1795901854.8803167
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/region-stages/native-build",
+      "logical_bytes": 595913541,
+      "last_modified": 1795901099.9254496
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/region-stages/target-build",
+      "logical_bytes": 87941813,
+      "last_modified": 1795901739.532645
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/region-stages/host-build",
+      "logical_bytes": 211353736,
+      "last_modified": 1795901326.9170194
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/region-stages/source-build",
+      "logical_bytes": 2593025420,
+      "last_modified": 1795901854.8803167
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/region-stages/native-build",
+      "logical_bytes": 595913541,
+      "last_modified": 1795901099.9254496
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/region-stages/target-build",
+      "logical_bytes": 87941813,
+      "last_modified": 1795901739.532645
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9011200000,
+  "reclaimed_bytes": 3440640000
+}

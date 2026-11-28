@@ -507,6 +507,7 @@ impl<const N: usize, const E: usize> Scene for Graph<N, E> {
 }
 
 pub mod compact;
+mod float_bits;
 
 /// Read-only view used by draw samplers; reading cannot trigger copy-on-write.
 pub trait ReadScene: Scene<Surface = Surface> {

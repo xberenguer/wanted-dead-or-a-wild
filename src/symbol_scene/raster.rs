@@ -270,7 +270,7 @@ impl Edge {
         self.a * x + self.b * y + self.c
     }
     fn inside(self, value: f64) -> bool {
-        value > 0. || (value == 0. && self.inclusive)
+        super::float_bits::inside(value, self.inclusive)
     }
 }
 #[inline(always)]

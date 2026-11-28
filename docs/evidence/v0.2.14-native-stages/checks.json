@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "scope": "Controlled stage diagnosis plus subsequent source predicate correctness; no production Game/30FPS completion claim",
+  "native_all_four_frames_pixel_exact": true,
+  "native_cached_row_loop_slower_than_direct": true,
+  "normal14_restored_and_freshly_verified": true,
+  "source_645_tests_passed": true,
+  "source_reference_image_unchanged": true,
+  "source_predicates_native_frame_time_measured": false,
+  "complete_stack_peak_proved": false,
+  "complete_original_Game_integration": false
+}

@@ -1,0 +1,10 @@
+[package]
+name="wanted-float-predicate-check"
+version="0.0.0"
+edition="2024"
+[workspace]
+[lib]
+path="lib.rs"
+[profile.release]
+opt-level=3
+panic="abort"

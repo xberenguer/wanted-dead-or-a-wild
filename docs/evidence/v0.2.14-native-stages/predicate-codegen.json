@@ -1,0 +1,44 @@
+{
+  "scope": "Xtensa actual-source comparison codegen, not a device speedup/whole-stack claim",
+  "functions": {
+    "wanted_up": {
+      "entry_bytes": 32,
+      "used_literal_refs": [
+        "2146435072",
+        "2147483647"
+      ],
+      "floating_opcodes": []
+    },
+    "wanted_inside": {
+      "entry_bytes": 32,
+      "used_literal_refs": [
+        "2146435072",
+        "2147483647"
+      ],
+      "floating_opcodes": []
+    },
+    "wanted_absmax": {
+      "entry_bytes": 48,
+      "used_literal_refs": [
+        "2146435072",
+        "2147483647",
+        "__gedf2",
+        "__unorddf2"
+      ],
+      "floating_opcodes": []
+    },
+    "wanted_minmax4": {
+      "entry_bytes": 96,
+      "used_literal_refs": [
+        "-1048576",
+        "-2147483648",
+        "2146435072",
+        "2147483647",
+        "__gedf2",
+        "__ledf2",
+        "__unorddf2"
+      ],
+      "floating_opcodes": []
+    }
+  }
+}

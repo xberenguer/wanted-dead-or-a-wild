@@ -1,0 +1,5 @@
+   Compiling wanted-round v0.2.14 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+   Compiling wanted-region-stage-preflight v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/docs/evidence/v0.2.14-native-stages/host)
+    Finished `dev` profile [optimized] target(s) in 5.66s
+     Running `work/region-stages/host-build/debug/native-preflight`
+{"passed":true,"scope":"Host staged-kernel preparation, simulated clock; not a native measurement","checksum":1612992183,"max_rows":75,"polls":1034}

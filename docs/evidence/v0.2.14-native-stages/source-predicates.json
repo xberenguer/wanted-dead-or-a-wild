@@ -1,0 +1,14 @@
+{
+  "scope": "Post-profile source optimization only; not part of the tested diagnostic or installed normal image",
+  "base_commit": "ad24cd4",
+  "passed_tests": 645,
+  "executables": 110,
+  "files": {
+    "src/symbol_scene.rs": "5808e1a4a1fb622e1b93143b9ea8e3be760e0634045cf56fa548ccdc4fda204d",
+    "src/symbol_scene/float_bits.rs": "eaddc1dc3dcac3006db4150f283f0416221cda0512a47cac1257da44147992d6",
+    "src/symbol_scene/raster.rs": "6790231025198fa3413ae25ba53a01294585128cce619a61bbec2983585b2c87",
+    "src/symbol_scene/raster/mapping.rs": "fec573c0df2ec835de518f4c801c9f0be7784ee4ffd434e34b23f373ea2f9f83"
+  },
+  "historical_ppm_identical": "a533a88314aaad27258f579bbb987276a0ff03ed89a3f64338c1abc50ff686ba",
+  "native_timing_after_optimization": false
+}

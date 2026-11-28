@@ -8,18 +8,9 @@ use crate::symbol_scene::{
 
 // Enclose each operation explicitly; no fast-math, FMA or reassociation. The
 // conservative MIN_POSITIVE term covers underflow (including a flushed result).
+#[inline(always)]
 fn up(v: f64) -> f64 {
-    if v == f64::INFINITY {
-        return v;
-    }
-    if v == 0. {
-        return f64::from_bits(1);
-    }
-    f64::from_bits(if v > 0. {
-        v.to_bits() + 1
-    } else {
-        v.to_bits() - 1
-    })
+    crate::symbol_scene::float_bits::up(v)
 }
 fn down(v: f64) -> f64 {
     -up(-v)
@@ -61,9 +52,10 @@ impl Interval {
             self.hi * b.lo,
             self.hi * b.hi,
         ];
+        let [lo, hi] = crate::symbol_scene::float_bits::minmax4(p);
         Self {
-            lo: down(p.into_iter().fold(f64::INFINITY, f64::min)),
-            hi: up(p.into_iter().fold(f64::NEG_INFINITY, f64::max)),
+            lo: down(lo),
+            hi: up(hi),
         }
     }
     fn div_positive(self, value: f64) -> Self {
@@ -73,7 +65,7 @@ impl Interval {
         }
     }
     fn magnitude(self) -> f64 {
-        self.lo.abs().max(self.hi.abs())
+        crate::symbol_scene::float_bits::abs_max(self.lo, self.hi)
     }
     fn finite(self) -> bool {
         self.lo.is_finite() && self.hi.is_finite() && self.lo <= self.hi
