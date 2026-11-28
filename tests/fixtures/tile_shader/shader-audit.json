@@ -1,0 +1,1914 @@
+{
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "shader_encoded": "HXSML2hhY2tzYXcuY29yZS5oM2Quc2hhZGVycy5NdWx0aVRpbGVUZXh0dXJlU2hhZGVyJQEFaW5wdXQNAQECAnV2BQoBAQABAAADCGFkZGl0aXZlAgIAAQAAAAAABAlraWxsQWxwaGECAgABAAAAAAAFDXNwZWN1bGFyQWxwaGECAgABAAAAAAAGEmtpbGxBbHBoYVRocmVzaG9sZAMCAAEHAAAAAAAAAAAAAAAAAADwPwcHdGV4dHVyZQoCAgAACAxjYWxjdWxhdGVkVVYFCgQAAAkKcGl4ZWxDb2xvcgUMBAAACglzcGVjQ29sb3IFCwQAAAsHTmJUaWxlcwECAAEAAAAAAAwIdXZSZXBlYXQPBQoLAgAADQ51dlJlcGVhdEVuYWJsZQ8DCwIAAA4PZG9tYWluSW50ZXJ2YWxzDwUKCwIAAA8NZG9tYWluT2Zmc2V0cw8FCgsCAAAQDXRpbGVQb3NpdGlvbnMPBQoLAgAAEQt0aWxlT2Zmc2V0cw8FCgsCAAASCnRpbGVCb3VuZHMPBQwLAgAAEw90aWxlQ2xhbXBCb3VuZHMPBQwLAgAAFAh0ZXh0dXJlMgoCAgAAFQp1dlJvdGF0aW9uAwIAABYNdXZSb3RhdGlvbkZpdAMCAAAXDHRpbGVSb3RhdGlvbgUMAgAAGAZxdWFkVVYFCgQAABkIZG9tYWluVVYFCgQAABoJZG9tYWluVVYyBQoEAAAbFWdldFRpbGVSb3RhdGlvbk1hdHJpeA4GAAAcCHJvdGF0ZVVWDgYAAB0LaXNSZXBlYXRpbmcOBgAAHhdjYWxjdWxhdGVTY2FsZWREb21haW5VVg4GAAAfBnZlcnRleA4GAAAgCWlzSW5SYW5nZQ4GAAAhC2lzSW5SYW5nZTJEDgYAACIOaXNJblVuaXRCb3VuZHMOBgAAIw5zYW1wbGVJbkJvdW5kcw4GAAAkCnNhbXBsZVRpbGUOBgAAJQxnZXRUaWxlQ29sb3IOBgAAJghmcmFnbWVudA4GAAAMAxsADAUCCCcDbWF0BQwEAAACFwUMAA0JAzIOAgoCJwUMEQAFCgoCJwUMOQAFCgwAAAMcAygCdXYFCgQAACkFYW5nbGUDBAAAKghwcmVzZXJ2ZQMEAAAFCgUECCsBcAUKBAAABgMGAQEDAAAAAAAAAEADAigFCgUKAQMAAAAAAADwPwMFCgAGgQIrBQoJAhsOAAwFCgaBAisFCgYDAQMAAAAAAADwPwMGAQYBCQMPDgEJAwIOAQYBAikDAQMAAAAAAAAAQAMDAwMBAwAAAAAAAOA/AwMCKgMDAwUKDQYABgEBAwAAAAAAAOA/AwIrBQoFCgEDAAAAAAAA4D8DBQoAAAMdASwBaQEEAAACBQENBgYRAg0PAwsCLAEDAQMAAAAAAAAAAAMCAAADHgQtAWkBBAAALgJ1dgUKBAAALwhpbnRlcnZhbAUKBAAAMAZvZmZzZXQFCgQAAAUKBQMGgQIuBQoCLwUKBQoLCQIdDgECLQECBQIGgQIuBQoRAgwPBQoLAi0BBQoFCgaAAi4FCgIwBQoFCgAAAA0CLgUKAAAAHwAABQgGBAIYBQoCAgUKBQoIMQpvcmlnaW5hbFVWBQoEAAACGAUKAAsGBgIVAwEDAAAAAAAAAAADAgUBBgQCMQUKCQIcDgMCMQUKAhUDAhYDBQoFCgAAAAgyDmRvbWFpbkludGVydmFsBQoEAAARAg4PBQoLAQIAAAAAAQUKAAgzDGRvbWFpbk9mZnNldAUKBAAAEQIPDwUKCwECAAAAAAEFCgAGBAIZBQoJAh4OBAECAAAAAAECMQUKAjIFCgIzBQoFCgUKBgQCCAUKBgAGAQIxBQoCMgUKBQoRAhAPBQoLAQIAAAAAAQUKBQoFCgsGBQILAQECAgAAAAECBQMINA9kb21haW5JbnRlcnZhbDIFCgQAABECDg8FCgsBAgEAAAABBQoACDUNZG9tYWluT2Zmc2V0MgUKBAAAEQIPDwUKCwECAQAAAAEFCgAGBAIaBQoJAh4OBAECAQAAAAECMQUKAjQFCgI1BQoFCgUKAAAAAAMgAzYFdmFsdWUDBAAANwNtaW4DBAAAOANtYXgDBAAAAgUBDQYOBggCNgMCNwMCBgoCNgMCOAMCAgAAAyEDOQJ1dgUKBAAAOgNtaW4FCgQAADsDbWF4BQoEAAACBQENBg4JAiAOAwoCOQUKAAADCgI6BQoAAAMKAjsFCgAAAwIJAiAOAwoCOQUKBAADCgI6BQoEAAMKAjsFCgQAAwICAAADIgE8AnV2BQoEAAACBQENCQIhDgMCPAUKCQMpDgEBAwAAAAAAAAAAAwUKCQMpDgEBAwAAAAAAAPA/AwUKAgAAAyMCPQFpAQQAAD4CdXYFCgQAAAUMBQQLCQIdDgECPQECBQEGBAI+BQoJAxQOAgI+BQoRAg4PBQoLAj0BBQoFCgUKAAAABoACPgUKEQIRDwUKCwI9AQUKBQoIPwZib3VuZHMFDAQAABECEg8FDAsCPQEFDAANCwkCIQ4DAj4FCgoCPwUMEQAFCgoCPwUMOQAFCgIFAwhAC2NsYW1wQm91bmRzBQwEAAARAhMPBQwLAj0BBQwACEEJY2xhbXBlZFVWBQoEAAAJAxcOAwI+BQoKAkAFDBEABQoKAkAFDDkABQoFCgALBgUCPQEBAgAAAAABAgkDIg4CAgcKAgJBBQoFDAkDIg4CAhQKAgJBBQoFDAUMBQwFAQkDKw4BAQMAAAAAAAAAAAMFDAUMBQwAAAMkAkIBaQEEAABDAnV2BQoEAAAFDAUCCEQMdGV4dHVyZUNvbG9yBQwEAAAJAiMOAgJCAQJDBQoFDAANAkQFDAAAAyUABQwFAwhFBWNvbG9yBQwEAAAJAiQOAgECAAAAAAECGQUKBQwACwYFAgsBAQICAAAAAQIFAghGBmNvbG9yMgUMBAAACQIkDgIBAgEAAAABAhoFCgUMAAYEAkUFDAkDGA4DAkUFDAJGBQwKAkYFDAwAAwUMBQwAAAANAkUFDAAAASYAAAUBBoECCQUMCQIlDgAFDAUMAA",
+  "binary_sha256": "47443cfc40b6c28c1bb52b3b0dfa0134955419c7e4f17ac4f9be08bb5fe929d5",
+  "module": "hacksaw.core.h3d.shaders.MultiTileTextureShader",
+  "vars": {
+    "1": {
+      "id": 1,
+      "name": "input",
+      "type": {
+        "struct": 1
+      },
+      "kind": "Input",
+      "parent": null,
+      "qualifiers": []
+    },
+    "2": {
+      "id": 2,
+      "name": "uv",
+      "type": "float2",
+      "kind": "Input",
+      "parent": 1,
+      "qualifiers": []
+    },
+    "3": {
+      "id": 3,
+      "name": "additive",
+      "type": "bool",
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": [
+        {
+          "code": 0,
+          "value": 0
+        }
+      ]
+    },
+    "4": {
+      "id": 4,
+      "name": "killAlpha",
+      "type": "bool",
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": [
+        {
+          "code": 0,
+          "value": 0
+        }
+      ]
+    },
+    "5": {
+      "id": 5,
+      "name": "specularAlpha",
+      "type": "bool",
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": [
+        {
+          "code": 0,
+          "value": 0
+        }
+      ]
+    },
+    "6": {
+      "id": 6,
+      "name": "killAlphaThreshold",
+      "type": "float",
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": [
+        {
+          "range": [
+            0.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "7": {
+      "id": 7,
+      "name": "texture",
+      "type": {
+        "sampler": 1,
+        "array": false
+      },
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": []
+    },
+    "8": {
+      "id": 8,
+      "name": "calculatedUV",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "9": {
+      "id": 9,
+      "name": "pixelColor",
+      "type": "float4",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "10": {
+      "id": 10,
+      "name": "specColor",
+      "type": "float3",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "11": {
+      "id": 11,
+      "name": "NbTiles",
+      "type": "int",
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": [
+        {
+          "code": 0,
+          "value": 0
+        }
+      ]
+    },
+    "12": {
+      "id": 12,
+      "name": "uvRepeat",
+      "type": {
+        "array": "float2",
+        "size": {
+          "var": 11
+        }
+      },
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": []
+    },
+    "13": {
+      "id": 13,
+      "name": "uvRepeatEnable",
+      "type": {
+        "array": "float",
+        "size": {
+          "var": 11
+        }
+      },
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": []
+    },
+    "14": {
+      "id": 14,
+      "name": "domainIntervals",
+      "type": {
+        "array": "float2",
+        "size": {
+          "var": 11
+        }
+      },
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": []
+    },
+    "15": {
+      "id": 15,
+      "name": "domainOffsets",
+      "type": {
+        "array": "float2",
+        "size": {
+          "var": 11
+        }
+      },
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": []
+    },
+    "16": {
+      "id": 16,
+      "name": "tilePositions",
+      "type": {
+        "array": "float2",
+        "size": {
+          "var": 11
+        }
+      },
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": []
+    },
+    "17": {
+      "id": 17,
+      "name": "tileOffsets",
+      "type": {
+        "array": "float2",
+        "size": {
+          "var": 11
+        }
+      },
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": []
+    },
+    "18": {
+      "id": 18,
+      "name": "tileBounds",
+      "type": {
+        "array": "float4",
+        "size": {
+          "var": 11
+        }
+      },
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": []
+    },
+    "19": {
+      "id": 19,
+      "name": "tileClampBounds",
+      "type": {
+        "array": "float4",
+        "size": {
+          "var": 11
+        }
+      },
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": []
+    },
+    "20": {
+      "id": 20,
+      "name": "texture2",
+      "type": {
+        "sampler": 1,
+        "array": false
+      },
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": []
+    },
+    "21": {
+      "id": 21,
+      "name": "uvRotation",
+      "type": "float",
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": []
+    },
+    "22": {
+      "id": 22,
+      "name": "uvRotationFit",
+      "type": "float",
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": []
+    },
+    "23": {
+      "id": 23,
+      "name": "tileRotation",
+      "type": "float4",
+      "kind": "Param",
+      "parent": null,
+      "qualifiers": []
+    },
+    "24": {
+      "id": 24,
+      "name": "quadUV",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "25": {
+      "id": 25,
+      "name": "domainUV",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "26": {
+      "id": 26,
+      "name": "domainUV2",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "27": {
+      "id": 27,
+      "name": "getTileRotationMatrix",
+      "type": "function",
+      "kind": "Function",
+      "parent": null,
+      "qualifiers": []
+    },
+    "28": {
+      "id": 28,
+      "name": "rotateUV",
+      "type": "function",
+      "kind": "Function",
+      "parent": null,
+      "qualifiers": []
+    },
+    "29": {
+      "id": 29,
+      "name": "isRepeating",
+      "type": "function",
+      "kind": "Function",
+      "parent": null,
+      "qualifiers": []
+    },
+    "30": {
+      "id": 30,
+      "name": "calculateScaledDomainUV",
+      "type": "function",
+      "kind": "Function",
+      "parent": null,
+      "qualifiers": []
+    },
+    "31": {
+      "id": 31,
+      "name": "vertex",
+      "type": "function",
+      "kind": "Function",
+      "parent": null,
+      "qualifiers": []
+    },
+    "32": {
+      "id": 32,
+      "name": "isInRange",
+      "type": "function",
+      "kind": "Function",
+      "parent": null,
+      "qualifiers": []
+    },
+    "33": {
+      "id": 33,
+      "name": "isInRange2D",
+      "type": "function",
+      "kind": "Function",
+      "parent": null,
+      "qualifiers": []
+    },
+    "34": {
+      "id": 34,
+      "name": "isInUnitBounds",
+      "type": "function",
+      "kind": "Function",
+      "parent": null,
+      "qualifiers": []
+    },
+    "35": {
+      "id": 35,
+      "name": "sampleInBounds",
+      "type": "function",
+      "kind": "Function",
+      "parent": null,
+      "qualifiers": []
+    },
+    "36": {
+      "id": 36,
+      "name": "sampleTile",
+      "type": "function",
+      "kind": "Function",
+      "parent": null,
+      "qualifiers": []
+    },
+    "37": {
+      "id": 37,
+      "name": "getTileColor",
+      "type": "function",
+      "kind": "Function",
+      "parent": null,
+      "qualifiers": []
+    },
+    "38": {
+      "id": 38,
+      "name": "fragment",
+      "type": "function",
+      "kind": "Function",
+      "parent": null,
+      "qualifiers": []
+    },
+    "39": {
+      "id": 39,
+      "name": "mat",
+      "type": "float4",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "40": {
+      "id": 40,
+      "name": "uv",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "41": {
+      "id": 41,
+      "name": "angle",
+      "type": "float",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "42": {
+      "id": 42,
+      "name": "preserve",
+      "type": "float",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "43": {
+      "id": 43,
+      "name": "p",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "44": {
+      "id": 44,
+      "name": "i",
+      "type": "int",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "45": {
+      "id": 45,
+      "name": "i",
+      "type": "int",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "46": {
+      "id": 46,
+      "name": "uv",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "47": {
+      "id": 47,
+      "name": "interval",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "48": {
+      "id": 48,
+      "name": "offset",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "49": {
+      "id": 49,
+      "name": "originalUV",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "50": {
+      "id": 50,
+      "name": "domainInterval",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "51": {
+      "id": 51,
+      "name": "domainOffset",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "52": {
+      "id": 52,
+      "name": "domainInterval2",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "53": {
+      "id": 53,
+      "name": "domainOffset2",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "54": {
+      "id": 54,
+      "name": "value",
+      "type": "float",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "55": {
+      "id": 55,
+      "name": "min",
+      "type": "float",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "56": {
+      "id": 56,
+      "name": "max",
+      "type": "float",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "57": {
+      "id": 57,
+      "name": "uv",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "58": {
+      "id": 58,
+      "name": "min",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "59": {
+      "id": 59,
+      "name": "max",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "60": {
+      "id": 60,
+      "name": "uv",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "61": {
+      "id": 61,
+      "name": "i",
+      "type": "int",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "62": {
+      "id": 62,
+      "name": "uv",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "63": {
+      "id": 63,
+      "name": "bounds",
+      "type": "float4",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "64": {
+      "id": 64,
+      "name": "clampBounds",
+      "type": "float4",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "65": {
+      "id": 65,
+      "name": "clampedUV",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "66": {
+      "id": 66,
+      "name": "i",
+      "type": "int",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "67": {
+      "id": 67,
+      "name": "uv",
+      "type": "float2",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "68": {
+      "id": 68,
+      "name": "textureColor",
+      "type": "float4",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "69": {
+      "id": 69,
+      "name": "color",
+      "type": "float4",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    },
+    "70": {
+      "id": 70,
+      "name": "color2",
+      "type": "float4",
+      "kind": "Local",
+      "parent": null,
+      "qualifiers": []
+    }
+  },
+  "types": {
+    "1": [
+      2
+    ]
+  },
+  "functions": [
+    {
+      "kind": "Helper",
+      "ref": 27,
+      "args": [],
+      "ret": "mat2",
+      "body": {
+        "block": [
+          {
+            "decl": 39,
+            "value": {
+              "var": 23,
+              "type": "float4"
+            },
+            "type": "void"
+          },
+          {
+            "return": {
+              "call": {
+                "global": "Mat2",
+                "type": "function"
+              },
+              "args": [
+                {
+                  "expr": {
+                    "var": 39,
+                    "type": "float4"
+                  },
+                  "swizzle": "xy",
+                  "type": "float2"
+                },
+                {
+                  "expr": {
+                    "var": 39,
+                    "type": "float4"
+                  },
+                  "swizzle": "zw",
+                  "type": "float2"
+                }
+              ],
+              "type": "mat2"
+            },
+            "type": "void"
+          }
+        ],
+        "type": "void"
+      }
+    },
+    {
+      "kind": "Helper",
+      "ref": 28,
+      "args": [
+        40,
+        41,
+        42
+      ],
+      "ret": "float2",
+      "body": {
+        "block": [
+          {
+            "decl": 43,
+            "value": {
+              "op": "OpSub",
+              "left": {
+                "op": "OpMult",
+                "left": {
+                  "constant": 2.0,
+                  "type": "float"
+                },
+                "right": {
+                  "var": 40,
+                  "type": "float2"
+                },
+                "type": "float2"
+              },
+              "right": {
+                "constant": 1.0,
+                "type": "float"
+              },
+              "type": "float2"
+            },
+            "type": "void"
+          },
+          {
+            "op": "AssignOp:OpMult",
+            "left": {
+              "var": 43,
+              "type": "float2"
+            },
+            "right": {
+              "call": {
+                "var": 27,
+                "type": "function"
+              },
+              "args": [],
+              "type": "mat2"
+            },
+            "type": "float2"
+          },
+          {
+            "op": "AssignOp:OpMult",
+            "left": {
+              "var": 43,
+              "type": "float2"
+            },
+            "right": {
+              "op": "OpSub",
+              "left": {
+                "constant": 1.0,
+                "type": "float"
+              },
+              "right": {
+                "op": "OpMult",
+                "left": {
+                  "op": "OpMult",
+                  "left": {
+                    "call": {
+                      "global": "Abs",
+                      "type": "function"
+                    },
+                    "args": [
+                      {
+                        "call": {
+                          "global": "Sin",
+                          "type": "function"
+                        },
+                        "args": [
+                          {
+                            "op": "OpMult",
+                            "left": {
+                              "var": 41,
+                              "type": "float"
+                            },
+                            "right": {
+                              "constant": 2.0,
+                              "type": "float"
+                            },
+                            "type": "float"
+                          }
+                        ],
+                        "type": "float"
+                      }
+                    ],
+                    "type": "float"
+                  },
+                  "right": {
+                    "constant": 0.5,
+                    "type": "float"
+                  },
+                  "type": "float"
+                },
+                "right": {
+                  "var": 42,
+                  "type": "float"
+                },
+                "type": "float"
+              },
+              "type": "float"
+            },
+            "type": "float2"
+          },
+          {
+            "return": {
+              "op": "OpAdd",
+              "left": {
+                "op": "OpMult",
+                "left": {
+                  "constant": 0.5,
+                  "type": "float"
+                },
+                "right": {
+                  "var": 43,
+                  "type": "float2"
+                },
+                "type": "float2"
+              },
+              "right": {
+                "constant": 0.5,
+                "type": "float"
+              },
+              "type": "float2"
+            },
+            "type": "void"
+          }
+        ],
+        "type": "void"
+      }
+    },
+    {
+      "kind": "Helper",
+      "ref": 29,
+      "args": [
+        44
+      ],
+      "ret": "bool",
+      "body": {
+        "block": [
+          {
+            "return": {
+              "op": "OpNotEq",
+              "left": {
+                "array": {
+                  "var": 13,
+                  "type": {
+                    "array": "float",
+                    "size": {
+                      "var": 11
+                    }
+                  }
+                },
+                "index": {
+                  "var": 44,
+                  "type": "int"
+                },
+                "type": "float"
+              },
+              "right": {
+                "constant": 0.0,
+                "type": "float"
+              },
+              "type": "bool"
+            },
+            "type": "void"
+          }
+        ],
+        "type": "void"
+      }
+    },
+    {
+      "kind": "Helper",
+      "ref": 30,
+      "args": [
+        45,
+        46,
+        47,
+        48
+      ],
+      "ret": "float2",
+      "body": {
+        "block": [
+          {
+            "op": "AssignOp:OpMult",
+            "left": {
+              "var": 46,
+              "type": "float2"
+            },
+            "right": {
+              "var": 47,
+              "type": "float2"
+            },
+            "type": "float2"
+          },
+          {
+            "if": {
+              "call": {
+                "var": 29,
+                "type": "function"
+              },
+              "args": [
+                {
+                  "var": 45,
+                  "type": "int"
+                }
+              ],
+              "type": "bool"
+            },
+            "then": {
+              "block": [
+                {
+                  "op": "AssignOp:OpMult",
+                  "left": {
+                    "var": 46,
+                    "type": "float2"
+                  },
+                  "right": {
+                    "array": {
+                      "var": 12,
+                      "type": {
+                        "array": "float2",
+                        "size": {
+                          "var": 11
+                        }
+                      }
+                    },
+                    "index": {
+                      "var": 45,
+                      "type": "int"
+                    },
+                    "type": "float2"
+                  },
+                  "type": "float2"
+                },
+                {
+                  "op": "AssignOp:OpAdd",
+                  "left": {
+                    "var": 46,
+                    "type": "float2"
+                  },
+                  "right": {
+                    "var": 48,
+                    "type": "float2"
+                  },
+                  "type": "float2"
+                }
+              ],
+              "type": "void"
+            },
+            "else": null,
+            "type": "void"
+          },
+          {
+            "return": {
+              "var": 46,
+              "type": "float2"
+            },
+            "type": "void"
+          }
+        ],
+        "type": "void"
+      }
+    },
+    {
+      "kind": "Vertex",
+      "ref": 31,
+      "args": [],
+      "ret": "void",
+      "body": {
+        "block": [
+          {
+            "op": "OpAssign",
+            "left": {
+              "var": 24,
+              "type": "float2"
+            },
+            "right": {
+              "var": 2,
+              "type": "float2"
+            },
+            "type": "float2"
+          },
+          {
+            "decl": 49,
+            "value": {
+              "var": 24,
+              "type": "float2"
+            },
+            "type": "void"
+          },
+          {
+            "if": {
+              "op": "OpNotEq",
+              "left": {
+                "var": 21,
+                "type": "float"
+              },
+              "right": {
+                "constant": 0.0,
+                "type": "float"
+              },
+              "type": "bool"
+            },
+            "then": {
+              "block": [
+                {
+                  "op": "OpAssign",
+                  "left": {
+                    "var": 49,
+                    "type": "float2"
+                  },
+                  "right": {
+                    "call": {
+                      "var": 28,
+                      "type": "function"
+                    },
+                    "args": [
+                      {
+                        "var": 49,
+                        "type": "float2"
+                      },
+                      {
+                        "var": 21,
+                        "type": "float"
+                      },
+                      {
+                        "var": 22,
+                        "type": "float"
+                      }
+                    ],
+                    "type": "float2"
+                  },
+                  "type": "float2"
+                }
+              ],
+              "type": "void"
+            },
+            "else": null,
+            "type": "void"
+          },
+          {
+            "decl": 50,
+            "value": {
+              "array": {
+                "var": 14,
+                "type": {
+                  "array": "float2",
+                  "size": {
+                    "var": 11
+                  }
+                }
+              },
+              "index": {
+                "constant": 0,
+                "type": "int"
+              },
+              "type": "float2"
+            },
+            "type": "void"
+          },
+          {
+            "decl": 51,
+            "value": {
+              "array": {
+                "var": 15,
+                "type": {
+                  "array": "float2",
+                  "size": {
+                    "var": 11
+                  }
+                }
+              },
+              "index": {
+                "constant": 0,
+                "type": "int"
+              },
+              "type": "float2"
+            },
+            "type": "void"
+          },
+          {
+            "op": "OpAssign",
+            "left": {
+              "var": 25,
+              "type": "float2"
+            },
+            "right": {
+              "call": {
+                "var": 30,
+                "type": "function"
+              },
+              "args": [
+                {
+                  "constant": 0,
+                  "type": "int"
+                },
+                {
+                  "var": 49,
+                  "type": "float2"
+                },
+                {
+                  "var": 50,
+                  "type": "float2"
+                },
+                {
+                  "var": 51,
+                  "type": "float2"
+                }
+              ],
+              "type": "float2"
+            },
+            "type": "float2"
+          },
+          {
+            "op": "OpAssign",
+            "left": {
+              "var": 8,
+              "type": "float2"
+            },
+            "right": {
+              "op": "OpAdd",
+              "left": {
+                "op": "OpMult",
+                "left": {
+                  "var": 49,
+                  "type": "float2"
+                },
+                "right": {
+                  "var": 50,
+                  "type": "float2"
+                },
+                "type": "float2"
+              },
+              "right": {
+                "array": {
+                  "var": 16,
+                  "type": {
+                    "array": "float2",
+                    "size": {
+                      "var": 11
+                    }
+                  }
+                },
+                "index": {
+                  "constant": 0,
+                  "type": "int"
+                },
+                "type": "float2"
+              },
+              "type": "float2"
+            },
+            "type": "float2"
+          },
+          {
+            "if": {
+              "op": "OpEq",
+              "left": {
+                "var": 11,
+                "type": "int"
+              },
+              "right": {
+                "constant": 2,
+                "type": "int"
+              },
+              "type": "bool"
+            },
+            "then": {
+              "block": [
+                {
+                  "decl": 52,
+                  "value": {
+                    "array": {
+                      "var": 14,
+                      "type": {
+                        "array": "float2",
+                        "size": {
+                          "var": 11
+                        }
+                      }
+                    },
+                    "index": {
+                      "constant": 1,
+                      "type": "int"
+                    },
+                    "type": "float2"
+                  },
+                  "type": "void"
+                },
+                {
+                  "decl": 53,
+                  "value": {
+                    "array": {
+                      "var": 15,
+                      "type": {
+                        "array": "float2",
+                        "size": {
+                          "var": 11
+                        }
+                      }
+                    },
+                    "index": {
+                      "constant": 1,
+                      "type": "int"
+                    },
+                    "type": "float2"
+                  },
+                  "type": "void"
+                },
+                {
+                  "op": "OpAssign",
+                  "left": {
+                    "var": 26,
+                    "type": "float2"
+                  },
+                  "right": {
+                    "call": {
+                      "var": 30,
+                      "type": "function"
+                    },
+                    "args": [
+                      {
+                        "constant": 1,
+                        "type": "int"
+                      },
+                      {
+                        "var": 49,
+                        "type": "float2"
+                      },
+                      {
+                        "var": 52,
+                        "type": "float2"
+                      },
+                      {
+                        "var": 53,
+                        "type": "float2"
+                      }
+                    ],
+                    "type": "float2"
+                  },
+                  "type": "float2"
+                }
+              ],
+              "type": "void"
+            },
+            "else": null,
+            "type": "void"
+          }
+        ],
+        "type": "void"
+      }
+    },
+    {
+      "kind": "Helper",
+      "ref": 32,
+      "args": [
+        54,
+        55,
+        56
+      ],
+      "ret": "bool",
+      "body": {
+        "block": [
+          {
+            "return": {
+              "op": "OpBoolAnd",
+              "left": {
+                "op": "OpGte",
+                "left": {
+                  "var": 54,
+                  "type": "float"
+                },
+                "right": {
+                  "var": 55,
+                  "type": "float"
+                },
+                "type": "bool"
+              },
+              "right": {
+                "op": "OpLte",
+                "left": {
+                  "var": 54,
+                  "type": "float"
+                },
+                "right": {
+                  "var": 56,
+                  "type": "float"
+                },
+                "type": "bool"
+              },
+              "type": "bool"
+            },
+            "type": "void"
+          }
+        ],
+        "type": "void"
+      }
+    },
+    {
+      "kind": "Helper",
+      "ref": 33,
+      "args": [
+        57,
+        58,
+        59
+      ],
+      "ret": "bool",
+      "body": {
+        "block": [
+          {
+            "return": {
+              "op": "OpBoolAnd",
+              "left": {
+                "call": {
+                  "var": 32,
+                  "type": "function"
+                },
+                "args": [
+                  {
+                    "expr": {
+                      "var": 57,
+                      "type": "float2"
+                    },
+                    "swizzle": "x",
+                    "type": "float"
+                  },
+                  {
+                    "expr": {
+                      "var": 58,
+                      "type": "float2"
+                    },
+                    "swizzle": "x",
+                    "type": "float"
+                  },
+                  {
+                    "expr": {
+                      "var": 59,
+                      "type": "float2"
+                    },
+                    "swizzle": "x",
+                    "type": "float"
+                  }
+                ],
+                "type": "bool"
+              },
+              "right": {
+                "call": {
+                  "var": 32,
+                  "type": "function"
+                },
+                "args": [
+                  {
+                    "expr": {
+                      "var": 57,
+                      "type": "float2"
+                    },
+                    "swizzle": "y",
+                    "type": "float"
+                  },
+                  {
+                    "expr": {
+                      "var": 58,
+                      "type": "float2"
+                    },
+                    "swizzle": "y",
+                    "type": "float"
+                  },
+                  {
+                    "expr": {
+                      "var": 59,
+                      "type": "float2"
+                    },
+                    "swizzle": "y",
+                    "type": "float"
+                  }
+                ],
+                "type": "bool"
+              },
+              "type": "bool"
+            },
+            "type": "void"
+          }
+        ],
+        "type": "void"
+      }
+    },
+    {
+      "kind": "Helper",
+      "ref": 34,
+      "args": [
+        60
+      ],
+      "ret": "bool",
+      "body": {
+        "block": [
+          {
+            "return": {
+              "call": {
+                "var": 33,
+                "type": "function"
+              },
+              "args": [
+                {
+                  "var": 60,
+                  "type": "float2"
+                },
+                {
+                  "call": {
+                    "global": "Vec2",
+                    "type": "function"
+                  },
+                  "args": [
+                    {
+                      "constant": 0.0,
+                      "type": "float"
+                    }
+                  ],
+                  "type": "float2"
+                },
+                {
+                  "call": {
+                    "global": "Vec2",
+                    "type": "function"
+                  },
+                  "args": [
+                    {
+                      "constant": 1.0,
+                      "type": "float"
+                    }
+                  ],
+                  "type": "float2"
+                }
+              ],
+              "type": "bool"
+            },
+            "type": "void"
+          }
+        ],
+        "type": "void"
+      }
+    },
+    {
+      "kind": "Helper",
+      "ref": 35,
+      "args": [
+        61,
+        62
+      ],
+      "ret": "float4",
+      "body": {
+        "block": [
+          {
+            "if": {
+              "call": {
+                "var": 29,
+                "type": "function"
+              },
+              "args": [
+                {
+                  "var": 61,
+                  "type": "int"
+                }
+              ],
+              "type": "bool"
+            },
+            "then": {
+              "block": [
+                {
+                  "op": "OpAssign",
+                  "left": {
+                    "var": 62,
+                    "type": "float2"
+                  },
+                  "right": {
+                    "call": {
+                      "global": "Mod",
+                      "type": "function"
+                    },
+                    "args": [
+                      {
+                        "var": 62,
+                        "type": "float2"
+                      },
+                      {
+                        "array": {
+                          "var": 14,
+                          "type": {
+                            "array": "float2",
+                            "size": {
+                              "var": 11
+                            }
+                          }
+                        },
+                        "index": {
+                          "var": 61,
+                          "type": "int"
+                        },
+                        "type": "float2"
+                      }
+                    ],
+                    "type": "float2"
+                  },
+                  "type": "float2"
+                }
+              ],
+              "type": "void"
+            },
+            "else": null,
+            "type": "void"
+          },
+          {
+            "op": "AssignOp:OpAdd",
+            "left": {
+              "var": 62,
+              "type": "float2"
+            },
+            "right": {
+              "array": {
+                "var": 17,
+                "type": {
+                  "array": "float2",
+                  "size": {
+                    "var": 11
+                  }
+                }
+              },
+              "index": {
+                "var": 61,
+                "type": "int"
+              },
+              "type": "float2"
+            },
+            "type": "float2"
+          },
+          {
+            "decl": 63,
+            "value": {
+              "array": {
+                "var": 18,
+                "type": {
+                  "array": "float4",
+                  "size": {
+                    "var": 11
+                  }
+                }
+              },
+              "index": {
+                "var": 61,
+                "type": "int"
+              },
+              "type": "float4"
+            },
+            "type": "void"
+          },
+          {
+            "return": {
+              "if": {
+                "call": {
+                  "var": 33,
+                  "type": "function"
+                },
+                "args": [
+                  {
+                    "var": 62,
+                    "type": "float2"
+                  },
+                  {
+                    "expr": {
+                      "var": 63,
+                      "type": "float4"
+                    },
+                    "swizzle": "xy",
+                    "type": "float2"
+                  },
+                  {
+                    "expr": {
+                      "var": 63,
+                      "type": "float4"
+                    },
+                    "swizzle": "zw",
+                    "type": "float2"
+                  }
+                ],
+                "type": "bool"
+              },
+              "then": {
+                "block": [
+                  {
+                    "decl": 64,
+                    "value": {
+                      "array": {
+                        "var": 19,
+                        "type": {
+                          "array": "float4",
+                          "size": {
+                            "var": 11
+                          }
+                        }
+                      },
+                      "index": {
+                        "var": 61,
+                        "type": "int"
+                      },
+                      "type": "float4"
+                    },
+                    "type": "void"
+                  },
+                  {
+                    "decl": 65,
+                    "value": {
+                      "call": {
+                        "global": "Clamp",
+                        "type": "function"
+                      },
+                      "args": [
+                        {
+                          "var": 62,
+                          "type": "float2"
+                        },
+                        {
+                          "expr": {
+                            "var": 64,
+                            "type": "float4"
+                          },
+                          "swizzle": "xy",
+                          "type": "float2"
+                        },
+                        {
+                          "expr": {
+                            "var": 64,
+                            "type": "float4"
+                          },
+                          "swizzle": "zw",
+                          "type": "float2"
+                        }
+                      ],
+                      "type": "float2"
+                    },
+                    "type": "void"
+                  },
+                  {
+                    "if": {
+                      "op": "OpEq",
+                      "left": {
+                        "var": 61,
+                        "type": "int"
+                      },
+                      "right": {
+                        "constant": 0,
+                        "type": "int"
+                      },
+                      "type": "bool"
+                    },
+                    "then": {
+                      "call": {
+                        "global": "Texture",
+                        "type": "function"
+                      },
+                      "args": [
+                        {
+                          "var": 7,
+                          "type": {
+                            "sampler": 1,
+                            "array": false
+                          }
+                        },
+                        {
+                          "var": 65,
+                          "type": "float2"
+                        }
+                      ],
+                      "type": "float4"
+                    },
+                    "else": {
+                      "call": {
+                        "global": "Texture",
+                        "type": "function"
+                      },
+                      "args": [
+                        {
+                          "var": 20,
+                          "type": {
+                            "sampler": 1,
+                            "array": false
+                          }
+                        },
+                        {
+                          "var": 65,
+                          "type": "float2"
+                        }
+                      ],
+                      "type": "float4"
+                    },
+                    "type": "float4"
+                  }
+                ],
+                "type": "float4"
+              },
+              "else": {
+                "block": [
+                  {
+                    "call": {
+                      "global": "Vec4",
+                      "type": "function"
+                    },
+                    "args": [
+                      {
+                        "constant": 0.0,
+                        "type": "float"
+                      }
+                    ],
+                    "type": "float4"
+                  }
+                ],
+                "type": "float4"
+              },
+              "type": "float4"
+            },
+            "type": "void"
+          }
+        ],
+        "type": "void"
+      }
+    },
+    {
+      "kind": "Helper",
+      "ref": 36,
+      "args": [
+        66,
+        67
+      ],
+      "ret": "float4",
+      "body": {
+        "block": [
+          {
+            "decl": 68,
+            "value": {
+              "call": {
+                "var": 35,
+                "type": "function"
+              },
+              "args": [
+                {
+                  "var": 66,
+                  "type": "int"
+                },
+                {
+                  "var": 67,
+                  "type": "float2"
+                }
+              ],
+              "type": "float4"
+            },
+            "type": "void"
+          },
+          {
+            "return": {
+              "var": 68,
+              "type": "float4"
+            },
+            "type": "void"
+          }
+        ],
+        "type": "void"
+      }
+    },
+    {
+      "kind": "Helper",
+      "ref": 37,
+      "args": [],
+      "ret": "float4",
+      "body": {
+        "block": [
+          {
+            "decl": 69,
+            "value": {
+              "call": {
+                "var": 36,
+                "type": "function"
+              },
+              "args": [
+                {
+                  "constant": 0,
+                  "type": "int"
+                },
+                {
+                  "var": 25,
+                  "type": "float2"
+                }
+              ],
+              "type": "float4"
+            },
+            "type": "void"
+          },
+          {
+            "if": {
+              "op": "OpEq",
+              "left": {
+                "var": 11,
+                "type": "int"
+              },
+              "right": {
+                "constant": 2,
+                "type": "int"
+              },
+              "type": "bool"
+            },
+            "then": {
+              "block": [
+                {
+                  "decl": 70,
+                  "value": {
+                    "call": {
+                      "var": 36,
+                      "type": "function"
+                    },
+                    "args": [
+                      {
+                        "constant": 1,
+                        "type": "int"
+                      },
+                      {
+                        "var": 26,
+                        "type": "float2"
+                      }
+                    ],
+                    "type": "float4"
+                  },
+                  "type": "void"
+                },
+                {
+                  "op": "OpAssign",
+                  "left": {
+                    "var": 69,
+                    "type": "float4"
+                  },
+                  "right": {
+                    "call": {
+                      "global": "Mix",
+                      "type": "function"
+                    },
+                    "args": [
+                      {
+                        "var": 69,
+                        "type": "float4"
+                      },
+                      {
+                        "var": 70,
+                        "type": "float4"
+                      },
+                      {
+                        "expr": {
+                          "var": 70,
+                          "type": "float4"
+                        },
+                        "swizzle": "w",
+                        "type": "float"
+                      }
+                    ],
+                    "type": "float4"
+                  },
+                  "type": "float4"
+                }
+              ],
+              "type": "void"
+            },
+            "else": null,
+            "type": "void"
+          },
+          {
+            "return": {
+              "var": 69,
+              "type": "float4"
+            },
+            "type": "void"
+          }
+        ],
+        "type": "void"
+      }
+    },
+    {
+      "kind": "Fragment",
+      "ref": 38,
+      "args": [],
+      "ret": "void",
+      "body": {
+        "block": [
+          {
+            "op": "AssignOp:OpMult",
+            "left": {
+              "var": 9,
+              "type": "float4"
+            },
+            "right": {
+              "call": {
+                "var": 37,
+                "type": "function"
+              },
+              "args": [],
+              "type": "float4"
+            },
+            "type": "float4"
+          }
+        ],
+        "type": "void"
+      }
+    }
+  ],
+  "binary_bytes": 2290
+}

@@ -1,0 +1,15 @@
+{
+  "target": "xtensa-esp32s3-none-elf",
+  "warnings_denied": true,
+  "sizes_bytes": {
+    "globals": 48,
+    "varyings": 72,
+    "borrowed_program": 56
+  },
+  "entry_frames_bytes": {
+    "vertex_wrapper": 160,
+    "shade_wrapper": 192
+  },
+  "assembly_sha256": "69c20d0ea2849d697cf9ff41062463a0571d60b11f68a25851981947b0744609",
+  "scope": "Function entry frames only; not whole-call-stack peaks, SDK link, physical pixel/FPS or installed renderer acceptance. Callback texture samples in the probe are controlled."
+}

@@ -1,0 +1,21 @@
+{
+  "host_tests": 611,
+  "host_executables": 101,
+  "failed": 0,
+  "new_tests": 5,
+  "shader_binary_bytes": 2290,
+  "original_variables": 70,
+  "original_functions": 12,
+  "original_parser_and_independent_decoder_agree": true,
+  "literal_glsl_matrix_emission": "p *= mat2(column0, column1)",
+  "ast_equation_cases": 1536,
+  "finite_tolerance": "2e-13*(1+abs(expected)); double equation comparison, not GPU precision identity",
+  "actual_animation_definitions_exercised": 22,
+  "controlled_animation_updates": 1408,
+  "controlled_texture_leaf": true,
+  "last_verified_installed_version": "0.2.14",
+  "new_sdk_build": false,
+  "flashed": false,
+  "published": false,
+  "live_device_checked": false
+}

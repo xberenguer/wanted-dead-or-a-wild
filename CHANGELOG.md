@@ -2,6 +2,8 @@
 
 ## v0.2.14 — installed original-symbol-asset development build
 
+- Further source work: decode the complete original 2,290-byte tile shader, independently verify its parser and GLSL matrix emission, and port the active vertex/fragment equations. Match 1,536 AST cases and connect 22 actual retained animations through scene/camera/UV into RGBA equations with controlled texture samples. All 611 host tests and no_std target compilation pass. Art sampling, raster/native Game integration and FPS remain unverified; no flash or push. [Evidence](docs/evidence/v0.2.14-tile-shader/README.md).
+
 - Further source work: resolve actual scene material slots through all 629 original atlas regions and nullable UV state into source shader uniforms. Match 1,013 original-code cases and all 22 retained tile-animation definitions through the scene/camera/UV bridge. All 606 host tests and no_std target compilation pass; compare-only replays now run in the CI workflow. Shader execution/raster/native Game integration remain open; no flash or push. [Evidence](docs/evidence/v0.2.14-symbol-uv/README.md).
 
 - Further source work: project actual retained pose and compact scene/material state through the original world/camera operations, visibility and alpha ordering. Match 320 transform/projection cases with bit-exact world matrices, 512 visibility cases and source quad/UV/rounding/sort checks. All 602 host tests pass. Raster/native Game wiring and device FPS remain open; no new flash. [Evidence](docs/evidence/v0.2.14-symbol-sampler/README.md).

@@ -1,0 +1,75 @@
+Helper getTileRotationMatrix() {
+  var mat = tileRotation;
+  return Mat2(mat.xy,mat.zw);
+}
+Helper rotateUV(uv,angle,preserve) {
+  var p = ((2.0 OpMult uv) OpSub 1.0);
+  (p AssignOp:OpMult getTileRotationMatrix());
+  (p AssignOp:OpMult (1.0 OpSub ((Abs(Sin((angle OpMult 2.0))) OpMult 0.5) OpMult preserve)));
+  return ((0.5 OpMult p) OpAdd 0.5);
+}
+Helper isRepeating(i) {
+  return (uvRepeatEnable[i] OpNotEq 0.0);
+}
+Helper calculateScaledDomainUV(i,uv,interval,offset) {
+  (uv AssignOp:OpMult interval);
+  if isRepeating(i) {
+    (uv AssignOp:OpMult uvRepeat[i]);
+    (uv AssignOp:OpAdd offset);
+  };
+  return uv;
+}
+Vertex vertex() {
+  (quadUV OpAssign uv);
+  var originalUV = quadUV;
+  if (uvRotation OpNotEq 0.0) {
+    (originalUV OpAssign rotateUV(originalUV,uvRotation,uvRotationFit));
+  };
+  var domainInterval = domainIntervals[0];
+  var domainOffset = domainOffsets[0];
+  (domainUV OpAssign calculateScaledDomainUV(0,originalUV,domainInterval,domainOffset));
+  (calculatedUV OpAssign ((originalUV OpMult domainInterval) OpAdd tilePositions[0]));
+  if (NbTiles OpEq 2) {
+    var domainInterval2 = domainIntervals[1];
+    var domainOffset2 = domainOffsets[1];
+    (domainUV2 OpAssign calculateScaledDomainUV(1,originalUV,domainInterval2,domainOffset2));
+  };
+}
+Helper isInRange(value,min,max) {
+  return ((value OpGte min) OpBoolAnd (value OpLte max));
+}
+Helper isInRange2D(uv,min,max) {
+  return (isInRange(uv.x,min.x,max.x) OpBoolAnd isInRange(uv.y,min.y,max.y));
+}
+Helper isInUnitBounds(uv) {
+  return isInRange2D(uv,Vec2(0.0),Vec2(1.0));
+}
+Helper sampleInBounds(i,uv) {
+  if isRepeating(i) {
+    (uv OpAssign Mod(uv,domainIntervals[i]));
+  };
+  (uv AssignOp:OpAdd tileOffsets[i]);
+  var bounds = tileBounds[i];
+  return if isInRange2D(uv,bounds.xy,bounds.zw) {
+  var clampBounds = tileClampBounds[i];
+  var clampedUV = Clamp(uv,clampBounds.xy,clampBounds.zw);
+  if (i OpEq 0) Texture(texture,clampedUV) else Texture(texture2,clampedUV);
+} else {
+  Vec4(0.0);
+};
+}
+Helper sampleTile(i,uv) {
+  var textureColor = sampleInBounds(i,uv);
+  return textureColor;
+}
+Helper getTileColor() {
+  var color = sampleTile(0,domainUV);
+  if (NbTiles OpEq 2) {
+    var color2 = sampleTile(1,domainUV2);
+    (color OpAssign Mix(color,color2,color2.w));
+  };
+  return color;
+}
+Fragment fragment() {
+  (pixelColor AssignOp:OpMult getTileColor());
+}

@@ -8,7 +8,7 @@ A Rust, offline, play-money recreation of **Wanted Dead or a Wild** for the **Wa
 
 The latest native performance experiment kept identical sticky-wild pixels but made its tested drawing path **15.55% slower**, so it was rejected and the exact normal v0.2.14 image was restored. [Measured comparison and fresh-boot verification](docs/evidence/v0.2.14-train-row-staging/README.md). This was an idle-panel CPU benchmark; it does not establish gameplay FPS.
 
-Further renderer source work now has a [concrete tile-scene owner](docs/SYMBOL_SCENE.md) checked against original constructors, child ordering and material changes. Its compact storage reduces target memory from 119,040 to 46,360 bytes; the [read-only world/camera sampler](docs/SYMBOL_SAMPLER.md) now passes 320 original transform cases, and [texture mapping](docs/SYMBOL_UV.md) covers all 629 original regions and 1,013 source cases. All 606 host tests pass. These components are not installed; complete lifetime/capacity, rendering/Game integration and live performance checks remain pending.
+Further renderer source work includes the [compact tile scene](docs/SYMBOL_SCENE.md), [original transforms/camera](docs/SYMBOL_SAMPLER.md), [629 atlas regions and material UV mapping](docs/SYMBOL_UV.md), and [decoded tile shader equations](docs/TILE_SHADER.md). The scene reduces target storage from 119,040 to 46,360 bytes. All 611 host tests pass, including 1,536 original shader-equation cases. These components are not installed; actual artwork/raster composition, complete scene/Game integration and live performance checks remain pending.
 
 Gameplay, controls, feature descriptions, recordings, device galleries and RTP results are collected below.
 

@@ -524,3 +524,5 @@ impl<const N: usize, const E: usize> ReadScene for Graph<N, E> {
 pub mod sampler;
 
 pub mod uv;
+
+pub mod shader;

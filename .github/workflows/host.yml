@@ -81,6 +81,13 @@ jobs:
           node tests/fixtures/symbol_sampler/probe.cjs
           node tests/fixtures/symbol_uv/probe.cjs
           python3 tools/generate_symbol_uv.py
+      - name: Compare original tile shader binary, parser, GLSL emission and equations
+        run: |
+          python3 tests/fixtures/tile_shader/decode.py
+          python3 tests/fixtures/tile_shader/pretty.py
+          node tests/fixtures/tile_shader/parser.cjs
+          node tests/fixtures/tile_shader/glsl.cjs
+          node tests/fixtures/tile_shader/cases.cjs
       - name: Compare original renderer admission and generated registrations
         run: |
           node tests/fixtures/renderer_admission/replay.cjs

@@ -1,0 +1,12 @@
+Extracted unchanged from all-targets.log; not a separate test invocation.
+     Running tests/tile_shader.rs (work/tile-shader/host-build/debug/deps/tile_shader-c92e6f76c9cf47d8)
+
+running 5 tests
+test boundaries_are_inclusive_before_half_texel_clamp_and_negative_repeats_use_floor ... ok
+test invalid_programs_mismatched_varyings_and_sampler_errors_do_not_fabricate_pixels ... ok
+test two_texture_rgba_mix_and_pixel_modulation_follow_original_shader_not_source_over ... ok
+test actual_retained_scene_camera_and_uv_states_feed_source_fragment_equations_without_mutation ... ok
+test all1536_original_ast_vertex_fragment_cases_match_actual_material_uniforms ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

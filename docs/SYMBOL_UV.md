@@ -33,7 +33,7 @@ entry frames are 656 bytes, not full call-stack peaks. The API adds no persisten
 scene arena; streamed scratch and actual complete material lifetimes still need
 native admission. [Target layout and logs](evidence/v0.2.14-symbol-uv/README.md).
 
-Shader execution/filtering/UV rotation-fit sampling, RGB565 packed-canvas
+[The decoded tile shader equations](TILE_SHADER.md) now pass a separate original-code oracle. Actual GPU execution/filtering/precision, RGB565 packed-canvas
 projection, raster alpha/depth/culling/stencil, full scene composition and Game
 completion gates remain open. These are uniform/state comparisons, not original
 GPU pixels, physical-device results or 30 FPS acceptance. No new SDK build or
