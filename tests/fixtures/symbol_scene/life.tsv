@@ -1,0 +1,7 @@
+attach_live	32802	32802	557091	32803	base,extra	base	a
+move_to_first	32802	32802	557091	32803	extra,base	base	a
+reparent_live	32802	32802	557091	32803	base	base,extra	b
+detach	32802	32802	557059	32771	base	base	-
+parent_remove	32770	32802	557059	32771	base,extra	base	a
+reparent_tracked	32770	32802	950307	163875	base	base,extra	b
+preserve_child_flags	32802	32802	950307	163843	base,extra	base	a

@@ -1,0 +1,25 @@
+{
+  "host_tests": 578,
+  "test_executables": 96,
+  "new_scene_tests": 6,
+  "failed": 0,
+  "source_oracle": {
+    "literal_functions": 34,
+    "static_symbols": 21,
+    "child_lifecycle_snapshots": 7,
+    "material_mutations": 259,
+    "controlled_dimensions": [
+      193.5,
+      517.25
+    ],
+    "goldens_sha256": "4c77f5c1207128580b3a55db09ff0343c238efd9adfb65ffbab05468486ea63a",
+    "atlas_loader_evaluated": true,
+    "rust_consumed_fixtures_unchanged_after_loader_capture": true
+  },
+  "native_installed_version": "0.2.14",
+  "new_scene_installed": false,
+  "new_sdk_build": false,
+  "github_pushed": false,
+  "math_changed": false,
+  "scope": "Concrete tile-state ownership and constructor/lifecycle/material behavior; source-only integration, not full world transforms/rendering/presentation Game gate or original server math"
+}

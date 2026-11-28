@@ -1,0 +1,33 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-scene-reference",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 5857280000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-scene-reference/xtensa-build",
+      "logical_bytes": 111178554,
+      "last_modified": 1795883497.0250297
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-scene-reference/host-build",
+      "logical_bytes": 3706706706,
+      "last_modified": 1795883103.248286
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-scene-reference/xtensa-build",
+      "logical_bytes": 111178554,
+      "last_modified": 1795883497.0250297
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-scene-reference/host-build",
+      "logical_bytes": 3706706706,
+      "last_modified": 1795883103.248286
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9256960000,
+  "reclaimed_bytes": 3399680000
+}

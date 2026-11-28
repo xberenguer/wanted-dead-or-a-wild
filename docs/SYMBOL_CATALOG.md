@@ -49,3 +49,5 @@ the extra sequences. Regeneration needs Pillow; the checked run used 13.0.0.
 [Original constructor fixture](../tests/fixtures/symbol_catalog/README.md) and
 [v0.2.14 evidence](evidence/v0.2.14-symbol-assets/README.md) distinguish source
 capture, pixel checks, host asset inspection, compiled firmware and device checks.
+
+The new [tile-scene owner](SYMBOL_SCENE.md) supplies concrete local node/material and child-order storage for this catalog. It is source-only; combined native memory, world rendering and full Game integration remain pending.

@@ -1,0 +1,17 @@
+{
+  "scope": "Source-only tile-state owner. Not flashed or a gameplay/FPS release.",
+  "changed_files": {
+    "src/lib.rs": "927ddab3adda2039f475cfc78f459af929b57a4f8e15a8bf553d47519d653c7c",
+    "src/symbol_scene.rs": "205308a6fbbbddf0af1e45c8d883b3759329d7863e6f80c7aa9b56e85b4d7f95",
+    "tests/symbol_scene.rs": "a49ea2e82be13f37dfbf1a772583ac5ad7613352b8b0c5b6dc9a6f202d52c5e6",
+    "tools/capture_symbol_scene.py": "005c07dd002fe5163f52d0fc0fa605d4a8bec372130dcb0a201ab26c296dafdd",
+    "tests/fixtures/symbol_scene/README.md": "66f08e5ab74662a65d9a3c2be76309f5978b1442e6807dc38b696a35f247ae76",
+    "tests/fixtures/symbol_scene/fields.tsv": "b25ef9eb52a497d12832613e7588d626a4f97bd5c5578c7b2661014636a16edc",
+    "tests/fixtures/symbol_scene/goldens.json": "4c77f5c1207128580b3a55db09ff0343c238efd9adfb65ffbab05468486ea63a",
+    "tests/fixtures/symbol_scene/life.tsv": "a5b1cf8ac05ac7ce716017447d6a59436225dfe548cfd160a2ba45bbc729c61d",
+    "tests/fixtures/symbol_scene/pass.tsv": "d5177c871fa7f08e1c3e6ea652abf38ab128bb2b0fa0667e236440694c5a4f31",
+    "tests/fixtures/symbol_scene/probe.cjs": "67444a665a3374aa78e566f2c64a683365c7f671891b7582d4d626a5db23aaef",
+    "tests/fixtures/symbol_scene/source.json": "76f2ee7be5cac2419192889204c32e6b9d4b22f0fd2b06c63b5003d3175ef20f",
+    "tests/fixtures/symbol_scene/surface.tsv": "109e78ca4939882194aba3a5be2aacbb311bd5071270f7d9f63b0836819ab602"
+  }
+}

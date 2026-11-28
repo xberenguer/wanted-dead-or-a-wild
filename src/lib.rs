@@ -66,3 +66,5 @@ pub mod presentation_marks;
 pub mod animation_starts;
 
 pub mod symbol_catalog;
+
+pub mod symbol_scene;

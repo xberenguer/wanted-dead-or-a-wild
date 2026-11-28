@@ -1,0 +1,20 @@
+{
+  "target": "xtensa-esp32s3-none-elf",
+  "warnings_denied": true,
+  "scope": "Actual no_std target layout and monomorphized retained-SymbolAnimator/Scene glue; no SDK link, frame rendering, peak memory or FPS acceptance",
+  "sizes_bytes": {
+    "wanted_scene_bytes": 119040,
+    "wanted_scene_surface_bytes": 64,
+    "wanted_scene_construction_bytes": 112,
+    "wanted_scene_catalog_bytes": 1584
+  },
+  "assembly_sha256": "2acbf2d8f67d3c592486efdde6585153dde399144fc9810813f557db0cbc8d6c",
+  "planning": {
+    "previous_other_pending_arenas_bytes": 831296,
+    "historical_native_psram_free_bytes": 891728,
+    "plus_scene_and_catalog_bytes": 951920,
+    "exceeds_historical_free_by_bytes": 60192,
+    "status": "Not admitted to native allocation; reduce duplication/validate combined lifetimes and peaks before installation"
+  },
+  "adopted_probe_reproduced": true
+}

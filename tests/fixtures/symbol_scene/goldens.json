@@ -1,0 +1,2210 @@
+{
+  "initial": [
+    {
+      "id": 0,
+      "name": "WILD",
+      "is_wild": true,
+      "is_scatter": false,
+      "z": 0,
+      "size": [
+        1,
+        1
+      ],
+      "init_state": "None",
+      "payouts": null,
+      "holder": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "element": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "material": {
+        "tile": "WILD",
+        "width": 350,
+        "height": 350,
+        "depth": "Always",
+        "blend": "Alpha",
+        "cast": false,
+        "receive": false
+      },
+      "symbol": {
+        "flags": 0,
+        "velocity": 0,
+        "resting_z": 0,
+        "tile2": null,
+        "max_blur_speed": 0.3,
+        "blur_tiles": 0
+      },
+      "children": [
+        true,
+        true
+      ],
+      "animations_shared": true
+    },
+    {
+      "id": 1,
+      "name": "LOW_1",
+      "is_wild": false,
+      "is_scatter": true,
+      "z": 0,
+      "size": [
+        1,
+        1
+      ],
+      "init_state": "None",
+      "payouts": [
+        1,
+        2
+      ],
+      "holder": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "element": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "material": {
+        "tile": "LOW_1",
+        "width": 350,
+        "height": 350,
+        "depth": "Always",
+        "blend": "Alpha",
+        "cast": false,
+        "receive": false
+      },
+      "symbol": {
+        "flags": 0,
+        "velocity": 0,
+        "resting_z": 0,
+        "tile2": null,
+        "max_blur_speed": 0.3,
+        "blur_tiles": 0
+      },
+      "children": [
+        true,
+        true
+      ],
+      "animations_shared": true
+    },
+    {
+      "id": 2,
+      "name": "LOW_2",
+      "is_wild": false,
+      "is_scatter": false,
+      "z": 0,
+      "size": [
+        1,
+        1
+      ],
+      "init_state": "None",
+      "payouts": [
+        2,
+        4
+      ],
+      "holder": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "element": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "material": {
+        "tile": "LOW_2",
+        "width": 350,
+        "height": 350,
+        "depth": "Always",
+        "blend": "Alpha",
+        "cast": false,
+        "receive": false
+      },
+      "symbol": {
+        "flags": 0,
+        "velocity": 0,
+        "resting_z": 0,
+        "tile2": null,
+        "max_blur_speed": 0.3,
+        "blur_tiles": 0
+      },
+      "children": [
+        true,
+        true
+      ],
+      "animations_shared": true
+    },
+    {
+      "id": 3,
+      "name": "LOW_3",
+      "is_wild": false,
+      "is_scatter": false,
+      "z": 0,
+      "size": [
+        1,
+        1
+      ],
+      "init_state": "None",
+      "payouts": null,
+      "holder": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "element": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "material": {
+        "tile": "LOW_3",
+        "width": 350,
+        "height": 350,
+        "depth": "Always",
+        "blend": "Alpha",
+        "cast": false,
+        "receive": false
+      },
+      "symbol": {
+        "flags": 0,
+        "velocity": 0,
+        "resting_z": 0,
+        "tile2": null,
+        "max_blur_speed": 0.3,
+        "blur_tiles": 0
+      },
+      "children": [
+        true,
+        true
+      ],
+      "animations_shared": true
+    },
+    {
+      "id": 4,
+      "name": "LOW_4",
+      "is_wild": true,
+      "is_scatter": false,
+      "z": 0,
+      "size": [
+        1,
+        1
+      ],
+      "init_state": "None",
+      "payouts": [
+        4,
+        8
+      ],
+      "holder": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "element": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "material": {
+        "tile": "LOW_4",
+        "width": 350,
+        "height": 350,
+        "depth": "Always",
+        "blend": "Alpha",
+        "cast": false,
+        "receive": false
+      },
+      "symbol": {
+        "flags": 0,
+        "velocity": 0,
+        "resting_z": 0,
+        "tile2": null,
+        "max_blur_speed": 0.3,
+        "blur_tiles": 0
+      },
+      "children": [
+        true,
+        true
+      ],
+      "animations_shared": true
+    },
+    {
+      "id": 5,
+      "name": "LOW_5",
+      "is_wild": false,
+      "is_scatter": true,
+      "z": 0,
+      "size": [
+        1,
+        1
+      ],
+      "init_state": "None",
+      "payouts": [
+        5,
+        10
+      ],
+      "holder": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "element": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "material": {
+        "tile": "LOW_5",
+        "width": 350,
+        "height": 350,
+        "depth": "Always",
+        "blend": "Alpha",
+        "cast": false,
+        "receive": false
+      },
+      "symbol": {
+        "flags": 0,
+        "velocity": 0,
+        "resting_z": 0,
+        "tile2": null,
+        "max_blur_speed": 0.3,
+        "blur_tiles": 0
+      },
+      "children": [
+        true,
+        true
+      ],
+      "animations_shared": true
+    },
+    {
+      "id": 6,
+      "name": "HIGH_1",
+      "is_wild": false,
+      "is_scatter": false,
+      "z": 0,
+      "size": [
+        1,
+        1
+      ],
+      "init_state": "None",
+      "payouts": null,
+      "holder": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "element": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "material": {
+        "tile": "HIGH_1",
+        "width": 350,
+        "height": 350,
+        "depth": "Always",
+        "blend": "Alpha",
+        "cast": false,
+        "receive": false
+      },
+      "symbol": {
+        "flags": 0,
+        "velocity": 0,
+        "resting_z": 0,
+        "tile2": null,
+        "max_blur_speed": 0.3,
+        "blur_tiles": 0
+      },
+      "children": [
+        true,
+        true
+      ],
+      "animations_shared": true
+    },
+    {
+      "id": 7,
+      "name": "HIGH_2",
+      "is_wild": false,
+      "is_scatter": false,
+      "z": 0,
+      "size": [
+        1,
+        1
+      ],
+      "init_state": "None",
+      "payouts": [
+        7,
+        14
+      ],
+      "holder": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "element": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "material": {
+        "tile": "HIGH_2",
+        "width": 350,
+        "height": 350,
+        "depth": "Always",
+        "blend": "Alpha",
+        "cast": false,
+        "receive": false
+      },
+      "symbol": {
+        "flags": 0,
+        "velocity": 0,
+        "resting_z": 0,
+        "tile2": null,
+        "max_blur_speed": 0.3,
+        "blur_tiles": 0
+      },
+      "children": [
+        true,
+        true
+      ],
+      "animations_shared": true
+    },
+    {
+      "id": 8,
+      "name": "HIGH_3",
+      "is_wild": true,
+      "is_scatter": false,
+      "z": 0,
+      "size": [
+        1,
+        1
+      ],
+      "init_state": "None",
+      "payouts": [
+        8,
+        16
+      ],
+      "holder": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "element": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "material": {
+        "tile": "HIGH_3",
+        "width": 350,
+        "height": 350,
+        "depth": "Always",
+        "blend": "Alpha",
+        "cast": false,
+        "receive": false
+      },
+      "symbol": {
+        "flags": 0,
+        "velocity": 0,
+        "resting_z": 0,
+        "tile2": null,
+        "max_blur_speed": 0.3,
+        "blur_tiles": 0
+      },
+      "children": [
+        true,
+        true
+      ],
+      "animations_shared": true
+    },
+    {
+      "id": 9,
+      "name": "HIGH_4",
+      "is_wild": false,
+      "is_scatter": true,
+      "z": 0,
+      "size": [
+        1,
+        1
+      ],
+      "init_state": "None",
+      "payouts": null,
+      "holder": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "element": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "material": {
+        "tile": "HIGH_4",
+        "width": 350,
+        "height": 350,
+        "depth": "Always",
+        "blend": "Alpha",
+        "cast": false,
+        "receive": false
+      },
+      "symbol": {
+        "flags": 0,
+        "velocity": 0,
+        "resting_z": 0,
+        "tile2": null,
+        "max_blur_speed": 0.3,
+        "blur_tiles": 0
+      },
+      "children": [
+        true,
+        true
+      ],
+      "animations_shared": true
+    },
+    {
+      "id": 10,
+      "name": "HIGH_5",
+      "is_wild": false,
+      "is_scatter": false,
+      "z": 0,
+      "size": [
+        1,
+        1
+      ],
+      "init_state": "None",
+      "payouts": [
+        10,
+        20
+      ],
+      "holder": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "element": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "material": {
+        "tile": "HIGH_5",
+        "width": 350,
+        "height": 350,
+        "depth": "Always",
+        "blend": "Alpha",
+        "cast": false,
+        "receive": false
+      },
+      "symbol": {
+        "flags": 0,
+        "velocity": 0,
+        "resting_z": 0,
+        "tile2": null,
+        "max_blur_speed": 0.3,
+        "blur_tiles": 0
+      },
+      "children": [
+        true,
+        true
+      ],
+      "animations_shared": true
+    },
+    {
+      "id": 11,
+      "name": "DUEL",
+      "is_wild": false,
+      "is_scatter": false,
+      "z": 0,
+      "size": [
+        1,
+        1
+      ],
+      "init_state": "None",
+      "payouts": [
+        11,
+        22
+      ],
+      "holder": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "element": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "material": {
+        "tile": "DUEL",
+        "width": 350,
+        "height": 350,
+        "depth": "Always",
+        "blend": "Alpha",
+        "cast": false,
+        "receive": false
+      },
+      "symbol": {
+        "flags": 0,
+        "velocity": 0,
+        "resting_z": 0,
+        "tile2": null,
+        "max_blur_speed": 0.3,
+        "blur_tiles": 0
+      },
+      "children": [
+        true,
+        true
+      ],
+      "animations_shared": true
+    },
+    {
+      "id": 12,
+      "name": "FS_TRAIN",
+      "is_wild": true,
+      "is_scatter": false,
+      "z": 0,
+      "size": [
+        1,
+        1
+      ],
+      "init_state": "None",
+      "payouts": null,
+      "holder": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "element": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "material": {
+        "tile": "FS_TRAIN",
+        "width": 350,
+        "height": 350,
+        "depth": "Always",
+        "blend": "Alpha",
+        "cast": false,
+        "receive": false
+      },
+      "symbol": {
+        "flags": 0,
+        "velocity": 0,
+        "resting_z": 0,
+        "tile2": null,
+        "max_blur_speed": 0.3,
+        "blur_tiles": 0
+      },
+      "children": [
+        true,
+        true
+      ],
+      "animations_shared": true
+    },
+    {
+      "id": 13,
+      "name": "FS_DUEL",
+      "is_wild": false,
+      "is_scatter": true,
+      "z": 0,
+      "size": [
+        1,
+        1
+      ],
+      "init_state": "None",
+      "payouts": [
+        13,
+        26
+      ],
+      "holder": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "element": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "material": {
+        "tile": "FS_DUEL",
+        "width": 350,
+        "height": 350,
+        "depth": "Always",
+        "blend": "Alpha",
+        "cast": false,
+        "receive": false
+      },
+      "symbol": {
+        "flags": 0,
+        "velocity": 0,
+        "resting_z": 0,
+        "tile2": null,
+        "max_blur_speed": 0.3,
+        "blur_tiles": 0
+      },
+      "children": [
+        true,
+        true
+      ],
+      "animations_shared": true
+    },
+    {
+      "id": 14,
+      "name": "FS_DEAD",
+      "is_wild": false,
+      "is_scatter": false,
+      "z": 0,
+      "size": [
+        1,
+        1
+      ],
+      "init_state": "None",
+      "payouts": [
+        14,
+        28
+      ],
+      "holder": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "element": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "material": {
+        "tile": "FS_DEAD",
+        "width": 350,
+        "height": 350,
+        "depth": "Always",
+        "blend": "Alpha",
+        "cast": false,
+        "receive": false
+      },
+      "symbol": {
+        "flags": 0,
+        "velocity": 0,
+        "resting_z": 0,
+        "tile2": null,
+        "max_blur_speed": 0.3,
+        "blur_tiles": 0
+      },
+      "children": [
+        true,
+        true
+      ],
+      "animations_shared": true
+    },
+    {
+      "id": 15,
+      "name": "MULTIPLIER",
+      "is_wild": false,
+      "is_scatter": false,
+      "z": 0,
+      "size": [
+        1,
+        1
+      ],
+      "init_state": "None",
+      "payouts": null,
+      "holder": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "element": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "material": {
+        "tile": "MULTIPLIER",
+        "width": 350,
+        "height": 350,
+        "depth": "Always",
+        "blend": "Alpha",
+        "cast": false,
+        "receive": false
+      },
+      "symbol": {
+        "flags": 0,
+        "velocity": 0,
+        "resting_z": 0,
+        "tile2": null,
+        "max_blur_speed": 0.3,
+        "blur_tiles": 0
+      },
+      "children": [
+        true,
+        true
+      ],
+      "animations_shared": true
+    },
+    {
+      "id": 16,
+      "name": "DEAD_1",
+      "is_wild": true,
+      "is_scatter": false,
+      "z": 0,
+      "size": [
+        1,
+        1
+      ],
+      "init_state": "None",
+      "payouts": [
+        16,
+        32
+      ],
+      "holder": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "element": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "material": {
+        "tile": "DEAD_1",
+        "width": 350,
+        "height": 350,
+        "depth": "Always",
+        "blend": "Alpha",
+        "cast": false,
+        "receive": false
+      },
+      "symbol": {
+        "flags": 0,
+        "velocity": 0,
+        "resting_z": 0,
+        "tile2": null,
+        "max_blur_speed": 0.3,
+        "blur_tiles": 0
+      },
+      "children": [
+        true,
+        true
+      ],
+      "animations_shared": true
+    },
+    {
+      "id": 17,
+      "name": "DEAD_2",
+      "is_wild": false,
+      "is_scatter": true,
+      "z": 0,
+      "size": [
+        1,
+        1
+      ],
+      "init_state": "None",
+      "payouts": [
+        17,
+        34
+      ],
+      "holder": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "element": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "material": {
+        "tile": "DEAD_2",
+        "width": 350,
+        "height": 350,
+        "depth": "Always",
+        "blend": "Alpha",
+        "cast": false,
+        "receive": false
+      },
+      "symbol": {
+        "flags": 0,
+        "velocity": 0,
+        "resting_z": 0,
+        "tile2": null,
+        "max_blur_speed": 0.3,
+        "blur_tiles": 0
+      },
+      "children": [
+        true,
+        true
+      ],
+      "animations_shared": true
+    },
+    {
+      "id": 18,
+      "name": "DEAD_3",
+      "is_wild": false,
+      "is_scatter": false,
+      "z": 0,
+      "size": [
+        1,
+        1
+      ],
+      "init_state": "None",
+      "payouts": null,
+      "holder": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "element": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "material": {
+        "tile": "DEAD_3",
+        "width": 350,
+        "height": 350,
+        "depth": "Always",
+        "blend": "Alpha",
+        "cast": false,
+        "receive": false
+      },
+      "symbol": {
+        "flags": 0,
+        "velocity": 0,
+        "resting_z": 0,
+        "tile2": null,
+        "max_blur_speed": 0.3,
+        "blur_tiles": 0
+      },
+      "children": [
+        true,
+        true
+      ],
+      "animations_shared": true
+    },
+    {
+      "id": 19,
+      "name": "DEAD_4",
+      "is_wild": false,
+      "is_scatter": false,
+      "z": 0,
+      "size": [
+        1,
+        1
+      ],
+      "init_state": "None",
+      "payouts": [
+        19,
+        38
+      ],
+      "holder": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "element": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "material": {
+        "tile": "DEAD_4",
+        "width": 350,
+        "height": 350,
+        "depth": "Always",
+        "blend": "Alpha",
+        "cast": false,
+        "receive": false
+      },
+      "symbol": {
+        "flags": 0,
+        "velocity": 0,
+        "resting_z": 0,
+        "tile2": null,
+        "max_blur_speed": 0.3,
+        "blur_tiles": 0
+      },
+      "children": [
+        true,
+        true
+      ],
+      "animations_shared": true
+    },
+    {
+      "id": 20,
+      "name": "DEAD_5",
+      "is_wild": true,
+      "is_scatter": false,
+      "z": 0,
+      "size": [
+        1,
+        1
+      ],
+      "init_state": "None",
+      "payouts": [
+        20,
+        40
+      ],
+      "holder": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "element": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "material": {
+        "tile": "DEAD_5",
+        "width": 350,
+        "height": 350,
+        "depth": "Always",
+        "blend": "Alpha",
+        "cast": false,
+        "receive": false
+      },
+      "symbol": {
+        "flags": 0,
+        "velocity": 0,
+        "resting_z": 0,
+        "tile2": null,
+        "max_blur_speed": 0.3,
+        "blur_tiles": 0
+      },
+      "children": [
+        true,
+        true
+      ],
+      "animations_shared": true
+    }
+  ],
+  "life": [
+    {
+      "tag": "attach_live",
+      "a": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32802,
+        "children": 2
+      },
+      "b": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32802,
+        "children": 1
+      },
+      "extra": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557091,
+        "children": 1
+      },
+      "extra_mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32803,
+        "children": 0
+      },
+      "a_order": [
+        "base",
+        "extra"
+      ],
+      "b_order": [
+        "base"
+      ],
+      "parent": "a"
+    },
+    {
+      "tag": "move_to_first",
+      "a": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32802,
+        "children": 2
+      },
+      "b": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32802,
+        "children": 1
+      },
+      "extra": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557091,
+        "children": 1
+      },
+      "extra_mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32803,
+        "children": 0
+      },
+      "a_order": [
+        "extra",
+        "base"
+      ],
+      "b_order": [
+        "base"
+      ],
+      "parent": "a"
+    },
+    {
+      "tag": "reparent_live",
+      "a": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32802,
+        "children": 1
+      },
+      "b": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32802,
+        "children": 2
+      },
+      "extra": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557091,
+        "children": 1
+      },
+      "extra_mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32803,
+        "children": 0
+      },
+      "a_order": [
+        "base"
+      ],
+      "b_order": [
+        "base",
+        "extra"
+      ],
+      "parent": "b"
+    },
+    {
+      "tag": "detach",
+      "a": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32802,
+        "children": 1
+      },
+      "b": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32802,
+        "children": 1
+      },
+      "extra": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "extra_mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "a_order": [
+        "base"
+      ],
+      "b_order": [
+        "base"
+      ],
+      "parent": null
+    },
+    {
+      "tag": "parent_remove",
+      "a": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 2
+      },
+      "b": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32802,
+        "children": 1
+      },
+      "extra": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 557059,
+        "children": 1
+      },
+      "extra_mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 32771,
+        "children": 0
+      },
+      "a_order": [
+        "base",
+        "extra"
+      ],
+      "b_order": [
+        "base"
+      ],
+      "parent": "a"
+    },
+    {
+      "tag": "reparent_tracked",
+      "a": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32770,
+        "children": 1
+      },
+      "b": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32802,
+        "children": 2
+      },
+      "extra": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 950307,
+        "children": 1
+      },
+      "extra_mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 163875,
+        "children": 0
+      },
+      "a_order": [
+        "base"
+      ],
+      "b_order": [
+        "base",
+        "extra"
+      ],
+      "parent": "b"
+    },
+    {
+      "tag": "preserve_child_flags",
+      "a": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32802,
+        "children": 2
+      },
+      "b": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 32802,
+        "children": 1
+      },
+      "extra": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "flags": 950307,
+        "children": 1
+      },
+      "extra_mesh": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.68359375,
+          0.68359375,
+          1
+        ],
+        "flags": 163843,
+        "children": 0
+      },
+      "a_order": [
+        "base",
+        "extra"
+      ],
+      "b_order": [
+        "base"
+      ],
+      "parent": "a"
+    }
+  ],
+  "dimensions": {
+    "id": -7,
+    "name": "CONTROLLED_SIZE",
+    "is_wild": false,
+    "is_scatter": false,
+    "z": 0,
+    "size": [
+      1,
+      1
+    ],
+    "init_state": "None",
+    "payouts": null,
+    "holder": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "flags": 32770,
+      "children": 1
+    },
+    "element": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "flags": 557059,
+      "children": 1
+    },
+    "mesh": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.3779296875,
+        1.01025390625,
+        1
+      ],
+      "flags": 32771,
+      "children": 0
+    },
+    "material": {
+      "tile": "CONTROLLED_SIZE",
+      "width": 193.5,
+      "height": 517.25,
+      "depth": "Always",
+      "blend": "Alpha",
+      "cast": false,
+      "receive": false
+    },
+    "symbol": {
+      "flags": 0,
+      "velocity": 0,
+      "resting_z": 0,
+      "tile2": null,
+      "max_blur_speed": 0.3,
+      "blur_tiles": 0
+    },
+    "children": [
+      true,
+      true
+    ],
+    "animations_shared": true
+  }
+}
