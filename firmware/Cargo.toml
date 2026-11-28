@@ -1,6 +1,6 @@
 [package]
 name="wanted-waveshare"
-version="0.2.10-qa.2"
+version="0.2.10"
 edition="2024"
 [dependencies]
 wanted-round={path="..",features=["crypto-outcomes"]}
@@ -10,6 +10,7 @@ esp-println={version="=0.17.0",default-features=false,features=["esp32s3","jtag-
 esp-storage={version="=0.10.0",features=["esp32s3"]}
 sha2={version="=0.11.1",default-features=false}
 [features]
+default=["rng-self-test"]
 diagnostics=[]
 rng-self-test=["wanted-round/rng-self-test"]
 [patch.crates-io]

@@ -16,12 +16,12 @@ RGB565 frames are expanded by exact bit replication and piped as RGB24 straight 
 
 ## Input and clock contract
 
-All examples use the documented deterministic seed `0x20261127`. The current provisional simulator RNG generates every symbol, win and multiplier; selecting this seed does not establish the original game's odds.
+All examples use the documented deterministic replay seed `0x20261127`. The replay generates every symbol, win and multiplier. It is separate from the native cryptographic outcome service and does not establish the original game's odds. Historical GIFs keep their original source commit and input trace; the actions below describe the current recorder.
 
 | Frame | Source time | Actual action |
 |---|---:|---|
-|0|0ms|Startup left Select opens Credits.|
-|5,10,15,20,25|166–833ms|Five left taps increment the initially focused thousands digit to$5,000.|
+|0|0ms|Startup left Select opens Credits and immediately increments the thousands digit to$1,000, without funding.|
+|5,10,15,20|166–666ms|Four more left taps bring the draft to$5,000.|
 |30,35,40,45,50,55|1,000–1,833ms|Six right taps move focus to INSERT.|
 |60|2,000ms|Left Select inserts$5,000; asserts zero wagers have occurred.|
 |75|2,500ms|Normal: physical hold starts infinite autoplay. Features: public `Game.buy` charges80×/200× at the real$2stake.|

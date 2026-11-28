@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "standalone_tests": 40,
+  "modules": [
+    {
+      "module": "round_panel_layout",
+      "result": "running 7 tests\n.......\ntest result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s"
+    },
+    {
+      "module": "panel_worker_host",
+      "result": "running 14 tests\n..............\ntest result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.20s"
+    },
+    {
+      "module": "buttons",
+      "result": "running 12 tests\n............\ntest result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    },
+    {
+      "module": "te_probe",
+      "result": "running 5 tests\n.....\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    },
+    {
+      "module": "frame_dump",
+      "result": "running 2 tests\n..\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    }
+  ],
+  "builder_tests": 14,
+  "cleanup_tests": 5,
+  "release_verifier_tests": 14,
+  "updater_guard_tests": 7,
+  "source_replays": [
+    "scene order/Train lifecycle",
+    "native backing/sticky order",
+    "250 win-grouping cases"
+  ],
+  "crypto_primitive_and_bridge_sanitizers": "passed; 23 local hashes, target entropy not tested by this check"
+}

@@ -181,6 +181,7 @@ def build(root=ROOT, slot='ota1', replace=False, features=()):
                   'filename': destination.name, 'app_slot': slot, 'app_offset': hex(offset),
                   'maximum_app_bytes': limit, 'bytes': temporary.stat().st_size,
                   'requested_features': features,
+                  'declared_default_features': declared_features.get('default', []),
                   'app_sha256': sha(temporary), 'elf_sha256': elf_hash, 'source_files': before,
                   'build_command': compile_command, 'image_command': image_command,
                   'rustc': subprocess.check_output(['rustc', '-Vv'], cwd=root / 'firmware', env=env, text=True)}

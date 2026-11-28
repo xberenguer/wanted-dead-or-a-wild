@@ -37,13 +37,16 @@
     "native_evidence": "docs/evidence/v0.2.10-credit-direct/native-checks.json",
     "full_suite_pending": false,
     "full_host_tests": 477,
-    "full_host_executables": 70
+    "full_host_executables": 70,
+    "native_bonus_continuation_evidence": "docs/evidence/v0.2.10-bonus-continuation/native-checks.json",
+    "native_bonus_cases": 3
   },
   "limits": [
     "QA-only forced-outcome/simulated-failure controls are enabled; the final normal release will disable diagnostics",
     "Native credit frames match host renderer, not an original casino cashier form",
     "No new full gameplay FPS, optical/audio acceptance or independent physical min-entropy/certification claim",
-    "Original proprietary outcome weights and remaining cinematic/win presentation are unfinished"
+    "Original proprietary outcome weights and remaining cinematic/win presentation are unfinished",
+    "QA2 three-bonus continuation passes, but Duel VS averages27.86FPS and Duel/Dead invalidate source-backed reel ownership with Unsupported; legacy fallback remains active"
   ],
   "evidence_sha256": {
     "docs/evidence/v0.2.10-credit-direct/native-checks.json": "b17d615bc7281c6aa651eea2538a62149b085e117af49f785b625f0f99462732",
@@ -58,6 +61,7 @@
     "docs/evidence/v0.2.10-credit-direct/native-boot-zero.png": "7526b955165f6df6d2807e8af8be69c552f2a2258d0f8e0b9a25e8fcb4fbf0a2",
     "docs/evidence/v0.2.10-credit-direct/install.json": "b9e2193901d5b668c1adbfee92088c97fa88fad9803486b1a168f3da9366b7e4",
     "docs/evidence/v0.2.10-credit-direct/native-first-press.png": "e47b1dc130db41b7f63328058aa24be7943dc3e0fda05c23cbdd707c696b1e06",
-    "docs/evidence/v0.2.10-credit-direct/host-startup-funded.png": "c7db4a7bfdb77bf4c027f14535e0bb8e9f5d02d123ba0e277f7b3f926e6bfad8"
+    "docs/evidence/v0.2.10-credit-direct/host-startup-funded.png": "c7db4a7bfdb77bf4c027f14535e0bb8e9f5d02d123ba0e277f7b3f926e6bfad8",
+    "docs/evidence/v0.2.10-bonus-continuation/native-checks.json": "7b91adf1e5eac8925228e93b0ef690de126df71f577d0e28412d79918f09e491"
   }
 }

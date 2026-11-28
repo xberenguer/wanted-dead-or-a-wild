@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "tests": 477,
+  "failed": 0,
+  "ignored": 0,
+  "test_executables": 70,
+  "command": "cargo +stable test --locked --all-targets --features rng-self-test",
+  "environment": {
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0"
+  },
+  "raw_log_sha256": "b7a269c1ec138bd7dde14a2c235a0362a18cccfd3f44dc98566c0e7d06a44fdf",
+  "scope": "Normal v0.2.10 production source; host tests, not native or original-game parity"
+}

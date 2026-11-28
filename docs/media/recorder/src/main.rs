@@ -22,8 +22,8 @@ fn main(){
  writeln!(trace,"{{\"type\":\"header\",\"scenario\":\"{}\",\"seed\":{},\"fps\":30,\"capture_start_frame\":{},\"input_frames\":{},\"simulate_frames\":{},\"boot\":\"App::fresh_boot(seed,None)\",\"native_build_sha256\":\"{}\",\"audio\":\"silent output; Game cues drained and logged, no audio mixer\"}}",scenario,seed,start,frames,simulate_frames,native_reference).unwrap();
  for i in 0..simulate_frames{
   let now=(i*1000/FPS)as u32;let mut action=None;let before=app.game.credits;
-  if i==0{app.large_button(false,now);action=Some("StartupSelect");}
-  if [5,10,15,20,25].contains(&i){app.large_button(false,now);action=Some("CreditDigitPlusOne");}
+  if i==0{app.large_button(false,now);assert_eq!(app.credit_editor.amount_minor(),100000);assert_eq!(app.game.credits,0);action=Some("StartupSelectAndCreditDigitPlusOne");}
+  if [5,10,15,20].contains(&i){app.large_button(false,now);action=Some("CreditDigitPlusOne");}
   if [30,35,40,45,50,55].contains(&i){app.small_button(false,now);action=Some("CreditFocusNext");}
   if i==60{app.large_button(false,now);assert_eq!(app.game.credits,500000);assert_eq!(app.game.spins,0);assert_eq!(app.screen,Screen::Game);action=Some("CreditInsert5000");}
   if i==75{assert_eq!(app.game.mode,Mode::Base);assert_eq!(app.game.phase,Phase::Ready);if scenario=="normal"{app.large_button(true,now);action=Some("PhysicalHoldStartInfinite");}else{let mode=match scenario.as_str(){"duel"=>Mode::Duel,"train"=>Mode::Train,"dead"=>Mode::Collect,_=>unreachable!()};let cost=app.game.bet()as u64*mode.price()as u64;assert!(app.game.buy(mode,now));assert_eq!(before-app.game.credits,cost);action=Some("GameBuyAtDisplayedStake");}}

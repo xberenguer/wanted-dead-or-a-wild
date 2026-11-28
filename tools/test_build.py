@@ -67,6 +67,15 @@ class BuildArtifactTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.pipeline(features=features)
 
+    def test_normal_build_records_default_primitive_self_test_without_diagnostics(self):
+        manifest = self.root / 'firmware/Cargo.toml'
+        manifest.write_text(manifest.read_text() + '\n[features]\ndefault=["rng-self-test"]\nrng-self-test=[]\ndiagnostics=[]\n')
+        record = self.pipeline()
+        self.assertEqual(record['requested_features'], [])
+        self.assertEqual(record['declared_default_features'], ['rng-self-test'])
+        self.assertNotIn('--no-default-features', record['build_command'])
+        self.assertNotIn('--features', record['build_command'])
+
     def previous_pair(self):
         output = self.root / 'release'
         output.mkdir()
