@@ -1,0 +1,699 @@
+[
+  {
+    "index": 0,
+    "start": [
+      {
+        "channel": 3,
+        "to": [
+          null,
+          null,
+          null,
+          1
+        ],
+        "from": [
+          null,
+          null,
+          null,
+          0
+        ],
+        "delay": 0,
+        "duration": 0.1,
+        "curve": 1
+      },
+      {
+        "channel": 3,
+        "to": [
+          2.5,
+          2.5,
+          2.5,
+          null
+        ],
+        "from": null,
+        "delay": 0.1,
+        "duration": 0.1,
+        "curve": 1
+      },
+      {
+        "channel": 3,
+        "to": [
+          1,
+          1,
+          1,
+          null
+        ],
+        "from": null,
+        "delay": 0.2,
+        "duration": 0.1,
+        "curve": 1
+      },
+      {
+        "channel": 2,
+        "to": [
+          1,
+          1,
+          null,
+          null
+        ],
+        "from": [
+          0,
+          0,
+          null,
+          null
+        ],
+        "delay": 0,
+        "duration": 0.1,
+        "curve": 1
+      }
+    ],
+    "end": [
+      {
+        "channel": 2,
+        "to": [
+          0,
+          0,
+          null,
+          null
+        ],
+        "from": null,
+        "delay": 0.35,
+        "duration": 0.2,
+        "curve": 2
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "start": [
+      {
+        "channel": 3,
+        "to": [
+          1,
+          1,
+          1,
+          null
+        ],
+        "from": null,
+        "delay": 0,
+        "duration": 0.08,
+        "curve": 1
+      }
+    ],
+    "end": [
+      {
+        "channel": 2,
+        "to": [
+          0,
+          0,
+          0,
+          null
+        ],
+        "from": null,
+        "delay": 0,
+        "duration": 0.08,
+        "curve": 1
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "start": [
+      {
+        "channel": 3,
+        "to": [
+          null,
+          null,
+          null,
+          1
+        ],
+        "from": [
+          null,
+          null,
+          null,
+          0
+        ],
+        "delay": 0,
+        "duration": 0.1,
+        "curve": 1
+      },
+      {
+        "channel": 3,
+        "to": [
+          2.5,
+          2.5,
+          2.5,
+          null
+        ],
+        "from": null,
+        "delay": 0.1,
+        "duration": 0.1,
+        "curve": 1
+      },
+      {
+        "channel": 3,
+        "to": [
+          1,
+          1,
+          1,
+          null
+        ],
+        "from": null,
+        "delay": 0.2,
+        "duration": 0.1,
+        "curve": 1
+      },
+      {
+        "channel": 2,
+        "to": [
+          1,
+          1,
+          null,
+          null
+        ],
+        "from": [
+          0,
+          0,
+          null,
+          null
+        ],
+        "delay": 0,
+        "duration": 0.1,
+        "curve": 1
+      }
+    ],
+    "end": [
+      {
+        "channel": 2,
+        "to": [
+          0,
+          0,
+          null,
+          null
+        ],
+        "from": null,
+        "delay": 0,
+        "duration": 0.2,
+        "curve": 2
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "start": [
+      {
+        "channel": 3,
+        "to": [
+          null,
+          null,
+          null,
+          1
+        ],
+        "from": [
+          null,
+          null,
+          null,
+          0
+        ],
+        "delay": 0,
+        "duration": 0.1,
+        "curve": 1
+      },
+      {
+        "channel": 3,
+        "to": [
+          2.5,
+          2.5,
+          2.5,
+          null
+        ],
+        "from": null,
+        "delay": 0.1,
+        "duration": 0.1,
+        "curve": 1
+      },
+      {
+        "channel": 3,
+        "to": [
+          1,
+          1,
+          1,
+          null
+        ],
+        "from": null,
+        "delay": 0.2,
+        "duration": 0.1,
+        "curve": 1
+      },
+      {
+        "channel": 2,
+        "to": [
+          1,
+          1,
+          null,
+          null
+        ],
+        "from": [
+          0,
+          0,
+          null,
+          null
+        ],
+        "delay": 0,
+        "duration": 0.1,
+        "curve": 1
+      }
+    ],
+    "end": [
+      {
+        "channel": 2,
+        "to": [
+          0,
+          0,
+          null,
+          null
+        ],
+        "from": null,
+        "delay": 0,
+        "duration": 0.2,
+        "curve": 2
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "start": [
+      {
+        "channel": 3,
+        "to": [
+          null,
+          null,
+          null,
+          1
+        ],
+        "from": [
+          null,
+          null,
+          null,
+          0
+        ],
+        "delay": 0,
+        "duration": 0.1,
+        "curve": 1
+      },
+      {
+        "channel": 3,
+        "to": [
+          2.5,
+          2.5,
+          2.5,
+          null
+        ],
+        "from": null,
+        "delay": 0.1,
+        "duration": 0.1,
+        "curve": 1
+      },
+      {
+        "channel": 3,
+        "to": [
+          1,
+          1,
+          1,
+          null
+        ],
+        "from": null,
+        "delay": 0.2,
+        "duration": 0.1,
+        "curve": 1
+      },
+      {
+        "channel": 2,
+        "to": [
+          1,
+          1,
+          null,
+          null
+        ],
+        "from": [
+          0,
+          0,
+          null,
+          null
+        ],
+        "delay": 0,
+        "duration": 0.1,
+        "curve": 1
+      }
+    ],
+    "end": [
+      {
+        "channel": 2,
+        "to": [
+          0,
+          0,
+          null,
+          null
+        ],
+        "from": null,
+        "delay": 0,
+        "duration": 0.2,
+        "curve": 2
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "start": [
+      {
+        "channel": 3,
+        "to": [
+          null,
+          null,
+          null,
+          1
+        ],
+        "from": [
+          null,
+          null,
+          null,
+          0
+        ],
+        "delay": 0,
+        "duration": 0.1,
+        "curve": 0
+      },
+      {
+        "channel": 2,
+        "to": [
+          1,
+          1,
+          null,
+          null
+        ],
+        "from": [
+          0,
+          0,
+          null,
+          null
+        ],
+        "delay": 0,
+        "duration": 0.3,
+        "curve": 3
+      }
+    ],
+    "end": [
+      {
+        "channel": 2,
+        "to": [
+          0,
+          0,
+          null,
+          null
+        ],
+        "from": null,
+        "delay": 0,
+        "duration": 0.1,
+        "curve": 0
+      }
+    ]
+  },
+  {
+    "index": 6,
+    "start": [
+      {
+        "channel": 3,
+        "to": [
+          null,
+          null,
+          null,
+          1
+        ],
+        "from": [
+          null,
+          null,
+          null,
+          0
+        ],
+        "delay": 0,
+        "duration": 0.1,
+        "curve": 0
+      },
+      {
+        "channel": 2,
+        "to": [
+          1,
+          1,
+          null,
+          null
+        ],
+        "from": [
+          0,
+          0,
+          null,
+          null
+        ],
+        "delay": 0,
+        "duration": 0.2,
+        "curve": 3
+      }
+    ],
+    "end": [
+      {
+        "channel": 2,
+        "to": [
+          0,
+          0,
+          null,
+          null
+        ],
+        "from": null,
+        "delay": 0,
+        "duration": 0.1,
+        "curve": 0
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "start": [
+      {
+        "channel": 3,
+        "to": [
+          null,
+          null,
+          null,
+          1
+        ],
+        "from": [
+          null,
+          null,
+          null,
+          0
+        ],
+        "delay": 0,
+        "duration": 0.1,
+        "curve": 0
+      },
+      {
+        "channel": 2,
+        "to": [
+          1,
+          1,
+          null,
+          null
+        ],
+        "from": [
+          0,
+          0,
+          null,
+          null
+        ],
+        "delay": 0,
+        "duration": 0.3,
+        "curve": 3
+      }
+    ],
+    "end": [
+      {
+        "channel": 2,
+        "to": [
+          0,
+          0,
+          null,
+          null
+        ],
+        "from": null,
+        "delay": 0,
+        "duration": 0.1,
+        "curve": 0
+      }
+    ]
+  },
+  {
+    "index": 8,
+    "start": [
+      {
+        "channel": 3,
+        "to": [
+          null,
+          null,
+          null,
+          1
+        ],
+        "from": [
+          null,
+          null,
+          null,
+          0
+        ],
+        "delay": 0,
+        "duration": 0.1,
+        "curve": 0
+      },
+      {
+        "channel": 2,
+        "to": [
+          1,
+          1,
+          null,
+          null
+        ],
+        "from": [
+          0,
+          0,
+          null,
+          null
+        ],
+        "delay": 0,
+        "duration": 0.2,
+        "curve": 3
+      }
+    ],
+    "end": [
+      {
+        "channel": 2,
+        "to": [
+          0,
+          0,
+          null,
+          null
+        ],
+        "from": null,
+        "delay": 0,
+        "duration": 0.1,
+        "curve": 0
+      }
+    ]
+  },
+  {
+    "index": 9,
+    "start": [
+      {
+        "channel": 3,
+        "to": [
+          null,
+          null,
+          null,
+          1
+        ],
+        "from": [
+          null,
+          null,
+          null,
+          0
+        ],
+        "delay": 0,
+        "duration": 0.1,
+        "curve": 0
+      },
+      {
+        "channel": 2,
+        "to": [
+          1,
+          1,
+          null,
+          null
+        ],
+        "from": [
+          0,
+          0,
+          null,
+          null
+        ],
+        "delay": 0,
+        "duration": 0.2,
+        "curve": 3
+      }
+    ],
+    "end": [
+      {
+        "channel": 2,
+        "to": [
+          0,
+          0,
+          null,
+          null
+        ],
+        "from": null,
+        "delay": 0,
+        "duration": 0.1,
+        "curve": 0
+      }
+    ]
+  },
+  {
+    "index": 10,
+    "start": [
+      {
+        "channel": 3,
+        "to": [
+          null,
+          null,
+          null,
+          1
+        ],
+        "from": [
+          null,
+          null,
+          null,
+          0
+        ],
+        "delay": 0,
+        "duration": 0.1,
+        "curve": 0
+      },
+      {
+        "channel": 2,
+        "to": [
+          1,
+          1,
+          null,
+          null
+        ],
+        "from": [
+          0,
+          0,
+          null,
+          null
+        ],
+        "delay": 0,
+        "duration": 0.2,
+        "curve": 3
+      }
+    ],
+    "end": [
+      {
+        "channel": 2,
+        "to": [
+          0,
+          0,
+          null,
+          null
+        ],
+        "from": null,
+        "delay": 0,
+        "duration": 0.1,
+        "curve": 0
+      }
+    ]
+  }
+]

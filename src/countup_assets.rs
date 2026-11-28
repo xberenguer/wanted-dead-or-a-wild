@@ -252,6 +252,26 @@ impl<R: ReadAt> Player<R> {
         width: usize,
         height: usize,
         scratch: &mut [u8],
+        poll: impl FnMut(),
+    ) -> Result<DrawStats, Error<R::Error>> {
+        self.draw_with_color_and_poll(
+            text, layout, p, [1.; 4], pixels, width, height, scratch, poll,
+        )
+    }
+    /// Source outer F color, including authored RGB values above one. Preserve
+    /// float alpha and clamp only after blending, so the original bright pulse
+    /// does not become a prematurely clamped white sprite. White keeps the
+    /// existing raster path and its frozen pixels.
+    pub fn draw_with_color_and_poll(
+        &mut self,
+        text: &str,
+        layout: Layout,
+        p: DrawParams,
+        color: [f32; 4],
+        pixels: &mut [u16],
+        width: usize,
+        height: usize,
+        scratch: &mut [u8],
         mut poll: impl FnMut(),
     ) -> Result<DrawStats, Error<R::Error>> {
         if width == 0
@@ -275,6 +295,8 @@ impl<R: ReadAt> Player<R> {
             || p.pixels_per_world <= 0.
             || p.scale_x == 0.
             || p.scale_y == 0.
+            || color.iter().any(|v| !v.is_finite() || *v < 0.)
+            || color[3] > 1.
         {
             return Err(FormatError::Geometry.into());
         }
@@ -284,7 +306,7 @@ impl<R: ReadAt> Player<R> {
         let (a, rest) = scratch.split_at_mut(MAX_ROW_BYTES);
         let (b, e) = rest.split_at_mut(MAX_ROW_BYTES);
         let mut stats = DrawStats::default();
-        if p.opacity == 0 {
+        if p.opacity == 0 || color[3] == 0. {
             return Ok(stats);
         }
         let mut advance = layout.left;
@@ -345,9 +367,14 @@ impl<R: ReadAt> Player<R> {
                         let bottom = ba * (1. - fx) + bb * fx;
                         rgba[c] = top * (1. - fy) + bottom * fy;
                     }
-                    let alpha = rgba[3] * p.opacity as f32 / (255. * 255.);
+                    let alpha = rgba[3] * p.opacity as f32 / (255. * 255.) * color[3];
                     if alpha <= 0. {
                         continue;
+                    }
+                    if color[..3] != [1.; 3] {
+                        for c in 0..3 {
+                            rgba[c] *= color[c];
+                        }
                     }
                     let dest = &mut pixels[y as usize * width + x as usize];
                     *dest = over(*dest, rgba, alpha);

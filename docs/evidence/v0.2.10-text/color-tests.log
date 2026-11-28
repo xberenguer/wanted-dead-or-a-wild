@@ -1,0 +1,40 @@
+   Compiling wanted-round v0.2.9 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `release` profile [optimized] target(s) in 28.94s
+     Running tests/countup_assets.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v029-core-checks/release/deps/countup_assets-601e9e1cd61d1ede)
+
+running 9 tests
+test literal_number_format::bounded_and_unsupported_are_explicit ... ok
+test literal_number_format::literal_set_value_strings ... ok
+test source_showchars_bounds_and_retained_centering_match ... ok
+test literal_number_format::literal_update_changed_text_and_center_reset ... ok
+test polled_rendering::zero_work_and_failure_callbacks_are_bounded_and_leave_reads_unchanged ... ok
+test corrupt_rows_short_scratch_and_unavailable_glyphs_are_errors ... ok
+test independent_original_png_pixel_goldens_cover_fonts_overlap_alpha_mirrors_and_clipping ... ok
+test polled_rendering::polled_draw_matches_all_independent_png_goldens_exact_reads_stats_and_row_count ... ok
+test all_original_png_canvases_decode_byte_exact_including_alpha0_rgb ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/countup_color.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v029-core-checks/release/deps/countup_color-010e3dea13da5368)
+
+running 1 test
+test authored_bright_color_and_float_alpha_match_independent_original_png_pixels ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/countup_firmware.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v029-core-checks/release/deps/countup_firmware-89a4d7b876226886)
+
+running 2 tests
+test absent_pack_and_every_changed_header_byte_fail_closed ... ok
+test streaming_from_the_appended_range_preserves_both_original_fonts ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/text_tween.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v029-core-checks/release/deps/text_tween-25f97ede2ea68dfd)
+
+running 2 tests
+test zero_tween_waits_for_a_later_object_update_and_invalid_requests_preserve_state ... ok
+test all_authored_text_vectors_and_future_order_match_literal_nt_replay ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

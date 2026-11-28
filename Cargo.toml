@@ -6,6 +6,9 @@ edition = "2024"
 [lib]
 path = "src/lib.rs"
 
+[dependencies]
+libm = "=0.2.16"
+
 [[bin]]
 name = "preview"
 path = "tools/preview.rs"

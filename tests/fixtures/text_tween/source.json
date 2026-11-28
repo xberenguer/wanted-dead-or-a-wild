@@ -1,0 +1,141 @@
+{
+  "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "source_url": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
+  "offset_unit": "Character offset into exact pinned bundle",
+  "scope": "Original11 text registrations, vector constructor and actual Nt tween/update methods; extracted without executing bundle",
+  "evidence": [
+    {
+      "id": "text_registration_0",
+      "start": 1237547,
+      "end": 1238524,
+      "source": "Ud(new gd(new ja(Hh.TileCharacters(th.atlases.digits,-.08,C),null,.7,null,null,eo.Always,null,null),null,[we.Color(new ye(ve.fromBacking(new be(null,null,null,1)),ve.fromBacking(new be(null,null,null,0)),null,.1,null,function(e){return-e*(e-2)},null,null,null,null,null)),we.Color(new ye(ve.fromBacking(new be(2.5,2.5,2.5,null)),null,.1,.1,null,function(e){return-e*(e-2)},null,null,null,null,null)),we.Color(new ye(ve.fromBacking(new be(1,1,1,null)),null,.2,.1,null,function(e){return-e*(e-2)},null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,null,null)),ve.fromBacking(new be(0,0,null,null)),null,.1,null,function(e){return-e*(e-2)},null,null,null,null,null))],[we.Scale(new ye(ve.fromBacking(new be(0,0,null,null)),null,.35,.2,null,function(e){return e*e},null,null,null,null,null))],b,0,null,null,oh.Instant(.1),null,null,null,null,y,null),[d,g,qf.ReelWinFilter(ug.WinSettingsFilter(null,!1)),w,qf.ReelWinFilter(ug.WinSettingsFilter(null,null,!1))],.05)"
+    },
+    {
+      "id": "text_registration_1",
+      "start": 1238658,
+      "end": 1239128,
+      "source": "Ud(new gd(new ja(Hh.TileCharacters(th.atlases.digits,-.08,C),null,.7,null,null,eo.Always,null,null),null,[we.Color(new ye(ve.fromBacking(new be(1,1,1,null)),null,null,.08,null,function(e){return-e*(e-2)},null,null,null,null,null))],[we.Scale(new ye(ve.fromBacking(new be(0,0,0,null)),null,null,.08,null,function(e){return-e*(e-2)},null,null,null,null,null))],b,null,null,null,oh.Instant(.4),null,null,null,null,y,null),[qf.ReelWinFilter(ug.TotalWinFactorFilter(x)),J],0)"
+    },
+    {
+      "id": "text_registration_2",
+      "start": 1239262,
+      "end": 1240139,
+      "source": "Ud(new gd(new ja(Hh.TileCharacters(th.atlases.digits,-.08,C),null,.7,null,null,eo.Always,null,null),null,[we.Color(new ye(ve.fromBacking(new be(null,null,null,1)),ve.fromBacking(new be(null,null,null,0)),null,.1,null,function(e){return-e*(e-2)},null,null,null,null,null)),we.Color(new ye(ve.fromBacking(new be(2.5,2.5,2.5,null)),null,.1,.1,null,function(e){return-e*(e-2)},null,null,null,null,null)),we.Color(new ye(ve.fromBacking(new be(1,1,1,null)),null,.2,.1,null,function(e){return-e*(e-2)},null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,null,null)),ve.fromBacking(new be(0,0,null,null)),null,.1,null,function(e){return-e*(e-2)},null,null,null,null,null))],[we.Scale(new ye(ve.fromBacking(new be(0,0,null,null)),null,0,.2,null,function(e){return e*e},null,null,null,null,null))],b,0,null,null,oh.Instant(.1),null,null,null,null,y,null),[d,g,p,f,w],.5)"
+    },
+    {
+      "id": "text_registration_3",
+      "start": 1240273,
+      "end": 1241150,
+      "source": "Ud(new gd(new ja(Hh.TileCharacters(th.atlases.digits,-.08,C),null,.7,null,null,eo.Always,null,null),null,[we.Color(new ye(ve.fromBacking(new be(null,null,null,1)),ve.fromBacking(new be(null,null,null,0)),null,.1,null,function(e){return-e*(e-2)},null,null,null,null,null)),we.Color(new ye(ve.fromBacking(new be(2.5,2.5,2.5,null)),null,.1,.1,null,function(e){return-e*(e-2)},null,null,null,null,null)),we.Color(new ye(ve.fromBacking(new be(1,1,1,null)),null,.2,.1,null,function(e){return-e*(e-2)},null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,null,null)),ve.fromBacking(new be(0,0,null,null)),null,.1,null,function(e){return-e*(e-2)},null,null,null,null,null))],[we.Scale(new ye(ve.fromBacking(new be(0,0,null,null)),null,0,.2,null,function(e){return e*e},null,null,null,null,null))],b,0,null,null,oh.Instant(.1),null,null,null,null,y,null),[d,g,m,f,w],.1)"
+    },
+    {
+      "id": "text_registration_4",
+      "start": 1241285,
+      "end": 1242161,
+      "source": "Ud(new gd(new ja(Hh.TileCharacters(th.atlases.digits,-.08,C),null,.7,null,null,eo.Always,null,null),null,[we.Color(new ye(ve.fromBacking(new be(null,null,null,1)),ve.fromBacking(new be(null,null,null,0)),null,.1,null,function(e){return-e*(e-2)},null,null,null,null,null)),we.Color(new ye(ve.fromBacking(new be(2.5,2.5,2.5,null)),null,.1,.1,null,function(e){return-e*(e-2)},null,null,null,null,null)),we.Color(new ye(ve.fromBacking(new be(1,1,1,null)),null,.2,.1,null,function(e){return-e*(e-2)},null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,null,null)),ve.fromBacking(new be(0,0,null,null)),null,.1,null,function(e){return-e*(e-2)},null,null,null,null,null))],[we.Scale(new ye(ve.fromBacking(new be(0,0,null,null)),null,0,.2,null,function(e){return e*e},null,null,null,null,null))],b,0,null,null,oh.Instant(.1),null,null,null,null,y,null),[d,m,g,A],.05)"
+    },
+    {
+      "id": "text_registration_5",
+      "start": 1243905,
+      "end": 1244523,
+      "source": "Ud(new gd(new ja(Hh.TileCharacters(th.atlases.digits_winline,-.02,B),null,.7,null,null,eo.Always,null,null),null,[we.Color(new ye(ve.fromBacking(new be(null,null,null,1)),ve.fromBacking(new be(null,null,null,0)),null,.1,null,null,null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,null,null)),ve.fromBacking(new be(0,0,null,null)),null,.3,null,function(e){return 1==e?1:1-Math.exp(-6.931471805599453*e)},null,null,null,null,null))],[we.Scale(new ye(ve.fromBacking(new be(0,0,null,null)),null,null,.1,null,null,null,null,null,null,null))],C,.05,null,null,oh.Instant(.3),b,k,null,null,y,S),[d,p,A],.45)"
+    },
+    {
+      "id": "text_registration_6",
+      "start": 1246268,
+      "end": 1246885,
+      "source": "Ud(new gd(new ja(Hh.TileCharacters(th.atlases.digits_winline,-.02,B),null,.7,null,null,eo.Always,null,null),null,[we.Color(new ye(ve.fromBacking(new be(null,null,null,1)),ve.fromBacking(new be(null,null,null,0)),null,.1,null,null,null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,null,null)),ve.fromBacking(new be(0,0,null,null)),null,.2,null,function(e){return 1==e?1:1-Math.exp(-6.931471805599453*e)},null,null,null,null,null))],[we.Scale(new ye(ve.fromBacking(new be(0,0,null,null)),null,null,.1,null,null,null,null,null,null,null))],C,0,null,null,oh.Instant(.2),b,k,null,null,y,S),[_,c,p],null)"
+    },
+    {
+      "id": "text_registration_7",
+      "start": 1247137,
+      "end": 1247767,
+      "source": "Ud(new gd(new ja(Hh.TileCharacters(th.atlases.digits_winline,-.02,S),null,.7,null,null,eo.Always,null,null),null,[we.Color(new ye(ve.fromBacking(new be(null,null,null,1)),ve.fromBacking(new be(null,null,null,0)),null,.1,null,null,null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,null,null)),ve.fromBacking(new be(0,0,null,null)),null,.3,null,function(e){return 1==e?1:1-Math.exp(-6.931471805599453*e)},null,null,null,null,null))],[we.Scale(new ye(ve.fromBacking(new be(0,0,null,null)),null,null,.1,null,null,null,null,null,null,null))],b,0,null,null,oh.Instant(.3),oh.Instant(.3),C,null,null,y,k),[_,c,m],null)"
+    },
+    {
+      "id": "text_registration_8",
+      "start": 1255493,
+      "end": 1256153,
+      "source": "Ud(new gd(new ja(Hh.TileCharacters(th.atlases.digits_winline,-.02,v),null,.7,null,null,eo.Always,null,null),null,[we.Color(new ye(ve.fromBacking(new be(null,null,null,1)),ve.fromBacking(new be(null,null,null,0)),null,.1,null,null,null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,null,null)),ve.fromBacking(new be(0,0,null,null)),null,.2,null,function(e){return 1==e?1:1-Math.exp(-6.931471805599453*e)},null,null,null,null,null))],[we.Scale(new ye(ve.fromBacking(new be(0,0,null,null)),null,null,.1,null,null,null,null,null,null,null))],C,0,null,null,oh.Instant(.2),b,te,null,null,y,x),[qf.ReelWinFilter(ug.WinStateFilter([I_],null)),p],1.5)"
+    },
+    {
+      "id": "text_registration_9",
+      "start": 1257931,
+      "end": 1258592,
+      "source": "Ud(new gd(new ja(Hh.TileCharacters(th.atlases.digits_winline,-.02,v),null,.7,null,null,eo.Always,null,null),null,[we.Color(new ye(ve.fromBacking(new be(null,null,null,1)),ve.fromBacking(new be(null,null,null,0)),null,.1,null,null,null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,null,null)),ve.fromBacking(new be(0,0,null,null)),null,.2,null,function(e){return 1==e?1:1-Math.exp(-6.931471805599453*e)},null,null,null,null,null))],[we.Scale(new ye(ve.fromBacking(new be(0,0,null,null)),null,null,.1,null,null,null,null,null,null,null))],C,.1,null,null,oh.Instant(.2),b,te,null,null,y,x),[qf.ReelWinFilter(ug.WinStateFilter([I_],null)),m],1.5)"
+    },
+    {
+      "id": "text_registration_10",
+      "start": 1260437,
+      "end": 1261098,
+      "source": "Ud(new gd(new ja(Hh.TileCharacters(th.atlases.digits_winline,-.02,v),null,.7,null,null,eo.Always,null,null),null,[we.Color(new ye(ve.fromBacking(new be(null,null,null,1)),ve.fromBacking(new be(null,null,null,0)),null,.1,null,null,null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,null,null)),ve.fromBacking(new be(0,0,null,null)),null,.2,null,function(e){return 1==e?1:1-Math.exp(-6.931471805599453*e)},null,null,null,null,null))],[we.Scale(new ye(ve.fromBacking(new be(0,0,null,null)),null,null,.1,null,null,null,null,null,null,null))],C,.1,null,null,oh.Instant(.2),b,te,null,null,y,x),[qf.ReelWinFilter(ug.WinStateFilter([I_],null)),J],1.5)"
+    },
+    {
+      "id": "text_config_constructor",
+      "start": 1446975,
+      "end": 1448130,
+      "source": "function(e,t,n,i,s,a,r,l,o,h,u,c,_,d,p){this.onMultipliedResult=null,this.onShow=null,this.onMultiplierRemove=null,this.onMultiplierApply=null,this.onMultiplierStart=null,this.multipliedCountupStyle=oh.MultiplyAdd(1),this.countupStyle=oh.Instant(1),this.skipMultipliedBase=!1,this.thousandSeparator=null,this.delay=0,this.offset=ve.fromBacking(new be(null,null,null,null)),this.endTweens=[we.Scale(new ye(ve.fromBacking(new be(0,0,null,null)),null,.6,.2,null,null,null,null,null,null,null))],this.startTweens=[we.Scale(new ye(ve.fromBacking(new be(1,1,null,null)),ve.fromBacking(new be(.9,.9,null,null)),null,.1,null,null,null,null,null,null,null))],this.multiplierResource=null,this.resource=e,null!=t&&(this.multiplierResource=t),null!=n&&(this.startTweens=n),null!=i&&(this.endTweens=i),null!=s&&(this.offset=s),null!=a&&(this.delay=a),null!=r&&(this.thousandSeparator=r),null!=l&&(this.skipMultipliedBase=l),null!=o&&(this.countupStyle=o),null!=h&&(this.multipliedCountupStyle=h),null!=u&&(this.onMultiplierStart=u),null!=c&&(this.onMultiplierApply=c),null!=_&&(this.onMultiplierRemove=_),null!=d&&(this.onShow=d),null!=p&&(this.onMultipliedResult=p)}"
+    },
+    {
+      "id": "multiplied_style_5",
+      "start": 1242223,
+      "end": 1243712,
+      "source": "oh.MultiplyAdd(.3,new ah(null,new Sh([we.Position(new ye(ve.fromBacking(new be(-.02,null,null,null)),null,null,0,null,null,null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,null,null)),ve.fromBacking(new be(1.1,1.1,null,null)),null,.1,null,function(e){return-e*(e-2)},null,null,null,null,null))],[we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),null,null,0,null,null,null,null,null,null,null))]),new Sh([we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),ve.fromBacking(new be(0,null,null,null)),null,0,null,null,null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,null,null)),ve.fromBacking(new be(1.1,1.1,null,null)),null,.3,null,function(e){return-e*(e-2)},null,null,null,null,null))],[we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),ve.fromBacking(new be(0,null,null,null)),null,0,null,null,null,null,null,null,null))]),new Sh(null,[we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),null,null,0,null,null,null,null,null,null,null))]),null,null,null,oh.Instant(null,new rh(new Sh([we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),ve.fromBacking(new be(0,null,null,null)),null,0,null,null,null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,1,null)),ve.fromBacking(new be(1.4,1.4,1.4,null)),null,.1,null,function(e){return-e*(e-2)},null,null,null,null,null))],[we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),null,null,0,null,null,null,null,null,null,null))]))),null))"
+    },
+    {
+      "id": "multiplied_style_6",
+      "start": 1244585,
+      "end": 1246074,
+      "source": "oh.MultiplyAdd(.3,new ah(null,new Sh([we.Position(new ye(ve.fromBacking(new be(-.02,null,null,null)),null,null,0,null,null,null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,null,null)),ve.fromBacking(new be(1.1,1.1,null,null)),null,.1,null,function(e){return-e*(e-2)},null,null,null,null,null))],[we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),null,null,0,null,null,null,null,null,null,null))]),new Sh([we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),ve.fromBacking(new be(0,null,null,null)),null,0,null,null,null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,null,null)),ve.fromBacking(new be(1.1,1.1,null,null)),null,.2,null,function(e){return-e*(e-2)},null,null,null,null,null))],[we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),ve.fromBacking(new be(0,null,null,null)),null,0,null,null,null,null,null,null,null))]),new Sh(null,[we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),null,null,0,null,null,null,null,null,null,null))]),null,null,null,oh.Instant(null,new rh(new Sh([we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),ve.fromBacking(new be(0,null,null,null)),null,0,null,null,null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,1,null)),ve.fromBacking(new be(1.4,1.4,1.4,null)),null,.1,null,function(e){return-e*(e-2)},null,null,null,null,null))],[we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),null,null,0,null,null,null,null,null,null,null))]))),null))"
+    },
+    {
+      "id": "multiplied_style_8",
+      "start": 1253804,
+      "end": 1255293,
+      "source": "oh.MultiplyAdd(.3,new ah(null,new Sh([we.Position(new ye(ve.fromBacking(new be(-.02,null,null,null)),null,null,0,null,null,null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,null,null)),ve.fromBacking(new be(1.1,1.1,null,null)),null,.1,null,function(e){return-e*(e-2)},null,null,null,null,null))],[we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),null,null,0,null,null,null,null,null,null,null))]),new Sh([we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),ve.fromBacking(new be(0,null,null,null)),null,0,null,null,null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,null,null)),ve.fromBacking(new be(1.1,1.1,null,null)),null,.2,null,function(e){return-e*(e-2)},null,null,null,null,null))],[we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),ve.fromBacking(new be(0,null,null,null)),null,0,null,null,null,null,null,null,null))]),new Sh(null,[we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),null,null,0,null,null,null,null,null,null,null))]),null,null,null,oh.Instant(null,new rh(new Sh([we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),ve.fromBacking(new be(0,null,null,null)),null,0,null,null,null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,1,null)),ve.fromBacking(new be(1.4,1.4,1.4,null)),null,.1,null,function(e){return-e*(e-2)},null,null,null,null,null))],[we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),null,null,0,null,null,null,null,null,null,null))]))),null))"
+    },
+    {
+      "id": "multiplied_style_9",
+      "start": 1256241,
+      "end": 1257730,
+      "source": "oh.MultiplyAdd(.3,new ah(null,new Sh([we.Position(new ye(ve.fromBacking(new be(-.02,null,null,null)),null,null,0,null,null,null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,null,null)),ve.fromBacking(new be(1.1,1.1,null,null)),null,.1,null,function(e){return-e*(e-2)},null,null,null,null,null))],[we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),null,null,0,null,null,null,null,null,null,null))]),new Sh([we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),ve.fromBacking(new be(0,null,null,null)),null,0,null,null,null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,null,null)),ve.fromBacking(new be(1.1,1.1,null,null)),null,.2,null,function(e){return-e*(e-2)},null,null,null,null,null))],[we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),ve.fromBacking(new be(0,null,null,null)),null,0,null,null,null,null,null,null,null))]),new Sh(null,[we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),null,null,0,null,null,null,null,null,null,null))]),null,null,null,oh.Instant(null,new rh(new Sh([we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),ve.fromBacking(new be(0,null,null,null)),null,0,null,null,null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,1,null)),ve.fromBacking(new be(1.4,1.4,1.4,null)),null,.1,null,function(e){return-e*(e-2)},null,null,null,null,null))],[we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),null,null,0,null,null,null,null,null,null,null))]))),null))"
+    },
+    {
+      "id": "multiplied_style_10",
+      "start": 1258680,
+      "end": 1260169,
+      "source": "oh.MultiplyAdd(.3,new ah(null,new Sh([we.Position(new ye(ve.fromBacking(new be(-.02,null,null,null)),null,null,0,null,null,null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,null,null)),ve.fromBacking(new be(1.1,1.1,null,null)),null,.1,null,function(e){return-e*(e-2)},null,null,null,null,null))],[we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),null,null,0,null,null,null,null,null,null,null))]),new Sh([we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),ve.fromBacking(new be(0,null,null,null)),null,0,null,null,null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,null,null)),ve.fromBacking(new be(1.1,1.1,null,null)),null,.2,null,function(e){return-e*(e-2)},null,null,null,null,null))],[we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),ve.fromBacking(new be(0,null,null,null)),null,0,null,null,null,null,null,null,null))]),new Sh(null,[we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),null,null,0,null,null,null,null,null,null,null))]),null,null,null,oh.Instant(null,new rh(new Sh([we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),ve.fromBacking(new be(0,null,null,null)),null,0,null,null,null,null,null,null,null)),we.Scale(new ye(ve.fromBacking(new be(1,1,1,null)),ve.fromBacking(new be(1.4,1.4,1.4,null)),null,.1,null,function(e){return-e*(e-2)},null,null,null,null,null))],[we.Position(new ye(ve.fromBacking(new be(0,null,null,null)),null,null,0,null,null,null,null,null,null,null))]))),null))"
+    },
+    {
+      "id": "vector_tween_ctor",
+      "start": 192844,
+      "end": 193349,
+      "source": "function(e,t,n,i,s,a,r,l,o,h,u){this.onRepeat=null,this.onUpdate=null,this.repeat=!1,this.curveDuration=null,this.relative=!1,this.curve=function(e){return e},this.time=0,this.duration=1,this.delay=0,this.from=null,(this.to=null)!=e&&(this.to=e),null!=t&&(this.from=t),null!=n&&(this.delay=n),null!=i&&(this.duration=i),null!=s&&(this.time=s),null!=a&&(this.curve=a),null!=r&&(this.relative=r),null!=l&&(this.curveDuration=l),null!=o&&(this.repeat=o),null!=h&&(this.onUpdate=h),null!=u&&(this.onRepeat=u)}",
+      "note": "ye: arguments to,from,delay,duration,time,curve,relative,curveDuration,repeat,onUpdate,onRepeat."
+    },
+    {
+      "id": "nt_tween",
+      "start": 193714,
+      "end": 193990,
+      "source": "function(t,n){(0<(n=n.clone()).delay?t._scheduled:(n=Nt.setupTween(t,n),t._active)).push(n);var e=z1.nextTime(t.tweenSignal,function(e){return e._0==n});return e.handle(function(e){0<n.delay?Un.remove(t._scheduled,n):Un.remove(t._active,n)}),G.map(e,function(e){return e._1})}"
+    },
+    {
+      "id": "nt_setupTween",
+      "start": 194587,
+      "end": 195526,
+      "source": "function(e,t){var n,i,s,a,r,l,o,h,u,c,_,d,p=null!=t.from,m=null!=t.to;return m||(t.to=ve.clone(t.from),n=e.x,ve.set(t.to,ve.fromVector4(new Y(n=null==n?0:n,i=null==(i=e.y)?0:i,s=null==(s=e.z)?0:s,a=null==(a=e.w)?1:a)))),p||(t.from=ve.clone(t.to),n=e.x,ve.set(t.from,ve.fromVector4(new Y(n=null==n?0:n,i=null==(i=e.y)?0:i,s=null==(s=e.z)?0:s,a=null==(a=e.w)?1:a)))),t.relative&&(m&&(l=e,o=null==(c=(r=t.to).x)||null==(d=l.x)?null:c+d,h=null==(c=r.y)||null==(d=l.y)?null:c+d,u=null==(c=r.z)||null==(d=l.z)?null:c+d,_=null==(c=r.w)||null==(d=l.w)?null:c+d,t.to=ve.fromBacking(new be(null!=o?o:r.x,null!=h?h:r.y,null!=u?u:r.z,null!=_?_:r.w))),p)&&(l=e,o=null==(c=(r=t.from).x)||null==(d=l.x)?null:c+d,h=null==(c=r.y)||null==(d=l.y)?null:c+d,u=null==(c=r.z)||null==(d=l.z)?null:c+d,_=null==(c=r.w)||null==(d=l.w)?null:c+d,t.from=ve.fromBacking(new be(null!=o?o:r.x,null!=h?h:r.y,null!=u?u:r.z,null!=_?_:r.w))),Nt.cancelUsedAxis(e,t),t.time=0,t}"
+    },
+    {
+      "id": "nt_cancelUsedAxis",
+      "start": 194009,
+      "end": 194374,
+      "source": "function(e,t){for(var n=[],i=0,s=e._active;i<s.length;){var a=s[i];++i,a.to.x=null==t.to.x?a.to.x:null,a.to.y=null==t.to.y?a.to.y:null,a.to.z=null==t.to.z?a.to.z:null,a.to.w=null==t.to.w?a.to.w:null,null==a.to.x&&null==a.to.y&&null==a.to.z&&null==a.to.w&&n.push(a)}for(i=0;i<n.length;){a=n[i];++i,e.tweenSignal.handlers.invoke({_0:a,_1:!1}),Un.remove(e._active,a)}}"
+    },
+    {
+      "id": "nt_update",
+      "start": 195709,
+      "end": 197018,
+      "source": "function(e,t){if(e._active.concat(e._scheduled).length<=0)return!1;for(var n=0,i=e._scheduled;n<i.length;){var s=i[n];++n,s.delay-=t,s.delay<=0&&(s.delay=0,Un.remove(e._scheduled,s),e._active.push(Nt.setupTween(e,s)))}for(n=0,i=e._active;n<i.length;){var a,r,l,o,h,s=i[n],u=(++n,s.time+=t,!1),c=0<s.time?s.time/s.duration:0,_=(1<=(c=isNaN(c)||s.duration<=0?1:c)&&(u=!s.repeat,s.time=s.repeat?0:s.time,c=1,null!=s.onRepeat)&&s.onRepeat(),(s.duration-Math.min(s.curveDuration,s.duration))/s.duration);null!=s.to.x&&(null!=s.curveDuration?(a=s.to.x-(s.to.x-s.from.x)*_,c<1-_?e.x=s.from.x*(1-c)+a*c:(r=s.curve(c),e.x=a*(1-r)+s.to.x*r)):(a=s.curve(c),e.x=s.from.x*(1-a)+s.to.x*a)),null!=s.to.y&&(null!=s.curveDuration?(r=s.to.y-(s.to.y-s.from.y)*_,c<1-_?e.y=s.from.y*(1-c)+r*c:(l=s.curve(c),e.y=r*(1-l)+s.to.y*l)):(l=s.curve(c),e.y=s.from.y*(1-l)+s.to.y*l)),null!=s.to.z&&(null!=s.curveDuration?(o=s.to.z-(s.to.z-s.from.z)*_,c<1-_?e.z=s.from.z*(1-c)+o*c:(h=s.curve(c),e.z=o*(1-h)+s.to.z*h)):(o=s.curve(c),e.z=s.from.z*(1-o)+s.to.z*o)),null!=s.to.w&&(null!=s.curveDuration?(h=s.to.w-(s.to.w-s.from.w)*_,c<1-_?e.w=s.from.w*(1-c)+h*c:(_=s.curve(c),e.w=h*(1-_)+s.to.w*_)):(_=s.curve(c),e.w=s.from.w*(1-_)+s.to.w*_)),null!=s.onUpdate&&s.onUpdate(e.x,e.y,e.z,e.w),u&&e.tweenSignal.handlers.invoke({_0:s,_1:!0})}return!0}"
+    }
+  ]
+}

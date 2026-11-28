@@ -1,0 +1,5 @@
+   Compiling compiler_builtins v0.1.160 (/Users/xyz/.rustup/toolchains/roulette-esp/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling libm v0.2.16
+   Compiling core v0.0.0 (/Users/xyz/.rustup/toolchains/roulette-esp/lib/rustlib/src/rust/library/core)
+    Checking wanted-round v0.2.9 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `release` profile [optimized] target(s) in 13.37s

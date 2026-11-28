@@ -1,0 +1,43 @@
+{
+  "status": "Source components checked; no new linked firmware/flash/native playback",
+  "passed": true,
+  "host_tests": 14,
+  "executables": 4,
+  "source_vectors": {
+    "variants": 11,
+    "cases": 66,
+    "snapshots": 6006,
+    "tolerance": 1e-12,
+    "events": "exact group/success/order"
+  },
+  "colored_png_cpu_cases": 20,
+  "portable_source_replay_byte_identical": true,
+  "portable_color_replay_byte_identical": true,
+  "xtensa_library_check": true,
+  "native_countup_actor_connected": false,
+  "source_files": {
+    "src/text_tween.rs": "9705dc9f067af0000586226ac6d6d4bfbd08426fb0c7513576cc8332a2c5870f",
+    "src/text_tween/recipes.rs": "99760f06eef8751d1975cdab837c3e8bffacfa1f074815da6f4e121e673504cb",
+    "src/countup_assets.rs": "a948c4626491076c10345a750bf9742d5d92bc8497d8c44216aa10ca361aa464",
+    "Cargo.toml": "d4719293b341cd5736e7d515dde4c5be412587d416cb23370334b37ab06eb58c",
+    "Cargo.lock": "2b43694763541d7d175ec7600f6530960dc45c07457718c023ce86e075a33109",
+    "firmware/Cargo.lock": "1043ea61512e8868672573b7f708c20a40de0c7eff7926da5505c77ad9332460",
+    "tests/text_tween.rs": "4558008192e1d47e5b2e189aa376e17071a16d438c5d4d12999983a60b2f89d1",
+    "tests/countup_color.rs": "5096f7a4e81b5389426350041b69ab9fa8aed347f1d63637fa56dbaf9485798d"
+  },
+  "libm": {
+    "version": "0.2.16",
+    "crate_checksum": "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981",
+    "local_sdk_vendor_added_bytes": 682165,
+    "existing_sdk_crates_modified": false
+  },
+  "evidence_sha256": {
+    "color-tests.log": "28bd32fb6eaf0a21d402a1703493f8433cddd942d108c3a10b29af711a2e8a32",
+    "xtensa-check.log": "2e80de5720e593ded492bc01ad5d7b101fa1c05bd5a58655a6e5b1d101d5004a"
+  },
+  "limits": [
+    "No complete TextPresentation lifecycle/bounds/fit/gates connected yet",
+    "No new device rendering/audio/FPS/optical or original math acceptance",
+    "CPU RGB565 oracle and tolerance-bounded vector math do not prove original GPU framebuffer identity"
+  ]
+}
