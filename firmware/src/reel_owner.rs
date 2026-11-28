@@ -5,7 +5,7 @@ use wanted_round::{
     app::App,
     asset_view::RenderAssets,
     reel_objects::{Handle, Provenance, Registration, Retained, depth},
-    reel_producer::{Error, NoHooks, native::NativeSession, render_bridge},
+    reel_vs::{Error, native::Session, render_bridge},
     render::ReelEffects,
 };
 pub const OBJECTS: usize = 768;
@@ -26,7 +26,7 @@ pub struct Owner<'a> {
     model: &'a mut Retained<OBJECTS, 17>,
     draws: &'a mut [depth::Draw; 35],
     scope: &'a mut [Handle; OBJECTS],
-    session: NativeSession,
+    session: Session<OBJECTS, 16>,
     traversal: u64,
     pub faults: u32,
     pub last_error: Option<Error>,
@@ -51,7 +51,8 @@ impl<'a> Owner<'a> {
                 &mut *core::ptr::addr_of_mut!((*p).model),
                 registrations,
                 provenance,
-            )?;
+            )
+            .map_err(|_| Error::Model)?;
             let seed = model.identity().first_handle().ok_or(Error::Input)?;
             let d = core::ptr::addr_of_mut!((*p).draws).cast::<MaybeUninit<depth::Draw>>();
             for i in 0..35 {
@@ -67,7 +68,7 @@ impl<'a> Owner<'a> {
                 &mut *h.cast::<[Handle; OBJECTS]>(),
             )
         };
-        let session = NativeSession::seed(model, &app.game, now, &mut NoHooks)?;
+        let session = Session::seed(model, &app.game, now)?;
         Ok(Self {
             model,
             draws,
@@ -95,7 +96,7 @@ impl<'a> Owner<'a> {
     /// App.tick; observe is admission-only and cannot advance deferred clocks.
     pub fn observe(&mut self, app: &App) {
         if self.usable() {
-            if let Err(e) = self.session.observe(self.model, &app.game, &mut NoHooks) {
+            if let Err(e) = self.session.observe(self.model, &app.game) {
                 self.reject(e)
             }
         }
@@ -110,10 +111,7 @@ impl<'a> Owner<'a> {
             return;
         };
         self.traversal = next;
-        if let Err(e) = self
-            .session
-            .update(self.model, &app.game, now, next, &mut NoHooks)
-        {
+        if let Err(e) = self.session.update(self.model, &app.game, now, next) {
             self.reject(e)
         }
     }
@@ -122,12 +120,29 @@ impl<'a> Owner<'a> {
     pub fn invalidate(&mut self) {
         self.reject(Error::Unsupported)
     }
+    /// Backing and body read the same immutable session between traversals.
+    pub fn bodies<'s>(
+        &'s self,
+        game: &'s wanted_round::game::Game,
+    ) -> render_bridge::Bodies<'s, OBJECTS, 16> {
+        render_bridge::Bodies {
+            session: &self.session,
+            model: self.model,
+            game,
+        }
+    }
+    /// Legacy coverage masks are anchored. A retained VS may move or detach;
+    /// redraw its complete underlay until placement-aware coverage is available.
+    pub fn retained_vs(&self, game: &wanted_round::game::Game) -> bool {
+        self.session.draw_coherent(game)
+            && (game.duels.count != 0 || game.outgoing_duels.sequence.count != 0)
+    }
     pub fn frame<'s, D: RenderAssets + Copy>(
         &'s mut self,
         data: D,
         sprites: Option<&'s [u8]>,
         inner: &'s mut dyn ReelEffects,
-    ) -> render_bridge::Frame<'s, D, OBJECTS, 17> {
+    ) -> render_bridge::Frame<'s, D, OBJECTS, 16> {
         render_bridge::Frame {
             session: &self.session,
             model: self.model,
