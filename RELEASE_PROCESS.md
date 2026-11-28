@@ -1,6 +1,6 @@
 # Publication and releases
 
-The user requested **publication now**, under `xberenguer/wanted-dead-or-a-wild`. This overrides the earlier plan to wait for v0.2.10 before the first upload. Publish the current coherent **v0.2.5 development** checkpoint with its actual evidence and unfinished scope. Keep the repository **private by default** unless the user chooses otherwise.
+The user requested **publication now**, under `xberenguer/wanted-dead-or-a-wild`. This overrides the earlier plan to wait for v0.2.10 before the first upload. Publish the current coherent **v0.2.5 development** checkpoint with its actual evidence and unfinished scope. For a new repository, default to private. This repository now exists; preserve its observed visibility when publishing a checkpoint.
 
 Future GitHub checkpoints remain **v0.2.10, v0.2.20, v0.2.30, and every tenth patch thereafter**. Keep intermediate development versions local unless the user requests an additional upload. Version numbers do not establish validation, and publishing does not complete the full-fidelity goal.
 

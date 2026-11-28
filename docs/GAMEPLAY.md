@@ -1,20 +1,22 @@
 # Gameplay and device gallery
 
-This guide describes the current Rust simulator. Original artwork is retained where ported; the outcome model is local and provisional. Current installation, tests and pending changes are identified in [the current record](../release/current.json).
+This guide describes the v0.2.10 Rust simulator. Original artwork is retained where ported; the outcome model is local and provisional. Current installation, tests and pending changes are identified in [the current record](../release/current.json).
 
 ## Animated gameplay
 
-These **silent host recordings** run the same Rust engine and native rendering adapters at 30 source frames/second. Each starts with fresh-zero boot and real credit-entry buttons; feature purchases deduct their full price. They are seeded, continuous excerpts of the current simulator, not recorded physical-device performance or original casino footage. GIF output uses352×352 downscaling and a 255-color palette.
+These **silent host recordings** run the same Rust engine and native rendering adapters at 30 source frames/second. Each starts with fresh-zero boot and real credit-entry buttons; feature purchases deduct their full price. They are seeded, continuous excerpts of the current simulator, not recorded physical-device performance or original casino footage. GIF output uses 352×352 downscaling and a 255-color palette.
 
-| Normal paid spins — 12s | Purchased Duel at Dawn — 22s |
+| Normal paid spins — 12 s | Purchased Duel at Dawn — 22 s |
 |---|---|
 | ![Normal paid spins recorded from the running host port](media/host-paid-spins.gif) | ![Real purchased Duel feature and VS recorded from the running host port](media/host-duel-at-dawn.gif) |
 
-![Naturally generated sticky Wilds during purchased Train play](media/host-train-sticky-wilds.gif)
+| Train sticky Wilds — 20 s | Dead Man's Hand → Showdown — 21 s |
+|---|---|
+| ![Naturally generated sticky Wilds during purchased Train play](media/host-train-sticky-wilds.gif) | ![Collection finale, complete Showdown and automatic Base continuation](media/host-dead-mans-hand.gif) |
 
 The Train clip is an unretimed 20-second window,20–40 seconds after its 80× purchase. Three sticky cells appear naturally under the disclosed seed. The Duel clip includes its 200× debit, current static intro, reels and a genuine VS action. All use a $2 stake after actual $5,000 funding. The original Train carriage/rails and full bonus cinematics remain unfinished; these clips show what the port currently renders.
 
-GIF 30/40ms frame delays preserve exact 12/22/20 second durations. [Seed, full action/frame traces, hashes and conversion settings](media/animations.json) · [Reproduction tool](media/recorder/README.md). The local outcome model remains provisional.
+The Dead clip is a continuous 25–46 second source window: the collection finale, complete Showdown, Summary and automatic return into the next paid Base spin. It does not compress the full feature into 21 seconds. GIF30/40ms delays preserve the exact 12/22/20/21 second durations. [Seed, full action/frame traces, hashes and conversion settings](media/animations.json) · [Reproduction tool](media/recorder/README.md). The local outcome model remains provisional.
 
 ## Controls
 
@@ -27,7 +29,7 @@ GIF 30/40ms frame delays preserve exact 12/22/20 second durations. [Seed, full a
 | Volume | Raise volume. | Tap: lower volume. Hold: return to Menu. |
 | Bonus-buy card | Tap: select Buy/−/+; Buy arms confirmation, then a second tap confirms. Holds do not purchase. | Tap: next action, or cancel an armed purchase. Hold: back to Menu. |
 
-Hold both buttons for two seconds to restart. Every boot starts at zero credits and clears the current round/history. Preferences are saved; active autoplay stops after reboot. The default volume is10%; a saved level, including mute, is retained without a startup cap. Quiet values below10% remain available. A small version label appears at the bottom of the Menu and follows the built Cargo version.
+Hold both buttons for two seconds to restart. Every boot starts at zero credits and clears the current round/history. Preferences are saved; active autoplay stops after reboot. The default volume is 10%; a saved level, including mute, is retained without a startup cap. Quiet values below 10% remain available. A small version label appears at the bottom of the Menu and follows the built Cargo version.
 
 The installed volume grid uses 1% steps through 10%, then 10% steps above it. Native quiet checks cover 1% → mute → 1% with sound/music choices preserved.
 
@@ -43,13 +45,13 @@ hold right while editing to discard the draft and enter the unfunded game;
 holding right directly from boot opens settings. The amount keeps at least four
 integer digits visible, including on INSERT/CANCEL. Selected actions retain the
 green fill, slim border, bold text and action hint. Wider balance/WIN fields
-retain 16px values. On installed **0.2.10-qa.2**, boot and first-tap captures each
+retain 16 px values. On installed **v0.2.10**, boot and first-tap captures each
 match all 217,156 checked host pixels. Actual balance stays zero until Insert;
-one insertion is not a wager. [Native check](evidence/v0.2.10-credit-direct/native-checks.json)
+one insertion is not a wager. [Native check](evidence/v0.2.10-menu-volume/native-checks.json)
 
 | Boot — editor ready | After one large-button press |
 |---|---|
-| ![QA2 native zero-credit boot](evidence/v0.2.10-credit-direct/native-boot-zero.png) | ![QA2 native first increment](evidence/v0.2.10-credit-direct/native-first-press.png) |
+| ![v0.2.10 native zero-credit boot](media/v0.2.10/boot-zero.png) | ![v0.2.10 native first increment](media/v0.2.10/first-press.png) |
 
 The following screenshots retain their published **v0.2.5** appearance; they
 do not show the new development boot layout.
@@ -62,9 +64,9 @@ Funding does not spin or spend a wager. The checked sequence inserted **$1,000**
 
 | $1,000 ready to insert | Additional $4,000 ready to insert | $5,000 funded Base game |
 |---|---|---|
-| ![Amount1000 ready to insert](media/interface-credit-1000-confirm.png) | ![Additional amount4000 ready to insert](media/interface-credit-4000-confirm.png) | ![Funded game after both additions](media/interface-funded-base.png) |
+| ![Amount1000 ready to insert](media/interface-credit-1000-confirm.png) | ![Additional amount 4000 ready to insert](media/interface-credit-4000-confirm.png) | ![Funded game after both additions](media/interface-funded-base.png) |
 
-These six pictures come from the selected **c4d5866b** build. All nine current captures have verified raw CRC/SHA and exact PNG-to-RGB565 round trips; five UI frames match all 217,156 host-reference pixels each. [Capture manifest](media/manifest.json) · [Native interface checks](../release/credit-start-v0.2.5/device-checks.json)
+These six pictures come from the selected **c4d5866b** build. All nine captures from that historical interface check have verified raw CRC/SHA and exact PNG-to-RGB565 round trips; five UI frames match all 217,156 host-reference pixels each. [Capture manifest](media/manifest.json) · [Native interface checks](../release/credit-start-v0.2.5/device-checks.json)
 
 | Insert selected at zero | Cancel selected at zero |
 |---|---|
@@ -114,9 +116,13 @@ The selected original CameraFit layout is installed, with 217,156 matching refer
 
 Hold the large left button to start or stop infinite autoplay. Finite run counts and stake-based loss/single-win limits are available in Menu. Starting a new infinite run clears those stop limits. Manual activation or opening Menu stops autoplay; insufficient balance also stops it. Turbo remains selectable.
 
-The current device check covers Duel introduction, all 10 free spins, Summary and the next paid Base spin; Summary-to-Base took 1.352 seconds. It used sound on, music off and volume 1%. The VS subset averaged 28.23 FPS over 254 intervals, worst 78.605 ms. The full panel-motion sample averaged 35.40 FPS over 1,507 intervals; neither result is a minimum or heavy-Train measurement. [Current evidence](../release/development-credit-start-v0.2.5.json) · [Earlier manual stop/restart coverage](../release/development-continuous-auto-v0.2.5.json) · [Reference timing and current offline policy](../assets/autoplay-policy.json). Infinite continuation removes the original extra idle-click wait; full cinematic layers are unfinished.
+The earlier QA2 native check completed Train, Duel and Dead Man's Hand/Showdown into the next paid Base spin without stopping infinite autoplay. It used volume 1%, sound on/music off. Its127-interval VS subset averaged 27.86 FPS and the worst partial interval observed by the end of that case was 70.201ms. Duel/Dead invalidated source-backed ownership with an unsupported fallback. These are QA2 observations, not complete timing measurements of the final menu/volume image. [Exact bonus evidence](evidence/v0.2.10-bonus-continuation/README.md) · [Historical v0.2.5 stop/restart coverage](../release/development-continuous-auto-v0.2.5.json) · [Source timing and offline policy](../assets/autoplay-policy.json).
 
-Menu also provides stakes, bonus purchases, session history, information, brightness, INSERT CREDITS and sound/music/volume settings. Preference storage uses versioning/CRC. The current controlled USB reset clears credits, current round and history, and preserves the tested 1% volume/sound-on/music-off preferences. Older round-resume records describe historical builds. This check is not complete brownout endurance or every original interrupted-round flow.
+Menu also provides stakes, bonus purchases, history, information, brightness, INSERT CREDITS and sound/music/volume. The small version label follows the built version. Preference storage uses versioning/CRC. The final v0.2.10 native check verifies small-down, large-up, hold-back without a second step and a fresh-zero reboot retaining the requested 10%, sound on/music off. It is not brownout endurance or every interrupted-round flow. [Current menu/volume evidence](evidence/v0.2.10-menu-volume/README.md).
+
+| Current Menu | Current Volume |
+|---|---|
+| ![v0.2.10 native menu version](media/v0.2.10/menu-version-ten.png) | ![v0.2.10 native large-up small-down volume](media/v0.2.10/volume-ten.png) |
 
 ## Earlier diagnostic effects captures
 
@@ -126,7 +132,7 @@ These show actual device effects, but their setups are diagnostic. They are **no
 |---|---|
 | ![Historical native VS diagnostic](media/vs-diagnostic-v0.2.4.png) | ![Forced native 25-sticky diagnostic](media/train-25-wilds-diagnostic.png) |
 
-The heavy Train scene remains below the 30 FPS target. Current captures cannot establish optical tearing, original GPU pixels or full animation/sound parity. Every gallery file records its source, conversion, version and checksum in [the capture manifest](media/manifest.json).
+The historical forced 25-sticky Train case was below 30 FPS; heavy-effect timing has not been remeasured in the final image. Current captures cannot establish optical tearing, original GPU pixels or full animation/sound parity. Every gallery file records its source, conversion, version and checksum in [the capture manifest](media/manifest.json).
 
 ## What remains
 

@@ -1,6 +1,8 @@
 # Changelog
 
-## v0.2.10 — normal local build installed; GitHub checkpoint pending
+## v0.2.10 — development preview
+
+- Refresh README/build information, the feature guide and native gallery at this tenth-version checkpoint. Include four current host gameplay GIFs: paid spins12s, Duel22s, Train20s and Dead Man's Hand/complete Showdown21s, with exact source/trace/timing provenance. Preserve historical media labels.
 
 - Show the full credit editor from boot. The first large-button tap increments the highlighted zero immediately; right tap moves focus and right hold opens settings from boot. Preserve four integer digits, separate Insert admission and zero actual credits until confirmation. Cancel discards the draft and returns to the unfunded game. QA2 was installed in OTA0 with full app readback and fresh mapped boot proofs. Both native boot/first-tap frames match all 217,156 host pixels; no card resize or premature credit insertion. [Native evidence](docs/evidence/v0.2.10-credit-direct/native-checks.json)
 - Add optional on-device AES/CTR-DRBG known-answer preflight with a quiet, hosted-I/O-free bridge; a failed preflight retains the unfunded settings UI. Actual QA2 boot self-tests pass in about429ms; a paid spin consumes the cryptographic service. A labelled simulated source failure preserves the next stake/counters and leaves quiet volume accessible. Reset restores healthy fresh-zero startup at1%, sound on/music off. Build receipts bind explicitly requested diagnostic features. QA prereleases remain separate from the eventual v0.2.10 publication.
@@ -13,7 +15,7 @@
 - Route outcome selection through fallible injected-word APIs with whole-action Game/App commit on success. Fault injection preserves stakes, free-spin counts, pickups, bonus confirmations and autoplay state. Preserve deterministic host replay: 400 complete paid rounds match the retained pre-change library byte-for-byte. Twenty-one imported upstream C/header/license files match the official Mbed TLS tag after mechanical private-namespace/include changes; two local configuration headers have separate hashes. This does not establish physical entropy quality or original math parity.
 - Calculate legacy reel travel only for visible moving fallback columns. Retained backings and stationary phases no longer calculate five unused trajectories per canvas draw. All 18 targeted tests pass, and 60 full host diagnostic frames match the pre-change library byte-for-byte. Native timing benefit remains unmeasured.
 - Add a reproducible original-glyph host workload and record two rejected sampler experiments. Both preserved checked pixels, but neither improved host timing. Those experiments were not adopted into the production sampler. [Measurements and scope](docs/RENDER_PERFORMANCE.md)
-- Original countup/native win orchestration and the GitHub checkpoint remain pending.
+- Original countup/native win orchestration remains pending.
 - Add all eleven original outer text scale/color recipes and literal queue/future behavior; 6,006 source-replayed states and event order pass. Add float RGBA font modulation preserving the authored bright pulse; twenty independent original-PNG CPU cases pass. Fourteen focused tests pass and the library typechecks for Xtensa. The live text actor and native win orchestration remain pending. [Scope](docs/TEXT_PRESENTATION.md)
 
 ## v0.2.9 — installed, native Base/VS continuation checked

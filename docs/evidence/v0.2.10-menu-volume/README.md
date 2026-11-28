@@ -1,6 +1,6 @@
 # v0.2.10 menu version and volume
 
-Installed normal development image: **1,220,016 bytes**, SHA256 `f3279996e21a3e4ce8970b0ea80168a9cc82272685d385f8901e3e070527877d`. Exact production source: `40912f058e3bf75736806387a473e84790cf66a9`. This checkpoint is local; the published GitHub release/media remain v0.2.5.
+Installed normal development image: **1,220,016 bytes**, SHA256 `f3279996e21a3e4ce8970b0ea80168a9cc82272685d385f8901e3e070527877d`. Exact production source: `40912f058e3bf75736806387a473e84790cf66a9`. This records the actual v0.2.10 native installation. Source publication, release upload and device checks are separate outcomes.
 
 - A small gray version label follows the built Cargo version on every Menu page.
 - The factory default remains10%. Both forced startup volume caps are removed; saved percentages and mute are retained.

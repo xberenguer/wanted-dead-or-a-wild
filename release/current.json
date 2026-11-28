@@ -1,20 +1,26 @@
 {
   "schema": 1,
-  "version": "0.2.5",
+  "version": "0.2.10",
   "channel": "development preview",
   "repository": "https://github.com/xberenguer/wanted-dead-or-a-wild",
-  "tag": "v0.2.5",
+  "tag": "v0.2.10",
   "source": {
-    "commit": "24846fe290e51cf61ba9c1637d883697c50e0bab",
-    "fingerprints": "release/credit-start-v0.2.5/source-files.json",
-    "scope": "Exact production source fingerprints recorded before and after the SDK build. Documentation/evidence are committed separately."
+    "commit": "40912f058e3bf75736806387a473e84790cf66a9",
+    "fingerprints": "release/wanted-waveshare-v0.2.10.build.json",
+    "scope": "Exact production source/patch/assets fingerprinted before and after native compilation; publication/documentation commit is separate"
   },
   "firmware": {
-    "filename": "wanted-waveshare-v0.2.5.bin",
-    "sha256": "c4d5866babf401951c98cd4167b519e358a56f7ba7d8251f8cbf1880a0a28707",
-    "bytes": 1076544,
-    "app_offset": "0xef0000",
-    "app_limit_bytes": 1114112
+    "filename": "wanted-waveshare-v0.2.10.bin",
+    "sha256": "f3279996e21a3e4ce8970b0ea80168a9cc82272685d385f8901e3e070527877d",
+    "bytes": 1220016,
+    "elf_sha256": "fc1d3b7340b88ad1e03e3154419b918b5f30f5d6d7b782bafdb37086d4fcc16a",
+    "app_offset": "0x200000",
+    "app_slot": "ota0",
+    "app_limit_bytes": 5701632,
+    "requested_features": [],
+    "declared_default_features": [
+      "rng-self-test"
+    ]
   },
   "device": {
     "target": "Waveshare ESP32-S3-Touch-AMOLED-1.75C",
@@ -24,65 +30,62 @@
     ],
     "flash_bytes": 33554432,
     "psram_bytes": 8388608,
-    "installation_scope": "App-only update for the existing verified custom layout; not a generic clean-device installer."
+    "installation_scope": "App-only update of an existing verified32MB layout with enlarged OTA0; not a clean-device or legacy-OTA1 installer",
+    "partition_table_hash_scope": "First3072 bytes of the mapped native partition table",
+    "partition_table_sha256": "01559cbfa7d900073bed5db41ed15543b878f2648f93eda3a347a10f53f85551"
   },
   "installation": {
+    "installed": true,
     "readback_verified": true,
-    "evidence": "release/credit-start-v0.2.5/app-install.json",
-    "protected_assets": "Pinned asset headers/protected regions checked by the updater. Earlier full asset readbacks remain separate evidence; this app-only update does not reread every asset payload."
+    "evidence": "docs/evidence/v0.2.10-menu-volume/install.json",
+    "protected_assets": "Full protected spans checked by native MD5 against prior raw/SHA256-verified snapshots. App envelope read byte-for-byte; not a fresh full-flash SHA256 read."
   },
   "checks": {
     "host": {
       "passed": true,
-      "tests": 345,
-      "test_executables": 44,
+      "tests": 478,
+      "test_executables": 70,
       "warning_clean": false,
-      "warning_categories": [
-        "methods `run`, `generation`, and `id` are never used",
-        "variant `InvalidState` is never constructed",
-        "methods `phase` and `cancelled` are never used",
-        "unused import: `self`"
-      ],
-      "evidence": "release/credit-start-v0.2.5/host-checks.json"
+      "evidence": "docs/evidence/v0.2.10-menu-volume/host-checks.json"
     },
     "standalone": {
       "passed": true,
-      "tests": 33,
+      "tests": 40,
       "additional_checks": [
         "three compare-only Node source replays",
-        "four Python cleanup safety tests"
+        "14 builder tests",
+        "five cleanup tests",
+        "14 release-verifier tests",
+        "upstream primitive/bridge sanitizer checks"
       ],
-      "evidence": "release/credit-start-v0.2.5/standalone-checks.json"
+      "evidence": "docs/evidence/v0.2.10-menu-volume/standalone-checks.json"
     },
     "native": {
       "passed": true,
-      "evidence": "release/credit-start-v0.2.5/device-checks.json",
+      "evidence": "docs/evidence/v0.2.10-menu-volume/native-checks.json",
       "checks": [
-        "freshzero boot; preferences retained",
-        "startup oneSelect opens credits",
-        "zero insertion rejected andcancel leavesbalance0",
-        "1000 insertion no wager; nextinput remainsseparate",
-        "menu additional4000 exactlyonce; balance5000",
-        "quiet volume1to0to1; channels unchanged",
-        "firstpaidspin single200minor debit",
-        "full10FS Duel infiniteauto to nextpaidBaseSpin",
-        "controlledUSBreset dropsgame/credits/history andkeepsquietprefs",
-        "five native UI frames match217156 host reference pixels each; all initial funding zero readouts show four integer digits; slim focus has no arrows; paid spin preserves942 original green title pixels"
+        "fresh-zero boot and default target primitive self-test",
+        "first large press increments once without resizing/funding/wager",
+        "separate credit insertion and real cryptographic paid spin",
+        "forced diagnostic commands disabled and ignored",
+        "visible menu version; large-up/small-down and hold-back without extra step",
+        "requested10% retained after controlled fresh-zero reboot with sound on/music off"
       ],
-      "host_native_hud_pixels": 9797,
-      "original_green_title_pixels_in_paid_spin": 942,
-      "crc_matched_frames": 9,
-      "host_reference_matched_frames": 5,
-      "reference_scope": "Rust host funding UI versus native framebuffer; not an original casino-form or GPU identity claim."
+      "host_reference_matched_credit_frames": 3,
+      "host_reference_matched_menu_volume_panels": 5,
+      "pixels_per_credit_frame": 217156,
+      "pixels_per_menu_volume_panel": 92480,
+      "reference_scope": "Host renderer against actual framebuffer, not original casino GPU identity or optical/audio acceptance"
     }
   },
   "quiet_test_settings": {
     "volume_percent": 1,
     "sound": true,
     "music": false,
-    "physical_audio_acceptance": "Not independently established by software counters."
+    "requested_final_volume_percent": 10,
+    "physical_audio_acceptance": "Not established by software counters"
   },
-  "boot_policy": "Each boot resets credits, active rounds, bonuses and history to zero/new gameplay; preferences remain and autoplay is off.",
+  "boot_policy": "Reset credits, rounds, history and autoplay; retain preferences. Default10% with no forced saved-volume cap.",
   "credit_ui": {
     "minimum_integer_digits": 4,
     "maximum_insert_minor": 999999999,
@@ -90,18 +93,20 @@
     "presentation": "User-requested offline funding adaptation with original Wanted background/fonts and clear selected-action markers."
   },
   "performance": {
-    "scope": "Firmware panel-motion/VS counters during normal-mode instrumented Duel QA; no minimum-FPS, heavy Train or optical acceptance claim.",
-    "panel_motion": {
-      "count": 1507,
-      "avg_us": 28246,
-      "worst_us": 78605
-    },
-    "vs_panel_subset": {
-      "count": 254,
-      "avg_us": 35423,
-      "worst_us": 78605
-    },
-    "summary_to_base_wall_seconds": 1.352
+    "scope": "No new complete gameplay-cadence measurement on final normal menu/volume image",
+    "historical_qa2": {
+      "app_sha256": "7f99ded2617323b0113957fbe7301561ccb6aec6477b5a4cb680b20dc22de1de",
+      "evidence": "docs/evidence/v0.2.10-bonus-continuation/native-checks.json",
+      "all_three_features_continue_to_next_paid_base_spin": true,
+      "vs_subset_intervals": 127,
+      "vs_subset_average_fps": 27.86116016064701,
+      "duel_case_worst_partial_us": 70201,
+      "unsupported_owner_fallback_modes": [
+        "Duel",
+        "Collect/Showdown"
+      ],
+      "scope": "Same-mode partial-transfer counter deltas; scene/full transfers excluded. Not a minimum-FPS, heavy-Train or optical acceptance claim."
+    }
   },
   "required_assets": {
     "assets/wanted-assets.bin": {
@@ -161,51 +166,57 @@
     }
   },
   "known_gaps": [
-    "Original proprietary outcome probabilities/reel strips are unavailable; measured provisional model differs materially from original RTP.",
-    "Original startup/preloader, animated bonus introductions/reveals/results and broader sound synchronization remain unfinished.",
-    "Train carriage/rails/focus, background lighting and full ordinary green-line/countup sequencing remain unfinished.",
-    "Earlier heavy Train checkpoint averaged 16.579 FPS; consistent 30 FPS and optical/reference acceptance are not established.",
-    "Current firmware build still depends on local ESP toolchain/linker/vendor setup; clean-clone firmware builds are not verified."
+    "Original proprietary reel strips/server probabilities remain unavailable; provisional measured returns differ materially from original RTP.",
+    "Original startup/preloader, animated bonus transitions/results and wider sound choreography remain unfinished.",
+    "Train carriage/rails/focus, lighting and full ordinary-win green-line/countup sequencing remain unfinished.",
+    "Source-backed ownership invalidates in Duel/Dead feature transitions; legacy fallback remains after these modes.",
+    "QA2 VS subset averaged27.86FPS. Consistent30FPS, heavy-Train timing on final image and optical/audio acceptance are unproven.",
+    "Firmware build depends on a local ESP toolchain/linker/vendor setup; clean-clone firmware builds and a generic installer remain unverified."
   ],
-  "evidence_sha256": {
-    "release/credit-start-v0.2.5/standalone-checks.json": "c83b73ea19ee60c1fa1bdc88ca2129e6f83bbead89220479987298d3fee8f319",
-    "release/credit-start-v0.2.5/boot.log": "c4166438e85815ae976653ce200f08318cbd06dc34c741c807ad8e356e09702d",
-    "release/credit-start-v0.2.5/independent-review.json": "23e2dcfc4b9dc9c2d4aad619709bd2dc961bc5093ac935c17d1e7c2b0621974f",
-    "release/credit-start-v0.2.5/focused-tests.log": "257bf85bf3180e2b451844de463837c3e1af382ce7ca45f29a5f9a4edc905a96",
-    "release/credit-start-v0.2.5/app-install.json": "454043fb75a9691d6caaaa0064287239d5026ae3e15e1282fbab39923f71fa3c",
-    "release/credit-start-v0.2.5/sdk-build.log": "18cb07dd2fdf2a8a6c98fd44bfae0f8b4aadc2405bab15534fb03568ac574bcd",
-    "release/credit-start-v0.2.5/hud-pixel-proof.json": "608b06e7d9f786d87ce6c39156cd71f9d5a07989d0945971a1f258eea952256e",
-    "release/credit-start-v0.2.5/host-checks.json": "7d44fcd6b011cc4a947723568bccc16505249c79753a6376f0359f1b2721172e",
-    "release/credit-start-v0.2.5/host-tests.log": "2c9825497cc94379abcfe6c66b5f0a90f23bbbcdd0dba60e250caceba2fc389a",
-    "release/credit-start-v0.2.5/source-files.json": "1a35cac5955d2841c08e63500c423243bc68eeba92639484f0f3c4f06b22914e",
-    "release/credit-start-v0.2.5/startup-native.png": "1cb7faefc4e022c67aac5398e1753dfb46033a3ea8e5c1640b02fa2ab71adc1b",
-    "release/credit-start-v0.2.5/device-checks.json": "36b1eb99927948834a68dbd03edf93fb6660a8da2598da9117d89c5c5a2a30af",
-    "release/credit-start-v0.2.5/hud-review.json": "c6f803cfd3a4926e9f33805232507c6b42a36f225951119bd5182d423943a719",
-    "release/credit-start-v0.2.5/device-serial.log": "c969a2104266802d7f7a590515c265c97a7fc1f14b83cfa0a64cfd6d8f44ed2a",
-    "release/host-recordings-v0.2.5/gif-inspection.json": "3ced2c475ef50a78baba3ae6d2bd624201cac04815791b99bd73813607c88201",
-    "release/host-recordings-v0.2.5/source-audit.json": "49648e3579d797b89072aca587369793944ba536bde4af49dc10c2a4c5048ccb",
-    "release/host-recordings-v0.2.5/REPORT.json": "9682415a4ebfb1b9db546c417d9a71cb9aeab6a2260790b6e40d00b9b3b9d430",
-    "release/host-recordings-v0.2.5/trace-review.json": "5c3c240319efb0e0dfa833331cd589c61e093530a537c25efce7f701c2d3aa96",
-    "release/host-recordings-v0.2.5/REPORT.md": "d998df31689e5d1e47f2e0e80674d11b2a1e65d4c7ccd49b60d9574d37ea536b",
-    "docs/media/animations.json": "b5ee04379c45149bf3e53e7f221e0b9bdd9421afac5122d63079a99e3ac613ac"
-  },
   "showcase_media": {
     "native_capture_manifest": "docs/media/manifest.json",
-    "native_captures": 24,
+    "native_captures": 32,
     "host_animation_manifest": "docs/media/animations.json",
-    "host_animations": 3,
-    "source_seconds": 54,
-    "independent_review": "release/host-recordings-v0.2.5/REPORT.md",
-    "scope": "Silent continuous recordings of the unchanged Rust port on the host computer. Source clock: 30 FPS; encoded 352x352 with a 255-color GIF palette. This is not physical-device FPS or original casino odds.",
-    "recorder_snapshot_commit": "7f5ed3e4925b3fe364f5d8bd3752bbff1d8f33bb",
-    "recorder_snapshot_scope": "Exact exported recorder file snapshot; original source_commit fields in the immutable animation manifest identify the earlier recording base."
+    "host_animations": 4,
+    "source_seconds": 75,
+    "verification": "docs/evidence/v0.2.10-publication/media-checks.json",
+    "recorder_snapshot_commit": "a3db542439c030444ae23b22eb93dbb314acd0e1",
+    "scope": "Silent352x352 continuous deterministic host recordings;30FPS source clock, exact GIF durations. Separate from native performance and original odds."
   },
-  "record_role": "Published v0.2.5 release evidence; latest_device identifies a later local device installation without relabelling old captures.",
+  "record_role": "v0.2.10 development release checkpoint; production build, publication commit and physical acceptance remain separate facts",
   "latest_device": {
     "version": "0.2.10",
     "firmware_sha256": "f3279996e21a3e4ce8970b0ea80168a9cc82272685d385f8901e3e070527877d",
     "installed": true,
     "readback_verified": true,
     "evidence": "release/development-v0.2.10.json"
+  },
+  "evidence_sha256": {
+    "docs/evidence/v0.2.10-menu-volume/README.md": "624acd07f21a52e79f81736d36bd3db044de394423d26a8e96a7c6e91fec7365",
+    "docs/evidence/v0.2.10-menu-volume/frames.json": "103904d1c0ced456fc9d43a3557643db058c72fc9f9fb3d3f5bf90444d2f522d",
+    "docs/evidence/v0.2.10-menu-volume/host-checks.json": "5d7c7d33679780c2568ed409fbaf073dc6369634eaa12ff517949911033dafca",
+    "docs/evidence/v0.2.10-menu-volume/host-menu-one.png": "c745db6ce7c5d97f38c011fd63e0d19e484dee09e0c2be3e7976d12b021991b5",
+    "docs/evidence/v0.2.10-menu-volume/host-menu-ten.png": "865119f71e88bd4e512ea52e2ad4efd97f97698351dcb6652cb13c2e6c023ffb",
+    "docs/evidence/v0.2.10-menu-volume/host-tests.log": "e2e7eb340ae19f908c62d138339f2bb015e21a7c6d58ad74b2560111c855448e",
+    "docs/evidence/v0.2.10-menu-volume/host-volume-one.png": "914718642efc3c950075786c2ecfbbd6195fca9850f8535e191f075a226ef65d",
+    "docs/evidence/v0.2.10-menu-volume/host-volume-ten.png": "db06f7b31a934ec452bc525793eec8503e18ba2003f3c24f01a832c7a8a9b61f",
+    "docs/evidence/v0.2.10-menu-volume/host-volume-zero.png": "e45d892b1a0d1c4808ddd4237948af5ff4288c902ca7009e4206f696501087d8",
+    "docs/evidence/v0.2.10-menu-volume/install.json": "4547d6bb27565814290bd034b3c3740b7d7b5a4ec59091f3aff44bf80cfa5813",
+    "docs/evidence/v0.2.10-menu-volume/native-boot-zero.png": "c33e2b2d0524598c3b6b96e1eaf711a2167ad29ebda51ab565345b5b535698a9",
+    "docs/evidence/v0.2.10-menu-volume/native-checks.json": "69f62ae80f1d3f46ed5a7568b0b8a0dd555394dc51fb794c514f1e959d8520e8",
+    "docs/evidence/v0.2.10-menu-volume/native-first-press.png": "03f25cd555a0e113d6af7c562998a696f7bfc0bf7766e826590db451250e7555",
+    "docs/evidence/v0.2.10-menu-volume/native-menu-version-one.png": "c745db6ce7c5d97f38c011fd63e0d19e484dee09e0c2be3e7976d12b021991b5",
+    "docs/evidence/v0.2.10-menu-volume/native-menu-version-ten.png": "865119f71e88bd4e512ea52e2ad4efd97f97698351dcb6652cb13c2e6c023ffb",
+    "docs/evidence/v0.2.10-menu-volume/native-startup-ten.png": "c33e2b2d0524598c3b6b96e1eaf711a2167ad29ebda51ab565345b5b535698a9",
+    "docs/evidence/v0.2.10-menu-volume/native-volume-one.png": "914718642efc3c950075786c2ecfbbd6195fca9850f8535e191f075a226ef65d",
+    "docs/evidence/v0.2.10-menu-volume/native-volume-ten.png": "db06f7b31a934ec452bc525793eec8503e18ba2003f3c24f01a832c7a8a9b61f",
+    "docs/evidence/v0.2.10-menu-volume/native-volume-zero.png": "e45d892b1a0d1c4808ddd4237948af5ff4288c902ca7009e4206f696501087d8",
+    "docs/evidence/v0.2.10-menu-volume/standalone-checks.json": "8e50e6d8a08329b5768d9af5a84c07ca753ab0968046f72994239eec6e217f8e",
+    "docs/evidence/v0.2.10-publication/media-checks.json": "78ce840a996a429373a405d7446182a180cffb0cfa1918657aa0f1c95ffa6cc5",
+    "release/development-v0.2.10.json": "134c05f2cc7579195051a8d15e5d3dddaf430eafd4ed2c1e3050209375693dbf",
+    "release/wanted-waveshare-v0.2.10.build.json": "393ccbea65c73bcb096dd7672a289bdaa7eebf7b700b57ca2a4bd7c9b2d2a187",
+    "release/notes-v0.2.10.md": "75a132648b1d18bc162873d29a284142dd0e1c46b544238dcb9b94faf2a427b6",
+    "docs/media/manifest.json": "3cd16bf529acf7df4a66f91c226dc8a44bade511e70d24859032db7f0109c35c",
+    "docs/media/animations.json": "bce4b1e5bebd9e9dd7d1cbe28e8957d1fef680e783856be353ffabd4c115a5ba"
   }
 }

@@ -1,23 +1,23 @@
 # GitHub, builds and current artifacts
 
-Repository: `xberenguer/wanted-dead-or-a-wild`, private by default. The user requested the initial upload now at the current v0.2.5 development checkpoint; future milestone releases remain every tenth patch version. [Release process](../RELEASE_PROCESS.md)
+Repository: `xberenguer/wanted-dead-or-a-wild`. Preserve its existing visibility. The initial v0.2.5 preview was an authorized exception; milestone releases update source, firmware, README, guides, screenshots and animations every tenth patch, starting with v0.2.10. [Release process](../RELEASE_PROCESS.md)
 
 ## Which build is current?
 
 Use [release/current.json](../release/current.json) for current source, installed app/asset hashes, completed checks and pending work. [Changelog](../CHANGELOG.md) explains changes. A build, readback, native test and original-reference acceptance are different states.
 
-**v0.2.5 development preview:** [firmware and release assets](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.5). The version-specific [wanted-waveshare-v0.2.5.bin](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/download/v0.2.5/wanted-waveshare-v0.2.5.bin) is **1,076,544 bytes**, SHA256 `c4d5866babf401951c98cd4167b519e358a56f7ba7d8251f8cbf1880a0a28707`, built from code checkpoint `24846fe290e51cf61ba9c1637d883697c50e0bab`. Full app readback, native interface/credit/autoplay checks, 345 host tests and 33 standalone tests pass. [Current metadata](../release/current.json) records exact evidence and keeps the code/build checkpoint separate from the publication commit. This is a development image for the verified device layout, not a general first-time installer or full-fidelity game.
+**v0.2.10 development preview:** [firmware and release assets](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.10). The version-specific [wanted-waveshare-v0.2.10.bin](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/download/v0.2.10/wanted-waveshare-v0.2.10.bin) is **1,220,016 bytes**, SHA256 `f3279996e21a3e4ce8970b0ea80168a9cc82272685d385f8901e3e070527877d`, built from production checkpoint `40912f058e3bf75736806387a473e84790cf66a9`. Full staged-envelope readback, native menu/credit/volume/RNG checks,478 host tests and 40 standalone firmware-module tests pass. Metadata keeps the production build and publication commit separate. This development image requires the verified 32 MB layout with an enlarged OTA0 at`0x200000`; it is not a first-time installer and does not fit the old OTA1 slot.
 
 The generic local `release/wanted-waveshare.bin` is the preserved **v0.2.4 rollback**, not the current app. Its SHA256 is `12984dbad78d19526146ef2b7cec5b21670e8be51e2614e2064f9c0b00edccd8`. Development images and future GitHub attachments must be selected by their explicit build filename/hash and matching verification record. Do not offer the generic rollback file as “latest”.
 
-The current target is the 32MB-flash Waveshare ESP32-S3-Touch-AMOLED-1.75C. Existing images assume this device's verified custom partition layout and separate base/upper/optional assets. This is not a generic clean-device installer. Flash instructions must list all required image offsets/ABIs and preserve unrelated partitions/save data; never use a full-chip erase as an ordinary update.
+The current target is the 32 MB-flash Waveshare ESP32-S3-Touch-AMOLED-1.75C. Existing images assume this device's verified custom partition layout and separate base/upper/optional assets. This is not a generic clean-device installer. Flash instructions must list all required image offsets/ABIs and preserve unrelated partitions/save data; never use a full-chip erase as an ordinary update.
 
 ## Host build
 
 From the repository root:
 
 ```sh
-cargo +stable test --locked --all-targets
+cargo +stable test --locked --all-targets --features rng-self-test
 cargo +stable run --release --bin preview -- base preview.ppm
 ```
 
@@ -30,7 +30,7 @@ The included workflow uses Node24 for compare-only source fixtures, stable Rust 
 The local firmware build is:
 
 ```sh
-python3 tools/build.py
+python3 tools/build.py --app-slot ota0
 ```
 
 It is **not yet a verified clean-clone build**. Current configuration uses:
@@ -44,7 +44,7 @@ It is **not yet a verified clean-clone build**. Current configuration uses:
 | Output | Workspace-relative external work directory | Explicit build-output argument |
 | Assets/layout | Committed converted packs and this device ABI | Versioned image/partition manifest and guarded installer |
 
-The output is `release/wanted-waveshare-v<version>.bin` with a matching `.build.json` receipt. The generic recovery image is never overwritten. Existing differing versioned images require `--replace`; keep installed/rollback copies before replacing a development candidate. The helper checks both package versions, source/patch/asset fingerprints before and after compilation, and the explicitly selected partition capacity before promoting output. `--app-slot ota0` permits the larger legacy partition's capacity for a **separate guarded migration**; it does not install, change the partition table or establish that the image is booted there. The default remains the current `ota1` 0x110000-byte slot.
+The output is `release/wanted-waveshare-v<version>.bin` with a matching `.build.json` receipt. The generic recovery image is never overwritten. Existing differing versioned images require `--replace`; keep installed/rollback copies before replacing a development candidate. The helper checks both package versions, source/patch/asset fingerprints before and after compilation, and the explicitly selected partition capacity before promoting output. `--app-slot ota0` permits the larger legacy partition's capacity for a **separate guarded migration**; it does not install, change the partition table or establish that the image is booted there. The helper's legacy default is `ota1`, with a0x110000-byte capacity; v0.2.10 requires explicit`--app-slot ota0`. This is a build capacity check, never a flash command.
 
 `ESP_PYTHON` and `ESPTOOL_PY` override conversion helpers; `CARGO_TARGET_DIR` overrides the SDK cache. Cargo runs offline with the lockfile. HAL and storage patches are committed with upstream revisions/licenses. Firmware CI and a clean-machine proof remain work to do; host CI does not substitute for them.
 
@@ -56,7 +56,7 @@ A source export without game assets needs an explicit fixture/acquisition strate
 
 ## Gameplay animations
 
-The README embeds the guaranteed GitHub-compatible GIF format: [normal paid spins](media/host-paid-spins.gif), [Duel at Dawn](media/host-duel-at-dawn.gif) and [Train sticky Wilds](media/host-train-sticky-wilds.gif). They are actual same-core host recordings,352×352, silent, with exact 12/22/20 second source durations and no speedup. Individual files are below 8.1MB.
+The README embeds the guaranteed GitHub-compatible GIF format: [normal paid spins](media/host-paid-spins.gif), [Duel at Dawn](media/host-duel-at-dawn.gif), [Train sticky Wilds](media/host-train-sticky-wilds.gif) and [Dead Man's Hand/Showdown](media/host-dead-mans-hand.gif). They are actual same-core host recordings,352×352, silent, with exact 12/22/20/21 second source durations and no speedup. Each GIF must remain below 10 MiB; exact encoded sizes and durations are recorded in the manifest.
 
 [animations.json](media/animations.json) is separate from the native PNG manifest. It pins GIF and trace hashes, the unchanged native-build reference, production/recorder source, committed assets, seeded input flow, real stake/buy debits, frame counts and encoder settings. The native-build hash is a source-reference identity; it does not claim these host frames came from the physical binary. [Run the recorder](media/recorder/README.md)
 
@@ -70,4 +70,4 @@ Use actual framebuffer captures or recorded footage. Keep capture source version
 
 Local release logs contain machine paths, serial-port names and some device identifiers. These are not credentials, but review/redact unnecessary identifiers before expanding distribution. The readiness scan found no supported private-key/PAT/API-key/Bearer pattern in the tracked snapshot; repeat it after staging the final changes. Backups, build caches and firmware binaries stay outside source history under the current ignore policy. Review nested release directories too: the current binary ignore rule covers top-level `release/*.bin` only.
 
-Current source has no selected project-wide source-code license. Vendored driver licenses and original-game asset ownership remain separate. Private publication is not described as public asset clearance or a grant of a new license to the original materials.
+Current source has no selected project-wide source-code license. Vendored driver licenses and original-game asset ownership remain separate. Repository visibility does not establish asset clearance or grant a new license to the original materials.

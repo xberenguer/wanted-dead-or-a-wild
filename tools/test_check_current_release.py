@@ -101,10 +101,16 @@ class ReleaseEvidenceTests(unittest.TestCase):
             self.check(changed)
 
     def test_recorded_device_cannot_borrow_another_app_identity(self):
-        current = copy.deepcopy(self.current)
-        current['latest_device']['firmware_sha256'] = current['firmware']['sha256']
-        with self.assertRaisesRegex(ValueError, 'Device pointer mismatch'):
-            self.check(current=current)
+        actual = self.current['latest_device']['firmware_sha256']
+        # At a publication checkpoint the published and device images may be
+        # identical. Always supply a genuinely different negative identity.
+        candidates = {self.current['firmware']['sha256'], '0' * 64} - {actual}
+        self.assertTrue(candidates)
+        for identity in candidates:
+            current = copy.deepcopy(self.current)
+            current['latest_device']['firmware_sha256'] = identity
+            with self.subTest(identity=identity), self.assertRaisesRegex(ValueError, 'Device pointer mismatch'):
+                self.check(current=current)
 
     def test_failed_native_smoke_is_rejected_even_with_updated_file_digest(self):
         pointer = self.current['latest_device']['evidence']
@@ -115,7 +121,11 @@ class ReleaseEvidenceTests(unittest.TestCase):
         payload = json.dumps(native).encode()
         record['evidence_sha256'][path] = hashlib.sha256(payload).hexdigest()
         changed = Overlay(self.evidence, {path: payload, pointer: json.dumps(record).encode()})
+        # Check the device boundary directly, even when the published release
+        # legitimately refers to that same native report and rejects it first.
         with self.assertRaisesRegex(ValueError, 'Device native evidence mismatch'):
+            checker.check_development(changed, self.current['latest_device'])
+        with self.assertRaisesRegex(ValueError, '(Device native|Native) evidence mismatch'):
             self.check(changed)
 
     def test_asset_corruption_is_rejected(self):

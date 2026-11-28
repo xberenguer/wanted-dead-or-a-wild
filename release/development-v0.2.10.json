@@ -1,6 +1,6 @@
 {
   "version": "0.2.10",
-  "status": "Installed local development checkpoint; GitHub publication/media refresh pending",
+  "status": "Installed and native-checked normal v0.2.10 development image; publication receipt is separate",
   "source_equivalent_commit": "40912f058e3bf75736806387a473e84790cf66a9",
   "source": {
     "commit": "40912f058e3bf75736806387a473e84790cf66a9",
@@ -42,8 +42,7 @@
   "limits": [
     "Original weighted outcome model and remaining cinematic/countup/lighting presentation are unfinished",
     "No new complete gameplay FPS, optical/audio acceptance or independent entropy/certification claim",
-    "Earlier QA2 three-bonus continuation and sub-30FPS VS/unsupported ownership observations remain historical, not retested across all features in this final image",
-    "GitHub published release and public GIFs remain v0.2.5 pending the v0.2.10 publication checkpoint"
+    "Earlier QA2 three-bonus continuation and sub-30FPS VS/unsupported ownership observations remain historical, not retested across all features in this final image"
   ],
   "evidence_sha256": {
     "docs/evidence/v0.2.10-menu-volume/frames.json": "103904d1c0ced456fc9d43a3557643db058c72fc9f9fb3d3f5bf90444d2f522d",
@@ -65,6 +64,6 @@
     "docs/evidence/v0.2.10-menu-volume/native-volume-ten.png": "db06f7b31a934ec452bc525793eec8503e18ba2003f3c24f01a832c7a8a9b61f",
     "docs/evidence/v0.2.10-menu-volume/native-volume-zero.png": "e45d892b1a0d1c4808ddd4237948af5ff4288c902ca7009e4206f696501087d8",
     "docs/evidence/v0.2.10-menu-volume/standalone-checks.json": "8e50e6d8a08329b5768d9af5a84c07ca753ab0968046f72994239eec6e217f8e",
-    "docs/evidence/v0.2.10-menu-volume/README.md": "ae7fde3692f671ad55b0f990ebdd0642ec695284d313c01e9fa0d779b21f6d51"
+    "docs/evidence/v0.2.10-menu-volume/README.md": "624acd07f21a52e79f81736d36bd3db044de394423d26a8e96a7c6e91fec7365"
   }
 }

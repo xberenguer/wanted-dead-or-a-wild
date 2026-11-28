@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "scope": "Independent GIF parser plus FFprobe and action/frame trace checks; not optical footage, native performance, original odds or complete presentation parity",
+  "animations": [
+    {
+      "scenario": "normal",
+      "bytes": 7419435,
+      "duration_ms": 12000,
+      "encoded_frames": 360,
+      "ffprobe_agrees": true,
+      "five_increment_funding": true,
+      "feature_cost_minor": 0,
+      "native_build_reference": "f3279996e21a3e4ce8970b0ea80168a9cc82272685d385f8901e3e070527877d",
+      "production_source_commit": "40912f058e3bf75736806387a473e84790cf66a9",
+      "recorder_snapshot_commit": "a3db542439c030444ae23b22eb93dbb314acd0e1"
+    },
+    {
+      "scenario": "duel",
+      "bytes": 7955983,
+      "duration_ms": 22000,
+      "encoded_frames": 660,
+      "ffprobe_agrees": true,
+      "five_increment_funding": true,
+      "feature_cost_minor": 40000,
+      "native_build_reference": "f3279996e21a3e4ce8970b0ea80168a9cc82272685d385f8901e3e070527877d",
+      "production_source_commit": "40912f058e3bf75736806387a473e84790cf66a9",
+      "recorder_snapshot_commit": "a3db542439c030444ae23b22eb93dbb314acd0e1"
+    },
+    {
+      "scenario": "train",
+      "bytes": 8082765,
+      "duration_ms": 20000,
+      "encoded_frames": 600,
+      "ffprobe_agrees": true,
+      "five_increment_funding": true,
+      "feature_cost_minor": 16000,
+      "native_build_reference": "f3279996e21a3e4ce8970b0ea80168a9cc82272685d385f8901e3e070527877d",
+      "production_source_commit": "40912f058e3bf75736806387a473e84790cf66a9",
+      "recorder_snapshot_commit": "a3db542439c030444ae23b22eb93dbb314acd0e1"
+    },
+    {
+      "scenario": "dead",
+      "bytes": 7759531,
+      "duration_ms": 21000,
+      "encoded_frames": 630,
+      "ffprobe_agrees": true,
+      "five_increment_funding": true,
+      "feature_cost_minor": 80000,
+      "native_build_reference": "f3279996e21a3e4ce8970b0ea80168a9cc82272685d385f8901e3e070527877d",
+      "production_source_commit": "40912f058e3bf75736806387a473e84790cf66a9",
+      "recorder_snapshot_commit": "a3db542439c030444ae23b22eb93dbb314acd0e1"
+    }
+  ],
+  "native_capture_count": 32,
+  "source_duration_ms": 75000,
+  "gifs_below_10_mib": true
+}
