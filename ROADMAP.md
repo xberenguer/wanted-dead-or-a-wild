@@ -4,19 +4,21 @@ GitHub checkpoints are **v0.2.10, v0.2.20, v0.2.30 and every tenth patch thereaf
 
 ## Current checkpoint
 
-**v0.2.10** is installed:1,220,016 bytes, app SHA256`f3279996e21a3e4ce8970b0ea80168a9cc82272685d385f8901e3e070527877d`, OTA0 at`0x200000`. Full staged readback, two mapped boot proofs,478 host tests and40 standalone module checks pass. Native checks cover immediate first-press credit editing, a cryptographic paid spin, disabled diagnostics, visible Menu version, large-up/small-down and a fresh-zero reboot retaining the requested10%.
+The published checkpoint **v0.2.10** was installed:1,220,016 bytes, app SHA256`f3279996e21a3e4ce8970b0ea80168a9cc82272685d385f8901e3e070527877d`, OTA0 at`0x200000`. Full staged readback, two mapped boot proofs,478 host tests and40 standalone module checks pass. Native checks cover immediate first-press credit editing, a cryptographic paid spin, disabled diagnostics, visible Menu version, large-up/small-down and a fresh-zero reboot retaining the requested10%.
 
-The checkpoint includes four genuine host gameplay GIFs totaling75 seconds and32 versioned native captures. Earlier v0.2.9/QA2 performance results keep their own identities. QA2 continued all three purchased bonuses into the next paid Base spin; its VS subset averaged27.86FPS and Duel/Dead used the unsupported ownership fallback. The final normal menu/volume image has not repeated a complete gameplay-cadence run. [Current native evidence](release/development-v0.2.10.json) · [QA2 bonus conditions](docs/evidence/v0.2.10-bonus-continuation/README.md).
+The checkpoint includes four genuine host gameplay GIFs totaling75 seconds and32 versioned native captures. Earlier v0.2.9/QA2 performance results keep their own identities. QA2 continued all three purchased bonuses into the next paid Base spin; its VS subset averaged27.86FPS and Duel/Dead used the unsupported ownership fallback. The final normal menu/volume image has not repeated a complete gameplay-cadence run. [Published checkpoint native evidence](release/development-v0.2.10.json) · [QA2 bonus conditions](docs/evidence/v0.2.10-bonus-continuation/README.md).
+
+**Current device: v0.2.11**, 1,221,456 bytes, app SHA256 `33fffb99e00fe2f2561dc528950ab656592493209f07cc31c561e850d10fb6fd`. Same-registry reel/VS ownership now survives genuine Duel/Dead entry, collection-to-Showdown and feature exits. All three actual purchases complete into infinite paid-play continuation with owner faults 0. Full app readback, two mapped proofs, 484 distinct host tests and 40 fresh standalone checks pass. Partial-motion averages are 27.72/33.39/33.86 FPS; the sampled Duel VS subset is 26.25 FPS. Restore/fresh-zero boot retains 10%. [v0.2.11 evidence](docs/evidence/v0.2.11-feature-ownership/README.md). Intermediate versions stay local; the next GitHub/media checkpoint is v0.2.20.
 
 Original countup/native win orchestration remains unfinished. Its earlier tentative v0.2.10 allocation moved while RNG integration, source ownership, startup controls and requested UI fixes were completed. Version numbers do not establish that a planned feature shipped.
 
-## Next 25 updates
+## Work order through v0.2.35
 
 This is a provisional work order, not a promise of completion in a specific patch. Source findings, dependencies and actual device results may split or move tasks. Performance work continues throughout. All evidenced screens/transitions remain in scope; unavailable server configuration stays explicit.
 
 | Version | Planned work |
 |---|---|
-|v0.2.11|Connect source-backed reel identity/event history across Duel and Dead feature transitions; remove the currently unsupported fallback only when reference events are reproduced.|
+|v0.2.11 — installed|Source-backed reel/VS identity now survives the checked normal Duel/Dead/Showdown transitions. Original fast-stop and capped/max-win ownership remain open; exact evidence above.|
 |v0.2.12|Wire original ordinary-win green lines, countups, original fonts and the already source-replayed text actors into native play.|
 |v0.2.13|Complete source quick-stop/reel movement and next-spin ownership; preserve title clipping and continuous strips.|
 |v0.2.14|Implement the authentic original preloader/progress/startup presentation, retaining the requested quick custom-credit entry.|

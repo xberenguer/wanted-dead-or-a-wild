@@ -1,6 +1,6 @@
 # VS ownership
 
-## v0.2.11 candidate: bonus transitions
+## v0.2.11 installed: bonus transitions
 
 The connected owner now retains its registry across public Train/Duel/Dead purchases and feature exits. Duel entry uses the source matching-current-grid rebind after the dialog gate; Dead entry switches its empty logical reel bank without replacing the physical visible holders. Dead-to-Showdown rebinds at intro start. Common exit restores the current matching grid at the native Summary completion boundary. The native engine folds original dialog/scene futures into its existing Intro/Summary policy; this change does not claim a complete original scene clock or dispose/recreate the reel actor.
 
@@ -8,7 +8,7 @@ The rebind validates all 25 existing kinds before mutation, reparents each holde
 
 Completed VS sequences belong to the presentation owner through logical Game entry/exit resets. The renderer borrows that retained sequence/fade directly; it does not clone or alter financial Game state. Next-spin cleanup fades/disposes the actual retained elements. A genuine base VS followed by either Duel or Dead purchase covers this previously lost history.
 
-The independent [source replay](../tests/fixtures/feature_reelset/README.md) executes 288 literal-client events with declared controlled leaves and frozen compare-only output. New host runs cover all three purchases over four seeds each, complete Showdown/summary, identity retention on exit and infinite continuation to the next paid Base spin. Every Game field matches an independent control on every tick. Device installation, timing and optical acceptance of this candidate remain pending.
+The independent [source replay](../tests/fixtures/feature_reelset/README.md) executes 288 literal-client events with declared controlled leaves and frozen compare-only output. New host runs cover all three purchases over four seeds each, complete Showdown/summary, identity retention on exit and infinite continuation to the next paid Base spin. Every Game field matches an independent control on every tick. Native installation passes full envelope readback and two fresh mapped proofs. All three actual feature purchases complete into the next paid Base spin with owner usable and faults 0, including a natural Duel VS and complete Dead/Showdown. Quiet QA restores the user's 10% through a fresh-zero reboot. Sampled partial-motion averages are 27.72/33.39/33.86 FPS; the 120-interval Duel VS subset averages 26.25 FPS. Optical acceptance and a 30 FPS minimum remain unproven. [Exact evidence](evidence/v0.2.11-feature-ownership/README.md).
 
 Original fast-stop motion, capped/max-win ownership, full foreground actor peers, exact original scene timing and GPU sampling remain open. Historical device evidence below must not be relabelled as v0.2.11 measurements.
 

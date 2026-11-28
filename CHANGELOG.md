@@ -1,10 +1,12 @@
 # Changelog
 
-## v0.2.11 — development candidate
+## v0.2.11 — installed development build
 
 - Keep the same reel registry across genuine Duel/Dead bonus entry, Dead collection to Showdown and return to Base. Apply the source matching-grid sort/reparent/position/blur-reset boundary without reseeding, allocating replacement holders or cancelling their animators. Dead empty-bank entry preserves the physical visible holders.
 - Keep completed VS presentation history independently of logical game resets, and pass its borrowed sequence/fade to the native renderer. Dispose it through the next spin's existing cleanup path; credits, outcome words and game state are unchanged.
-- Add a portable, compare-only 288-event replay of literal original entry/exit/reel-set functions, including the Showdown prefix before visual construction. Keep whole-scene clocks, native motion, fade endpoints and CPU raster limits explicit. Native installation/round checks pending.
+- Add a portable, compare-only 288-event replay of literal original entry/exit/reel-set functions, including the Showdown prefix before visual construction. Keep whole-scene clocks, native motion, fade endpoints and CPU raster limits explicit.
+- Full app-envelope readback, two fresh mapped boot proofs and all protected-region comparisons pass. All three genuine purchased bonuses, full Showdown and infinite continuation into paid Base play pass on-device with ownership usable and faults 0. The user's 10% is restored and retained through fresh-zero reboot. 484 distinct host tests (483 full-suite plus one added focused case) and 40 fresh standalone tests pass. [Evidence](docs/evidence/v0.2.11-feature-ownership/README.md)
+- Partial-motion averages in this particular generated native play are 27.72/33.39/33.86 FPS for Train/Duel/Dead; Duel's 120-interval VS subset averages 26.25 FPS. These are transfer-counter samples, not minimum/optical/full-scene measurements. The 30 FPS target remains open.
 
 ## v0.2.10 — development preview
 

@@ -1,0 +1,62 @@
+{
+  "version": "0.2.11",
+  "status": "Installed and native-checked normal development image; next publication checkpoint remains v0.2.20",
+  "source_equivalent_commit": "2afb0867ba734d8f8340dcd46eaebd34e81779b4",
+  "source": {
+    "commit": "2afb0867ba734d8f8340dcd46eaebd34e81779b4",
+    "fingerprints": "release/wanted-waveshare-v0.2.11.build.json"
+  },
+  "firmware": {
+    "filename": "wanted-waveshare-v0.2.11.bin",
+    "sha256": "33fffb99e00fe2f2561dc528950ab656592493209f07cc31c561e850d10fb6fd",
+    "elf_sha256": "d4a3ab2ccc240e7ae1155e39d39aac964936cf09e2a3f3fa7f6fa586d8e112fd",
+    "bytes": 1221456,
+    "app_offset": "0x200000",
+    "app_slot": "ota0",
+    "app_limit_bytes": 5701632,
+    "requested_features": [],
+    "declared_default_features": [
+      "rng-self-test"
+    ]
+  },
+  "installation": {
+    "installed": true,
+    "readback_verified": true,
+    "current_device_version": "0.2.11",
+    "evidence": "docs/evidence/v0.2.11-feature-ownership/install.json",
+    "host_journal_writes": false,
+    "partition_table_written": false,
+    "selector_sector1_written": false
+  },
+  "checks": {
+    "host_tests": 484,
+    "host_evidence": "docs/evidence/v0.2.11-feature-ownership/host-checks.json",
+    "standalone_tests": 40,
+    "standalone_evidence": "docs/evidence/v0.2.11-feature-ownership/standalone-checks.json",
+    "native_smoke_passed": true,
+    "native_evidence": "docs/evidence/v0.2.11-feature-ownership/native-checks.json",
+    "full_suite_pending": false,
+    "full_host_tests": 483,
+    "full_host_executables": 72,
+    "final_focused_tests": 5,
+    "distinct_current_host_tests": 484
+  },
+  "limits": [
+    "Native motion and Intro/Summary/fade boundaries remain explicit port policies; complete original scene timing/foreground actors are unfinished.",
+    "Original proprietary probabilities and independent physical entropy certification are unavailable.",
+    "Original fast-stop motion and capped/max-win retained ownership remain unsupported.",
+    "Partial-transfer average FPS is not a minimum, complete-scene or optical/audio acceptance measurement."
+  ],
+  "evidence_sha256": {
+    "docs/evidence/v0.2.11-feature-ownership/README.md": "a83d86f2b1c85962f5950db1bbc5263f042e576f1d2acda64fe484ca368075b1",
+    "docs/evidence/v0.2.11-feature-ownership/focused-tests.log": "3d195b796a2386a2b08279e4b78486f625b3036cc8b0cadb387ec884a27bd7d3",
+    "docs/evidence/v0.2.11-feature-ownership/host-checks.json": "b7c30f3a15602d95c86d3b29079a91886073d44f403bd4511f4ecd3c485daf8c",
+    "docs/evidence/v0.2.11-feature-ownership/host-tests.log": "c97f8b6fdc711015821a5e76663460e02de2ebddaf25624a67f3c032e31837ac",
+    "docs/evidence/v0.2.11-feature-ownership/install.json": "da900859655924ca2011f5b13ecc99d66e76976a27603d14254a10654dd966a2",
+    "docs/evidence/v0.2.11-feature-ownership/native-checks.json": "414f69f0905ef7578f57100d1a902822db9988e2b7c6a72ad0ef1b0564e89bbf",
+    "docs/evidence/v0.2.11-feature-ownership/serial.log": "f8d04f7585b05bb241c93529b6ac3ea5cbbced9cc2c365b34fd665784cdf3b93",
+    "docs/evidence/v0.2.11-feature-ownership/source-checks.json": "645598cf85fce071b146ba9a5cc4f52035679e531f14d14243539016a3ef3002",
+    "docs/evidence/v0.2.11-feature-ownership/source-replays.log": "7d60724b3e6775e16429cb321a36c81a946a29fec7b007d520dd3dcc9557b55d",
+    "docs/evidence/v0.2.11-feature-ownership/standalone-checks.json": "a768e6e60dfaf20456d589b512a58111c4f70de621422b4f1f16a71afc4f7b45"
+  }
+}
