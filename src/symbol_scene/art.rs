@@ -23,6 +23,26 @@ pub enum Error {
     Frame,
     Coordinates,
 }
+/// The real stored native pixel, before normalization or color modification.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Packed {
+    pub rgb565: u16,
+    pub alpha: u8,
+}
+impl Packed {
+    pub const TRANSPARENT: Self = Self {
+        rgb565: 0,
+        alpha: 0,
+    };
+    pub fn rgba(self) -> [f64; 4] {
+        [
+            f64::from(self.rgb565 >> 11) / 31.,
+            f64::from((self.rgb565 >> 5) & 63) / 63.,
+            f64::from(self.rgb565 & 31) / 31.,
+            f64::from(self.alpha) / 255.,
+        ]
+    }
+}
 enum Pixels<'a> {
     Words(&'a [u16]),
     Bytes(&'a [u8]),
@@ -124,33 +144,37 @@ impl<'a> Image<'a> {
     /// Nearest lookup of the already pre-filtered pack. Binary-key art cannot
     /// recover its original alpha/RGB; real sticky RGB565A8 keeps stored alpha.
     pub fn sample(&self, atlas_uv: [f64; 2]) -> Result<[f64; 4], Error> {
+        self.sample_packed(atlas_uv).map(Packed::rgba)
+    }
+    /// Same address/nearest lookup as sample(), retaining the actual native
+    /// channel and alpha bits. No shader tint, multi-texture mix or pass state
+    /// is applied here; callers must retain those operations when applicable.
+    pub fn sample_packed(&self, atlas_uv: [f64; 2]) -> Result<Packed, Error> {
         let p = self.coordinate(atlas_uv)?;
         if p.into_iter().any(|v| v < 0. || v >= self.side as f64) {
-            return Ok([0.; 4]);
+            return Ok(Packed::TRANSPARENT);
         }
         let i = p[1] as usize * self.side + p[0] as usize;
         let (color, alpha) = match self.pixels {
             Pixels::Words(p) => {
                 let v = p[i];
                 if v == KEY {
-                    return Ok([0.; 4]);
+                    return Ok(Packed::TRANSPARENT);
                 }
                 (v, 255)
             }
             Pixels::Bytes(p) => {
                 let v = u16::from_le_bytes([p[i * 2], p[i * 2 + 1]]);
                 if v == KEY {
-                    return Ok([0.; 4]);
+                    return Ok(Packed::TRANSPARENT);
                 }
                 (v, 255)
             }
             Pixels::Alpha(p) => (u16::from_le_bytes([p[i * 3], p[i * 3 + 1]]), p[i * 3 + 2]),
         };
-        Ok([
-            f64::from((color >> 11) & 31) / 31.,
-            f64::from((color >> 5) & 63) / 63.,
-            f64::from(color & 31) / 31.,
-            f64::from(alpha) / 255.,
-        ])
+        Ok(Packed {
+            rgb565: color,
+            alpha,
+        })
     }
 }

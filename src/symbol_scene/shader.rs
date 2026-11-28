@@ -36,7 +36,8 @@ pub struct Varyings {
     pub domain2: Option<[f64; 2]>,
 }
 pub struct Program<'a> {
-    tiles: &'a [Uniforms],
+    first: &'a Uniforms,
+    second: Option<&'a Uniforms>,
     globals: Globals,
 }
 impl<'a> Program<'a> {
@@ -46,7 +47,17 @@ impl<'a> Program<'a> {
         if !(1..=2).contains(&tiles.len()) {
             return Err(Error::TextureCount);
         }
-        Ok(Self { tiles, globals })
+        Ok(Self::bound(&tiles[0], tiles.get(1), globals))
+    }
+    /// Borrow existing material-slot uniforms directly. First is mandatory;
+    /// second remains slot1, never a compacted replacement for a missing slot0.
+    /// No 240-byte-per-slot uniform copy or additional owned arena is needed.
+    pub fn bound(first: &'a Uniforms, second: Option<&'a Uniforms>, globals: Globals) -> Self {
+        Self {
+            first,
+            second,
+            globals,
+        }
     }
     /// Actual source vertex stage, before interpolation. No clamp or cell snap.
     pub fn vertex(&self, uv: [f64; 2]) -> Varyings {
@@ -60,7 +71,7 @@ impl<'a> Program<'a> {
             let factor = 1. - libm::fabs(libm::sin(g.rotation * 2.)) * 0.5 * g.fit;
             original = [0.5 * (p[0] * factor) + 0.5, 0.5 * (p[1] * factor) + 0.5];
         }
-        let u = &self.tiles[0];
+        let u = self.first;
         Varyings {
             quad: uv,
             calculated: [
@@ -68,8 +79,20 @@ impl<'a> Program<'a> {
                 original[1] * u.domain_intervals[1] + u.tile_positions[1],
             ],
             domain: domain(u, original),
-            domain2: self.tiles.get(1).map(|u| domain(u, original)),
+            domain2: self.second.map(|u| domain(u, original)),
         }
+    }
+    /// Address stage for exactly one texture. With an unmodified white pixel
+    /// color the source fragment result is this sample unchanged. Tinted pixels
+    /// and two-texture materials must retain shade() and its actual operations.
+    pub fn single_texture_uv(&self, v: Varyings) -> Result<Option<[f64; 2]>, Error> {
+        if self.second.is_some() {
+            return Err(Error::TextureCount);
+        }
+        if v.domain2.is_some() {
+            return Err(Error::Varyings);
+        }
+        Ok(texture_uv(self.first, v.domain))
     }
     /// Shade interpolated source varyings. No alpha discard, framebuffer blend,
     /// depth/stencil write or filtering is guessed by this tile shader.
@@ -79,15 +102,15 @@ impl<'a> Program<'a> {
         pixel: [f64; 4],
         mut sample: impl FnMut(usize, [f64; 2]) -> Result<[f64; 4], E>,
     ) -> Result<[f64; 4], DrawError<E>> {
-        if v.domain2.is_some() != (self.tiles.len() == 2) {
+        if v.domain2.is_some() != self.second.is_some() {
             return Err(DrawError::Program(Error::Varyings));
         }
-        let mut color = match texture_uv(&self.tiles[0], v.domain) {
+        let mut color = match texture_uv(self.first, v.domain) {
             Some(uv) => sample(0, uv).map_err(DrawError::Sample)?,
             None => [0.; 4],
         };
-        if let Some(d) = v.domain2 {
-            let color2 = match texture_uv(&self.tiles[1], d) {
+        if let (Some(d), Some(second)) = (v.domain2, self.second) {
+            let color2 = match texture_uv(second, d) {
                 Some(uv) => sample(1, uv).map_err(DrawError::Sample)?,
                 None => [0.; 4],
             };

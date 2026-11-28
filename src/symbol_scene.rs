@@ -530,3 +530,4 @@ pub mod shader;
 pub mod art;
 
 pub mod raster;
+pub mod paint;

@@ -1,0 +1,9 @@
+#![no_std]
+use wanted_round::symbol_scene::{art::{Image,Packed},raster::{self,State,Stats},sampler::{Packet,Camera},shader::Program};
+#[unsafe(no_mangle)]pub fn wanted_packed_bytes()->usize{core::mem::size_of::<Packed>()}
+#[unsafe(no_mangle)]pub fn wanted_packed_blend(dst:u16,src:Packed)->u16{let mut out=[dst];let mut target=raster::Rgb565::new(&mut out,[1,1]).unwrap();target.blend_packed(0,0,src).unwrap();out[0]}
+#[unsafe(no_mangle)]pub fn wanted_normalized_blend(dst:u16,src:Packed)->u16{let mut out=[dst];let mut target=raster::Rgb565::new(&mut out,[1,1]).unwrap();target.blend(0,0,src.rgba()).unwrap();out[0]}
+#[unsafe(no_mangle)]pub fn wanted_packed_packet(p:&Packet,c:Camera,program:&Program<'_>,image:&Image<'_>,s:State,pixels:&mut[u16])->Result<Stats,raster::DrawError<raster::Error>>{let mut target=raster::Rgb565::new(pixels,s.extent)?;raster::packet(p,c,program,s,|f|{let sample=match program.single_texture_uv(f.varying){Ok(Some(uv))=>image.sample_packed(uv).map_err(|_|raster::Error::Input)?,Ok(None)=>Packed::TRANSPARENT,Err(_)=>return Err(raster::Error::Input)};target.blend_packed(f.x,f.y,sample)})}
+
+#[unsafe(no_mangle)]pub fn wanted_painter_sizes()->[usize;4]{use wanted_round::symbol_scene::paint;[core::mem::size_of::<Packed>(),core::mem::size_of::<paint::Input<'static,'static>>(),core::mem::size_of::<paint::Color>(),core::mem::size_of::<paint::Error<()>>() ]}
+#[unsafe(no_mangle)]pub fn wanted_tile_painter(p:&Packet,c:Camera,inputs:&[wanted_round::symbol_scene::paint::Input<'_,'_>],globals:wanted_round::symbol_scene::shader::Globals,pixel:[f64;4],s:State,pixels:&mut[u16])->Result<Stats,wanted_round::symbol_scene::paint::Error<raster::Error>>{use wanted_round::symbol_scene::paint;let mut target=raster::Rgb565::new(pixels,s.extent).map_err(paint::Error::Geometry)?;paint::packet(p,c,inputs,globals,s,|_|Ok(pixel),|f,color|color.blend(&mut target,f.x,f.y))}

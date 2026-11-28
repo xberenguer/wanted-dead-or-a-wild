@@ -56,6 +56,12 @@ fn all1536_original_ast_vertex_fragment_cases_match_actual_material_uniforms() {
         }
         let program = Program::new(&uniforms, Globals::from_uniforms(&uniforms[0])).unwrap();
         let varying = program.vertex([n(16), n(17)]);
+        let borrowed = Program::bound(
+            &uniforms[0],
+            uniforms.get(1),
+            Globals::from_uniforms(&uniforms[0]),
+        );
+        assert_eq!(varying, borrowed.vertex([n(16), n(17)]));
         for (i, a) in varying
             .quad
             .into_iter()
@@ -81,7 +87,23 @@ fn all1536_original_ast_vertex_fragment_cases_match_actual_material_uniforms() {
                 Ok::<_, ()>(texture(i, uv))
             })
             .unwrap();
+        let borrowed_rgba = borrowed
+            .shade(varying, [n(18), n(19), n(20), n(21)], |i, uv| {
+                Ok::<_, ()>(texture(i, uv))
+            })
+            .unwrap();
+        assert_eq!(rgba, borrowed_rgba);
         assert_eq!(calls.len(), n(30) as usize);
+        if count == 1 {
+            let address = program.single_texture_uv(varying).unwrap();
+            assert_eq!(address.is_some(), !calls.is_empty());
+            if let Some(uv) = address {
+                close(uv[0], n(32), "single original samplex");
+                close(uv[1], n(33), "single original sampley");
+            }
+        } else {
+            assert_eq!(program.single_texture_uv(varying), Err(Error::TextureCount));
+        }
         outside += usize::from(calls.is_empty());
         two_samples += usize::from(calls.len() == 2);
         for (i, (index, uv)) in calls.iter().enumerate() {
@@ -272,4 +294,23 @@ fn actual_retained_scene_camera_and_uv_states_feed_source_fragment_equations_wit
             scene.audit().unwrap();
         }
     }
+}
+
+#[test]
+fn single_texture_address_rejects_extra_varyings_and_preserves_transparency() {
+    let surface = Surface::new(Some(Tile(0x10000)), Some(350.), Some(350.));
+    let u = uv::resolve(&surface, 0, Properties::CONSTRUCTOR, Settings::CONSTRUCTOR)
+        .unwrap()
+        .unwrap()
+        .uniforms;
+    let uniforms = [u];
+    let program = Program::new(&uniforms, Globals::from_uniforms(&u)).unwrap();
+    let mut v = program.vertex([0.5, 0.5]);
+    v.domain2 = Some([0.; 2]);
+    assert_eq!(program.single_texture_uv(v), Err(Error::Varyings));
+    v.domain2 = None;
+    v.domain = [f64::NAN, 0.];
+    assert_eq!(program.single_texture_uv(v), Ok(None));
+    v.domain = [f64::INFINITY, 0.];
+    assert_eq!(program.single_texture_uv(v), Ok(None));
 }

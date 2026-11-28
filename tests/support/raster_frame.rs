@@ -8,7 +8,9 @@ use wanted_round::{
     render::{self, Canvas, PIXELS, ReelEffects},
     symbol_animation::{Name, Symbol},
     symbol_catalog,
-    symbol_scene::{Construction, INITIAL_PASS, art, compact::Graph, raster, sampler, shader, uv},
+    symbol_scene::{
+        Construction, INITIAL_PASS, art, compact::Graph, paint, raster, sampler, shader, uv,
+    },
     text_presentation::resources::matrix::Affine,
 };
 #[allow(dead_code)]
@@ -157,6 +159,7 @@ pub fn capture() -> Capture {
             keys: &'a [sampler::Key],
             camera: sampler::Camera,
             fragments: usize,
+            packed: bool,
         }
         impl ReelEffects for Draw<'_> {
             fn handles_wins(&self) -> bool {
@@ -213,13 +216,29 @@ pub fn capture() -> Capture {
                         .cull(raster::Face::Back),
                         edge: raster::EdgeRule::TopLeft,
                     };
-                    let stats = raster::packet(packet, self.camera, &program, state, |f| {
-                        let color = program
-                            .shade(f.varying, [1.; 4], |_, uv| image.sample(uv))
-                            .unwrap();
-                        target.blend(f.x, f.y, color)
-                    })
-                    .unwrap();
+                    let stats = if self.packed {
+                        paint::packet(
+                            packet,
+                            self.camera,
+                            &[paint::Input {
+                                mapping: &mapping,
+                                image: &image,
+                            }],
+                            shader::Globals::from_uniforms(&uniforms[0]),
+                            state,
+                            |_| Ok([1.; 4]),
+                            |f, color| color.blend(&mut target, f.x, f.y),
+                        )
+                        .unwrap()
+                    } else {
+                        raster::packet(packet, self.camera, &program, state, |f| {
+                            let color = program
+                                .shade(f.varying, [1.; 4], |_, uv| image.sample(uv))
+                                .unwrap();
+                            target.blend(f.x, f.y, color)
+                        })
+                        .unwrap()
+                    };
                     self.fragments += stats.fragments;
                 }
                 true
@@ -233,6 +252,7 @@ pub fn capture() -> Capture {
             keys: &keys,
             camera,
             fragments: 0,
+            packed: false,
         };
         Canvas {
             pixels: &mut pixels,
@@ -249,6 +269,18 @@ pub fn capture() -> Capture {
         }
         .draw_with_effects(&app, now, &mut effect);
         assert_eq!(first, pixels);
+        // Same actual geometry, source address equations and artwork. The
+        // optimization changes only native color storage, not the snapshot.
+        effect.packed = true;
+        effect.fragments = 0;
+        Canvas {
+            pixels: &mut pixels,
+            data,
+            sprites: None,
+        }
+        .draw_with_effects(&app, now, &mut effect);
+        assert_eq!(first, pixels);
+        assert_eq!(effect.fragments, count);
         assert_eq!(
             before,
             (

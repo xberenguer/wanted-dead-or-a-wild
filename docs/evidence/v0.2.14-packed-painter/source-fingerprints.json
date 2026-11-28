@@ -1,0 +1,17 @@
+{
+  "src/symbol_scene.rs": "9b6e434fe51975fe7596aee78b55d3aa71924b46b4187718193ec8f8edc10210",
+  "src/symbol_scene/art.rs": "ca58cf410a44b8d3d6077ad3b62d49d79458a1d8ff2e218a3dfd9a3792a98978",
+  "src/symbol_scene/paint.rs": "9b9f2c0be9638a63aea908aec9a77da5baadf02c4195ea5fcbea0c7447a1234f",
+  "src/symbol_scene/raster.rs": "6877de8f406d56bad3b0111c9813ef18dec12db1194b6ba96720059b07bdb211",
+  "src/symbol_scene/shader.rs": "26a9cf00a9244cd3279e2f005ee6b2686b9a88fadc6d5dfb3b9a9482abc185d6",
+  "tests/native_art.rs": "680739e88ec5770b6ba54b1cf446964fa8bfb83d27c6a4e7243a41b0f5a7d2fe",
+  "tests/tile_shader.rs": "ab7d64b03b0625972b515e0783b50a0e5e2437b0ac8f0c4466c87385e303697d",
+  "tests/tile_paint.rs": "e4578cb80ddaf2454ddfde0e1565234267ba89b9171ffa5069fb0a50e86ce6f5",
+  "tests/triangle_raster.rs": "5278cb539bfb9df829719a1c10d3f1023dd406013bc2cb904bfd46f6b74082e0",
+  "tests/support/raster_frame.rs": "0e84869075ba32108f3f67ab526585c7dca3e09b375bd329c0f866e61ad1d7f4",
+  "examples/source_raster_frame.rs": "a67d37f7e876d676418b67828810bff826556b10f0df2513fb6baabfcb996988",
+  "tests/fixtures/native_art/samples.tsv": "0bb71a55e320503e3e3ffadd34054687a14d7547a592711898f8b8fd32a8ac03",
+  "tests/fixtures/native_art/partial.tsv": "dd27a12aeafc0e03cfc7cb92d4bf84bce50dcb3495bd6d57116c07c858ea34d9",
+  "tests/fixtures/tile_shader/cases.tsv": "ef3f4c0be1c4eca59da49db2def4855e0c461d204edd2cf69d869d894b0cda0e",
+  "tests/fixtures/scene_order/draw/square-camera.json": "026e997f479ecb3ea2bc0c7de591b6bae81d33434ddf17e9d47f7e45bd62c82a"
+}

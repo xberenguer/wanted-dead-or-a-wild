@@ -1,0 +1,98 @@
+//! Bound source tile stage: real artwork, shader and raster, without a clock.
+//! Callers still own linked shader stages, actual pass tests and color commit.
+use super::{art, raster, sampler, shader, uv};
+use crate::tile_animation::Material;
+
+#[derive(Clone, Copy)]
+pub struct Input<'a, 'pixels> {
+    pub mapping: &'a uv::Mapping,
+    pub image: &'a art::Image<'pixels>,
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Color {
+    Packed(art::Packed),
+    Rgba([f64; 4]),
+}
+impl Color {
+    /// Commit color only after the caller's actual depth/stencil/discard tests.
+    pub fn blend(
+        self,
+        target: &mut raster::Rgb565<'_>,
+        x: usize,
+        y: usize,
+    ) -> Result<(), raster::Error> {
+        match self {
+            Self::Packed(p) => target.blend_packed(x, y, p),
+            Self::Rgba(c) => target.blend(x, y, c),
+        }
+    }
+}
+#[derive(Debug, PartialEq)]
+pub enum Error<E> {
+    Binding,
+    Geometry(raster::Error),
+    Shader(shader::Error),
+    Artwork(art::Error),
+    Pixel(E),
+    Sink(E),
+}
+/// Draw exactly the one/two contiguous diffuse slots currently bound to Packet.
+/// Inputs must retain their actual slot and selected image identity. No missing
+/// slot is compacted, no frame is selected by elapsed time and no tint is ignored.
+/// `pixel` supplies the actual incoming pixelColor from preceding shader stages;
+/// `sink` retains fragment geometry for the caller's real pass tests. Other
+/// linked shader stages must still execute, including any later color changes.
+/// Errors may follow partial output; the caller must discard an incomplete frame.
+pub fn packet<E>(
+    packet: &sampler::Packet,
+    camera: sampler::Camera,
+    inputs: &[Input<'_, '_>],
+    globals: shader::Globals,
+    state: raster::State,
+    mut pixel: impl FnMut(&raster::Fragment) -> Result<[f64; 4], E>,
+    mut sink: impl FnMut(&raster::Fragment, Color) -> Result<(), E>,
+) -> Result<raster::Stats, Error<E>> {
+    if !(1..=2).contains(&inputs.len()) {
+        return Err(Error::Binding);
+    }
+    for i in 0..2 {
+        match inputs.get(i) {
+            Some(input)
+                if packet.surface.diffuse(i as u8) == Some(input.mapping.tile)
+                    && input.image.tile() == input.mapping.tile => {}
+            None if packet.surface.diffuse(i as u8).is_none() => {}
+            _ => return Err(Error::Binding),
+        }
+    }
+    let program = shader::Program::bound(
+        &inputs[0].mapping.uniforms,
+        inputs.get(1).map(|input| &input.mapping.uniforms),
+        globals,
+    );
+    raster::packet(packet, camera, &program, state, |f| {
+        let incoming = pixel(&f).map_err(Error::Pixel)?;
+        let color = if inputs.len() == 1 && incoming == [1.; 4] {
+            let sample = match program
+                .single_texture_uv(f.varying)
+                .map_err(Error::Shader)?
+            {
+                Some(uv) => inputs[0].image.sample_packed(uv).map_err(Error::Artwork)?,
+                None => art::Packed::TRANSPARENT,
+            };
+            Color::Packed(sample)
+        } else {
+            let color = program
+                .shade(f.varying, incoming, |i, uv| inputs[i].image.sample(uv))
+                .map_err(|e| match e {
+                    shader::DrawError::Program(e) => Error::Shader(e),
+                    shader::DrawError::Sample(e) => Error::Artwork(e),
+                })?;
+            Color::Rgba(color)
+        };
+        sink(&f, color).map_err(Error::Sink)
+    })
+    .map_err(|e| match e {
+        raster::DrawError::Geometry(e) => Error::Geometry(e),
+        raster::DrawError::Sink(e) => e,
+    })
+}

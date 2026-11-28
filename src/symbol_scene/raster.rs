@@ -477,6 +477,37 @@ impl<'a> Rgb565<'a> {
         }
         Ok(Self { pixels, extent })
     }
+    /// Exact native RGB565/alpha8 specialization of blend(). This is valid for
+    /// an unmodified native sample, not arbitrary tinted/mixed shader output.
+    /// All 5/6-bit source/destination channels and all 256 alpha levels are
+    /// checked against the normalized path. No floating arithmetic is needed.
+    #[inline]
+    pub fn blend_packed(
+        &mut self,
+        x: usize,
+        y: usize,
+        source: super::art::Packed,
+    ) -> Result<(), Error> {
+        if x >= self.extent[0] || y >= self.extent[1] {
+            return Err(Error::Input);
+        }
+        let alpha = u32::from(source.alpha);
+        if alpha == 0 {
+            return Ok(());
+        }
+        let pixel = &mut self.pixels[y * self.extent[0] + x];
+        if alpha == 255 {
+            *pixel = source.rgb565;
+            return Ok(());
+        }
+        let src = u32::from(source.rgb565);
+        let dst = u32::from(*pixel);
+        let channel = |shift: u32, mask: u32| {
+            (((src >> shift) & mask) * alpha + ((dst >> shift) & mask) * (255 - alpha) + 127) / 255
+        };
+        *pixel = ((channel(11, 31) << 11) | (channel(5, 63) << 5) | channel(0, 31)) as u16;
+        Ok(())
+    }
     /// Native normalized-channel source-alpha blend and nearest RGB565 store;
     /// this quantization policy is not an original GPU color-buffer precision claim.
     pub fn blend(&mut self, x: usize, y: usize, rgba: [f64; 4]) -> Result<(), Error> {

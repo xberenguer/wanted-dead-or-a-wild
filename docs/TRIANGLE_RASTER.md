@@ -45,3 +45,7 @@ stack or runtime memory budgets. A complete animated scene/material coordinator,
 Spine/linked shaders, stencil, production Game wiring and physical 30+ FPS remain
 open. No SDK build or device flash is implied by source tests or target codegen.
 [Checkpoint evidence](evidence/v0.2.14-triangle-raster/README.md).
+
+The subsequent [bound tile painter](TILE_PAINTER.md) connects real images and
+material slots to this pipeline, with exact packed-color storage for unmodified
+single-texture output and full RGBA fallback for tint/two-texture cases.

@@ -23,6 +23,13 @@ fn check(image: &Image<'_>, cases: &[Vec<f64>]) {
         close(coord[0], row[3]);
         close(coord[1], row[4]);
         let word = row[5] as u16;
+        assert_eq!(
+            image.sample_packed(uv).unwrap(),
+            art::Packed {
+                rgb565: word,
+                alpha: row[6] as u8,
+            }
+        );
         let rgba = image.sample(uv).unwrap();
         for (a, b) in rgba.into_iter().zip([
             f64::from(word >> 11) / 31.,

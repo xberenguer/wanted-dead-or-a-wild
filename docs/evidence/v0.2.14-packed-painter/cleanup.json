@@ -1,0 +1,33 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/packed-raster",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 5857280000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/packed-raster/xtensa-build",
+      "logical_bytes": 113486779,
+      "last_modified": 1795892516.6958227
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/packed-raster/host-build",
+      "logical_bytes": 3845125311,
+      "last_modified": 1795892634.8864698
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/packed-raster/xtensa-build",
+      "logical_bytes": 113486779,
+      "last_modified": 1795892516.6958227
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/packed-raster/host-build",
+      "logical_bytes": 3845125311,
+      "last_modified": 1795892634.8864698
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 8970240000,
+  "reclaimed_bytes": 3112960000
+}

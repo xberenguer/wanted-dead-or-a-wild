@@ -311,3 +311,45 @@ fn a_vertex_behind_the_camera_is_clipped_before_perspective_division() {
     .unwrap();
     assert!(n > 0);
 }
+
+#[test]
+fn packed_blend_matches_normalized_reference_for_every_channel_pair_and_alpha() {
+    use wanted_round::symbol_scene::art::Packed;
+    let mut checked = 0usize;
+    for (shift, max) in [(11, 31u16), (5, 63), (0, 31)] {
+        for src in 0..=max {
+            for dst in 0..=max {
+                for alpha in 0..=255u8 {
+                    let sample = Packed {
+                        rgb565: src << shift,
+                        alpha,
+                    };
+                    let mut normalized = [dst << shift];
+                    let mut packed = normalized;
+                    Rgb565::new(&mut normalized, [1, 1])
+                        .unwrap()
+                        .blend(0, 0, sample.rgba())
+                        .unwrap();
+                    Rgb565::new(&mut packed, [1, 1])
+                        .unwrap()
+                        .blend_packed(0, 0, sample)
+                        .unwrap();
+                    assert_eq!(
+                        packed, normalized,
+                        "shift={shift} src={src} dst={dst} alpha={alpha}"
+                    );
+                    checked += 1;
+                }
+            }
+        }
+    }
+    assert_eq!(checked, 1_572_864);
+    let mut pixels = [0x13a5];
+    assert_eq!(
+        Rgb565::new(&mut pixels, [1, 1])
+            .unwrap()
+            .blend_packed(1, 0, Packed::TRANSPARENT),
+        Err(Error::Input)
+    );
+    assert_eq!(pixels, [0x13a5]);
+}
