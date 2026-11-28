@@ -1,14 +1,12 @@
 # Changelog
 
-## v0.2.8 — compiled and host-checked, not flashed
+## v0.2.8 — installed and UI-tested
 
-- Add read-only mapped-app/ELF/table boot identity and a nonce response for the separately guarded larger-slot migration. It captures before PSRAM initialization; actual native mapping and migration trials remain pending.
-- Preserve binary USB proof requests as inert traffic for legacy receivers. Ten portable receiver/format/volatile-read tests pass; these do not establish physical slot mapping.
-- Produce explicitly versioned firmware and build receipts. Validate the actual ELF, descriptor version/project and partition capacity; preserve prior artifacts on failed promotion. Eleven artifact/pipeline tests and a real SDK old-slot rejection pass.
-- Connect persistent native backing objects, seven-row margins, pooled handles, source depth/replacement/end-reel rules and delayed stencil callbacks. Observe each actual input/tick but update once per animation traversal; both drawing buffers remain read-only.
-- Keep complete existing rendering for incoherent frames and permanently unsupported/faulted sessions. VS/feature/fast-stop and real win-actor ownership still need their source lifecycles; no registry reseeding or invented callbacks.
-- Make the focused +/- control, BUY/CONFIRM and all main-menu rows clearly visible with light selection fills or a dark outline. Retain the original card art/colors; Startup, Credits and Volume stay pixel-identical. Review all 33 UI states and pass 23 focused tests, including every pixel in all 54 full/compact diagnostics.
-- Full SDK image: **1,167,408 bytes**, intended for the separately guarded existing ota0 slot. **433 host tests, 40 standalone firmware tests and three source replays passed before the UI revision; 23 focused tests pass after it.** No v0.2.8 native acceptance yet; installed build remains v0.2.7. [Candidate evidence](release/development-v0.2.8.json)
+- Clearly mark the selected +/- control, BUY/CONFIRM and all main-menu rows. Retain original card art, flat colors and typefaces; Startup, Credits and Volume remain pixel-identical.
+- Cap startup volume at 1% before speaker initialization and amplifier enable; preserve mute and other preferences. The ordinary native preference gate can persist the lower level.
+- Keep the installed v0.2.7 runtime and existing app slot. The image is **1,111,040 bytes**, with **3,072 bytes spare**. No partition migration or host journal write is required.
+- Pass 23 focused existing tests and review 33 host UI states; all 54 full/compact diagnostic surfaces match pixel-for-pixel. Full app readback and quiet fresh reboot pass. All 34 public-input UI states were checked; eight native frames matched all 217,156 current host-renderer pixels each. No wagers or feature purchases were made during this UI check. [Candidate evidence](release/development-v0.2.8.json)
+- Preserve the earlier, uninstalled retained-reel/boot-identity candidates and their separate source/build/check records for future integration. They are not active in this UI firmware.
 
 ## v0.2.7 — installed and smoke-tested
 

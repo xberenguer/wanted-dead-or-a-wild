@@ -4,9 +4,9 @@ A Rust, offline, play-money recreation of **Wanted Dead or a Wild**. The current
 
 **Published version: v0.2.5 development preview.** [Firmware and release assets](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.5) · [Current build and device verification](release/current.json) · [Gameplay and gallery](docs/GAMEPLAY.md). The full-fidelity goal is unfinished.
 
-The connected Waveshare now runs **v0.2.7**, with full app readback, saved 1% sound/music-off reboot and all 217,156 startup pixels verified. **410 host tests and 40 standalone firmware tests pass.** Gameplay performance and broader physical acceptance remain pending. GitHub publication and the gallery below remain v0.2.5 until the next scheduled checkpoint. [Current device evidence](release/development-v0.2.7.json)
+The connected Waveshare runs **v0.2.8**: clearer feature-buy controls and main-menu selection, with startup volume capped at **1%** while preserving mute. Full app readback and quiet fresh reboot pass. **34 UI states were checked; eight actual device frames matched every host-rendered pixel.** The image uses the existing app slot and retains the v0.2.7 gameplay runtime. **23 focused tests and 33 host preview reviews pass.** [Current device evidence](release/development-v0.2.8.json)
 
-Local **v0.2.8** adds retained reel backings and clearer feature-buy/menu focus, compiling at 1,167,408 bytes. The retained-reel candidate passed **433 host and 40 standalone tests**; the requested UI revision passed **23 focused tests and 33 preview-state reviews**. It requires a guarded move to the existing larger app slot and has not been installed. [Candidate and limits](release/development-v0.2.8.json), [reel lifecycle](docs/REEL_LIFECYCLE.md).
+The retained-reel/larger-slot runtime remains an uninstalled study. Published firmware and the gameplay GIFs below remain v0.2.5 until the scheduled v0.2.10 checkpoint.
 
 ## Watch gameplay
 
@@ -24,11 +24,19 @@ These are **silent recordings of the published v0.2.5 Rust simulator on the host
 
 ## Native display captures
 
-| Base game — current native capture | Real paid spin — current native capture |
+**v0.2.8 menu focus — actual native framebuffer captures**
+
+| Duel BUY selected | Main-menu Duel selected |
+|---|---|
+| ![Actual v0.2.8 Duel BUY selection](release/menu-focus-ui-only-v0.2.8/native-final-duel-buy.png) | ![Actual v0.2.8 main-menu selection](release/menu-focus-ui-only-v0.2.8/native-menu-03.png) |
+
+The following gameplay/credit captures retain their published v0.2.5 checkpoint identities.
+
+| Base game — v0.2.5 native capture | Real paid spin — v0.2.5 native capture |
 |---|---|
 | ![Current funded Base game with wider HUD](docs/media/interface-funded-base.png) | ![Current real paid Base spin](docs/media/interface-paid-base-spin.png) |
 
-| Fresh-zero startup — current native capture | Calm credit-action focus — current native capture |
+| Fresh-zero startup — v0.2.5 native capture | Calm credit-action focus — v0.2.5 native capture |
 |---|---|
 | ![Current fresh-zero startup](docs/media/interface-startup.png) | ![Current selected Insert action](docs/media/interface-insert-zero-focused.png) |
 

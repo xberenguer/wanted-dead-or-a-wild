@@ -1,0 +1,130 @@
+{
+  "version": "0.2.8",
+  "status": "Compiled and host-checked; not installed; guarded larger-slot migration pending",
+  "source_equivalent_commit": "bd75a41039fc3650522126b8b901b1f9f56cf479",
+  "source": {
+    "commit": "bd75a41039fc3650522126b8b901b1f9f56cf479",
+    "fingerprints": "release/menu-focus-v0.2.8/build.json"
+  },
+  "firmware": {
+    "filename": "wanted-waveshare-v0.2.8.bin",
+    "sha256": "0c24f2eef0a28ad8deb2bc6d179a84b1d21db04d026f50904d84c94e4c8cbe41",
+    "elf_sha256": "978b60cc893f1d151c6d52ad46d902bfe8302cf542cbc5cdd601ccbdccebb588",
+    "bytes": 1167408,
+    "app_slot": "ota0",
+    "app_offset": "0x200000",
+    "app_limit_bytes": 5701632,
+    "spare_bytes": 4534224,
+    "current_ota1_overflow_bytes": 53296
+  },
+  "installation": {
+    "installed": false,
+    "readback_verified": false,
+    "requires_separate_ota0_migration": true,
+    "current_device_version": "0.2.7",
+    "preflight": "release/menu-focus-v0.2.8/quiet-preflight.json",
+    "preflight_state": "Read-only device gate found saved100percent; quiet repair pending; no programming or native reboot"
+  },
+  "checks": {
+    "host_evidence": "release/retained-reels-v0.2.8/host-checks.json",
+    "standalone_tests": 40,
+    "standalone_evidence": "release/retained-reels-v0.2.8/standalone-and-tools.json",
+    "source_replays": 3,
+    "builder_safety_tests": 11,
+    "release_provenance_tests": 14,
+    "cleanup_safety_tests": 5,
+    "native_smoke_passed": false,
+    "native_gameplay_fps": null,
+    "prior_candidate_host_tests": 433,
+    "prior_candidate_host_executables": 61,
+    "focus_tests": 23,
+    "focus_test_executables": 4,
+    "focus_preview_states": 33,
+    "focus_evidence": "release/menu-focus-v0.2.8/checks.json",
+    "host_evidence_scope": "433 host tests precede the focus revision;23 focused existing tests pass after it. All54 diagnostic cases pass full/compact pixel parity;37 retain the previous CRC."
+  },
+  "memory": {
+    "retained_arena_bytes": 77544,
+    "retained_arena_alignment": 8,
+    "retained_object_capacity": 768,
+    "owner_metadata_bytes": 1264,
+    "expected_spare_psram_bytes": 891728,
+    "native_high_water_measured": false
+  },
+  "scope": "Retained source-backed backing lifecycle for declared native input policy; not completed feature/actor/physics parity",
+  "source_engine_unchanged": [
+    "src/app.rs",
+    "src/game.rs"
+  ],
+  "latest_published_release": "0.2.5",
+  "limits": [
+    "No native boot/mapping/FPS/optical/audio acceptance for this candidate yet",
+    "Current ota1 updater must reject this image; guarded ota0 staging preserves existing Wanted recovery app",
+    "VS/Duel/Collector/Showdown, fast-stop, capped awards and bounded failures opt out to the complete existing renderer for the rest of the boot",
+    "Actual ordinary actor peers, Train foreground identity and full material composition remain unfinished",
+    "Original server registration, strips/probabilities and result timing are not recovered; explicit local policy remains",
+    "Native since-rewrite fast-stop is not the original client quickStop protocol"
+  ],
+  "evidence_sha256": {
+    "release/retained-reels-v0.2.8/build-tests.log": "8354535a78999845e951fc9b421c1e46811b3dd73e23b12bd352632b16b7e942",
+    "release/retained-reels-v0.2.8/build.json": "6a55592f1a54083713a5bada325b585c7434345c6e36876b741460c9d722eb65",
+    "release/retained-reels-v0.2.8/builder-and-owner-review.json": "e2e95b7968b90344845854fbc8d7be35e8ec2995a923ae002e1389080314de00",
+    "release/retained-reels-v0.2.8/builder-and-owner-review.md": "4f4a94c394c299c37672b184f19f30fd5cb0c9f03b85f971824c1f57269ed5bd",
+    "release/retained-reels-v0.2.8/host-cache-cleanup.json": "0b16cdff0b19f0b603f1d28fb15afe44f32acbd1625be11a141f4ea48cbdf3b7",
+    "release/retained-reels-v0.2.8/host-checks.json": "1acc348bc39b22a66698c6aa14a1f1ff30d1968b12add9dbef32087658a8ea91",
+    "release/retained-reels-v0.2.8/host.log": "981aa790738ef4ccaa1329728d52c5b14ef68c5fcba0ecf20339564b6a8c2913",
+    "release/retained-reels-v0.2.8/old-slot-refusal.json": "2c31da2fa7a01898ea1d366addd0a7488ddeb7d9efa010ec5c1cf7c7ffce71a0",
+    "release/retained-reels-v0.2.8/reel-review.json": "e3b4db763c59437b8c44f28e47c1eb87967da9b4391205ecbb16e37daff911f8",
+    "release/retained-reels-v0.2.8/reel-review.md": "46b5c87393d176b46f15a255b7245982ba175b25587c6ff03cf75b068c707e3a",
+    "release/retained-reels-v0.2.8/source-commit.json": "c772133da41de453eb5e527cb5852e3fac933ae63512ce4856c8a6fe848d732a",
+    "release/retained-reels-v0.2.8/standalone-and-tools.json": "5ff0266dd4dc5316918ffaf33aac5cb83471a605ce71dccec157c71b884f32b6",
+    "release/menu-focus-v0.2.8/checks.log": "8a4775478695d20e1fecd3859034eadfe73337e5828ffbfd2b3d91a407fa59aa",
+    "release/menu-focus-v0.2.8/comparison.json": "939bf400a625378673f51f1b9749e9c8eb80ed66b26e9b60bcb62f910e71565a",
+    "release/menu-focus-v0.2.8/checks.json": "059f4b73702f49e4f494b477867c4aee619b2eea23ca3f49ad98be07132f6964",
+    "release/menu-focus-v0.2.8/build.json": "e989c21e81ced64c379b9111e6828d7978c833a8e12f9c54e25591e60f409666",
+    "release/menu-focus-v0.2.8/build-review.json": "29ed9150faeaf93db22994d6abe80ae7b668fee57d78c950ae55c50cea036b82",
+    "release/menu-focus-v0.2.8/host-menu-duel.png": "54a3934a8e056092e9bfe6ab8d92ad8fe8a8cba08c796c4d240672a4f8dd0070",
+    "release/menu-focus-v0.2.8/preview-review.md": "b6bbb3ef75fa2e9c51bb4b24f70451b7ea5d80b4abde140f66648bdcfcb42e75",
+    "release/menu-focus-v0.2.8/host-duel-buy.png": "bd12bcf334648676b52f08339710a70579cd94ded56d513d0a652bee7356b40f",
+    "release/menu-focus-v0.2.8/collector-review.json": "bbb8a4b17245200b08c80a773fa5d93d23c5ce6f1e05e65f111e60b179455af5",
+    "release/menu-focus-v0.2.8/build-review.md": "189b626e140ec26b686ca261c5b99ab132346c196ef76ce7073afbc187184b05",
+    "release/menu-focus-v0.2.8/quiet-preflight.json": "124f7ece6e3641499721ea966b828509146a1f2296d4ce3bd8ee68fa7e63d8ab",
+    "release/menu-focus-v0.2.8/collector-review.md": "3eeef7248b9507e146fbc3708e26ac343f01076cbfb2df20a13d0c1d51280c78",
+    "release/menu-focus-v0.2.8/preview-review.json": "d89a0e56ab76f22ef1dfd0c557a0545293354e4a10f2459c7aa743df5154c86d"
+  },
+  "previous_candidate": {
+    "source_equivalent_commit": "c02f42285e75986135e8a39679712d5d1f989843",
+    "firmware": {
+      "filename": "wanted-waveshare-v0.2.8.bin",
+      "sha256": "0c24f2eef0a28ad8deb2bc6d179a84b1d21db04d026f50904d84c94e4c8cbe41",
+      "elf_sha256": "978b60cc893f1d151c6d52ad46d902bfe8302cf542cbc5cdd601ccbdccebb588",
+      "bytes": 1167408,
+      "app_slot": "ota0",
+      "app_offset": "0x200000",
+      "app_limit_bytes": 5701632,
+      "spare_bytes": 4534224,
+      "current_ota1_overflow_bytes": 53296
+    },
+    "checks": {
+      "host_evidence": "release/retained-reels-v0.2.8/host-checks.json",
+      "standalone_tests": 40,
+      "standalone_evidence": "release/retained-reels-v0.2.8/standalone-and-tools.json",
+      "source_replays": 3,
+      "builder_safety_tests": 11,
+      "release_provenance_tests": 14,
+      "cleanup_safety_tests": 5,
+      "native_smoke_passed": false,
+      "native_gameplay_fps": null,
+      "prior_candidate_host_tests": 433,
+      "prior_candidate_host_executables": 61,
+      "focus_tests": 23,
+      "focus_test_executables": 4,
+      "focus_preview_states": 33,
+      "focus_evidence": "release/menu-focus-v0.2.8/checks.json",
+      "host_evidence_scope": "433 host tests precede the focus revision;23 focused existing tests pass after it. All54 diagnostic cases pass full/compact pixel parity;37 retain the previous CRC."
+    },
+    "build_evidence": "release/retained-reels-v0.2.8/build.json",
+    "status": "Historical uninstalled retained-reel candidate before requested menu focus changes"
+  },
+  "ui_adaptation": "User-requested visible button focus: ivory +/- selection, dark BUY/CONFIRM contour and selected main-menu row; Startup/Credits/Volume remain byte-identical."
+}

@@ -1,0 +1,23 @@
+{
+  "installed": true,
+  "readback_verified": true,
+  "restored_previous": false,
+  "journal_written": false,
+  "native_ready_verified": false,
+  "programming_attempted": true,
+  "app_offset": 15663104,
+  "app_slot_bytes": 1114112,
+  "new_sha256": "72c2f5dab83698eb41a763314df3b54d5e89cb5bb830128e9c2c43d811606b2f",
+  "previous_sha256": "400c3ac84e602a09d6f504ff37b047d5ec56abfa964530ada1a73a1b3b0dc47c",
+  "elf_sha256": "d671ff55960ccc4c990e726ab5f3e1dfc3d729148bbdad9f7d6eb0138dff7bfa",
+  "build_receipt_sha256": "e8d2b01b92bb0717e3e9f47f0603ae22bf9c350536df37b44d065421f9f9aecc",
+  "device_identity_sha256": "ce36cc267484fa850660a37e3d6c216719b6def73bf5109f8af5693719329d85",
+  "continuous_rom_halt_verified": false,
+  "errors": [],
+  "transaction_sha256": "352c71b7a5efe9d1f48f00cc93f1d75d30b4e21c149cea0bc30e2ec9d2f24c9e",
+  "envelope_sha256": "df9b72cf2ab8d6f40ecdfe5f4deb323b745ce02d85d7050f1c2eaca97489d21d",
+  "readback_path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/ota0-staging-planner/runs/ui-only-cap1-v028-20261127/new.readback",
+  "quiet_journal_path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/ota0-staging-planner/runs/ui-only-cap1-v028-20261127/journal-after.bin",
+  "journal_before_sha256": "7b4df8b4f65ada565cfc801a0cba10ecd83524d7a8b7deabaf5c894f701f5bf5",
+  "journal_after_sha256": "7b4df8b4f65ada565cfc801a0cba10ecd83524d7a8b7deabaf5c894f701f5bf5"
+}

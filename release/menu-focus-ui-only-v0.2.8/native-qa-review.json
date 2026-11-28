@@ -1,0 +1,37 @@
+{
+  "scope": "Offline staging/review only; no serial open, native boot, flash or new build",
+  "status": "READY for root preflight then explicit execution with actual quiet journal/new expected metadata",
+  "helper_sha256": "e2483468dd4c0974ae8095183d3f58076f3cf975872f62369d499a7d7c587bcc",
+  "helper": "work/ui_focus_legacy_qa.py",
+  "validated": [
+    "AST parse",
+    "Frozen18dependency guard",
+    "All477 source fingerprints against adopted production",
+    "Exact1111040B app72c2f5da\u2026 and d671ff55\u2026ELF",
+    "ESP image checksum/hash and descriptor wanted-waveshare0.2.8",
+    "8 requested names exist, actual subset accounting2 menu+4 core Duel focus captures",
+    "Complete-line boot parsing refuses partial version line"
+  ],
+  "execution_contract": [
+    "Default no device I/O; --execute required",
+    "Successful app-only installer report/device identity/existing EF slot/no host journal write",
+    "Same-run new.readback full slot hash and exact app prefix",
+    "Actual post-first-boot64KiB journal decoded by pinned production inspector to1%,soundtrue,musicfalse,fresh0",
+    "Expected metadata binds current small build receipt and actual quiet journal; all34 frozen frame hashes checked",
+    "One NEW ROM-MAC-verified descriptor, then ordinary exact0.2.8 boot+ready before ?/C/UI controls; no mapped/CAP/nonce claim",
+    "All34 states replayed and status checked even if only8 captured; skipped pixels explicitly listed",
+    "All actual captures434312B CRC/SHA+217156 host pixels; final9preferences equal initial and store_writes0"
+  ],
+  "not_yet_run": [
+    "Full validate_inputs awaits actual successful app-only install and quiet first-boot journal/new metadata",
+    "Native8/34-frame physical QA belongs to root"
+  ],
+  "boot_ui_quiet_review": {
+    "source_sha256": "b244c9c40947f724da16b15272a305abdbe8642fcd61b20a9e773ff2aac61fed",
+    "verdict": "Flow sound; no setting controls or host journal writes. New ordinary boot and acknowledged native1% precede separate MAC-verified halted journal read. Actual journal acceptance remains pinned-decoder legacy preflight.",
+    "notes": [
+      "Exact complete-line version match recommended over substring",
+      "quiet-boot passed JSON alone is native startup/settings evidence, not final journal decoder acceptance"
+    ]
+  }
+}

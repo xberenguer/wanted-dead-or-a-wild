@@ -1,6 +1,8 @@
 # Retained reel backings
 
-v0.2.8 connects persistent backing objects to the native Canvas. The existing
+**Uninstalled runtime study.** The earlier v0.2.8 larger-slot candidate connected this owner; the final v0.2.8 UI firmware uses the installed legacy runtime. The implementation and evidence below remain available for future integration.
+
+The experimental candidate connects persistent backing objects to the native Canvas. The existing
 App/Game evaluator, payments, RNG and autoplay logic are unchanged. Ordinary
 win actors/countups/green lines, the separate Train foreground identity and
 VS/Collector/Showdown ownership are still unfinished.

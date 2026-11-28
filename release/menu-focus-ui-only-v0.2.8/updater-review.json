@@ -1,0 +1,37 @@
+{
+  "result": "PASS: no remaining blocker in final frozen source within read-only scope",
+  "reviewed_utc": "2026-11-28T01:07:46.344829+00:00",
+  "scope": "No device/serial, build, tests, or production changes by reviewer",
+  "freeze_sha256": "c7112ff40c08ff575c604b24032204c11b380788fa22264c3e910f35d92e15ed",
+  "source_files": {
+    "update.py": "e8dbe8e95696159d703c50f067051c89dcaa843343a827e0ee29faa03fb8b47b",
+    "bound_app.py": "9de6b868e1afffb24eecedb879b7102ff097d76bf8d788b6d6f62a741cff99b2",
+    "test_update.py": "9e4f9f5069c3de08c6296aa016317245a5c5d8a9a8eec0ef89dbb74ab8369748"
+  },
+  "guard18_unchanged": true,
+  "receipt_sha256": "e8d2b01b92bb0717e3e9f47f0603ae22bf9c350536df37b44d065421f9f9aecc",
+  "all477_production_source_fingerprints_match": true,
+  "candidate_sha256": "72c2f5dab83698eb41a763314df3b54d5e89cb5bb830128e9c2c43d811606b2f",
+  "candidate_bytes": 1111040,
+  "fixed_slot": [
+    "0xef0000",
+    "0x110000"
+  ],
+  "review_findings": [
+    "Exact reviewed cap1 candidate/ELF/receipt/source validation before execution.",
+    "Only whole legacyEF slot writable; complete backup, current envelope pin, private desired tail merge, durable transaction before program.",
+    "Same-open MAC/security loader\u2192same locked-descriptor stub\u2192baud921600\u2192full current read before compressed fixedEF write using existing stub.",
+    "No second stub upload, port reopen, journal write, selector/table write, deliberate native boot or eFuse write route.",
+    "Full desired envelope and protected table/selector/asset headers/security rechecked before install acceptance.",
+    "Rollback restricted to full originalEF; protected bytes and security are now rechecked AFTERrestore before restored_previous.",
+    "Close/result persistence failure clears installed; native_ready_verified remainsfalse until separate nativeQA.",
+    "Journal may legitimately change through cap1 nativeboot; updater backs it up but never restores or programs it."
+  ],
+  "tests_scope": "Owner reports5 essential injected cases and default dryrun PASS. Reviewer read cases/fault logic, did not rerun.",
+  "limits": [
+    "No actual programming/readback/nativeboot observed by reviewer.",
+    "no_reset is requested policy, not proof of uninterrupted halt across USB sessions.",
+    "Rollback requests no nativeboot; actual oldv7 halt requires root observation and must not be relabeled verified.",
+    "No full32MiB payload comparison or newperformance/audio/optical claim; existing paired asset headers are checked for fastapp-only scope."
+  ]
+}
