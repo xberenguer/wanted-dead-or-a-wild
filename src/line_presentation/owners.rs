@@ -3,7 +3,7 @@
 //! materials; they are not alleged Haxe UID numbers or server event identities.
 use super::{Actor, Error as ActorError, Event as ActorEvent, State};
 use crate::{
-    text_presentation::timers::{Cursor, TimerPool},
+    presentation_timers::{Cursor, TimerPool},
     win_key::Key,
     win_presentation::LineVariant,
 };

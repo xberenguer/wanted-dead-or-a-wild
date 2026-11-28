@@ -1,0 +1,21 @@
+{
+  "src/lib.rs": "ea3bdbba94de94d1dfb7a0b35128b881b26b108466c1772a5375269146726364",
+  "src/presentation_grid.rs": "c82294f9cd5c66ea2f4bf2bc99449efa5a18ddf41cb3d28cc2196f4123d70da7",
+  "src/presentation_timers.rs": "72ddd0d51041b83e3f951473e784f54455ebeb6c9c3787968f326c02d6fd8d91",
+  "src/win_presentation.rs": "761a342ede541eafb33dcc1f759f114f04b6e123d3726474841fc130ecc5715a",
+  "src/text_presentation.rs": "51fc7789e2b9224915987ad6d5f5cdcc3772f919bc2a5b9efac564aabfe73800",
+  "src/text_presentation/owners.rs": "3fdbd86686026b631a769b868889b9e57a4d79a34bee8997c31fcee129f64075",
+  "src/line_presentation/owners.rs": "f846fe4c51f01c292519da899fb75beb240329c532aad50a97e58e6d4b048be7",
+  "tests/presentation_grid.rs": "5a68fff4219e3565d91b4ec242bc6d0ebace826f96bf9cf1dd60d0cc34dd747a",
+  "tests/presentation_timers.rs": "b29dd326e1b1128b5b4fc1f0087e4a70cce0dd1020a3c55ea645666bfe390439",
+  ".github/workflows/host.yml": "1d846b4887df4473725917ea40b1ba6d7698106b0b4a76811f92a230c8ca1bb2",
+  "assets/winfx/PORT.md": "4bafec11e7bc4fca776a1a98a132e83f288cf8002ed423d64b4c569341824282",
+  "tests/fixtures/presentation_grid/probe.cjs": "8ec48d6d8966c37f8af7e96d88476ab6b73dcb83c61ef625969cc4270e226712",
+  "tests/fixtures/presentation_grid/source.json": "44a61a1f9aa17242e49e3ea98fbeaa8c330970f406c5b8a02c34d319f0775f63",
+  "tests/fixtures/presentation_grid/goldens.tsv": "445d280a0e0eaea784d34bcdb04b98b12ded62a71f62a9f97d1929d955cd6065",
+  "tests/fixtures/presentation_timers/probe.cjs": "57cbdd4a0438f373a061594f93b384cfe68cebb6ef2a81d59c4b6d0002c9ec46",
+  "tests/fixtures/presentation_timers/source.json": "78a7197e8f7772a5ed49fc56d33a9a89a34858f9e4e7f926a6048a08fd5bd1a3",
+  "tests/fixtures/presentation_timers/goldens.txt": "93424dc57db298376882f565dbb85a7bce74b3b72b96117390a7af1f73208f1e",
+  "tests/fixtures/presentation_grid/README.md": "7232f02d1367cf4e57afa5c181695077718ddf15ebc781b2a9e148ae6c2805a4",
+  "tests/fixtures/presentation_timers/README.md": "8f1098f5968de2b607dae5177a02734ee50be8b1502a36430b3925d13c1b21a9"
+}

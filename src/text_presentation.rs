@@ -10,7 +10,6 @@ pub mod numbers;
 pub mod owners;
 pub mod placement;
 pub mod resources;
-pub(crate) mod timers;
 use crate::{
     countup, text_tween,
     win_sequence::{CountupStyle, TextBinding, TextVariant},

@@ -1,0 +1,51 @@
+{
+  "configuration": {
+    "timers": 512,
+    "banks": 147
+  },
+  "sizes": {
+    "wanted_presentation_timers_bytes": 12880,
+    "wanted_presentation_cursor_bytes": 32,
+    "wanted_current_lines_bytes": 360224,
+    "wanted_current_texts_bytes": 298784
+  },
+  "frames": [
+    {
+      "symbol": "_RNvMs1_NtCsjJ35ykBksse_12wanted_round19presentation_timersINtB5_9TimerPoolKj200_Kj93_E6removeCsjaD7I95nog0_32wanted_presentation_timing_check",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_current_lines_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_current_texts_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_presentation_cursor_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_presentation_delays",
+      "frame_bytes": 880
+    },
+    {
+      "symbol": "wanted_presentation_timer_next",
+      "frame_bytes": 80
+    },
+    {
+      "symbol": "wanted_presentation_timer_schedule",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_presentation_timers_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_presentation_timers_init",
+      "frame_bytes": 32
+    }
+  ],
+  "scope": "No_std library code generation only; component arena sizes are not complete firmware memory, task high-water or FPS acceptance"
+}

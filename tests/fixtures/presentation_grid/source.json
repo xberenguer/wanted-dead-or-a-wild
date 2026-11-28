@@ -1,0 +1,16 @@
+{
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "scope": "Literal no-pattern ReelGridConf with controlled 5x5 grid, map and visual random inputs. All captured Wanted symbol animations use this branch.",
+  "functions": {
+    "grid_ctor": {
+      "source": "function t_(e,t,n,i,s,a){this.delayPattern=null,this.distanceDelay=0,this.randomDelay=0,this.delay=0,this.colDelay=0,this.rowDelay=0,null!=e&&(this.rowDelay=e),null!=t&&(this.colDelay=t),null!=n&&(this.delay=n),null!=i&&(this.randomDelay=i),null!=s&&(this.distanceDelay=s),null!=a&&(this.delayPattern=a)}",
+      "utf8_offset": 1162216,
+      "sha256": "ccb601cef300d353d94836e768988d8e8ba22666fec2ebc6ba115d94d66994bb"
+    },
+    "grid_delays": {
+      "source": "function(n,e,t){null==t&&(t=!1),null==e&&(e=1);var i,l=this;return null==this.delayPattern?n.mapToGridByMask(n,function(e,t){var i=t.x,s=t.y,a=new xt,r=new xt,t=(n.forEach(function(e,t,n){return e&&(t<=i&&(a.h[t]=!0),n<=s)&&(r.h[n]=!0),e}),l.randomDelay),t=(null==t&&(t=1),Math.random()*t);return l.delay+t+l.rowDelay*Vn.count(r)+l.colDelay*Vn.count(a)}):Math.abs(this.distanceDelay)<=1e-9?n.mapToGridByMask(n,function(e,t){return l.delay}):(e=sr.filterNull(eg.getCellSpreadOffsets(n,this.delayPattern,e).mapCells(function(e,t){return null==e?null:{distance:e,cell:t}})),i=sr.reduce(e,function(e,t){return e=Math.min(e,t.distance)},1/0),sr.each(e,function(e){e.distance-=i}),t=!!t||e.length==n.mW*n.mH?e:(Lg.sort(e,function(e,t){e=e.distance,t=t.distance;return e<t?-1:t<e?1:0}),sr.reduce(sr.zip(e.slice(0,e.length-1),e.slice(1)),function(e,t){var n=t._1.distance,i=Math.floor(n-t._0.distance-1e-9);return e.gapSize+=0<i?i:0,e.distances.push({distance:n-e.gapSize,cell:t._1.cell}),e},{distances:[e[0]],gapSize:0}).distances),sr.reduce(t,function(e,t){var n=l.randomDelay,n=(null==n&&(n=1),Math.random()*n),i=t.cell;return e.mData[i.y*e.mW+i.x]=n+l.delay+t.distance*l.distanceDelay,e},new el(n.mW,n.mH)))}",
+      "utf8_offset": 1417703,
+      "sha256": "59905df8dc158636862289c4af0375c1dd2a46ad4b9ba1fb8f81c2d628ed399a"
+    }
+  }
+}

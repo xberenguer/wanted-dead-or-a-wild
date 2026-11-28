@@ -81,8 +81,22 @@ impl TileClock {
     pub fn sticky(super_turbo: bool) -> Self {
         Self::new(25, 30, true, if super_turbo { 0. } else { 0.1 }).unwrap()
     }
+    /// Full-width row convenience. Sparse winning masks must use
+    /// regular_masked: source delays count occupied coordinates, including
+    /// the first selected column, rather than zero-based absolute columns.
     pub fn regular(symbol: u8, column: u8, idle_or_multiplier: bool) -> Option<Self> {
         if column >= 5 {
+            return None;
+        }
+        Self::regular_masked(symbol, column, 31, idle_or_multiplier)
+    }
+    pub fn regular_masked(
+        symbol: u8,
+        cell: u8,
+        mask: u32,
+        idle_or_multiplier: bool,
+    ) -> Option<Self> {
+        if cell >= 25 || mask & (1 << cell) == 0 {
             return None;
         }
         let frames = match symbol {
@@ -90,17 +104,14 @@ impl TileClock {
             6..=10 => 41,
             _ => return None,
         };
-        Self::new(
-            frames,
-            35,
-            false,
-            if idle_or_multiplier {
-                f64::from(column) * 0.05
-            } else {
-                0.
-            },
-        )
-        .ok()
+        let timing = crate::presentation_grid::Timing {
+            base: 0.,
+            rows: 0.,
+            columns: if idle_or_multiplier { 0.05 } else { 0. },
+            random: 0.,
+        };
+        let delay = timing.delays(mask, || 0.).ok()?[cell as usize]?;
+        Self::new(frames, 35, false, delay).ok()
     }
     pub fn frame(&self) -> Option<u16> {
         self.displayed

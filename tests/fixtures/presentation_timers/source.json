@@ -1,0 +1,16 @@
+{
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "scope": "Literal Component.after/update with controlled one-shot future roots. Banks model separate source components; no Game or outcome randomness.",
+  "functions": {
+    "after": {
+      "source": "function(e){null==e&&(e=0);var t=new B1;return null==e?t.trigger(null):this._scheduled.push({when:e,trigger:t}),t}",
+      "utf8_offset": 64102,
+      "sha256": "4261a271dabd1115e498759269c09c634ca5240ec60ce85d7f2c7fb6a880b8c4"
+    },
+    "component_update": {
+      "source": "function(e){for(var t=0,n=this._scheduled;t<n.length;){var i=n[t];++t,i.when=lt.sub(i.when,e),lt.leq(i.when,0)&&(i.trigger.trigger(null),Un.remove(this._scheduled,i))}for(t=0,n=this._predicates;t<n.length;){i=n[t];++t,i.predicate()&&(i.trigger.trigger(null),Un.remove(this._predicates,i))}}",
+      "utf8_offset": 63805,
+      "sha256": "baa3576db00e5ec668a0df5f480370763d5c533b5a1b3e2521d4b25993c12092"
+    }
+  }
+}

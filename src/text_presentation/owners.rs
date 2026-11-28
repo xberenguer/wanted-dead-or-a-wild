@@ -1,7 +1,7 @@
 //! Registration-owned delay queues and retained text entities. Source creates
 //! children only from actual gd Component.after callbacks. Stable native handles
 //! are not Haxe symbol UIDs and never reconstruct financial/server event history.
-use super::timers::{Cursor, TimerPool};
+use crate::presentation_timers::{Cursor, TimerPool};
 use super::{Actor, Error, Event, Input, Snapshot, TextVariant, countup};
 use core::mem::MaybeUninit;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
