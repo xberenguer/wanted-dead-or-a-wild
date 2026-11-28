@@ -1,0 +1,4 @@
+#![no_std]
+use wanted_round::symbol_scene::{paint,raster,sampler::{Camera,Packet},shader::Globals};
+#[unsafe(no_mangle)]pub fn wanted_reference_policy(p:&Packet,c:Camera,i:&[paint::Input<'_,'_>],g:Globals,s:raster::State,pixels:&mut[u16])->Result<raster::Stats,paint::Error<raster::Error>>{let mut target=raster::Rgb565::new(pixels,s.extent).map_err(paint::Error::Geometry)?;paint::packet(p,c,i,g,s,|_|Ok([1.;4]),|f,color|color.blend(&mut target,f.x,f.y))}
+#[unsafe(no_mangle)]pub fn wanted_bounded_policy(p:&Packet,c:Camera,i:&[paint::Input<'_,'_>],g:Globals,s:raster::State,pixels:&mut[u16])->Result<raster::Stats,paint::Error<raster::Error>>{let mut target=raster::Rgb565::new(pixels,s.extent).map_err(paint::Error::Geometry)?;paint::packet_bounded(p,c,i,g,s,|_|Ok([1.;4]),|f,color|color.blend(&mut target,f.x,f.y))}

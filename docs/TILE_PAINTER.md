@@ -59,5 +59,5 @@ unverified. This source optimization has not been flashed.
 The subsequent [exact row traversal](SPAN_RASTER.md) reduces coverage work while
 retaining full fragment bits and uses the painter's existing image/shader path.
 
-The [bounded native sampler](BOUNDED_SAMPLING.md) now encloses image coordinates
+An opt-in [bounded native sampler](BOUNDED_SAMPLING.md) encloses image coordinates
 with f32 arithmetic, retaining the reference lookup at every uncertain boundary.

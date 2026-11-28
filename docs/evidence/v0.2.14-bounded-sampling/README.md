@@ -1,5 +1,9 @@
 # Bounded artwork sampler checkpoint
 
+Subsequent [native profiling](../v0.2.14-native-sampler/README.md) found mixed
+performance; bounded sampling is now experimental opt-in rather than the default.
+The results below describe the original source checkpoint.
+
 The painter now uses outward-rounded single-precision coordinate bounds, fetching
 a stored native pixel only when its identity is certain. Uncertain boundaries,
 nonfinite/overflow cases and unsupported decisions retain the original lookup.

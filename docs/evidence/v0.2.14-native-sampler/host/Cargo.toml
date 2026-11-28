@@ -1,0 +1,10 @@
+[package]
+name="wanted-sampler-native-preflight"
+version="0.0.0"
+edition="2024"
+[workspace]
+[dependencies]
+wanted-round={path="../../../.."}
+[profile.dev]
+opt-level=1
+debug=0

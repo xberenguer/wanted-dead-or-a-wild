@@ -1,0 +1,6 @@
+{
+  "src/symbol_scene/paint.rs": "4391994a7c15a68d4599b0dde14c91b33f226b30c7990f731ecb34c3136f4028",
+  "src/symbol_scene/art/bounded.rs": "b761bef9a6e2189dd0c08f4eb0e11f06db1f22156e136b3f7b5c090f86cad88b",
+  "tests/tile_paint.rs": "cd4148a498572a75c2ac87ea098834382b08b30d97ae32274fc418ba558f16f5",
+  "docs/BOUNDED_SAMPLING.md": "85d73bf93e5ca627763547cda83640bd41a13cd3ec9be10259ace5dbd2d4f6fc"
+}

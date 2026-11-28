@@ -1,0 +1,53 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/sampler-native",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 5447680000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/sampler-native/policy-target-build",
+      "logical_bytes": 113683501,
+      "last_modified": 1795897349.1070762
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/sampler-native/firmware-build",
+      "logical_bytes": 593204043,
+      "last_modified": 1795895986.9104695
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/sampler-native/source-host-build",
+      "logical_bytes": 3831880450,
+      "last_modified": 1795897346.6035876
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/sampler-native/host-build",
+      "logical_bytes": 98444880,
+      "last_modified": 1795895729.6175745
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/sampler-native/policy-target-build",
+      "logical_bytes": 113683501,
+      "last_modified": 1795897349.1070762
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/sampler-native/firmware-build",
+      "logical_bytes": 593204043,
+      "last_modified": 1795895986.9104695
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/sampler-native/source-host-build",
+      "logical_bytes": 3831880450,
+      "last_modified": 1795897346.6035876
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/sampler-native/host-build",
+      "logical_bytes": 98444880,
+      "last_modified": 1795895729.6175745
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9216000000,
+  "reclaimed_bytes": 3768320000
+}

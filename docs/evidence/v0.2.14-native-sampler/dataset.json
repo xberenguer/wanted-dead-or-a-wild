@@ -1,0 +1,12 @@
+{
+  "version": "0.2.14-sampler-profile",
+  "root_source_commit": "836c073",
+  "source_asset_sha256": "a3dd60838765722213cba5f6717df751e51b3ecb2ceaee9de2d8b89e8d3c4cf7",
+  "static_name": 0,
+  "offset": 1758828,
+  "bytes": 8192,
+  "image_sha256": "2a16b8a0d058f9b0d7c2f12a5787c03460af2ee803a24b1acb712335fffa3733",
+  "cases_sha256": "89cca7a24a1b4abf4a3bf79db88beaf25a01bbd221c37a4d0a7e2166561efb91",
+  "cases_per_group": 64,
+  "scope": "Same original static wild image, centre and ambiguous boundary UVs; controlled sampler-only diagnostic, not gameplay FPS"
+}

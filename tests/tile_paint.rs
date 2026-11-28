@@ -120,7 +120,6 @@ fn real_static_and_partial_alpha_art_keep_all_fragments_tints_and_two_texture_mi
         )
         .unwrap();
         let mut old = [0x3d1a; 4096];
-        let mut new = old;
         let mut reference = Vec::new();
         let mut expected = raster::Rgb565::new(&mut old, [64, 64]).unwrap();
         let mut partial = 0;
@@ -137,16 +136,12 @@ fn real_static_and_partial_alpha_art_keep_all_fragments_tints_and_two_texture_mi
             Ok::<_, ()>(())
         })
         .unwrap();
-        let mut actual = raster::Rgb565::new(&mut new, [64, 64]).unwrap();
-        let mut index = 0;
-        let now = paint::packet(
-            &p,
-            camera,
-            inputs,
-            shader::Globals::from_uniforms(&a.uniforms),
-            state,
-            |f| Ok(pixel(mode, f)),
-            |f, color| {
+        for bounded in [false, true] {
+            let mut new = [0x3d1a; 4096];
+            let mut actual = raster::Rgb565::new(&mut new, [64, 64]).unwrap();
+            let mut index = 0;
+            let mut pixel_fn = |f: &raster::Fragment| Ok(pixel(mode, f));
+            let mut sink_fn = |f: &raster::Fragment, color: Color| {
                 let (x, y, z, rgba) = reference[index];
                 assert_eq!((f.x, f.y, f.depth), (x, y, z));
                 match color {
@@ -162,16 +157,37 @@ fn real_static_and_partial_alpha_art_keep_all_fragments_tints_and_two_texture_mi
                 };
                 index += 1;
                 color.blend(&mut actual, f.x, f.y)
-            },
-        )
-        .unwrap();
-        assert_eq!(stats, now);
-        assert_eq!(index, 4096);
+            };
+            let now = if bounded {
+                paint::packet_bounded(
+                    &p,
+                    camera,
+                    inputs,
+                    shader::Globals::from_uniforms(&a.uniforms),
+                    state,
+                    &mut pixel_fn,
+                    &mut sink_fn,
+                )
+            } else {
+                paint::packet(
+                    &p,
+                    camera,
+                    inputs,
+                    shader::Globals::from_uniforms(&a.uniforms),
+                    state,
+                    &mut pixel_fn,
+                    &mut sink_fn,
+                )
+            }
+            .unwrap();
+            assert_eq!(stats, now);
+            assert_eq!(index, 4096);
+            assert_eq!(old, new);
+            assert!(new.iter().any(|p| *p != 0x3d1a));
+        }
         if mode == 3 {
             assert!(partial > 0, "No partial-alpha second sample was exercised");
         }
-        assert_eq!(old, new);
-        assert!(new.iter().any(|p| *p != 0x3d1a));
     }
 }
 #[test]

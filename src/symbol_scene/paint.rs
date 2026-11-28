@@ -49,6 +49,31 @@ pub fn packet<E>(
     inputs: &[Input<'_, '_>],
     globals: shader::Globals,
     state: raster::State,
+    pixel: impl FnMut(&raster::Fragment) -> Result<[f64; 4], E>,
+    sink: impl FnMut(&raster::Fragment, Color) -> Result<(), E>,
+) -> Result<raster::Stats, Error<E>> {
+    packet_impl::<false, E>(packet, camera, inputs, globals, state, pixel, sink)
+}
+/// Experimental opt-in sampler. Native measurements show a gain on certified
+/// coordinates and substantial overhead at uncertain boundaries; use only with
+/// workload evidence. The ordinary packet entry retains reference sampling.
+pub fn packet_bounded<E>(
+    packet: &sampler::Packet,
+    camera: sampler::Camera,
+    inputs: &[Input<'_, '_>],
+    globals: shader::Globals,
+    state: raster::State,
+    pixel: impl FnMut(&raster::Fragment) -> Result<[f64; 4], E>,
+    sink: impl FnMut(&raster::Fragment, Color) -> Result<(), E>,
+) -> Result<raster::Stats, Error<E>> {
+    packet_impl::<true, E>(packet, camera, inputs, globals, state, pixel, sink)
+}
+fn packet_impl<const BOUNDED: bool, E>(
+    packet: &sampler::Packet,
+    camera: sampler::Camera,
+    inputs: &[Input<'_, '_>],
+    globals: shader::Globals,
+    state: raster::State,
     mut pixel: impl FnMut(&raster::Fragment) -> Result<[f64; 4], E>,
     mut sink: impl FnMut(&raster::Fragment, Color) -> Result<(), E>,
 ) -> Result<raster::Stats, Error<E>> {
@@ -69,15 +94,24 @@ pub fn packet<E>(
         inputs.get(1).map(|input| &input.mapping.uniforms),
         globals,
     );
-    let samplers = [
-        art::bounded::Sampler::new(inputs[0].image),
-        inputs
-            .get(1)
-            .and_then(|input| art::bounded::Sampler::new(input.image)),
-    ];
-    let read = |index: usize, uv| match &samplers[index] {
-        Some(sampler) => sampler.sample_packed(uv),
-        None => inputs[index].image.sample_packed(uv),
+    let samplers = if BOUNDED {
+        [
+            art::bounded::Sampler::new(inputs[0].image),
+            inputs
+                .get(1)
+                .and_then(|input| art::bounded::Sampler::new(input.image)),
+        ]
+    } else {
+        [None, None]
+    };
+    let read = |index: usize, uv| {
+        if !BOUNDED {
+            return inputs[index].image.sample_packed(uv);
+        }
+        match &samplers[index] {
+            Some(sampler) => sampler.sample_packed(uv),
+            None => inputs[index].image.sample_packed(uv),
+        }
     };
     raster::packet_spans(packet, camera, &program, state, |f| {
         let incoming = pixel(&f).map_err(Error::Pixel)?;

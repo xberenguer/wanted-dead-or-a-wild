@@ -1,0 +1,7 @@
+     Locking 2 packages to latest Rust 1.93.0 compatible versions
+   Compiling libm v0.2.16
+   Compiling wanted-round v0.2.14 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+   Compiling wanted-sampler-native-preflight v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/sampler-native/host)
+    Finished `dev` profile [optimized] target(s) in 6.69s
+     Running `work/sampler-native/host-build/debug/wanted-sampler-native-preflight`
+{"passed":true,"scope":"Host kernel/dataset correctness, simulated clock; not native timing","samples":128,"mismatches":0,"certified":[64, 0],"checksums":[1610226855, 2915582037],"repeated_checksums":[1508438016, 1430237184]}

@@ -1,0 +1,18 @@
+{
+  "scope": "Native sampler-only evidence followed by reference-default policy; not gameplay FPS or full original-game identity",
+  "native_golden_cases": 128,
+  "native_mismatches": 0,
+  "native_timed_samples_per_path_per_group": 4096,
+  "source_host_tests": 637,
+  "source_host_executables": 108,
+  "source_failed": 0,
+  "normal_restored": true,
+  "fresh_normal_proof_and_health": true,
+  "volume_before_after_restore_percent": 10,
+  "selector_writes": 0,
+  "asset_writes": 0,
+  "default_sampling": "Reference",
+  "bounded_sampling": "Experimental explicit opt-in",
+  "whole_game_fps_verified": false,
+  "original_server_odds_recovered": false
+}

@@ -1,0 +1,14 @@
+{
+  "wanted_reference_policy": {
+    "entry_bytes": 3984,
+    "used_bounded_sampler_refs": []
+  },
+  "wanted_bounded_policy": {
+    "entry_bytes": 3984,
+    "used_bounded_sampler_refs": [
+      "_RNCNCINvNtNtCsfKlTuzTXmQx_12wanted_round12symbol_scene5paint11packet_implKb1_NtNtB8_6raster5ErrorNCNvCslunPNfMlmip_27wanted_sampler_policy_check21wanted_bounded_policy0NCB1z_s_0Es1_00B1B_",
+      "_RNvMs_NtNtNtCsfKlTuzTXmQx_12wanted_round12symbol_scene3art7boundedNtB4_7Sampler13sample_packed",
+      "_RNvMs_NtNtNtCsfKlTuzTXmQx_12wanted_round12symbol_scene3art7boundedNtB4_7Sampler3new"
+    ]
+  }
+}
