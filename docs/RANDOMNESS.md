@@ -52,7 +52,7 @@ charged outcome. Test the primitive, reseeding and failure boundaries, then
 validate the real device and its audio/frame timing.
 
 The installed QA2 upgrade and its bounded native evidence are described below. Stronger randomness would not recover the original weighted outcome
-model or repair the provisional RTP differences in [the math audit](MATH_AUDIT.md).
+model or repair payout probabilities. The [historical audit](MATH_AUDIT.md) measured the earlier unbalanced weights; [development v0.2.12 balance results](MATH_BALANCE.md) describe the separately rebalanced local model.
 
 ## Development action boundary
 

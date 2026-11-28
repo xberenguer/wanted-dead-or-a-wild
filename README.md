@@ -157,6 +157,16 @@ Original ordinary-win green lines/countups, big-win tiers, full bonus cinematics
 
 ## Verification
 
+The latest **local installed build is v0.2.12**. All **529 Rust tests across
+82 executables**, 40 standalone firmware-helper tests and 10 Python balance
+checks pass. Full app-envelope readback and two fresh boot proofs passed.
+Native purchases of all three features continued into paid Base play with
+infinite autoplay retained, zero reel-owner faults and no reported audio
+underruns. QA restored 10% volume and fresh-zero Startup afterward.
+[v0.2.12 evidence](docs/evidence/v0.2.12-math-balance/README.md).
+The latest published firmware remains v0.2.10; the next scheduled firmware
+publication checkpoint is v0.2.20.
+
 The published v0.2.10 normal image is **1,220,016 bytes**, app SHA256 starts `f3279996e21a`. Full staged-envelope readback and two fresh mapped-slot/ELF nonce proofs pass. Forced-outcome/fault diagnostics are disabled. **478 host tests across 70 executables** pass, alongside 40 standalone firmware-module checks and separate tool/source checks. Both initial credit frames match 217,156 host pixels each; five menu/volume panels match 92,480 pixels each. Native checks cover a real cryptographic paid spin, volume directions, hold-back and fresh-zero reboot retaining 10%. [Exact build/native evidence](release/development-v0.2.10.json).
 
 Framebuffer checks do not establish optical tearing, original GPU pixels or physical audio acceptance. [Reference coverage](docs/REFERENCE_COVERAGE.md) · [Roadmap](ROADMAP.md).
@@ -169,10 +179,21 @@ paid transactions. Every policy's 99% batch-confidence upper bound is below
 100%. These are host estimates of local weights; original-math parity remains
 unverified. [Results, confidence intervals, parameter changes and reproduction](docs/MATH_BALANCE.md).
 
+| v0.2.12 local policy | Paid transactions | Estimated RTP | Approximate 95% batch interval |
+|---|---:|---:|---:|
+| Normal rounds, including triggered features | 100,000,000 | **97.2698%** | 96.0145–98.5251% |
+| Train buy, return divided by its 80× cost | 5,000,000 | **96.3030%** | 96.2186–96.3875% |
+| Duel buy, return divided by its 200× cost | 5,000,000 | **96.6962%** | 96.4636–96.9288% |
+| Dead buy, return divided by its 400× cost | 5,000,000 | **96.7241%** | 96.3413–97.1069% |
+
+Prices, paytable, feature lengths and the 12,500× paid-round cap are unchanged.
+Train has a separate exact local-model expectation of **96.3501890474%**.
+Individual sessions can still return more than 100%.
+
 The table below retains the **published v0.2.10 / earlier v0.2.11 model's** audit;
 it does not describe the new v0.2.12 weights.
 
-**The simulator does not reproduce the original game's odds or RTP.** Original proprietary reel strips and probabilities are unavailable; local weights remain provisional and substantially unbalanced.
+**The simulator does not reproduce the original game's odds or RTP.** Original proprietary reel strips and probabilities are unavailable. The earlier weights audited below were substantially unbalanced.
 
 A host audit of **23 million complete paid transactions** produced the following estimates. Normal paid rounds include all naturally triggered free spins and features before returning to Base. Bonus-buy returns are divided by the **full purchase cost**, not just the base stake.
 
@@ -187,7 +208,7 @@ RTP means total credits returned divided by total credits wagered. For example, 
 
 Normal rounds paid something in **19.001105%** of cases, but **95.759125%** returned less than the wager. Features triggered in **0.211275%** of normal rounds, approximately **1 in 473.32**. These are simulator frequencies, not verified original-game odds. Every audited transaction checked one debit, balanced payouts/history and the 12,500× base-stake cap.
 
-The audit used the deterministic host RNG backend. Device play uses the separately documented AES-256 CTR-DRBG outcome service; stronger entropy does not fix the provisional payout probabilities or establish certification. The normal-round estimate above exceeds 100%, while the three buys have widely differing returns. Matching artwork, feature names and buy prices does not establish matching mathematics.
+The audit used the deterministic host RNG backend. Device play uses the separately documented AES-256 CTR-DRBG outcome service; stronger entropy does not fix the provisional payout probabilities or establish certification. In that earlier model, the normal-round estimate exceeded 100% and the three buys had widely differing returns. Matching artwork, feature names and buy prices does not establish matching mathematics.
 
 [Full audit, probability policy and reproduction commands](docs/MATH_AUDIT.md) · [Raw results](docs/math-audit-2026-11-27.json) · [Independent accounting/statistical checks](docs/math-audit-verification-2026-11-27.json) · [Device randomness and limits](docs/RANDOMNESS.md)
 

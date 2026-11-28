@@ -11,3 +11,5 @@ This is a source/library checkpoint of development v0.2.12, before the RTP rebal
 [Structured checks and remaining work](checks.json) · [Integration contract and limits](../../LINE_PRESENTATION.md)
 
 Full win-key semantics, repeated end batches, containing registration ownership, native pass/camera integration, Game completion gating and device timing remain unfinished. The last verified installed image remains v0.2.11.
+
+The private host archive was later superseded by the verified balanced-model archive; its original manifest remains here. [Later cleanup receipt](../v0.2.12-math-balance/superseded-archive-cleanup.json).

@@ -1,0 +1,10 @@
+{
+  "removed_verified_temporary_copies": 82,
+  "logical_bytes": 437854912,
+  "archive_preserved": {
+    "filename": "host-executables.tar.gz",
+    "bytes": 232950557,
+    "sha256": "c413033eeaa9b198e034888db8786eab99b4ea74bb2020067b3cbd234a59420b",
+    "macos_metadata_entries": 83
+  }
+}

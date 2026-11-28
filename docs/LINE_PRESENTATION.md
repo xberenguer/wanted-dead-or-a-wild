@@ -52,5 +52,7 @@ timing. The original rl.id is a semantic string including symbol, mask, count,
 position, amount, reversed multipliers and reversed concatenated payline IDs;
 an arbitrary per-round counter does not supply that source key contract.
 
-The last verified device image remains v0.2.11. No new countup/payline firmware
-has been flashed; current Game Award timing and fallback visuals remain in use.
+At this source checkpoint, the verified device image was v0.2.11. The later
+v0.2.12 math update leaves these new line/countup actors unwired; existing Game
+Award timing and fallback visuals remain in use. See [the current device
+record](../release/current.json) for installation status.

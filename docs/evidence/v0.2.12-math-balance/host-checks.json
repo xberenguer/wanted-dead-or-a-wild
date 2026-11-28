@@ -1,0 +1,12 @@
+{
+  "tests": 529,
+  "failed": 0,
+  "executables": 82,
+  "scope": "Full optimized host test-profile execution; no device performance claim",
+  "source_commit": "84af933e0d90735a09339f9c124d4747d273a3bb",
+  "corrected_test_seed": {
+    "Train": 1267,
+    "Duel": 5587
+  },
+  "probability_model": "src/math_model.rs"
+}

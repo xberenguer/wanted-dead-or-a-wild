@@ -1,0 +1,80 @@
+{
+  "version": "0.2.12",
+  "status": "Installed and native-checked balanced local-math development image; next firmware publication checkpoint remains v0.2.20",
+  "source_equivalent_commit": "84af933e0d90735a09339f9c124d4747d273a3bb",
+  "source": {
+    "commit": "84af933e0d90735a09339f9c124d4747d273a3bb",
+    "fingerprints": "release/wanted-waveshare-v0.2.12.build.json"
+  },
+  "firmware": {
+    "filename": "wanted-waveshare-v0.2.12.bin",
+    "sha256": "4c61d566bb1ec365689273619c61ffcb7e668f1b44feaf7c26f0a087dca5cf35",
+    "elf_sha256": "e8f71b1c3f08b81c116cdaca3586494494429840c33fc1dbffce3fe06f0bdb00",
+    "bytes": 1224416,
+    "app_offset": "0x200000",
+    "app_slot": "ota0",
+    "app_limit_bytes": 5701632,
+    "requested_features": [],
+    "declared_default_features": [
+      "rng-self-test"
+    ]
+  },
+  "installation": {
+    "installed": true,
+    "readback_verified": true,
+    "current_device_version": "0.2.12",
+    "evidence": "docs/evidence/v0.2.12-math-balance/install.json",
+    "host_journal_writes": false,
+    "partition_table_written": false,
+    "selector_sector1_written": false
+  },
+  "checks": {
+    "host_tests": 529,
+    "host_evidence": "docs/evidence/v0.2.12-math-balance/host-checks.json",
+    "standalone_tests": 40,
+    "standalone_evidence": "docs/evidence/v0.2.12-math-balance/standalone-checks.json",
+    "native_smoke_passed": true,
+    "native_evidence": "docs/evidence/v0.2.12-math-balance/native-checks.json",
+    "full_suite_pending": false,
+    "full_host_executables": 82,
+    "python_balance_admission_tests": 10
+  },
+  "math": {
+    "audit": "docs/math-balance-2026-11-28.json",
+    "verification": "docs/math-balance-verification-2026-11-28.json",
+    "paid_transactions": 115000000,
+    "original_model_recovered": false,
+    "device_long_run_measured": false
+  },
+  "limits": [
+    "Sub-100% returns are empirical local-model estimates with batch uncertainty, not exact original-game odds.",
+    "Native checks cover three genuine feature purchases and infinite continuation, not long-run device RTP.",
+    "Original green-line/countup actors remain source-only and are not wired into the device scene.",
+    "Average partial-transfer FPS is not a 30 FPS minimum, optical or physical audio acceptance.",
+    "Full original startup/bonus cinematics, Train scenery and broader presentation remain unfinished."
+  ],
+  "evidence_sha256": {
+    "docs/evidence/v0.2.12-math-balance/README.md": "9be56a2971424ba502a71366dcf88f53dbf04d546b92ca9ce81c580e89a603d3",
+    "docs/evidence/v0.2.12-math-balance/aged-cache-plan.json": "727ea6e84399fe64ccca7bee7a04c4746439ae6e39eb56864111ad3878fdeb02",
+    "docs/evidence/v0.2.12-math-balance/balance-gate-tests.log": "c9454f81ea70fb739c7f09b90eb99cc03a8a1da3afa9a3f95948eeb0c66ff0a2",
+    "docs/evidence/v0.2.12-math-balance/final-audit.log": "67821f4f4134ed8726a18d95b0f1c60f1f1f6449b803f54e386b2c6b12594b5b",
+    "docs/evidence/v0.2.12-math-balance/firmware-build.log": "6f85d57c595301bdab7588616f444be8a78fb10e26a456732a125aed006a3fba",
+    "docs/evidence/v0.2.12-math-balance/firmware-cache-cleanup.json": "b6a7ab9c7e6d01271d6f2d0bce9603cbf628200a7f7dc732ccb3cfd895b8ca76",
+    "docs/evidence/v0.2.12-math-balance/host-cache-cleanup.json": "894bce6f125ccd1e45bd2da3fa40cce0eb26de737ae8c6d9a725e8a0982ab203",
+    "docs/evidence/v0.2.12-math-balance/host-checks.json": "d33c70ce6a6a32ae192f975c6197c35eae32ef4656ff9e4fb36e26095d5ae0c6",
+    "docs/evidence/v0.2.12-math-balance/host-executables.json": "b58448734bdd6f302d74676201154e944d5ae755e57c2704005f4dd41e04ac36",
+    "docs/evidence/v0.2.12-math-balance/host-tests.log": "c442fabf117ad22d25db57f8e9071680538cce5a98f56f86a7043e765b10a070",
+    "docs/evidence/v0.2.12-math-balance/install.json": "d1cd839b930f592f76e0520168aa7d28b353c7166e6a1cc79ad2d033e4591347",
+    "docs/evidence/v0.2.12-math-balance/install.log": "b50c2e9d4d509ad0b174e4746826f65835441799e9a6a62af4b461bbb2aad655",
+    "docs/evidence/v0.2.12-math-balance/math-audit-binary.json": "6705d897657689d01cf1b80147f2347e558189a386930b91c01a4c76085351e8",
+    "docs/evidence/v0.2.12-math-balance/native-checks.json": "30110dd0b052405a0ce6a2e403976c78fa4b82956bc5164d7266deaa37437ab5",
+    "docs/evidence/v0.2.12-math-balance/serial.log": "c41fdb2f048c05522016a1e611bdaaf3d6035494753d040d7eae7b9d33984fcf",
+    "docs/evidence/v0.2.12-math-balance/standalone-checks.json": "b49714ad9e6333090bf353183f5dc216b20d96ff63e94624387441f6c12ba680",
+    "docs/evidence/v0.2.12-math-balance/superseded-archive-cleanup.json": "c177adb37b854495b4db02d353813dc3fd591bf6fc0ed01a6211cc2b91e397c3",
+    "docs/evidence/v0.2.12-math-balance/temporary-binary-copy-cleanup.json": "bb7da6f4bb7b4551e169ed3e47766df7c57d5aac2f607c65e5cf47be30ee6926",
+    "docs/evidence/v0.2.12-math-balance/train-exact.json": "d75faf2c4674b01a07678d4017830cc659328ad072e96138e3b0f7f880bbb188",
+    "docs/evidence/v0.2.12-math-balance/updater-tests.log": "956a0c36ba55bb397484b342828153465a6efc7aa26b941cbfc3ed4f89e9cc8a",
+    "docs/math-balance-2026-11-28.json": "c567a7ea17bb2d962a870ea41b8fa4dae2d4208fbf5a499869f0f6a7c10452f7",
+    "docs/math-balance-verification-2026-11-28.json": "93cb8533c76fedd1c706d224a216830fee3376723afe4ede1e4bbeec245bff37"
+  }
+}

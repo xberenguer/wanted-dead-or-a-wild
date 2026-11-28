@@ -1,0 +1,6 @@
+{
+  "source_commit": "84af933e0d90735a09339f9c124d4747d273a3bb",
+  "sha256": "a9b6fe7a19397ed1d06a59572666e6c85e587c7fbe05fbf3a6172126fcfaf80f",
+  "bytes": 577392,
+  "scope": "Exact audit executable; deterministic host backend"
+}

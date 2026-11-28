@@ -1,0 +1,23 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/rtp-rebalance/full-host-build",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 7823360000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/rtp-rebalance/full-host-build",
+      "logical_bytes": 3040222532,
+      "last_modified": 1795860501.3374054
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/rtp-rebalance/full-host-build",
+      "logical_bytes": 3040222532,
+      "last_modified": 1795860501.3374054
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 10158080000,
+  "reclaimed_bytes": 2334720000
+}

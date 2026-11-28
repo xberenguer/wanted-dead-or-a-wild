@@ -1,0 +1,23 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/rtp-rebalance/firmware-build",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 10608640000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/rtp-rebalance/firmware-build",
+      "logical_bytes": 582813968,
+      "last_modified": 1795860651.0130026
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/rtp-rebalance/firmware-build",
+      "logical_bytes": 582813968,
+      "last_modified": 1795860651.0130026
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 11141120000,
+  "reclaimed_bytes": 532480000
+}

@@ -1,0 +1,13 @@
+{
+  "removed": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-lines/host-executables.tar.gz",
+  "bytes": 232941127,
+  "expected_sha256": "f879cad93ebcd95da4b812588d227c6bc5edfe3be87ffe915eec05acb3ac1fdc",
+  "replacement": {
+    "filename": "host-executables.tar.gz",
+    "bytes": 232950557,
+    "sha256": "c413033eeaa9b198e034888db8786eab99b4ea74bb2020067b3cbd234a59420b",
+    "macos_metadata_entries": 83
+  },
+  "current_and_rollback_pairs_verified": true,
+  "manifests_and_source_preserved": true
+}

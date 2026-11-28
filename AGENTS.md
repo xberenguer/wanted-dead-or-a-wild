@@ -55,7 +55,7 @@ Keep1% increments through10%, then10% increments. The Menu shows the built versi
 If quiet device QA temporarily lowers a user's volume, restore the prior level
 before handing the device back; do not silently leave a test override saved.
 
-# Isolated prototypes and exports
+# Mathematics
 
 The local balanced model lives in `src/math_model.rs`. Probability/payout changes
 require a fresh complete-paid-round audit of Base and all three buys, with
@@ -64,6 +64,7 @@ Run `tools/check_math_balance.py` and preserve the source fingerprints and
 confidence limits. Never suppress rare outcomes, truncate feature tails, adjust
 results against session history or describe local tuning as original server math.
 
+# Isolated prototypes and exports
 
 Shared source assets and fixture symlinks in a work copy are read-only. Resolve
 the destination and every existing parent before creating directories or

@@ -185,11 +185,11 @@
   },
   "record_role": "v0.2.10 development release checkpoint; production build, publication commit and physical acceptance remain separate facts",
   "latest_device": {
-    "version": "0.2.11",
-    "firmware_sha256": "33fffb99e00fe2f2561dc528950ab656592493209f07cc31c561e850d10fb6fd",
+    "version": "0.2.12",
     "installed": true,
     "readback_verified": true,
-    "evidence": "release/development-v0.2.11.json"
+    "firmware_sha256": "4c61d566bb1ec365689273619c61ffcb7e668f1b44feaf7c26f0a087dca5cf35",
+    "evidence": "release/development-v0.2.12.json"
   },
   "evidence_sha256": {
     "docs/evidence/v0.2.10-menu-volume/README.md": "624acd07f21a52e79f81736d36bd3db044de394423d26a8e96a7c6e91fec7365",

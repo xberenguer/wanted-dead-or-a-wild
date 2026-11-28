@@ -1,0 +1,43 @@
+{
+  "installed": true,
+  "readback_verified": true,
+  "new_sha256": "4c61d566bb1ec365689273619c61ffcb7e668f1b44feaf7c26f0a087dca5cf35",
+  "elf_sha256": "e8f71b1c3f08b81c116cdaca3586494494429840c33fc1dbffce3fe06f0bdb00",
+  "stage_readback_sha256": "989383b1c2696a949251f7da4ffb7eb37568729c0c75cff3297e36e7fa5ec1e0",
+  "native_proofs": [
+    {
+      "contract": "mapped-partition+mapped-elf+nonce/v1",
+      "offset": 2097152,
+      "subtype": 16,
+      "elf_sha256": "e8f71b1c3f08b81c116cdaca3586494494429840c33fc1dbffce3fe06f0bdb00",
+      "table_sha256": "01559cbfa7d900073bed5db41ed15543b878f2648f93eda3a347a10f53f85551",
+      "xip_psram": false,
+      "probe_error": null,
+      "nonce": "e8d51924ef8f3371e60d6eb34bb41ca6"
+    },
+    {
+      "contract": "mapped-partition+mapped-elf+nonce/v1",
+      "offset": 2097152,
+      "subtype": 16,
+      "elf_sha256": "e8f71b1c3f08b81c116cdaca3586494494429840c33fc1dbffce3fe06f0bdb00",
+      "table_sha256": "01559cbfa7d900073bed5db41ed15543b878f2648f93eda3a347a10f53f85551",
+      "xip_psram": false,
+      "probe_error": null,
+      "nonce": "c71609e2739c5dc30a405cf77c0f97fa"
+    }
+  ],
+  "actual_preferences_before": {
+    "saved": true,
+    "sequence": 15449,
+    "volume_percent": 10,
+    "sound": true,
+    "music": false,
+    "quiet": false,
+    "fresh_credits": 0,
+    "active_auto": 0
+  },
+  "asset_writes": 0,
+  "selector_writes": 0,
+  "host_journal_writes": false,
+  "private_full_report": "work/ota0-staging-planner/runs/active-v012-20261128-retry/result.json"
+}
