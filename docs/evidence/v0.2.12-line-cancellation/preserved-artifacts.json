@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "sha256": {
+    "v012-native-artifacts/wanted-v0.2.12.bin": "4c61d566bb1ec365689273619c61ffcb7e668f1b44feaf7c26f0a087dca5cf35",
+    "v012-native-artifacts/wanted-v0.2.12.elf": "e8f71b1c3f08b81c116cdaca3586494494429840c33fc1dbffce3fe06f0bdb00",
+    "v011-native-artifacts/wanted-v0.2.11.bin": "33fffb99e00fe2f2561dc528950ab656592493209f07cc31c561e850d10fb6fd",
+    "v011-native-artifacts/wanted-v0.2.11.elf": "d4a3ab2ccc240e7ae1155e39d39aac964936cf09e2a3f3fa7f6fa586d8e112fd",
+    "rtp-rebalance/host-executables.tar.gz": "c413033eeaa9b198e034888db8786eab99b4ea74bb2020067b3cbd234a59420b"
+  }
+}

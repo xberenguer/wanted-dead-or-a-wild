@@ -1386,6 +1386,8 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
         match app.screen {
             Screen::Menu => {
                 self.center("SALOON MENU", 120, assets::SANCREEK, GOLD);
+                let version = concat!("v", env!("CARGO_PKG_VERSION"));
+                self.text(version, 394 - text_width(version, assets::HUD), 118, assets::HUD, rgb(173, 181, 189));
                 let start = (app.selected / 7) * 7;
                 for i in start..(start + 7).min(MENU.len()) {
                     let y = 156 + (i - start) as i32 * 26;
@@ -1449,7 +1451,6 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
                     );
                 }
                 self.center("RIGHT: NEXT   LEFT: SELECT", 355, assets::UI, GOLD);
-                self.center(concat!("v", env!("CARGO_PKG_VERSION")), 373, assets::HUD, rgb(173, 181, 189));
             }
             Screen::Volume => {
                 let text = rgb(250, 250, 250);

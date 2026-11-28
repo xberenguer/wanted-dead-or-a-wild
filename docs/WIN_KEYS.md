@@ -35,12 +35,13 @@ that target; the initialization wrapper uses a 32-byte stack frame. Observed
 native-key/start/next/end wrapper frames are 320/8,912/1,792/48 bytes. These are library
 code-generation figures, not whole firmware-task high-water measurements.
 
-The additional original line oracle contains **63 repeated-end cases** alongside
-the earlier 189 cases. Canceled Nt tweens resolve their futures with false, which
-still resolves an ignored-value join. Removing an old presentation can therefore
-precede later erases and the end of a captured material traversal. This is an
-unfinished line-owner contract: `line_presentation::Actor` still explicitly
-rejects repeated end requests. It must be ported before native scene admission.
+The later [payline cancellation checkpoint](LINE_PRESENTATION.md) ports the
+63 repeated-end cases and adds 630 multiple-end/empty-geometry source cases.
+Canceled Nt tweens resolve their futures with false, which still resolves an
+ignored-value join. Removing an old presentation can therefore precede later
+erases and the end of a captured material traversal. The containing line owner
+must retain keys, materials and timers through those actual lifetimes before
+native scene admission.
 
 The device remains on the verified v0.2.12 balanced-RTP image. These key/text
 changes are source integration only; original paylines/countups are not yet
@@ -48,5 +49,5 @@ connected to the device's Game completion gate. No new flash or physical
 animation/FPS acceptance is claimed.
 
 [Key source fixture](../tests/fixtures/win_keys/README.md) ·
-[Line source fixture and unported cases](../tests/fixtures/line_presentation/README.md) ·
+[Line source fixture](../tests/fixtures/line_presentation/README.md) ·
 [Exact checkpoint evidence](evidence/v0.2.12-win-keys/README.md)

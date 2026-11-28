@@ -1,0 +1,33 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-line-cancellation",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 6021120000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-line-cancellation/xtensa-build",
+      "logical_bytes": 128071428,
+      "last_modified": 1795864483.2288742
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-line-cancellation/host-build",
+      "logical_bytes": 3902447312,
+      "last_modified": 1795864833.2322013
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-line-cancellation/xtensa-build",
+      "logical_bytes": 128071428,
+      "last_modified": 1795864483.2288742
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-line-cancellation/host-build",
+      "logical_bytes": 3902447312,
+      "last_modified": 1795864833.2322013
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9953280000,
+  "reclaimed_bytes": 3932160000
+}

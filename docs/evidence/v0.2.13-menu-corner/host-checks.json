@@ -1,0 +1,14 @@
+{
+  "tests": 541,
+  "executables": 84,
+  "warning_clean": false,
+  "menu_diagnostics": 54,
+  "current_source_sha256": {
+    "src/render.rs": "563f9b39d130e6eddf92517ef40bdd6af4d7f037ca982e104d15e312695250bb",
+    "tests/compact_parity.rs": "c8d316b94b10ba43672e0a2a0c767c9fbb6079647c656bfce6d8b976da62b70b",
+    "Cargo.toml": "658fcee347a752409daa2402d5f5710ea19103f2dd7dc2767ca5b9b047da93da",
+    "firmware/Cargo.toml": "54e5bcf44f65d7e94c17080cc255ee2a1612d541ff07822644bdf6deb47e820b",
+    "Cargo.lock": "1ee69dee8b54c20ad41cfe92a4cdd2dd3425eb34edaf32bdc99263ecacbe6cfc",
+    "firmware/Cargo.lock": "59b19abce9fcfb77e29a98db6322f426edfa43a47cf7ef95cc51616345ad0d96"
+  }
+}

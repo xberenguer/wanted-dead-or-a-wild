@@ -290,24 +290,27 @@ fn frozen54_diagnostics_full_api_and_compact_are_pixel_identical() {
         if (13..=20).contains(&id) || (21..=25).contains(&id) {
             use wanted_round::{assets, render::{W, rgb}};
             let menu = (13..=20).contains(&id);
-            let (top, bottom, background) = if menu {
-                (373, 383, rgb(22, 15, 12))
-            } else {
-                (260, 333, rgb(13, 13, 13))
-            };
+            let background = if menu { rgb(22, 15, 12) } else { rgb(13, 13, 13) };
+            let regions: &[(usize, usize, usize, usize)] = if menu {
+                &[(344, 117, 395, 132), (64, 373, 402, 383)]
+            } else { &[(64, 260, 402, 333)] };
             let mut band = support::frame();
             band.fill(background);
             {
                 let mut canvas = Canvas { pixels: &mut band, data: &data, sprites: None };
                 if menu {
-                    canvas.center(concat!("v", env!("CARGO_PKG_VERSION")), 373, assets::HUD, rgb(173, 181, 189));
+                    let version = concat!("v", env!("CARGO_PKG_VERSION"));
+                    let x = 394 - Canvas::text_width(version, assets::HUD);
+                    canvas.text(version, x, 118, assets::HUD, rgb(173, 181, 189));
                 } else {
                     canvas.center("LARGE: LOUDER", 271, assets::UI, rgb(250, 250, 250));
                     canvas.center("SMALL: QUIETER", 298, assets::UI, rgb(250, 250, 250));
                 }
             }
-            for y in top..bottom {
-                assert_eq!(&full[y * W + 64..y * W + 402], &band[y * W + 64..y * W + 402], "approved text band {name}");
+            for &(left, top, right, bottom) in regions {
+                for y in top..bottom {
+                    assert_eq!(&full[y * W + left..y * W + right], &band[y * W + left..y * W + right], "approved text region {name}");
+                }
             }
             band.fill(background);
             if !menu {
@@ -315,8 +318,10 @@ fn frozen54_diagnostics_full_api_and_compact_are_pixel_identical() {
                 canvas.center("LEFT: QUIETER", 271, assets::UI, rgb(250, 250, 250));
                 canvas.center("RIGHT: LOUDER", 298, assets::UI, rgb(250, 250, 250));
             }
-            for y in top..bottom {
-                full[y * W + 64..y * W + 402].copy_from_slice(&band[y * W + 64..y * W + 402]);
+            for &(left, top, right, bottom) in regions {
+                for y in top..bottom {
+                    full[y * W + left..y * W + right].copy_from_slice(&band[y * W + left..y * W + right]);
+                }
             }
         }
         assert_eq!(

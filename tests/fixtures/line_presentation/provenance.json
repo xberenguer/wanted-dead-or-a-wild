@@ -8,11 +8,19 @@
     "export_summary_sha256": "7023aec76625fe5bf8bb13f26790900c7f4242c10d03b5fcb6b2746389827ab5"
   },
   "repeated_end_source": {
-    "scope": "63 repeated-end cases plus the existing189 source cases. Oracle only: Actor still explicitly rejects repeated end; no port-parity claim.",
+    "scope": "63 repeated-end cases plus the existing189 source cases; now compared to the resumable Actor at every frame and callback.",
     "binary_sha256": "17eca37b28fac0483ce69c2d11dfafc78dc0c47ff4bd86e10704d7bfb5d0a96d",
     "summary_sha256": "5f4321d6c981547858cefd175c6fb0031eb3843754b712f3fdb20d6e5c165c78",
     "cases": 252,
     "frames": 11979,
     "callbacks": 315
+  },
+  "multi_and_empty_lifecycle": {
+    "scope": "Literal original calls: eight ends within the primary gate, three after one update, eight before first update; counts0/3/5/6/75; 1/15 requested configured paths; controlled mesh/matrix/material leaves.",
+    "cases": 630,
+    "frames": 5944,
+    "callbacks": 960,
+    "binary_sha256": "ef8f00ef2ddfb872bdce4b64f944593a0f048d8b48908552f7a8a69aca199966",
+    "summary_sha256": "9155a8e2e353f07344e845b3db46df304cc9870db04942051e9ff7a2a041bb87"
   }
 }

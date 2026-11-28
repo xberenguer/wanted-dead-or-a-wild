@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.13 — menu-corner development candidate
+
+- Move the version to a small, muted label in the menu’s upper-right corner, freeing its separate footer row. Preserve all menu actions and button hints.
+- Port repeated payline-end cancellation and multiple end joins, including empty summary geometry. Source traces and callback states match; full native win-scene integration remains unfinished.
+
 ## v0.2.12 — installed; further presentation work in progress
 
 - Add exact original semantic win-key encoding, leased lookup identities and retained-text ownership. Match 808 literal source cases and connect genuine captured paid-win text without round-counter keys. Preserve overlapping tails and Removed-callback lifetime; all 538 host tests pass. Add 63 original repeated-end cases as an explicitly unported line-owner contract. These presentation changes are source integration only, not new device visuals.

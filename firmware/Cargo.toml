@@ -1,6 +1,6 @@
 [package]
 name="wanted-waveshare"
-version="0.2.12"
+version="0.2.13"
 edition="2024"
 [dependencies]
 wanted-round={path="..",features=["crypto-outcomes"]}

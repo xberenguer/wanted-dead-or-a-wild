@@ -1,0 +1,53 @@
+{
+  "host": {
+    "passed": 541,
+    "executables": 84,
+    "warning_clean": false
+  },
+  "original_shader_cases": 42,
+  "original_registration": {
+    "cases": 189,
+    "frames": 10725,
+    "callbacks": 243
+  },
+  "original_repeat": {
+    "cases": 252,
+    "frames": 11979,
+    "callbacks": 315,
+    "additional_repeat_cases": 63
+  },
+  "original_multi_empty": {
+    "cases": 630,
+    "frames": 5944,
+    "callbacks": 960
+  },
+  "independent_png_rasters": 140,
+  "target": {
+    "no_std": true,
+    "warnings_denied": true,
+    "actor_bytes": 36032,
+    "actor_frames_bytes": {
+      "initialize": 176,
+      "next_event": 544,
+      "request_end": 48,
+      "end_job_step": 416,
+      "next_command_event": 48
+    },
+    "wrapper_frames_bytes": {
+      "initialize": 48,
+      "next": 32,
+      "end": 32,
+      "command": 32,
+      "draw": 1184
+    },
+    "scope": "Library codegen, not linked SDK or whole-task highwater"
+  },
+  "end_join_capacity": 8,
+  "device_changed": false,
+  "native_win_scene_connected": false,
+  "remaining": [
+    "Shared registration, semantic-key and captured material/timer ownership",
+    "Global engine material/UID policy and original scene camera/pass",
+    "Symbol/tile activity, Game completion, publication/audio and native timing"
+  ]
+}

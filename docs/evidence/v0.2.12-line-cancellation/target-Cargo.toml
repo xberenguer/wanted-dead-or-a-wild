@@ -1,0 +1,12 @@
+[package]
+name="wanted-text-xtensa-check"
+version="0.0.0"
+edition="2024"
+[lib]
+path="lib.rs"
+[dependencies]
+wanted-round={path="../../../outputs/wanted-round"}
+[profile.release]
+opt-level=3
+codegen-units=1
+panic="abort"

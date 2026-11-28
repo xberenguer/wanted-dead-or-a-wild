@@ -172,11 +172,23 @@ fn table_matches(a: &Actor, expected: &[[f64; 4]], scope: &str) {
 #[test]
 fn literal_original_registration_futures_material_updates_and_clear_match_every_frame_and_callback()
 {
-    let bytes = include_bytes!("fixtures/line_presentation/registration-source.bin");
+    compare_registration(
+        include_bytes!("fixtures/line_presentation/registration-source.bin"),
+        189,
+    );
+}
+#[test]
+fn repeated_ends_match_original_cancellation_callbacks_and_captured_material_updates() {
+    compare_registration(
+        include_bytes!("fixtures/line_presentation/repeat-source.bin"),
+        252,
+    );
+}
+fn compare_registration(bytes: &[u8], expected_cases: u16) {
     assert_eq!(&bytes[..8], b"WLINSC01");
     let mut r = Reader(&bytes[8..]);
     let cases = r.short();
-    assert_eq!(cases, 189);
+    assert_eq!(cases, expected_cases);
     let mut total_frames = 0;
     let mut total_callbacks = 0;
     for case in 0..cases {
@@ -189,6 +201,7 @@ fn literal_original_registration_futures_material_updates_and_clear_match_every_
         let mut rows = [[4; 5]; 15];
         rows[..paths].fill([0; 5]);
         let mut actor = Actor::new(variant, 31, 5, rows).unwrap();
+        let mut repeated = false;
         for frame in 0..count {
             let timers = r.byte();
             let nu = r.byte();
@@ -206,12 +219,6 @@ fn literal_original_registration_futures_material_updates_and_clear_match_every_
                 .collect();
             let expected = r.table(paths * 4);
             let scope = format!("case{case} {variant:?} paths{paths} policy{policy} frame{frame}");
-            if frame == 2 && policy == 1 {
-                actor.request_end().unwrap()
-            }
-            if frame == 2 && policy == 2 {
-                actor.clear()
-            }
             let mut at = 0;
             let mut callback = |actor: &mut Actor, location: u8| {
                 while let Some(event) = actor.next_event().unwrap() {
@@ -230,6 +237,18 @@ fn literal_original_registration_futures_material_updates_and_clear_match_every_
                     at += 1;
                 }
             };
+            if frame == 2 && (policy == 1 || policy == 3) {
+                actor.request_end().unwrap();
+                callback(&mut actor, 255);
+            }
+            if frame == 2 && policy == 2 {
+                actor.clear();
+            }
+            if policy == 3 && actor.state().erasing && !repeated && !actor.state().removed {
+                repeated = true;
+                actor.request_end().unwrap();
+                callback(&mut actor, 255);
+            }
             for _ in 0..timers {
                 actor.override_fired().unwrap();
                 callback(&mut actor, 255)
@@ -366,4 +385,176 @@ fn actual_line_actor_draws_match_all_140_independent_original_png_rasters_withou
         }
     }
     assert_eq!(at, reference.len());
+}
+
+// Source event tuples are captured before shader fields commit, including
+// callbacks nested inside an end call and constructor-time empty joins.
+type RecordedEvent = (u8, u8, u8, Vec<[f64; 4]>);
+fn recorded_events(r: &mut Reader<'_>, len: u8, materials: usize) -> Vec<RecordedEvent> {
+    (0..len)
+        .map(|_| {
+            let kind = r.byte();
+            let location = r.byte();
+            let flags = r.byte();
+            let poses = r.table(materials);
+            (kind, location, flags, poses)
+        })
+        .collect()
+}
+fn lifecycle_callback(
+    a: &mut Actor,
+    event: Event,
+    location: u8,
+    events: &[RecordedEvent],
+    at: &mut usize,
+    policy: u8,
+    scope: &str,
+) {
+    let expected = events
+        .get(*at)
+        .unwrap_or_else(|| panic!("unexpected {event:?} {scope}"));
+    assert_eq!(
+        (u8::from(event == Event::Removed), location, flags(a)),
+        (expected.0, expected.1, expected.2),
+        "{scope} callback{}",
+        *at
+    );
+    table_matches(a, &expected.3, scope);
+    *at += 1;
+    if event == Event::GateReady && policy == 0 {
+        for _ in 0..8 {
+            a.request_end().unwrap();
+            while let Some(nested) = a.next_command_event().unwrap() {
+                lifecycle_callback(a, nested, location, events, at, policy, scope);
+            }
+        }
+    }
+}
+#[test]
+fn multiple_ends_and_empty_native_summaries_match_original_constructor_and_callback_lifetimes() {
+    let bytes = include_bytes!("fixtures/line_presentation/lifecycle-source.bin");
+    assert_eq!(&bytes[..8], b"WLINLC01");
+    let mut r = Reader(&bytes[8..]);
+    let cases = r.short();
+    assert_eq!(cases, 630);
+    let mut frames = 0;
+    let mut callbacks = 0;
+    for case in 0..cases {
+        let variant = VARIANTS[r.byte() as usize];
+        let requested = r.byte() as usize;
+        let count = r.byte();
+        let paths = r.byte() as usize;
+        let policy = r.byte();
+        let nd = r.byte();
+        let length = r.short();
+        let cadence: Vec<_> = (0..nd).map(|_| r.float()).collect();
+        let mut rows = [[4; 5]; 15];
+        rows[..requested].fill([0; 5]);
+        let mut a = Actor::new(variant, 31, count, rows).unwrap();
+        assert_eq!(a.paths().count_ones() as usize, paths);
+        let n = r.byte();
+        let initial_flags = r.byte();
+        let initial_events = recorded_events(&mut r, n, paths * 4);
+        let initial = r.table(paths * 4);
+        let mut at = 0;
+        let scope = format!(
+            "lifecycle case{case} {variant:?} count{count} requested{requested} policy{policy}"
+        );
+        while let Some(event) = a.next_event().unwrap() {
+            lifecycle_callback(&mut a, event, 255, &initial_events, &mut at, policy, &scope);
+        }
+        assert_eq!(at, initial_events.len(), "{scope} initial callbacks");
+        assert_eq!(flags(&a), initial_flags, "{scope} initial flags");
+        table_matches(&a, &initial, &scope);
+        callbacks += at;
+        for frame in 0..length {
+            let timers = r.byte();
+            let nu = r.byte();
+            let ne = r.byte();
+            let want_flags = r.byte();
+            let updates: Vec<_> = (0..nu).map(|_| r.byte()).collect();
+            let events = recorded_events(&mut r, ne, paths * 4);
+            let poses = r.table(paths * 4);
+            let mut at = 0;
+            let frame_scope = format!("{scope} frame{frame}");
+            if (frame == 1 && policy == 1) || (frame == 0 && policy == 2) {
+                for _ in 0..if policy == 1 { 3 } else { 8 } {
+                    a.request_end().unwrap();
+                    while let Some(event) = a.next_command_event().unwrap() {
+                        lifecycle_callback(
+                            &mut a,
+                            event,
+                            255,
+                            &events,
+                            &mut at,
+                            policy,
+                            &frame_scope,
+                        );
+                    }
+                }
+            }
+            for _ in 0..timers {
+                a.override_fired().unwrap();
+                while let Some(event) = a.next_event().unwrap() {
+                    lifecycle_callback(&mut a, event, 255, &events, &mut at, policy, &frame_scope);
+                }
+            }
+            for index in updates {
+                a.begin_material_update(
+                    index as usize / 4,
+                    index as usize % 4,
+                    cadence[frame as usize % cadence.len()],
+                )
+                .unwrap();
+                while let Some(event) = a.next_event().unwrap() {
+                    lifecycle_callback(
+                        &mut a,
+                        event,
+                        index,
+                        &events,
+                        &mut at,
+                        policy,
+                        &frame_scope,
+                    );
+                }
+            }
+            assert_eq!(at, events.len(), "{frame_scope} callbacks");
+            assert_eq!(flags(&a), want_flags, "{frame_scope} flags");
+            table_matches(&a, &poses, &frame_scope);
+            frames += 1;
+            callbacks += at;
+        }
+    }
+    assert!(r.0.is_empty());
+    println!("multi/empty lifecycle: {cases} cases, {frames} frames, {callbacks} callbacks");
+}
+#[test]
+fn end_capacity_refuses_before_mutation_and_in_place_admission_has_no_extra_clock() {
+    let mut arena = Box::<Actor>::new_uninit();
+    let a = Actor::initialize(
+        &mut arena,
+        LineVariant::TurboMultiplier,
+        31,
+        5,
+        [[0; 5]; 15],
+    )
+    .unwrap();
+    for _ in 0..8 {
+        a.request_end().unwrap();
+        assert_eq!(a.next_command_event().unwrap(), None);
+    }
+    let before = (a.state(), a.tween_values(0, 0), a.pose(0, 0));
+    assert_eq!(a.request_end(), Err(Error::Capacity));
+    assert_eq!((a.state(), a.tween_values(0, 0), a.pose(0, 0)), before);
+    let mut events = Vec::new();
+    for path in 0..15 {
+        for seg in 0..4 {
+            a.begin_material_update(path, seg, 0.).unwrap();
+            drain(a, &mut events);
+        }
+    }
+    assert_eq!(events.iter().filter(|&&e| e == Event::Removed).count(), 1);
+    assert!(a.state().removed);
+    assert_eq!(a.next_command_event().unwrap(), None);
+    assert_eq!(a.next_event().unwrap(), None);
 }
