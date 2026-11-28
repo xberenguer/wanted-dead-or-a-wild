@@ -1,0 +1,7 @@
+{
+  "sizes": {
+    "wanted_dispatcher_bytes": 932,
+    "wanted_cursor_bytes": 40
+  },
+  "scope": "Xtensa no_std library code generation; not a whole firmware link, stack-watermark or frame-rate measurement"
+}

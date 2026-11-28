@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "tests": 550,
+  "executables": 86,
+  "features": [
+    "rng-self-test"
+  ],
+  "profile": {
+    "opt_level": 1,
+    "debug": 0
+  },
+  "command": "cargo +stable test --locked --offline --all-targets --features rng-self-test"
+}

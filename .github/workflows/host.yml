@@ -50,7 +50,11 @@ jobs:
       - name: Compare original semantic presentation keys
         run: python3 tests/fixtures/win_keys/replay.py target/win-key-source
       - name: Install stable Rust
-        run: rustup toolchain install stable --profile minimal
+        run: rustup toolchain install stable --profile minimal --component rustfmt
+      - name: Compare original renderer admission and generated registrations
+        run: |
+          node tests/fixtures/renderer_admission/replay.cjs
+          python3 tests/fixtures/renderer_admission/generate.py
       - name: Test engine, assets, animation, audio, and rendering
         env:
           # Optimize the CPU image workloads; retain test-profile assertions.

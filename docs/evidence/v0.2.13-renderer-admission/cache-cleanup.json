@@ -1,0 +1,33 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/renderer-admission",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 7045120000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/renderer-admission/xtensa-build",
+      "logical_bytes": 106217418,
+      "last_modified": 1795870142.3809323
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/renderer-admission/host-build",
+      "logical_bytes": 3447169032,
+      "last_modified": 1795870263.9060855
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/renderer-admission/xtensa-build",
+      "logical_bytes": 106217418,
+      "last_modified": 1795870142.3809323
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/renderer-admission/host-build",
+      "logical_bytes": 3447169032,
+      "last_modified": 1795870263.9060855
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9830400000,
+  "reclaimed_bytes": 2785280000
+}

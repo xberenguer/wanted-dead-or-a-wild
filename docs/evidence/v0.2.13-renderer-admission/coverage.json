@@ -1,0 +1,12 @@
+{
+  "cases": 2384,
+  "catalogs": 4,
+  "created_registrations": 147,
+  "predicates": 448,
+  "registrations_attempted": 114,
+  "registrations_started": 114,
+  "calls": 28725,
+  "non_null_starts": 19234,
+  "present_cells": 1859,
+  "controlled_native_awards": 16
+}

@@ -1,0 +1,14 @@
+{
+  "src/lib.rs": "b7e88f1648d31d95294a8b6823d81b6bd00ee7c93b0acb19554983dbad1af16f",
+  "src/renderer_admission/mod.rs": "70cb1b79d8c51b4a101c5ccb8cd69ffb8474698db6ed7ef5eb4d79b29e96874a",
+  "src/renderer_admission/generated.rs": "0afbf5b61fbcc97bf8a844d2f55d68f7da7b7ad3064c37fd2b15815eaa3431e1",
+  "tests/renderer_admission.rs": "340a8fb0e6fc6fd9b8b3aac36271cae6e131bd908f30a458640da9ef50327490",
+  ".github/workflows/host.yml": "5080982719603d709c02151fc641828a5fc3aceb5c952de6da27de8601229748",
+  "tests/fixtures/renderer_admission/probe.cjs": "a8382405269d9f5f9d2fb117f0ae8e275989ab576e25e1d97ba62de75c2ed926",
+  "tests/fixtures/renderer_admission/source.json": "855fd02b3b2054ae5f0bc1f7cba1a70f3cb8fb7d082758852b51e473dc9cc9b3",
+  "tests/fixtures/renderer_admission/generate.py": "bb7b56a45b236699cd22178bdc2d9a45f79f49e5afc2c798852dc123adb46438",
+  "tests/fixtures/renderer_admission/setup.cjs": "80799f719281597d634733362cd42898efa2c4efa13933b065a58d8d7e8def85",
+  "tests/fixtures/renderer_admission/replay.cjs": "6743743b64fab6566070684d6d57c76d9127803ffcfee67d0ac2f1652b469950",
+  "tests/fixtures/renderer_admission/README.md": "55fb3e37b29bcb95861a200875a1aea7518839d75cd32d8e6cbef0a3f931ad12",
+  "tests/fixtures/renderer_admission/goldens.tsv": "21d73e0e94b9edc767ba0a87dd8e23e748504e11153ed8e8c780199ee1299f21"
+}

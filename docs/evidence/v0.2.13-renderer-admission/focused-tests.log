@@ -1,0 +1,11 @@
+   Compiling wanted-round v0.2.13 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [optimized] target(s) in 0.69s
+     Running tests/renderer_admission.rs (../../work/renderer-admission/host-build/debug/deps/renderer_admission-826a8f3b2af5d648)
+
+running 3 tests
+test live_filters_and_nested_dispatch_observe_shared_source_lists ... ok
+test actual_paid_awards_resolve_real_pooled_bindings_before_effect_selection ... ok
+test literal_original_dispatch_and_start_filter_corpus ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
