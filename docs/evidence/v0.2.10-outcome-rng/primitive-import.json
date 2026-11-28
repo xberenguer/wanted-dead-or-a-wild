@@ -1,0 +1,19 @@
+{
+  "scope": "Host primitive import only; no Rust/native provider integration or flash",
+  "import_files": 23,
+  "official_tag_comparisons": 21,
+  "upstream_source_verification": "passed; see PROVENANCE.json for individual URLs and hashes",
+  "check_command": "python3 tools/check_rng_primitives.py --sanitize",
+  "exit_code": 0,
+  "aes_known_answer_test": "passed",
+  "ctr_drbg_known_answer_test": "passed",
+  "address_sanitizer": true,
+  "undefined_behavior_sanitizer": true,
+  "hardware_entropy_tested": false,
+  "firmware_integrated": false,
+  "installed_version": "0.2.9",
+  "sha256": {
+    "tools/check_rng_primitives.py": "8658a33e7f6b8dfa1e22bbc16b540e17a657a1fd7d638d2a630f6020698f8d65",
+    "third_party/wanted_crypto/PROVENANCE.json": "93fa40e669e0d3644c0accf9efca7986d0ee1f34efbae51168ea2417ed38a603"
+  }
+}

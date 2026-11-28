@@ -81,3 +81,23 @@ match an independently retained pre-refactor compiled library byte-for-byte in
 31,787,919 bytes of financial, grid, RNG, duel, history and cue traces. The updated
 library typechecks for Xtensa. This is neither a new firmware flash nor physical
 entropy/DRBG qualification. [Checks](evidence/v0.2.10-outcome-rng/checks.json)
+
+## Verified primitive import
+
+The development branch now includes the minimal Mbed TLS 3.6.7 AES/CTR-DRBG
+source set used by the pinned Phoenix project. Twenty-one imported upstream
+C/header/license files match the official release tag byte-for-byte after
+reversing the documented mechanical private-namespace/include changes. The
+local configuration and prefix header have separate recorded hashes.
+[Import provenance](../third_party/wanted_crypto/PROVENANCE.json)
+
+The actual three C translation units pass upstream AES and CTR-DRBG
+known-answer tests with address and undefined-behavior sanitizers enabled on
+the host. `python3 tools/check_rng_primitives.py --sanitize` repeats the local
+hash/primitive checks; add `--upstream` to repeat the HTTPS source comparison.
+The checker uses temporary build products and does not change firmware.
+
+This import is not yet connected to Rust or the device build. It establishes
+primitive provenance and host test behavior, not hardware entropy quality,
+native ABI behavior or outcome-service integration. The installed v0.2.9
+implementation described above remains unchanged.

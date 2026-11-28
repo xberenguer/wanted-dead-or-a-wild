@@ -1,0 +1,195 @@
+{
+  "upstream_version": "Mbed TLS3.6.7",
+  "upstream_release": "https://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-3.6.7",
+  "phoenix_commit": "a4e292ebdd77d064c923f6e79b6464757316852e",
+  "transformations": [
+    "include prefix phoenix_crypto124/ to wanted_crypto/",
+    "private exported symbol namespace phoenix124_ to wanted_rng_",
+    "self-test compile flag PHOENIX_RNG_TESTING to WANTED_RNG_SELF_TEST"
+  ],
+  "primitive_logic_modified": false,
+  "files": {
+    "LICENSE": {
+      "phoenix_sha256": "9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b",
+      "wanted_sha256": "9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b"
+    },
+    "config.h": {
+      "phoenix_sha256": "8e1320e1c8f1b462f8de96a8faa0f6bf3cf321c8fb2da10593de2d44cee09972",
+      "wanted_sha256": "227f3ac1d1f1a7d947c3578bb9884463ea19e1311bc8090bac594acf053e4b18"
+    },
+    "library/aes.c": {
+      "phoenix_sha256": "2b10a5f1558f90687384810262bff275a2a808c62cef583a82c0afe42e709d95",
+      "wanted_sha256": "bbe48d487b7707f2bbfa15f3c1e4b39953071e1e172e2c3d0803580b514bfc32"
+    },
+    "library/alignment.h": {
+      "phoenix_sha256": "e97b8844abfadc4cc2fecce5b040d58cd53f549c42712205a267e00e372efd3d",
+      "wanted_sha256": "e97b8844abfadc4cc2fecce5b040d58cd53f549c42712205a267e00e372efd3d"
+    },
+    "library/common.h": {
+      "phoenix_sha256": "f86a6994802bcdc0591b53286fda32d5bc5f977f3f64338c16bbc0af6c0f782f",
+      "wanted_sha256": "5f7c72037ed8cdb3c7846370bda2da9729186408c8fa0aee6c87cd081473773d"
+    },
+    "library/ctr.h": {
+      "phoenix_sha256": "63331eb36d8ea69b4b4dcd2ec059582bcabf51a8ea891db26d37ab033967789f",
+      "wanted_sha256": "63331eb36d8ea69b4b4dcd2ec059582bcabf51a8ea891db26d37ab033967789f"
+    },
+    "library/ctr_drbg.c": {
+      "phoenix_sha256": "8165eec99578f0ae80e30069c3ba0b8feb848f50b2b462f8f994190a0139034e",
+      "wanted_sha256": "a1f9c08cc0749ce5f5945267f9f17aa065d3d37398fcbb77de7a84ca37fcac87"
+    },
+    "library/platform_util.c": {
+      "phoenix_sha256": "0a0c03c11da6242996d9beef879c7b35c6a8e9d77e7050cbcd93a6cac8485ceb",
+      "wanted_sha256": "090770221211a6f148a09ca2d1e39d5ef6492f8890c7fc0aee22f745c071fe6f"
+    },
+    "mbedtls/aes.h": {
+      "phoenix_sha256": "8b5f3907126c36b02618a26872a237d4271784050f688c16fca60553b91b71ec",
+      "wanted_sha256": "95e1412b842ea4addd3bbaf43c5b3b6cbd92fd4c35cb0ea0fbfd3d94c245bc39"
+    },
+    "mbedtls/build_info.h": {
+      "phoenix_sha256": "ec5e3a241c9038b99ce7ca81bd28b38e2d24ef5cf3419b8b38aed8615ae3695d",
+      "wanted_sha256": "ebecf6ca6dc5cc21f0e2cb5ee710398205f38af2df5aee75fe0bb165d2a4ed86"
+    },
+    "mbedtls/check_config.h": {
+      "phoenix_sha256": "66696df9cc3f7cbbe84786046937242b18140963b94c34347404f7827c428efa",
+      "wanted_sha256": "66696df9cc3f7cbbe84786046937242b18140963b94c34347404f7827c428efa"
+    },
+    "mbedtls/config_adjust_legacy_crypto.h": {
+      "phoenix_sha256": "f404960e2878c21c22a5d67caba6cd1d29f382b3d913a56ce856931dd15b2886",
+      "wanted_sha256": "f404960e2878c21c22a5d67caba6cd1d29f382b3d913a56ce856931dd15b2886"
+    },
+    "mbedtls/config_adjust_ssl.h": {
+      "phoenix_sha256": "2d37a7552566e9fbd8a5a8b3e6cf6d4e21125a5e48a7e24ca30f3c683d141871",
+      "wanted_sha256": "2d37a7552566e9fbd8a5a8b3e6cf6d4e21125a5e48a7e24ca30f3c683d141871"
+    },
+    "mbedtls/config_adjust_x509.h": {
+      "phoenix_sha256": "92909d91c59340f13eb2b447cf44e0075a0ee742a18f22fb7843f6a18c5af5dc",
+      "wanted_sha256": "92909d91c59340f13eb2b447cf44e0075a0ee742a18f22fb7843f6a18c5af5dc"
+    },
+    "mbedtls/ctr_drbg.h": {
+      "phoenix_sha256": "3951e91bfda622ed14fcf8fd1c7e453faacbb26a10a9b66b725139f615a4c630",
+      "wanted_sha256": "ef63b8fb4432013d5bca005cf27a57873dc1e505d5e7df484fbcedb1bb063098"
+    },
+    "mbedtls/entropy.h": {
+      "phoenix_sha256": "42eee6348b09c41adafb1a726a773da045ae45c356b2abd146485e6e31fefe78",
+      "wanted_sha256": "89fa4d36412e11c5106ea0436f78e2550ed20e3c624b417326eb6f53c197eaa8"
+    },
+    "mbedtls/error.h": {
+      "phoenix_sha256": "b2efd450580d542deccd0aab1dc72a9bce018607632a5647e71ff8ac7e618e2a",
+      "wanted_sha256": "6a1857976cdf103d4364920a0afcf7dfc2922c919554d75bf37eb3248a0dd640"
+    },
+    "mbedtls/md.h": {
+      "phoenix_sha256": "7c8ddcc6759fe2a8715fe85eb905c8a16667ae2039376bb85ccccfcea479715d",
+      "wanted_sha256": "ffb1fb3f8a212f1a1efa7a0f962ef4a4a8c862b472629b735003efe67315a6ca"
+    },
+    "mbedtls/platform.h": {
+      "phoenix_sha256": "7687fd8a12bdd77470172a687c6222b24ff7a6175a361ad28b19d6c12c444695",
+      "wanted_sha256": "c79e20743ad2cf67286efade4118c28f05bb64a425a3479c2c7952367f7fb227"
+    },
+    "mbedtls/platform_util.h": {
+      "phoenix_sha256": "841387001a803cec129a69bd08aa8f652a5a380623002f03b7f47db7cf06ad17",
+      "wanted_sha256": "949617c0af48c4c6c965de208d65420938f846d274eebf32cbff3671fe23d85c"
+    },
+    "mbedtls/private_access.h": {
+      "phoenix_sha256": "c897213b3e534e8d5db83629177f9c01d90461ed6fea57906836262dba87056d",
+      "wanted_sha256": "c897213b3e534e8d5db83629177f9c01d90461ed6fea57906836262dba87056d"
+    },
+    "mbedtls/threading.h": {
+      "phoenix_sha256": "9441818dbd0035c9d1b399af89aa907173a60531379b6ddddc5afb5b9f1e2d74",
+      "wanted_sha256": "44fe75be3ab4ffaca4f2ee84df72234a75ed22d47c7609ce388c14571aaf2b98"
+    },
+    "prefix.h": {
+      "phoenix_sha256": "c45e0fbd64269d9a4dcd3c803449732f664839697ccfa7abe66490db84cc3635",
+      "wanted_sha256": "9ce6fdb2a90f53ba007ac89e62b7699525d44fe35896e1ab2a25e6c1f2eb8b80"
+    }
+  },
+  "upstream_verification": {
+    "passed": true,
+    "files": {
+      "LICENSE": {
+        "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-3.6.7/LICENSE",
+        "upstream_sha256": "9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b"
+      },
+      "library/aes.c": {
+        "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-3.6.7/library/aes.c",
+        "upstream_sha256": "f30e6b7139527b41c32f68cc5430ceafa213e7fdf7a39bf4981f6a20cd0e77a1"
+      },
+      "library/alignment.h": {
+        "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-3.6.7/library/alignment.h",
+        "upstream_sha256": "e97b8844abfadc4cc2fecce5b040d58cd53f549c42712205a267e00e372efd3d"
+      },
+      "library/common.h": {
+        "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-3.6.7/library/common.h",
+        "upstream_sha256": "adfd493f8ecb11f87f7e75f270a97cbd05d1902345ef32db51d39c076e4f8fde"
+      },
+      "library/ctr.h": {
+        "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-3.6.7/library/ctr.h",
+        "upstream_sha256": "63331eb36d8ea69b4b4dcd2ec059582bcabf51a8ea891db26d37ab033967789f"
+      },
+      "library/ctr_drbg.c": {
+        "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-3.6.7/library/ctr_drbg.c",
+        "upstream_sha256": "2b074c5ed907b092ad28449361af822fdd78710606263453f8348421ca4ab6f0"
+      },
+      "library/platform_util.c": {
+        "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-3.6.7/library/platform_util.c",
+        "upstream_sha256": "83051fddcd37171831ff5706613dc3d336b2e53c42e6515f2f14ac0f8aa649f1"
+      },
+      "mbedtls/aes.h": {
+        "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-3.6.7/include/mbedtls/aes.h",
+        "upstream_sha256": "ce71f35d91cf1609bddff21d613863c1177bccc97327f7994c39965ebf044b56"
+      },
+      "mbedtls/build_info.h": {
+        "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-3.6.7/include/mbedtls/build_info.h",
+        "upstream_sha256": "4bb715278f3199298220b930514ace4f461ed0e9ff27b656d6e2616a1ca3287f"
+      },
+      "mbedtls/check_config.h": {
+        "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-3.6.7/include/mbedtls/check_config.h",
+        "upstream_sha256": "66696df9cc3f7cbbe84786046937242b18140963b94c34347404f7827c428efa"
+      },
+      "mbedtls/config_adjust_legacy_crypto.h": {
+        "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-3.6.7/include/mbedtls/config_adjust_legacy_crypto.h",
+        "upstream_sha256": "f404960e2878c21c22a5d67caba6cd1d29f382b3d913a56ce856931dd15b2886"
+      },
+      "mbedtls/config_adjust_ssl.h": {
+        "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-3.6.7/include/mbedtls/config_adjust_ssl.h",
+        "upstream_sha256": "2d37a7552566e9fbd8a5a8b3e6cf6d4e21125a5e48a7e24ca30f3c683d141871"
+      },
+      "mbedtls/config_adjust_x509.h": {
+        "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-3.6.7/include/mbedtls/config_adjust_x509.h",
+        "upstream_sha256": "92909d91c59340f13eb2b447cf44e0075a0ee742a18f22fb7843f6a18c5af5dc"
+      },
+      "mbedtls/ctr_drbg.h": {
+        "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-3.6.7/include/mbedtls/ctr_drbg.h",
+        "upstream_sha256": "601db8f2eb7a1269807547180f5d46249c07968a9191a187e0e88aba312bc74a"
+      },
+      "mbedtls/entropy.h": {
+        "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-3.6.7/include/mbedtls/entropy.h",
+        "upstream_sha256": "9c3fc1d14497c0989c0f2ea590f708093f4dac39228353eeb1f5f83392df3dca"
+      },
+      "mbedtls/error.h": {
+        "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-3.6.7/include/mbedtls/error.h",
+        "upstream_sha256": "ddcb14c1bf9d6fd2f2f1d2eb62117ce9bf05a0f9430c6931d7555b23f9ed3ddb"
+      },
+      "mbedtls/md.h": {
+        "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-3.6.7/include/mbedtls/md.h",
+        "upstream_sha256": "89c41b36251ab26facdedc7b379ad5236af8f941cae58941be7f6de690fecd4e"
+      },
+      "mbedtls/platform.h": {
+        "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-3.6.7/include/mbedtls/platform.h",
+        "upstream_sha256": "e6e1edc99d90698acf751d5d837c9b59898d7277deb993bcbf7473172b7a3523"
+      },
+      "mbedtls/platform_util.h": {
+        "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-3.6.7/include/mbedtls/platform_util.h",
+        "upstream_sha256": "1237d849e96bc15b479e8086160e4568c1de86563bb51c60eead45b99ad1b4ac"
+      },
+      "mbedtls/private_access.h": {
+        "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-3.6.7/include/mbedtls/private_access.h",
+        "upstream_sha256": "c897213b3e534e8d5db83629177f9c01d90461ed6fea57906836262dba87056d"
+      },
+      "mbedtls/threading.h": {
+        "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-3.6.7/include/mbedtls/threading.h",
+        "upstream_sha256": "5688b2bef81fa61b9d29bca9383931db26b7dcb8a96785dbc957b95e01292b72"
+      }
+    },
+    "scope": "Every imported upstream C/header/license byte matches after reversing documented mechanical namespace/include changes; local prefix/config are separately hashed"
+  }
+}
