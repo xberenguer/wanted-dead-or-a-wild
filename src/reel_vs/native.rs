@@ -1,4 +1,4 @@
-//! Connected native Base/Train backing + Base VS ownership producer. Native
+//! Connected native reel backing and VS ownership producer across bonus scenes. Native
 //! Sequence events are observed, never retimed or used to alter payment/RNG.
 //! Fade future endpoints use the existing native Fade clock as explicit local
 //! policy; the pure Vs reducer itself only accepts actual supplied completions.
@@ -32,6 +32,14 @@ pub struct Session<const N: usize, const E: usize> {
     valid: bool,
     run: u64,
     phase: Phase,
+    mode: Mode,
+    pending_mode: Mode,
+    remaining: u8,
+    entry_pending: bool,
+    // Source actor history survives Game's logical feature-entry/exit resets.
+    held_sequence: bool,
+    sequence: crate::duel::Sequence,
+    outgoing_sequence: crate::duel::Fade,
     since: Option<u32>,
     landed: producer::Grid,
     last_now: u32,
@@ -71,6 +79,13 @@ impl<const N: usize, const E: usize> Session<N, E> {
             valid: true,
             run: 0,
             phase: g.phase,
+            mode: g.mode,
+            pending_mode: g.pending,
+            remaining: g.remaining,
+            entry_pending: false,
+            held_sequence: false,
+            sequence: crate::duel::Sequence::EMPTY,
+            outgoing_sequence: crate::duel::Fade::EMPTY,
             since: None,
             landed: g.grid,
             last_now: now,
@@ -122,9 +137,7 @@ impl<const N: usize, const E: usize> Session<N, E> {
         result
     }
     fn observe_inner(&mut self, m: &mut Retained<N, 17>, g: &Game) -> Result<(), Error> {
-        if !matches!(g.mode, Mode::Base | Mode::Train) {
-            return Err(Error::Unsupported);
-        }
+        self.observe_scene(m, g)?;
         if g.phase == Phase::Award && (g.max_win || g.last_win != g.result.total) {
             return Err(Error::Unsupported);
         }
@@ -138,8 +151,15 @@ impl<const N: usize, const E: usize> Session<N, E> {
             self.outgoing = self.elements;
             self.vs.cleanup(g.turbo, &mut self.fade_requests)?;
             self.fade_pending = self.fade_requests.iter().any(Option::is_some);
-            self.fade_since = g.outgoing_duels.since;
-            self.fade_duration = g.outgoing_duels.duration_ms;
+            self.fade_since = g.since;
+            self.fade_duration = if g.turbo { 0 } else { crate::duel::FADE_MS };
+            self.outgoing_sequence = crate::duel::Fade {
+                sequence: self.sequence,
+                since: self.fade_since,
+                duration_ms: self.fade_duration,
+            };
+            self.sequence = crate::duel::Sequence::EMPTY;
+            self.held_sequence = false;
             self.run = self.run.checked_add(1).ok_or(Error::Capacity)?;
             self.vs.begin_result(self.run)?;
             let mut hooks = ResetHooks {
@@ -214,12 +234,85 @@ impl<const N: usize, const E: usize> Session<N, E> {
                 })?;
                 self.rate = g.duels.rate;
             }
-        } else if self.count != 0 && g.phase != Phase::Spin {
+            self.sequence = g.duels;
+        } else if self.count != 0 && g.phase != Phase::Spin && !self.held_sequence {
             return Err(Error::Missing);
         }
         self.phase = g.phase;
+        self.mode = g.mode;
+        self.pending_mode = g.pending;
+        self.remaining = g.remaining;
         self.flush(m)?;
         Ok(())
+    }
+    fn rebind(&mut self, m: &mut Retained<N, 17>, g: &Game) -> Result<(), Error> {
+        if g.grid != self.landed || self.pending_len != 0 || self.vs.pending_plays() != 0 {
+            return Err(Error::Missing);
+        }
+        let mut hooks = ResetHooks {
+            state: &mut self.vs,
+            peer: &mut NoHooks,
+        };
+        self.producer
+            .rebind_current(m, g.grid, &mut hooks)
+            .map_err(|_| Error::Producer)
+    }
+    fn observe_scene(&mut self, m: &mut Retained<N, 17>, g: &Game) -> Result<(), Error> {
+        if g.mode != self.mode {
+            let entry = self.mode == Mode::Base
+                && matches!(g.mode, Mode::Train | Mode::Duel | Mode::Collect)
+                && g.phase == Phase::Intro
+                && (self.phase == Phase::Ready
+                    || (self.phase == Phase::Award && self.pending_mode == g.mode));
+            let showdown = self.mode == Mode::Collect
+                && g.mode == Mode::Showdown
+                && self.phase == Phase::Award
+                && self.remaining == 0
+                && g.phase == Phase::Intro;
+            let exit = self.mode != Mode::Base
+                && self.phase == Phase::Summary
+                && g.mode == Mode::Base
+                && g.phase == Phase::Ready;
+            if !(entry || showdown || exit) {
+                return Err(Error::Unsupported);
+            }
+            if self.producer.running()
+                || self.pending_len != 0
+                || self.vs.pending_plays() != 0
+                || g.grid != self.landed
+                || self.completed != self.count
+            {
+                return Err(Error::Missing);
+            }
+            if entry {
+                // Literal Duel entry calls setReel(..., null, currentGrid) after
+                // its dialog future. The native policy folds that gate into Intro.
+                // Dead entry calls setReel(empty) WITHOUT setGrid; no holder reset.
+                self.entry_pending = g.mode == Mode::Duel;
+                self.held_sequence = true;
+            } else if showdown || exit {
+                // Source Showdown rebinds at intro start; common exit rebinds after
+                // its black/swap future, folded into the native Summary boundary.
+                self.rebind(m, g)?;
+                self.held_sequence = true;
+            }
+        }
+        if self.entry_pending
+            && g.mode == self.mode
+            && self.phase == Phase::Intro
+            && g.phase != Phase::Intro
+        {
+            if g.phase != Phase::Ready {
+                return Err(Error::Missing);
+            }
+            self.rebind(m, g)?;
+            self.entry_pending = false;
+        }
+        Ok(())
+    }
+    /// Render-only source actor history; never writes Game, credits or RNG.
+    pub fn sequences(&self) -> (&crate::duel::Sequence, &crate::duel::Fade) {
+        (&self.sequence, &self.outgoing_sequence)
     }
     fn flush(&mut self, m: &mut Retained<N, 17>) -> Result<(), Error> {
         if self.producer.completed_token() != Some(self.run) || m.grid().height() != 5 {
@@ -345,6 +438,7 @@ impl<const N: usize, const E: usize> Session<N, E> {
                 self.vs.tween_completed(request.element)?;
             }
             self.fade_pending = false;
+            self.outgoing_sequence = crate::duel::Fade::EMPTY;
         }
         if g.phase == Phase::Award {
             if self.pending_len != 0 || self.vs.pending_plays() != 0 || g.grid != self.landed {
@@ -367,7 +461,7 @@ impl<const N: usize, const E: usize> Session<N, E> {
     pub fn draw_coherent(&self, g: &Game) -> bool {
         if !self.usable()
             || g.stopped > 5
-            || !matches!(g.mode, Mode::Base | Mode::Train)
+            || g.mode != self.mode
             || g.grid != self.landed
             || self.pending_len != 0
         {

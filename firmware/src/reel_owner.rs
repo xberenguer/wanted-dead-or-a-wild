@@ -135,7 +135,21 @@ impl<'a> Owner<'a> {
     /// redraw its complete underlay until placement-aware coverage is available.
     pub fn retained_vs(&self, game: &wanted_round::game::Game) -> bool {
         self.session.draw_coherent(game)
-            && (game.duels.count != 0 || game.outgoing_duels.sequence.count != 0)
+            && (self.session.sequences().0.count != 0
+                || self.session.sequences().1.sequence.count != 0)
+    }
+    pub fn sequences<'s>(
+        &'s self,
+        game: &'s wanted_round::game::Game,
+    ) -> (
+        &'s wanted_round::duel::Sequence,
+        &'s wanted_round::duel::Fade,
+    ) {
+        if self.session.draw_coherent(game) {
+            self.session.sequences()
+        } else {
+            (&game.duels, &game.outgoing_duels)
+        }
     }
     pub fn frame<'s, D: RenderAssets + Copy>(
         &'s mut self,

@@ -1,0 +1,1671 @@
+[
+  {
+    "stage": "init",
+    "event": "factory",
+    "asset": 1,
+    "symbol": 1
+  },
+  {
+    "stage": "init",
+    "event": "factory",
+    "asset": 2,
+    "symbol": 1
+  },
+  {
+    "stage": "init",
+    "event": "factory",
+    "asset": 3,
+    "symbol": 1
+  },
+  {
+    "stage": "init",
+    "event": "factory",
+    "asset": 4,
+    "symbol": 1
+  },
+  {
+    "stage": "init",
+    "event": "factory",
+    "asset": 5,
+    "symbol": 1
+  },
+  {
+    "stage": "init",
+    "event": "factory",
+    "asset": 6,
+    "symbol": 2
+  },
+  {
+    "stage": "init",
+    "event": "factory",
+    "asset": 7,
+    "symbol": 2
+  },
+  {
+    "stage": "init",
+    "event": "factory",
+    "asset": 8,
+    "symbol": 2
+  },
+  {
+    "stage": "init",
+    "event": "factory",
+    "asset": 9,
+    "symbol": 2
+  },
+  {
+    "stage": "init",
+    "event": "factory",
+    "asset": 10,
+    "symbol": 2
+  },
+  {
+    "stage": "init",
+    "event": "factory",
+    "asset": 11,
+    "symbol": 3
+  },
+  {
+    "stage": "init",
+    "event": "factory",
+    "asset": 12,
+    "symbol": 3
+  },
+  {
+    "stage": "init",
+    "event": "factory",
+    "asset": 13,
+    "symbol": 3
+  },
+  {
+    "stage": "init",
+    "event": "factory",
+    "asset": 14,
+    "symbol": 3
+  },
+  {
+    "stage": "init",
+    "event": "factory",
+    "asset": 15,
+    "symbol": 3
+  },
+  {
+    "stage": "initial",
+    "event": "factory",
+    "asset": 16,
+    "symbol": 1
+  },
+  {
+    "stage": "initial",
+    "event": "factory",
+    "asset": 17,
+    "symbol": 2
+  },
+  {
+    "stage": "initial",
+    "event": "factory",
+    "asset": 18,
+    "symbol": 3
+  },
+  {
+    "stage": "initial",
+    "event": "factory",
+    "asset": 19,
+    "symbol": 1
+  },
+  {
+    "stage": "initial",
+    "event": "factory",
+    "asset": 20,
+    "symbol": 2
+  },
+  {
+    "stage": "initial",
+    "event": "factory",
+    "asset": 21,
+    "symbol": 3
+  },
+  {
+    "stage": "initial",
+    "event": "factory",
+    "asset": 22,
+    "symbol": 1
+  },
+  {
+    "stage": "initial",
+    "event": "factory",
+    "asset": 23,
+    "symbol": 2
+  },
+  {
+    "stage": "initial",
+    "event": "factory",
+    "asset": 24,
+    "symbol": 3
+  },
+  {
+    "stage": "initial",
+    "event": "factory",
+    "asset": 25,
+    "symbol": 1
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 5,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 10,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 15,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 4,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 9,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 14,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 3,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 8,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 13,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 2,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 7,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 12,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 1,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 6,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 11,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 16,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 17,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 18,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 19,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 20,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 21,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 22,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 23,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 24,
+    "value": true
+  },
+  {
+    "stage": "initial",
+    "event": "stenciled",
+    "asset": 25,
+    "value": true
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 5,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 10,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 15,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 4,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 9,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 14,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 3,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 8,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 13,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 2,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 7,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 12,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 1,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 6,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 11,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 16,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 17,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 18,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 19,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 20,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 21,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 22,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 23,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 24,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "eager",
+    "asset": 25,
+    "delta": 0
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 5
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 10
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 15
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 4
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 9
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 14
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 3
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 8
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 13
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 2
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 7
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 12
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 1
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 6
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 11
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 16
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 17
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 18
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 19
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 20
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 21
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 22
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 23
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 24
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "resetBlur",
+    "asset": 25
+  },
+  {
+    "stage": "direct-duel-setReel",
+    "event": "snapshot",
+    "name": "same-grid-entry-keeps-ids-uids-activity",
+    "visible": [
+      5,
+      10,
+      15,
+      4,
+      9,
+      14,
+      3,
+      8,
+      13,
+      2,
+      7,
+      12,
+      1,
+      6,
+      11,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "sticky": null,
+    "active": [
+      [
+        24,
+        100,
+        1
+      ],
+      [
+        5,
+        101,
+        1
+      ],
+      [
+        1,
+        102,
+        1
+      ]
+    ],
+    "pools": {
+      "1": {
+        "size": 0,
+        "capacity": 5,
+        "stack": []
+      },
+      "2": {
+        "size": 0,
+        "capacity": 5,
+        "stack": []
+      },
+      "3": {
+        "size": 0,
+        "capacity": 5,
+        "stack": []
+      }
+    }
+  },
+  {
+    "stage": "duel-enter-before-dialog",
+    "event": "resize",
+    "width": 466,
+    "height": 466
+  },
+  {
+    "stage": "duel-enter-before-dialog",
+    "event": "updateFeatureTotalWin",
+    "channel": "casino",
+    "data": {
+      "totalWinAmount": 0
+    }
+  },
+  {
+    "stage": "duel-enter-before-dialog",
+    "event": "updateFeatureCounter",
+    "channel": "casino",
+    "data": {
+      "counterValue": 10
+    }
+  },
+  {
+    "stage": "duel-enter-before-dialog",
+    "event": "future.handle",
+    "name": "source-dialog"
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "future.complete",
+    "name": "source-dialog"
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 5,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 10,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 15,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 4,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 9,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 14,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 3,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 8,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 13,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 2,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 7,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 12,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 1,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 6,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 11,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 16,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 17,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 18,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 19,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 20,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 21,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 22,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 23,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 24,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "eager",
+    "asset": 25,
+    "delta": 0
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 5
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 10
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 15
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 4
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 9
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 14
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 3
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 8
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 13
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 2
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 7
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 12
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 1
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 6
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 11
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 16
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 17
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 18
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 19
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 20
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 21
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 22
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 23
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 24
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "resetBlur",
+    "asset": 25
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "casino.popEvent"
+  },
+  {
+    "stage": "duel-enter-dialog-complete",
+    "event": "future.handle",
+    "name": "source-entry-transition"
+  },
+  {
+    "stage": "duel-enter-transition-complete",
+    "event": "future.complete",
+    "name": "source-entry-transition"
+  },
+  {
+    "stage": "duel-enter-transition-complete",
+    "event": "scene.remove",
+    "name": "featureSplash"
+  },
+  {
+    "stage": "duel-enter-transition-complete",
+    "event": "fsm.goto",
+    "name": "FreespinDuelSpinState"
+  },
+  {
+    "stage": "exit-before-delay",
+    "event": "scene.remove",
+    "name": "featureSplash"
+  },
+  {
+    "stage": "exit-before-delay",
+    "event": "scene.fade",
+    "alpha": 0,
+    "duration": 0.5
+  },
+  {
+    "stage": "exit-before-delay",
+    "event": "after",
+    "seconds": 0.5
+  },
+  {
+    "stage": "exit-before-delay",
+    "event": "future.handle",
+    "name": "after-.5"
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "future.complete",
+    "name": "after-.5"
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "enterMode",
+    "channel": "game",
+    "data": {
+      "gameMode": "base"
+    }
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "gameRoundCompleted",
+    "channel": "casino"
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "reveal.mode",
+    "mode": "default"
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 5,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 10,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 15,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 4,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 9,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 14,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 3,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 8,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 13,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 2,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 7,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 12,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 1,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 6,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 11,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 16,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 17,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 18,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 19,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 20,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 21,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 22,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 23,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 24,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "eager",
+    "asset": 25,
+    "delta": 0
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 5
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 10
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 15
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 4
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 9
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 14
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 3
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 8
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 13
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 2
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 7
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 12
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 1
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 6
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 11
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 16
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 17
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 18
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 19
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 20
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 21
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 22
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 23
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 24
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "resetBlur",
+    "asset": 25
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "tile.set",
+    "asset": "reel-bg",
+    "size": 1.6
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "background.swap",
+    "asset": "base-background"
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "colorTo",
+    "name": "tile"
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "colorTo",
+    "name": "animation"
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "scene.fade",
+    "alpha": 1,
+    "duration": 0.5
+  },
+  {
+    "stage": "exit-after-delay",
+    "event": "future.complete",
+    "name": "common-exit-result"
+  },
+  {
+    "stage": "dead-enter-before-dialog",
+    "event": "resize",
+    "width": 466,
+    "height": 466
+  },
+  {
+    "stage": "dead-enter-before-dialog",
+    "event": "updateFeatureTotalWin",
+    "channel": "casino",
+    "data": {
+      "totalWinAmount": 0
+    }
+  },
+  {
+    "stage": "dead-enter-before-dialog",
+    "event": "updateFeatureCounter",
+    "channel": "casino",
+    "data": {
+      "counterValue": 3
+    }
+  },
+  {
+    "stage": "dead-enter-before-dialog",
+    "event": "future.handle",
+    "name": "dead-dialog"
+  },
+  {
+    "stage": "dead-enter-after-dialog",
+    "event": "future.complete",
+    "name": "dead-dialog"
+  },
+  {
+    "stage": "dead-enter-after-dialog",
+    "event": "prayer",
+    "channel": "game"
+  },
+  {
+    "stage": "dead-enter-after-dialog",
+    "event": "casino.popEvent"
+  },
+  {
+    "stage": "dead-enter-after-dialog",
+    "event": "future.handle",
+    "name": "dead-transition"
+  },
+  {
+    "stage": "dead-enter-after-transition",
+    "event": "future.complete",
+    "name": "dead-transition"
+  },
+  {
+    "stage": "dead-enter-after-transition",
+    "event": "scene.remove",
+    "name": "featureSplash"
+  },
+  {
+    "stage": "dead-enter-after-transition",
+    "event": "fsm.goto",
+    "name": "FreespinDeadSpinState"
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "reveal.mode",
+    "mode": "multiplier_presentation"
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 5,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 10,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 15,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 4,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 9,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 14,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 3,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 8,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 13,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 2,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 7,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 12,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 1,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 6,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 11,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 16,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 17,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 18,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 19,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 20,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 21,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 22,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 23,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 24,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "eager",
+    "asset": 25,
+    "delta": 0
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 5
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 10
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 15
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 4
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 9
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 14
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 3
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 8
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 13
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 2
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 7
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 12
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 1
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 6
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 11
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 16
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 17
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 18
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 19
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 20
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 21
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 22
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 23
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 24
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "resetBlur",
+    "asset": 25
+  },
+  {
+    "stage": "showdown-enter-prefix",
+    "event": "showdown.visualBoundary"
+  }
+]

@@ -110,6 +110,9 @@ pub enum Boundary {
     Created(Handle),
     Movement(Handle),
     ColumnSpliced(u8),
+    /// setGrid's final resetBlur pass includes retained matching symbols; it
+    /// does not cancel their animators, return them to a pool or allocate UIDs.
+    ResetBlur(Handle),
     /// Source endReel resets blur/updates all7, publishes central landings, then
     /// sortReel reparents in BottomRight reverse column order.
     EndReelUpdate(Handle),
@@ -268,6 +271,55 @@ impl Producer {
         let b = m.freeze_visible();
         m.bind_settled(b)?;
         self.settled = b;
+        Ok(())
+    }
+    /// Source setReel(..., null, currentGrid): keep the observed settled holders,
+    /// sort/reparent with eager update(0), position, then reset blur. This is an
+    /// explicit lifecycle event, never a way to reconstruct missing history or
+    /// replace holders by comparing a later result. Strip-data/resetPatched
+    /// arithmetic remains the separately declared native scheduling policy.
+    pub fn rebind_current<const N: usize, const K: usize, H: Hooks<N, K>>(
+        &mut self,
+        m: &mut Retained<N, K>,
+        current: Grid,
+        hooks: &mut H,
+    ) -> Result<(), Error> {
+        let result = self.rebind_current_inner(m, current, hooks);
+        if result.is_err() {
+            self.fault = true;
+        }
+        result
+    }
+    fn rebind_current_inner<const N: usize, const K: usize, H: Hooks<N, K>>(
+        &mut self,
+        m: &mut Retained<N, K>,
+        current: Grid,
+        hooks: &mut H,
+    ) -> Result<(), Error> {
+        if self.fault || self.running() || self.deferred_len != 0 || m.grid().height() != 5 {
+            return Err(Error::State);
+        }
+        let bindings = m.freeze_visible();
+        for (index, object) in bindings.cells.iter().enumerate() {
+            let object = object.ok_or(Error::State)?;
+            if m.state(object)?.kind != current[index / 5][index % 5] {
+                return Err(Error::FinalMismatch);
+            }
+        }
+        self.sort_grid(m, hooks)?;
+        for (index, object) in bindings.cells.iter().enumerate() {
+            let (x, y) = self.xy(index % 5, index / 5, 5);
+            m.depth_event(depth::Event::Position {
+                object: object.unwrap(),
+                x,
+                y,
+            })?;
+        }
+        for object in bindings.cells.iter().flatten() {
+            hooks.at(Boundary::ResetBlur(*object), m)?;
+        }
+        m.bind_settled(bindings)?;
+        self.settled = bindings;
         Ok(())
     }
     fn sort_grid<const N: usize, const K: usize, H: Hooks<N, K>>(

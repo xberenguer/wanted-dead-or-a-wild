@@ -82,3 +82,66 @@ fn firmware_owner_keeps_base_vs_live_through_next_spin_and_falls_back_on_unknown
     reels.observe(&app);
     assert_eq!(reels.faults, 1, "fault is latched without reseeding");
 }
+
+#[test]
+fn firmware_draw_input_retains_actor_sequence_after_bonus_model_reset() {
+    let mut app = App::fresh_boot(2, None);
+    for _ in 0..5 {
+        app.large_button(false, 0);
+    }
+    for _ in 0..6 {
+        app.small_button(false, 0);
+    }
+    app.large_button(false, 0);
+    let regs = core::array::from_fn::<_, 17, _>(|kind| Registration {
+        kind: kind as u8,
+        preallocate: 5,
+    });
+    let mut arena = Box::<owner::Arena>::new_uninit();
+    let mut reels = owner::Owner::initialize(
+        &mut arena,
+        &app,
+        0,
+        &regs,
+        Provenance::NativePolicy {
+            sha256: owner::POLICY_SHA256,
+        },
+    )
+    .unwrap();
+    app.large_button(false, 100);
+    reels.observe(&app);
+    let mut now = 100;
+    while app.game.phase != Phase::Award {
+        now += 33;
+        app.tick(now);
+        reels.observe(&app);
+        reels.update(&app, now);
+        assert!(reels.usable(), "{:?}", reels.last_error);
+        assert!(now < 100000);
+    }
+    assert!(app.game.duels.count > 0);
+    let old = app.game.duels;
+    app.large_button(false, now + 1);
+    reels.observe(&app);
+    assert!(app.game.buy(Mode::Duel, now + 2));
+    reels.observe(&app);
+    app.large_button(false, now + 3);
+    reels.observe(&app);
+    assert_eq!(app.game.duels.count, 0);
+    assert_eq!(*reels.sequences(&app.game).0, old);
+    assert!(reels.retained_vs(&app.game));
+    assert!(reels.bodies(&app.game).placement(false, 0).is_some());
+    app.large_button(false, now + 4);
+    reels.observe(&app);
+    assert_eq!(reels.sequences(&app.game).1.sequence, old);
+    assert_eq!(app.game.outgoing_duels.sequence.count, 0);
+    for step in 1..=8 {
+        let at = now + 4 + step * 25;
+        app.tick(at);
+        reels.observe(&app);
+        reels.update(&app, at);
+        assert!(reels.usable(), "{:?}", reels.last_error);
+    }
+    assert!(!reels.retained_vs(&app.game));
+    assert_eq!(reels.faults, 0);
+}

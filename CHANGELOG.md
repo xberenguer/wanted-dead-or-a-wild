@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.11 — development candidate
+
+- Keep the same reel registry across genuine Duel/Dead bonus entry, Dead collection to Showdown and return to Base. Apply the source matching-grid sort/reparent/position/blur-reset boundary without reseeding, allocating replacement holders or cancelling their animators. Dead empty-bank entry preserves the physical visible holders.
+- Keep completed VS presentation history independently of logical game resets, and pass its borrowed sequence/fade to the native renderer. Dispose it through the next spin's existing cleanup path; credits, outcome words and game state are unchanged.
+- Add a portable, compare-only 288-event replay of literal original entry/exit/reel-set functions, including the Showdown prefix before visual construction. Keep whole-scene clocks, native motion, fade endpoints and CPU raster limits explicit. Native installation/round checks pending.
+
 ## v0.2.10 — development preview
 
 - Refresh README/build information, the feature guide and native gallery at this tenth-version checkpoint. Include four current host gameplay GIFs: paid spins12s, Duel22s, Train20s and Dead Man's Hand/complete Showdown21s, with exact source/trace/timing provenance. Preserve historical media labels.

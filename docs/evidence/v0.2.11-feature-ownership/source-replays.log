@@ -1,0 +1,14 @@
+node tests/fixtures/feature_reelset/probe.cjs
+{"passed":true,"events":288,"identities_retained":25,"reset_blur_per_current_grid_set":25,"animator_resets":0,"new_objects_after_setup":0,"entry_future_order":true,"exit_wait_seconds":0.5,"dead_empty_bank_does_not_replace_visible_objects":true,"showdown_rebind_precedes_visuals":true}
+node tests/fixtures/scene_order/check.cjs
+11 literal camera/gridZ/mixed alpha/emit-tie/layer cases passed
+3 actual-source material paths + 3 animation configs + stencil-copy assertions passed
+PASS literal pool + fresh25 + two setGrid replacements + active refs/reinsert + reset queue/pool reuse + delayed dispatch + controlled sticky/backing branches 566 events
+PASS controlled Train sticky/backing stencil targets across two source callback waves 237 events
+Native order TSV matches 132 literal pass-sort entries
+Scene order and Train lifecycle replay passed (compare only)
+node tests/fixtures/scene_order/native-render.cjs
+11 literal camera/gridZ/mixed alpha/emit-tie/layer cases passed
+Native stopped-grid/Train foreground source order matched
+node tests/fixtures/win_groups/replay.cjs
+{"cases":250,"source_failures":35,"bytes":101656,"sha256":"db87e294d1675e15392ddc1663dda1b53c2d8e4f7f63b6559a441c0c9ba467f4"}

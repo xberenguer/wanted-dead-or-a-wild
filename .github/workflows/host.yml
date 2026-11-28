@@ -25,6 +25,8 @@ jobs:
       # Compare-only replays: never pass --write or regenerate source goldens.
       - name: Compare original scene order and Train lifecycle fixtures
         run: node tests/fixtures/scene_order/check.cjs
+      - name: Compare original bonus reel-set ownership fixture
+        run: node tests/fixtures/feature_reelset/probe.cjs
       - name: Compare native backing and sticky draw order fixtures
         run: node tests/fixtures/scene_order/native-render.cjs
       - name: Compare original win grouping fixtures

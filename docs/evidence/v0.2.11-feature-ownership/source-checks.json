@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "source_url": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
+  "literal_functions": 19,
+  "utf8_offsets_checked": true,
+  "codepoint_offsets_checked": true,
+  "per_function_hashes_checked": true,
+  "function_hashes": {
+    "reveal_set_reel": "f68cfa41ac55b6b7099fedf5f82b0a9a26e00c22ddd7c70e5d61f912c5d25292",
+    "model_use_reelset": "9683925023203b20e5308df468cf80873bfd0fdbcf4f4845e2c18c6ca3584f1a",
+    "model_refresh_data": "c8218591773c61eda95b70e54e2743ef82cbf774a2bc413883122544f5d1fff6",
+    "model_patch_data": "735511156fb981bd9591159c66ccae95667143f92e085ee39082a92debcd7470",
+    "patch_column": "7c709966895de035b1a4b4d19b8c59da39d011a34569420761ff2a6efeac3cdf",
+    "model_position_grid": "abca6c60066ff0622f71979c38e3fc0d45c2a817e043b03965b1816a503427f3",
+    "model_sort_grid": "8d1c128172cdcd50f24da96802a2e1daf520ef0afb76406ad2f2c15e631b252e",
+    "model_cell_sort": "83d848f5f0d55ebed4449cbc177359f5764b8e87c07092cb3d8e3031026d5c2c",
+    "model_symbol_z": "b62e802cef8f1f2cd6fdaaed45b4158fa11ba305742b8d012a21f212623fcf4b",
+    "grid_cell_size": "8c175d07bd3c5501252782a527f80e143677b531e6a2537997890bcbbbadae4e",
+    "grid_scroll_position": "70f7fd77f97d78673884c202fefce8635643dbbefb36debfd4c47d62e2b9b9f7",
+    "legacy_reset_patched": "8ccc424349af4a9b8eb21ac8c28aa7341829853d4c48d6e503d57537d3275204",
+    "grid_get_col": "960acbe9c7b41a070a34355539061b876c9bc3e263eb1610b6d05a86ec65f0fa",
+    "grid_set_col": "d35b2c0c9fff3226d0fa631d0f9d58d5629180c5d7494b8f6c37f8000926e8f3",
+    "grid_clone": "d89629ba261ddf6e84bae6f9c4970de0ed2debc3563ffda57a0f5b1cbc5390bb",
+    "duel_enter": "215ab769a85d41edef2c183fe1cf2a3051bc381ad44070ea4d83d6085becee48",
+    "dead_enter": "e426fc37601432cec68bf926f089ee3dfeaa2eaf449a7f757f47545d347600ca",
+    "common_feature_exit": "0830786825233726d9586c9023aae348b92bf042baf772bd377f5e15f8982675",
+    "dead_showdown": "7183ff417c2a6df1ac4f944dc6ea7a0f7f07ed781011f29d5ff7b7292ab83a08"
+  },
+  "portable_replay": "node tests/fixtures/feature_reelset/probe.cjs",
+  "trace_events": 288,
+  "controlled_leaves": "See tests/fixtures/feature_reelset/README.md; no complete original renderer or server math claim."
+}

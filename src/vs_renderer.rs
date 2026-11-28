@@ -273,6 +273,28 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
         game: &Game,
         now: u32,
         pixels: &mut [u16; PIXELS],
+        clock: impl FnMut() -> u64,
+        placements: &mut impl Placements,
+    ) -> bool {
+        self.draw_profiled_sequences(
+            game.phase,
+            &game.duels,
+            &game.outgoing_duels,
+            now,
+            pixels,
+            clock,
+            placements,
+        )
+    }
+    /// Presentation ownership may outlive logical Game sequence resets on bonus
+    /// entry/exit. These borrowed inputs cannot change settlement or outcome state.
+    pub fn draw_profiled_sequences(
+        &mut self,
+        phase: Phase,
+        sequence: &crate::duel::Sequence,
+        outgoing: &crate::duel::Fade,
+        now: u32,
+        pixels: &mut [u16; PIXELS],
         mut clock: impl FnMut() -> u64,
         placements: &mut impl Placements,
     ) -> bool {
@@ -281,17 +303,17 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
         self.select_us = 0;
         self.numeric_pixels = 0;
         if !matches!(
-            game.phase,
+            phase,
             Phase::Ready | Phase::Spin | Phase::Duel | Phase::Award
         ) {
             return true;
         }
         let mut okay = true;
-        if game.phase == Phase::Spin {
-            let alpha = game.outgoing_duels.alpha(now);
+        if phase == Phase::Spin {
+            let alpha = outgoing.alpha(now);
             if alpha != 0 {
                 okay &= self.sequence(
-                    &game.outgoing_duels.sequence,
+                    &outgoing.sequence,
                     now,
                     alpha,
                     pixels,
@@ -301,7 +323,7 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
                 );
             }
         }
-        okay &= self.sequence(&game.duels, now, 255, pixels, &mut clock, false, placements);
+        okay &= self.sequence(sequence, now, 255, pixels, &mut clock, false, placements);
         self.frames = self.frames.wrapping_add(1);
         if !okay {
             self.errors = self.errors.saturating_add(1);

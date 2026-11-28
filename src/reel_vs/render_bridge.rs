@@ -45,7 +45,7 @@ impl<D: RenderAssets + Copy, const N: usize, const E: usize> ReelEffects for Fra
         self.inner.after_symbols(p, g)
     }
     fn draw_backings(&mut self, pixels: &mut [u16; PIXELS], g: &Game) -> bool {
-        if !self.session.draw_coherent(g) || !matches!(g.mode, Mode::Base | Mode::Train) {
+        if !self.session.draw_coherent(g) {
             return false;
         }
         let Ok(n) = self

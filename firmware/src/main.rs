@@ -901,8 +901,11 @@ fn main() -> ! {
                     if app.screen == wanted_round::app::Screen::Game {
                         if let Some(owner) = reels.as_ref() {
                             let mut placements = owner.bodies(&app.game);
-                            let _ = vs.draw_profiled_with_placements(
-                                &app.game,
+                            let (sequence, outgoing) = owner.sequences(&app.game);
+                            let _ = vs.draw_profiled_sequences(
+                                app.game.phase,
+                                sequence,
+                                outgoing,
                                 now,
                                 frame.pixels(),
                                 || Instant::now().duration_since_epoch().as_micros(),

@@ -1,4 +1,18 @@
-# VS ownership — v0.2.9 source integration
+# VS ownership
+
+## v0.2.11 candidate: bonus transitions
+
+The connected owner now retains its registry across public Train/Duel/Dead purchases and feature exits. Duel entry uses the source matching-current-grid rebind after the dialog gate; Dead entry switches its empty logical reel bank without replacing the physical visible holders. Dead-to-Showdown rebinds at intro start. Common exit restores the current matching grid at the native Summary completion boundary. The native engine folds original dialog/scene futures into its existing Intro/Summary policy; this change does not claim a complete original scene clock or dispose/recreate the reel actor.
+
+The rebind validates all 25 existing kinds before mutation, reparents each holder with eager update(0), writes source positions/depth and resets blur. It preserves holder identities, UID activity, references, stencil, animator ownership and spin tokens. Callback or mismatch errors latch; no later grid can reseed lost history.
+
+Completed VS sequences belong to the presentation owner through logical Game entry/exit resets. The renderer borrows that retained sequence/fade directly; it does not clone or alter financial Game state. Next-spin cleanup fades/disposes the actual retained elements. A genuine base VS followed by either Duel or Dead purchase covers this previously lost history.
+
+The independent [source replay](../tests/fixtures/feature_reelset/README.md) executes 288 literal-client events with declared controlled leaves and frozen compare-only output. New host runs cover all three purchases over four seeds each, complete Showdown/summary, identity retention on exit and infinite continuation to the next paid Base spin. Every Game field matches an independent control on every tick. Device installation, timing and optical acceptance of this candidate remain pending.
+
+Original fast-stop motion, capped/max-win ownership, full foreground actor peers, exact original scene timing and GPU sampling remain open. Historical device evidence below must not be relabelled as v0.2.11 measurements.
+
+## Historical v0.2.9 validation
 
 The development library now keeps a VS overlay attached to its original reel
 holder through the next spin. It tracks source activation, cumulative DUEL
