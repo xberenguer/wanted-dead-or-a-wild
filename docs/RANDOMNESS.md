@@ -1,5 +1,34 @@
 # Randomness and reproducible recordings
 
+## Current installed v0.2.14
+
+Normal device v0.2.14 uses the Mbed TLS AES-256 CTR-DRBG outcome service, not
+the deterministic host recording seed. The offline SAR ADC noise source is kept
+active and its configuration checked around rate-limited captures. The service
+collects 48 hardware bytes initially and requests fresh 48-byte captures before
+outcome-producing actions or a feature-purchase debit. Bounded draws use
+rejection sampling. Source/generator faults stop outcome actions atomically;
+there is no timer, fixed-seed or replay fallback.
+
+Current source fingerprints for the crypto bridge, imported primitive, HAL and
+entropy/controller code match the retained installed-image receipt. Its latest
+fresh native boot passed primitive self-tests with no RNG fault and diagnostics
+disabled. [Source binding and limits](evidence/v0.2.14-rtp-entropy-status/checks.json) ·
+[Latest native boot](evidence/v0.2.14-native-stages/restored-serial.log).
+
+This follows the active-noise-source/DRBG design described by
+[Espressif](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/random.html)
+and [Mbed TLS prediction resistance](https://mbed-tls.readthedocs.io/en/latest/kb/how-to/add-a-random-generator/).
+A capture of 48 bytes is not an independently measured 384-bit entropy claim.
+Physical min-entropy, comprehensive source health qualification and independent
+gaming certification remain unproved. Known-answer tests verify the primitive,
+not the randomness of the analog source. Stronger randomness also does not
+recover the original outcome probabilities.
+
+The currently installed payout model retains the v0.2.12 rebalance:
+[115-million-paid-round results](MATH_BALANCE.md), estimated 96.30–97.27% by policy.
+The following older sections retain the implementation and acceptance history.
+
 The README GIFs are deterministic host recordings. Their documented seed
 `0x20261127`, public input sequence and frame timing allow the same recording
 to be reproduced. The seed was chosen to demonstrate features; these clips are
@@ -14,8 +43,8 @@ combines them into a 64-bit seed. `Game::random` subsequently uses xorshift64*
 with rejection sampling. Cosmetic winner-side choices have a separate state.
 
 Rejection sampling removes modulo scaling bias; xorshift64* is not a
-cryptographic generator. There is no per-action entropy refresh. The current
-application does not explicitly acquire `TrngSource`/SAR ADC entropy or enable
+cryptographic generator. There is no per-action entropy refresh. That historical
+application did not explicitly acquire `TrngSource`/SAR ADC entropy or enable
 RF. Calling the raw hardware RNG API alone does not establish qualified fresh
 entropy: Espressif guarantees true randomness only with an appropriate primary
 noise source active. [Espressif ESP32-S3 RNG documentation](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/random.html)
@@ -31,7 +60,7 @@ using hardware in the seed path alone does not establish those properties.
 ## Phoenix design to adapt
 
 The inspected Phoenix source explicitly leases the offline SAR noise source,
-collects48 hardware bytes and seeds Mbed TLS AES-256 CTR-DRBG. Prediction
+collects 48 hardware bytes and seeds Mbed TLS AES-256 CTR-DRBG. Prediction
 resistance requests fresh entropy before each game action. Its bounded action
 buffer discards unused bytes afterward; faults stop outcome generation rather
 than falling back to timing or a fixed seed. Its obvious stuck-output check is
@@ -195,9 +224,9 @@ failed/ignored tests. The first-press change updates the public funding sequence
 to five increments for$5,000; existing financial test baselines remain unchanged.
 [Full current host checks](evidence/v0.2.10-credit-direct/host-checks.json)
 
-## Installed normal v0.2.10
+## Historical normal v0.2.10 acceptance
 
-The active local normal image is1,220,016 bytes, SHA256
+At that checkpoint the normal image was1,220,016 bytes, SHA256
 `f3279996e21a3e4ce8970b0ea80168a9cc82272685d385f8901e3e070527877d`.
 It enables the primitive self-test by default and disables forced-outcome/fault
 diagnostics. Full app-envelope readback and two fresh mapped boot proofs pass.
@@ -207,4 +236,4 @@ or entropy-counter changes. The complete source suite passes478 host tests
 across70 executables. Physical entropy qualification, certification and original
 probability-model parity remain unproven. The simulated failure evidence above
 belongs to QA2, where the diagnostic was deliberately enabled.
-[Current local source/build/native record](../release/development-v0.2.10.json)
+[Historical v0.2.10 source/build/native record](../release/development-v0.2.10.json)

@@ -179,11 +179,11 @@ Framebuffer checks do not establish optical tearing, original GPU pixels or phys
 
 ## Mathematics
 
-Local development **v0.2.12** has a new balanced model: **97.27% normal play,
+The installed **v0.2.14** retains the balanced model introduced in **v0.2.12**: **97.27% normal play,
 96.30% Train, 96.70% Duel and 96.72% Dead**, measured over 115 million complete
 paid transactions. Every policy's 99% batch-confidence upper bound is below
 100%. These are host estimates of local weights; original-math parity remains
-unverified. [Results, confidence intervals, parameter changes and reproduction](docs/MATH_BALANCE.md).
+unverified. The installed-image receipt matches the audited payout sources. [Installed-source verification](docs/evidence/v0.2.14-rtp-entropy-status/checks.json) · [Results, confidence intervals, parameter changes and reproduction](docs/MATH_BALANCE.md).
 
 | v0.2.12 local policy | Paid transactions | Estimated RTP | Approximate 95% batch interval |
 |---|---:|---:|---:|
