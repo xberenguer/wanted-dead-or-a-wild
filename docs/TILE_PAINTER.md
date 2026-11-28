@@ -55,3 +55,6 @@ lifecycle, native stack/memory admission and sustained physical30+FPS remain
 unverified. This source optimization has not been flashed.
 
 [Checks, target assembly and frame evidence](evidence/v0.2.14-packed-painter/README.md).
+
+The subsequent [exact row traversal](SPAN_RASTER.md) reduces coverage work while
+retaining full fragment bits and uses the painter's existing image/shader path.

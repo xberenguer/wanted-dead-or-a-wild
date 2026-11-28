@@ -1,0 +1,43 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/span-raster",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 6512640000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/span-raster/bench-build",
+      "logical_bytes": 103513541,
+      "last_modified": 1795893723.9389408
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/span-raster/xtensa-build",
+      "logical_bytes": 113706680,
+      "last_modified": 1795893333.8264651
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/span-raster/host-build",
+      "logical_bytes": 2220446234,
+      "last_modified": 1795893590.4709468
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/span-raster/bench-build",
+      "logical_bytes": 103513541,
+      "last_modified": 1795893723.9389408
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/span-raster/xtensa-build",
+      "logical_bytes": 113706680,
+      "last_modified": 1795893333.8264651
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/span-raster/host-build",
+      "logical_bytes": 2220446234,
+      "last_modified": 1795893590.4709468
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 8929280000,
+  "reclaimed_bytes": 2416640000
+}

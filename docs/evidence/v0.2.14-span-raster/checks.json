@@ -1,0 +1,23 @@
+{
+  "scope": "Source-only exact span geometry acceleration, not native FPS or original GPU acceptance",
+  "host_tests": 634,
+  "host_executables": 107,
+  "failed": 0,
+  "new_tests": 4,
+  "rational_cases": 72,
+  "seeded_perspective_cases": 9000,
+  "compared_fragment_fields": "Bitwise depth, reciprocal W, facing, position and every varying including optional domain2",
+  "compared_fragments_lower_bound": 100000,
+  "maximum_tested_viewport_dimension": 2147483647,
+  "host_benchmark_cases": 6,
+  "actual_static_paid_snapshot_words": 217156,
+  "actual_static_paid_fragments": 138140,
+  "unchanged_snapshot": true,
+  "xtensa_warnings_denied_codegen": "passed",
+  "new_persistent_arena_bytes": 0,
+  "sdk_build": false,
+  "flash": false,
+  "live_device_checked": false,
+  "math_changed": false,
+  "native_fps_acceptance": false
+}

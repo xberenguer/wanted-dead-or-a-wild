@@ -69,7 +69,7 @@ pub fn packet<E>(
         inputs.get(1).map(|input| &input.mapping.uniforms),
         globals,
     );
-    raster::packet(packet, camera, &program, state, |f| {
+    raster::packet_spans(packet, camera, &program, state, |f| {
         let incoming = pixel(&f).map_err(Error::Pixel)?;
         let color = if inputs.len() == 1 && incoming == [1.; 4] {
             let sample = match program

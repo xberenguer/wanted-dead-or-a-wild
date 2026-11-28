@@ -1,0 +1,14 @@
+{
+  "Cargo.toml": "4201f36031eaee97feaf42a366c976927312a3e778404e04ff2ae07630f25ed2",
+  "Cargo.lock": "dd7423bb78646109966135deb2bdd003fc0e13c68ade7a306b763992c95fb2a5",
+  "src/symbol_scene/raster.rs": "9aa94039d942432af61817b0bd7b4f5aceb9e70de4c4189dd99ee464f7140eae",
+  "src/symbol_scene/paint.rs": "8dd071d42b931620d122c494a0c2356015453943ddce3469a0d00dabc307eea6",
+  "src/symbol_scene/shader.rs": "26a9cf00a9244cd3279e2f005ee6b2686b9a88fadc6d5dfb3b9a9482abc185d6",
+  "tests/span_raster.rs": "64bddf8af7629049e1cf0d43f22efcc26c06ed86d9f09be6a3c7476e734d3200",
+  "tests/triangle_raster.rs": "5278cb539bfb9df829719a1c10d3f1023dd406013bc2cb904bfd46f6b74082e0",
+  "tests/tile_paint.rs": "e4578cb80ddaf2454ddfde0e1565234267ba89b9171ffa5069fb0a50e86ce6f5",
+  "tests/support/raster_frame.rs": "0e84869075ba32108f3f67ab526585c7dca3e09b375bd329c0f866e61ad1d7f4",
+  "examples/raster_span_bench.rs": "cd487a3fd625ddeec84f40a4e01d6e7fb0dd20c7a07beb77eb8379cc52e03a40",
+  "examples/source_raster_frame.rs": "a67d37f7e876d676418b67828810bff826556b10f0df2513fb6baabfcb996988",
+  "tests/fixtures/triangle_raster/cases.tsv": "5f52a397f915156cf10f4fe106707ddede33c1654780a7408e399a4edd48e944"
+}

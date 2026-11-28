@@ -1,0 +1,62 @@
+[
+  {
+    "scope": "Host synthetic projective-quad geometry; not shader/image cost, original GPU or native FPS",
+    "case": "small4",
+    "all_fields": false,
+    "iterations": 200,
+    "reference_median_ns": 404250,
+    "spans_median_ns": 355250,
+    "spans_over_reference": 0.878788,
+    "checksum_match": true
+  },
+  {
+    "scope": "Host synthetic projective-quad geometry; not shader/image cost, original GPU or native FPS",
+    "case": "small4",
+    "all_fields": true,
+    "iterations": 200,
+    "reference_median_ns": 446833,
+    "spans_median_ns": 394542,
+    "spans_over_reference": 0.882974,
+    "checksum_match": true
+  },
+  {
+    "scope": "Host synthetic projective-quad geometry; not shader/image cost, original GPU or native FPS",
+    "case": "thin3x76",
+    "all_fields": false,
+    "iterations": 200,
+    "reference_median_ns": 2035458,
+    "spans_median_ns": 1393000,
+    "spans_over_reference": 0.684367,
+    "checksum_match": true
+  },
+  {
+    "scope": "Host synthetic projective-quad geometry; not shader/image cost, original GPU or native FPS",
+    "case": "thin3x76",
+    "all_fields": true,
+    "iterations": 200,
+    "reference_median_ns": 3206917,
+    "spans_median_ns": 2630333,
+    "spans_over_reference": 0.820206,
+    "checksum_match": true
+  },
+  {
+    "scope": "Host synthetic projective-quad geometry; not shader/image cost, original GPU or native FPS",
+    "case": "tile76",
+    "all_fields": false,
+    "iterations": 200,
+    "reference_median_ns": 41110917,
+    "spans_median_ns": 24429208,
+    "spans_over_reference": 0.594227,
+    "checksum_match": true
+  },
+  {
+    "scope": "Host synthetic projective-quad geometry; not shader/image cost, original GPU or native FPS",
+    "case": "tile76",
+    "all_fields": true,
+    "iterations": 200,
+    "reference_median_ns": 72388458,
+    "spans_median_ns": 57878917,
+    "spans_over_reference": 0.79956,
+    "checksum_match": true
+  }
+]

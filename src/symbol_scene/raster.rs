@@ -273,6 +273,7 @@ impl Edge {
         value > 0. || (value == 0. && self.inclusive)
     }
 }
+#[inline(always)]
 fn interpolate(v: [Varyings; 3], q: [f64; 3], sum: f64) -> Result<Varyings, Error> {
     let pair = |a: [f64; 2], b: [f64; 2], c: [f64; 2]| {
         core::array::from_fn(|i| (a[i] * q[0] + b[i] * q[1] + c[i] * q[2]) / sum)
@@ -288,7 +289,73 @@ fn interpolate(v: [Varyings; 3], q: [f64; 3], sum: f64) -> Result<Varyings, Erro
         },
     })
 }
-fn raster<E>(
+/// A row is an intersection of monotone, finite half-plane predicates. The
+/// arithmetic and tie decision are the same as the reference per-pixel test.
+enum Row {
+    Span(core::ops::Range<i32>),
+    Empty,
+    Fallback,
+}
+fn first_change(
+    mut lo: i32,
+    mut hi: i32,
+    initial: bool,
+    mut inside: impl FnMut(i32) -> bool,
+) -> i32 {
+    while lo < hi {
+        let middle = lo + (hi - lo) / 2;
+        if inside(middle) == initial {
+            lo = middle + 1;
+        } else {
+            hi = middle;
+        }
+    }
+    lo
+}
+fn finite_lattice(edges: &[Edge; 3]) -> bool {
+    // Every admitted pixel center is in [0,i32::MAX). This conservative bound
+    // keeps each multiplication below MAX/8 and every addition far from
+    // overflow, proving finite intermediates over the entire integer lattice.
+    const LIMIT: f64 = f64::MAX / (8. * i32::MAX as f64);
+    edges.iter().all(|e| {
+        [e.a, e.b, e.c]
+            .into_iter()
+            .all(|v| v.is_finite() && libm::fabs(v) <= LIMIT)
+    })
+}
+fn row_span(edges: &[Edge; 3], mut lo: i32, mut hi: i32, y: i32) -> Row {
+    if lo >= hi {
+        return Row::Empty;
+    }
+    let cy = f64::from(y) + 0.5;
+    for e in edges {
+        // finite_lattice certified every intermediate, not just the potentially
+        // cancelling result. IEEE rounded multiplication/addition by finite
+        // constants are monotone, so no interior sign change can be hidden.
+        let endpoint = |x: i32| e.inside(e.value(f64::from(x) + 0.5, cy));
+        let (left, right) = (endpoint(lo), endpoint(hi - 1));
+        match (left, right) {
+            (true, true) => {}
+            (false, false) => return Row::Empty,
+            (false, true) if e.a > 0. => {
+                lo = first_change(lo + 1, hi, false, |x| {
+                    e.inside(e.value(f64::from(x) + 0.5, cy))
+                });
+            }
+            (true, false) if e.a < 0. => {
+                hi = first_change(lo + 1, hi, true, |x| {
+                    e.inside(e.value(f64::from(x) + 0.5, cy))
+                });
+            }
+            _ => return Row::Fallback,
+        }
+        if lo >= hi {
+            return Row::Empty;
+        }
+    }
+    Row::Span(lo..hi)
+}
+fn raster<const SPANS: bool, E>(
     vertices: [Vertex; 3],
     state: State,
     stats: &mut Stats,
@@ -342,10 +409,24 @@ fn raster<E>(
         Edge::new(v[2].p, v[0].p, state.edge),
         Edge::new(v[0].p, v[1].p, state.edge),
     ];
-    for y in top..=bottom {
-        for x in left..=right {
-            let values = edges.map(|e| e.value(x as f64 + 0.5, y as f64 + 0.5));
-            if !(0..3).all(|i| edges[i].inside(values[i])) {
+    let certified = SPANS && finite_lattice(&edges);
+    // A nonempty clamped box is inside a validated <=i32::MAX viewport. Pixel
+    // centers are exactly representable; avoid soft i64-to-double conversion.
+    let left = left as i32;
+    let end = right as i32 + 1;
+    for y in top as i32..=bottom as i32 {
+        let (range, check) = if certified {
+            match row_span(&edges, left, end, y) {
+                Row::Span(range) => (range, false),
+                Row::Empty => continue,
+                Row::Fallback => (left..end, true),
+            }
+        } else {
+            (left..end, true)
+        };
+        for x in range {
+            let values = edges.map(|e| e.value(f64::from(x) + 0.5, f64::from(y) + 0.5));
+            if check && !(0..3).all(|i| edges[i].inside(values[i])) {
                 continue;
             }
             let b = values.map(|v| v / area);
@@ -392,6 +473,22 @@ pub fn triangle<E>(
     state: State,
     mut sink: impl FnMut(Fragment) -> Result<(), E>,
 ) -> Result<Stats, DrawError<E>> {
+    triangle_impl::<false, E>(vertices, state, &mut sink)
+}
+/// Same fragments and interpolation as triangle(), with certified row bounds.
+/// Uncertified rows retain the reference per-pixel coverage checks.
+pub fn triangle_spans<E>(
+    vertices: [Vertex; 3],
+    state: State,
+    mut sink: impl FnMut(Fragment) -> Result<(), E>,
+) -> Result<Stats, DrawError<E>> {
+    triangle_impl::<true, E>(vertices, state, &mut sink)
+}
+fn triangle_impl<const SPANS: bool, E>(
+    vertices: [Vertex; 3],
+    state: State,
+    sink: &mut impl FnMut(Fragment) -> Result<(), E>,
+) -> Result<Stats, DrawError<E>> {
     validate(state)?;
     let count = vertices[0].varying.domain2.is_some();
     if vertices
@@ -423,11 +520,11 @@ pub fn triangle<E>(
         ..Stats::default()
     };
     for i in 1..a.len - 1 {
-        raster(
+        raster::<SPANS, E>(
             [a.vertices[0], a.vertices[i], a.vertices[i + 1]],
             state,
             &mut stats,
-            &mut sink,
+            sink,
         )?;
     }
     Ok(stats)
@@ -441,6 +538,25 @@ pub fn packet<E>(
     state: State,
     mut sink: impl FnMut(Fragment) -> Result<(), E>,
 ) -> Result<Stats, DrawError<E>> {
+    packet_impl::<false, E>(packet, camera, program, state, &mut sink)
+}
+/// Source Packet draw with certified span coverage and unchanged varying math.
+pub fn packet_spans<E>(
+    packet: &Packet,
+    camera: Camera,
+    program: &Program<'_>,
+    state: State,
+    mut sink: impl FnMut(Fragment) -> Result<(), E>,
+) -> Result<Stats, DrawError<E>> {
+    packet_impl::<true, E>(packet, camera, program, state, &mut sink)
+}
+fn packet_impl<const SPANS: bool, E>(
+    packet: &Packet,
+    camera: Camera,
+    program: &Program<'_>,
+    state: State,
+    sink: &mut impl FnMut(Fragment) -> Result<(), E>,
+) -> Result<Stats, DrawError<E>> {
     validate(state)?;
     let mut vertices = [Vertex::ZERO; 4];
     for i in 0..4 {
@@ -453,7 +569,7 @@ pub fn packet<E>(
     }
     let mut total = Stats::default();
     for indices in TRIANGLES {
-        let stats = triangle(indices.map(|i| vertices[i]), state, &mut sink)?;
+        let stats = triangle_impl::<SPANS, E>(indices.map(|i| vertices[i]), state, sink)?;
         total.input_triangles += stats.input_triangles;
         total.raster_triangles += stats.raster_triangles;
         total.fragments += stats.fragments;
@@ -531,5 +647,65 @@ impl<'a> Rgb565<'a> {
         });
         self.pixels[y * self.extent[0] + x] = (rgb[0] << 11) | (rgb[1] << 5) | rgb[2];
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod span_tests {
+    use super::*;
+    #[test]
+    fn row_search_is_bounded_and_finiteness_is_certified_before_bisection() {
+        for width in [
+            0,
+            1,
+            2,
+            3,
+            4,
+            15,
+            16,
+            17,
+            64,
+            65,
+            466,
+            1024,
+            65535,
+            i32::MAX,
+        ] {
+            for boundary in [0, 1.min(width), width / 2, (width - 1).max(0), width] {
+                for initial in [false, true] {
+                    let mut calls = 0;
+                    let found = first_change(0, width, initial, |x| {
+                        calls += 1;
+                        if x < boundary { initial } else { !initial }
+                    });
+                    assert_eq!(found, boundary);
+                    assert!(calls <= 32 - (width as u32).leading_zeros());
+                }
+            }
+        }
+        let good = Edge {
+            a: 1.,
+            b: -1.,
+            c: 0.,
+            inclusive: true,
+        };
+        assert!(finite_lattice(&[good; 3]));
+        for value in [f64::NAN, f64::INFINITY, f64::MAX] {
+            let mut bad = good;
+            bad.c = value;
+            assert!(!finite_lattice(&[bad; 3]));
+        }
+        let large = Edge {
+            a: f64::MAX / (8. * i32::MAX as f64),
+            b: f64::MAX / (8. * i32::MAX as f64),
+            c: f64::MAX / (8. * i32::MAX as f64),
+            inclusive: false,
+        };
+        assert!(finite_lattice(&[large; 3]));
+        assert!(
+            large
+                .value(f64::from(i32::MAX) - 0.5, f64::from(i32::MAX) - 0.5)
+                .is_finite()
+        );
     }
 }
