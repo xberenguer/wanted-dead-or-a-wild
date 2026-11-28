@@ -1,0 +1,33 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-animation",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 6963200000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-animation/xtensa-build",
+      "logical_bytes": 106605459,
+      "last_modified": 1795871286.5642393
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-animation/host-build",
+      "logical_bytes": 3548893031,
+      "last_modified": 1795871282.9744422
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-animation/xtensa-build",
+      "logical_bytes": 106605459,
+      "last_modified": 1795871286.5642393
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-animation/host-build",
+      "logical_bytes": 3548893031,
+      "last_modified": 1795871282.9744422
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9789440000,
+  "reclaimed_bytes": 2826240000
+}

@@ -1,0 +1,71 @@
+{
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "scope": "Literal TileTargetAnimator functions; graphics material and future roots supplied by the controlled probe. Tile keys identify actual supplied texture objects; not original GPU UIDs.",
+  "functions": {
+    "play": {
+      "source": "function(i,s,a,r){null==a&&(a=hc.Original);var l=this,e=G.irreversible(function(e){for(var t,n=0;null==l.origTile;)l.set_origTile(i.animationData.frames[n]),++n;if(i.loop=null!=s?s:i.loop,null!=i.resetFrame&&(a=i.resetFrame),null!=r){switch(r._hx_index){case 0:t=0|Math.max(l.currentFrameIndex,0);break;case 1:t=r.frame;break;case 2:t=l._animation.endFrame}l._transitionAnimation={animation:i,atFrame:t}}else l._animation=i,l.currentFrameIndex=-1,l.set_startFrame(l._animation.startFrame),l.set_endFrame(l._animation.endFrame);l._resetTile=l.determineResetTile(a),null==l._playCallback&&0==l._loopIterations&&(l._resetTile!=l.origTile?(l._fixedWidthBefore=l._animation.animationData.width,l._fixedHeightBefore=l._animation.animationData.height):(l._fixedWidthBefore=l.material.getFixedWidth(l._animation.target),l._fixedHeightBefore=l.material.getFixedHeight(l._animation.target))),l.material.setFixedWidth(l._animation.animationData.width,l._animation.target),l.material.setFixedHeight(l._animation.animationData.height,l._animation.target),l._time=1/i.fps*(l.endFrame-l.startFrame+1),l._duration=l._time,l._playCallback=e,l._stopCallback=null});return e.eager(),e}",
+      "utf8_offset": 1025736,
+      "sha256": "073fb3e53d255c141889d7e2d36fb849d4aeda73fd82290fec7d96cdb8b44427"
+    },
+    "stop": {
+      "source": "function(n,i){null==n&&(n=uc.Default);var s=this,e=G.irreversible(function(e){if(null==s._animation)e(null);else{var t;switch(s._animation.loop=!1,s._resetTile=s.determineResetTile(i),n._hx_index){case 0:t=s.endFrame;break;case 1:t=s.currentFrameIndex;break;case 2:t=n.frame;break;case 3:t=s._animation.endFrame}s._endFrameOverride=t,s._stopCallback=e}});return e.eager(),e}",
+      "utf8_offset": 1026908,
+      "sha256": "39dabb8d63aeae71d13ce96c42bf9da17a442ed633ee5a02bc3c003c9339e544"
+    },
+    "cancel": {
+      "source": "function(){this._time=1/0,this.reset(!1)}",
+      "utf8_offset": 1027290,
+      "sha256": "670019480eea397052aa42ffa57a920dfa5b70781ce4e8f19ef63aa8dfc46fc9"
+    },
+    "update": {
+      "source": "function(e){var t,n,i;null!=this._animation&&(this._time-=e,e=!1,1<=(t=1-this._time/this._duration)&&(t=1,e=!0),(t=this.startFrame*(1-t)+(this.endFrame+1)*t|0)!=this.currentFrameIndex&&(this.currentFrameIndex==this._endFrameOverride&&(e=!0),n=this.startFrame,i=this.endFrame,this.currentFrameIndex=t<n?n:i<t?i:t,n=this._transitionAnimation,this.currentFrameIndex==(null!=n?n.atFrame:null)&&(this._animation=this._transitionAnimation.animation,this._transitionAnimation=null),null!=(i=this._animation.animationData.frames[this.currentFrameIndex]))&&this.material.setDiffuse(i,this._animation.target),e)&&(this._animation.loop?(this.triggerCallbacks(!0,!1,!0),this._loopIterations++,null==this._playCallback&&this.play(this._animation)):this.reset(!0))}",
+      "utf8_offset": 1027339,
+      "sha256": "7c37bb5f82a6bc788ca37f58efe257a74ed09b1b375e8be871d19838bd10ee5a"
+    },
+    "determineResetTile": {
+      "source": "function(e){if(null==e)return this._resetTile;switch(e._hx_index){case 0:return this._animation.animationData.frames[this.endFrame];case 1:return this._animation.animationData.frames[this.startFrame];case 2:return this._animation.animationData.frames[this.currentFrameIndex];case 3:var t=e.frame,n=this.endFrame;return this._animation.animationData.frames[t<0?0:n<t?n:t];case 4:return this.origTile}}",
+      "utf8_offset": 1028110,
+      "sha256": "222056275e0f939a5a3f449ca0bae1a01d94ba294b50bc56ee77a1b7407324c8"
+    },
+    "triggerCallbacks": {
+      "source": "function(e,t,n){var i=this._playCallback;null!=this._playCallback&&e&&(this._playCallback=null,b1.invoke(i,null)),null!=this._stopCallback&&t&&(e=this._stopCallback,this._stopCallback=null,b1.invoke(e,null))}",
+      "utf8_offset": 1028528,
+      "sha256": "5efa9edf0614a8c2cc66996a80844d3f0cf06b3ad36de6ee61ce45da0d4002cb"
+    },
+    "reset": {
+      "source": "function(e){var t=this._animation,t=null!=t?t.target:null,t=null!=t?t:0;this.material.setDiffuse(this._resetTile,t),this.material.setFixedWidth(this._fixedWidthBefore,t),this.material.setFixedHeight(this._fixedHeightBefore,t),this._animation=null,this._transitionAnimation=null,this._endFrameOverride=null,this._loopIterations=0,this.triggerCallbacks(!0,!0,e)}",
+      "utf8_offset": 1028743,
+      "sha256": "32e1c8b93188659c28dbddc19ff796f1e83d0c8f0dc64eb80c9594e4060265ee"
+    },
+    "get_currentFrame": {
+      "source": "function(){var e=this._animation;return null!=e?e.animationData.frames[this.currentFrameIndex]:null}",
+      "utf8_offset": 1029121,
+      "sha256": "31f7c9484fa1d6442da6a451ea1550b8cbe99db0031be869c91b29d0f899d633"
+    },
+    "set_startFrame": {
+      "source": "function(e){return this.startFrame=0|Math.max(e,0),this.startFrame}",
+      "utf8_offset": 1029237,
+      "sha256": "1e7c37bc2163366a9b92ffd757bd33170d2b1556e00859758b4fb9fef60ed8a6"
+    },
+    "set_endFrame": {
+      "source": "function(e){var t=this._animation.animationData.frames.length-1;return this.endFrame=0|(null==e?t:Math.min(e,t)),this.endFrame}",
+      "utf8_offset": 1029318,
+      "sha256": "3d5dec63d365039214fd8757b83635d951776602ad4f2c9be083c03922892c78"
+    },
+    "set_origTile": {
+      "source": "function(e){return this.origTile=e}",
+      "utf8_offset": 1029459,
+      "sha256": "d455c8b0306d781b1c9b183d58998b7149202cc584271dcafaed03d208cbb298"
+    },
+    "constructor": {
+      "source": "function(e){this._stopCallback=null,this._playCallback=null,this._fixedHeightBefore=null,this._fixedWidthBefore=null,this._endFrameOverride=null,this._loopIterations=0,this._duration=0,this._time=0,this._transitionAnimation=null,this._animation=null,this.currentFrameIndex=-1,this.material=e,this.set_origTile(e.getDiffuse())}",
+      "utf8_offset": 1025282,
+      "sha256": "5d13e97eafaa8cd98b27c54c634d5796336cbfa0fb696839e1f3ed77b2e71966"
+    },
+    "config": {
+      "source": "function(e,t,n,i,s,a,r,l,o,h,u,c,_,d,p,m,f,g,x,A,w){this.resetScale=!0,this.keepStencil=!1,this.keepOverlayVisible=!1,this.remainAfterReplace=!1,this.target=0,this.replace=!1,this.castShadows=!1,this.shadows=!1,this.culling=Jl.None,this.depthTest=eo.Always,this.blendMode=xl.Alpha,this.rotation=ve.fromBacking(new be(0,0,0,null)),this.offset=null,this.scale=1,this.overlay=!1,this.endFrame=null,this.resetFrame=null,this.startFrame=0,this.loop=!1,this.fps=30,this.animationData=e,null!=t&&(this.fps=t),null!=n&&(this.loop=n),null!=i&&(this.startFrame=i),null!=s&&(this.resetFrame=s),null!=a&&(this.endFrame=a),null!=r&&(this.overlay=r),null!=l&&(this.scale=l),null!=o&&(this.offset=o),null!=h&&(this.rotation=h),null!=u&&(this.blendMode=u),null!=c&&(this.depthTest=c),null!=_&&(this.culling=_),null!=d&&(this.shadows=d),null!=p&&(this.castShadows=p),null!=m&&(this.replace=m),null!=f&&(this.target=f),null!=g&&(this.remainAfterReplace=g),null!=x&&(this.keepOverlayVisible=x),null!=A&&(this.keepStencil=A),null!=w&&(this.resetScale=w)}",
+      "utf8_offset": 1031698,
+      "sha256": "6b654a48cca027ac45a9f729e89b9c4309c41f5b86e317909032c91b2e616eab"
+    }
+  }
+}

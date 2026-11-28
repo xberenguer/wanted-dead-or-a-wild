@@ -49,3 +49,5 @@ pub mod reel_vs;
 pub mod text_presentation;
 
 pub mod renderer_admission;
+
+pub mod tile_animation;

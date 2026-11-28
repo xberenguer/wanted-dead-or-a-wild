@@ -51,6 +51,10 @@ jobs:
         run: python3 tests/fixtures/win_keys/replay.py target/win-key-source
       - name: Install stable Rust
         run: rustup toolchain install stable --profile minimal --component rustfmt
+      - name: Compare retained original tile animator and shared materials
+        run: |
+          node tests/fixtures/symbol_animation/probe.cjs
+          node tests/fixtures/symbol_animation/shared.cjs
       - name: Compare original renderer admission and generated registrations
         run: |
           node tests/fixtures/renderer_admission/replay.cjs

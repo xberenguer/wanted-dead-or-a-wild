@@ -1,0 +1,9 @@
+const fs=require('fs'),path=require('path'),assert=require('assert'),crypto=require('crypto');
+const {ctor,descriptors,snapshot}=require('./probe.cjs');
+function replay(){let text='# Two retained TileTargetAnimators sharing actual material/descriptor objects.\n';let count=0;for(let variant=0;variant<3;variant++)for(let mode=0;mode<3;mode++){
+ const configs=descriptors(variant);const m={tiles:[{key:9000},{key:9001}],widths:[57,null],heights:[63,97],getDiffuse(t=0){return this.tiles[t]},getFixedWidth(t=0){return this.widths[t]},getFixedHeight(t=0){return this.heights[t]},setDiffuse(v,t=0){this.tiles[t]=v},setFixedWidth(v,t=0){this.widths[t]=v},setFixedHeight(v,t=0){this.heights[t]=v}};
+ const actors=[new ctor(m),new ctor(m)];text+='case|'+variant+','+mode+'\n';const state=()=>actors.map(a=>snapshot(a,configs,m)).join('~');const capture=stage=>{text+=stage+'|'+state()+'\n';count++};const attach=(f,who,tag)=>{f.resolve.tag=tag;f.handle(()=>capture('event,'+who+','+tag))};capture('initial');
+ const commands=mode===0?['0,p,0,0,1','1,p,1,1,2','0,u,2','1,u,0.1','0,u,0.1','1,c','0,u,0.1']:mode===1?['0,p,1,1,1','1,p,1,1,2','0,s,3','1,u,2','0,u,2','1,c','0,c']:['0,p,0,0,1','1,p,3,0,2','1,u,2','0,u,2','0,p,0,0,3','1,p,3,0,4','0,u,2','1,u,2'];
+ for(const command of commands){const f=command.split(','),who=+f[0],a=actors[who];switch(f[1]){case'p':attach(a.play(configs[+f[2]],!!+f[3]),who,+f[4]);break;case'u':a.update(+f[2]);break;case'c':a.cancel();break;case's':attach(a.stop(),who,+f[2]);break;default:throw Error(command)}capture(command)}
+ }return{text,count}}
+const r=replay(),dest=path.join(__dirname,'shared-goldens.txt');if(process.argv.includes('--write')){assert(!fs.existsSync(dest));fs.writeFileSync(dest,r.text)}else assert.equal(fs.readFileSync(dest,'utf8'),r.text);console.log(JSON.stringify({cases:9,snapshots:r.count,sha256:crypto.createHash('sha256').update(r.text).digest('hex')}));

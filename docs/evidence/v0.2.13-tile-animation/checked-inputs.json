@@ -1,0 +1,12 @@
+{
+  "src/lib.rs": "0d7156692266141ec3af99ab079a0102cc1ba19df990d6fa214b1c40610880ca",
+  "src/tile_animation.rs": "4c60964fbc8f8ab639cc37767519dd24bf771fd08927e4f678634a0b3b25ccb8",
+  "tests/tile_animation.rs": "5e11d25b8e83fcff8c7c193c8202b0d8a07d13d411b216b6c4a31f19f8b264d9",
+  ".github/workflows/host.yml": "de1610f1ade8848d0418087ec0fa47c5a94278681e4cecd128581959e4cf0c7f",
+  "tests/fixtures/symbol_animation/probe.cjs": "665d9285ece4dfc7a436d4389a9281845a8df3ba8dd6af68bc91aa4c810ef4f5",
+  "tests/fixtures/symbol_animation/source.json": "cc09010dd4e61917529fa6af89d71789c5d6a45ccdb4912780b9c5981b03394e",
+  "tests/fixtures/symbol_animation/shared.cjs": "7feedf4e8181c87efdd39eb3b1ab1951bbfc278ab08485e0a1b265a3b0e7c513",
+  "tests/fixtures/symbol_animation/README.md": "c0cbd5bafff9d1ebd2d5e55ace70d49e88d78b86572b953a931b431c3cf7dd8b",
+  "tests/fixtures/symbol_animation/goldens.txt": "3545337c77e8f3c2dd02222a250a493ee101c77cf655a748fbc7afb3dd62058a",
+  "tests/fixtures/symbol_animation/shared-goldens.txt": "3a3320924c915078b40556ae7b5eaa6e8b8c4227963a8611196bcd871517ada4"
+}

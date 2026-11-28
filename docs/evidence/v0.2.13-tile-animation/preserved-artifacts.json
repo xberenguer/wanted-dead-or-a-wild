@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "sha256": {
+    "v013-menu/artifacts/wanted-v0.2.13.bin": "9ee4848990c1478dda8bd788a2ae2fdbc82389f81cc768c1100cce8160efe2c5",
+    "v013-menu/artifacts/wanted-v0.2.13.elf": "3588d43429b693d7f65c4a2dadfd806aa4d8dd5c562c0076cdda656a6cec43f7",
+    "v012-native-artifacts/wanted-v0.2.12.bin": "4c61d566bb1ec365689273619c61ffcb7e668f1b44feaf7c26f0a087dca5cf35",
+    "v012-native-artifacts/wanted-v0.2.12.elf": "e8f71b1c3f08b81c116cdaca3586494494429840c33fc1dbffce3fe06f0bdb00",
+    "rtp-rebalance/host-executables.tar.gz": "c413033eeaa9b198e034888db8786eab99b4ea74bb2020067b3cbd234a59420b"
+  },
+  "focused_executables": {
+    "tile_animation-311387f8285963d5": "0719f140caba993b208875ac228d5649d203b2d3393a554cec73fc91c37916f7"
+  }
+}

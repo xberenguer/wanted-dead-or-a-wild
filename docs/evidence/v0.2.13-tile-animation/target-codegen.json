@@ -1,0 +1,49 @@
+{
+  "sizes": {
+    "wanted_tile_bytes": 264,
+    "wanted_tile_snapshot_bytes": 128
+  },
+  "frames": [
+    {
+      "symbol": "_RINvMNtCsjJ35ykBksse_12wanted_round14tile_animationNtB3_8Animator12reset_fieldsNtCscOoUn4wAgGm_27wanted_tile_animation_check7SurfaceEB1h_",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RINvMNtCsjJ35ykBksse_12wanted_round14tile_animationNtB3_8Animator4playNtCscOoUn4wAgGm_27wanted_tile_animation_check7SurfaceEB18_",
+      "frame_bytes": 112
+    },
+    {
+      "symbol": "wanted_tile_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_tile_cancel",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_tile_new",
+      "frame_bytes": 64
+    },
+    {
+      "symbol": "wanted_tile_next",
+      "frame_bytes": 48
+    },
+    {
+      "symbol": "wanted_tile_play",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_tile_snapshot_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_tile_stop",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_tile_update",
+      "frame_bytes": 80
+    }
+  ],
+  "scope": "No_std library code generation only; no complete firmware link, native high-water or optical/FPS acceptance"
+}
