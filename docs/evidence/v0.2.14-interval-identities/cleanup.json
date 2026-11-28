@@ -1,0 +1,33 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/identity-intervals",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 5242880000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/identity-intervals/host-build",
+      "logical_bytes": 2833352491,
+      "last_modified": 1795906076.1278982
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/identity-intervals/native-build",
+      "logical_bytes": 626959476,
+      "last_modified": 1795905622.7502205
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/identity-intervals/host-build",
+      "logical_bytes": 2833352491,
+      "last_modified": 1795906076.1278982
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/identity-intervals/native-build",
+      "logical_bytes": 626959476,
+      "last_modified": 1795905622.7502205
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 8642560000,
+  "reclaimed_bytes": 3399680000
+}

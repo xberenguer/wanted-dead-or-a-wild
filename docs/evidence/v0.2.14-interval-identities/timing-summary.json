@@ -1,0 +1,14 @@
+{
+  "baseline_total_us": 458302,
+  "optimized_total_us": 466289,
+  "optimized_over_baseline": 1.0174273732167871,
+  "baseline_average_us": 229151.0,
+  "optimized_average_us": 233144.5,
+  "cases": 1,
+  "samples_per_path": 2,
+  "includes_fill_and_audio_pumping": true,
+  "verification_outside_timing": true,
+  "speedup_baseline_over_optimized": 0.9828711378565653,
+  "percent_less_draw_time": -1.7427373216787112,
+  "meets_33ms_budget": false
+}

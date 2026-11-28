@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "scope": "Zero-context patch application creates exactly the previously compiled/tested source bytes",
+  "files": {
+    "src/symbol_scene/raster.rs": "36066006ccd4c5fe56a71d7ea25362a9a936a7a5a2af6ab46012d64271b2d749",
+    "src/symbol_scene/paint.rs": "8de9d1caf87cb49a268e5eb069634b8836e426789393d6e2dae6fa3051f0dcd9",
+    "src/symbol_scene/raster/mapping_baseline.rs": "bdda5b9555c6d82f0757cb6eb5e639234012cba1fc71d86d5e36daf245f53974",
+    "src/symbol_scene/raster/mapping.rs": "02ba2d28ba7133a283f8b77bde8877ac636ae8c80a3675cb8d1ea2e04b69680f"
+  }
+}

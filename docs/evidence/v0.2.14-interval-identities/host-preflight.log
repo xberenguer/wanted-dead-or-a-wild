@@ -1,0 +1,1 @@
+{"preflight_passed": true, "device_calls": 0, "version": "0.2.14-identity-profile.2", "app_sha256": "40a1728d642b23bf8c970746e61f90fc89d786ea7a3620fe30e852c399f062c2", "write_offset": "0x200000", "write_bytes": 2162688, "selector_writes": 0, "asset_writes": 0}

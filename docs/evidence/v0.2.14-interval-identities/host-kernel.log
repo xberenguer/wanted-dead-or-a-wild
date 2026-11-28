@@ -1,0 +1,7 @@
+     Locking 1 package to latest Rust 1.93.0 compatible version
+    Updating wanted-round v0.2.14-identity-profile (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/identity-intervals/trial) -> v0.2.14-identity-profile.2
+   Compiling wanted-round v0.2.14-identity-profile.2 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/identity-intervals/trial)
+   Compiling wanted-identity-native-preflight v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/identity-intervals/host)
+    Finished `dev` profile [optimized] target(s) in 6.14s
+     Running `work/identity-intervals/host-build/debug/native-preflight`
+{"passed":true,"scope":"Host full-kernel/dataset correctness; simulated clock, not native timing","checksum":1612992183,"fragments":138140,"certified":138140,"fallback":0,"polls":1754}

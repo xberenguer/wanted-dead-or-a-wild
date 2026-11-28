@@ -1,0 +1,23 @@
+{
+  "scope": "Pinned original-client buffer/upload function ranges only; no original client code redistributed",
+  "original_url": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
+  "original_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "offset_units": "Unicode string offsets",
+  "functions": {
+    "constructor": {
+      "start": 211429,
+      "end": 211530,
+      "sha256": "b4ef61c35016a9a2c95b1cab52ddad4ce81ef2cf56d963035c110fe3a6fd6eb7"
+    },
+    "grow": {
+      "start": 615916,
+      "end": 616359,
+      "sha256": "97af3d523a5d3a5198435c30654e0ad59e43362e3c659d11ff99d2b976fedd30"
+    },
+    "upload": {
+      "start": 422378,
+      "end": 424928,
+      "sha256": "bbb81301bb8ed7a8aad914cc29ce1ad496bca1c8c7e9a2e8a35019e2f56081fc"
+    }
+  }
+}

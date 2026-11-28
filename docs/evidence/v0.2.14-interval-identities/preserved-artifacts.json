@@ -1,0 +1,61 @@
+{
+  "required_retained_verified": {
+    "work/native-animation-scene/artifacts/wanted-v0.2.14.bin": "2f01e0289b67ca8768556717e11d687d5a64ac4081f9b81402bcd7d115a52c88",
+    "work/native-animation-scene/artifacts/wanted-v0.2.14.elf": "e6ee73ef6f708cbd66dd107adadcf4bf48e5eb9adcca44e2531db2a7b18c1421",
+    "work/v013-menu/artifacts/wanted-v0.2.13.bin": "9ee4848990c1478dda8bd788a2ae2fdbc82389f81cc768c1100cce8160efe2c5",
+    "work/v013-menu/artifacts/wanted-v0.2.13.elf": "3588d43429b693d7f65c4a2dadfd806aa4d8dd5c562c0076cdda656a6cec43f7",
+    "work/rtp-rebalance/host-executables.tar.gz": "c413033eeaa9b198e034888db8786eab99b4ea74bb2020067b3cbd234a59420b"
+  },
+  "preserved": {
+    "work/identity-intervals/artifacts/wanted-waveshare-v0.2.14-identity-profile.2.bin": {
+      "sha256": "40a1728d642b23bf8c970746e61f90fc89d786ea7a3620fe30e852c399f062c2",
+      "bytes": 2137152
+    },
+    "work/identity-intervals/artifacts/wanted-waveshare-v0.2.14-identity-profile.2.build.json": {
+      "sha256": "91f66e859f92ab8476b2307f2dc01c367c2030d5d130a8e27e3ed83de4ea18ec",
+      "bytes": 64839
+    },
+    "work/identity-intervals/artifacts/native-preflight": {
+      "sha256": "92ebc9aa27e7f9abeb6f5ddbfffc6a8add1ba5169a1a388e9ad3dc38d85e82f3",
+      "bytes": 1149264
+    },
+    "work/identity-intervals/artifacts/source_raster_frame": {
+      "sha256": "080fb0f5c5e83f6d9fbc885c3a1543d2bd1b25a51638f9f03455cc1ec9c61562",
+      "bytes": 7560656
+    },
+    "work/identity-intervals/artifacts/wanted-v0.2.14-identity-profile.2.elf": {
+      "sha256": "aee886ca6158f9e253e9e8d9f43a84fe505c3835337967fead31dc603e591d6e",
+      "bytes": 6792284
+    },
+    "work/identity-intervals/artifacts/wanted_round-1d72d0c6f92c17b9": {
+      "sha256": "0017d4390bb5a1514b50bcbca034e2ebd229011886452d5588524ab994530c8d",
+      "bytes": 1122832
+    },
+    "work/identity-intervals/artifacts/region_mapping-c03e256f0f04db39": {
+      "sha256": "ff8df12d70d1226b1486fc12988514082cd0d129941f17a70dd44174d4713b2c",
+      "bytes": 7778464
+    },
+    "work/identity-intervals/artifacts/span_raster-7355fed86a9cb7ed": {
+      "sha256": "a72a26cd17932ad9ce01144cad61a02ffd22735b88d8e968214bedbb6903ce20",
+      "bytes": 978288
+    },
+    "work/identity-intervals/artifacts/tile_paint-ec382224ccd3c8db": {
+      "sha256": "4ba69ede8c63bd8a0398dadb654762910b581f440c1ada037e7aa69190398673",
+      "bytes": 6667088
+    },
+    "work/identity-intervals/artifacts/triangle_raster-13df5ef32f2a6d58": {
+      "sha256": "ce33f0476cd11a9e4cc69f1f714839cfeea982d52a1719c91525b2f33911ace7",
+      "bytes": 8179968
+    },
+    "work/identity-intervals/artifacts/rejected-repro-preflight": {
+      "sha256": "67d323dfbf3044fa6c826960efaad899517bb263bb0d484609cd7461395f2dba",
+      "bytes": 1149264
+    }
+  },
+  "compiled_only_oversize_candidate": {
+    "version": "0.2.14-identity-profile",
+    "app_sha256": "d0109359ba6eef6264274b4d1d111e0c7793fa3309fdb36305b16cce8acf2be6",
+    "elf_sha256": "96e8f137c5016731e62a3bb9ede0156174130bca7d1f33377ef65cc15070d15b",
+    "flashed": false
+  }
+}

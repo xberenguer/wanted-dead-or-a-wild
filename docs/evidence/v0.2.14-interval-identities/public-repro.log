@@ -1,0 +1,5 @@
+   Compiling wanted-round v0.2.14 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/identity-intervals/rejected-repro/trial)
+   Compiling wanted-identity-native-preflight v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/identity-intervals/rejected-repro/host)
+    Finished `dev` profile [optimized] target(s) in 6.37s
+     Running `../../work/identity-intervals/host-build/debug/native-preflight`
+{"passed":true,"scope":"Host full-kernel/dataset correctness; simulated clock, not native timing","checksum":1612992183,"fragments":138140,"certified":138140,"fallback":0,"polls":1754}

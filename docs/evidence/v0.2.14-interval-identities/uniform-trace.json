@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "scope": "Literal original buffer construction/growth and uniform4fv arguments with synthetic sentinel values; no actual tile draw, shader execution or GPU identity",
+  "original_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "calls": [
+    {
+      "location": "globals",
+      "length": 8,
+      "words": [
+        "3f800000",
+        "3f800002",
+        "80000000",
+        "00000001",
+        "00000000",
+        "80000000",
+        "7f7fffff",
+        "7f800000"
+      ]
+    },
+    {
+      "location": "params",
+      "length": 4,
+      "words": [
+        "3dcccccd",
+        "bdcccccd",
+        "3f000000",
+        "40000000"
+      ]
+    }
+  ],
+  "initial_float32_storage": true,
+  "growth_float32_storage": true,
+  "no_growth_preserves_buffers": true,
+  "growth_replaces_with_zeroed_buffers": true,
+  "missing_locations_skip_upload": true,
+  "actual_tile_shader_precision_verified": false,
+  "gpu_pixels_verified": false
+}
