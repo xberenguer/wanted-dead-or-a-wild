@@ -1,0 +1,57 @@
+   Compiling wanted-round v0.2.14 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [optimized] target(s) in 4.27s
+     Running unittests src/lib.rs (work/batched-mapping/host-build/debug/deps/wanted_round-451ed00683eddbd1)
+
+running 8 tests
+test symbol_scene::raster::mapping::tests::unbounded_arithmetic_is_rejected_instead_of_fabricating_a_certificate ... ok
+test symbol_scene::raster::span_tests::row_search_is_bounded_and_finiteness_is_certified_before_bisection ... ok
+test numeric_overlay::optimization_tests::rounded_255_matches_every_possible_blend_numerator ... ok
+test numeric_overlay::optimization_tests::backward_rgba_expansion_preserves_every_rgb565_color_and_alpha ... ok
+test symbol_scene::raster::mapping::tests::ratio_residual_encloses_the_rounded_reference_division ... ok
+test symbol_scene::art::bounded::tests::outward_bounds_enclose_f64_operations_and_flushed_underflow_without_subnormal_endpoints ... ok
+test numeric_overlay::optimization_tests::exact_blend_short_paths_and_randomized_inputs_match_old_integer_math ... ok
+test symbol_scene::raster::mapping::tests::rounded_affine_operations_enclose_cancellation_underflow_and_wide_scales ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/region_mapping.rs (work/batched-mapping/host-build/debug/deps/region_mapping-0f682bb5491affd8)
+
+running 2 tests
+test wrong_bindings_depth_and_sink_errors_are_explicit ... ok
+test source_static_regular_and_partial_alpha_art_keep_exact_samples_and_order ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.27s
+
+     Running tests/span_raster.rs (work/batched-mapping/host-build/debug/deps/span_raster-5f8baef87cbe25ee)
+
+running 3 tests
+test sink_order_and_invalid_geometry_remain_exact_without_silent_skips ... ok
+test span_rows_preserve_shared_edge_ties_at_small_and_maximum_viewport_coordinates ... ok
+test spans_match_every_fragment_bit_in_rational_fixtures_and9000_seeded_perspective_cases ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running tests/tile_paint.rs (work/batched-mapping/host-build/debug/deps/tile_paint-d6696af5bb6e8d9e)
+
+running 3 tests
+test missing_swapped_extra_and_holey_bindings_fail_before_any_fragment ... ok
+test geometry_pixel_and_sink_failures_propagate_without_silent_fallback ... ok
+test real_static_and_partial_alpha_art_keep_all_fragments_tints_and_two_texture_mix ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/triangle_raster.rs (work/batched-mapping/host-build/debug/deps/triangle_raster-95dbab3e34460ae8)
+
+running 9 tests
+test a_vertex_behind_the_camera_is_clipped_before_perspective_division ... ok
+test perspective_attributes_differ_from_affine_but_depth_does_not_get_divided_twice ... ok
+test adjacent_quad_triangles_and_clipped_fans_shade_shared_centers_once ... ok
+test original_driver_culling_and_disabled_always_depth_states_are_explicit ... ok
+test scissor_zero_area_input_errors_and_sink_failures_are_not_silent_draws ... ok
+test rational_reference_covers_clipping_culling_perspective_and_screen_linear_depth ... ok
+test opaque_rgb565_store_is_exact_and_native_alpha_blend_preserves_zero_alpha ... ok
+test packed_blend_matches_normalized_reference_for_every_channel_pair_and_alpha ... ok
+test genuine_paid_snapshot_draws_real_scene_art_to_rgb565_without_double_updates ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+

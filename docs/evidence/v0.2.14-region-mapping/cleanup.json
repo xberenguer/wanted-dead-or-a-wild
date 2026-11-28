@@ -1,0 +1,33 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/batched-mapping",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 5488640000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/batched-mapping/host-build",
+      "logical_bytes": 4430203421,
+      "last_modified": 1795899109.7476897
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/batched-mapping/target-build",
+      "logical_bytes": 150841708,
+      "last_modified": 1795899115.3965409
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/batched-mapping/host-build",
+      "logical_bytes": 4430203421,
+      "last_modified": 1795899109.7476897
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/batched-mapping/target-build",
+      "logical_bytes": 150841708,
+      "last_modified": 1795899115.3965409
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9175040000,
+  "reclaimed_bytes": 3686400000
+}

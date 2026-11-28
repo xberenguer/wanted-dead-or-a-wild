@@ -157,6 +157,12 @@ impl<'a> Image<'a> {
         }
         Ok(self.pixel([p[0] as usize, p[1] as usize]))
     }
+    /// Checked native pixel access for a separately certified address plan.
+    /// No shader address calculation, tint or pass operation is implied.
+    #[inline]
+    pub fn texel(&self, p: [usize; 2]) -> Option<Packed> {
+        p.into_iter().all(|v| v < self.side).then(|| self.pixel(p))
+    }
     fn pixel(&self, p: [usize; 2]) -> Packed {
         let i = p[1] * self.side + p[0];
         let (color, alpha) = match self.pixels {

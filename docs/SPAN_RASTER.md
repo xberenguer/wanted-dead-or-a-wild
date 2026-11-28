@@ -53,3 +53,7 @@ stack/memory admission, complete scene/Game/linked-shader integration and physic
 30+FPS validation. No SDK build or flash is implied by these source checks.
 
 [Validation, benchmark and target evidence](evidence/v0.2.14-span-raster/README.md).
+
+The shared `Prepared` triangle now exposes the same row coverage and reference
+fragment evaluation to the experimental [region-mapping path](REGION_MAPPING.md).
+Geometry setup and clipping are shared; no alternative coverage policy is added.

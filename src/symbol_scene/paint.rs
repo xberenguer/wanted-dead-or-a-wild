@@ -142,3 +142,78 @@ fn packet_impl<const BOUNDED: bool, E>(
         raster::DrawError::Sink(e) => e,
     })
 }
+
+/// Counters for the experimental region path, separate from native frame rate.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct RegionStats {
+    pub raster: raster::Stats,
+    pub region_tests: usize,
+    pub certified_fragments: usize,
+    pub fallback_fragments: usize,
+}
+/// Experimental color-only entry for ONE texture and an incoming white pixel.
+/// The caller must establish that no preceding/later linked shader changes the
+/// sample, and apply its actual coordinate-only stencil/pass tests in `sink`.
+/// Depth Always is required: the source driver disables depth testing/writing
+/// for it. Call packet() when real fragment metadata or other shader stages are
+/// needed. All covered pixels, including transparent samples, reach the sink in
+/// the same order as packet(); uncertain mappings use its exact reference math.
+/// This entry has not yet demonstrated a physical-device frame-rate benefit.
+pub fn packet_white_regions<E>(
+    packet: &sampler::Packet,
+    camera: sampler::Camera,
+    input: Input<'_, '_>,
+    globals: shader::Globals,
+    state: raster::State,
+    mut sink: impl FnMut(usize, usize, art::Packed) -> Result<(), E>,
+) -> Result<RegionStats, Error<E>> {
+    use raster::{DrawError, mapping::Plan};
+    if !packet.pass.depth_always
+        || packet.surface.diffuse(0) != Some(input.mapping.tile)
+        || packet.surface.diffuse(1).is_some()
+        || input.image.tile() != input.mapping.tile
+    {
+        return Err(Error::Binding);
+    }
+    let program = shader::Program::bound(&input.mapping.uniforms, None, globals);
+    let mut stats = RegionStats::default();
+    stats.raster = raster::packet_triangles(packet, camera, &program, state, |triangle| {
+        stats.region_tests += 1;
+        let plan = Plan::new(triangle, input.image, &input.mapping.uniforms);
+        let mut count = 0;
+        triangle.spans(|y, range| {
+            for x in range {
+                let packed = match plan.as_ref().and_then(|p| p.sample(x, y)) {
+                    Some(p) => {
+                        stats.certified_fragments += 1;
+                        p
+                    }
+                    None => {
+                        stats.fallback_fragments += 1;
+                        let f = triangle.fragment(x, y).map_err(DrawError::Geometry)?;
+                        match program
+                            .single_texture_uv(f.varying)
+                            .map_err(|e| DrawError::Sink(Error::Shader(e)))?
+                        {
+                            Some(uv) => input
+                                .image
+                                .sample_packed(uv)
+                                .map_err(|e| DrawError::Sink(Error::Artwork(e)))?,
+                            None => art::Packed::TRANSPARENT,
+                        }
+                    }
+                };
+                sink(x as usize, y as usize, packed)
+                    .map_err(|e| DrawError::Sink(Error::Sink(e)))?;
+                count += 1;
+            }
+            Ok::<(), DrawError<Error<E>>>(())
+        })?;
+        Ok(count)
+    })
+    .map_err(|e| match e {
+        DrawError::Geometry(e) => Error::Geometry(e),
+        DrawError::Sink(e) => e,
+    })?;
+    Ok(stats)
+}

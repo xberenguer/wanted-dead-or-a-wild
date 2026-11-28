@@ -61,3 +61,8 @@ retaining full fragment bits and uses the painter's existing image/shader path.
 
 An opt-in [bounded native sampler](BOUNDED_SAMPLING.md) encloses image coordinates
 with f32 arithmetic, retaining the reference lookup at every uncertain boundary.
+
+An experimental [whole-region address path](REGION_MAPPING.md) reuses proven
+integer texture mappings for eligible white, single-texture color-only draws.
+The default full-fragment painter remains available for actual metadata and
+linked-shader/pass ownership; native timing of the new batch path is pending.

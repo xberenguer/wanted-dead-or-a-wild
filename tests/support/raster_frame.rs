@@ -22,6 +22,7 @@ pub struct Capture {
     pub legacy: Box<[u16; PIXELS]>,
     pub fragments: usize,
     pub packet_count: usize,
+    pub region_stats: paint::RegionStats,
 }
 pub fn capture() -> Capture {
     let data = include_bytes!("../../assets/wanted-assets.bin").as_slice();
@@ -160,6 +161,8 @@ pub fn capture() -> Capture {
             camera: sampler::Camera,
             fragments: usize,
             packed: bool,
+            batched: bool,
+            region_stats: paint::RegionStats,
         }
         impl ReelEffects for Draw<'_> {
             fn handles_wins(&self) -> bool {
@@ -216,7 +219,24 @@ pub fn capture() -> Capture {
                         .cull(raster::Face::Back),
                         edge: raster::EdgeRule::TopLeft,
                     };
-                    let stats = if self.packed {
+                    let stats = if self.batched {
+                        let stats = paint::packet_white_regions(
+                            packet,
+                            self.camera,
+                            paint::Input {
+                                mapping: &mapping,
+                                image: &image,
+                            },
+                            shader::Globals::from_uniforms(&uniforms[0]),
+                            state,
+                            |x, y, color| target.blend_packed(x, y, color),
+                        )
+                        .unwrap();
+                        self.region_stats.region_tests += stats.region_tests;
+                        self.region_stats.certified_fragments += stats.certified_fragments;
+                        self.region_stats.fallback_fragments += stats.fallback_fragments;
+                        stats.raster
+                    } else if self.packed {
                         paint::packet(
                             packet,
                             self.camera,
@@ -253,6 +273,8 @@ pub fn capture() -> Capture {
             camera,
             fragments: 0,
             packed: false,
+            batched: false,
+            region_stats: paint::RegionStats::default(),
         };
         Canvas {
             pixels: &mut pixels,
@@ -281,6 +303,26 @@ pub fn capture() -> Capture {
         .draw_with_effects(&app, now, &mut effect);
         assert_eq!(first, pixels);
         assert_eq!(effect.fragments, count);
+        effect.batched = true;
+        effect.fragments = 0;
+        Canvas {
+            pixels: &mut pixels,
+            data,
+            sprites: None,
+        }
+        .draw_with_effects(&app, now, &mut effect);
+        assert_eq!(first, pixels);
+        assert_eq!(effect.fragments, count);
+        assert_eq!(
+            effect.region_stats.certified_fragments + effect.region_stats.fallback_fragments,
+            count
+        );
+        assert_eq!(
+            effect.region_stats.certified_fragments, count,
+            "Ordinary original-pose snapshot should admit every source fragment"
+        );
+        assert_eq!(effect.region_stats.fallback_fragments, 0);
+        let region_stats = effect.region_stats;
         assert_eq!(
             before,
             (
@@ -305,6 +347,7 @@ pub fn capture() -> Capture {
             legacy,
             fragments: count,
             packet_count: packets.len(),
+            region_stats,
         };
     }
     panic!("No supported genuine paid snapshot");

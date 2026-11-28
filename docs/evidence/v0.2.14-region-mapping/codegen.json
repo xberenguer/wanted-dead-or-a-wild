@@ -1,0 +1,65 @@
+{
+  "scope": "Xtensa code generation only; no device timing or complete stack-peak claim",
+  "assembly_sha256": {
+    "wanted_region_paint_check-85d3edefff7499b7.s": "116d14b89c86c7e6f7183aab20cf2af00095bd01c3bd854f6abcc556fd0a7ad9",
+    "wanted_round-fe10433e3daf715e.s": "974cf203dddd09d01aa71048826b6f7b3a30d222da1a723c2034aa5f5e3eacec"
+  },
+  "pixel_integer_only": true,
+  "pixel_symbol": "_RNvMs0_NtNtNtCsfKlTuzTXmQx_12wanted_round12symbol_scene6raster7mappingNtB5_4Plan6sample",
+  "pixel_body": {
+    "entry_bytes": 32,
+    "literal_refs": [
+      ".Lanon.7995b1109d2af9bc0f3a3e736bfa2a84.10",
+      ".Lanon.7995b1109d2af9bc0f3a3e736bfa2a84.11",
+      ".Lanon.7995b1109d2af9bc0f3a3e736bfa2a84.12",
+      ".Lanon.7995b1109d2af9bc0f3a3e736bfa2a84.13",
+      ".Lanon.7995b1109d2af9bc0f3a3e736bfa2a84.8",
+      ".Lanon.7995b1109d2af9bc0f3a3e736bfa2a84.9",
+      "63519",
+      "65535",
+      "_RNvNtCsl0oeNk2RCTH_4core9panicking18panic_bounds_check"
+    ],
+    "direct_calls": [],
+    "floating_opcodes": []
+  },
+  "wrapper": {
+    "entry_bytes": 3984,
+    "literal_refs": [
+      ".Lanon.7995b1109d2af9bc0f3a3e736bfa2a84.1",
+      ".Lanon.7995b1109d2af9bc0f3a3e736bfa2a84.2",
+      ".Lanon.7995b1109d2af9bc0f3a3e736bfa2a84.3",
+      ".Lanon.7995b1109d2af9bc0f3a3e736bfa2a84.4",
+      ".Lanon.7995b1109d2af9bc0f3a3e736bfa2a84.5",
+      "1071644672",
+      "2146435071",
+      "2147483647",
+      "65280",
+      "_RNCNCINvNtNtCsfKlTuzTXmQx_12wanted_round12symbol_scene5paint20packet_white_regionsNtNtB8_6raster5ErrorNCNvCsdoxBpjilM8D_25wanted_region_paint_check14wanted_regions0E00B1G_",
+      "_RNvMNtNtNtCsfKlTuzTXmQx_12wanted_round17text_presentation9resources6matrixNtB2_6Affine5point",
+      "_RNvMs0_NtNtNtCsfKlTuzTXmQx_12wanted_round12symbol_scene6raster7mappingNtB5_4Plan3new",
+      "_RNvMs3_NtNtCsfKlTuzTXmQx_12wanted_round12symbol_scene6rasterNtB5_8Prepared3new",
+      "_RNvMs4_NtNtCsfKlTuzTXmQx_12wanted_round12symbol_scene6rasterNtB5_6Rgb5653new",
+      "_RNvMs_NtNtCsfKlTuzTXmQx_12wanted_round12symbol_scene6shaderNtB4_7Program6vertex",
+      "_RNvMs_NtNtCsfKlTuzTXmQx_12wanted_round12symbol_scene7samplerNtB4_6Camera4clip",
+      "_RNvNtCsl0oeNk2RCTH_4core9panicking18panic_bounds_check",
+      "_RNvNtNtCsfKlTuzTXmQx_12wanted_round12symbol_scene6raster4clip",
+      "_RNvNtNtCsfKlTuzTXmQx_12wanted_round12symbol_scene6raster8row_span",
+      "_RNvNtNtCsfKlTuzTXmQx_12wanted_round12symbol_scene6raster8validate",
+      "__adddf3",
+      "__eqdf2",
+      "__floatsidf",
+      "__gtdf2",
+      "__muldf3",
+      "memcpy",
+      "memset"
+    ],
+    "direct_calls": [],
+    "floating_opcodes": []
+  },
+  "target_sizes_bytes": {
+    "Prepared": 440,
+    "Plan": 52,
+    "Image": 40,
+    "RegionStats": 24
+  }
+}

@@ -355,102 +355,161 @@ fn row_span(edges: &[Edge; 3], mut lo: i32, mut hi: i32, y: i32) -> Row {
     }
     Row::Span(lo..hi)
 }
-fn raster<const SPANS: bool, E>(
-    vertices: [Vertex; 3],
-    state: State,
-    stats: &mut Stats,
-    sink: &mut impl FnMut(Fragment) -> Result<(), E>,
-) -> Result<(), DrawError<E>> {
-    let mut v = [
-        project(vertices[0], state.extent)?,
-        project(vertices[1], state.extent)?,
-        project(vertices[2], state.extent)?,
-    ];
-    let mut area = Edge::new(v[0].p, v[1].p, state.edge).value(v[2].p[0], v[2].p[1]);
-    if !area.is_finite() {
-        return Err(Error::Projection.into());
-    }
-    if area == 0. {
-        return Ok(());
-    }
-    let front = area < 0.;
-    if state.cull == Cull::Both
-        || (state.cull == Cull::Front && front)
-        || (state.cull == Cull::Back && !front)
-    {
-        return Ok(());
-    }
-    if area < 0. {
-        v.swap(1, 2);
-        area = -area;
-    }
-    let minx = v.iter().map(|v| v.p[0]).fold(f64::INFINITY, f64::min);
-    let maxx = v.iter().map(|v| v.p[0]).fold(f64::NEG_INFINITY, f64::max);
-    let miny = v.iter().map(|v| v.p[1]).fold(f64::INFINITY, f64::min);
-    let maxy = v.iter().map(|v| v.p[1]).fold(f64::NEG_INFINITY, f64::max);
-    let left = (libm::ceil(minx - 0.5) as i64)
-        .max(i64::from(state.scissor.left))
-        .max(0);
-    let right = (libm::floor(maxx - 0.5) as i64)
-        .min(i64::from(state.scissor.right) - 1)
-        .min(state.extent[0] as i64 - 1);
-    let top = (libm::ceil(miny - 0.5) as i64)
-        .max(i64::from(state.scissor.top))
-        .max(0);
-    let bottom = (libm::floor(maxy - 0.5) as i64)
-        .min(i64::from(state.scissor.bottom) - 1)
-        .min(state.extent[1] as i64 - 1);
-    if left > right || top > bottom {
-        return Ok(());
-    }
-    stats.raster_triangles += 1;
-    let edges = [
-        Edge::new(v[1].p, v[2].p, state.edge),
-        Edge::new(v[2].p, v[0].p, state.edge),
-        Edge::new(v[0].p, v[1].p, state.edge),
-    ];
-    let certified = SPANS && finite_lattice(&edges);
-    // A nonempty clamped box is inside a validated <=i32::MAX viewport. Pixel
-    // centers are exactly representable; avoid soft i64-to-double conversion.
-    let left = left as i32;
-    let end = right as i32 + 1;
-    for y in top as i32..=bottom as i32 {
-        let (range, check) = if certified {
-            match row_span(&edges, left, end, y) {
-                Row::Span(range) => (range, false),
-                Row::Empty => continue,
-                Row::Fallback => (left..end, true),
-            }
-        } else {
-            (left..end, true)
-        };
-        for x in range {
-            let values = edges.map(|e| e.value(f64::from(x) + 0.5, f64::from(y) + 0.5));
-            if check && !(0..3).all(|i| edges[i].inside(values[i])) {
-                continue;
-            }
-            let b = values.map(|v| v / area);
-            let q = core::array::from_fn(|i| b[i] * v[i].inverse);
-            let sum = q[0] + q[1] + q[2];
-            if sum <= 0. || !sum.is_finite() {
-                return Err(Error::Projection.into());
-            }
-            let varying = interpolate(v.map(|v| v.varying), q, sum)?;
-            // Window Z is screen-linear; ordinary varyings are perspective-correct.
-            let depth = b[0] * v[0].z + b[1] * v[1].z + b[2] * v[2].z;
-            sink(Fragment {
-                x: x as usize,
-                y: y as usize,
-                depth,
-                reciprocal_w: sum,
-                front,
-                varying,
-            })
-            .map_err(DrawError::Sink)?;
-            stats.fragments += 1;
+pub mod mapping;
+
+/// A clipped, projected and culled triangle. Coverage, interpolation and source
+/// rounding order are shared by the reference and batched color paths.
+/// Construction is exposed through packet_triangles(); fields cannot be forged.
+
+pub struct Prepared {
+    vertices: [Screen; 3],
+    edges: [Edge; 3],
+    area: f64,
+    front: bool,
+    bounds: Rect,
+    certified: bool,
+}
+impl Prepared {
+    fn new(vertices: [Vertex; 3], state: State) -> Result<Option<Self>, Error> {
+        let mut v = [
+            project(vertices[0], state.extent)?,
+            project(vertices[1], state.extent)?,
+            project(vertices[2], state.extent)?,
+        ];
+        let mut area = Edge::new(v[0].p, v[1].p, state.edge).value(v[2].p[0], v[2].p[1]);
+        if !area.is_finite() {
+            return Err(Error::Projection.into());
         }
+        if area == 0. {
+            return Ok(None);
+        }
+        let front = area < 0.;
+        if state.cull == Cull::Both
+            || (state.cull == Cull::Front && front)
+            || (state.cull == Cull::Back && !front)
+        {
+            return Ok(None);
+        }
+        if area < 0. {
+            v.swap(1, 2);
+            area = -area;
+        }
+        let minx = v.iter().map(|v| v.p[0]).fold(f64::INFINITY, f64::min);
+        let maxx = v.iter().map(|v| v.p[0]).fold(f64::NEG_INFINITY, f64::max);
+        let miny = v.iter().map(|v| v.p[1]).fold(f64::INFINITY, f64::min);
+        let maxy = v.iter().map(|v| v.p[1]).fold(f64::NEG_INFINITY, f64::max);
+        let left = (libm::ceil(minx - 0.5) as i64)
+            .max(i64::from(state.scissor.left))
+            .max(0);
+        let right = (libm::floor(maxx - 0.5) as i64)
+            .min(i64::from(state.scissor.right) - 1)
+            .min(state.extent[0] as i64 - 1);
+        let top = (libm::ceil(miny - 0.5) as i64)
+            .max(i64::from(state.scissor.top))
+            .max(0);
+        let bottom = (libm::floor(maxy - 0.5) as i64)
+            .min(i64::from(state.scissor.bottom) - 1)
+            .min(state.extent[1] as i64 - 1);
+        if left > right || top > bottom {
+            return Ok(None);
+        }
+
+        let edges = [
+            Edge::new(v[1].p, v[2].p, state.edge),
+            Edge::new(v[2].p, v[0].p, state.edge),
+            Edge::new(v[0].p, v[1].p, state.edge),
+        ];
+        let certified = finite_lattice(&edges);
+        // A nonempty clamped box is inside a validated <=i32::MAX viewport. Pixel
+        // centers are exactly representable; avoid soft i64-to-double conversion.
+        let left = left as i32;
+        let end = right as i32 + 1;
+        Ok(Some(Self {
+            vertices: v,
+            edges,
+            area,
+            front,
+            certified,
+            bounds: Rect {
+                left,
+                right: end,
+                top: top as i32,
+                bottom: bottom as i32 + 1,
+            },
+        }))
     }
-    Ok(())
+    pub fn bounds(&self) -> Rect {
+        self.bounds
+    }
+    /// Exact reference fragment at a covered pixel. The caller must obtain the
+    /// coordinate from spans(); bounds alone do not establish triangle coverage.
+    #[inline(always)]
+    pub fn fragment(&self, x: i32, y: i32) -> Result<Fragment, Error> {
+        if x < self.bounds.left
+            || x >= self.bounds.right
+            || y < self.bounds.top
+            || y >= self.bounds.bottom
+        {
+            return Err(Error::Input);
+        }
+        let v = self.vertices;
+        let values = self
+            .edges
+            .map(|e| e.value(f64::from(x) + 0.5, f64::from(y) + 0.5));
+        let b = values.map(|v| v / self.area);
+        let q = core::array::from_fn(|i| b[i] * v[i].inverse);
+        let sum = q[0] + q[1] + q[2];
+        if sum <= 0. || !sum.is_finite() {
+            return Err(Error::Projection);
+        }
+        let varying = interpolate(v.map(|v| v.varying), q, sum)?;
+        let depth = b[0] * v[0].z + b[1] * v[1].z + b[2] * v[2].z;
+        Ok(Fragment {
+            x: x as usize,
+            y: y as usize,
+            depth,
+            reciprocal_w: sum,
+            front: self.front,
+            varying,
+        })
+    }
+    /// Visit the exact point-center coverage in source row/pixel order. All
+    /// fragments, including transparent samples, remain present. Uncertifiable
+    /// coverage uses the reference predicate, emitting one-pixel spans.
+    pub fn spans<E>(
+        &self,
+        mut sink: impl FnMut(i32, core::ops::Range<i32>) -> Result<(), E>,
+    ) -> Result<(), E> {
+        self.spans_impl::<true, E>(&mut sink)
+    }
+    fn spans_impl<const SPANS: bool, E>(
+        &self,
+        sink: &mut impl FnMut(i32, core::ops::Range<i32>) -> Result<(), E>,
+    ) -> Result<(), E> {
+        let b = self.bounds;
+        for y in b.top..b.bottom {
+            if SPANS && self.certified {
+                match row_span(&self.edges, b.left, b.right, y) {
+                    Row::Span(range) => {
+                        sink(y, range)?;
+                        continue;
+                    }
+                    Row::Empty => continue,
+                    Row::Fallback => {}
+                }
+            }
+            for x in b.left..b.right {
+                if self
+                    .edges
+                    .iter()
+                    .all(|e| e.inside(e.value(f64::from(x) + 0.5, f64::from(y) + 0.5)))
+                {
+                    sink(y, x..x + 1)?;
+                }
+            }
+        }
+        Ok(())
+    }
 }
 fn validate(state: State) -> Result<(), Error> {
     if state
@@ -489,6 +548,23 @@ fn triangle_impl<const SPANS: bool, E>(
     state: State,
     sink: &mut impl FnMut(Fragment) -> Result<(), E>,
 ) -> Result<Stats, DrawError<E>> {
+    triangle_visit(vertices, state, &mut |prepared| {
+        let mut count = 0;
+        prepared.spans_impl::<SPANS, _>(&mut |y, range| {
+            for x in range {
+                sink(prepared.fragment(x, y)?).map_err(DrawError::Sink)?;
+                count += 1;
+            }
+            Ok::<(), DrawError<E>>(())
+        })?;
+        Ok(count)
+    })
+}
+fn triangle_visit<E>(
+    vertices: [Vertex; 3],
+    state: State,
+    sink: &mut impl FnMut(&Prepared) -> Result<usize, DrawError<E>>,
+) -> Result<Stats, DrawError<E>> {
     validate(state)?;
     let count = vertices[0].varying.domain2.is_some();
     if vertices
@@ -520,12 +596,12 @@ fn triangle_impl<const SPANS: bool, E>(
         ..Stats::default()
     };
     for i in 1..a.len - 1 {
-        raster::<SPANS, E>(
-            [a.vertices[0], a.vertices[i], a.vertices[i + 1]],
-            state,
-            &mut stats,
-            sink,
-        )?;
+        if let Some(prepared) =
+            Prepared::new([a.vertices[0], a.vertices[i], a.vertices[i + 1]], state)?
+        {
+            stats.raster_triangles += 1;
+            stats.fragments += sink(&prepared)?;
+        }
     }
     Ok(stats)
 }
@@ -557,6 +633,29 @@ fn packet_impl<const SPANS: bool, E>(
     state: State,
     sink: &mut impl FnMut(Fragment) -> Result<(), E>,
 ) -> Result<Stats, DrawError<E>> {
+    packet_triangles(packet, camera, program, state, |prepared| {
+        let mut count = 0;
+        prepared.spans_impl::<SPANS, _>(&mut |y, range| {
+            for x in range {
+                sink(prepared.fragment(x, y)?).map_err(DrawError::Sink)?;
+                count += 1;
+            }
+            Ok::<(), DrawError<E>>(())
+        })?;
+        Ok(count)
+    })
+}
+/// Visit original clipped/projected triangles once, allowing a batch mapping
+/// to reuse setup across all covered pixels. A visitor returns its consumed
+/// fragment count. It must retain actual pass/linked-shader ownership; this API
+/// neither discards transparent fragments nor invents their depth/stencil data.
+pub fn packet_triangles<E>(
+    packet: &Packet,
+    camera: Camera,
+    program: &Program<'_>,
+    state: State,
+    mut sink: impl FnMut(&Prepared) -> Result<usize, DrawError<E>>,
+) -> Result<Stats, DrawError<E>> {
     validate(state)?;
     let mut vertices = [Vertex::ZERO; 4];
     for i in 0..4 {
@@ -569,7 +668,7 @@ fn packet_impl<const SPANS: bool, E>(
     }
     let mut total = Stats::default();
     for indices in TRIANGLES {
-        let stats = triangle_impl::<SPANS, E>(indices.map(|i| vertices[i]), state, sink)?;
+        let stats = triangle_visit(indices.map(|i| vertices[i]), state, &mut sink)?;
         total.input_triangles += stats.input_triangles;
         total.raster_triangles += stats.raster_triangles;
         total.fragments += stats.fragments;

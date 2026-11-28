@@ -1,0 +1,23 @@
+{
+  "base_commit": "3a45c7b92d8f9c175cf886a388b37c8b2f789cd4",
+  "files": {
+    "src/symbol_scene/raster.rs": "5fe208960b18c1b8c5ce17297e1f10378391f1a6e12e8da53f54197b2df90430",
+    "src/symbol_scene/raster/mapping.rs": "ad486d1fe70cf80eac4b3364998d2f4d9ba194dc2cab822154d07bbe56596072",
+    "src/symbol_scene/art.rs": "fef054ef457c72f44b3644a9121a76d5ab781cfb2c8c09ea51984e617178d899",
+    "src/symbol_scene/paint.rs": "14d9be64dc3826c8ce018f8f29f42aebb6ba993356355f56c65b55d4a3fa1f0b",
+    "src/symbol_scene/shader.rs": "26a9cf00a9244cd3279e2f005ee6b2686b9a88fadc6d5dfb3b9a9482abc185d6",
+    "src/symbol_scene/uv.rs": "404505e0d910d44dcd336570f9ce3ef0d3cc1dc968086e1e5d2a4f439417650f",
+    "src/symbol_scene/sampler.rs": "7bcd102568f118dafbaae30cbc58ab02bcfeb3588b9ee893788cd00446d70b9b",
+    "src/symbol_scene.rs": "9b6e434fe51975fe7596aee78b55d3aa71924b46b4187718193ec8f8edc10210",
+    "tests/region_mapping.rs": "267f4d2e48de039adcd970380d5707e56d72bad566eed92cfbb8292ce4fdedf3",
+    "tests/support/raster_frame.rs": "2e22433a80d25d5c55efafd9dd0646fe1214cbb7a9283b9e60f9c03288a63db3",
+    "examples/source_raster_frame.rs": "2e74ed53a55fe91f8bea61f63ac39f96e226b513333f22d5a992aec89e4eeb0a",
+    "tools/check_region_codegen.py": "9f54f8a886d79135888617df803b34beb0398eaf1a65d57f2f28a8a68bc9a6ed"
+  },
+  "full_host_tests": {
+    "passed": 643,
+    "executables": 109
+  },
+  "physical_device_trial": false,
+  "native_Game_renderer_updated": false
+}
