@@ -2,6 +2,8 @@
 
 ## v0.2.14 — installed original-symbol-asset development build
 
+- Further source work: project actual retained pose and compact scene/material state through the original world/camera operations, visibility and alpha ordering. Match 320 transform/projection cases with bit-exact world matrices, 512 visibility cases and source quad/UV/rounding/sort checks. All 602 host tests pass. Raster/native Game wiring and device FPS remain open; no new flash. [Evidence](docs/evidence/v0.2.14-symbol-sampler/README.md).
+
 - Add the original WILD, FS_TRAIN, FS_DUEL and FS_DEAD atlas sequences: 168 additional 35 FPS frames. Preserve all 415 existing low/high decoded frames and payload bytes. MULTIPLIER shares WILD art; DUEL's invisible placeholder and BLANK remain separate. The fallback can now animate awarded wilds; adding feature frames does not enable every original landing callback.
 - Bind the retained animator catalog from literal original constructors: 22 tile definitions over 15 atlas sequences, shared frame data with separate mutable descriptors, and ten separately resolved Spine names. Correct obsolete 64-pixel pack metadata. [Catalog contract](docs/SYMBOL_CATALOG.md).
 - Verify full app-envelope readback, protected regions and two fresh mapped boot proofs. Three menu pages match their host version/footer regions. All three genuine simulated feature buys, Dead Showdown and infinite-auto return to paid Base play pass with ownership faults 0 and audio underruns 0. Restore 10% through actual UI and fresh-zero boot. All 572 host tests and 43 standalone helper tests pass. [Evidence](docs/evidence/v0.2.14-symbol-assets/README.md).

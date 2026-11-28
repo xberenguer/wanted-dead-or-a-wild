@@ -1,0 +1,1315 @@
+   Compiling wanted-round v0.2.14 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+warning: constant `ALIGNMENT` is never used
+  --> tests/../firmware/src/reel_owner.rs:17:11
+   |
+17 | pub const ALIGNMENT: usize = core::mem::align_of::<Arena>();
+   |           ^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `MEMORY_BYTES` is never used
+  --> tests/../firmware/src/reel_owner.rs:18:11
+   |
+18 | pub const MEMORY_BYTES: usize = core::mem::size_of::<Arena>();
+   |           ^^^^^^^^^^^^
+
+warning: fields `draws` and `scope` are never read
+  --> tests/../firmware/src/reel_owner.rs:27:5
+   |
+25 | pub struct Owner<'a> {
+   |            ----- fields in this struct
+26 |     model: &'a mut Retained<OBJECTS, 17>,
+27 |     draws: &'a mut [depth::Draw; 35],
+   |     ^^^^^
+28 |     scope: &'a mut [Handle; OBJECTS],
+   |     ^^^^^
+
+warning: methods `invalidate` and `frame` are never used
+   --> tests/../firmware/src/reel_owner.rs:120:12
+    |
+ 34 | impl<'a> Owner<'a> {
+    | ------------------ methods in this implementation
+...
+120 |     pub fn invalidate(&mut self) {
+    |            ^^^^^^^^^^
+...
+154 |     pub fn frame<'s, D: RenderAssets + Copy>(
+    |            ^^^^^
+
+warning: function `camera` is never used
+   --> tests/../firmware/src/reel_owner.rs:174:4
+    |
+174 | fn camera() -> depth::Camera {
+    |    ^^^^^^
+
+warning: function `parent` is never used
+   --> tests/../firmware/src/reel_owner.rs:186:4
+    |
+186 | fn parent() -> depth::Parent {
+    |    ^^^^^^
+
+warning: `wanted-round` (test "reel_vs_firmware_owner") generated 6 warnings
+warning: unused import: `self`
+ --> tests/../firmware/src/vs_assets.rs:7:23
+  |
+7 |     numeric_overlay::{self, NumericPlayer},
+  |                       ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `wanted-round` (test "numeric_alignment") generated 1 warning (run `cargo fix --test "numeric_alignment" -p wanted-round` to apply 1 suggestion)
+warning: methods `run`, `generation`, and `id` are never used
+  --> tests/../src/win_sequence.rs:54:12
+   |
+53 | impl Token {
+   | ---------- methods in this implementation
+54 |     pub fn run(self) -> u32 {
+   |            ^^^
+...
+57 |     pub fn generation(self) -> u32 {
+   |            ^^^^^^^^^^
+...
+60 |     pub fn id(self) -> u8 {
+   |            ^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: variant `InvalidState` is never constructed
+  --> tests/../src/win_sequence.rs:68:5
+   |
+65 | pub enum Error {
+   |          ----- variant in this enum
+...
+68 |     InvalidState,
+   |     ^^^^^^^^^^^^
+   |
+   = note: `Error` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: methods `phase` and `cancelled` are never used
+   --> tests/../src/win_sequence.rs:203:12
+    |
+155 | impl Sequence {
+    | ------------- methods in this implementation
+...
+203 |     pub fn phase(&self) -> Phase {
+    |            ^^^^^
+...
+209 |     pub fn cancelled(&self) -> bool {
+    |            ^^^^^^^^^
+
+warning: `wanted-round` (test "win_sequence") generated 3 warnings
+warning: value assigned to `g` is never read
+   --> tests/win_events.rs:180:5
+    |
+180 |     g.result.lines[0].value = 0;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `g` is never read
+   --> tests/win_events.rs:181:5
+    |
+181 |     g.last_win = 0;
+    |     ^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: `wanted-round` (test "win_events") generated 2 warnings
+    Finished `test` profile [optimized] target(s) in 12.13s
+     Running unittests src/lib.rs (work/symbol-sampler/host-build/debug/deps/wanted_round-797a292443745e80)
+
+running 21 tests
+test crypto_outcomes::tests::a_forgotten_action_latches_reentry_on_the_next_attempt ... ok
+test crypto_outcomes::controller::tests::seed_and_startup_draw_failures_boot_unfunded_and_preserve_quiet_preferences ... ok
+test crypto_outcomes::controller::tests::fresh_entropy_failure_at_feature_confirmation_cannot_debit_the_buy ... ok
+test crypto_outcomes::controller::tests::wager_failure_preserves_game_then_stops_auto_and_opens_reachable_volume ... ok
+test crypto_outcomes::controller::tests::primitive_preflight_failure_never_initializes_an_outcome_service ... ok
+test crypto_outcomes::controller::tests::healthy_navigation_never_reseeds_or_consumes_the_replay_state ... ok
+test crypto_outcomes::controller::tests::a_real_feature_confirmation_and_first_spin_use_the_service ... ok
+test crypto_outcomes::tests::callback_contract_and_capture_counter_refuse_bad_requests ... ok
+test crypto_outcomes::tests::actual_service_failure_keeps_the_entire_wager_and_autoplay_transaction ... ok
+test crypto_outcomes::tests::consumed_and_unused_reservoir_bytes_are_wiped_and_never_reused ... ok
+test crypto_outcomes::tests::reseed_failure_latches_and_wipes_partial_output_context_and_entropy_history ... ok
+test crypto_outcomes::tests::reservoir_exhaustion_is_permanent_instead_of_refilling_the_same_action ... ok
+test crypto_outcomes::tests::each_drawing_action_reseeds_and_no_draw_actions_do_not ... ok
+test crypto_outcomes::tests::seed_source_failure_wipes_context_and_cannot_be_silently_reinitialized ... ok
+test crypto_outcomes::tests::stuck_and_consecutive_replayed_blocks_fail_closed ... ok
+test crypto_outcomes::tests::movable_handle_keeps_borrowed_callback_and_context_addresses_stable ... ok
+test numeric_overlay::optimization_tests::rounded_255_matches_every_possible_blend_numerator ... ok
+test numeric_overlay::optimization_tests::backward_rgba_expansion_preserves_every_rgb565_color_and_alpha ... ok
+test crypto_outcomes::tests::actual_upstream_known_answer_tests_through_the_rust_abi ... ok
+test crypto_outcomes::tests::all_modes_complete_using_the_actual_crypto_service_without_replay_draws ... ok
+test numeric_overlay::optimization_tests::exact_blend_short_paths_and_randomized_inputs_match_old_integer_math ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests tools/math_audit.rs (work/symbol-sampler/host-build/debug/deps/math_audit-e52cf841d6024035)
+
+running 7 tests
+test tests::manual_partial_remaining_cap_is_credited_and_recorded_exactly ... ok
+test tests::manual_zero_and_known_small_win_use_single_paid_debit ... ok
+test tests::bonus_buys_charge_once_include_all_free_and_showdown_spins ... ok
+test tests::real_triggered_feature_stays_inside_the_one_base_paid_round ... ok
+test tests::statistics_denominators_classification_and_batch_ci_are_checked ... ok
+test tests::source_sha256_has_independent_standard_vectors ... ok
+test tests::timing_granularity_changes_no_paid_round_outcomes_or_rng ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running unittests tools/preview.rs (work/symbol-sampler/host-build/debug/deps/preview-6c7011beff3557e3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/animation_decode.rs (work/symbol-sampler/host-build/debug/deps/animation_decode-55c229cb9ef99646)
+
+running 7 tests
+test thirty_five_fps_timeline_includes_repeated_indices_and_holds_the_end ... ok
+test unsupported_symbols_and_invalid_indices_fail_without_drawing ... ok
+test oversized_win_effects_respect_the_reel_stencil_and_leave_hud_untouched ... ok
+test negative_and_outside_image_coordinates_are_clipped_without_other_writes ... ok
+test original_wild_and_feature_frames_match_independent_projection_and_multiplier_alias ... ok
+test every_original_timeline_frame_matches_independent_python_decode ... ok
+test every_frame_draw_preserves_transparency_and_canvas_sentinels ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/animation_golden.rs (work/symbol-sampler/host-build/debug/deps/animation_golden-9cdd91feea8c52ea)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/animation_presentation.rs (work/symbol-sampler/host-build/debug/deps/animation_presentation-4be045f0da800f98)
+
+running 3 tests
+test literal_component_after_nonfinite_and_negative_delays_match ... ok
+test timers_survive_early_symbol_resolution_and_stale_tokens_cannot_complete_a_new_cell ... ok
+test original_present_symbol_metrics_activity_races_and_reentrant_callbacks_match ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/animation_starts.rs (work/symbol-sampler/host-build/debug/deps/animation_starts-670022a7d580ab1d)
+
+running 4 tests
+test actual_retained_bindings_use_full_mask_delays_before_filtering_and_deduplication ... ok
+test parameterized_passed_types_keep_reference_identity_with_equal_group_ids ... ok
+test inline_gate_end_returns_null_and_column_timers_outlive_released_completed_groups ... ok
+test full_original_symbol_win_start_selection_markers_joins_and_reentrant_returns_match ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/audio_reference.rs (work/symbol-sampler/host-build/debug/deps/audio_reference-8e99952867f2adb0)
+
+running 11 tests
+test g711_mulaw_matches_published_reference_extrema_and_zero_codes ... ok
+test invalid_clips_are_rejected_and_voice_pressure_preserves_looping_rumble ... ok
+test overlapping_effects_are_preserved_instead_of_restarting_one_voice ... ok
+test polyphony_cannot_raise_the_prior_output_ceiling_or_resume_muted_old_effects ... ok
+test reference_cue_gains_scale_source_amplitude_before_global_volume ... ok
+test rumble_loops_during_spin_then_stops_on_reels_end ... ok
+test win_count_loop_stops_when_award_is_skipped_or_completed ... ok
+test mode_intro_uses_reference_half_second_delay_and_is_not_duplicated ... ok
+test delayed_flute_requires_explicit_cancel_not_a_phase_change ... ok
+test actual_appended_clips_mix_without_exceeding_user_two_percent_peak ... ok
+test appended_reference_fx_are_byte_exact_in_bounds_and_match_asset_header ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/autoplay.rs (work/symbol-sampler/host-build/debug/deps/autoplay-9ccf9b00e866c7b0)
+
+running 13 tests
+test autoplay_keeps_presentation_gates_without_the_25_second_idle_click_wait ... ok
+test bought_free_spins_continue_without_funds_and_only_stop_at_next_paid_round ... ok
+test every_complete_bonus_returns_to_infinite_base_play_without_a_button_press ... ok
+test insufficient_balance_stops_infinite_without_extra_debit ... ok
+test hold_and_default_menu_start_infinite_and_clear_legacy_limits ... ok
+test manual_stop_and_volume_menu_remain_available_during_a_feature_pause ... ok
+test ready_uses_source_150ms_and_bet_edits_keep_the_ui_500ms_gate ... ok
+test save_choices_are_compatible_and_never_restart_active_autoplay_on_boot ... ok
+test natural_base_triggers_finish_all_ten_free_spins_then_continue_forever ... ok
+test saved_infinite_preference_can_resume_auto_through_the_saved_bonus ... ok
+test the_last_finite_round_still_completes_its_triggered_bonus_then_stops ... ok
+test manual_hold_or_menu_stop_remains_effective_in_every_actual_phase ... ok
+test infinite_run_passes_every_finite_count_and_old_default_loss_boundary ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/bonus_buy_ui.rs (work/symbol-sampler/host-build/debug/deps/bonus_buy_ui-c5ae2523fc9c0fa4)
+
+running 9 tests
+test a_changed_quote_requires_new_confirmation_and_never_buys_a_different_stake ... ok
+test bet_controls_reprice_the_card_without_wrapping_at_either_endpoint ... ok
+test balance_and_round_gates_are_rechecked_at_final_confirmation ... ok
+test optional_layout_previews ... ok
+test physical_navigation_and_holds_cannot_purchase_or_start_autoplay ... ok
+test reopening_and_rebooting_never_restore_purchase_consent ... ok
+test feature_cards_quote_the_live_stake_and_only_confirmed_purchases_debit_once ... ok
+test changed_bet_updates_both_displayed_stake_and_feature_price ... ok
+test focused_card_preserves_the_original_white_green_palette_and_fits_the_circle ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/boot_identity.rs (work/symbol-sampler/host-build/debug/deps/boot_identity-3c222097d0f1e569)
+
+running 10 tests
+test failed_probe_is_explicit_and_cannot_look_like_an_active_proof ... ok
+test mapped_elf_reader_observes_runtime_bytes_instead_of_initializer ... ok
+test idle_binary_bytes_are_always_inert_and_other_controls_are_unchanged ... ok
+test unknown_header_with_valid_crc_refuses_and_quarantines_printables ... ok
+test wrapping_timeout_and_late_byte_without_expire_are_fail_closed ... ok
+test record_has_actual_facts_and_exact_fresh_nonce_without_user_text_echo ... ok
+test every_single_bit_change_refuses_proof_and_never_forwards_control ... ok
+test nonbinary_corruption_cannot_escape_to_legacy_game_controls ... ok
+test every_truncated_prefix_is_inert_and_timeout_recovers ... ok
+test thousand_independent_planner_frames_decode_exact_nonce_once ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/compact_credits.rs (work/symbol-sampler/host-build/debug/deps/compact_credits-cc7ec6cc5b5dc2d1)
+
+running 7 tests
+test cents_dollars_and_wider_amounts_have_correct_adapted_places ... ok
+test all_focus_rows_keep_four_integer_digits_and_the_first_increment_has_no_jump ... ok
+test display_helpers_do_not_mutate_the_draft_or_credit_backend ... ok
+test selected_actions_have_a_slim_dark_outline_green_fill_and_no_side_arrows ... ok
+test boot_editor_and_first_increment_keep_the_same_card_and_digit_geometry ... ok
+test every_source_digit_index_underlines_its_actual_displayed_place ... ok
+test funded_balances_keep_normal_currency_format_and_fit_the_circle ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/compact_dead_counters.rs (work/symbol-sampler/host-build/debug/deps/compact_dead_counters-f2f9306a1630a8e0)
+
+running 4 tests
+test shortening_both_counter_values_erases_old_glyphs_without_a_full_draw ... ok
+test base_train_and_duel_never_draw_dead_counter_art_or_clear_their_cabinet ... ok
+test collection_and_showdown_match_independent_raw_source_png_goldens ... ok
+test counter_updates_are_bounded_and_preserve_the_complete_central_logo ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/compact_green_logo.rs (work/symbol-sampler/host-build/debug/deps/compact_green_logo-c58af6f39d194064)
+
+running 2 tests
+test source_fixture_coordinates_and_live_reel_translation_are_separate ... ok
+test genuine_logo_and_overlapped_footer_survive_all_rolling_stages_on_both_buffers ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+     Running tests/compact_hud.rs (work/symbol-sampler/host-build/debug/deps/compact_hud-d0ae629438b99f2f)
+
+running 8 tests
+test direct_partial_hud_updates_equal_full_frames_for_all_modes_and_stakes ... ok
+test returning_to_base_clears_the_complete_free_spins_badge_from_original_background ... ok
+test base_fields_are_independent_and_feature_only_values_do_not_leak_into_base_win ... ok
+test original_menu_icon_asset_is_not_sampled_and_its_old_area_now_contains_balance ... ok
+test all_features_show_accumulated_total_and_the_source_free_spin_counter ... ok
+test ordinary_money_and_every_selectable_bet_keep_native_16px_glyphs ... ok
+test burger_free_footer_fits_the_round_panel_and_existing_partial_transfer ... ok
+test every_stake_has_equal_wider_money_fields_and_max_values_stay_inside_them ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/compact_native_fx.rs (work/symbol-sampler/host-build/debug/deps/compact_native_fx-8fc0256bf3cf0c13)
+
+running 10 tests
+test short_and_misaligned_arenas_are_rejected_before_reading_flash ... ok
+test missing_or_bad_inner_packs_disable_the_optional_effects_without_panicking ... ok
+test damaged_payload_and_bad_draw_arguments_are_observable_failures ... ok
+test sticky_draws_match_the_player_and_reuse_only_the_encountered_decoded_frame ... ok
+test line_row_miss_counter_matches_actual_payload_reads_and_preserves_sticky_cache ... ok
+test missing_and_corrupt_optional_effects_preserve_the_static_wild_in_the_complete_grid ... ok
+test train_composition_keeps_backings_uses_literal_depth_order_and_never_double_ticks ... ok
+test audio_polling_between_staggered_and_pending_cells_preserves_pixels_and_clocks ... ok
+test compact_resident_train_frames_match_legacy_streaming_without_hot_reads_or_model_updates ... ok
+test checked_header_rejects_every_changed_identity_byte_even_with_valid_new_crc ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+     Running tests/compact_parity.rs (work/symbol-sampler/host-build/debug/deps/compact_parity-50c6c8f208ec6ae7)
+
+running 1 test
+test frozen54_diagnostics_full_api_and_compact_are_pixel_identical ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+     Running tests/compact_routes.rs (work/symbol-sampler/host-build/debug/deps/compact_routes-ad965f95f2374287)
+
+running 6 tests
+test invalid_required_art_never_constructs_a_compact_view_and_reload_never_exposes_mixed_modes ... ok
+test synthetic_native_background_keeps_opaque_key_at_every_origin_and_scale_matches_legacy ... ok
+test first_background_audio_polls_use_explicit_quiet_preferences_never_speaker_defaults ... ok
+test all_four_backgrounds_match_shifted_scaled_scissored_and_odd_cache_paths ... ok
+test actual_screen_requests_choose_base_for_credit_utilities_and_reopen_bonus_menus ... ok
+test every_retained_raster_cache_fallback_rescale_and_clip_matches_frozen_full_renderer ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.93s
+
+     Running tests/compact_vs_spans.rs (work/symbol-sampler/host-build/debug/deps/compact_vs_spans-8913f7c10173c3d2)
+
+running 2 tests
+test skipping_only_provably_covered_static_ink_preserves_the_complete_reel_composition ... ok
+test full_compositor_pixels_match_frozen_preoptimization_baseline ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.37s
+
+     Running tests/countup.rs (work/symbol-sampler/host-build/debug/deps/countup-7fbb96cdfe730dfe)
+
+running 5 tests
+test bad_input_and_unproven_overlapping_show_do_not_create_guessed_futures ... ok
+test bounds_callback_after_amount_child_can_start_quiet_program ... ok
+test outer_rendering_callback_starts_next_show_before_children_but_after_timer_bank ... ok
+test live_number_callbacks_precede_target_capture_and_keep_publication_order ... ok
+test literal_original_controller_traces_match_every_event_value_transform_and_future_frame ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/countup_assets.rs (work/symbol-sampler/host-build/debug/deps/countup_assets-8b89f18ecdedc31b)
+
+running 9 tests
+test literal_number_format::bounded_and_unsupported_are_explicit ... ok
+test literal_number_format::literal_set_value_strings ... ok
+test polled_rendering::zero_work_and_failure_callbacks_are_bounded_and_leave_reads_unchanged ... ok
+test source_showchars_bounds_and_retained_centering_match ... ok
+test literal_number_format::literal_update_changed_text_and_center_reset ... ok
+test corrupt_rows_short_scratch_and_unavailable_glyphs_are_errors ... ok
+test independent_original_png_pixel_goldens_cover_fonts_overlap_alpha_mirrors_and_clipping ... ok
+test polled_rendering::polled_draw_matches_all_independent_png_goldens_exact_reads_stats_and_row_count ... ok
+test all_original_png_canvases_decode_byte_exact_including_alpha0_rgb ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/countup_color.rs (work/symbol-sampler/host-build/debug/deps/countup_color-ec5915a13fced9d8)
+
+running 1 test
+test authored_bright_color_and_float_alpha_match_independent_original_png_pixels ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/countup_firmware.rs (work/symbol-sampler/host-build/debug/deps/countup_firmware-da5f428856ea90f5)
+
+running 2 tests
+test absent_pack_and_every_changed_header_byte_fail_closed ... ok
+test streaming_from_the_appended_range_preserves_both_original_fonts ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/credits_app.rs (work/symbol-sampler/host-build/debug/deps/credits_app-9a01a9693032feeb)
+
+running 22 tests
+test buttons::tests::chord_latch_survives_repressing_one_button ... ok
+test buttons::tests::exactly_two_seconds_does_not_reset ... ok
+test buttons::tests::hold_and_reset_timers_work_across_clock_wrap ... ok
+test buttons::tests::hold_during_release_debounce_retains_previous_firmware_timing ... ok
+test buttons::tests::hold_fires_at_700ms_once_and_suppresses_release_tap ... ok
+test buttons::tests::joining_a_pending_single_press_consumes_both_buttons ... ok
+test buttons::tests::long_chord_suppresses_holds_until_both_buttons_are_up ... ok
+test buttons::tests::more_than_two_seconds_resets_only_when_either_button_releases ... ok
+test buttons::tests::raw_chord_shorter_than_debounce_still_consumes_release_bounces ... ok
+test buttons::tests::short_bounces_do_not_become_a_tap ... ok
+test buttons::tests::short_chord_consumes_both_taps_and_rearms_after_release ... ok
+test buttons::tests::tap_waits_for_both_debounce_edges_and_fires_once ... ok
+test fresh_startup_settings_preserve_the_users_quiet_volume_and_music_choice ... ok
+test genuine_saved_preferences_survive_fresh_boot_but_an_owed_feature_does_not ... ok
+test menu_can_add_to_funded_balance_and_keeps_all_other_saved_state_identical ... ok
+test physical_holds_move_back_or_cancel_and_consume_their_release ... ok
+test physical_startup_edit_insert_and_release_consume_one_event_each ... ok
+test save_format_stays_compatible_and_does_not_persist_draft_or_screen ... ok
+test startup_first_press_edits_and_cancellation_returns_to_the_unfunded_game ... ok
+test zero_overflow_capacity_and_bonus_admission_fail_without_a_partial_deposit ... ok
+test fresh_boot_resets_every_game_phase_while_retaining_only_preferences ... ok
+test credit_screens_stay_inside_round_canvas_and_poll_without_mutating_state ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/credits_display.rs (work/symbol-sampler/host-build/debug/deps/credits_display-96c25d611cdec42b)
+
+running 7 tests
+test all_focus_rows_keep_four_integer_digits_and_the_first_increment_has_no_jump ... ok
+test cents_dollars_and_wider_amounts_have_correct_adapted_places ... ok
+test display_helpers_do_not_mutate_the_draft_or_credit_backend ... ok
+test selected_actions_have_a_slim_dark_outline_green_fill_and_no_side_arrows ... ok
+test boot_editor_and_first_increment_keep_the_same_card_and_digit_geometry ... ok
+test every_source_digit_index_underlines_its_actual_displayed_place ... ok
+test funded_balances_keep_normal_currency_format_and_fit_the_circle ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/credits_editor.rs (work/symbol-sampler/host-build/debug/deps/credits_editor-7d9c4945813ea4c2)
+
+running 5 tests
+test insert_is_additive_once_consumes_event_and_rejections_stay_open ... ok
+test highest_amount_and_cancel_never_touch_balance ... ok
+test source_default_digit_places_wrap_and_leading_zero_visibility ... ok
+test identity_is_stable_while_editing_changes_on_open_and_has_no_rng_input ... ok
+test exact_current_public_source_40_cases_7529_snapshots ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/dead_counters.rs (work/symbol-sampler/host-build/debug/deps/dead_counters-4cfdfd8565d69eac)
+
+running 4 tests
+test base_train_and_duel_never_draw_dead_counter_art_or_clear_their_cabinet ... ok
+test shortening_both_counter_values_erases_old_glyphs_without_a_full_draw ... ok
+test collection_and_showdown_match_independent_raw_source_png_goldens ... ok
+test counter_updates_are_bounded_and_preserve_the_complete_central_logo ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/duel_choreography.rs (work/symbol-sampler/host-build/debug/deps/duel_choreography-9b25cf619a2aad5b)
+
+running 9 tests
+test all_five_initially_force_normal_even_in_turbo_and_keep_actual_rows ... ok
+test clicks_accelerate_current_progress_and_next_action_resets_its_rate ... ok
+test animation_updates_do_not_request_flash_erases_but_awards_and_settings_do ... ok
+test exact_authored_events_and_final_pose_on_both_winner_sides ... ok
+test landed_grid_is_retained_while_evaluation_expands_and_held_overlay_fades_during_next_spin ... ok
+test legacy_active_duel_recovers_real_row_but_legacy_expanded_award_never_invents_one ... ok
+test presentation_rng_is_independent_and_tap_emits_cancel_without_skipping_endpoint ... ok
+test corrupted_visual_extension_is_rejected_even_with_recomputed_record_crc ... ok
+test save_retains_rows_sides_authored_progress_and_landed_grid_without_autoplay ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/extra_animation_golden.rs (work/symbol-sampler/host-build/debug/deps/extra_animation_golden-3c27c526174aaad5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/feature_art.rs (work/symbol-sampler/host-build/debug/deps/feature_art-00d386cf87eba2c3)
+
+running 7 tests
+test neither_the_menu_nor_buy_card_can_change_stake_during_an_unsettled_round ... ok
+test planar_colors_and_all_alpha_tiers_blend_against_varied_underlays ... ok
+test valid_checksums_do_not_authorize_invalid_row_spans_or_alpha ... ok
+test mode_helpers_choose_the_right_original_icon_and_reject_nonbuy_modes ... ok
+test block_bounds_decode_checks_and_late_corruption_are_validated_before_drawing ... ok
+test every_projected_png_pixel_matches_and_clipping_leaves_canaries_untouched ... ok
+test header_and_table_bounds_fail_closed_even_with_valid_outer_crc ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/feature_intro.rs (work/symbol-sampler/host-build/debug/deps/feature_intro-1c295be4408e655e)
+
+running 6 tests
+test directory_bounds_overlap_gap_flags_and_decoded_shapes_fail_before_lz4 ... ok
+test exact_full_plate_uses_the_existing_canvas_circle_mask_after_copy ... ok
+test mixed_block_filters_and_audio_poll_match_no_poll_with_bounded_callbacks ... ok
+test every_truncation_and_header_identity_or_reserved_mutation_is_rejected ... ok
+test compressed_crc_decoded_crc_and_full_frame_crc_are_separate_checks ... ok
+test all_filters_restore_every565_value_and_last_partial_block_exactly ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/feature_resident.rs (work/symbol-sampler/host-build/debug/deps/feature_resident-850f7179a91dfb5b)
+
+running 2 tests
+test resident_source_art_matches_independent_plate_and_keeps_base_offsets ... ok
+test corrupt_or_truncated_native_appendices_fail_before_any_drawing ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/green_logo.rs (work/symbol-sampler/host-build/debug/deps/green_logo-a1a3878313418de4)
+
+running 2 tests
+test source_fixture_coordinates_and_live_reel_translation_are_separate ... ok
+test genuine_logo_and_overlapped_footer_survive_all_rolling_stages_on_both_buffers ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+     Running tests/integrated_reel_motion.rs (work/symbol-sampler/host-build/debug/deps/integrated_reel_motion-8136a33991a840de)
+
+running 6 tests
+test engine_waits_for_authored_bounces_before_reveal_and_latches_spin_speed ... ok
+test explicit_quick_stop_preserves_the_chosen_result_and_debits_only_once ... ok
+test motion_extension_preserves_previous_grid_latched_speed_and_two_percent_volume ... ok
+test pre_motion_v1_saves_load_without_losing_credits_or_low_volume ... ok
+test first_start_frame_keeps_the_previous_display_and_lands_all_five_result_rows ... ok
+test bonus_modes_keep_the_same_authored_motion_and_capped_results ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/keyed_text.rs (work/symbol-sampler/host-build/debug/deps/keyed_text-bdc05c0076686738)
+
+running 4 tests
+test geometry_fault_cannot_turn_a_missing_key_into_a_completed_future ... ok
+test key_capacity_and_invalid_text_do_not_evict_or_end_live_instances ... ok
+test keyed_resource_layer_retains_the_actual_existing_layer_event_order ... ok
+test same_key_replacement_keeps_leases_through_removed_callbacks_and_resource_teardown ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/line_owners.rs (work/symbol-sampler/host-build/debug/deps/line_owners-9a4e844caf3d9f1f)
+
+running 6 tests
+test admission_refusals_preserve_old_mapping_and_all_eight_pending_end_joins ... ok
+test captured_material_copy_keeps_a_timerless_removed_owner_until_the_whole_pass_returns ... ok
+test nested_call_boundary_preserves_source_duplicate_failure_instead_of_overwriting_reentrant_win ... ok
+test empty_geometry_completes_without_deleting_its_lookup_or_dropping_active_source_contract ... ok
+test removed_lookup_key_survives_actual_snapshot_and_override_timer_then_releases_explicitly ... ok
+test literal_shared_registration_replacements_clears_timers_nested_factories_and_snapshots ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.89s
+
+     Running tests/line_presentation.rs (work/symbol-sampler/host-build/debug/deps/line_presentation-3f1c5199b01543db)
+
+running 8 tests
+test clear_is_detachment_not_an_invented_completion_and_input_guards_preserve_state ... ok
+test natural_gate_pauses_before_show_and_committed_shader_fields_then_resumes_same_nt_loop ... ok
+test end_capacity_refuses_before_mutation_and_in_place_admission_has_no_extra_clock ... ok
+test every_path_and_material_matches_the_existing_42_original_shader_traces ... ok
+test literal_original_registration_futures_material_updates_and_clear_match_every_frame_and_callback ... ok
+test repeated_ends_match_original_cancellation_callbacks_and_captured_material_updates ... ok
+test multiple_ends_and_empty_native_summaries_match_original_constructor_and_callback_lifetimes ... ok
+test actual_line_actor_draws_match_all_140_independent_original_png_rasters_without_clock_changes ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.96s
+
+     Running tests/native_reel_capacity.rs (work/symbol-sampler/host-build/debug/deps/native_reel_capacity-083821bbcdd5bab4)
+
+running 2 tests
+test capacity256_is_a_bounded_capacity_not_the_original_unbounded_pool_limit ... ok
+test seventeen_kind_historical_peaks_retain_595_objects_not_35 ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/native_reel_native.rs (work/symbol-sampler/host-build/debug/deps/native_reel_native-ae655ab676eb1a49)
+
+running 3 tests
+test manual_fast_stop_is_not_new_identity_run_and_gap_falls_back_coherently ... ok
+test capped_and_mismatched_awards_are_refused_before_next_effect_traversal ... ok
+test actual_paid_spin_admission_once_update_and_two_draw_reads_do_not_mutate_rng_or_settlement ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/native_reel_owner.rs (work/symbol-sampler/host-build/debug/deps/native_reel_owner-47c74263f5ae0604)
+
+running 1 test
+test caller_owned_arena_initializes_in_place_and_draw_adapter_compiles ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/native_reel_producer.rs (work/symbol-sampler/host-build/debug/deps/native_reel_producer-6e1cd01fa5ccad8b)
+
+running 3 tests
+test gap_refusal_and_no_per_draw_identity_or_fake_completion ... ok
+test exact_old_target_callbacks_survive_reuse_and_parentless_reset ... ok
+test real_column_batches_margins_depth_and_owned_award ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/native_reel_render.rs (work/symbol-sampler/host-build/debug/deps/native_reel_render-85208cebfb769efb)
+
+running 3 tests
+test synchronous_callback_fault_after_partial_creation_falls_back_before_any_retained_pixel ... ok
+test award_between_effect_ticks_uses_full_legacy_until_next_actual_traversal ... ok
+test native_canvas_hook_draws_each_buffer_without_updating_owner_and_fault_selects_full_legacy ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/native_reel_source.rs (work/symbol-sampler/host-build/debug/deps/native_reel_source-5b90daa6b5ce4d52)
+
+running 1 test
+test seventeen_original_update_end_reel_pool_and_pass_sort_snapshots ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/native_sprites.rs (work/symbol-sampler/host-build/debug/deps/native_sprites-553c61a79b8174ca)
+
+running 2 tests
+test every_rgb565_value_preserves_key_and_color_on_aligned_and_odd_sources ... ok
+test all_17_native_sprites_both_backings_cache_and_clipping_are_identical ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.78s
+
+     Running tests/number_text.rs (work/symbol-sampler/host-build/debug/deps/number_text-90ed332ebcdebf49)
+
+running 4 tests
+test forced_set_retains_no_guessing_and_draw_queries_never_advance_or_recenter ... ok
+test actor_publications_stay_before_their_following_forced_number_set ... ok
+test complete_callback_order_matches_original_publications_and_live_sets ... ok
+test retained_glyphs_match_literal_original_number_and_tilecharacters_in_all_widget_frames ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/numeric_alignment.rs (work/symbol-sampler/host-build/debug/deps/numeric_alignment-11b0520d77afa509)
+
+running 2 tests
+test actual_firmware_prefix_and_all_glyph_slots_have_the_required_word_alignment ... ok
+test unaligned_byte_fallback_matches_word_reads_at_authentic_live_and_final_poses ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running tests/outcome_random.rs (work/symbol-sampler/host-build/debug/deps/outcome_random-d8b9e1b6f77efe6f)
+
+running 12 tests
+test bounded_draw_rejects_low_tail_and_does_not_substitute_on_source_error ... ok
+test collection_multiplier_reveal_rolls_back_all_pickups_and_counter_changes ... ok
+test fresh_injected_constructor_resets_game_but_preserves_quiet_preferences ... ok
+test failed_service_readiness_cannot_confirm_or_debit_a_bonus_purchase ... ok
+test readiness_failure_prevents_mutation_and_never_requests_a_word ... ok
+test free_spin_timer_cannot_consume_a_round_on_failed_randomness ... ok
+test paid_spin_is_atomic_at_every_failed_random_word ... ok
+test showdown_filling_and_shuffle_are_one_atomic_selection ... ok
+test startup_has_no_partially_returned_game_and_uses_supplied_words ... ok
+test vs_multiplier_reveal_rolls_back_stops_cues_and_every_partial_multiplier ... ok
+test physical_spin_and_autoplay_failure_preserve_the_entire_app ... ok
+test injected_replay_matches_complete_legacy_rounds_in_every_mode ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/panel_layout.rs (work/symbol-sampler/host-build/debug/deps/panel_layout-aa24fb5224ef7d58)
+
+running 16 tests
+test layout::tests::empty_or_outside_rectangles_do_not_produce_windows ... ok
+test layout::tests::native_color_channels_survive_the_contiguous_source_transpose ... ok
+test layout::tests::rgb565_is_converted_exactly_once ... ok
+test all25_win_and_static_canvases_fit_exact_effect_envelope ... ok
+test layout::tests::rotation_is_bijective_and_matches_seeder ... ok
+test ideal_round_glass_corner_padding_is_transferred_without_changing_circle_mask ... ok
+test pack_strip::tests::unaligned_framebuffer_pointer_uses_correct_scalar_fallback ... ok
+test layout::tests::partial_reel_tiles_preserve_the_native_color_sequence ... ok
+test transport_is_the_minimal_word_aligned_effect_rectangle ... ok
+test game_windows_are_disjoint_exact_union_with_current_hud_and_header ... ok
+test pack_strip::tests::full_width_stream_is_exact_for_all_pixels_both_orientations ... ok
+test layout::tests::tiled_transfer_matches_every_reference_pixel_in_both_orientations ... ok
+test pack_strip::tests::odd_shapes_and_unaligned_output_match_reference_without_spill ... ok
+test layout::tests::partial_native_rectangles_touch_exactly_the_requested_logical_pixels ... ok
+test rotated_effect_strip_stream_covers_all_corners_and_padding_without_spill ... ok
+test all_authored_opaque_animation_pixels_at_every_cell_are_transferred ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/panel_stream.rs (work/symbol-sampler/host-build/debug/deps/panel_stream-b92250b00bc7c25f)
+
+running 6 tests
+test strip_counts_and_last_rows_match_actual_rectangles ... ok
+test pack_strip::tests::unaligned_framebuffer_pointer_uses_correct_scalar_fallback ... ok
+test ping_pong_reuse_restores_capacity_across_short_strips_and_rectangle_changes ... ok
+test pack_strip::tests::full_width_stream_is_exact_for_all_pixels_both_orientations ... ok
+test pack_strip::tests::odd_shapes_and_unaligned_output_match_reference_without_spill ... ok
+test continuous_gram_matches_reference_full_reels_and_caps_both_orientations ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/preferences_persistence.rs (work/symbol-sampler/host-build/debug/deps/preferences_persistence-376cf34d16159139)
+
+running 17 tests
+test changing_game_session_and_transient_controls_never_changes_the_projection ... ok
+test canonical_payload_is_fixed_game_zero_without_mutating_the_live_app ... ok
+test invalid_runtime_preferences_fail_before_the_commit_callback ... ok
+test failure_retries_after_two_seconds_and_commits_latest_desired_setting ... ok
+test fully_programmed_but_unacknowledged_record_reboots_validly_and_retries_safely ... ok
+test invalid_record_admission_still_requires_both_crcs_and_valid_legacy_game ... ok
+test retry_time_wraps_exactly_like_the_native_u32_clock ... ok
+test returning_to_durable_preferences_after_failed_io_requires_one_repair_write ... ok
+test every_legacy_stake_migrates_by_amount_and_all_current_stakes_roundtrip ... ok
+test saved_volume_is_preserved_without_a_startup_rewrite ... ok
+test error_at_or_after_outer_crc_boundary_then_revert_repairs_actual_durable_settings ... ok
+test settings_writes_keep_the_native_sixteen_slot_rotation ... ok
+test each_of_the_nine_durable_choices_triggers_one_compatible_write ... ok
+test twelve_thousand_real_game_updates_never_commit_outcomes_or_clocks ... ok
+test no_record_defaults_and_repeated_quiet_boots_create_no_write ... ok
+test torn_write_retains_previous_record_then_a_retry_advances_one_slot ... ok
+test every_four_byte_program_prefix_repairs_a_reverted_preference_before_acknowledging_it ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/presentation_grid.rs (work/symbol-sampler/host-build/debug/deps/presentation_grid-7a6082925358fef1)
+
+running 2 tests
+test captured_animation_presets_include_the_first_occupied_column ... ok
+test original_mask_relative_cell_delays_match_every_f64_bit ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/presentation_instances.rs (work/symbol-sampler/host-build/debug/deps/presentation_instances-d07868bd3c9d99b0)
+
+running 3 tests
+test callback_leases_scopes_and_sparse_metrics_survive_clear_without_eviction ... ok
+test full_parallel_native_registration_projection_leases_keys_once_per_distinct_win ... ok
+test literal_instance_prefix_signals_end_clear_and_reentrant_dictionary_views_match ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/presentation_timers.rs (work/symbol-sampler/host-build/debug/deps/presentation_timers-dbfb6944aca4850f)
+
+running 1 test
+test callbacks_precede_removal_across_147_banks_and_nested_same_bank_updates ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/reel_feature_rebind.rs (work/symbol-sampler/host-build/debug/deps/reel_feature_rebind-a35c05798590124d)
+
+running 2 tests
+test mismatch_refuses_before_mutation_and_callback_failure_latches ... ok
+test source_same_grid_rebind_preserves_holders_active_references_uids_and_stencil ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/reel_feature_transitions.rs (work/symbol-sampler/host-build/debug/deps/reel_feature_transitions-9f39a6b30d825d6d)
+
+running 3 tests
+test unobserved_scene_changes_still_fail_closed_without_reseeding ... ok
+test completed_base_vs_survives_duel_and_dead_entry_until_next_spin_cleanup ... ok
+test all_three_purchases_finish_and_resume_infinite_paid_play_without_reseeding ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/reel_vs_contracts.rs (work/symbol-sampler/host-build/debug/deps/reel_vs_contracts-f450d58a686bb32e)
+
+running 4 tests
+test old_attention_resolver_after_closed_cycle_cannot_resolve_new_stop_future ... ok
+test actual_holder_lifetime_group_disposal_and_no_wild_replacement ... ok
+test quick_stop_protocol_keeps_delayed_actions_and_no_teleport ... ok
+test real_callback_raw_current_view_mask_and_no_reset_completion ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/reel_vs_firmware_owner.rs (work/symbol-sampler/host-build/debug/deps/reel_vs_firmware_owner-0b03cf1f953b4df5)
+
+running 2 tests
+test firmware_draw_input_retains_actor_sequence_after_bonus_model_reset ... ok
+test firmware_owner_keeps_base_vs_live_through_next_spin_and_falls_back_on_unknown_scene ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/reel_vs_native.rs (work/symbol-sampler/host-build/debug/deps/reel_vs_native-90dc2553a6c059a4)
+
+running 2 tests
+test ready_result_with_existing_vs_history_cannot_seed_a_new_registry ... ok
+test genuine_base_vs_keeps_identity_and_continues_next_paid_spin_without_reseed ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/reel_vs_placements.rs (work/symbol-sampler/host-build/debug/deps/reel_vs_placements-28b626879d5a550f)
+
+running 2 tests
+test hidden_owner_does_not_touch_pixels_and_zero_placement_preserves_cache_baseline ... ok
+test shifted_current_and_fading_bodies_match_independent_raw_body_and_numeric_composition ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/reel_vs_source_quick.rs (work/symbol-sampler/host-build/debug/deps/reel_vs_source_quick-9b01bed94cf3f2c6)
+
+running 1 test
+test twelve_literal_quick_stop_methods_and_forty_nine_future_snapshots ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/reel_vs_source_vs.rs (work/symbol-sampler/host-build/debug/deps/reel_vs_source_vs-8eb47de334726cea)
+
+running 1 test
+test seventeen_literal_trigger_reset_child_group_and_current_view_callback_snapshots ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/reference_reel_motion.rs (work/symbol-sampler/host-build/debug/deps/reference_reel_motion-a1e95074277c90be)
+
+running 7 tests
+test authored_curves_match_isolated_original_javascript_samples ... ok
+test bonus_buy_reveals_remove_stagger_without_inventing_a_spin_duration ... ok
+test bounce_preserves_authored_overshoot_and_lands_exactly_at_its_end ... ok
+test each_reel_waits_for_its_own_start_then_samples_the_signed_kick ... ok
+test exceptional_normalized_inputs_are_bounded_but_authored_extrema_are_retained ... ok
+test reference_normal_and_turbo_are_separate_timings ... ok
+test signed_endpoint_direction_is_preserved_for_either_screen_projection ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/render_copy_mask.rs (work/symbol-sampler/host-build/debug/deps/render_copy_mask-b5b0c3d623cc77ec)
+
+running 5 tests
+test round_mask_matches_the_original_squared_distance_for_every_framebuffer_pixel ... ok
+test native_copy_preserves_every_rgb565_bit_pattern_including_the_transparency_key ... ok
+test all_four_backgrounds_copy_exactly_from_aligned_and_unaligned_backing_data ... ok
+test complete_frames_match_an_independent_byte_decode_and_original_circle_predicate ... ok
+test clipped_native_background_copies_match_independent_source_coordinates_and_preserve_other_pixels ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/render_hud.rs (work/symbol-sampler/host-build/debug/deps/render_hud-aa7ae83fb2ce8d38)
+
+running 8 tests
+test returning_to_base_clears_the_complete_free_spins_badge_from_original_background ... ok
+test base_fields_are_independent_and_feature_only_values_do_not_leak_into_base_win ... ok
+test all_features_show_accumulated_total_and_the_source_free_spin_counter ... ok
+test ordinary_money_and_every_selectable_bet_keep_native_16px_glyphs ... ok
+test burger_free_footer_fits_the_round_panel_and_existing_partial_transfer ... ok
+test original_menu_icon_asset_is_not_sampled_and_its_old_area_now_contains_balance ... ok
+test every_stake_has_equal_wider_money_fields_and_max_values_stay_inside_them ... ok
+test direct_partial_hud_updates_equal_full_frames_for_all_modes_and_stakes ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/render_motion.rs (work/symbol-sampler/host-build/debug/deps/render_motion-89db11459fdbf668)
+
+running 12 tests
+test authored_strip_preserves_signed_back_kick_and_overshoot_without_splicing_jumps ... ok
+test each_strip_uses_authored_bounce_and_staggered_offline_deadline ... ok
+test reference_sprite_does_not_write_outside_its_cell_or_transparent_background ... ok
+test scaled_sprite_scissor_contains_every_write_including_negative_origins ... ok
+test sticky_foreground_is_stationary_but_its_transparent_area_keeps_the_moving_backing ... ok
+test cached_symbols_match_psram_symbols_and_work_without_the_asset_slice ... ok
+test source_train_backing_has_no_sticky_position_holes ... ok
+test all_game_overlays_stay_inside_reels_and_clear_with_a_reel_update ... ok
+test bonus_frames_preserve_the_original_wanted_logo_instead_of_overpainting_a_header ... ok
+test rolling_reels_do_not_slice_opaque_pixels_at_fixed_row_boundaries ... ok
+test reel_only_updates_equal_full_render_and_preserve_caps_and_rng ... ok
+test dynamic_game_updates_match_full_frames_across_phase_changes_without_spill ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/renderer_admission.rs (work/symbol-sampler/host-build/debug/deps/renderer_admission-d8862b8935400a84)
+
+running 3 tests
+test live_filters_and_nested_dispatch_observe_shared_source_lists ... ok
+test actual_paid_awards_resolve_real_pooled_bindings_before_effect_selection ... ok
+test literal_original_dispatch_and_start_filter_corpus ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/rules.rs (work/symbol-sampler/host-build/debug/deps/rules-f982240b2cb6e89b)
+
+running 33 tests
+test autoplay_single_win_limit_checks_whole_bonus_round ... ok
+test all_reel_stops_and_the_winning_cue_survive_a_single_reveal_tick ... ok
+test autoplay_limited_to_selected_count ... ok
+test duel_acceleration_does_not_claim_insufficient_balance ... ok
+test bonus_prices_and_lengths_match_reference ... ok
+test changing_idle_bet_does_not_invalidate_previous_win_save ... ok
+test cannot_buy_during_spin_or_with_low_balance ... ok
+test collection_multiplier_only_uses_the_distinct_reference_landing_cue ... ok
+test five_wild_reels_with_42x_meet_max_win_threshold ... ok
+test landed_scatter_trigger_survives_vs_expansion ... ok
+test large_left_button_tap_spins_and_hold_toggles_autoplay_without_extra_spin ... ok
+test leading_wilds_choose_best_single_award ... ok
+test mixed_collection_pickups_keep_both_distinct_sounds_after_the_reel_stops ... ok
+test multiplier_on_nonwinning_reel_does_not_apply ... ok
+test natural_scatter_trigger_enters_the_matching_bonus ... ok
+test new_autoplay_does_not_apply_win_limit_to_the_preceding_manual_round ... ok
+test original_cabinet_reel_geometry_preserves_aspect_and_fits_inside_panel ... ok
+test paytable_uses_total_bet_not_line_bet ... ok
+test reaching_round_cap_cancels_pending_bonus ... ok
+test resume_record_restores_bonus_without_recharging ... ok
+test scatters_and_vs_do_not_substitute ... ok
+test resumed_collection_and_unrevealed_spins_have_no_winning_lines ... ok
+test small_grey_button_opens_volume_menu_on_tap_or_hold_without_spinning ... ok
+test torn_resume_record_is_rejected ... ok
+test train_sticky_wilds_never_disappear ... ok
+test turbo_after_a_long_pause_does_not_overflow_timing ... ok
+test undrained_audio_is_bounded_and_diagnosable_without_losing_new_win_events ... ok
+test verified_paylines_have_expected_routes ... ok
+test volume_defaults_to_ten_percent_and_can_be_lowered ... ok
+test volume_screen_small_lowers_and_large_raises_with_hybrid_steps ... ok
+test vs_only_expands_when_potential_win_uses_it ... ok
+test winning_reel_multipliers_add_per_line ... ok
+test full_bonus_sequences_terminate_and_preserve_cap ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/stake_migration.rs (work/symbol-sampler/host-build/debug/deps/stake_migration-df2bbbd5ff973f8f)
+
+running 11 tests
+test new_stakes_select_and_debit_normally_without_changing_the_outcome_stream ... ok
+test encoded_legacy_hint_preserves_old_amounts_and_rejects_new_only_stakes_on_downgrade ... ok
+test stake_extension_changes_are_durable_checkpoints ... ok
+test all_seventeen_new_stakes_roundtrip_with_the_adjacent_extensions_unchanged ... ok
+test every_legacy_index_migrates_to_its_actual_amount_and_preserves_money_history ... ok
+test summary_exit_updates_base_win_without_settling_or_recording_the_round_twice ... ok
+test supported_stakes_add_observed_eight_and_twenty_five_without_losing_old_levels ... ok
+test old_records_without_any_motion_extension_still_use_the_frozen_stake_indices ... ok
+test unsupported_amounts_and_malformed_nonzero_tails_never_fall_back_to_an_index ... ok
+test summary_aggregate_reaches_only_the_base_win_value_on_the_hud ... ok
+test tagged_amount_is_authoritative_even_when_the_stored_index_is_stale_or_invalid ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/sticky_audio.rs (work/symbol-sampler/host-build/debug/deps/sticky_audio-d19cc101b7276c2b)
+
+running 10 tests
+test frozen_original_event_has_the_verified_clip_gain_and_rate_without_a_pool_or_visual_delay ... ok
+test missing_invalid_muted_clips_do_not_fallback_or_raise_global_controls ... ok
+test native_batch_emits_one_immediate_action_before_the_separate_visual_delay ... ok
+test one_public_presentation_cue_preserves_outcomes_credits_and_existing_queue_order ... ok
+test native_resume_preserves_quiet_settings_without_replaying_sticky_start_actions ... ok
+test reference_sound_starts_immediately_at_gain_point15_without_changing_quiet_volume ... ok
+test sticky_rate_is_independent_from_vs_rate_and_unrelated_effects_remain_queued ... ok
+test accepted_later_one_shots_overlap_naturally_and_survive_phase_or_mode_changes ... ok
+test twenty_five_simultaneous_stickies_make_one_voice_and_rate_limit_accepts_exact_100ms ... ok
+test installed_original_sticky_clip_is_bounded_and_the_complete_playback_keeps_the_one_percent_ceiling ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/sticky_cache.rs (work/symbol-sampler/host-build/debug/deps/sticky_cache-f22d278b6d903623)
+
+running 9 tests
+test malformed_capacity_and_destination_fail_without_publishing_a_partial_or_stale_cache ... ok
+test a_ready_empty_frame_copies_as_ready_without_reading_or_drawing_old_words ... ok
+test copying_an_unready_source_invalidates_the_destination_instead_of_reusing_stale_art ... ok
+test every_opaque_rgb565_value_roundtrips_without_color_changes_or_outside_writes ... ok
+test one_cache_preserves_mixed_frame_overlaps_in_the_callers_cell_order ... ok
+test staging_copy_keeps_its_pixels_after_the_source_is_repopulated_or_invalidated ... ok
+test variable_alpha_and_opacity_match_the_uncached_integer_oracle_for_all_rgb565_sources ... ok
+test all25_actual_frames_fit_the_frozen_maximum_and_half_opacity_matches_uncached_all_cells ... ok
+test all1286_frozen_independent_png_rasters_match_the_staged_private_word_copy ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.08s
+
+     Running tests/sticky_presentation.rs (work/symbol-sampler/host-build/debug/deps/sticky_presentation-500d5c92a59f1bf8)
+
+running 8 tests
+test compact_codec_preserves_the_held_last_frame_when_the_source_loop_discards_overshoot ... ok
+test compact_codec_retains_every_displayed_frame_and_declares_bounded_phase_and_delay_error ... ok
+test source_timer_matches_six_literal_original_js_traces_and_exact_native_dt_resume ... ok
+test unchanged_cells_survive_spin_sync_while_new_removed_and_readded_cells_keep_own_births ... ok
+test invalid_input_and_snapshot_encodings_are_rejected_without_partial_updates ... ok
+test draw_access_never_advances_clocks_and_iteration_preserves_row_major_overlap_order ... ok
+test exact_ram_snapshot_restores_all_individual_accumulators_and_future_frames ... ok
+test compact_roundtrips_natural_jittered_cadences_and_changing_masks_without_invalid_phase_words ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/sticky_resident.rs (work/symbol-sampler/host-build/debug/deps/sticky_resident-a044799ef9f1e0e8)
+
+running 8 tests
+test short_misaligned_and_guarded_arenas_fail_before_any_flash_read ... ok
+test warmup_is_bounded_polls_outside_flash_borrows_and_records_all_frame_sizes ... ok
+test invalid_draw_requests_do_not_invalidate_or_replace_immutable_frame_zero ... ok
+test valid_rle_payload_color_corruption_is_detected_by_frozen_frame_crc ... ok
+test late_warmup_failure_then_streaming_fallback_and_fresh_resident_open_have_no_stale_keys ... ok
+test repeated_native_sync_staggered_reentry_and_pending_fallback_match_streaming_without_hot_reads ... ok
+test all25_frames_and_source_alpha_cases_match_frozen_independent_png_crcs_in_shuffled_order ... ok
+test each_warmup_io_failure_rejects_the_whole_bank_and_preserves_static_face_fallback ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/sticky_save.rs (work/symbol-sampler/host-build/debug/deps/sticky_save-92a602e9f5fc4247)
+
+running 6 tests
+test all_cells_retain_displayed_frames_and_exact_global_delta_without_repaying_awards ... ok
+test encoding_a_new_mask_queues_only_new_cells_without_advancing_live_clocks ... ok
+test mode_exit_clears_sticky_visuals_and_cannot_keep_a_stale_tail_on_the_next_feature ... ok
+test clock_progress_does_not_write_flash_while_mask_settings_and_phase_still_checkpoint ... ok
+test old_zero_tails_upgrade_without_changing_stakes_outcomes_or_quiet_settings ... ok
+test malformed_timer_and_sticky_extensions_are_rejected_even_with_valid_crc ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/symbol_animation.rs (work/symbol-sampler/host-build/debug/deps/symbol_animation-9923512525faeb45)
+
+running 4 tests
+test pooled_object_reuse_retains_its_queue_and_duration_without_retargeting ... ok
+test suspended_old_map_members_cannot_be_released_during_nested_cancellation ... ok
+test presentation_races_use_real_pooled_activity_and_requested_catalog_loop_with_overrides ... ok
+test original_named_maps_queues_overlays_callbacks_and_shared_descriptors_match ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+     Running tests/symbol_catalog.rs (work/symbol-sampler/host-build/debug/deps/symbol_catalog-07cb15fb57a79b62)
+
+running 1 test
+test literal_original_named_catalog_fields_aliases_and_native_texture_routes_match ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/symbol_sampler.rs (work/symbol-sampler/host-build/debug/deps/symbol_sampler-b7f5ea19f0bc3ff9)
+
+running 9 tests
+test actual_retained_pose_visibility_z_and_emission_feed_the_scene_without_cell_snapping ... ok
+test camera_rounding_matches_original_js_negative_halves_and_negative_zero ... ok
+test exact_sort_provenance_ties_preserve_source_pass_prepend_order ... ok
+test child_ties_reverse_real_emission_and_sampling_never_advances_animation_or_ownership ... ok
+test source_alpha_depth_and_layer_order_matches_both_camera_directions ... ok
+test visibility_static_and_absolute_follow_guards_do_not_invent_a_default_pose ... ok
+test original_plane_vertices_uvs_and_triangle_indices_match ... ok
+test all512_literal_emit_cases_distinguish_parent_traversal_from_mesh_emission ... ok
+test all320_original_world_and_camera_cases_match_the_draw_only_scene_bridge ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/symbol_scene.rs (work/symbol-sampler/host-build/debug/deps/symbol_scene-761e9ed3ae4f144c)
+
+running 6 tests
+test capacity_errors_do_not_evict_or_retarget_live_or_detached_materials ... ok
+test actual_catalog_and_retained_animators_share_live_materials_and_detached_overlays ... ok
+test original_direct_child_order_live_flags_and_tracked_reparent_snapshots_match ... ok
+test scene_arena_initializes_all768_actual_native_object_slots_in_place ... ok
+test twenty_one_actual_static_constructions_match_literal_original_factory ... ok
+test actual_material_null_texture_removes_dimensions_and_all259_source_steps_match ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/symbol_scene_compact.rs (work/symbol-sampler/host-build/debug/deps/symbol_scene_compact-ca4b6b75bc08d17c)
+
+running 9 tests
+test group_live_reservation_reuses_equal_results_and_rolls_back_when_truly_full ... ok
+test compaction_never_merges_distinct_nan_payloads_or_signed_zero ... ok
+test full_value_pool_does_not_mutate_a_shared_owner_or_fail_an_identical_stencil_write ... ok
+test failed_bind_releases_provisional_node_and_does_not_create_a_holder ... ok
+test pressure_compaction_reloads_owner_handles_after_value_slots_move ... ok
+test all768_bindings_share_initial_values_then_mutate_independently ... ok
+test shared_values_preserve_reentrant_future_order_and_captured_overlay_materials ... ok
+test fifty_thousand_mixed_operations_match_the_unshared_owner_including_orphans ... ok
+test native_sized_controlled_animation_cycles_fit_without_eviction ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/symbol_scene_compact_reference.rs (work/symbol-sampler/host-build/debug/deps/symbol_scene_compact_reference-f3c3cb90c028fa76)
+
+running 6 tests
+test actual_catalog_and_retained_animators_share_live_materials_and_detached_overlays ... ok
+test capacity_errors_do_not_evict_or_retarget_live_or_detached_materials ... ok
+test original_direct_child_order_live_flags_and_tracked_reparent_snapshots_match ... ok
+test scene_arena_initializes_all768_actual_native_object_slots_in_place ... ok
+test twenty_one_actual_static_constructions_match_literal_original_factory ... ok
+test actual_material_null_texture_removes_dimensions_and_all259_source_steps_match ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/text_fit.rs (work/symbol-sampler/host-build/debug/deps/text_fit-e855d42e2a64ec2a)
+
+running 3 tests
+test contained_zero_scale_font_bounds_preserve_the_source_reset_transform ... ok
+test invalid_geometry_is_rejected_without_fabricating_a_fit ... ok
+test literal_original_fitting_matches_972_boxes_and_parent_transforms ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/text_layer.rs (work/symbol-sampler/host-build/debug/deps/text_layer-d0d6081e239f77bf)
+
+running 3 tests
+test geometry_fault_latches_before_a_future_can_be_retried_as_complete ... ok
+test shared_layer_preserves_delayed_birth_order_duplicate_tails_and_stale_handle_isolation ... ok
+test retained_owner_resources_match_all_6957_original_frames_with_actual_registration_timers ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/text_owners.rs (work/symbol-sampler/host-build/debug/deps/text_owners-9dffb16e538eac63)
+
+running 6 tests
+test in_place_initialization_keeps_surrounding_memory_and_mapped_end_targets ... ok
+test child_birth_order_follows_delay_callbacks_not_request_or_slot_order ... ok
+test owner_update_does_not_allow_overlapping_registration_traversals ... ok
+test old_native_handles_cannot_end_a_reused_text_slot_and_capacity_does_not_end_old_lookup ... ok
+test duplicate_keys_end_old_owners_but_preserve_both_real_tails_and_delay_queues ... ok
+test shared_registration_queues_match_original_live_array_callbacks_and_null_triggers ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/text_placement.rs (work/symbol-sampler/host-build/debug/deps/text_placement-34981257f913fd39)
+
+running 2 tests
+test empty_masks_and_invalid_geometry_never_create_a_guessed_anchor ... ok
+test original_gd_resource_positions_match_all_registered_offsets_and_sparse_masks ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/text_presentation.rs (work/symbol-sampler/host-build/debug/deps/text_presentation-66bf238518fe8914)
+
+running 3 tests
+test geometry_callback_pauses_the_same_traversal_and_rejects_invalid_bounds ... ok
+test early_end_waits_for_real_measurement_show_and_tail_completion ... ok
+test independent_original_entity_and_controller_widget_poses_and_signals ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/text_resources.rs (work/symbol-sampler/host-build/debug/deps/text_resources-5250a1c864bd0cfc)
+
+running 3 tests
+test projection_rejects_unrenderable_geometry_and_suppresses_hidden_resources ... ok
+test actual_resource_draws_match_every_pixel_of_independent_original_png_composites ... ok
+test original_font_hierarchy_measurement_and_live_fit_match_without_placeholder_widths ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/text_tween.rs (work/symbol-sampler/host-build/debug/deps/text_tween-ed16b74ef63bb547)
+
+running 2 tests
+test zero_tween_waits_for_a_later_object_update_and_invalid_requests_preserve_state ... ok
+test all_authored_text_vectors_and_future_order_match_literal_nt_replay ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/tile_animation.rs (work/symbol-sampler/host-build/debug/deps/tile_animation-7b57dee4b615e4c1)
+
+running 3 tests
+test bounds_fail_before_mutation_and_scoped_callbacks_cannot_be_crossed ... ok
+test shared_material_and_descriptor_writes_match_original_update_order ... ok
+test literal_tile_animator_materials_frames_callbacks_and_reentrancy_match ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/volume_controls.rs (work/symbol-sampler/host-build/debug/deps/volume_controls-3a77f0a214a65719)
+
+running 22 tests
+test a_short_physical_chord_never_changes_volume_or_leaks_a_release_tap ... ok
+test canonical_volume_ladder_round_trips_in_nineteen_clicks_each_way ... ok
+test physical_buttons::tests::hold_during_release_debounce_retains_previous_firmware_timing ... ok
+test physical_buttons::tests::hold_fires_at_700ms_once_and_suppresses_release_tap ... ok
+test physical_buttons::tests::chord_latch_survives_repressing_one_button ... ok
+test physical_buttons::tests::exactly_two_seconds_does_not_reset ... ok
+test physical_buttons::tests::hold_and_reset_timers_work_across_clock_wrap ... ok
+test physical_buttons::tests::joining_a_pending_single_press_consumes_both_buttons ... ok
+test physical_buttons::tests::long_chord_suppresses_holds_until_both_buttons_are_up ... ok
+test fresh_boot_defaults_to_ten_and_preserves_every_saved_percentage ... ok
+test physical_buttons::tests::more_than_two_seconds_resets_only_when_either_button_releases ... ok
+test physical_buttons::tests::raw_chord_shorter_than_debounce_still_consumes_release_bounces ... ok
+test physical_buttons::tests::short_chord_consumes_both_taps_and_rearms_after_release ... ok
+test physical_buttons::tests::short_bounces_do_not_become_a_tap ... ok
+test physical_buttons::tests::tap_waits_for_both_debounce_edges_and_fires_once ... ok
+test physical_holds_consume_release_without_a_second_volume_step ... ok
+test small_hold_only_returns_to_menu_and_large_hold_only_raises ... ok
+test volume_adjustments_pause_game_state_and_are_persisted_at_one_percent_resolution ... ok
+test selecting_volume_never_changes_saved_level_or_starts_playback ... ok
+test all_percentages_step_to_the_next_or_previous_grid_without_enabling_audio ... ok
+test every_saved_percentage_is_preserved_until_an_adjustment_and_round_trips ... ok
+test volume_percentage_uses_the_full_native_32px_bold_face ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/vs_assets.rs (work/symbol-sampler/host-build/debug/deps/vs_assets-d7ce57d11d9acd22)
+
+running 9 tests
+test malformed_external_assets_and_forged_selections_fail_before_blitting ... ok
+test all_original_clip_timelines_and_terminal_rate_gates_are_retained ... ok
+test body_overscan_crosses_columns_but_obeys_the_overall_grid_clip ... ok
+test numeric_public_draw_rejects_unsupported_values_and_never_escapes_the_grid ... ok
+test held_frame_cache_and_cleanup_opacity_preserve_the_underlay_and_endpoints ... ok
+test all_26_glyphs_decode_through_public_draw_into_the_caller_owned_cache ... ok
+test numeric_mask_filters_global_pixels_before_sampling_without_changing_other_pixels ... ok
+test every_production_body_block_matches_independent_uncompressed_source_crc ... ok
+test numeric_80_independent_canvas_goldens_preserve_source_blend_and_draw_order ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/vs_audio.rs (work/symbol-sampler/host-build/debug/deps/vs_audio-cdf7b9a776489d26)
+
+running 9 tests
+test base_seven_is_the_current_packed_original_gun_cocking_clip ... ok
+test landed_vs_has_only_landed_sound_and_a_100ms_wall_rate_limit ... ok
+test skull_uses_210gain_and_its_own_150ms_pool_limit ... ok
+test trigger_has_no_landing_sound_and_flute_starts_after_700ms ... ok
+test source_cocking_waits_1000ms_and_survives_cancel_phase_and_mode ... ok
+test rate_limited_gun_events_do_not_consume_pool_items_or_rng ... ok
+test separately_queued_cocking_callbacks_do_not_replace_each_other ... ok
+test cancel_stops_pending_and_playing_flute_without_other_vs_sounds ... ok
+test gun_pool_uses_each_of_three_original_variants_once_per_shuffled_cycle ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/vs_compositor.rs (work/symbol-sampler/host-build/debug/deps/vs_compositor-5b9b6cc899c829dc)
+
+running 2 tests
+test skipping_only_provably_covered_static_ink_preserves_the_complete_reel_composition ... ok
+test full_compositor_pixels_match_frozen_preoptimization_baseline ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.36s
+
+     Running tests/win_assets.rs (work/symbol-sampler/host-build/debug/deps/win_assets-8278e8acdea6f743)
+
+running 8 tests
+test source_shader_and_world_perpendicular_geometry_are_not_guessed_screen_lines ... ok
+test a_checked_decoded_cache_can_be_reused_without_flash_or_lz4 ... ok
+test native_winline_streams_two_rows_without_a_whole_texture_allocation ... ok
+test malformed_packs_and_undersized_caller_arenas_fail_before_drawing ... ok
+test source_loop_and_start_delay_boundaries_and_clipped_underlay_are_preserved ... ok
+test all_original_projected_frames_and_native_line_rows_match_png_pixels ... ok
+test green_texture_shader_and_projected_quads_match_140_independent_png_rasters ... ok
+test authentic_sticky_projection_matches_1286_independent_png_rasters ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.32s
+
+     Running tests/win_events.rs (work/symbol-sampler/host-build/debug/deps/win_events-e3f4750d4a52d2ae)
+
+running 11 tests
+test diagnostic_multiplier_inputs_keep_the_matched_prefix_and_group_base_amount ... ok
+test invalid_stakes_return_an_error_without_panicking ... ok
+test exact_amount_max_win_closure_still_requires_its_own_presentation_contract ... ok
+test malformed_line_tables_masks_and_totals_are_rejected ... ok
+test every_supported_stake_retains_all_local_evaluator_amounts_and_line_order ... ok
+test malformed_vs_flags_and_multiplier_overflow_reject_without_panicking ... ok
+test original_grouping_reaches_text_inputs_without_repaying_or_losing_metadata ... ok
+test signed_source_currency_boundary_is_preserved ... ok
+test unsupported_cinematics_and_cap_distribution_stay_explicit ... ok
+test every_vs_expansion_uses_actual_matched_columns_and_retained_base ... ok
+test retained_base_amount_does_not_change_the_previous_evaluator ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/win_firmware.rs (work/symbol-sampler/host-build/debug/deps/win_firmware-1570acfe73082f62)
+
+running 9 tests
+test missing_or_bad_inner_packs_disable_the_optional_effects_without_panicking ... ok
+test short_and_misaligned_arenas_are_rejected_before_reading_flash ... ok
+test damaged_payload_and_bad_draw_arguments_are_observable_failures ... ok
+test sticky_draws_match_the_player_and_reuse_only_the_encountered_decoded_frame ... ok
+test missing_and_corrupt_optional_effects_preserve_the_static_wild_in_the_complete_grid ... ok
+test train_composition_keeps_backings_uses_literal_depth_order_and_never_double_ticks ... ok
+test audio_polling_between_staggered_and_pending_cells_preserves_pixels_and_clocks ... ok
+test line_row_miss_counter_matches_actual_payload_reads_and_preserves_sticky_cache ... ok
+test checked_header_rejects_every_changed_identity_byte_even_with_valid_new_crc ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests/win_groups.rs (work/symbol-sampler/host-build/debug/deps/win_groups-c2bbfa5ca0e09158)
+
+running 2 tests
+test invalid_native_shapes_fail_without_touching_the_inputs ... ok
+test all_literal_source_groups_amounts_masks_counts_order_and_truthiness_match ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/win_keys.rs (work/symbol-sampler/host-build/debug/deps/win_keys-a93172e0270e3267)
+
+running 4 tests
+test bounded_encoding_rejects_without_truncation ... ok
+test intentional_collisions_and_distinct_order_are_preserved ... ok
+test leases_prevent_aliasing_and_eviction_until_all_real_owners_release ... ok
+test all_literal_original_key_spellings_match ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/win_presentation.rs (work/symbol-sampler/host-build/debug/deps/win_presentation-f9cc708a5cd6191b)
+
+running 6 tests
+test frame_selection_and_inputs_cannot_restart_or_corrupt_a_clip ... ok
+test natural_line_gate_resolves_at_reveal_not_at_an_arbitrary_award_age ... ok
+test future_gate_and_reveal_completion_are_independent_and_end_is_once ... ok
+test tile_clock_matches_literal_symbol_queue_and_animator_cadence ... ok
+test ordinary_turbo_flash_matches_original_nt_update_at_four_cadences ... ok
+test ordinary_showwin_dispatches_end_then_completes_while_idle_waits ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/win_run.rs (work/symbol-sampler/host-build/debug/deps/win_run-8ea30653796eb60a)
+
+running 5 tests
+test native_semantic_keys_use_cents_and_reject_unrepresentable_multiplier_metadata ... ok
+test source_summaries_preserve_full_grid_zero_base_and_per_win_f64_addition ... ok
+test waiting_tokens_and_cancellation_cannot_resolve_another_captured_round ... ok
+test genuine_paid_summary_drives_real_retained_text_until_its_start_gate_and_natural_disposal ... ok
+test actual_paid_and_purchased_train_awards_bind_all_source_requests_without_financial_mutation ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/win_sequence.rs (work/symbol-sampler/host-build/debug/deps/win_sequence-5afde57bd299ea7f)
+
+running 10 tests
+test cancellation_does_not_fake_visual_tail_completion ... ok
+test distinct_runs_reject_late_tokens_and_capacity_bounds ... ok
+test idle_uses_end_futures_real_initial_gate_and_gap ... ok
+test original_evaluated_text_constructor_goldens ... ok
+test init_is_parallel_and_zero_phases_require_future ... ok
+test registration_filters_preserve_wild_and_super_reduced_factor ... ok
+test literal_original_sequence_future_traces ... ok
+test serial_source_starts_next_only_after_real_future ... ok
+test summarized_source_order_and_join ... ok
+test train_minimum_is_constructed_concurrently_not_trailing ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

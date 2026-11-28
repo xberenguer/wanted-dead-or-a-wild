@@ -1,0 +1,17 @@
+{
+  "host_tests": 602,
+  "host_executables": 99,
+  "failed": 0,
+  "sampler_tests": 9,
+  "literal_world_camera_cases": 320,
+  "world_matrix_max_absolute_error": 0,
+  "world_matrix_bit_exact": true,
+  "visibility_cases": 512,
+  "rounding_cases": 9,
+  "alpha_sort_camera_directions": 2,
+  "primitive": "literal original centered quad, UVs and triangles",
+  "native_installed_version": "0.2.14",
+  "new_sdk_build": false,
+  "flashed": false,
+  "published": false
+}

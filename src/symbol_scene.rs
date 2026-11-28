@@ -507,3 +507,18 @@ impl<const N: usize, const E: usize> Scene for Graph<N, E> {
 }
 
 pub mod compact;
+
+/// Read-only view used by draw samplers; reading cannot trigger copy-on-write.
+pub trait ReadScene: Scene<Surface = Surface> {
+    fn surface(&self, e: Element) -> Result<&Surface, Error>;
+    fn holder_flags(&self, s: Symbol) -> Result<u32, Error>;
+}
+impl<const N: usize, const E: usize> ReadScene for Graph<N, E> {
+    fn surface(&self, e: Element) -> Result<&Surface, Error> {
+        Graph::surface(self, e)
+    }
+    fn holder_flags(&self, s: Symbol) -> Result<u32, Error> {
+        Graph::holder_flags(self, s)
+    }
+}
+pub mod sampler;

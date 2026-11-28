@@ -94,7 +94,7 @@ root lifetimes, rendering and frame rate still need live verification.
 [Compact validation and target probe](evidence/v0.2.14-compact-scene/README.md) ·
 [Earlier unshared checkpoint](evidence/v0.2.14-symbol-scene/README.md).
 
-Full prototype cloning/reset/blur, complete transforms and camera sampling,
+[Read-only source transforms and camera sampling](SYMBOL_SAMPLER.md) now pass the original-code oracle. Full prototype cloning/reset/blur, texture raster integration,
 Spine, shader/text/line/tween/action scene composition, actual Game completion
 wiring and sustained 30 FPS remain unfinished. No math, RNG, volume policy,
 installed firmware or public release changed in this step.

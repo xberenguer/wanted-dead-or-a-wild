@@ -1,0 +1,16 @@
+{
+  "target": "xtensa-esp32s3-none-elf",
+  "warnings_denied": true,
+  "sizes_bytes": {
+    "scene": 46360,
+    "packet": 360,
+    "sort_key": 32,
+    "actor_extras": 536
+  },
+  "entry_frames_bytes": {
+    "sample_wrapper": 1088,
+    "sort_wrapper": 32
+  },
+  "assembly_sha256": "3c816d57014ad8ed7cfd4847997028fb3841abdebc732a866da7fa7cf80ea774",
+  "scope": "Function entry frames only, not complete stack peaks; no SDK/native link/allocation/FPS acceptance. Packets can be streamed; full-scene scratch capacity still needs admission."
+}

@@ -821,3 +821,14 @@ impl<const N: usize, const E: usize, const NS: usize, const MS: usize> Scene
         Ok(())
     }
 }
+
+impl<const N: usize, const E: usize, const NS: usize, const MS: usize> super::ReadScene
+    for Graph<N, E, NS, MS>
+{
+    fn surface(&self, e: Element) -> Result<&Surface, Error> {
+        Graph::surface(self, e)
+    }
+    fn holder_flags(&self, s: Symbol) -> Result<u32, Error> {
+        Graph::holder_flags(self, s)
+    }
+}

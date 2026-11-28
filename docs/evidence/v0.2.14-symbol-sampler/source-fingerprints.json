@@ -1,0 +1,21 @@
+{
+  "src/symbol_scene.rs": "6cb989db449e399cc31481c1339a20e2460d839a550db2d5b647780f67dbec60",
+  "src/symbol_scene/compact.rs": "14a11c595f733391d68a992aba89fab148a03cce444bd293f3dcccec58e34308",
+  "src/symbol_scene/sampler.rs": "ef50faf3e0b70dc29e8500e3560eb7d43dc43045f52fc2ca2a413708b50a3e2e",
+  "tests/symbol_sampler.rs": "41f8fcbd2f7a113fda3789cfcb65964a664ae3831f6c64d75fa0b0ae689feaaa",
+  "tools/capture_symbol_sampler.py": "2c5a76ac1f50535ec734dc219350ae59f33c46bde0b78a2e65b9c38b366d32cc",
+  "tests/fixtures/symbol_sampler/cases.tsv": "8f6b65bbe94e34a915e08ce74410ecacd241099ed9e8e7545eab45451c32b643",
+  "tests/fixtures/symbol_sampler/primitive.json": "9a7ac59bce61bc612cc973ee1e4ca518b5b52423910fa030d9b1bc7b5dd7dcc4",
+  "tests/fixtures/symbol_sampler/primitive.tsv": "fa285a3ef9afabafb19bf88438452fd5c559e01d5b0fa64d27364c44be55d7a3",
+  "tests/fixtures/symbol_sampler/probe.cjs": "bde5ee0b6b2ce801aaa18303f34619f1dba6de86d64f907804c916d8692777ee",
+  "tests/fixtures/symbol_sampler/round.tsv": "5f08ce2ae605adab9563a1c9452e3dc239c1a6ccda0ab3ce1a86fc06b4d6d7e9",
+  "tests/fixtures/symbol_sampler/sort.json": "2bb5c95cee3c7f122ab55534da6dcd40cb150ff24ee49faf1934ec67c7108540",
+  "tests/fixtures/symbol_sampler/sort.tsv": "933b7012a92de2c516e057cba150ca8e020bbb6c4368ebd7a938f17ea7377a4d",
+  "tests/fixtures/symbol_sampler/source.json": "d27072a73fb0cf8f8ce3b546223363464cb9cc07373463722a4d62485ceebe70",
+  "tests/fixtures/symbol_sampler/visibility.tsv": "c0e980c02e9580e89179173558d95d98fd4fa66db17584768ed9cbdc92e8b445",
+  "docs/evidence/v0.2.14-symbol-sampler/target-probe/.cargo/config.toml": "1bd61981f4816fc84f2567f90a32c57c7982f8290ac76f9742358262a76b9821",
+  "docs/evidence/v0.2.14-symbol-sampler/target-probe/Cargo.lock": "caefc146c8d173f9384ecd1bdab8e6443048cdb6a5c9a1911a4ee91033bc9749",
+  "docs/evidence/v0.2.14-symbol-sampler/target-probe/Cargo.toml": "8825d6e036e8c19ee42266a7393ab63b37c54d012fc69272aae60e91ffec4f34",
+  "docs/evidence/v0.2.14-symbol-sampler/target-probe/lib.rs": "d6f11634d6753c52d3778555d4bb44630a74b441a16acde7b51c6fa12ae63cc3",
+  "tests/fixtures/symbol_sampler/README.md": "5c2e2e2bdae9fc7ab43b82dc478b553c673a4ff82cfeb4f659e06ca540f3c53a"
+}

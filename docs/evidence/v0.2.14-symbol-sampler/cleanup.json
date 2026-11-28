@@ -1,0 +1,33 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-sampler",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 6307840000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-sampler/xtensa-build",
+      "logical_bytes": 111653452,
+      "last_modified": 1795886803.8580062
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-sampler/host-build",
+      "logical_bytes": 3754649491,
+      "last_modified": 1795886626.560116
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-sampler/xtensa-build",
+      "logical_bytes": 111653452,
+      "last_modified": 1795886803.8580062
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-sampler/host-build",
+      "logical_bytes": 3754649491,
+      "last_modified": 1795886626.560116
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9338880000,
+  "reclaimed_bytes": 3031040000
+}
