@@ -1,0 +1,45 @@
+{
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "functions": {
+    "calculate": {
+      "source": "function(){for(var e=this._diffuseTileProps,t=e.keys();t.hasNext();){var n,i,s,a,r,l=e.get(t.next()),o=l.tile;null!=o&&(n=o.innerTex,r=l.uvScale,i=l.uvMargin,s=l.uvOffset,(a=l.uvPosition).x=o.x/n.width,a.y=o.y/n.height,r.x=o.width/n.width,r.y=o.height/n.height,a=null!=l.fixedWidth?l.fixedWidth:o.width,r=null!=l.fixedHeight?l.fixedHeight:o.height,i.x=null!=l.fixedWidth?(a-o.width)/a:0,i.y=null!=l.fixedHeight?(r-o.height)/r:0,s.x=null!=l.fixedWidth?o.dx/n.width:0,s.y=null!=l.fixedHeight?o.dy/n.height:0)}}",
+      "offset": 853945,
+      "sha256": "ba6bcb5d51bc1eccb46d8a99a79e8a4b593d7614b05fd7963bbf65b41c44fcf4"
+    },
+    "shader": {
+      "source": "function(e){if(null!=e){e.uvRotation__=this._uvRotation,e.uvRotationFit__=this._uvRotationFit;var t=Math.cos(this._uvRotation),n=Math.sin(this._uvRotation),i=e.tileRotation__,s=t,a=-n,r=n,l=null==t?1:t;null==n&&(r=0),null==a&&(a=0),i.x=s=null==t?0:s,i.y=a,i.z=r,i.w=l;for(var o=this._diffuseTileProps,h=o.keys();h.hasNext();){var u=h.next(),c=o.get(u),_=c.tile;if(null!=_){var d=_.innerTex;switch(u){case 0:e.texture__=d;break;case 1:e.texture2__=d;break;default:throw nr.thrown(\"diffuse map index \"+u+\" not supported\")}var p,m,_=c.uvPosition,f=c.uvScale,g=c.uvMargin,x=c.uvOffset,A=ve.fromBacking(new be(.5/d.width,.5/d.height,null,null)),w=ve.fromBacking(new be(_.x,_.y,_.x+f.x,_.y+f.y)),A=ve.fromBacking(new be(w.x+A.x,w.y+A.y,w.z-A.x,w.w-A.y)),y=ve.fromBacking(new be(f.x/(1-g.x),f.y/(1-g.y),null,null)),b=_.x,v=(b=null==b||null==(v=x.x)?null:b-v,_.y),C=(p=null==v||null==(p=x.y)?null:v-p,_.z),k=(C=null==C||null==(k=x.z)?null:C-k,_.w),b=(x=null==k||null==(x=x.w)?null:k-x,ve.fromBacking(new be(null!=b?b:_.x,null!=p?p:_.y,null!=C?C:_.z,null!=x?x:_.w)));if(1!=c.uvRepeat.x||1!=c.uvRepeat.y)m=!0;else switch(d.wrap._hx_index){case 0:m=!1;break;case 1:m=!0;break;case 2:throw new nr(\"Mirror type not supported\")}_=m?(C=f.x*g.x*.5,x=f.y*g.y*.5,ve.fromBacking(new be(C<0?0:C,x<0?0:x,null,null))):ve.fromBacking(new be(null,null,null,null)),e.uvRepeatEnable__[u]=m?1:0,e.uvRepeat__[u]=ve.to3dPoint(c.uvRepeat),e.domainIntervals__[u]=ve.to3dPoint(y),e.domainOffsets__[u]=ve.to3dPoint(_),e.tilePositions__[u]=ve.to3dPoint(b);var f=_,g=b.x,c=(x=null==g||null==(C=f.x)?null:g-C,b.y),g=(_=null==c||null==(y=f.y)?null:c-y,b.z),y=(c=null==g||null==(C=f.z)?null:g-C,b.w);C=null==y||null==(g=f.w)?null:y-g,e.tileOffsets__[u]=ve.to3dPoint(ve.fromBacking(new be(null!=x?x:b.x,null!=_?_:b.y,null!=c?c:b.z,null!=C?C:b.w))),e.tileBounds__[u]=ve.toVector4(w),e.tileClampBounds__[u]=ve.toVector4(A)}}}}",
+      "offset": 854473,
+      "sha256": "3e8d188e627374a976fb019a840fc27a7c7b4a2c3129cd8022b171383b5feb59"
+    },
+    "backing": {
+      "source": "function(e){return e}",
+      "offset": 248117,
+      "sha256": "a49638d8022f7aab03c73c958414cc898744f0e50048337a42fbe3adf38c46a3"
+    },
+    "point": {
+      "source": "function(e){var t,n,i;return null==e?null:(t=null!=(i=e.x)?i:0,n=null!=(i=e.y)?i:0,e=null!=(i=e.z)?i:0,new Ol(t=null==t?0:t,n=null==n?0:n,e=null==e?0:e))}",
+      "offset": 248327,
+      "sha256": "799f2313bf29854511322a6f211b6fcdbefe03d45b70737fb2931b7bd2ea2aeb"
+    },
+    "vector": {
+      "source": "function(e){var t,n,i,s;return null==e?null:(t=null!=(s=e.x)?s:0,n=null!=(s=e.y)?s:0,i=null!=(s=e.z)?s:0,e=null!=(s=e.w)?s:1,new Y(t=null==t?0:t,n=null==n?0:n,i=null==i?0:i,e=null==e?1:e))}",
+      "offset": 248495,
+      "sha256": "63559c25d5218d09ef0a9eb4b6ee55647c9eaf71698c2da2b02dbc4838015efa"
+    },
+    "properties": {
+      "source": "function(e,t,n,i,s,a,r,l){this.fixedHeight=null,this.fixedWidth=null,this.uvRepeat=ve.fromBacking(new be(1,1,0,null)),this.uvMargin=ve.fromBacking(new be(0,0,0,null)),this.uvScale=ve.fromBacking(new be(0,0,0,null)),this.uvPosition=ve.fromBacking(new be(0,0,0,null)),this.uvOffset=ve.fromBacking(new be(0,0,0,null)),this.tile=e,null!=t&&(this.uvOffset=t),null!=n&&(this.uvPosition=n),null!=i&&(this.uvScale=i),null!=s&&(this.uvMargin=s),null!=a&&(this.uvRepeat=a),null!=r&&(this.fixedWidth=r),null!=l&&(this.fixedHeight=l)}",
+      "sha256": "e09a059322e8e4bee4d0db929b55d9ef5b9ff67435b43cec53ae3fc18c7da88f",
+      "offset": 856995
+    },
+    "atlas_item": {
+      "source": "function(e,t){var n=e.xy[0],i=e.xy[1],s=e.size[0],a=e.size[1],r=e.orig[0],l=e.orig[1],o=e.offset[0],h=l-(a+e.offset[1]),e=this.createScale9Tile(e,t);return{width:r,height:l,t:t.sub(n,i,s,a,o,h),scale9:e}}",
+      "sha256": "da8bb3fc368851b2c8c68c32e7dc89340a2f289dcade2de1d076646a2cae3b35",
+      "offset": 146348
+    },
+    "scale9": {
+      "source": "function(e,t){var n,i,s,a,r,l,o,h,u;return null==e.split?null:(n=e.xy[0],i=e.xy[1],s=e.split[0],a=e.split[1],r=e.size[0]-(s+a),l=e.split[2],o=e.split[3],h=e.size[1]-(l+o),u=e.offset[0],e=e.offset[1],{tl:t.sub(n,i,s,l,u,e),tm:t.sub(n+s,i,r,l,u,e),tr:t.sub(n+s+r,i,a,l,u,e),ml:t.sub(n,i+l,s,h,u,e),mm:t.sub(n+s,i+l,r,h,u,e),mr:t.sub(n+s+r,i+l,a,h,u,e),bl:t.sub(n,i+l+h,s,o,u,e),bm:t.sub(n+s,i+l+h,r,o,u,e),br:t.sub(n+s+r,i+l+h,a,o,u,e)})}",
+      "sha256": "32db0eaa98360bfdb956b6f232133552b1e6ec64fca38c53b94637438d4d87ed",
+      "offset": 145896
+    }
+  }
+}

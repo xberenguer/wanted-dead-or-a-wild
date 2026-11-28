@@ -1,0 +1,17 @@
+{
+  "target": "xtensa-esp32s3-none-elf",
+  "warnings_denied": true,
+  "sizes_bytes": {
+    "mapping": 616,
+    "shader_uniforms": 240,
+    "nullable_properties": 352,
+    "region": 20
+  },
+  "generated_region_records_bytes": 12580,
+  "entry_frames_bytes": {
+    "resolve_wrapper": 656,
+    "packet_mapping_wrapper": 656
+  },
+  "assembly_sha256": "8314e604422b3d99090c5bdf6bfb8f8254a8d5c859b49e198e0e985b2ecf982b",
+  "scope": "No SDK/native link, full-stack peak, texture shader execution, raster pixels or FPS acceptance. Values may be streamed; no new persistent scene arena is allocated by this API."
+}

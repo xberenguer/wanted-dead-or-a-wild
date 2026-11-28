@@ -1,0 +1,19 @@
+{
+  "host_tests": 606,
+  "host_executables": 100,
+  "failed": 0,
+  "new_tests": 4,
+  "atlas_regions": 629,
+  "atlases": 16,
+  "literal_material_cases": 1013,
+  "literal_functions": 8,
+  "native_animation_definitions_exercised": 22,
+  "controlled_updates": 1408,
+  "finite_comparison_tolerance": "1e-14*(1+abs(expected)); zeros and infinities bit-compared, nullable presence compared, NaN classification compared",
+  "fixture_cases_sha256": "d3dbaeaa31983fd85f30e672c8c5b1a8e49b3d7f385cd46f54321e551316a63d",
+  "installed_version": "0.2.14",
+  "sdk_build": false,
+  "flashed": false,
+  "published": false,
+  "ci_workflow_updated": true
+}

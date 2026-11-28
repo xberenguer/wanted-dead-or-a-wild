@@ -1,0 +1,33 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-uv",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 6430720000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-uv/xtensa-build",
+      "logical_bytes": 112290035,
+      "last_modified": 1795887569.795214
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-uv/host-build",
+      "logical_bytes": 3593011009,
+      "last_modified": 1795887565.864414
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-uv/xtensa-build",
+      "logical_bytes": 112290035,
+      "last_modified": 1795887569.795214
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-uv/host-build",
+      "logical_bytes": 3593011009,
+      "last_modified": 1795887565.864414
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9338880000,
+  "reclaimed_bytes": 2908160000
+}

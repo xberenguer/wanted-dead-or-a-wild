@@ -34,7 +34,7 @@ stack peaks. Packets can be streamed rather than retaining one full packet per
 mesh. Full sort scratch/lifetime capacity must be admitted before native use.
 
 The original square-camera oracle is not a replacement for the actual round
-screen fit. Texture trim/UV mapping, packed 64/96 canvas conversion, alpha/depth/
+screen fit. [Original atlas/UV property and uniform mapping](SYMBOL_UV.md) now passes a separate literal-source oracle. Shader execution, packed 64/96 canvas conversion, alpha/depth/
 culling/stencil raster behavior, prototype clone/reset/blur, Spine/text/line/
 tween/action composition, real completion gates and sustained 30 FPS remain
 open. No SDK build, device flash, RNG/math change or GitHub publication occurs

@@ -1,0 +1,19 @@
+{
+  ".github/workflows/host.yml": "d3ab235c26d1e206ef629d4d9c1a670185c0c041a6138d036556421fc564c497",
+  "src/symbol_scene.rs": "e92170b43993bf01454374c9cb00656fdb6c9618d07e543470318911b91bcf9c",
+  "src/symbol_scene/uv.rs": "404505e0d910d44dcd336570f9ce3ef0d3cc1dc968086e1e5d2a4f439417650f",
+  "src/symbol_scene/uv/generated.rs": "4f8904a977cafa9ae0dea43acf3ab353ea3186d746807380f64c0c63b912b8c8",
+  "tests/symbol_uv.rs": "5cc34a6e36ef4414ed2fe1419d0ea148f23dc70fd2c73a5280c3e5ca130abb3d",
+  "tools/generate_symbol_uv.py": "93b5ba65a5203a6016ce49996435b78afd35572d8a4cb66462f8a004dc1a837e",
+  "tests/fixtures/symbol_uv/README.md": "798affb4f87fc7600b422c103eb4cf05d418c8bbd077ca6c66a7f490c823ae38",
+  "tests/fixtures/symbol_uv/atlas.json": "0c111da418e2394521baa2e8b67d7d2287c9dca64335e8a9f681b40742451dfa",
+  "tests/fixtures/symbol_uv/cases.tsv": "d3dbaeaa31983fd85f30e672c8c5b1a8e49b3d7f385cd46f54321e551316a63d",
+  "tests/fixtures/symbol_uv/probe.cjs": "d10c8275763e3d3add90ed197c367388f0dbc9ddbef199d38abbd46a46ca154f",
+  "tests/fixtures/symbol_uv/regions.tsv": "cb1296c064ecc56608aed78e0e498ca3b42f0a02ec8abab227514ff102a1f2c2",
+  "tests/fixtures/symbol_uv/routes.tsv": "91c86e860c117c9d9b3f4f8924e1ea5f2d448903825a6be9403561db530c583a",
+  "tests/fixtures/symbol_uv/source.json": "652646dccaf8fb3e5cc3e1a4e00d3d2e1488954e89a4ecc273b0f822cbba0190",
+  "docs/evidence/v0.2.14-symbol-uv/target-probe/.cargo/config.toml": "1bd61981f4816fc84f2567f90a32c57c7982f8290ac76f9742358262a76b9821",
+  "docs/evidence/v0.2.14-symbol-uv/target-probe/Cargo.lock": "70ff788b439edb8ab449aab059df3f65d1ce3a5d38769ac46719e236358fd817",
+  "docs/evidence/v0.2.14-symbol-uv/target-probe/Cargo.toml": "9860609af958eb989756ebb435bd0e393d6535437924a130d8b50ac5c63554db",
+  "docs/evidence/v0.2.14-symbol-uv/target-probe/lib.rs": "9c4d788dd0bf48981ebfdd68682e51cdfaaa44c3d07f22c2bb5a14eb3ee0910f"
+}

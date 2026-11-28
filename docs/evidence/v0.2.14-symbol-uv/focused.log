@@ -1,0 +1,12 @@
+   Compiling wanted-round v0.2.14 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [optimized] target(s) in 4.74s
+     Running tests/symbol_uv.rs (work/symbol-uv/host-build/debug/deps/symbol_uv-c6b378937df3a864)
+
+running 4 tests
+test actual_surface_slots_dimensions_nulls_and_actor_vector_tails_are_independent ... ok
+test all629_literal_atlas_loader_regions_match_native_texture_keys ... ok
+test retained_animators_project_their_current_material_through_original_atlas_uniforms ... ok
+test all1013_literal_uv_property_and_shader_uniform_cases_match ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

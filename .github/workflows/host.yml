@@ -75,6 +75,12 @@ jobs:
         run: |
           node tests/fixtures/symbol_animation/probe.cjs
           node tests/fixtures/symbol_animation/shared.cjs
+      - name: Compare original tile construction, transforms and texture mapping
+        run: |
+          node tests/fixtures/symbol_scene/probe.cjs
+          node tests/fixtures/symbol_sampler/probe.cjs
+          node tests/fixtures/symbol_uv/probe.cjs
+          python3 tools/generate_symbol_uv.py
       - name: Compare original renderer admission and generated registrations
         run: |
           node tests/fixtures/renderer_admission/replay.cjs
