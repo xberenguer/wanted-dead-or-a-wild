@@ -25,6 +25,7 @@ mod vs_final_cache;
 pub mod vs_renderer;
 pub mod win_assets;
 pub mod win_groups;
+pub mod win_events;
 pub mod win_presentation;
 pub mod win_sequence;
 pub mod text_tween;

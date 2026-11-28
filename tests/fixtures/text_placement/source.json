@@ -1,0 +1,120 @@
+{
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "functions": {
+    "area": {
+      "source": "function(n){var i=this.mW-1,s=this.mH-1,a=0,r=0;return this.eachCells(function(e,t){e==n&&(i=0|Math.min(i,t.x),s=0|Math.min(s,t.y),a=0|Math.max(a,t.x),r=0|Math.max(r,t.y))}),new V(i,s,a-i+1,r-s+1)}",
+      "sha256": "d76cf09efb3c2d19e220aad28f0601c94ce4c014653fddf2d6e7d03b3608d1a3",
+      "utf8_offset": 1063515
+    },
+    "position": {
+      "source": "function(i,s){var a=this,e=new el(this.mW,this.mH);return e.forEach(function(e,t,n){return{x:.5*i+t*i-i*a.mW*.5,y:-(.5*s+n*s-s*a.mH*.5)}}),e.columnIndexes=this.columnIndexes,e}",
+      "sha256": "2053feb26bd4da84613a92c80cb6d66578c806b8fd41dfc94d02d4bc5f076346",
+      "utf8_offset": 1063722
+    },
+    "start": {
+      "source": "function(x,e,t,n,i,A){null==i&&(i=Kg.None);var s,w=this;if(\"0\"==x.winAmount)return null;switch(i._hx_index){case 0:s=!i.v;break;case 1:s=!1}if(s)return null;for(var y=null!=x.winMultipliers,a=x.mask,r=this._model.get_width(),l=this._model.get_height(),o=a.split(\"\"),h=new Array(o.length),u=0,c=o.length;u<c;){var _=u++;h[_]=\"1\"==o[_]}var b,v,C,k,S,M,B,I,T,E,a=new el(r,l,h),r=this.getSymbolGrid(t);return null==n&&(n=r),this.filter(new id(x,[tr.parseInt(x.symbol)],e,null,null,null))?(o=this._instances,l=rl.id(x),Object.prototype.hasOwnProperty.call(o.h,l)&&this.end(x),b=this.createInstance(x,t),r=this._model.currentGrid.position(this._model.get_symSize().x,this._model.get_symSize().y),v=a.getValArea(!0),n=r.mData[v.y*r.mW+v.x],e=r.mData[(v.y+v.h-1)*r.mW+(v.x+v.w-1)],t=l=null==(l=n.x)?0:l,r=a=null==(a=n.y)?0:a,l=null==(l=e.x)?0:l,a=null==(a=e.y)?0:a,t=l=null==(l=.5*((t=null==t?0:t)+(null==l?0:l)))?0:l,k=t=null==t?0:t,C=r=null==(r=a=null==(a=.5*((r=null==r?0:r)+(null==a?0:a)))?0:a)?0:r,n=Dg.divMod(Rg.parseString(x.winAmount),new Fg(0,100)),e=(e=>{for(;e.length<2;)e=\"0\"+e;return e})(Dg.toString(n.modulus)),S=parseFloat((null==n.quotient?\"null\":Dg.toString(n.quotient))+\".\"+e),M=z1.trigger(),B=z1.trigger(),I=z1.trigger(),T=z1.trigger(),E=z1.trigger(),null!=this._config.onMultiplierStart&&B.listen(function(e){w._config.onMultiplierStart(e)}),null!=this._config.onMultiplierApply&&M.listen(function(e){w._config.onMultiplierApply(e)}),null!=this._config.onMultiplierRemove&&I.listen(function(e){w._config.onMultiplierRemove(e)}),null!=this._config.onShow&&T.listen(function(e){w._config.onShow(e)}),null!=this._config.onMultipliedResult&&E.listen(function(e){w._config.onMultipliedResult(e)}),this.after(this._config.delay).handle(function(){for(var e=w._config.multiplierResource,r=new Ws(new Ys(w._config.resource,null==e?w._config.resource:e,null,null,null,null,ve.fromBacking(new be(k+w._config.offset.x,C+w._config.offset.y,w._config.offset.z+.1,null)),w._config.thousandSeparator,!1)),t=(r.showSignal.listen(function(e){T.handlers.invoke(e)}),r.multiplySignal.listen(function(e){M.handlers.invoke(e)}),r.multiplyStartSignal.listen(function(e){B.handlers.invoke(e)}),r.multiplyRemoveSignal.listen(function(e){I.handlers.invoke(e)}),r.multiplyResultSignal.listen(function(e){E.handlers.invoke(e)}),(new He).add(new F).add(r)),n=(w._model.owner.addChild(t),r.getDuration()),i=w._config.startTweens,s=null!=i?i:[],a=new Array(s.length),l=0,o=s.length;l<o;){switch((u=s[h=l++])._hx_index){case 0:case 1:case 2:case 3:c=u.v.duration;break;case 4:throw nr.thrown(\"Custom tweens in text start tweens is not supported.\")}a[h]=c}for(var h,u,c=t1.max(a),s=null!=(i=w._config.endTweens)?i:[],a=new Array(s.length),l=0,o=s.length;l<o;){switch((u=s[h=l++])._hx_index){case 0:case 1:case 2:case 3:i=u.v.duration;break;case 4:throw nr.thrown(\"Custom tweens in text end tweens is not supported.\")}a[h]=i}b.endDuration=t1.max(a),b.runDuration=Math.max(n,c),b.maxDuration=Math.max(w._configDuration,b.runDuration)+w._config.delay;var _,n=new fd(t,w._config.delay);switch(b.data=n,w._config.multipliedCountupStyle._hx_index){case 2:case 3:_=!0;break;default:_=!1}null!=A&&A(jf.AreaWin(x,\"presentWinText\",v));var d,p,m=new B1,f=(e=null!=(i=t._compMap)?i.h[F.BASE_NAME]:null)instanceof F?e:null,g=w._config.skipMultipliedBase&&y,t=r,l=g?w._config.multipliedCountupStyle:w._config.countupStyle,o=g?x.winMultipliers:null;e=g?(p=Dg.divMod(Rg.parseString(x.baseWinAmount),new Fg(0,100)),d=(e=>{for(;e.length<2;)e=\"0\"+e;return e})(Dg.toString(p.modulus)),parseFloat((null==p.quotient?\"null\":Dg.toString(p.quotient))+\".\"+d)):null,p=g||!y||_?S:(p=Dg.divMod(Rg.parseString(x.baseWinAmount),new Fg(0,100)),d=(e=>{for(;e.length<2;)e=\"0\"+e;return e})(Dg.toString(p.modulus)),parseFloat((null==p.quotient?\"null\":Dg.toString(p.quotient))+\".\"+d)),G.and(t.show(new _h(p,l,e,null,null,null,o,null,null,null,null),!1,!0,!0,y,function(){var e=null==w._config.startTweens?G.NOISE:G.map(z.tween(f.object,w._config.startTweens),function(e){return null});f.object.set_visible(!0),e.handle(function(){m.trigger(null)})}),m).handle(function(){function e(){var e;return null==w._configDuration&&null!=(e=b.trigger)&&e.trigger(null),b.showTrigger.trigger(null)}var t,n,i,s,a;!y||_||g?e():(t=r,n=S,i=w._config.multipliedCountupStyle,s=Dg.divMod(Rg.parseString(x.baseWinAmount),new Fg(0,100)),a=(e=>{for(;e.length<2;)e=\"0\"+e;return e})(Dg.toString(s.modulus)),t.show(new _h(n,i,parseFloat((null==s.quotient?\"null\":Dg.toString(s.quotient))+\".\"+a),null,null,null,x.winMultipliers,null,null,null,null),!1,!0,!1,y).handle(e))}),null!=w._configDuration&&w.after(w._configDuration).handle(function(){var e=b.trigger;null!=e&&e.trigger(null)}),b.completeTrigger.handle(he(D=n.text,D.dispose))}),b.trigger):null}",
+      "sha256": "57ace531192edcd9b2802a1f03b584c627f3bd8d09dc2404e031adc14a9d1d13"
+    }
+  },
+  "offset_assignments": [
+    {
+      "variant": 0,
+      "offset_name": "b",
+      "expression": "ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_utf8_offset": 1238757,
+      "assignment": "b=ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_sha256": "5d902f5b03c00b6c5353bb33b10bd1f0a1081fe11846d204deddb5268f49e588",
+      "registration_utf8_offset": 1238832
+    },
+    {
+      "variant": 1,
+      "offset_name": "b",
+      "expression": "ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_utf8_offset": 1239869,
+      "assignment": "b=ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_sha256": "5d902f5b03c00b6c5353bb33b10bd1f0a1081fe11846d204deddb5268f49e588",
+      "registration_utf8_offset": 1239943
+    },
+    {
+      "variant": 2,
+      "offset_name": "b",
+      "expression": "ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_utf8_offset": 1240473,
+      "assignment": "b=ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_sha256": "5d902f5b03c00b6c5353bb33b10bd1f0a1081fe11846d204deddb5268f49e588",
+      "registration_utf8_offset": 1240547
+    },
+    {
+      "variant": 3,
+      "offset_name": "b",
+      "expression": "ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_utf8_offset": 1241484,
+      "assignment": "b=ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_sha256": "5d902f5b03c00b6c5353bb33b10bd1f0a1081fe11846d204deddb5268f49e588",
+      "registration_utf8_offset": 1241558
+    },
+    {
+      "variant": 4,
+      "offset_name": "b",
+      "expression": "ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_utf8_offset": 1242495,
+      "assignment": "b=ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_sha256": "5d902f5b03c00b6c5353bb33b10bd1f0a1081fe11846d204deddb5268f49e588",
+      "registration_utf8_offset": 1242570
+    },
+    {
+      "variant": 5,
+      "offset_name": "C",
+      "expression": "ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_utf8_offset": 1244998,
+      "assignment": "C=ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_sha256": "bb433ae26ddc0abb0743ed3c17f8d8d651b1a5a3c37785601aa654e7464d7866",
+      "registration_utf8_offset": 1245190
+    },
+    {
+      "variant": 6,
+      "offset_name": "C",
+      "expression": "ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_utf8_offset": 1247360,
+      "assignment": "C=ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_sha256": "bb433ae26ddc0abb0743ed3c17f8d8d651b1a5a3c37785601aa654e7464d7866",
+      "registration_utf8_offset": 1247553
+    },
+    {
+      "variant": 7,
+      "offset_name": "b",
+      "expression": "ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_utf8_offset": 1248230,
+      "assignment": "b=ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_sha256": "5d902f5b03c00b6c5353bb33b10bd1f0a1081fe11846d204deddb5268f49e588",
+      "registration_utf8_offset": 1248422
+    },
+    {
+      "variant": 8,
+      "offset_name": "C",
+      "expression": "ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_utf8_offset": 1256579,
+      "assignment": "C=ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_sha256": "bb433ae26ddc0abb0743ed3c17f8d8d651b1a5a3c37785601aa654e7464d7866",
+      "registration_utf8_offset": 1256778
+    },
+    {
+      "variant": 9,
+      "offset_name": "C",
+      "expression": "ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_utf8_offset": 1259016,
+      "assignment": "C=ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_sha256": "bb433ae26ddc0abb0743ed3c17f8d8d651b1a5a3c37785601aa654e7464d7866",
+      "registration_utf8_offset": 1259216
+    },
+    {
+      "variant": 10,
+      "offset_name": "C",
+      "expression": "ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_utf8_offset": 1261455,
+      "assignment": "C=ve.fromBacking(new be(0,0,.1,null))",
+      "assignment_sha256": "bb433ae26ddc0abb0743ed3c17f8d8d651b1a5a3c37785601aa654e7464d7866",
+      "registration_utf8_offset": 1261722
+    }
+  ]
+}

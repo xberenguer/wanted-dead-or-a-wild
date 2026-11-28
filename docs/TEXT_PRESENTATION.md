@@ -58,6 +58,27 @@ including its pinned no_std libm dependency, typechecks for
 
 ## Remaining live integration
 
+The connected native reel session now captures `Award.wins` once per admitted
+run, together with its actual frozen pooled bindings. The `win_events` adapter
+validates the local evaluation, expands actual VS columns as the evaluator did,
+and retains line-prefix multipliers and the already evaluated base values.
+Its original-Pc grouping produces owned events and source currency-unit inputs
+for the retained text Actor. It never pays, consumes outcome words or divides a
+rounded payout to guess a base amount. Native line/multiplier order remains an
+explicit local policy, not recovered original server ordering. Duel/Dead/
+Showdown and capped presentation contracts remain separate; their unsupported
+ordinary conversion does not invent replacement events.
+
+The new placement helper executes the original mask bounding-area midpoint,
+grid position arithmetic and `gd.start` Z addition. All eleven registration
+offsets are retained. [Placement source proof](../tests/fixtures/text_placement/README.md)
+and [unchanged local evaluator proof](../tests/fixtures/win_events/README.md)
+describe their exact scope. Placement is local to the model owner: gd attaches
+the text entity there. A future native draw adapter must apply that owner's
+actual transform rather than automatically borrowing the shifted symbol
+renderer origin. The source symbol-renderer translation is independently
+represented in the native reel layout.
+
 The original `gd.start` creates text after its component timer, publishes its
 initial Show and measures hidden number clones asynchronously. The measured
 bounds callback runs after the parent and amount-child updates. It then joins

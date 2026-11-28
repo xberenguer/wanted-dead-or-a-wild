@@ -83,7 +83,29 @@ fn genuine_base_vs_keeps_identity_and_continues_next_paid_spin_without_reseed() 
         assert!(rank.is_some());
         assert_eq!(m.state(owner).unwrap().references, Some(1));
         assert!(s.vs.override_duel(owner).unwrap());
-        let frozen = s.award.unwrap().bindings;
+        let captured = *s.award.as_ref().unwrap();
+        let wins = captured.wins.unwrap();
+        assert_eq!(wins.total_cents(), app.game.last_win);
+        assert_eq!(wins.stake_cents(), app.game.bet());
+        assert_eq!(captured.total, wins.total_cents());
+        for (index, group) in wins.grouped().unwrap().as_slice().iter().enumerate() {
+            let input = wins.text_input(index).unwrap();
+            assert_eq!(
+                input.amount,
+                wanted_round::win_events::currency_amount(group.amount as u64).unwrap()
+            );
+        }
+        // Repeated stopped-reel traversals retain one owned capture and do not
+        // change a single logical game/ledger/RNG field.
+        let game_before = app.game.clone();
+        for i in 1..=5 {
+            s.update(m, &app.game, 100 + (n + i) * 33, (n + i) as u64)
+                .unwrap();
+            assert_eq!(s.award.as_ref(), Some(&captured));
+            assert_eq!(app.game, game_before);
+        }
+        n += 5;
+        let frozen = captured.bindings;
         let credit = app.game.credits;
         let now = 100 + n * 33 + 1;
         app.large_button(false, now);

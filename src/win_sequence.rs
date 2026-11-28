@@ -481,6 +481,8 @@ pub struct TextBinding {
     pub variant: TextVariant,
     pub source_offset: u32,
     pub digits: Digits,
+    /// Literal registration offset, before gd.start adds its separate +0.1 Z.
+    pub offset: [f64; 3],
     pub delay: f64,
     pub completion_override: Option<f64>,
     pub countup: CountupStyle,
@@ -629,6 +631,7 @@ impl TextVariant {
             variant: self,
             source_offset,
             digits,
+            offset: [0., 0., 0.1],
             delay,
             completion_override,
             countup: CountupStyle::Instant(countup),

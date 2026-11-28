@@ -1,0 +1,23 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-live-host-build",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 8806400000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-live-host-build",
+      "logical_bytes": 1871696240,
+      "last_modified": 1795853185.7860901
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-live-host-build",
+      "logical_bytes": 1871696240,
+      "last_modified": 1795853185.7860901
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 10240000000,
+  "reclaimed_bytes": 1433600000
+}

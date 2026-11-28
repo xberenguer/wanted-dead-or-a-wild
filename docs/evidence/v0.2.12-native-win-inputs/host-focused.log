@@ -1,0 +1,128 @@
+   Compiling wanted-round v0.2.12 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+warning: methods `run`, `generation`, and `id` are never used
+  --> tests/../src/win_sequence.rs:54:12
+   |
+53 | impl Token {
+   | ---------- methods in this implementation
+54 |     pub fn run(self) -> u32 {
+   |            ^^^
+...
+57 |     pub fn generation(self) -> u32 {
+   |            ^^^^^^^^^^
+...
+60 |     pub fn id(self) -> u8 {
+   |            ^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: variant `InvalidState` is never constructed
+  --> tests/../src/win_sequence.rs:68:5
+   |
+65 | pub enum Error {
+   |          ----- variant in this enum
+...
+68 |     InvalidState,
+   |     ^^^^^^^^^^^^
+   |
+   = note: `Error` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: methods `phase` and `cancelled` are never used
+   --> tests/../src/win_sequence.rs:203:12
+    |
+155 | impl Sequence {
+    | ------------- methods in this implementation
+...
+203 |     pub fn phase(&self) -> Phase {
+    |            ^^^^^
+...
+209 |     pub fn cancelled(&self) -> bool {
+    |            ^^^^^^^^^
+
+warning: value assigned to `g` is never read
+   --> tests/win_events.rs:180:5
+    |
+180 |     g.result.lines[0].value = 0;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `g` is never read
+   --> tests/win_events.rs:181:5
+    |
+181 |     g.last_win = 0;
+    |     ^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: `wanted-round` (test "win_events") generated 2 warnings
+warning: `wanted-round` (test "win_sequence") generated 3 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.61s
+     Running tests/number_text.rs (../../work/v012-live-host-build/debug/deps/number_text-11b1c13937702f84)
+
+running 4 tests
+test forced_set_retains_no_guessing_and_draw_queries_never_advance_or_recenter ... ok
+test actor_publications_stay_before_their_following_forced_number_set ... ok
+test complete_callback_order_matches_original_publications_and_live_sets ... ok
+test retained_glyphs_match_literal_original_number_and_tilecharacters_in_all_widget_frames ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/reel_vs_native.rs (../../work/v012-live-host-build/debug/deps/reel_vs_native-5b412be0fe260789)
+
+running 2 tests
+test ready_result_with_existing_vs_history_cannot_seed_a_new_registry ... ok
+test genuine_base_vs_keeps_identity_and_continues_next_paid_spin_without_reseed ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/text_placement.rs (../../work/v012-live-host-build/debug/deps/text_placement-2a0e255dc3fd4a76)
+
+running 2 tests
+test empty_masks_and_invalid_geometry_never_create_a_guessed_anchor ... ok
+test original_gd_resource_positions_match_all_registered_offsets_and_sparse_masks ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/text_presentation.rs (../../work/v012-live-host-build/debug/deps/text_presentation-65f440fe12edb3a9)
+
+running 3 tests
+test geometry_callback_pauses_the_same_traversal_and_rejects_invalid_bounds ... ok
+test early_end_waits_for_real_measurement_show_and_tail_completion ... ok
+test independent_original_entity_and_controller_widget_poses_and_signals ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/win_events.rs (../../work/v012-live-host-build/debug/deps/win_events-f96375f958b2854e)
+
+running 11 tests
+test exact_amount_max_win_closure_still_requires_its_own_presentation_contract ... ok
+test invalid_stakes_return_an_error_without_panicking ... ok
+test diagnostic_multiplier_inputs_keep_the_matched_prefix_and_group_base_amount ... ok
+test malformed_vs_flags_and_multiplier_overflow_reject_without_panicking ... ok
+test original_grouping_reaches_text_inputs_without_repaying_or_losing_metadata ... ok
+test signed_source_currency_boundary_is_preserved ... ok
+test malformed_line_tables_masks_and_totals_are_rejected ... ok
+test unsupported_cinematics_and_cap_distribution_stay_explicit ... ok
+test every_supported_stake_retains_all_local_evaluator_amounts_and_line_order ... ok
+test every_vs_expansion_uses_actual_matched_columns_and_retained_base ... ok
+test retained_base_amount_does_not_change_the_previous_evaluator ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+     Running tests/win_sequence.rs (../../work/v012-live-host-build/debug/deps/win_sequence-29232e22b223b3ea)
+
+running 10 tests
+test cancellation_does_not_fake_visual_tail_completion ... ok
+test distinct_runs_reject_late_tokens_and_capacity_bounds ... ok
+test idle_uses_end_futures_real_initial_gate_and_gap ... ok
+test init_is_parallel_and_zero_phases_require_future ... ok
+test original_evaluated_text_constructor_goldens ... ok
+test registration_filters_preserve_wild_and_super_reduced_factor ... ok
+test literal_original_sequence_future_traces ... ok
+test serial_source_starts_next_only_after_real_future ... ok
+test summarized_source_order_and_join ... ok
+test train_minimum_is_constructed_concurrently_not_trailing ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

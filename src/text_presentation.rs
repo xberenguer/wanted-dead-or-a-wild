@@ -6,6 +6,7 @@
 pub mod fit;
 pub mod numbers;
 pub mod owners;
+pub mod placement;
 mod timers;
 use crate::{
     countup, text_tween,

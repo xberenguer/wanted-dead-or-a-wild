@@ -1,0 +1,8 @@
+{
+  "baseline_commit": "2afb0867ba734d8f8340dcd46eaebd34e81779b4",
+  "path": "src/game.rs",
+  "baseline_file_sha256": "691da539e4d3f67d2bc42299968717d77cf6497cca837dfceb6400759d6ec98b",
+  "baseline_git_blob": "0aaab41a1f5aea65ceaef3831b56e81b24f09193",
+  "fixture_sha256": "537b70a13b7ba4b1d99a96b1b51c9a9156dec6993816de42ee444bdbb5b0faa0",
+  "scope": "Literal previous local simulator paytable, line table and evaluation function. An unchanged-payout/RNG isolation regression, not original server math or RTP evidence."
+}

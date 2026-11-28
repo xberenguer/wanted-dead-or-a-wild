@@ -10,12 +10,16 @@ enum Pending {
     Complete(u8),
     Rate { index: u8, rate: u16 },
 }
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Award {
     pub token: u64,
     pub bindings: Bindings,
     pub landed: producer::Grid,
     pub total: u64,
+    /// Checked local ordinary semantic events, captured once with the actual
+    /// pooled bindings. Other cinematic handlers retain an explicit error;
+    /// their existing source ownership remains usable independently.
+    pub wins: Result<crate::win_events::Awards, crate::win_events::Error>,
     pub vs_columns: u8,
 }
 #[derive(Clone, Copy, Debug)]
@@ -444,17 +448,24 @@ impl<const N: usize, const E: usize> Session<N, E> {
             if self.pending_len != 0 || self.vs.pending_plays() != 0 || g.grid != self.landed {
                 return Err(Error::State);
             }
-            let bindings = self
-                .producer
-                .freeze_award(m, self.run)
-                .map_err(|_| Error::Producer)?;
-            self.award = Some(Award {
-                token: self.run,
-                bindings,
-                landed: self.landed,
-                total: g.last_win,
-                vs_columns: self.vs.columns(),
-            });
+            if self.award.as_ref().is_none_or(|a| a.token != self.run) {
+                let bindings = self
+                    .producer
+                    .freeze_award(m, self.run)
+                    .map_err(|_| Error::Producer)?;
+                let wins = crate::win_events::Awards::from_game(g);
+                if wins.is_err_and(|e| e != crate::win_events::Error::UnsupportedMode) {
+                    return Err(Error::State);
+                }
+                self.award = Some(Award {
+                    token: self.run,
+                    bindings,
+                    landed: self.landed,
+                    total: g.last_win,
+                    wins,
+                    vs_columns: self.vs.columns(),
+                });
+            }
         }
         Ok(())
     }

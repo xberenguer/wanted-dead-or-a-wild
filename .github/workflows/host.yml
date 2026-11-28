@@ -35,6 +35,10 @@ jobs:
         run: python3 tests/fixtures/text_presentation/replay.py target/text-presentation-source
       - name: Compare original retained NumberElement glyph fixtures
         run: python3 tests/fixtures/number_text/replay.py target/number-resource-source
+      - name: Compare original win text placement and unchanged local evaluator
+        run: |
+          python3 tests/fixtures/text_placement/replay.py target/text-placement-source
+          python3 tests/fixtures/win_events/check.py
       - name: Install stable Rust
         run: rustup toolchain install stable --profile minimal
       - name: Test engine, assets, animation, audio, and rendering

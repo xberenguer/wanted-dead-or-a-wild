@@ -110,6 +110,9 @@ pub struct LineWin {
     pub len: u8,
     pub symbol: u8,
     pub value: u64,
+    /// Local paytable/stake amount before reel or feature multipliers. Retained
+    /// at evaluation, never recovered by dividing a rounded final payout.
+    pub base_value: u64,
     pub multiplier: u16,
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -143,13 +146,15 @@ pub fn evaluate(grid: &Grid, mults: &[u16; 5], bet: u32, global: u16) -> Evaluat
             }
             let pay = PAY[target as usize][len - 3] as u64;
             let m = (0..len).map(|c| mults[c]).sum::<u16>().max(1);
-            let value = pay * bet as u64 * m as u64 * global.max(1) as u64 / 10;
+            let base_numerator = pay * bet as u64;
+            let value = base_numerator * m as u64 * global.max(1) as u64 / 10;
             if value > best.value {
                 best = LineWin {
                     line: i as u8,
                     len: len as u8,
                     symbol: target,
                     value,
+                    base_value: base_numerator / 10,
                     multiplier: m,
                 }
             }
@@ -398,12 +403,18 @@ impl Game {
         })
     }
     pub fn buy_with_words<W: crate::outcome_random::Words>(
-        &mut self, mode: Mode, now: u32, words: &mut W,
+        &mut self,
+        mode: Mode,
+        now: u32,
+        words: &mut W,
     ) -> Result<bool, W::Error> {
         self.transaction(words, |game, words| game.buy_words_inner(mode, now, words))
     }
     pub(crate) fn buy_words_inner<W: crate::outcome_random::Words>(
-        &mut self, mode: Mode, now: u32, words: &mut W,
+        &mut self,
+        mode: Mode,
+        now: u32,
+        words: &mut W,
     ) -> Result<bool, W::Error> {
         words.prepare()?;
         Ok(self.buy(mode, now))
