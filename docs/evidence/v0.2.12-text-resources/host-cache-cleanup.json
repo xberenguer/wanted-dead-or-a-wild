@@ -1,0 +1,23 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-resource-host-build",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 8110080000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-resource-host-build",
+      "logical_bytes": 1796011190,
+      "last_modified": 1795855859.1734095
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-resource-host-build",
+      "logical_bytes": 1796011190,
+      "last_modified": 1795855859.1734095
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9912320000,
+  "reclaimed_bytes": 1802240000
+}

@@ -61,10 +61,6 @@ fn invalid_geometry_is_rejected_without_fabricating_a_fit() {
             min: [2., -1., 0.],
             max: [1., 1., 0.],
         },
-        Bounds {
-            min: [0., 0., 0.],
-            max: [0., 1., 0.],
-        },
     ] {
         assert_eq!(
             fit::fit(Some(good), bad, None, WorldToLocal::IDENTITY),
@@ -74,4 +70,26 @@ fn invalid_geometry_is_rejected_without_fabricating_a_fit() {
     let mut bad = WorldToLocal::IDENTITY;
     bad.rows[0][0] = f64::INFINITY;
     assert_eq!(fit::fit(Some(good), good, None, bad), Err(Error::Transform));
+}
+
+#[test]
+fn contained_zero_scale_font_bounds_preserve_the_source_reset_transform() {
+    let allowed = Bounds {
+        min: [-1., -1., -1.],
+        max: [1., 1., 1.],
+    };
+    for max in [[0., 0., 0.], [0., 1., 0.]] {
+        assert_eq!(
+            fit::fit(
+                Some(allowed),
+                Bounds {
+                    min: [0., 0., 0.],
+                    max
+                },
+                None,
+                WorldToLocal::IDENTITY
+            ),
+            Ok(None)
+        );
+    }
 }

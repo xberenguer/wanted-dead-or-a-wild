@@ -1,0 +1,23 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-resource-xtensa-build",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 9912320000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-resource-xtensa-build",
+      "logical_bytes": 104470885,
+      "last_modified": 1795855873.620107
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-resource-xtensa-build",
+      "logical_bytes": 104470885,
+      "last_modified": 1795855873.620107
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9994240000,
+  "reclaimed_bytes": 81920000
+}

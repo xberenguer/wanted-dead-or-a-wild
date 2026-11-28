@@ -1,2 +1,3 @@
 # Keep raw verification transcripts byte-for-byte, including ROM CRLF lines.
 release/*.log -text -whitespace
+docs/evidence/**/*.log -text -whitespace

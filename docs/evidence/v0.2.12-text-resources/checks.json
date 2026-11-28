@@ -1,0 +1,88 @@
+{
+  "version": "0.2.12 in development, not flashed",
+  "source_base_commit": "5a34b10d04611e6744bbb3f34ac113e261f8f956",
+  "host": {
+    "passed": true,
+    "tests": 517,
+    "executables": 79,
+    "failed": 0,
+    "ignored": 0,
+    "warning_clean": false,
+    "command": "CARGO_PROFILE_TEST_OPT_LEVEL=1 CARGO_PROFILE_TEST_DEBUG=0 cargo +stable test --locked --offline --all-targets --features rng-self-test --target-dir ../../work/v012-resource-host-build",
+    "profile": "Optimized test profile, debug assertions and ordinary test overflow checks retained; no production profile change",
+    "known_warnings": "Existing imported firmware/source test dead code, numeric_alignment unused import and win_events unused assignments; production Xtensa build denies warnings"
+  },
+  "source": {
+    "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+    "resource_cases": 126,
+    "resource_frames": 6957,
+    "literal_methods_replay": true,
+    "png_cpu_pixel_frames": 17,
+    "pixels_per_frame": 217156,
+    "every_pixel_compared": true,
+    "repeated_draws_immutable": true,
+    "fixture_manifest_sha256": "48248bbef36bc9b76a01823b90c103a691c866a08a012e666caa9d6db66f4000",
+    "fresh_export_guard_rejections": 4,
+    "scope": "Declared TRS/font bounds/camera/scene leaves. PNG/f32 CPU comparison driven by literal original poses, not original GPU pixels, natural game admission, server order or physical acceptance."
+  },
+  "xtensa": {
+    "passed": true,
+    "warnings_denied": true,
+    "target": "xtensa-esp32s3-none-elf",
+    "resources_bytes": 1064,
+    "apply_and_streamed_draw_codegen": true,
+    "command": "CARGO_TARGET_DIR=../../../work/v012-resource-xtensa-build RUSTFLAGS=-Dwarnings cargo +roulette-esp rustc --manifest-path Cargo.toml --release --offline --locked --lib -- --emit=asm",
+    "command_cwd": "work/v012-text-integration/resource-xtensa",
+    "scope": "no_std library codegen, not linked SDK firmware, actual allocation/stack measurement or native FPS"
+  },
+  "device": {
+    "last_verified_installed_version": "0.2.11",
+    "live_checked": false,
+    "new_firmware_built": false,
+    "new_firmware_flashed": false
+  },
+  "publication": {
+    "last_recorded_version": "0.2.10",
+    "next_checkpoint": "0.2.20",
+    "pushed_this_checkpoint": false,
+    "readme_and_matching_feature_control_screenshots_graphics_recorded_gifs_every_tenth_version": true
+  },
+  "remaining": [
+    "Native ordinary coordinator and real Game phase-completion admission.",
+    "Actual native model/camera inputs, text/green-line/tile/VS overlay composition and completion callbacks.",
+    "Source audio choreography, other cinematic/capped handlers, fast-stop and remaining sub-30FPS loads.",
+    "Original proprietary server probabilities/reel strips/order are unavailable."
+  ],
+  "cache_cleanup": {
+    "host": {
+      "reclaimed_bytes": 1802240000,
+      "free_after_bytes": 9912320000
+    },
+    "xtensa": {
+      "reclaimed_bytes": 81920000,
+      "free_after_bytes": 9994240000
+    },
+    "aged_scan": {
+      "eligible": 0,
+      "skipped_recent_caches": 4,
+      "free_after_bytes": 9994240000,
+      "scope": "No other 48-hour caches eligible in workspace work/. Current/rollback artifacts and historical archives retained."
+    }
+  },
+  "evidence_sha256": {
+    "checked-inputs.json": "59c495c45ac2a28f55fabf001b068b54b9ca654d70bb103e3b7dd21ace86c586",
+    "host-all-targets.log": "3cf11232c5707ab7dbe952a5e12d4cdade70d9d142e71efb6e3ccdeb53f533a7",
+    "host-cache-cleanup.json": "b82bf464be1f8c9606b729b9af18e77cd6875438ae3408390c5f02beb2956e59",
+    "host-executable-archive.json": "d80695cf3ec9109c25ae348d72ff221c849a613503874241a04d2b24577bd9e0",
+    "recorded-release-check.log": "e9bc4f44d8e6236f6c5ed14025fa5bf3e65ab41b021eae163522065f538315a4",
+    "source-replay.log": "b47ec924cd2ac5aab2914385f7ff53706707be9ede437dda9d936de1b5077573",
+    "target-check-Cargo.lock": "afc86616916fe1501ec05ff3ca7551e5020c4974e44fd1725ccb034715c5bfac",
+    "target-check-Cargo.toml": "456354ae0185edc096f92bcd923aebacc989f7a5d1fdcb792196890dbc0bd4f4",
+    "target-check-config.toml": "1bd61981f4816fc84f2567f90a32c57c7982f8290ac76f9742358262a76b9821",
+    "target-check-lib.rs": "d53c49ea078c69cb84c0d04addd84e7816d070cb2992af095f7ba5b37a2f9f3a",
+    "xtensa-cache-cleanup.json": "a4b6c7af44f4147ac852d8d23460bc1793a1eb569a3cca97b6a0abc1f416be67",
+    "xtensa-check.log": "079c58f4f945c47f03a3747bf561a8fd3bbfa36322a1253af5d387062b37de10",
+    "xtensa-resources.s": "5c14d46f386a2e438458de90c68d7d529f6f55b5f095d9376917dfce237306bf",
+    "aged-cache-plan.json": "02541d9bdab5d380484a220c275607eedb2def95870600068a94fae930129f9c"
+  }
+}

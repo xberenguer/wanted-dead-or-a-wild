@@ -83,6 +83,6 @@ cargo +stable test --locked --all-targets --features rng-self-test
 
 Host checks use committed converted assets. Firmware builds still depend on a local ESP toolchain/linker/vendor setup; a clean-clone firmware build is not verified. The attached app requires the documented 32 MB layout, matching asset banks and the enlarged **OTA0 app at 0x200000**. It is **not a clean-device installer**, and does not fit the old OTA1 app slot. [Build/install details](docs/GITHUB.md) · [Release notes](release/notes-v0.2.10.md).
 
-GitHub checkpoints update source, firmware, README, guides, screenshots and actual animation previews at **v0.2.10, v0.2.20, v0.2.30 and every tenth patch**. Earlier captures keep their actual build identities; a release does not establish full fidelity.
+GitHub checkpoints update source, firmware, README release information, feature/control guides, screenshots, graphics and recorded gameplay GIFs at **v0.2.10, v0.2.20, v0.2.30 and every tenth patch**. Media matches the published version and demonstrated features. Earlier captures keep their actual build identities; a release does not establish full fidelity.
 
 Original art, animations, fonts, audio and reference excerpts come from the official game/demo version 1.75.1. [Attribution and asset scope](docs/ATTRIBUTION.md) · [Official game](https://www.hacksawgaming.com/games/wanted-dead-or-a-wild).

@@ -11,7 +11,7 @@ impl Bounds {
             self.min[i].is_finite() && self.max[i].is_finite() && self.min[i] <= self.max[i]
         })
     }
-    fn contains(self, b: Self) -> bool {
+    pub fn contains(self, b: Self) -> bool {
         (0..3).all(|i| self.min[i] <= b.min[i] && self.max[i] >= b.max[i])
     }
     fn center(self) -> [f64; 3] {
@@ -63,8 +63,6 @@ pub fn fit(
         || added.is_some_and(|b| !b.valid())
         || allowed.max[0] <= allowed.min[0]
         || allowed.max[1] <= allowed.min[1]
-        || content.max[0] <= content.min[0]
-        || content.max[1] <= content.min[1]
     {
         return Err(Error::Bounds);
     }

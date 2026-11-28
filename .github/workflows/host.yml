@@ -35,6 +35,8 @@ jobs:
         run: python3 tests/fixtures/text_presentation/replay.py target/text-presentation-source
       - name: Compare original retained NumberElement glyph fixtures
         run: python3 tests/fixtures/number_text/replay.py target/number-resource-source
+      - name: Compare original text geometry, live fitting and independent PNG pixels
+        run: python3 tests/fixtures/text_resources/replay.py target/text-resource-source
       - name: Compare original win text placement and unchanged local evaluator
         run: |
           python3 tests/fixtures/text_placement/replay.py target/text-placement-source
@@ -42,6 +44,10 @@ jobs:
       - name: Install stable Rust
         run: rustup toolchain install stable --profile minimal
       - name: Test engine, assets, animation, audio, and rendering
+        env:
+          # Optimize the CPU image workloads; retain test-profile assertions.
+          CARGO_PROFILE_TEST_OPT_LEVEL: '1'
+          CARGO_PROFILE_TEST_DEBUG: '0'
         run: cargo +stable test --locked --all-targets --features rng-self-test
       - name: Verify private crypto import and primitive/bridge sanitizers
         run: python3 tools/check_rng_primitives.py --sanitize

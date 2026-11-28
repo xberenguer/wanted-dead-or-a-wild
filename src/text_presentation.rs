@@ -7,6 +7,7 @@ pub mod fit;
 pub mod numbers;
 pub mod owners;
 pub mod placement;
+pub mod resources;
 mod timers;
 use crate::{
     countup, text_tween,
@@ -57,6 +58,10 @@ pub struct Measurement {
 pub enum Event {
     Countup(countup::Event),
     Number(countup::NumberEvent),
+    ResetFit(Program),
+    ClonesCreated(Measurement),
+    AmountCloneReady,
+    MultiplierCloneReady,
     /// Controller Component timers have run; parent F and Number children have not.
     BeforeParent,
     /// Hidden clone Number/F futures completed, before the quiet real program.
@@ -354,6 +359,7 @@ impl Actor {
                 value: self.step(false).value,
                 multiplied: self.input.multipliers.is_some(),
             }))?;
+            self.emit(Event::ResetFit(Program::First))?;
         }
         self.controller
             .begin_update(delta)
@@ -406,6 +412,7 @@ impl Actor {
             self.first_done = false;
             self.pending = Some(Program::Multiplied);
             self.probe = Probe::Scene;
+            self.emit(Event::ResetFit(Program::Multiplied))?;
         } else {
             self.natural_pending = true;
             self.continuation = Some(Continuation::Shown);
@@ -539,6 +546,12 @@ impl Actor {
                             container_x: state.container_x,
                         });
                         self.probe = Probe::AmountNumber;
+                        self.emit(Event::ClonesCreated(Measurement {
+                            program: self.pending.ok_or(Error::State)?,
+                            step: self.step(self.pending == Some(Program::Multiplied)),
+                            style: self.style(self.pending == Some(Program::Multiplied)),
+                            clone_transform: self.clone_transform.ok_or(Error::State)?,
+                        }))?;
                     }
                     self.update.as_mut().unwrap().part = Part::Parent;
                     self.emit(Event::BeforeParent)?;
@@ -587,7 +600,8 @@ impl Actor {
                                 Probe::MultiplierNumber
                             } else {
                                 Probe::PlainZero
-                            }
+                            };
+                            self.emit(Event::AmountCloneReady)?;
                         }
                         Probe::PlainZero => self.measure_ready()?,
                         Probe::MultipliedZero(_) => self.probe = Probe::MultipliedZero(true),
@@ -611,7 +625,10 @@ impl Actor {
                     }
                     self.update.as_mut().unwrap().part = Part::Done;
                     match self.probe {
-                        Probe::MultiplierNumber => self.probe = Probe::MultipliedZero(false),
+                        Probe::MultiplierNumber => {
+                            self.probe = Probe::MultipliedZero(false);
+                            self.emit(Event::MultiplierCloneReady)?;
+                        }
                         Probe::MultipliedZero(true) => self.measure_ready()?,
                         _ => {}
                     }

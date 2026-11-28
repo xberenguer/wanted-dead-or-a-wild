@@ -32,9 +32,44 @@ literal original NumberElement formatting and TileCharacters layout, comparing
 both strings and all retained layout fields for 42 cases / 2,319 frames. The
 declared money configuration and controlled controller geometry are explicit.
 This connects numerical resource work to retained text owners; the live native
-win coordinator, complete parent/camera transforms, fitting and draw pass are
-still pending. The earlier ownership-only evidence belongs to source checkpoint
+win coordinator and native draw pass remain pending. The earlier ownership-only evidence belongs to source checkpoint
 `2c05b32`; its logs and hashes remain unchanged.
+
+## Real geometry and resource draw path
+
+`text_presentation::resources::Resources` now connects each retained actor to
+the actual original fonts, NumberElement callbacks and hidden measurement
+clones. Clone creation copies the Number transform at the original callback
+boundary and attaches beneath that live Number. Live and hidden glyph bounds
+participate in measurement, even when the Number is invisible. Reset, eager
+clone targets, disposal and live fitting run at their source traversal points;
+no estimated string width or replacement measurement timer is used. The normal
+first zero-scale font plane preserves the source reset transform.
+
+Model transforms, camera bounds, money separators and projection are explicit
+caller inputs. The resource helper applies the original outer/tween/position/
+Number hierarchy, retains signed scales, and reads the fitted geometry for
+rendering. Draws use the existing streamed original-glyph player, preserve the
+floating-point bright color pulse, sort the two numbers by depth and do not
+advance formatting, clocks, futures, credits or outcome words. The current
+native-oriented adapter handles axis-aligned affine text; unsupported shear or
+rotation is rejected rather than approximated.
+
+The [compare-only resource fixture](../tests/fixtures/text_resources/README.md)
+replays 126 cases / 6,957 frames with actual source formatting/font geometry
+and declared translated, scaled and reflected model/camera inputs. A separate
+Python standard-library PNG decoder/compositor supplies 17 complete RGB565
+frames; Rust matches every pixel and repeated draws preserve state. These are
+controlled CPU comparisons driven by original-code poses, not proof of the
+original Heaps/GPU renderer or natural whole-game presentation. CI runs the
+replay without replacing its frozen baselines. The optimized host test profile
+retains debug assertions and overflow checks; it does not change firmware.
+
+All 517 host tests pass. The resource apply and streamed draw paths compile
+for `xtensa-esp32s3-none-elf` with warnings denied; the resource structure is
+1,064 bytes there. This is library code generation, not an SDK-linked app,
+allocation/stack high-water measurement or device FPS result.
+[Checkpoint evidence](evidence/v0.2.12-text-resources/README.md)
 
 ## Earlier vector and font work
 
@@ -89,7 +124,7 @@ and disposes only when they complete.
 
 The new retained actor owner still needs connecting to the actual ordinary win
 coordinator and native draw pass. It must preserve per-line versus full-grid
-summary centers, actual resource fitting, number formatting/retained centering,
+summary centers, actual model/camera inputs to resource fitting, number formatting/retained centering,
 multiplied sequencing, run-token isolation, real completion gates and surviving
 tails across new spins. Zero scale/alpha is an invisible pose to skip drawing,
 while its owner clock and futures continue. Native projection, audio cues and
