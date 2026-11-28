@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "standalone_tests": 43,
+  "scope": "tools/test_*.py unittest discovery; build/cleanup and helper checks",
+  "raw_log": "standalone-checks.log"
+}

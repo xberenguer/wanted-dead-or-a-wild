@@ -1,0 +1,14 @@
+{
+  "installed": true,
+  "readback_verified": true,
+  "new_sha256": "2f01e0289b67ca8768556717e11d687d5a64ac4081f9b81402bcd7d115a52c88",
+  "new_elf_sha256": "e6ee73ef6f708cbd66dd107adadcf4bf48e5eb9adcca44e2531db2a7b18c1421",
+  "envelope_bytes": 1572864,
+  "envelope_sha256": "367ae22a9a10be82d55fea72fe903f286c522ee76487c861bc34ad70deaf2660",
+  "fresh_boot_proofs": 2,
+  "selector_writes": 0,
+  "asset_writes": 0,
+  "raw_evidence": "install.json",
+  "raw_evidence_sha256": "35dfeb5c04ab997bb4badf2e0077f9e59205abea77dfbddd0ef4d41437f08da2",
+  "scope": "Normalized release-check fields derived from verified raw installer result and full retained readback"
+}

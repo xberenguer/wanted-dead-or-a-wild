@@ -9,5 +9,6 @@
     "opt-level": 1,
     "debug": 0
   },
-  "scope": "Complete host suite including415 unchanged legacy frame CRCs,168 added original-frame CRCs and captured22definition catalog; not device FPS or full native scene acceptance"
+  "scope": "Complete host suite including415 unchanged legacy frame CRCs,168 added original-frame CRCs and captured22definition catalog; not device FPS or full native scene acceptance",
+  "failed": 0
 }

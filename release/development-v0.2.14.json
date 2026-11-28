@@ -1,0 +1,112 @@
+{
+  "version": "0.2.14",
+  "status": "Installed original-symbol-asset development image; next GitHub publication checkpoint v0.2.20",
+  "source_equivalent_commit": "3b8231df34f7b0bc01b01ad4f455d600a65e05c8",
+  "source": {
+    "kind": "Commit created after the verified build; every recorded compiler input matches its Git blob",
+    "compiled_source_evidence": "docs/evidence/v0.2.14-symbol-assets/compiled-source.json",
+    "commit": "3b8231df34f7b0bc01b01ad4f455d600a65e05c8",
+    "fingerprints": "release/wanted-waveshare-v0.2.14.build.json"
+  },
+  "firmware": {
+    "filename": "wanted-waveshare-v0.2.14.bin",
+    "sha256": "2f01e0289b67ca8768556717e11d687d5a64ac4081f9b81402bcd7d115a52c88",
+    "elf_sha256": "e6ee73ef6f708cbd66dd107adadcf4bf48e5eb9adcca44e2531db2a7b18c1421",
+    "bytes": 1552224,
+    "app_offset": "0x200000",
+    "app_slot": "ota0",
+    "app_limit_bytes": 5701632,
+    "requested_features": [],
+    "declared_default_features": [
+      "rng-self-test"
+    ]
+  },
+  "installation": {
+    "installed": true,
+    "full_envelope_readback_verified": true,
+    "fresh_nonce_boot_proofs": 2,
+    "selector_writes": 0,
+    "asset_region_writes": 0,
+    "evidence": "docs/evidence/v0.2.14-symbol-assets/installation-checks.json",
+    "readback_verified": true,
+    "current_device_version": "0.2.14",
+    "host_journal_writes": false,
+    "partition_table_written": false,
+    "selector_sector1_written": false
+  },
+  "checks": {
+    "host_tests": 572,
+    "host_executables": 95,
+    "standalone_helpers": 43,
+    "native_menu_pages": 3,
+    "native_genuine_feature_buys": 3,
+    "showdown": true,
+    "infinite_auto_to_paid_base_spin": true,
+    "reel_ownership_faults": 0,
+    "audio_underruns": 0,
+    "final_volume_percent": 10,
+    "final_credits": 0,
+    "final_auto": 0,
+    "final_screen": "Startup",
+    "native_evidence": "docs/evidence/v0.2.14-symbol-assets/native-feature-checks.json",
+    "partial_motion_fps": {
+      "Train": 23.11339228039973,
+      "Duel": 30.62421814615802,
+      "Collect": 34.847710973447555
+    },
+    "scope": "Partial-motion/VS counter samples, not optical/minimum FPS; full source-timed win scene not yet wired",
+    "host_evidence": "docs/evidence/v0.2.14-symbol-assets/host-checks.json",
+    "standalone_tests": 43,
+    "standalone_evidence": "docs/evidence/v0.2.14-symbol-assets/standalone-checks.json",
+    "native_smoke_passed": true,
+    "full_suite_pending": false,
+    "full_host_executables": 95
+  },
+  "math": {
+    "unchanged_from": "0.2.12",
+    "evidence": "docs/evidence/v0.2.14-symbol-assets/math-model-unchanged.json"
+  },
+  "limits": [
+    "Original server odds and certification are not claimed",
+    "30 FPS target remains open, notably Train and VS",
+    "Original palette/RGB565/alpha-threshold conversion, not GPU/alpha8 identity",
+    "Full source-timed parent/renderer/Game and concrete scene integration remain pending",
+    "No new GitHub publication; next checkpoint v0.2.20"
+  ],
+  "evidence_sha256": {
+    "docs/evidence/v0.2.14-symbol-assets/README.md": "3b4207c3c8008e5a92892a65a7da36979033093eeee2bc17eac8b801780f3890",
+    "docs/evidence/v0.2.14-symbol-assets/cache-cleanup.json": "a48edc39dd51b315ec91ddfc506cf18f7263dbe3f1feb359076214e6fff9e80a",
+    "docs/evidence/v0.2.14-symbol-assets/catalog-generation.json": "49f6462a1b7443d5cf14a6d58a83a22a107acb11e6834e0c7225165613a62e8c",
+    "docs/evidence/v0.2.14-symbol-assets/catalog-replay.json": "c4250e37cfa683110264f192be005561cafa13da583847fd2dbeadc5f98b536c",
+    "docs/evidence/v0.2.14-symbol-assets/checked-inputs.json": "97bbac2e7a5f646994804a9a34bdbe8fb895f60442989e3cc11303e04512539b",
+    "docs/evidence/v0.2.14-symbol-assets/compiled-source.json": "cb3f5557d46892d75a17480fba2e85b25e377b7f7d72775742edf911176b5435",
+    "docs/evidence/v0.2.14-symbol-assets/downloads.json": "39bbcec457e18e028bf8a5852c6b85c14fbe0ec4204415b944290e03e03b17f3",
+    "docs/evidence/v0.2.14-symbol-assets/firmware-build.log": "a6aded5562426798ff37c99864593811347197d24d3c9b2404409b437824bc57",
+    "docs/evidence/v0.2.14-symbol-assets/focused-tests.log": "cd5998f9e5e412fc2bdd9989d6f3de2eb319b101927210d58409a170cc91291c",
+    "docs/evidence/v0.2.14-symbol-assets/host-all-targets.log": "3e123bc0745ce420ca25a895d7e10a027b5cac39074c23fd8253beaf57704afc",
+    "docs/evidence/v0.2.14-symbol-assets/host-checks.json": "9dd3dd9593a1e1038bee9fe4d7b3e85fe9113bc3477ea5439a4b3a7fadae5f20",
+    "docs/evidence/v0.2.14-symbol-assets/inspection-media.json": "02e1e484024e9d0a5d92a1b62eab83ecd372b3a80d814d3fa56cd8989b10f0a2",
+    "docs/evidence/v0.2.14-symbol-assets/install-preflight.json": "9c5dd3f44e49935b6e9dcec62cb08cd41c2dbd7d1a27f0dfc8b3e7e3e3f3dd82",
+    "docs/evidence/v0.2.14-symbol-assets/install.json": "35dfeb5c04ab997bb4badf2e0077f9e59205abea77dfbddd0ef4d41437f08da2",
+    "docs/evidence/v0.2.14-symbol-assets/install.log": "509cfb7aeb82c326087d2270ec7f3f83e45427e35a518e3e89a793c6b9421c48",
+    "docs/evidence/v0.2.14-symbol-assets/installation-checks.json": "3cdc910253ecf0fbe31a693a6b993fb680ae7882d273c53587bc11073ccfbdd5",
+    "docs/evidence/v0.2.14-symbol-assets/math-model-unchanged.json": "93cb8533c76fedd1c706d224a216830fee3376723afe4ede1e4bbeec245bff37",
+    "docs/evidence/v0.2.14-symbol-assets/menu-page-0.png": "26b35f57bfccecb46130a5df5b47a7896c635592825d265e13713ca4843a202b",
+    "docs/evidence/v0.2.14-symbol-assets/menu-page-14.png": "eaf1aefbae4cd8f2a6a7842b20d6f18330fc6a49c8a7d4168b6ee74788104cc9",
+    "docs/evidence/v0.2.14-symbol-assets/menu-page-7.png": "aa9c4d179ece399824167414c5cc417383991a8befb482f7a996697aecacd510",
+    "docs/evidence/v0.2.14-symbol-assets/native-feature-checks.json": "5de96ce70e80fbf2074e7d588f542a201792acf41250899d62ea2220032c0d23",
+    "docs/evidence/v0.2.14-symbol-assets/native-feature-run.log": "b7e95ef5342c8f889aa699282729b31c47f2ef88ab4685d45e4e5d274655998a",
+    "docs/evidence/v0.2.14-symbol-assets/native-feature-serial.log": "4b655c582b4fa05f945d4fdfcd5c0b124ca32d39a69e5ec0fa138dd4be5ca885",
+    "docs/evidence/v0.2.14-symbol-assets/native-menu-checks.json": "53e4504bed84405a6cf912bfcb2fa2aab63f07473ca1b9cbd5d7edcb06407762",
+    "docs/evidence/v0.2.14-symbol-assets/native-menu-serial.log": "50725a69b3d0d2e6533fe7d3d919687ca44196fa19e270dbd2db4bad19dfe12f",
+    "docs/evidence/v0.2.14-symbol-assets/original-frame-contact.png": "fe25a2a3c3ae33bd32fac0c32b54bd1e5ec36bc836f78880e483d571bcdcdda9",
+    "docs/evidence/v0.2.14-symbol-assets/original-symbol-assets.gif": "5d899bc449b34f671c94d3f4432249a50e1e66ddbb4fcf096f5e5075fd1da994",
+    "docs/evidence/v0.2.14-symbol-assets/pack-compare.json": "6a0478e0dead8896be69e7003b0b3bca7d286f0bd93cf31a6c67ee3915ee16ad",
+    "docs/evidence/v0.2.14-symbol-assets/preserved-artifacts.json": "7827bd36b75fec6bbaa126741458845c6dc80ad83b61b684cdb5aef8fb2dd038",
+    "docs/evidence/v0.2.14-symbol-assets/recorded-release-check.json": "e7dcbe6270a6707e6a4ee31fc0009f2ed7ed3b7f38f25a9cc89068936407e982",
+    "docs/evidence/v0.2.14-symbol-assets/source-functions.json": "ac5f379b68ea70e65dff9a3c036615cede6753a4d8f04355bf74c3e5c8647311",
+    "docs/evidence/v0.2.14-symbol-assets/standalone-checks.json": "133bc356c80090864b9e8c75c09096d3db0b6f2dcf77fe85607df23718525f37",
+    "docs/evidence/v0.2.14-symbol-assets/standalone-checks.log": "5b51b6b31500e5f3eff2c08daa9716cf3d9eb9c0334b91db45a9e7c82ea63d61",
+    "docs/evidence/v0.2.14-symbol-assets/transcode.log": "eb7bed2e83122d7dfb5bc1901f279b4988d94663a7d6e7ee313ac823285b9673"
+  }
+}
