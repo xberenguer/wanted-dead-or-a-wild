@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.10 — development, not built or installed
+
+- Calculate legacy reel travel only for visible moving fallback columns. Retained backings and stationary phases no longer calculate five unused trajectories per canvas draw. All 18 targeted tests pass, and 60 full host diagnostic frames match the pre-change library byte-for-byte. Native timing benefit remains unmeasured.
+- Add a reproducible original-glyph host workload and record two rejected sampler experiments. Both preserved checked pixels, but neither improved host timing. The installed v0.2.9 firmware and production sampler remain unchanged. [Measurements and scope](docs/RENDER_PERFORMANCE.md)
+- Original countup/native win orchestration and the GitHub checkpoint remain pending.
+
 ## v0.2.9 — installed, native Base/VS continuation checked
 
 - Integrate source-backed VS activation, callbacks, reset/disposal and same-registry next-spin ownership. Reject fresh seeding when prior VS ownership history is missing.

@@ -1,0 +1,12 @@
+   Compiling wanted-round v0.2.9 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `release` profile [optimized] target(s) in 7.83s
+     Running unittests src/lib.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v029-core-checks/release/deps/wanted_round-efe52dd323bb3dc2)
+
+running 4 tests
+test numeric_overlay::optimization_tests::rounded_255_matches_every_possible_blend_numerator ... ok
+test numeric_overlay::optimization_tests::backward_rgba_expansion_preserves_every_rgb565_color_and_alpha ... ok
+test numeric_overlay::optimization_tests::alpha_first_sampling_preserves_visible_channels_and_transparent_rejection ... ok
+test numeric_overlay::optimization_tests::exact_blend_short_paths_and_randomized_inputs_match_old_integer_math ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+

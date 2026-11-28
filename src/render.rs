@@ -788,13 +788,15 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
         );
     }
     /// Render a continuous virtual strip; never crop moving art at cell edges.
-    fn draw_rolling_reels(&mut self, g: &game::Game, travel: &[game::ReelTravel; 5]) {
+    fn draw_rolling_reels(&mut self, g: &game::Game, now: u32) {
         if g.phase != Phase::Spin {
             return;
         }
         for c in g.stopped as usize..5 {
             let x = REEL_X + c as i32 * REEL_PITCH_X + STATIC_DX;
-            let sample = travel[c];
+            // Only visible legacy rolling columns need this sample. Retained
+            // backings and stationary phases do not use the legacy trajectory.
+            let sample = g.reel_travel(now.wrapping_sub(g.since), c);
             let pixels = (sample.symbols * REEL_PITCH_Y as f32) as i32;
             let first = (-pixels).div_euclid(REEL_PITCH_Y) - 2;
             let end = (REEL_HEIGHT - pixels).div_euclid(REEL_PITCH_Y) + 2;
@@ -895,9 +897,6 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
         let retained_backings = effects.draw_backings(self.pixels, g);
         let replaced = effects.replaced_symbols();
         let external_wins = effects.handles_wins();
-        let travel = core::array::from_fn::<_, 5, _>(|column| {
-            g.reel_travel(now.wrapping_sub(g.since), column)
-        });
         for r in (0..5).rev() {
             for c in (0..5).rev() {
                 let x = REEL_X + c as i32 * REEL_PITCH_X;
@@ -971,7 +970,7 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             }
         }
         if !retained_backings {
-            self.draw_rolling_reels(g, &travel);
+            self.draw_rolling_reels(g, now);
         }
         if !external_wins && g.phase == Phase::Award {
             for r in (0..5).rev() {

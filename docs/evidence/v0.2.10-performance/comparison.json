@@ -1,0 +1,588 @@
+{
+  "scope": "Host-only CPU benchmark; no native FPS or target-speed claim",
+  "host": "arm64",
+  "draws_per_pass": 3280,
+  "frames": "All10 authentic body clips x164 samples x2 multiplier pairs; warm26-slot glyph cache",
+  "variants": {
+    "baseline": {
+      "median_warm_us": 159602.5,
+      "warm_samples": 18,
+      "relative_to_baseline": 1.0
+    },
+    "alpha-first": {
+      "median_warm_us": 161866.0,
+      "warm_samples": 18,
+      "relative_to_baseline": 1.0142
+    },
+    "separable": {
+      "median_warm_us": 210318.0,
+      "warm_samples": 18,
+      "relative_to_baseline": 1.3178
+    }
+  },
+  "checksums_equal": true,
+  "production_sampler_restored": true,
+  "trials": {
+    "baseline": [
+      {
+        "trial": 0,
+        "rows": [
+          {
+            "repeat": 0,
+            "us": 162189,
+            "blended": 9406394,
+            "checksum": 2583293067278521552
+          },
+          {
+            "repeat": 1,
+            "us": 159636,
+            "blended": 9406394,
+            "checksum": 10205684349595706637
+          },
+          {
+            "repeat": 2,
+            "us": 159535,
+            "blended": 9406394,
+            "checksum": 12407864324783054411
+          },
+          {
+            "repeat": 3,
+            "us": 159627,
+            "blended": 9406394,
+            "checksum": 4976801826041434825
+          }
+        ]
+      },
+      {
+        "trial": 1,
+        "rows": [
+          {
+            "repeat": 0,
+            "us": 160200,
+            "blended": 9406394,
+            "checksum": 2583293067278521552
+          },
+          {
+            "repeat": 1,
+            "us": 159476,
+            "blended": 9406394,
+            "checksum": 10205684349595706637
+          },
+          {
+            "repeat": 2,
+            "us": 159158,
+            "blended": 9406394,
+            "checksum": 12407864324783054411
+          },
+          {
+            "repeat": 3,
+            "us": 158885,
+            "blended": 9406394,
+            "checksum": 4976801826041434825
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "rows": [
+          {
+            "repeat": 0,
+            "us": 159775,
+            "blended": 9406394,
+            "checksum": 2583293067278521552
+          },
+          {
+            "repeat": 1,
+            "us": 159649,
+            "blended": 9406394,
+            "checksum": 10205684349595706637
+          },
+          {
+            "repeat": 2,
+            "us": 173893,
+            "blended": 9406394,
+            "checksum": 12407864324783054411
+          },
+          {
+            "repeat": 3,
+            "us": 159547,
+            "blended": 9406394,
+            "checksum": 4976801826041434825
+          }
+        ]
+      },
+      {
+        "trial": 3,
+        "rows": [
+          {
+            "repeat": 0,
+            "us": 160507,
+            "blended": 9406394,
+            "checksum": 2583293067278521552
+          },
+          {
+            "repeat": 1,
+            "us": 159897,
+            "blended": 9406394,
+            "checksum": 10205684349595706637
+          },
+          {
+            "repeat": 2,
+            "us": 160081,
+            "blended": 9406394,
+            "checksum": 12407864324783054411
+          },
+          {
+            "repeat": 3,
+            "us": 164261,
+            "blended": 9406394,
+            "checksum": 4976801826041434825
+          }
+        ]
+      },
+      {
+        "trial": 4,
+        "rows": [
+          {
+            "repeat": 0,
+            "us": 199356,
+            "blended": 9406394,
+            "checksum": 2583293067278521552
+          },
+          {
+            "repeat": 1,
+            "us": 159728,
+            "blended": 9406394,
+            "checksum": 10205684349595706637
+          },
+          {
+            "repeat": 2,
+            "us": 160799,
+            "blended": 9406394,
+            "checksum": 12407864324783054411
+          },
+          {
+            "repeat": 3,
+            "us": 159578,
+            "blended": 9406394,
+            "checksum": 4976801826041434825
+          }
+        ]
+      },
+      {
+        "trial": 5,
+        "rows": [
+          {
+            "repeat": 0,
+            "us": 159998,
+            "blended": 9406394,
+            "checksum": 2583293067278521552
+          },
+          {
+            "repeat": 1,
+            "us": 159482,
+            "blended": 9406394,
+            "checksum": 10205684349595706637
+          },
+          {
+            "repeat": 2,
+            "us": 158802,
+            "blended": 9406394,
+            "checksum": 12407864324783054411
+          },
+          {
+            "repeat": 3,
+            "us": 158705,
+            "blended": 9406394,
+            "checksum": 4976801826041434825
+          }
+        ]
+      }
+    ],
+    "alpha-first": [
+      {
+        "trial": 0,
+        "rows": [
+          {
+            "repeat": 0,
+            "us": 162734,
+            "blended": 9406394,
+            "checksum": 2583293067278521552
+          },
+          {
+            "repeat": 1,
+            "us": 162106,
+            "blended": 9406394,
+            "checksum": 10205684349595706637
+          },
+          {
+            "repeat": 2,
+            "us": 163248,
+            "blended": 9406394,
+            "checksum": 12407864324783054411
+          },
+          {
+            "repeat": 3,
+            "us": 161248,
+            "blended": 9406394,
+            "checksum": 4976801826041434825
+          }
+        ]
+      },
+      {
+        "trial": 1,
+        "rows": [
+          {
+            "repeat": 0,
+            "us": 162414,
+            "blended": 9406394,
+            "checksum": 2583293067278521552
+          },
+          {
+            "repeat": 1,
+            "us": 162639,
+            "blended": 9406394,
+            "checksum": 10205684349595706637
+          },
+          {
+            "repeat": 2,
+            "us": 162320,
+            "blended": 9406394,
+            "checksum": 12407864324783054411
+          },
+          {
+            "repeat": 3,
+            "us": 162006,
+            "blended": 9406394,
+            "checksum": 4976801826041434825
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "rows": [
+          {
+            "repeat": 0,
+            "us": 161974,
+            "blended": 9406394,
+            "checksum": 2583293067278521552
+          },
+          {
+            "repeat": 1,
+            "us": 163299,
+            "blended": 9406394,
+            "checksum": 10205684349595706637
+          },
+          {
+            "repeat": 2,
+            "us": 161049,
+            "blended": 9406394,
+            "checksum": 12407864324783054411
+          },
+          {
+            "repeat": 3,
+            "us": 161547,
+            "blended": 9406394,
+            "checksum": 4976801826041434825
+          }
+        ]
+      },
+      {
+        "trial": 3,
+        "rows": [
+          {
+            "repeat": 0,
+            "us": 163011,
+            "blended": 9406394,
+            "checksum": 2583293067278521552
+          },
+          {
+            "repeat": 1,
+            "us": 161797,
+            "blended": 9406394,
+            "checksum": 10205684349595706637
+          },
+          {
+            "repeat": 2,
+            "us": 161459,
+            "blended": 9406394,
+            "checksum": 12407864324783054411
+          },
+          {
+            "repeat": 3,
+            "us": 161701,
+            "blended": 9406394,
+            "checksum": 4976801826041434825
+          }
+        ]
+      },
+      {
+        "trial": 4,
+        "rows": [
+          {
+            "repeat": 0,
+            "us": 162766,
+            "blended": 9406394,
+            "checksum": 2583293067278521552
+          },
+          {
+            "repeat": 1,
+            "us": 162076,
+            "blended": 9406394,
+            "checksum": 10205684349595706637
+          },
+          {
+            "repeat": 2,
+            "us": 161935,
+            "blended": 9406394,
+            "checksum": 12407864324783054411
+          },
+          {
+            "repeat": 3,
+            "us": 162105,
+            "blended": 9406394,
+            "checksum": 4976801826041434825
+          }
+        ]
+      },
+      {
+        "trial": 5,
+        "rows": [
+          {
+            "repeat": 0,
+            "us": 163000,
+            "blended": 9406394,
+            "checksum": 2583293067278521552
+          },
+          {
+            "repeat": 1,
+            "us": 161397,
+            "blended": 9406394,
+            "checksum": 10205684349595706637
+          },
+          {
+            "repeat": 2,
+            "us": 160964,
+            "blended": 9406394,
+            "checksum": 12407864324783054411
+          },
+          {
+            "repeat": 3,
+            "us": 161200,
+            "blended": 9406394,
+            "checksum": 4976801826041434825
+          }
+        ]
+      }
+    ],
+    "separable": [
+      {
+        "trial": 0,
+        "rows": [
+          {
+            "repeat": 0,
+            "us": 210831,
+            "blended": 9406394,
+            "checksum": 2583293067278521552
+          },
+          {
+            "repeat": 1,
+            "us": 210605,
+            "blended": 9406394,
+            "checksum": 10205684349595706637
+          },
+          {
+            "repeat": 2,
+            "us": 210113,
+            "blended": 9406394,
+            "checksum": 12407864324783054411
+          },
+          {
+            "repeat": 3,
+            "us": 210570,
+            "blended": 9406394,
+            "checksum": 4976801826041434825
+          }
+        ]
+      },
+      {
+        "trial": 1,
+        "rows": [
+          {
+            "repeat": 0,
+            "us": 211325,
+            "blended": 9406394,
+            "checksum": 2583293067278521552
+          },
+          {
+            "repeat": 1,
+            "us": 210232,
+            "blended": 9406394,
+            "checksum": 10205684349595706637
+          },
+          {
+            "repeat": 2,
+            "us": 210280,
+            "blended": 9406394,
+            "checksum": 12407864324783054411
+          },
+          {
+            "repeat": 3,
+            "us": 209899,
+            "blended": 9406394,
+            "checksum": 4976801826041434825
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "rows": [
+          {
+            "repeat": 0,
+            "us": 215157,
+            "blended": 9406394,
+            "checksum": 2583293067278521552
+          },
+          {
+            "repeat": 1,
+            "us": 210879,
+            "blended": 9406394,
+            "checksum": 10205684349595706637
+          },
+          {
+            "repeat": 2,
+            "us": 210314,
+            "blended": 9406394,
+            "checksum": 12407864324783054411
+          },
+          {
+            "repeat": 3,
+            "us": 210552,
+            "blended": 9406394,
+            "checksum": 4976801826041434825
+          }
+        ]
+      },
+      {
+        "trial": 3,
+        "rows": [
+          {
+            "repeat": 0,
+            "us": 211214,
+            "blended": 9406394,
+            "checksum": 2583293067278521552
+          },
+          {
+            "repeat": 1,
+            "us": 210322,
+            "blended": 9406394,
+            "checksum": 10205684349595706637
+          },
+          {
+            "repeat": 2,
+            "us": 210178,
+            "blended": 9406394,
+            "checksum": 12407864324783054411
+          },
+          {
+            "repeat": 3,
+            "us": 210412,
+            "blended": 9406394,
+            "checksum": 4976801826041434825
+          }
+        ]
+      },
+      {
+        "trial": 4,
+        "rows": [
+          {
+            "repeat": 0,
+            "us": 211367,
+            "blended": 9406394,
+            "checksum": 2583293067278521552
+          },
+          {
+            "repeat": 1,
+            "us": 209833,
+            "blended": 9406394,
+            "checksum": 10205684349595706637
+          },
+          {
+            "repeat": 2,
+            "us": 210231,
+            "blended": 9406394,
+            "checksum": 12407864324783054411
+          },
+          {
+            "repeat": 3,
+            "us": 210949,
+            "blended": 9406394,
+            "checksum": 4976801826041434825
+          }
+        ]
+      },
+      {
+        "trial": 5,
+        "rows": [
+          {
+            "repeat": 0,
+            "us": 211184,
+            "blended": 9406394,
+            "checksum": 2583293067278521552
+          },
+          {
+            "repeat": 1,
+            "us": 211169,
+            "blended": 9406394,
+            "checksum": 10205684349595706637
+          },
+          {
+            "repeat": 2,
+            "us": 210721,
+            "blended": 9406394,
+            "checksum": 12407864324783054411
+          },
+          {
+            "repeat": 3,
+            "us": 210280,
+            "blended": 9406394,
+            "checksum": 4976801826041434825
+          }
+        ]
+      }
+    ]
+  },
+  "binary_sha256": {
+    "baseline": "a9b075053d22557aaccddf37481ead572ed0cdd570d0b382c9c373307301b050",
+    "alpha-first": "91c61a6afcdbdacda8ea6cf0eeef4005504cc617a7fcd451c06777e595ca6fa5",
+    "separable": "a48a1f389fe097af463189e89aa7ecb53d66dce25f1cf20d86a70a54681cd726"
+  },
+  "baseline_source_commit": "c622aa5d6c10857538102a92d0b556bc953db971",
+  "restored_sampler_sha256": "22d1fa62125a714e7655d0a267d87e6aa5cae913badc40754074bcb380c0711d",
+  "rustc": "rustc 1.93.0 (254b59607 2026-01-19)\nbinary: rustc\ncommit-hash: 254b59607d4417e9dffbc307138ae5c86280fe4c\ncommit-date: 2026-01-19\nhost: aarch64-apple-darwin\nrelease: 1.93.0\nLLVM version: 21.1.8",
+  "decision": "Reject both experiments; production sampler restored byte-for-byte. No firmware build or flash requested by this experiment.",
+  "native_baseline": "docs/evidence/v0.2.9-native/playback-vs-checks.json",
+  "candidate_source_sha256": {
+    "alpha-first": "02fbeb06fed093aec602f43225b84da91019aa56a1be565f218fde590a008ae8",
+    "separable": "63e9c264bfd29aaf7126a50ff8e641d4cd3fab8a544fea29372d8d9ed3d6a22a"
+  },
+  "benchmark_source_sha256": "bd2eb17de444d54a5ddf245d3dd1bf89f817f63cccf6f3c5daaba0d4b856681d",
+  "checks": {
+    "alpha_first": {
+      "passed": true,
+      "integration_tests": 6,
+      "unit_tests": 4
+    },
+    "separable": {
+      "passed": true,
+      "integration_tests": 6,
+      "unit_tests": 4
+    },
+    "frozen_compositor_cases_each": 1390,
+    "static_coverage_cases_each": 360,
+    "unchanged_uv_progression": true,
+    "benchmark_checksums_equal": true
+  },
+  "timed_benchmark_source_sha256": "0b79c026c3d96cda2a229abce0e89abdeb8ffb92e5a5152d2916752a5781c3c4",
+  "benchmark_source_note": "Published tool differs from timed source only by rustfmt whitespace"
+}

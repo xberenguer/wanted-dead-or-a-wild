@@ -1,0 +1,94 @@
+   Compiling wanted-round v0.2.9 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+warning: constant `ALIGNMENT` is never used
+  --> tests/../firmware/src/reel_owner.rs:17:11
+   |
+17 | pub const ALIGNMENT: usize = core::mem::align_of::<Arena>();
+   |           ^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `MEMORY_BYTES` is never used
+  --> tests/../firmware/src/reel_owner.rs:18:11
+   |
+18 | pub const MEMORY_BYTES: usize = core::mem::size_of::<Arena>();
+   |           ^^^^^^^^^^^^
+
+warning: fields `draws` and `scope` are never read
+  --> tests/../firmware/src/reel_owner.rs:27:5
+   |
+25 | pub struct Owner<'a> {
+   |            ----- fields in this struct
+26 |     model: &'a mut Retained<OBJECTS, 17>,
+27 |     draws: &'a mut [depth::Draw; 35],
+   |     ^^^^^
+28 |     scope: &'a mut [Handle; OBJECTS],
+   |     ^^^^^
+
+warning: methods `invalidate` and `frame` are never used
+   --> tests/../firmware/src/reel_owner.rs:120:12
+    |
+ 34 | impl<'a> Owner<'a> {
+    | ------------------ methods in this implementation
+...
+120 |     pub fn invalidate(&mut self) {
+    |            ^^^^^^^^^^
+...
+140 |     pub fn frame<'s, D: RenderAssets + Copy>(
+    |            ^^^^^
+
+warning: function `camera` is never used
+   --> tests/../firmware/src/reel_owner.rs:160:4
+    |
+160 | fn camera() -> depth::Camera {
+    |    ^^^^^^
+
+warning: function `parent` is never used
+   --> tests/../firmware/src/reel_owner.rs:172:4
+    |
+172 | fn parent() -> depth::Parent {
+    |    ^^^^^^
+
+warning: `wanted-round` (test "reel_vs_firmware_owner") generated 6 warnings
+    Finished `release` profile [optimized] target(s) in 30.34s
+     Running tests/native_reel_render.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v029-core-checks/release/deps/native_reel_render-8d47313310815b7a)
+
+running 3 tests
+test synchronous_callback_fault_after_partial_creation_falls_back_before_any_retained_pixel ... ok
+test award_between_effect_ticks_uses_full_legacy_until_next_actual_traversal ... ok
+test native_canvas_hook_draws_each_buffer_without_updating_owner_and_fault_selects_full_legacy ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/reel_vs_firmware_owner.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v029-core-checks/release/deps/reel_vs_firmware_owner-88c363a272532e4f)
+
+running 1 test
+test firmware_owner_keeps_base_vs_live_through_next_spin_and_falls_back_on_unknown_scene ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/render_motion.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v029-core-checks/release/deps/render_motion-07141e3869cfd912)
+
+running 12 tests
+test each_strip_uses_authored_bounce_and_staggered_offline_deadline ... ok
+test authored_strip_preserves_signed_back_kick_and_overshoot_without_splicing_jumps ... ok
+test reference_sprite_does_not_write_outside_its_cell_or_transparent_background ... ok
+test scaled_sprite_scissor_contains_every_write_including_negative_origins ... ok
+test sticky_foreground_is_stationary_but_its_transparent_area_keeps_the_moving_backing ... ok
+test cached_symbols_match_psram_symbols_and_work_without_the_asset_slice ... ok
+test source_train_backing_has_no_sticky_position_holes ... ok
+test all_game_overlays_stay_inside_reels_and_clear_with_a_reel_update ... ok
+test bonus_frames_preserve_the_original_wanted_logo_instead_of_overpainting_a_header ... ok
+test rolling_reels_do_not_slice_opaque_pixels_at_fixed_row_boundaries ... ok
+test reel_only_updates_equal_full_render_and_preserve_caps_and_rng ... ok
+test dynamic_game_updates_match_full_frames_across_phase_changes_without_spill ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/vs_compositor.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v029-core-checks/release/deps/vs_compositor-da0bf15094250d6f)
+
+running 2 tests
+test skipping_only_provably_covered_static_ink_preserves_the_complete_reel_composition ... ok
+test full_compositor_pixels_match_frozen_preoptimization_baseline ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.32s
+

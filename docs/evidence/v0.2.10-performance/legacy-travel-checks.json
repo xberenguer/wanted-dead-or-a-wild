@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "tests": 18,
+  "test_executables": 4,
+  "per_executable": [
+    3,
+    1,
+    12,
+    2
+  ],
+  "failed": 0,
+  "scope": "Existing rolling clipping/cap/RNG, retained backing/fallback, actual firmware VS owner and frozen compositor tests",
+  "render_source_sha256": "b0896ecffa95a9989db2381b573307899e6ca3d58f0c6f75f796559cdf86d3d2",
+  "command": "cargo +stable test --release --locked --offline --test render_motion --test native_reel_render --test reel_vs_firmware_owner --test vs_compositor --jobs 2",
+  "log_sha256": "3ee4b31c28fdd096d46060801fd3b964aa04f7cad4457877ec6e0126c76f60f6"
+}

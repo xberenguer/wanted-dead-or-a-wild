@@ -1,0 +1,44 @@
+warning: unused import: `self`
+ --> tests/../firmware/src/vs_assets.rs:7:23
+  |
+7 |     numeric_overlay::{self, NumericPlayer},
+  |                       ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `wanted-round` (test "numeric_alignment") generated 1 warning (run `cargo fix --test "numeric_alignment" -p wanted-round` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 0.00s
+     Running unittests src/lib.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v029-core-checks/release/deps/wanted_round-efe52dd323bb3dc2)
+
+running 4 tests
+test numeric_overlay::optimization_tests::rounded_255_matches_every_possible_blend_numerator ... ok
+test numeric_overlay::optimization_tests::backward_rgba_expansion_preserves_every_rgb565_color_and_alpha ... ok
+test numeric_overlay::optimization_tests::alpha_first_sampling_preserves_visible_channels_and_transparent_rejection ... ok
+test numeric_overlay::optimization_tests::exact_blend_short_paths_and_randomized_inputs_match_old_integer_math ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/numeric_alignment.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v029-core-checks/release/deps/numeric_alignment-8878b8f9b697481f)
+
+running 2 tests
+test actual_firmware_prefix_and_all_glyph_slots_have_the_required_word_alignment ... ok
+test unaligned_byte_fallback_matches_word_reads_at_authentic_live_and_final_poses ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests/reel_vs_placements.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v029-core-checks/release/deps/reel_vs_placements-7b0a882a109382bd)
+
+running 2 tests
+test hidden_owner_does_not_touch_pixels_and_zero_placement_preserves_cache_baseline ... ok
+test shifted_current_and_fading_bodies_match_independent_raw_body_and_numeric_composition ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/vs_compositor.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v029-core-checks/release/deps/vs_compositor-da0bf15094250d6f)
+
+running 2 tests
+test skipping_only_provably_covered_static_ink_preserves_the_complete_reel_composition ... ok
+test full_compositor_pixels_match_frozen_preoptimization_baseline ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.31s
+
