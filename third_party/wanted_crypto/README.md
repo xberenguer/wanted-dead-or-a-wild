@@ -18,9 +18,13 @@ python3 tools/check_rng_primitives.py --sanitize
 python3 tools/check_rng_primitives.py --sanitize --upstream
 ```
 
-The checker verifies the imported hashes and compiles the actual three C units
-with upstream AES and CTR-DRBG known-answer tests. Build files are temporary.
-These are host primitive checks, not a hardware entropy test or certification.
-The import is not linked into the game or installed firmware yet. The Rust
-service, Waveshare entropy adapter, fault handling and native validation remain
-integration work. See [the current RNG scope](../../docs/RANDOMNESS.md).
+The checker verifies the imported hashes and compiles the actual three upstream
+C units plus Wanted's opaque bridge. It runs upstream AES/CTR-DRBG known-answer
+tests and bridge seed/reseed/failure/wipe checks. Build files are temporary.
+These are host checks, not a hardware entropy test or certification.
+
+`crypto-outcomes` connects these primitives to the Rust action service; the
+development firmware enables it explicitly. `rng-self-test` enables the upstream
+known-answer functions for host service tests. The native adapter and fault UI
+are connected in development source. Installed v0.2.9 remains unchanged; real
+device validation is pending. See [the current RNG scope](../../docs/RANDOMNESS.md).

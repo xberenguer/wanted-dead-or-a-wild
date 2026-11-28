@@ -232,7 +232,15 @@ impl Game {
         words: &mut W,
     ) -> Result<Self, W::Error> {
         words.check_ready()?;
-        let mut g = Self {
+        let mut g = Self::initial_state(seed);
+        g.fill_with_words(words)?;
+        g.previous_grid = g.grid;
+        Ok(g)
+    }
+    /// Structural state only, with no generated symbols. A fault UI can use
+    /// this while outcome admission is disabled; ordinary constructors fill it.
+    pub(crate) fn initial_state(seed: u64) -> Self {
+        Self {
             grid: [[1; 5]; 5],
             previous_grid: [[1; 5]; 5],
             spin_turbo: false,
@@ -269,10 +277,7 @@ impl Game {
             duels: crate::duel::Sequence::EMPTY,
             outgoing_duels: crate::duel::Fade::EMPTY,
             visual_rng: seed.rotate_left(29).wrapping_add(0x9e3779b97f4a7c15).max(1),
-        };
-        g.fill_with_words(words)?;
-        g.previous_grid = g.grid;
-        Ok(g)
+        }
     }
     pub fn random(&mut self, n: u32) -> u32 {
         self.replay(|_, words| crate::outcome_random::below(words, n))
@@ -391,6 +396,17 @@ impl Game {
         } else {
             10
         })
+    }
+    pub fn buy_with_words<W: crate::outcome_random::Words>(
+        &mut self, mode: Mode, now: u32, words: &mut W,
+    ) -> Result<bool, W::Error> {
+        self.transaction(words, |game, words| game.buy_words_inner(mode, now, words))
+    }
+    pub(crate) fn buy_words_inner<W: crate::outcome_random::Words>(
+        &mut self, mode: Mode, now: u32, words: &mut W,
+    ) -> Result<bool, W::Error> {
+        words.prepare()?;
+        Ok(self.buy(mode, now))
     }
     pub fn buy(&mut self, mode: Mode, now: u32) -> bool {
         if self.mode != Mode::Base || self.phase != Phase::Ready || mode.price() == 0 {

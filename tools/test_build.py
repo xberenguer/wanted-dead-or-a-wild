@@ -76,6 +76,23 @@ class BuildArtifactTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Invalid package version'):
             build.package_version(self.root)
 
+    def test_receipt_fingerprints_bind_native_crypto_and_its_build_configuration(self):
+        native_inputs = ['build.rs', 'native/crypto_bridge.c',
+                         'third_party/wanted_crypto/config.h',
+                         'third_party/wanted_crypto/library/ctr_drbg.c',
+                         'third_party/wanted_crypto/PROVENANCE.json']
+        for relative in native_inputs:
+            path = self.root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b'original input')
+        original = build.fingerprints(self.root)
+        for relative in native_inputs:
+            self.assertIn(relative, original)
+            path = self.root / relative
+            path.write_bytes(b'changed input')
+            self.assertNotEqual(build.fingerprints(self.root), original)
+            path.write_bytes(b'original input')
+
     def test_old_and_larger_slot_have_explicit_distinct_geometry(self):
         self.assertEqual(build.slot_geometry(self.root, 'ota1'), (0xef0000, 0x110000))
         self.assertEqual(build.slot_geometry(self.root, 'ota0'), (0x200000, 0x570000))

@@ -50,6 +50,12 @@ def slot_geometry(root, slot):
 
 def fingerprints(root):
     paths = [*root.glob('src/**/*.rs'), *root.glob('firmware/src/**/*.rs')]
+    # These native sources/configurations affect the linked crypto provider.
+    # Include provenance/license too, so a receipt identifies the exact import.
+    paths += [path for path in root.glob('native/**/*') if path.is_file()]
+    paths += [path for path in root.glob('third_party/**/*') if path.is_file()]
+    if (root / 'build.rs').exists():
+        paths.append(root / 'build.rs')
     for patch in ['hal-patch', 'storage-patch']:
         base = root / 'firmware' / patch
         paths += [path for path in base.rglob('*') if path.is_file()

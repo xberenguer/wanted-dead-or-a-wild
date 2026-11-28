@@ -30,8 +30,10 @@ The measured [native math audit](docs/MATH_AUDIT.md) remains materially differen
 The entropy review identified another release requirement: adapt Phoenix's
 qualified hardware entropy plus cryptographic action RNG to the Rust device
 path, replacing outcome xorshift rather than merely reseeding it. Keep fixed
-seeds confined to test/recording backends. Source qualification, fault-atomic
-accounting and native validation remain open. [Audit](docs/RANDOMNESS.md)
+seeds confined to test/recording backends. The development firmware now connects
+AES-256 CTR-DRBG, transactional action admission, source configuration readbacks
+and the reviewed S3 reader interval. Native source/runtime qualification and
+installation remain open; installed v0.2.9 is unchanged. [Audit](docs/RANDOMNESS.md)
 
 Local progress: v0.2.6 preference work and v0.2.7 compaction are retained in the installed v0.2.8 runtime. v0.2.8 delivered visible menu focus and quiet startup; retained reel/VS ownership continues in v0.2.9. Original ordinary-win/countup wiring remains unfinished. Version allocations can move as evidence and hardware results require.
 

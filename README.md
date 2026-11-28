@@ -24,7 +24,7 @@ These are **silent recordings of the published v0.2.5 Rust simulator on the host
 
 [GIF capture details](docs/media/animations.json) · [Developer reproduction guide](docs/media/recorder/README.md)
 
-The fixed seed belongs to these repeatable host recordings. The device initializes separately at boot, using a provisional noncryptographic RNG. [Current randomness, standards gaps and Phoenix comparison](docs/RANDOMNESS.md)
+The fixed seed belongs to these repeatable host recordings. Installed v0.2.9 uses a provisional noncryptographic RNG. The development firmware now connects a cryptographic action service and reviewed offline entropy adapter; native validation is pending. [Current randomness, standards gaps and Phoenix comparison](docs/RANDOMNESS.md)
 
 ## Native display captures
 

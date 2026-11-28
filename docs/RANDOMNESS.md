@@ -51,8 +51,8 @@ free-spin transition, so a source failure cannot leave a partially selected or
 charged outcome. Test the primitive, reseeding and failure boundaries, then
 validate the real device and its audio/frame timing.
 
-This is an integration requirement, not an implemented upgrade. v0.2.9 remains
-installed. Stronger randomness would not recover the original weighted outcome
+This remains an upgrade requirement for the installed device; development
+status is below. v0.2.9 remains installed. Stronger randomness would not recover the original weighted outcome
 model or repair the provisional RTP differences in [the math audit](MATH_AUDIT.md).
 
 ## Development action boundary
@@ -66,10 +66,11 @@ draws succeed; provider consumption is never rewound. The provider's readiness
 guard also rejects a latched failure before a bonus purchase can commit.
 
 The deterministic APIs remain explicit replay paths, preserving existing
-fixtures and recordings. They are still called by the current firmware; the
-new interface alone does not generate cryptographic randomness.
+fixtures and recordings. Installed v0.2.9 still calls them. The development
+firmware now injects the cryptographic service described below.
 
-The full host suite passes 458 tests across 70 executables. A subsequent focused
+At the earlier action-boundary checkpoint, the full host suite passed 458 tests
+across 70 executables. A subsequent focused
 suite passes 12 current tests, covering failure at every consumed-word boundary
 in paid/free spins, Showdown, VS and collection multiplier selection; complete
 App rollback; startup; rejection scaling; bonus confirmation; and 200 completed
@@ -97,7 +98,69 @@ the host. `python3 tools/check_rng_primitives.py --sanitize` repeats the local
 hash/primitive checks; add `--upstream` to repeat the HTTPS source comparison.
 The checker uses temporary build products and does not change firmware.
 
-This import is not yet connected to Rust or the device build. It establishes
-primitive provenance and host test behavior, not hardware entropy quality,
-native ABI behavior or outcome-service integration. The installed v0.2.9
-implementation described above remains unchanged.
+The import is connected to Rust and the development device build. Import/host
+checks do not establish hardware entropy quality or native execution behavior.
+The installed v0.2.9 implementation described above remains unchanged.
+
+## Connected development service
+
+`crypto_outcomes::Service` uses the actual private Mbed TLS AES-256 CTR-DRBG,
+not crypto-seeded xorshift. Its separately borrowed, aligned context and entropy
+slot stay stationary while the service handle moves. C assertions bind the
+context size/alignment, AES-256 key size, 48-byte entropy setting and request
+limit. The build includes the C sources, configuration, bridge and build script
+in artifact fingerprints.
+
+Initial seeding uses 48 entropy bytes, public Wanted-specific personalization
+and no separate nonce; 48 bytes meet the primitive's 1.5-times-256-bit seeding
+requirement. Prediction resistance requests 48 fresh bytes before each action
+that draws outcomes. A feature confirmation explicitly prepares/reseeds before
+its debit even though the purchase itself draws no symbol. Ordinary no-draw
+ticks and navigation do not reseed. Each action has at most 1,024 bytes / 256
+words. Consumed bytes are wiped; unused bytes are discarded and wiped on drop.
+Exhaustion, callback/source faults or reentry latch failure with no refill,
+fixed seed, timing seed or replay fallback. Context/reservoir storage is wiped
+on faults/drop; retained entropy comparison bytes are wiped on faults/slot drop.
+An obvious repeated-word/block fuse is not a physical entropy assessment.
+
+The device-facing controller uses injected App/Game APIs for startup, physical
+and USB input, autoplay, purchases and timed outcome changes. Failed actions
+preserve financial/game state, stop autoplay and show an RNG error. The initial
+failure UI starts unfunded without generating substitute symbols. Volume,
+mute/display settings, rules and history remain accessible through a guarded
+no-outcome UI path. Forced USB outcome/load cases require the explicit
+`diagnostics` firmware feature; they are absent from the default device build.
+That feature also enables USB `F` to arm a one-way simulated source failure for
+native fault-path QA. It does not alter entropy hardware or export entropy;
+reset clears it. This diagnostic is not physical entropy-quality evidence.
+
+### S3 platform review
+
+The native source holds both ADC tokens exclusively and keeps the offline SAR
+source alive, with the TRNG reader dropped before its source. No RF/ADC consumer
+may be added without reviewing this ownership. Configuration is read back before
+and after each capture. The pinned HAL differed from Espressif's S3 reference:
+it used timer target 3 rather than 70, different analog-source bits, and metadata
+with only 16 APB cycles between RNG words. The S3 patch now uses timer target 70,
+the reference analog selection, released SAR reset, cleared forced start, and
+the S3-specific 1,778-cycle reader minimum. A 100µs startup settling delay precedes
+initial capture. [Platform review](../firmware/hal-patch/WANTED_RNG_REVIEW.md)
+
+These are vendor-reference configuration/ownership checks, not independent
+physical min-entropy measurement, native acceptance or certification. Native
+boot, actual entropy captures, source fault behavior and frame/audio timing
+still need validation before a release flash. The development candidate retains
+the old manifest version during these compiler checks; it is not a new release
+or replacement of the canonical installed/rollback images.
+
+The final host suite passes **476 tests across 70 executables** (plus an empty
+doc-test run), with no failures or ignored tests. Seventeen service/controller
+tests include upstream primitive known-answer tests, 100 completed synthetic
+crypto-backed rounds across all four modes, fault atomicity, reseeding,
+bounded-buffer exhaustion, zeroization, moved handles and accessible quiet
+settings. The existing 12 word-boundary tests also pass. The retained pre-change
+400-round replay trace still matches all 31,787,919 bytes. The C bridge and
+primitive checks pass with address/undefined-behavior sanitizers; 12 artifact
+boundary tests pass. The default native image links and converts successfully;
+the explicit diagnostic feature typechecks. Native execution remains pending.
+[Exact checks, source binding and candidate hashes](evidence/v0.2.10-crypto-service/checks.json)

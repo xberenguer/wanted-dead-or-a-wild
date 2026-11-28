@@ -79,7 +79,11 @@ fn read_one(wait_cycles: usize) -> u32 {
 
 pub(super) fn fill_ptr_range(data: *mut u8, len: usize) {
     let cpu_to_apb_freq_ratio = clocks::cpu_clk_frequency() / clocks::apb_clk_frequency();
-    let wait_cycles = cpu_to_apb_freq_ratio as usize * property!("rng.apb_cycle_wait_num");
+    // The pinned S3 metadata says 16, but Espressif's S3 hardware RNG reader
+    // uses 1778 APB cycles (about 45 kHz at 80 MHz), not the generic 16-cycle
+    // value. Keep that reviewed S3 minimum even when reading offline SAR noise.
+    let apb_wait = if cfg!(esp32s3) { 1778 } else { property!("rng.apb_cycle_wait_num") };
+    let wait_cycles = cpu_to_apb_freq_ratio as usize * apb_wait;
 
     let mut remaining = len;
     let mut dst = data;

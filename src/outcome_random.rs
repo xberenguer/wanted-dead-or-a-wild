@@ -10,6 +10,11 @@ pub trait Words {
     fn check_ready(&self) -> Result<(), Self::Error> {
         Ok(())
     }
+    /// Qualify/reseed an action that commits a financial change before its
+    /// first outcome draw (a feature purchase). Replay requires no extra word.
+    fn prepare(&mut self) -> Result<(), Self::Error> {
+        self.check_ready()
+    }
     fn next_word(&mut self) -> Result<u32, Self::Error>;
 }
 /// Unbiased integer scaling, consuming a fresh word on every rejection.

@@ -26,6 +26,10 @@ pub(crate) fn ensure_randomness() {
             .clk_conf()
             .modify(|_, w| w.dig_clk8m_en().set_bit());
 
+        // Wanted's offline source owns ADC1/ADC2. The IDF bootloader leaves
+        // SAR reset asserted; release it before configuring the digital block.
+        system.perip_rst_en0().modify(|_, w| w.apb_saradc_rst().clear_bit());
+
         // Enable SAR ADC to read a disconnected input for additional entropy
         // Reset ADC clock
         system
@@ -45,8 +49,10 @@ pub(crate) fn ensure_randomness() {
             .modify(|_, w| w.clkm_div_num().bits(3));
 
         apb_saradc.ctrl().modify(|_, w| w.sar_clk_div().bits(3));
-        apb_saradc.ctrl2().modify(|_, w| w.timer_target().bits(3));
-        apb_saradc.ctrl().modify(|_, w| w.sar_clk_div().bits(3));
+        // Match Espressif IDF v5.4.2 bootloader_random_esp32s3.c: the read
+        // frequency must be at least 35 times below the SAR sampling rate.
+        apb_saradc.ctrl2().modify(|_, w| w.timer_target().bits(70));
+        apb_saradc.ctrl().modify(|_, w| w.start_force().clear_bit());
 
         sens.sar_power_xpd_sar()
             .modify(|_, w| w.force_xpd_sar().bits(3));
@@ -88,9 +94,45 @@ pub(crate) fn ensure_randomness() {
 
         regi2c::ADC_SAR1_ENCAL_REF.write_field(1);
         regi2c::ADC_SAR_ENT_TSENS.write_field(1);
-        regi2c::ADC_SAR_ENT_RTC.write_field(1);
-        regi2c::ADC_SAR_DTEST_RTC.write_field(1);
+        regi2c::ADC_SAR_ENT_RTC.write_field(0);
+        regi2c::ADC_SAR_DTEST_RTC.write_field(0);
     }
+}
+
+/// Configuration readback for Wanted's exclusively owned, offline S3 source.
+/// This checks configuration, not the physical min-entropy of its output.
+pub(crate) fn is_configured() -> bool {
+    let rtc = crate::peripherals::LPWR::regs();
+    let system = crate::peripherals::SYSTEM::regs();
+    let adc = crate::peripherals::APB_SARADC::regs();
+    let sens = crate::peripherals::SENS::regs();
+    let syscon = crate::peripherals::APB_CTRL::regs();
+    let clock = adc.clkm_conf().read();
+    let control = adc.ctrl().read();
+    let timer = adc.ctrl2().read();
+    !system.perip_rst_en0().read().apb_saradc_rst().bit_is_set()
+        && syscon.wifi_clk_en().read().bits() & SYSTEM_WIFI_CLK_RNG_EN != 0
+        && rtc.clk_conf().read().dig_clk8m_en().bit_is_set()
+        && clock.clk_sel().bits() == 2 && clock.clk_en().bit_is_set()
+        && clock.clkm_div_num().bits() == 3
+        && control.sar_clk_gated().bit_is_set() && control.sar_clk_div().bits() == 3
+        && !control.start_force().bit_is_set() && control.work_mode().bits() == 1
+        && control.sar1_patt_len().bits() == 0 && control.sar2_patt_len().bits() == 0
+        && timer.timer_target().bits() == 70 && timer.timer_sel().bit_is_set()
+        && timer.timer_en().bit_is_set() && !timer.meas_num_limit().bit_is_set()
+        && adc.sar1_patt_tab1().read().bits() == 0xafffff
+        && adc.sar2_patt_tab1().read().bits() == 0xafffff
+        && sens.sar_power_xpd_sar().read().force_xpd_sar().bits() == 3
+        && sens.sar_meas1_mux().read().sar1_dig_force().bit_is_set()
+        && !sens.sar_meas2_mux().read().sar2_rtc_force().bit_is_set()
+        && !adc.arb_ctrl().read().grant_force().bit_is_set()
+        && !adc.arb_ctrl().read().fix_priority().bit_is_set()
+        && adc.filter_ctrl0().read().filter_channel0().bits() == 0xd
+        && adc.filter_ctrl0().read().filter_channel1().bits() == 0xd
+        && regi2c::ADC_SAR1_ENCAL_REF.read() == 1
+        && regi2c::ADC_SAR_ENT_TSENS.read() == 1
+        && regi2c::ADC_SAR_ENT_RTC.read() == 0
+        && regi2c::ADC_SAR_DTEST_RTC.read() == 0
 }
 
 /// Disables true randomness. Unlocks `ADC` peripheral.
@@ -107,6 +149,8 @@ pub(crate) fn revert_trng() {
 
         sens.sar_power_xpd_sar()
             .modify(|_, w| w.force_xpd_sar().bits(0));
+
+        sens.sar_meas1_mux().modify(|_, w| w.sar1_dig_force().clear_bit());
 
         apb_saradc.ctrl2().modify(|_, w| w.timer_en().clear_bit());
 

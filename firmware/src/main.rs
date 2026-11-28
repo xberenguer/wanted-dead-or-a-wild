@@ -9,6 +9,7 @@ mod buttons;
 mod countup_fonts;
 mod extra_audio;
 mod frame_dump;
+mod outcome_entropy;
 mod pack_strip;
 mod panel;
 mod panel_worker;
@@ -41,12 +42,12 @@ use esp_hal::{
 };
 use esp_storage::FlashStorage;
 use wanted_round::{
-    app::App,
     asset_bank::{self, ResidentBank, SourceOffset},
     asset_view::{
         AudioAssets, AudioSettings, BuyAssets, CompactAssets, IntroAssets, Status, scene_background,
     },
     assets::ASSET_BYTES,
+    crypto_outcomes::{ContextStorage, EntropySlot, controller::Controller},
     background::{ACTIVE_565_BYTES, Original565Cache},
     preferences::{DurablePreferences, Error as PreferenceError, Update as PreferenceUpdate},
     render::{Canvas, PIXELS},
@@ -317,12 +318,14 @@ fn main() -> ! {
         .with_ws(p.GPIO45)
         .with_dout(p.GPIO8)
         .build();
-    let rng = esp_hal::rng::Rng::new();
-    let game_seed = ((rng.random() as u64) << 32) | rng.random() as u64;
+    // Cosmetic seed only: every gameplay draw comes from the injected service.
+    let game_seed = (u64::from(ms()) << 32) ^ 0x7761_6e74_6564_0001;
+    let mut outcome_context = ContextStorage::new();
+    let mut outcome_source = EntropySlot::new(outcome_entropy::Source::new(p.RNG, p.ADC1, p.ADC2));
     let (mut store, saved) = store::Store::new(&mut flash, ms());
     // User policy: each boot starts a new, unfunded game. The existing journal
     // supplies preferences only; credits, rounds, bonuses and history reset.
-    let mut app = App::fresh_boot(game_seed, saved.as_ref());
+    let (mut outcomes, mut app) = Controller::boot(&mut outcome_context, &mut outcome_source, game_seed, saved.as_ref());
     app.volume = app.volume.min(1);
     let audio =
         AudioAssets::compact(bank, extra_audio::EXTRA_CLIPS).expect("retained source audio spans");
@@ -512,8 +515,8 @@ fn main() -> ! {
         let down = [left.is_high(), right.is_low()];
         for event in buttons.update(down, now).into_iter().flatten() {
             match event {
-                buttons::Event::LeftTap => app.large_button(false, now),
-                buttons::Event::LeftHold => app.large_button(true, now),
+                buttons::Event::LeftTap => outcomes.large_button(&mut app, false, now),
+                buttons::Event::LeftHold => outcomes.large_button(&mut app, true, now),
                 buttons::Event::RightTap => app.small_button(false, now),
                 buttons::Event::RightHold => app.small_button(true, now),
                 buttons::Event::Reset => esp_hal::system::software_reset(),
@@ -538,7 +541,7 @@ fn main() -> ! {
                 };
                 match c {
                     b's' | b' ' => {
-                        app.large_button(false, now);
+                        outcomes.large_button(&mut app, false, now);
                         dirty = true
                     }
                     b'l' => {
@@ -550,7 +553,7 @@ fn main() -> ! {
                         dirty = true
                     }
                     b'R' | b'b' => {
-                        app.large_button(true, now);
+                        outcomes.large_button(&mut app, true, now);
                         dirty = true
                     }
                     b'a' => {
@@ -607,6 +610,12 @@ fn main() -> ! {
                             durable_preferences.retry_pending()
                         );
                     }
+                    #[cfg(feature = "diagnostics")]
+                    b'F' => {
+                        outcome_entropy::request_diagnostic_failure();
+                        esp_println::println!("WANTED RNG simulated_source_failure=armed");
+                    }
+                    #[cfg(feature = "diagnostics")]
                     b'T' | b'Y' => {
                         // USB-only visual load cases. A normal feature buy is
                         // charged; forced sticky masks and two remaining rounds
@@ -616,11 +625,15 @@ fn main() -> ! {
                         {
                             app.stop_autoplay();
                             let can_test = if app.game.mode == wanted_round::game::Mode::Base {
-                                let bought = app.game.buy(wanted_round::game::Mode::Train, now);
-                                if bought {
-                                    app.game.activate(now);
-                                }
-                                bought
+                                outcomes.with_action(&mut app, now, |app, words| {
+                                    let mut draft = app.clone();
+                                    let bought = draft.game.buy_with_words(wanted_round::game::Mode::Train, now, words)?;
+                                    if bought {
+                                        draft.game.activate_with_words(now, words)?;
+                                        *app = draft;
+                                    }
+                                    Ok(bought)
+                                }).unwrap_or(false)
                             } else {
                                 qa_sticky_hold && app.game.mode == wanted_round::game::Mode::Train
                             };
@@ -650,13 +663,14 @@ fn main() -> ! {
                             }
                         }
                     }
+                    #[cfg(feature = "diagnostics")]
                     b'J' | b'K' => {
                         // USB-only deterministic QA result. Never used by the
                         // outcome generator, physical controls or autoplay.
                         app.stop_autoplay();
                         if app.game.phase == wanted_round::game::Phase::Ready
                             && app.screen == wanted_round::app::Screen::Game
-                            && app.game.spin(now)
+                            && outcomes.with_action(&mut app, now, |app, words| app.game.spin_with_words(now, words)).unwrap_or(false)
                         {
                             if let Some(owner) = reels.as_mut() {
                                 owner.invalidate();
@@ -692,7 +706,7 @@ fn main() -> ! {
         }
         if !qa_sticky_hold || app.game.phase != wanted_round::game::Phase::Ready || app.auto != 0 {
             qa_sticky_hold = false;
-            dirty |= app.tick(now);
+            dirty |= outcomes.tick(&mut app, now);
         }
         if let Some(owner) = reels.as_mut() {
             owner.observe(&app);
@@ -1080,6 +1094,8 @@ fn main() -> ! {
                 reels.as_ref().map_or(0, |owner| owner.faults),
                 reels.as_ref().and_then(|owner| owner.last_error)
             );
+            esp_println::println!("WANTED RNG algorithm=AES256-CTR-DRBG entropy_captures={} fault={:?} diagnostics={}",
+                outcomes.entropy_captures(), outcomes.fault(), cfg!(feature = "diagnostics"));
             next_status = now;
         }
         Delay::new().delay_millis(1);

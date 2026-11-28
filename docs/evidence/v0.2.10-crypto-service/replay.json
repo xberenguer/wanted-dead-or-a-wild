@@ -1,0 +1,8 @@
+{
+  "paid_transactions": 400,
+  "modes": 4,
+  "bytes": 31787919,
+  "sha256": "7e3e7374342a32671da261dc4cfad52c79af40e6e6c53d4792e25e02616c3a63",
+  "matches_retained_pre_refactor_trace": true,
+  "scope": "Legacy deterministic host replay; not device RNG output or original probability-model proof"
+}

@@ -29,6 +29,8 @@ pub mod win_presentation;
 pub mod win_sequence;
 pub mod text_tween;
 pub mod outcome_random;
+#[cfg(feature = "crypto-outcomes")]
+pub mod crypto_outcomes;
 
 pub mod asset_bank;
 pub mod asset_view;

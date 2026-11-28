@@ -76,6 +76,14 @@ impl<'d> TrngSource<'d> {
         TRNG_ENABLED.load(Ordering::Relaxed) > 0
     }
 
+    /// Checks the reviewed ESP32-S3 offline SAR entropy configuration.
+    /// Configuration readback is not a physical min-entropy measurement.
+    #[cfg(esp32s3)]
+    #[instability::unstable]
+    pub fn is_source_configured(&self) -> bool {
+        Self::is_enabled() && crate::soc::trng::is_configured()
+    }
+
     /// Attempts to disable the TRNG.
     ///
     /// # Panics

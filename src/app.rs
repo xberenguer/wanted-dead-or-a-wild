@@ -165,6 +165,28 @@ impl App {
     ) -> Result<Self, W::Error> {
         Self::new_with_words(seed, words).map(|app| app.fresh_preferences(saved_preferences))
     }
+    #[cfg(feature = "crypto-outcomes")]
+    pub(crate) fn unfunded_fault_ui(seed: u64, saved: Option<&App>) -> Self {
+        Self::from_game(Game::initial_state(seed)).fresh_preferences(saved)
+    }
+    /// On an RNG fault, volume/mute/display/rules/history remain accessible.
+    /// No funding, autoplay, wager, feature purchase or outcome transition is
+    /// admitted. Even a future accidental draw in these branches must fail.
+    #[cfg(feature = "crypto-outcomes")]
+    pub(crate) fn fault_settings_input(&mut self, hold: bool, now: u32) -> bool {
+        if !matches!(self.screen, Screen::Volume | Screen::Info | Screen::History)
+            && !(self.screen == Screen::Menu && (self.selected == 0 || (8..=14).contains(&self.selected)))
+        {
+            return false;
+        }
+        struct NoOutcomes;
+        impl crate::outcome_random::Words for NoOutcomes {
+            type Error = ();
+            fn prepare(&mut self) -> Result<(), ()> { Err(()) }
+            fn next_word(&mut self) -> Result<u32, ()> { Err(()) }
+        }
+        self.large_button_with_words(hold, now, &mut NoOutcomes).is_ok()
+    }
     fn fresh_preferences(mut self, saved_preferences: Option<&App>) -> Self {
         let app = &mut self;
         app.game.credits = 0;
@@ -492,7 +514,7 @@ impl App {
                     {
                         self.message = "BET CHANGED";
                         self.message_until = now.wrapping_add(1800);
-                    } else if self.game.buy(self.confirm, now) {
+                    } else if self.game.buy_words_inner(self.confirm, now, words)? {
                         self.screen = Screen::Game;
                     } else {
                         self.buy_message(now);
