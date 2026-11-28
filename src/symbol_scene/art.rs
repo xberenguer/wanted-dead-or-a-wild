@@ -163,6 +163,50 @@ impl<'a> Image<'a> {
     pub fn texel(&self, p: [usize; 2]) -> Option<Packed> {
         p.into_iter().all(|v| v < self.side).then(|| self.pixel(p))
     }
+    /// Blend a fully checked contiguous native row. Binding/geometry/shader and
+    /// real pass eligibility belong to the compositor, not this pixel storage.
+    pub(crate) fn blend_row(&self, source: [usize; 2], target: &mut [u16]) -> Result<(), Error> {
+        let [x, y] = source;
+        if y >= self.side || x > self.side || target.len() > self.side - x {
+            return Err(Error::Coordinates);
+        }
+        let start = y * self.side + x;
+        match self.pixels {
+            Pixels::Words(words) => {
+                for (&word, dst) in words[start..start + target.len()].iter().zip(target) {
+                    if word != KEY {
+                        *dst = word;
+                    }
+                }
+            }
+            Pixels::Bytes(bytes) => {
+                let row = &bytes[start * 2..(start + target.len()) * 2];
+                for (pixel, dst) in row.chunks_exact(2).zip(target) {
+                    let word = u16::from_le_bytes([pixel[0], pixel[1]]);
+                    if word != KEY {
+                        *dst = word;
+                    }
+                }
+            }
+            Pixels::Alpha(bytes) => {
+                let row = &bytes[start * 3..(start + target.len()) * 3];
+                for (pixel, dst) in row.chunks_exact(3).zip(target) {
+                    if pixel[2] == 255 {
+                        *dst = u16::from_le_bytes([pixel[0], pixel[1]]);
+                    } else if pixel[2] != 0 {
+                        *dst = super::raster::blend_word(
+                            *dst,
+                            Packed {
+                                rgb565: u16::from_le_bytes([pixel[0], pixel[1]]),
+                                alpha: pixel[2],
+                            },
+                        );
+                    }
+                }
+            }
+        }
+        Ok(())
+    }
     fn pixel(&self, p: [usize; 2]) -> Packed {
         let i = p[1] * self.side + p[0];
         let (color, alpha) = match self.pixels {
@@ -186,5 +230,59 @@ impl<'a> Image<'a> {
             rgb565: color,
             alpha,
         }
+    }
+}
+
+#[cfg(test)]
+mod row_tests {
+    use super::*;
+    #[test]
+    fn native_rows_keep_key_semantics_and_reject_bad_ranges_before_writing() {
+        let tile = static_tile(Name(0)).unwrap();
+        let region = uv::region(tile).unwrap();
+        let words = [KEY, 0x1234, 0xabcd, 0, 0, 0, 0, 0, 0];
+        let mut bytes = [0; 18];
+        for (i, w) in words.iter().enumerate() {
+            bytes[i * 2..i * 2 + 2].copy_from_slice(&w.to_le_bytes());
+        }
+        for pixels in [Pixels::Words(&words), Pixels::Bytes(&bytes)] {
+            let image = Image {
+                tile,
+                region,
+                side: 3,
+                pixels,
+            };
+            let mut target = [0x7654; 3];
+            image.blend_row([0, 0], &mut target).unwrap();
+            assert_eq!(target, [0x7654, 0x1234, 0xabcd]);
+            for origin in [[2, 0], [usize::MAX, 0], [0, 3], [0, usize::MAX]] {
+                let mut target = [0x7654; 3];
+                assert_eq!(
+                    image.blend_row(origin, &mut target),
+                    Err(Error::Coordinates)
+                );
+                assert_eq!(target, [0x7654; 3]);
+            }
+        }
+        let mut alpha = [0; 27];
+        alpha[..9].copy_from_slice(&[0x1f, 0xf8, 255, 0x22, 0x22, 0, 0x34, 0x12, 128]);
+        let image = Image {
+            tile,
+            region,
+            side: 3,
+            pixels: Pixels::Alpha(&alpha),
+        };
+        let mut target = [0x7654; 3];
+        image.blend_row([0, 0], &mut target).unwrap();
+        let mut expected = [0x7654; 3];
+        let mut canvas = super::super::raster::Rgb565::new(&mut expected, [3, 1]).unwrap();
+        for x in 0..3 {
+            canvas
+                .blend(x, 0, image.texel([x, 0]).unwrap().rgba())
+                .unwrap();
+        }
+        assert_eq!(target, expected);
+        assert_eq!(target[0], KEY);
+        assert_eq!(target[1], 0x7654);
     }
 }

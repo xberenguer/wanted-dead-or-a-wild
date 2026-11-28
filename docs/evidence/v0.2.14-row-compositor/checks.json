@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "scope": "Experimental color-only row compositor; selected static native case, no full gameplay/30FPS/original GPU claim",
+  "source_tests_passed": 647,
+  "source_executables": 110,
+  "all629_art_formats_compared_on_host": true,
+  "native_all_four_frames_pixel_exact": true,
+  "native_bulk_row_faster_in_same_binary": true,
+  "meets_33ms_budget": false,
+  "normal14_exactly_restored_and_verified": true,
+  "complete_stack_peak_proved": false,
+  "complete_Game_integration": false
+}

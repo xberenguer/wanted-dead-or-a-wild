@@ -1,0 +1,6 @@
+Connecting...
+WANTED REGION_BENCH pass=0 bulk=false elapsed_us=339097 fragments=138140 triangles=50 plans=50 certified=138140 fallback=0 mismatches=0 checksum=1612992183 errors=0 equal=true
+WANTED REGION_BENCH pass=1 bulk=true elapsed_us=260605 fragments=138140 triangles=50 plans=50 certified=138140 fallback=0 mismatches=0 checksum=1612992183 errors=0 equal=true
+WANTED REGION_BENCH pass=2 bulk=true elapsed_us=260601 fragments=138140 triangles=50 plans=50 certified=138140 fallback=0 mismatches=0 checksum=1612992183 errors=0 equal=true
+WANTED REGION_BENCH pass=3 bulk=false elapsed_us=339396 fragments=138140 triangles=50 plans=50 certified=138140 fallback=0 mismatches=0 checksum=1612992183 errors=0 equal=true
+{"passed": true, "scope": "Native generic callback versus bulk-row color composition of one static symbol snapshot; no full gameplay FPS", "comparison": {"generic_total_us": 678493, "bulk_total_us": 521206, "bulk_over_generic": 0.7681818382798349, "generic_average_us": 339246.5, "bulk_average_us": 260603.0, "cases": 1, "samples_per_path": 2, "includes_fill_and_audio_pumping": true, "verification_outside_timing": true}}

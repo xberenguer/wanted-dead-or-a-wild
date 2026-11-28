@@ -142,6 +142,37 @@ fn compare(image: &Image<'_>, variant: usize) -> (usize, usize) {
         result.certified_fragments + result.fallback_fragments,
         index
     );
+    let initial: Vec<u16> = (0..128 * 128)
+        .map(|i| ((i as u16).wrapping_mul(977)) ^ 0x3d1a)
+        .collect();
+    let mut expected = initial.clone();
+    let mut target = raster::Rgb565::new(&mut expected, [128, 128]).unwrap();
+    for &(x, y, p) in &reference {
+        target.blend_packed(x, y, p).unwrap();
+    }
+    let mut actual = initial;
+    let mut target = raster::Rgb565::new(&mut actual, [128, 128]).unwrap();
+    let bulk = paint::packet_blend_white_regions(
+        &packet,
+        camera,
+        Input {
+            mapping: &mapping,
+            image,
+        },
+        globals,
+        state,
+        &mut target,
+        || {},
+    )
+    .unwrap();
+    assert_eq!(bulk, result);
+    assert_eq!(
+        actual,
+        expected,
+        "Bulk row pixels differ, tile {:?}, variant {}",
+        image.tile(),
+        variant
+    );
     // Check actual admitted texel ADDRESSES, not only colors: transparent/key
     // pixels or equal neighboring artwork must not conceal a false certificate.
     let mut addresses = 0;
@@ -296,4 +327,58 @@ fn wrong_bindings_depth_and_sink_errors_are_explicit() {
         Err(paint::Error::Sink("stop"))
     );
     assert_eq!(calls, 1);
+}
+
+#[test]
+fn direct_compositor_rejects_unowned_pass_stencil_and_target_before_writing() {
+    let image = Image::static_image(Name(0), &DATA).unwrap();
+    let (mut p, camera, state, mapping) = setup(image.tile(), 0);
+    let globals = shader::Globals::from_uniforms(&mapping.uniforms);
+    let mut pixels = vec![0x3245; 128 * 128];
+    for case in 0..4 {
+        p.pass = symbol_scene::INITIAL_PASS;
+        p.surface.stencil = None;
+        match case {
+            0 => p.pass.alpha = false,
+            1 => p.pass.depth_always = false,
+            2 => p.pass.layer = 9,
+            _ => p.surface.stencil = Some(1),
+        }
+        let mut target = raster::Rgb565::new(&mut pixels, [128, 128]).unwrap();
+        assert_eq!(
+            paint::packet_blend_white_regions(
+                &p,
+                camera,
+                Input {
+                    mapping: &mapping,
+                    image: &image
+                },
+                globals,
+                state,
+                &mut target,
+                || panic!("Unexpected polling")
+            ),
+            Err(paint::Error::Binding)
+        );
+        assert!(pixels.iter().all(|p| *p == 0x3245));
+    }
+    p.pass = symbol_scene::INITIAL_PASS;
+    p.surface.stencil = None;
+    let mut target = raster::Rgb565::new(&mut pixels, [64, 128]).unwrap();
+    assert_eq!(
+        paint::packet_blend_white_regions(
+            &p,
+            camera,
+            Input {
+                mapping: &mapping,
+                image: &image
+            },
+            globals,
+            state,
+            &mut target,
+            || {}
+        ),
+        Err(paint::Error::Geometry(raster::Error::Input))
+    );
+    assert!(pixels.iter().all(|p| *p == 0x3245));
 }

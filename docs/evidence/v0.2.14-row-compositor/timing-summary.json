@@ -1,0 +1,14 @@
+{
+  "generic_total_us": 678493,
+  "bulk_total_us": 521206,
+  "bulk_over_generic": 0.7681818382798349,
+  "generic_average_us": 339246.5,
+  "bulk_average_us": 260603.0,
+  "cases": 1,
+  "samples_per_path": 2,
+  "includes_fill_and_audio_pumping": true,
+  "verification_outside_timing": true,
+  "speedup_generic_over_bulk": 1.3017751138705234,
+  "percent_less_draw_time": 23.18181617201651,
+  "meets_33ms_budget": false
+}

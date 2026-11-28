@@ -1,0 +1,5 @@
+   Compiling wanted-round v0.2.14 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+   Compiling wanted-row-native-preflight v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/docs/evidence/v0.2.14-row-compositor/host)
+    Finished `dev` profile [optimized] target(s) in 6.07s
+     Running `work/row-compositor/host-build/debug/native-preflight`
+{"passed":true,"scope":"Host full-kernel/dataset correctness; simulated clock, not native timing","checksum":1612992183,"fragments":138140,"certified":138140,"fallback":0,"polls":1762}

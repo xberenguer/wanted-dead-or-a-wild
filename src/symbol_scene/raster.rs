@@ -675,6 +675,23 @@ pub fn packet_triangles<E>(
     }
     Ok(total)
 }
+/// Shared exact native alpha8/channel operation. No geometry or pass admission.
+#[inline]
+pub(crate) fn blend_word(destination: u16, source: super::art::Packed) -> u16 {
+    let alpha = u32::from(source.alpha);
+    if alpha == 0 {
+        return destination;
+    }
+    if alpha == 255 {
+        return source.rgb565;
+    }
+    let src = u32::from(source.rgb565);
+    let dst = u32::from(destination);
+    let channel = |shift: u32, mask: u32| {
+        (((src >> shift) & mask) * alpha + ((dst >> shift) & mask) * (255 - alpha) + 127) / 255
+    };
+    ((channel(11, 31) << 11) | (channel(5, 63) << 5) | channel(0, 31)) as u16
+}
 /// Explicit opaque RGB565 color target. Depth/stencil ownership is deliberately
 /// separate; callers must apply their actual pass state before committing color.
 pub struct Rgb565<'a> {
@@ -706,22 +723,30 @@ impl<'a> Rgb565<'a> {
         if x >= self.extent[0] || y >= self.extent[1] {
             return Err(Error::Input);
         }
-        let alpha = u32::from(source.alpha);
-        if alpha == 0 {
+        if source.alpha == 0 {
             return Ok(());
         }
         let pixel = &mut self.pixels[y * self.extent[0] + x];
-        if alpha == 255 {
+        if source.alpha == 255 {
             *pixel = source.rgb565;
-            return Ok(());
+        } else {
+            *pixel = blend_word(*pixel, source);
         }
-        let src = u32::from(source.rgb565);
-        let dst = u32::from(*pixel);
-        let channel = |shift: u32, mask: u32| {
-            (((src >> shift) & mask) * alpha + ((dst >> shift) & mask) * (255 - alpha) + 127) / 255
-        };
-        *pixel = ((channel(11, 31) << 11) | (channel(5, 63) << 5) | channel(0, 31)) as u16;
         Ok(())
+    }
+    pub(crate) fn extent(&self) -> [usize; 2] {
+        self.extent
+    }
+    pub(crate) fn row_mut(
+        &mut self,
+        y: usize,
+        range: core::ops::Range<usize>,
+    ) -> Result<&mut [u16], Error> {
+        if y >= self.extent[1] || range.start > range.end || range.end > self.extent[0] {
+            return Err(Error::Input);
+        }
+        let start = y * self.extent[0];
+        Ok(&mut self.pixels[start + range.start..start + range.end])
     }
     /// Native normalized-channel source-alpha blend and nearest RGB565 store;
     /// this quantization policy is not an original GPU color-buffer precision claim.

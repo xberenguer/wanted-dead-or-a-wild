@@ -1,0 +1,19 @@
+{
+  "scope": "Actual linked diagnostic Image::blend_row body; not complete stack or whole-frame performance",
+  "floating_opcodes": [],
+  "resolved_indirect_calls": [
+    {
+      "address": "0x421e25b8",
+      "symbol": "_RNvNtNtCscBiLo9zCcVm_4core5slice5index16slice_index_fail"
+    },
+    {
+      "address": "0x421e25b8",
+      "symbol": "_RNvNtNtCscBiLo9zCcVm_4core5slice5index16slice_index_fail"
+    },
+    {
+      "address": "0x421e25b8",
+      "symbol": "_RNvNtNtCscBiLo9zCcVm_4core5slice5index16slice_index_fail"
+    }
+  ],
+  "entry_bytes": 48
+}

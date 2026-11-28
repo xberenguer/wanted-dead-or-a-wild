@@ -1,0 +1,165 @@
+
+work/row-compositor/artifacts/wanted-v0.2.14-row-profile.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .vectors:
+
+Disassembly of section .rwtext:
+
+Disassembly of section .text:
+
+421fe3d8 <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row>:
+421fe3d8:	006136        	entry	a1, 48
+421fe3db:	028d      	mov.n	a8, a2
+421fe3dd:	9898      	l32i.n	a9, a8, 36
+421fe3df:	320c      	movi.n	a2, 3
+421fe3e1:	023497        	bltu	a4, a9, 421fe3e7 <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0xf>
+421fe3e4:	005cc6        	j	421fe55b <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x183>
+421fe3e7:	02b937        	bgeu	a9, a3, 421fe3ed <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x15>
+421fe3ea:	005b46        	j	421fe55b <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x183>
+421fe3ed:	c0a930        	sub	a10, a9, a3
+421fe3f0:	02ba67        	bgeu	a10, a6, 421fe3f6 <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x1e>
+421fe3f3:	005906        	j	421fe55b <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x183>
+421fe3f6:	829940        	mull	a9, a9, a4
+421fe3f9:	a93a      	add.n	a10, a9, a3
+421fe3fb:	0898      	l32i.n	a9, a8, 0
+421fe3fd:	28c8      	l32i.n	a12, a8, 8
+421fe3ff:	04e916        	beqz	a9, 421fe451 <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x79>
+421fe402:	581966        	bnei	a9, 1, 421fe45e <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x86>
+421fe405:	9a6a      	add.n	a9, a10, a6
+421fe407:	11b9f0        	slli	a11, a9, 1
+421fe40a:	11aaf0        	slli	a10, a10, 1
+421fe40d:	02bba7        	bgeu	a11, a10, 421fe413 <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x3b>
+421fe410:	005246        	j	421fe55d <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x185>
+421fe413:	02bcb7        	bgeu	a12, a11, 421fe419 <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x41>
+421fe416:	0050c6        	j	421fe55d <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x185>
+421fe419:	ffa022        	movi	a2, 255
+421fe41c:	13b616        	beqz	a6, 421fe55b <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x183>
+421fe41f:	1888      	l32i.n	a8, a8, 4
+421fe421:	8a8a      	add.n	a8, a10, a8
+421fe423:	881b      	addi.n	a8, a8, 1
+421fe425:	000206        	j	421fe431 <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x59>
+421fe428:	660b      	addi.n	a6, a6, -1
+421fe42a:	882b      	addi.n	a8, a8, 2
+421fe42c:	552b      	addi.n	a5, a5, 2
+421fe42e:	129616        	beqz	a6, 421fe55b <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x183>
+421fe431:	980b      	addi.n	a9, a8, -1
+421fe433:	000992        	l8ui	a9, a9, 0
+421fe436:	0008a2        	l8ui	a10, a8, 0
+421fe439:	11aa80        	slli	a10, a10, 8
+421fe43c:	209a90        	or	a9, a10, a9
+421fe43f:	b06ba1        	l32r	a10, 421ea5ec <_RNvMNtCscmGl1QfgB8V_11esp_storage9encryptedNtNtB4_6common12FlashStorage14read_encrypted+0x1bc>
+421fe442:	10a9a0        	and	a10, a9, a10
+421fe445:	b155b1        	l32r	a11, 421ea99c <_RNvMNtCscmGl1QfgB8V_11esp_storage9encryptedNtNtB4_6common12FlashStorage14read_encrypted+0x56c>
+421fe448:	dc1ab7        	beq	a10, a11, 421fe428 <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x50>
+421fe44b:	005592        	s16i	a9, a5, 0
+421fe44e:	fff586        	j	421fe428 <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x50>
+421fe451:	ba6a      	add.n	a11, a10, a6
+421fe453:	02bba7        	bgeu	a11, a10, 421fe459 <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x81>
+421fe456:	003406        	j	421fe52a <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x152>
+421fe459:	090c      	movi.n	a9, 0
+421fe45b:	003346        	j	421fe52c <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x154>
+421fe45e:	3b0c      	movi.n	a11, 3
+421fe460:	829ab0        	mull	a9, a10, a11
+421fe463:	aa6a      	add.n	a10, a10, a6
+421fe465:	82bab0        	mull	a11, a10, a11
+421fe468:	02bb97        	bgeu	a11, a9, 421fe46e <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x96>
+421fe46b:	004006        	j	421fe56f <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x197>
+421fe46e:	02bcb7        	bgeu	a12, a11, 421fe474 <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x9c>
+421fe471:	003e86        	j	421fe56f <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x197>
+421fe474:	0e0616        	beqz	a6, 421fe558 <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x180>
+421fe477:	1888      	l32i.n	a8, a8, 4
+421fe479:	898a      	add.n	a8, a9, a8
+421fe47b:	881b      	addi.n	a8, a8, 1
+421fe47d:	ffa022        	movi	a2, 255
+421fe480:	f91c      	movi.n	a9, 31
+421fe482:	1199      	s32i.n	a9, a1, 4
+421fe484:	f93c      	movi.n	a9, 63
+421fe486:	0199      	s32i.n	a9, a1, 0
+421fe488:	002046        	j	421fe50d <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x135>
+421fe48b:	30db20        	xor	a13, a11, a2
+421fe48e:	0015e2        	l16ui	a14, a5, 0
+421fe491:	41fbe0        	srli	a15, a14, 11
+421fe494:	82ffd0        	mull	a15, a15, a13
+421fe497:	000872        	l8ui	a7, a8, 0
+421fe49a:	414370        	srli	a4, a7, 3
+421fe49d:	8244b0        	mull	a4, a4, a11
+421fe4a0:	f4fa      	add.n	a15, a4, a15
+421fe4a2:	b13941        	l32r	a4, 421ea988 <_RNvMNtCscmGl1QfgB8V_11esp_storage9encryptedNtNtB4_6common12FlashStorage14read_encrypted+0x558>
+421fe4a5:	82ff40        	mull	a15, a15, a4
+421fe4a8:	b13931        	l32r	a3, 421ea98c <_RNvMNtCscmGl1QfgB8V_11esp_storage9encryptedNtNtB4_6common12FlashStorage14read_encrypted+0x55c>
+421fe4ab:	ff3a      	add.n	a15, a15, a3
+421fe4ad:	41fcf0        	srli	a15, a15, 12
+421fe4b0:	b13891        	l32r	a9, 421ea990 <_RNvMNtCscmGl1QfgB8V_11esp_storage9encryptedNtNtB4_6common12FlashStorage14read_encrypted+0x560>
+421fe4b3:	109f90        	and	a9, a15, a9
+421fe4b6:	11a8      	l32i.n	a10, a1, 4
+421fe4b8:	10fea0        	and	a15, a14, a10
+421fe4bb:	82ffd0        	mull	a15, a15, a13
+421fe4be:	000cc2        	l8ui	a12, a12, 0
+421fe4c1:	10aca0        	and	a10, a12, a10
+421fe4c4:	82aab0        	mull	a10, a10, a11
+421fe4c7:	aafa      	add.n	a10, a10, a15
+421fe4c9:	82aa40        	mull	a10, a10, a4
+421fe4cc:	aa3a      	add.n	a10, a10, a3
+421fe4ce:	85a7a0        	extui	a10, a10, 23, 9
+421fe4d1:	2099a0        	or	a9, a9, a10
+421fe4d4:	41a5e0        	srli	a10, a14, 5
+421fe4d7:	01e8      	l32i.n	a14, a1, 0
+421fe4d9:	10aae0        	and	a10, a10, a14
+421fe4dc:	82aad0        	mull	a10, a10, a13
+421fe4df:	11d780        	slli	a13, a7, 8
+421fe4e2:	20cdc0        	or	a12, a13, a12
+421fe4e5:	41c5c0        	srli	a12, a12, 5
+421fe4e8:	10cce0        	and	a12, a12, a14
+421fe4eb:	82bcb0        	mull	a11, a12, a11
+421fe4ee:	abaa      	add.n	a10, a11, a10
+421fe4f0:	82aa40        	mull	a10, a10, a4
+421fe4f3:	aa3a      	add.n	a10, a10, a3
+421fe4f5:	d5a2a0        	extui	a10, a10, 18, 14
+421fe4f8:	b127b1        	l32r	a11, 421ea994 <_RNvMNtCscmGl1QfgB8V_11esp_storage9encryptedNtNtB4_6common12FlashStorage14read_encrypted+0x564>
+421fe4fb:	10aab0        	and	a10, a10, a11
+421fe4fe:	20b9a0        	or	a11, a9, a10
+421fe501:	0055b2        	s16i	a11, a5, 0
+421fe504:	883b      	addi.n	a8, a8, 3
+421fe506:	660b      	addi.n	a6, a6, -1
+421fe508:	552b      	addi.n	a5, a5, 2
+421fe50a:	04d616        	beqz	a6, 421fe55b <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x183>
+421fe50d:	0108b2        	l8ui	a11, a8, 1
+421fe510:	ff0b16        	beqz	a11, 421fe504 <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x12c>
+421fe513:	c80b      	addi.n	a12, a8, -1
+421fe515:	021b27        	beq	a11, a2, 421fe51b <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x143>
+421fe518:	ffdbc6        	j	421fe48b <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0xb3>
+421fe51b:	000cb2        	l8ui	a11, a12, 0
+421fe51e:	0008c2        	l8ui	a12, a8, 0
+421fe521:	11cc80        	slli	a12, a12, 8
+421fe524:	20bcb0        	or	a11, a12, a11
+421fe527:	fff586        	j	421fe501 <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x129>
+421fe52a:	190c      	movi.n	a9, 1
+421fe52c:	036956        	bnez	a9, 421fe566 <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x18e>
+421fe52f:	333cb7        	bltu	a12, a11, 421fe566 <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x18e>
+421fe532:	ffa022        	movi	a2, 255
+421fe535:	022616        	beqz	a6, 421fe55b <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x183>
+421fe538:	1888      	l32i.n	a8, a8, 4
+421fe53a:	908a80        	addx2	a8, a10, a8
+421fe53d:	000206        	j	421fe549 <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x171>
+421fe540:	660b      	addi.n	a6, a6, -1
+421fe542:	882b      	addi.n	a8, a8, 2
+421fe544:	552b      	addi.n	a5, a5, 2
+421fe546:	011616        	beqz	a6, 421fe55b <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x183>
+421fe549:	001892        	l16ui	a9, a8, 0
+421fe54c:	b114a1        	l32r	a10, 421ea99c <_RNvMNtCscmGl1QfgB8V_11esp_storage9encryptedNtNtB4_6common12FlashStorage14read_encrypted+0x56c>
+421fe54f:	ed19a7        	beq	a9, a10, 421fe540 <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x168>
+421fe552:	005592        	s16i	a9, a5, 0
+421fe555:	fff9c6        	j	421fe540 <_RNvMs_NtNtCs9jcOykygqdR_12wanted_round12symbol_scene3artNtB4_5Image9blend_row+0x168>
+421fe558:	ffa022        	movi	a2, 255
+421fe55b:	f01d      	retw.n
+421fe55d:	b110d1        	l32r	a13, 421ea9a0 <_RNvMNtCscmGl1QfgB8V_11esp_storage9encryptedNtNtB4_6common12FlashStorage14read_encrypted+0x570>
+421fe560:	b01381        	l32r	a8, 421ea5ac <_RNvMNtCscmGl1QfgB8V_11esp_storage9encryptedNtNtB4_6common12FlashStorage14read_encrypted+0x17c>
+421fe563:	0008e0        	callx8	a8
+421fe566:	b10fd1        	l32r	a13, 421ea9a4 <_RNvMNtCscmGl1QfgB8V_11esp_storage9encryptedNtNtB4_6common12FlashStorage14read_encrypted+0x574>
+421fe569:	b01081        	l32r	a8, 421ea5ac <_RNvMNtCscmGl1QfgB8V_11esp_storage9encryptedNtNtB4_6common12FlashStorage14read_encrypted+0x17c>
+421fe56c:	0008e0        	callx8	a8
+421fe56f:	b10ad1        	l32r	a13, 421ea998 <_RNvMNtCscmGl1QfgB8V_11esp_storage9encryptedNtNtB4_6common12FlashStorage14read_encrypted+0x568>
+421fe572:	b00e81        	l32r	a8, 421ea5ac <_RNvMNtCscmGl1QfgB8V_11esp_storage9encryptedNtNtB4_6common12FlashStorage14read_encrypted+0x17c>
+421fe575:	09ad      	mov.n	a10, a9
+421fe577:	0008e0        	callx8	a8

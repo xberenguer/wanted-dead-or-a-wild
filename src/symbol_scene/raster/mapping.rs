@@ -470,6 +470,52 @@ impl<'triangle, 'image, 'pixels> Plan<'triangle, 'image, 'pixels> {
             },
         )
     }
+    /// Color-only commit of a genuinely covered row. Unlike the generic pixel
+    /// sink path, the compositor has no per-fragment side effects to preserve.
+    /// The caller MUST obtain the range from this triangle's exact spans.
+    pub(crate) fn blend_row(
+        &self,
+        target: &mut super::Rgb565<'_>,
+        y: i32,
+        range: core::ops::Range<i32>,
+    ) -> Result<(), super::DrawError<art::Error>> {
+        let b = self.region;
+        if y < b.top
+            || y >= b.bottom
+            || range.start < b.left
+            || range.end > b.right
+            || range.start > range.end
+        {
+            return Err(super::DrawError::Geometry(super::Error::Input));
+        }
+        let Address::Translation(offsets) = self.address else {
+            return Ok(());
+        };
+        let visible = self.visible;
+        if y < visible.top || y >= visible.bottom {
+            return Ok(());
+        }
+        let source_y = i64::from(y) + i64::from(offsets[1]);
+        if source_y < 0 || source_y >= self.image.side() as i64 {
+            return Ok(());
+        }
+        let left = i64::from(range.start)
+            .max(i64::from(visible.left))
+            .max(-i64::from(offsets[0]));
+        let right = i64::from(range.end)
+            .min(i64::from(visible.right))
+            .min(self.image.side() as i64 - i64::from(offsets[0]));
+        if left >= right {
+            return Ok(());
+        }
+        let pixels = target.row_mut(y as usize, left as usize..right as usize)?;
+        self.image
+            .blend_row(
+                [(left + i64::from(offsets[0])) as usize, source_y as usize],
+                pixels,
+            )
+            .map_err(super::DrawError::Sink)
+    }
     /// The exact separable shader-bounds mask. Pixels outside it are transparent
     /// even when the plan also has a translation for its inside pixels.
     pub fn visible(&self) -> super::Rect {

@@ -217,3 +217,90 @@ pub fn packet_white_regions<E>(
     })?;
     Ok(stats)
 }
+
+/// Experimental direct color compositor for the unmodified white, single-tile
+/// INITIAL_PASS with no material/inherited stencil operations or other linked
+/// color stages. The caller owns that pipeline admission and real draw order.
+/// It performs only ordinary alpha color commit: no fragment/event callback is
+/// promised. Consequently exact zero-color-effect samples can be skipped.
+/// Use packet() for full metadata/stencil/linked stages, or packet_white_regions()
+/// when every covered fragment must reach a sink. Unsupported local pass or
+/// binding state fails before writes; uncertain addresses use the reference.
+/// `poll` may service audio; it must not mutate the borrowed rendering inputs.
+/// As with other painters, discard the frame if an error follows partial output.
+pub fn packet_blend_white_regions(
+    packet: &sampler::Packet,
+    camera: sampler::Camera,
+    input: Input<'_, '_>,
+    globals: shader::Globals,
+    state: raster::State,
+    target: &mut raster::Rgb565<'_>,
+    mut poll: impl FnMut(),
+) -> Result<RegionStats, Error<raster::Error>> {
+    use raster::{DrawError, mapping::Plan};
+    if packet.pass != super::INITIAL_PASS
+        || packet.surface.stencil.is_some()
+        || packet.surface.diffuse(0) != Some(input.mapping.tile)
+        || packet.surface.diffuse(1).is_some()
+        || input.image.tile() != input.mapping.tile
+    {
+        return Err(Error::Binding);
+    }
+    if state.extent != target.extent() {
+        return Err(Error::Geometry(raster::Error::Input));
+    }
+    let program = shader::Program::bound(&input.mapping.uniforms, None, globals);
+    let mut stats = RegionStats::default();
+    let mut since_poll = 0usize;
+    stats.raster = raster::packet_triangles(packet, camera, &program, state, |triangle| {
+        stats.region_tests += 1;
+        let plan = Plan::new(triangle, input.image, &input.mapping.uniforms);
+        let mut count = 0;
+        triangle.spans(|y, range| {
+            let n = (range.end - range.start) as usize;
+            if let Some(plan) = &plan {
+                plan.blend_row(target, y, range).map_err(|e| match e {
+                    DrawError::Geometry(e) => DrawError::Geometry(e),
+                    DrawError::Sink(e) => DrawError::Sink(Error::Artwork(e)),
+                })?;
+                stats.certified_fragments += n;
+                since_poll += n;
+                if since_poll >= 256 {
+                    poll();
+                    since_poll %= 256;
+                }
+            } else {
+                for x in range {
+                    let f = triangle.fragment(x, y).map_err(DrawError::Geometry)?;
+                    let packed = match program
+                        .single_texture_uv(f.varying)
+                        .map_err(|e| DrawError::Sink(Error::Shader(e)))?
+                    {
+                        Some(uv) => input
+                            .image
+                            .sample_packed(uv)
+                            .map_err(|e| DrawError::Sink(Error::Artwork(e)))?,
+                        None => art::Packed::TRANSPARENT,
+                    };
+                    target
+                        .blend_packed(x as usize, y as usize, packed)
+                        .map_err(DrawError::Geometry)?;
+                    since_poll += 1;
+                    if since_poll >= 256 {
+                        poll();
+                        since_poll = 0;
+                    }
+                }
+                stats.fallback_fragments += n;
+            }
+            count += n;
+            Ok::<(), DrawError<Error<raster::Error>>>(())
+        })?;
+        Ok(count)
+    })
+    .map_err(|e| match e {
+        DrawError::Geometry(e) => Error::Geometry(e),
+        DrawError::Sink(e) => e,
+    })?;
+    Ok(stats)
+}

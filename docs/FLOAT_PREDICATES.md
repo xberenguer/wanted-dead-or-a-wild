@@ -4,7 +4,9 @@ The source renderer now uses integer comparisons of binary64 representations
 for outward stepping, edge inclusion and finite interval extrema. Numeric
 arithmetic, pixel-center positions, perspective interpolation, clipping and UV
 calculations remain f64. No pose is snapped and no sample is approximated.
-This source optimization has not yet been timed or installed on the device.
+These predicates have now run in the [bulk-row diagnostic](evidence/v0.2.14-row-compositor/README.md),
+which validates the fixed native frame. Both timed paths use them, so their
+isolated timing effect remains unmeasured. The restored normal build is unchanged.
 
 For finite nonnegative values, unsigned representation order is numeric order.
 For signed extrema, flipping the positive sign bit and complementing negative

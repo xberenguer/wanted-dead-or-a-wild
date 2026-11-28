@@ -165,6 +165,7 @@ pub fn capture() -> Capture {
             fragments: usize,
             packed: bool,
             batched: bool,
+            bulk: bool,
             region_stats: paint::RegionStats,
         }
         impl ReelEffects for Draw<'_> {
@@ -222,7 +223,22 @@ pub fn capture() -> Capture {
                         .cull(raster::Face::Back),
                         edge: raster::EdgeRule::TopLeft,
                     };
-                    let stats = if self.batched {
+                    let stats = if self.bulk {
+                        paint::packet_blend_white_regions(
+                            packet,
+                            self.camera,
+                            paint::Input {
+                                mapping: &mapping,
+                                image: &image,
+                            },
+                            shader::Globals::from_uniforms(&uniforms[0]),
+                            state,
+                            &mut target,
+                            || {},
+                        )
+                        .unwrap()
+                        .raster
+                    } else if self.batched {
                         let stats = paint::packet_white_regions(
                             packet,
                             self.camera,
@@ -277,6 +293,7 @@ pub fn capture() -> Capture {
             fragments: 0,
             packed: false,
             batched: false,
+            bulk: false,
             region_stats: paint::RegionStats::default(),
         };
         Canvas {
@@ -326,6 +343,16 @@ pub fn capture() -> Capture {
         );
         assert_eq!(effect.region_stats.fallback_fragments, 0);
         let region_stats = effect.region_stats;
+        effect.bulk = true;
+        effect.fragments = 0;
+        Canvas {
+            pixels: &mut pixels,
+            data,
+            sprites: None,
+        }
+        .draw_with_effects(&app, now, &mut effect);
+        assert_eq!(first, pixels);
+        assert_eq!(effect.fragments, count);
         assert_eq!(
             before,
             (
