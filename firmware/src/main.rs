@@ -325,7 +325,20 @@ fn main() -> ! {
     let (mut store, saved) = store::Store::new(&mut flash, ms());
     // User policy: each boot starts a new, unfunded game. The existing journal
     // supplies preferences only; credits, rounds, bonuses and history reset.
-    let (mut outcomes, mut app) = Controller::boot(&mut outcome_context, &mut outcome_source, game_seed, saved.as_ref());
+    #[cfg(feature = "rng-self-test")]
+    let primitive_check = {
+        let before = Instant::now().duration_since_epoch().as_micros();
+        let result = wanted_round::crypto_outcomes::primitive_self_test();
+        esp_println::println!("WANTED RNG primitive_self_test={:?} elapsed_us={}",
+            result, Instant::now().duration_since_epoch().as_micros().saturating_sub(before));
+        result
+    };
+    #[cfg(not(feature = "rng-self-test"))]
+    let primitive_check: Result<(), wanted_round::crypto_outcomes::Fault> = Ok(());
+    let (mut outcomes, mut app) = match primitive_check {
+        Ok(()) => Controller::boot(&mut outcome_context, &mut outcome_source, game_seed, saved.as_ref()),
+        Err(error) => Controller::failed_boot(error, game_seed, saved.as_ref()),
+    };
     app.volume = app.volume.min(1);
     let audio =
         AudioAssets::compact(bank, extra_audio::EXTRA_CLIPS).expect("retained source audio spans");

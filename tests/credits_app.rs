@@ -129,21 +129,22 @@ fn genuine_saved_preferences_survive_fresh_boot_but_an_owed_feature_does_not() {
     assert_eq!(fresh.screen, Screen::Startup);
 }
 #[test]
-fn startup_and_unfunded_game_open_directly_and_cancel_to_their_origin() {
+fn startup_first_press_edits_and_cancellation_returns_to_the_unfunded_game() {
     let mut app = App::fresh_boot(1, None);
     let before = save::encode(&app);
     app.large_button(false, 0);
     assert_eq!(app.screen, Screen::Credits);
     assert_eq!(
         (app.credit_editor.amount_minor(), app.credit_editor.focus()),
-        (0, 3)
+        (100000, 3)
     );
     assert_eq!(save::encode(&app), before);
     app.large_button(false, 10);
-    assert_eq!(app.credit_editor.amount_minor(), 100000);
+    assert_eq!(app.credit_editor.amount_minor(), 200000);
     assert_eq!(save::encode(&app), before);
     app.small_button(true, 800);
-    assert_eq!(app.screen, Screen::Startup);
+    assert_eq!(app.screen, Screen::Game);
+    assert_eq!(app.credit_editor.amount_minor(), 0);
     assert_eq!(save::encode(&app), before);
     app.screen = Screen::Game;
     app.large_button(false, 900);
@@ -193,7 +194,7 @@ fn zero_overflow_capacity_and_bonus_admission_fail_without_a_partial_deposit() {
     );
     assert_eq!(credits::added_balance(credits::MAX_BALANCE_MINOR, 1), None);
     let mut app = App::fresh_boot(3, None);
-    app.large_button(false, 0);
+    app.small_button(false, 0);
     focus_insert(&mut app);
     app.large_button(false, 1);
     assert_eq!(app.credit_editor.notice(), credits::Notice::AboveZero);
@@ -271,9 +272,9 @@ fn physical_startup_edit_insert_and_release_consume_one_event_each() {
     let mut buttons = buttons::Buttons::new();
     tap(&mut app, &mut buttons, 0, 0);
     assert_eq!(app.screen, Screen::Credits);
-    assert_eq!(app.credit_editor.amount_minor(), 0);
-    tap(&mut app, &mut buttons, 0, 200);
     assert_eq!(app.credit_editor.amount_minor(), 100000);
+    assert_eq!(app.game.credits, 0);
+    assert_eq!(app.game.spins, 0);
     for n in 0..6 {
         tap(&mut app, &mut buttons, 1, 400 + n * 200);
     }
@@ -322,11 +323,7 @@ fn credit_screens_stay_inside_round_canvas_and_poll_without_mutating_state() {
         assert!(polls.0 >= 3);
         assert_eq!(save::encode(&app), before);
         assert_eq!((output[0], output[W - 1], output[PIXELS - 1]), (0, 0, 0));
-        let (button_y, button_green) = if screen == Screen::Startup {
-            (320, rgb(67, 160, 71))
-        } else {
-            (330, rgb(248, 249, 250))
-        };
+        let (button_y, button_green) = (330, rgb(248, 249, 250));
         assert_eq!(output[button_y * W + 110], button_green);
         assert!(output.iter().any(|&p| p == rgb(255, 255, 255)));
     }
@@ -336,7 +333,6 @@ fn credit_screens_stay_inside_round_canvas_and_poll_without_mutating_state() {
 fn physical_holds_move_back_or_cancel_and_consume_their_release() {
     let mut app = App::fresh_boot(11, None);
     app.large_button(false, 0);
-    app.large_button(false, 1);
     focus_insert(&mut app);
     let rng = app.game.rng;
     let mut buttons = buttons::Buttons::new();
@@ -354,14 +350,14 @@ fn physical_holds_move_back_or_cancel_and_consume_their_release() {
     for now in [1100, 1124, 1824] {
         physical(&mut app, &mut buttons, [false, true], now);
     }
-    assert_eq!(app.screen, Screen::Startup);
+    assert_eq!(app.screen, Screen::Game);
     for now in [1900, 1924] {
         physical(&mut app, &mut buttons, [false; 2], now);
     }
     assert_eq!(
         app.screen,
-        Screen::Startup,
-        "hold release must not open Settings"
+        Screen::Game,
+        "hold release must not open Menu"
     );
     assert_eq!(app.game.credits, 0);
     assert_eq!(app.game.rng, rng);
@@ -373,7 +369,7 @@ fn fresh_startup_settings_preserve_the_users_quiet_volume_and_music_choice() {
     saved.volume = 1;
     saved.music = false;
     let mut app = App::fresh_boot(13, Some(&saved));
-    app.small_button(false, 0);
+    app.small_button(true, 0);
     assert_eq!((app.screen, app.selected), (Screen::Menu, 11));
     app.large_button(false, 1);
     assert_eq!(

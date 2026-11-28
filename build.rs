@@ -52,6 +52,7 @@ fn main() {
         }
         if env::var_os("CARGO_FEATURE_RNG_SELF_TEST").is_some() {
             command.arg("-DWANTED_RNG_SELF_TEST");
+            command.arg("-Dprintf=wanted_rng_selftest_printf");
         }
         command.arg("-I").arg(root.join("third_party"));
         command

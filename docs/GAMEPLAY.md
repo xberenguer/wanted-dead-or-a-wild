@@ -20,20 +20,39 @@ GIF 30/40ms frame delays preserve exact 12/22/20 second durations. [Seed, full a
 
 | Screen | Large left button | Small right button |
 |---|---|---|
-| Startup | Select INSERT CREDITS. | Open settings. |
+| Boot credit editor | Tap: increase the highlighted digit immediately. Hold: previous digit. | Tap: next digit/action. Hold: settings. |
 | Credit entry | Tap: increase selected digit, or select INSERT/CANCEL. Hold: previous digit. | Tap: next digit/action. Hold: cancel. |
 | Game | Tap: spin/advance; during a duel, accelerate while preserving progress. Hold: toggle continuous autoplay. | Tap or hold: stop autoplay and open Menu on Volume. |
 | Menu | Select highlighted item. | Tap: next item. Hold: return to game. |
 | Volume | Lower volume. | Tap: raise volume. Hold: return to Menu. |
 | Bonus-buy card | Tap: select Buy/−/+; Buy arms confirmation, then a second tap confirms. Holds do not purchase. | Tap: next action, or cancel an armed purchase. Hold: back to Menu. |
 
-Hold both buttons for two seconds to restart. Every boot starts at zero credits and clears the current round/history. Preferences are saved; active autoplay stops after reboot. Volume defaults to 10%, startup is capped at 10%, and quiet values below 10% are available and saved. Current installed checks use 1%; raise it gradually with the editor.
+Hold both buttons for two seconds to restart. Every boot starts at zero credits and clears the current round/history. Preferences are saved; active autoplay stops after reboot. Device startup is capped at 1%, preserving mute. Quiet values below 10% are available and saved.
 
 The installed volume grid uses 1% steps through 10%, then 10% steps above it. Native quiet checks cover 1% → mute → 1% with sound/music choices preserved.
 
 ## Start and add simulated credits
 
-Every boot shows **READY TO PLAY** with **$0,000.00**. The credit-header balance and editable amount use the same four-integer-digit zero format. Press left to open **INSERT CREDITS**. Right moves the highlighted digit/action; left increments the selected digit. Hold left to move to the previous digit. Move to **INSERT** and press left to add the displayed amount once, or choose **CANCEL**/hold right to leave the bank unchanged. The amount keeps at least four integer digits visible, including on INSERT/CANCEL. Selected actions use green fill, a slim border and bold text; the screen also names the focused action. Menu is operated with the small right button. Wider balance/WIN fields retain 16px values.
+The v0.2.10 development build opens the full **INSERT CREDITS** editor immediately,
+with **$0,000.00** and the first digit highlighted. The first left-button press
+changes that zero to 1; there is no extra opening press or card enlargement.
+Right moves the highlighted digit/action; left increments the selected digit.
+Hold left to move to the previous digit. Move to **INSERT** and press left to add
+the displayed amount once. Until then, the game balance stays at zero. Cancel or
+hold right while editing to discard the draft and enter the unfunded game;
+holding right directly from boot opens settings. The amount keeps at least four
+integer digits visible, including on INSERT/CANCEL. Selected actions retain the
+green fill, slim border, bold text and action hint. Wider balance/WIN fields
+retain 16px values. On installed **0.2.10-qa.2**, boot and first-tap captures each
+match all 217,156 checked host pixels. Actual balance stays zero until Insert;
+one insertion is not a wager. [Native check](evidence/v0.2.10-credit-direct/native-checks.json)
+
+| Boot — editor ready | After one large-button press |
+|---|---|
+| ![QA2 native zero-credit boot](evidence/v0.2.10-credit-direct/native-boot-zero.png) | ![QA2 native first increment](evidence/v0.2.10-credit-direct/native-first-press.png) |
+
+The following screenshots retain their published **v0.2.5** appearance; they
+do not show the new development boot layout.
 
 | Fresh-zero startup | Amount editor | Zero amount rejected |
 |---|---|---|

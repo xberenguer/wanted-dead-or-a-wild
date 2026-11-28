@@ -7,9 +7,9 @@ not statistical samples of typical play. `animations.json` records capture,
 encoding and provenance facts. The recorder README explains how to regenerate
 them. Neither file configures the physical device's seed.
 
-## Current Wanted device implementation
+## Historical v0.2.9 implementation
 
-The installed v0.2.9 code reads two words from `esp_hal::rng::Rng` at boot and
+The earlier v0.2.9 code read two words from `esp_hal::rng::Rng` at boot and
 combines them into a 64-bit seed. `Game::random` subsequently uses xorshift64*
 with rejection sampling. Cosmetic winner-side choices have a separate state.
 
@@ -51,8 +51,7 @@ free-spin transition, so a source failure cannot leave a partially selected or
 charged outcome. Test the primitive, reseeding and failure boundaries, then
 validate the real device and its audio/frame timing.
 
-This remains an upgrade requirement for the installed device; development
-status is below. v0.2.9 remains installed. Stronger randomness would not recover the original weighted outcome
+The installed QA2 upgrade and its bounded native evidence are described below. Stronger randomness would not recover the original weighted outcome
 model or repair the provisional RTP differences in [the math audit](MATH_AUDIT.md).
 
 ## Development action boundary
@@ -66,8 +65,7 @@ draws succeed; provider consumption is never rewound. The provider's readiness
 guard also rejects a latched failure before a bonus purchase can commit.
 
 The deterministic APIs remain explicit replay paths, preserving existing
-fixtures and recordings. Installed v0.2.9 still calls them. The development
-firmware now injects the cryptographic service described below.
+fixtures and recordings. Historical v0.2.9 called them. Installed QA2 injects the cryptographic service described below.
 
 At the earlier action-boundary checkpoint, the full host suite passed 458 tests
 across 70 executables. A subsequent focused
@@ -100,7 +98,7 @@ The checker uses temporary build products and does not change firmware.
 
 The import is connected to Rust and the development device build. Import/host
 checks do not establish hardware entropy quality or native execution behavior.
-The installed v0.2.9 implementation described above remains unchanged.
+The historical v0.2.9 implementation above is retained as prior evidence.
 
 ## Connected development service
 
@@ -148,10 +146,10 @@ initial capture. [Platform review](../firmware/hal-patch/WANTED_RNG_REVIEW.md)
 
 These are vendor-reference configuration/ownership checks, not independent
 physical min-entropy measurement, native acceptance or certification. Native
-boot, actual entropy captures, source fault behavior and frame/audio timing
-still need validation before a release flash. The development candidate retains
-the old manifest version during these compiler checks; it is not a new release
-or replacement of the canonical installed/rollback images.
+boot/source checks have now passed on QA2 as described below; broader frame/audio
+timing and physical entropy assessment remain open. The earlier compiler-only
+candidate retained its old manifest version; the installed QA2 is separately
+versioned and is not the final v0.2.10 release.
 
 The final host suite passes **476 tests across 70 executables** (plus an empty
 doc-test run), with no failures or ignored tests. Seventeen service/controller
@@ -164,3 +162,29 @@ primitive checks pass with address/undefined-behavior sanitizers; 12 artifact
 boundary tests pass. The default native image links and converts successfully;
 the explicit diagnostic feature typechecks. Native execution remains pending.
 [Exact checks, source binding and candidate hashes](evidence/v0.2.10-crypto-service/checks.json)
+
+## Installed QA2 native checks
+
+The active OTA0 image is **0.2.10-qa.2**, SHA256
+`7f99ded2617323b0113957fbe7301561ccb6aec6477b5a4cb680b20dc22de1de`.
+The full staged envelope matches byte-for-byte; two fresh reset proofs identify
+its actual mapped slot/ELF. Complete protected spans match calibrated native
+MD5 against prior raw/SHA256-verified backups; this is not a fresh whole-flash
+SHA256 read. Selector, assets and host journal were not programmed.
+
+Actual target AES/CTR-DRBG known-answer tests pass in429,399/429,400µs across
+two recorded QA boots. Boot seeding plus initial symbols consume two entropy
+captures; the real paid spin increases that to three. UI digit changes and
+Insert do not consume outcome entropy. No source-configuration or generator
+fault is reported in ordinary play. The retained SAR source/readback/rate path
+is the actual compiled implementation; these checks are not an independent
+physical min-entropy measurement.
+
+An explicitly labelled USB diagnostic then simulates source unavailability.
+The next paid-spin attempt preserves credits, mode, phase, remaining count and
+win value. The controller stops play and keeps volume accessible;1%→0%→1%
+works during the fault. Reset clears the diagnostic request, reseeds normally
+and starts at zero credits with healthy RNG and retained quiet preferences.
+No entropy bytes, keys or generator state are exported. The app's diagnostic
+feature will be disabled for the final normal release.
+[Native source/fault/credit checks](evidence/v0.2.10-credit-direct/native-checks.json)

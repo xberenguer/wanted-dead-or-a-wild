@@ -1,0 +1,20 @@
+{
+  "startup-zero": {
+    "crc32": "8a03e08e",
+    "sha256": "07b3b6b7da729e4cefc3898c2de8e6f2363187c9797e05ad191fbd2aa0710b99",
+    "pixels": 217156,
+    "scope": "Current host renderer; startup-funded is a forced diagnostic, not an actual fresh boot"
+  },
+  "startup-funded": {
+    "crc32": "49f8a017",
+    "sha256": "03ad02bd54f6aa794fbdbe3d32de8a4d049c52d341e50fb18b52612dd13d70af",
+    "pixels": 217156,
+    "scope": "Current host renderer; startup-funded is a forced diagnostic, not an actual fresh boot"
+  },
+  "first-press": {
+    "crc32": "2c45d41b",
+    "sha256": "3c46be1af4e91eabff890b0735c62a2eb4e48944c88db9db5ab832447a871f6a",
+    "pixels": 217156,
+    "scope": "Current host renderer; startup-funded is a forced diagnostic, not an actual fresh boot"
+  }
+}

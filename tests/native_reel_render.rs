@@ -1,7 +1,7 @@
 use wanted_round::reel_producer::*;
 use retained::{Retained,Handle,Registration,Provenance,depth};
 use wanted_round::{app::{App,Screen},render::{Canvas,ReelEffects,NoReelEffects,PIXELS}};
-fn fund(a:&mut App){a.large_button(false,0);for _ in 0..5{a.large_button(false,0)}for _ in 0..6{a.small_button(false,0)}a.large_button(false,0);assert_eq!(a.screen,Screen::Game)}
+fn fund(a:&mut App){for _ in 0..5{a.large_button(false,0)}for _ in 0..6{a.small_button(false,0)}a.large_button(false,0);assert_eq!(a.screen,Screen::Game)}
 fn setup<'a>(storage:&'a mut core::mem::MaybeUninit<Retained<768,17>>,a:&App)->(&'a mut Retained<768,17>,native::NativeSession){let regs=core::array::from_fn::<_,17,_>(|kind|Registration{kind:kind as u8,preallocate:5});let m=Retained::initialize(storage,&regs,Provenance::NativePolicy{sha256:[1;32]}).unwrap();let s=native::NativeSession::seed(m,&a.game,0,&mut NoHooks).unwrap();(m,s)}
 fn camera()->depth::Camera{depth::Camera{numerator:[-1.010101010100505e-6,0.,-1.010101010100505,9.09090909090404],denominator:[-9.999999999995e-7,0.,-0.9999999999995,9.999999999995],reverse_depth:false}}
 fn parent()->depth::Parent{depth::Parent{x_axis:[1.,0.,0.],y_axis:[0.,1.,0.],z_axis:[0.,0.,1.],translation:[0.01,-0.07,0.]}}

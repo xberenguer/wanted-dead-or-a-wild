@@ -30,7 +30,7 @@ class BuildArtifactTests(unittest.TestCase):
         self.converter_version = '0.2.8'
         self.mutate_source = False
 
-    def pipeline(self, replace=True):
+    def pipeline(self, replace=True, features=()):
         """Mock only external executables; run all actual artifact/metadata gates."""
         target = self.root / 'sdk-target'
         elf = target / 'xtensa-esp32s3-none-elf/release/wanted-waveshare'
@@ -55,7 +55,17 @@ class BuildArtifactTests(unittest.TestCase):
         with mock.patch.dict(os.environ, {'CARGO_TARGET_DIR': str(target)}), \
              mock.patch.object(build.subprocess, 'run', side_effect=external), \
              mock.patch.object(build.subprocess, 'check_output', return_value='test compiler\n'):
-            return build.build(self.root, slot='ota0', replace=replace)
+            return build.build(self.root, slot='ota0', replace=replace, features=features)
+
+    def test_explicit_diagnostic_features_are_validated_and_bound_to_receipt(self):
+        manifest = self.root / 'firmware/Cargo.toml'
+        manifest.write_text(manifest.read_text() + '\n[features]\ndiagnostics=[]\nrng-self-test=[]\n')
+        record = self.pipeline(features=['rng-self-test', 'diagnostics'])
+        self.assertEqual(record['requested_features'], ['diagnostics', 'rng-self-test'])
+        self.assertEqual(record['build_command'][-2:], ['--features', 'diagnostics,rng-self-test'])
+        for features in [['unknown'], ['diagnostics', 'diagnostics'], 'diagnostics']:
+            with self.assertRaises(ValueError):
+                self.pipeline(features=features)
 
     def previous_pair(self):
         output = self.root / 'release'

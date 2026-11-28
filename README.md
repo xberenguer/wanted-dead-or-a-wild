@@ -4,11 +4,11 @@ A Rust, offline, play-money recreation of **Wanted Dead or a Wild**. The current
 
 **Published version: v0.2.5 development preview.** [Firmware and release assets](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.5) · [Current build and device verification](release/current.json) · [Gameplay and gallery](docs/GAMEPLAY.md). The full-fidelity goal is unfinished.
 
-The connected Waveshare runs **v0.2.9**, with retained VS reel ownership and moving body/numeric layers. Full staged app readback, two mapped boot proofs and quiet fresh startup pass. **29 actual paid spins across two runs** included a natural VS duel and the following paid spin without an owner fault. The extended run averaged **35.56 FPS** for steady partial panel transfers; its VS subset averaged **27.58 FPS**, below target. Scene-entry/full frames and physical tearing are outside that measurement. [Current device evidence](release/development-v0.2.9.json)
+The connected Waveshare was last verified on **0.2.10-qa.2**, a local QA prerelease. The full credit editor appears at boot; one large-button tap increments the highlighted zero without resizing the card. Both native frames match all217,156 checked host pixels. A real paid spin uses the cryptographic RNG; a labelled simulated source failure preserves the next stake and leaves quiet volume accessible. Reset returns to zero credits at1%, sound on/music off. [Native evidence](docs/evidence/v0.2.10-credit-direct/native-checks.json)
 
-Published firmware and the gameplay GIFs below remain v0.2.5 until the scheduled v0.2.10 checkpoint. The earlier v0.2.8 image remains in the recovery slot.
+The1,234,384-byte QA2 image is installed in OTA0 with complete staged readback and fresh mapped-slot/ELF nonce proofs. No partition-table, selector or asset writes were requested. The earlier v0.2.8 recovery app is retained. AES/CTR-DRBG known-answer tests pass on the actual target in about429ms. Broader gameplay cadence, optical/audio acceptance, original probability mapping and remaining presentation fidelity are unfinished.
 
-The 1,192,016-byte v0.2.9 image uses the existing larger OTA0 slot. Startup volume remains capped at **1%**, preserving mute; credits reset to zero each boot. All **444 host tests and 40 standalone tests** pass. Fast-stop motion, feature-scene ownership and complete reference/optical/audio acceptance remain unfinished. [Scope and checks](docs/VS_OWNERSHIP.md)
+Published firmware and gameplay GIFs remain **v0.2.5** until the final v0.2.10 checkpoint. The earlier v0.2.9 cadence sample remains historical:35.56FPS for steady partial transfers and27.58FPS in its VS subset, below target. It is not a QA2 timing measurement. [Historical device evidence](release/development-v0.2.9.json)
 
 ## Watch gameplay
 
@@ -24,7 +24,7 @@ These are **silent recordings of the published v0.2.5 Rust simulator on the host
 
 [GIF capture details](docs/media/animations.json) · [Developer reproduction guide](docs/media/recorder/README.md)
 
-The fixed seed belongs to these repeatable host recordings. Installed v0.2.9 uses a provisional noncryptographic RNG. The development firmware now connects a cryptographic action service and reviewed offline entropy adapter; native validation is pending. [Current randomness, standards gaps and Phoenix comparison](docs/RANDOMNESS.md)
+The fixed seed belongs to these repeatable host recordings. Installed QA2 connects AES-256 CTR-DRBG and the reviewed offline SAR entropy adapter. Target known-answer tests, actual outcome use and a labelled simulated fault path pass; independent entropy/certification and original probability-model parity are not established. [Current randomness, standards gaps and Phoenix comparison](docs/RANDOMNESS.md)
 
 ## Native display captures
 

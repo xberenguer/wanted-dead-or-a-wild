@@ -272,7 +272,12 @@ impl App {
             }
             crate::credits::Effect::Cancelled => {
                 self.stop_autoplay();
-                self.screen = self.credit_cancel_screen;
+                self.screen = if self.credit_cancel_screen == Screen::Startup {
+                    Screen::Game
+                } else {
+                    self.credit_cancel_screen
+                };
+                self.credit_editor = crate::credits::Editor::new();
             }
             crate::credits::Effect::None => {}
         }
@@ -351,9 +356,13 @@ impl App {
     pub fn small_button(&mut self, hold: bool, now: u32) {
         match self.screen {
             Screen::Startup => {
-                self.stop_autoplay();
-                self.screen = Screen::Menu;
-                self.selected = 11;
+                if hold {
+                    self.stop_autoplay();
+                    self.screen = Screen::Menu;
+                    self.selected = 11;
+                } else if self.open_credits(now) {
+                    self.credit_input(crate::credits::Input::Next);
+                }
             }
             Screen::Credits => self.credit_input(if hold {
                 crate::credits::Input::HoldNext
@@ -424,7 +433,13 @@ impl App {
     ) -> Result<(), W::Error> {
         match self.screen {
             Screen::Startup => {
-                self.open_credits(now);
+                if self.open_credits(now) {
+                    self.credit_input(if hold {
+                        crate::credits::Input::HoldSelect
+                    } else {
+                        crate::credits::Input::Select
+                    });
+                }
             }
             Screen::Credits => self.credit_input(if hold {
                 crate::credits::Input::HoldSelect

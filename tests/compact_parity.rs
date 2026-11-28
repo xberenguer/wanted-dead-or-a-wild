@@ -221,16 +221,25 @@ macro_rules! vs {
 fn frozen54_diagnostics_full_api_and_compact_are_pixel_identical() {
     const EXPECTED: &str = include_str!("fixtures/compact/surfaces.tsv");
     const FOCUS: &str = include_str!("fixtures/compact/focus-v0.2.8.tsv");
+    const STARTUP: &str = include_str!("fixtures/compact/startup-v0.2.10.tsv");
     let rows: Vec<_> = EXPECTED.lines().skip(1).collect();
     assert_eq!(rows.len(), 54);
-    // Preserve the old diagnostic manifest. Only the user-requested menu/buy
-    // focus changes have a separately recorded current CRC;37 cases stay frozen.
+    // Preserve the old manifest. Separate overlays cover 17 menu/buy focus
+    // cases and the two approved boot-layout cases; 35 other CRCs stay frozen.
     let focus: Vec<Vec<_>> = FOCUS
         .lines()
         .skip(1)
         .map(|row| row.split('\t').collect())
         .collect();
     assert_eq!(focus.len(), 17);
+    let startup: Vec<Vec<_>> = STARTUP.lines().skip(1).map(|row| row.split('\t').collect()).collect();
+    assert_eq!(startup.len(), 2);
+    for (id, fields) in startup.iter().enumerate() {
+        let old: Vec<_> = rows[id].split('\t').collect();
+        assert_eq!(fields[..4], old[..4]);
+        assert_eq!(fields[5], old[5]);
+        assert_ne!(fields[4], old[4]);
+    }
     let mut ids = std::collections::BTreeSet::new();
     for fields in &focus {
         let id = fields[0].parse::<usize>().unwrap();
@@ -244,9 +253,9 @@ fn frozen54_diagnostics_full_api_and_compact_are_pixel_identical() {
     let data = support::resident();
     for (id, name) in NAMES.iter().enumerate() {
         let old: Vec<_> = rows[id].split('\t').collect();
-        let fields = focus
+        let fields = startup.iter().find(|row| row[0].parse::<usize>().unwrap() == id).or_else(|| focus
             .iter()
-            .find(|row| row[0].parse::<usize>().unwrap() == id)
+            .find(|row| row[0].parse::<usize>().unwrap() == id))
             .unwrap_or(&old);
         assert_eq!(fields[0].parse::<usize>().unwrap(), id);
         assert_eq!(fields[1], *name);

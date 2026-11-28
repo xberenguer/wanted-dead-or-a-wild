@@ -34,6 +34,8 @@ void wanted_rng_bridge_wipe(void *storage, size_t size) { mbedtls_platform_zeroi
 
 #if defined(WANTED_RNG_SELF_TEST)
 #include "wanted_crypto/mbedtls/aes.h"
+/* Self-tests keep their return codes but require no hosted stdout/newlib I/O. */
+int wanted_rng_selftest_printf(const char *format, ...) { (void)format; return 0; }
 int wanted_rng_bridge_self_test(void) {
     int result = mbedtls_aes_self_test(0);
     return result == 0 ? mbedtls_ctr_drbg_self_test(0) : result;

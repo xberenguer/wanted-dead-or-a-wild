@@ -1245,18 +1245,10 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             },
         );
     }
-    pub fn draw_startup_with_poll(&mut self, app: &App, mut poll: impl FnMut()) {
-        // Existing genuine background/logo; this is a device funding screen,
-        // not a replacement for the original game's still-pending splash.
-        self.credit_card(154, 218);
-        self.center("READY TO PLAY", 176, assets::HUD_VALUE, rgb(0, 0, 0));
-        self.center("BALANCE", 211, assets::HUD, rgb(73, 80, 87));
-        self.credit_amount(credit_balance(app.game.credits).str(), 230, None, 0);
-        self.center("INSERT CREDITS TO START", 289, assets::HUD, rgb(73, 80, 87));
-        self.credit_button("INSERT CREDITS", 316, true, true);
-        poll();
-        self.center("LEFT: SELECT", 392, assets::UI, rgb(255, 255, 255));
-        self.center("RIGHT: SETTINGS", 419, assets::HUD, rgb(255, 255, 255));
+    pub fn draw_startup_with_poll(&mut self, app: &App, poll: impl FnMut()) {
+        // One editor geometry from boot onward: the first input edits the
+        // highlighted digit rather than replacing a preview with a larger card.
+        self.draw_credits_with_poll(app, poll);
     }
     fn credit_amount(&mut self, amount: &str, y: i32, focus: Option<u8>, first_digit: u8) {
         let data = self.data;
@@ -1380,7 +1372,10 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             assets::HUD,
             rgb(255, 255, 255),
         );
-        self.center("HOLD RIGHT: CANCEL", 447, assets::HUD, rgb(255, 255, 255));
+        self.center(
+            if app.screen == Screen::Startup { "HOLD RIGHT: SETTINGS" } else { "HOLD RIGHT: CANCEL" },
+            447, assets::HUD, rgb(255, 255, 255),
+        );
     }
     fn overlay(&mut self, app: &App, now: u32) {
         if app.screen == Screen::Confirm {

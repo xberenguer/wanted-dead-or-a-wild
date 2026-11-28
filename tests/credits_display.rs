@@ -104,38 +104,29 @@ fn assert_source_text(
     }
 }
 #[test]
-fn initial_startup_and_editor_balance_readouts_share_the_four_zero_display() {
+fn boot_editor_and_first_increment_keep_the_same_card_and_digit_geometry() {
     let mut app = App::fresh_boot(734, None);
     assert_eq!(app.screen, Screen::Startup);
     let startup = widget(&app);
-    assert_source_text(
-        &startup,
-        "BALANCE",
-        assets::HUD,
-        211,
-        1,
-        rgb(73, 80, 87),
-        12,
-    );
-    assert_source_text(&startup, "$0,000.00", assets::HUD_VALUE, 230, 2, 0, 40);
+    assert_source_text(&startup, "BALANCE", assets::HUD, 155, 1, rgb(73, 80, 87), 12);
+    assert_source_text(&startup, "$0,000.00", assets::HUD_VALUE, 170, 1, 0, 20);
+    assert_source_text(&startup, "$0,000.00", assets::HUD_VALUE, 217, 2, 0, 40);
+    let before = save::encode(&app);
     app.large_button(false, 100);
     assert_eq!(app.screen, Screen::Credits);
     assert_eq!(app.game.credits, 0);
-    assert_eq!(app.credit_editor.amount_minor(), 0);
+    assert_eq!(app.credit_editor.amount_minor(), 100000);
+    assert_eq!(save::encode(&app), before);
     let editor = widget(&app);
-    assert_source_text(&editor, "BALANCE", assets::HUD, 155, 1, rgb(73, 80, 87), 12);
     assert_source_text(&editor, "$0,000.00", assets::HUD_VALUE, 170, 1, 0, 20);
-    assert_source_text(&editor, "$0,000.00", assets::HUD_VALUE, 217, 2, 0, 40);
+    assert_source_text(&editor, "$1,000.00", assets::HUD_VALUE, 217, 2, 0, 40);
     let full_startup = frame(&App::fresh_boot(734, None));
     let full_editor = frame(&app);
-    for dy in 0..40 {
-        for x in 80..386 {
-            assert_eq!(
-                full_startup[(230 + dy) * W + x] == 0,
-                full_editor[(217 + dy) * W + x] == 0,
-                "entry amount glyph changed while opening editor"
-            );
-        }
+    // Only the editable amount, its words and the contextual footer may change.
+    // Everything else includes the whole card edge, labels, buttons and focus.
+    for y in 0..466 {
+        if (215..257).contains(&y) || (266..306).contains(&y) || y >= 447 { continue; }
+        assert_eq!(&full_startup[y*W..(y+1)*W], &full_editor[y*W..(y+1)*W], "card moved/resized at row {y}");
     }
 }
 #[test]
@@ -151,7 +142,7 @@ fn funded_balances_keep_normal_currency_format_and_fit_the_circle() {
     ] {
         let mut app = App::fresh_boot(735, None);
         app.game.credits = balance;
-        assert_source_text(&widget(&app), text, assets::HUD_VALUE, 230, 2, 0, 40);
+        assert_source_text(&widget(&app), text, assets::HUD_VALUE, 170, 1, 0, 20);
         app.large_button(false, 100);
         assert_source_text(&widget(&app), text, assets::HUD_VALUE, 170, 1, 0, 20);
         assert_eq!(app.game.credits, balance);
@@ -263,7 +254,7 @@ fn every_source_digit_index_underlines_its_actual_displayed_place() {
 #[test]
 fn selected_actions_have_a_slim_dark_outline_green_fill_and_no_side_arrows() {
     let mut app = App::fresh_boot(32, None);
-    app.large_button(false, 0);
+    app.small_button(false, 0);
     let none = frame(&app);
     for target in [INSERT, CANCEL] {
         while app.credit_editor.focus() != target {

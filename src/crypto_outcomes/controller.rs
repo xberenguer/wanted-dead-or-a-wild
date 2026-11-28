@@ -8,6 +8,17 @@ pub struct Controller<'a, E: Entropy> {
 }
 
 impl<'a, E: Entropy> Controller<'a, E> {
+    /// External primitive/startup preflight failure: do not seed, draw, fund or
+    /// admit play; retain the same accessible settings UI as source failures.
+    pub fn failed_boot(error: Fault, cosmetic_seed: u64, preferences: Option<&App>) -> (Self, App) {
+        let mut this = Self {
+            service: None,
+            fault: Some(error),
+        };
+        let mut app = App::unfunded_fault_ui(cosmetic_seed, preferences);
+        this.latch(&mut app, error, 0);
+        (this, app)
+    }
     pub fn boot(
         context: &'a mut ContextStorage,
         entropy: &'a mut EntropySlot<E>,
@@ -133,6 +144,26 @@ mod tests {
         }
     }
     #[test]
+    fn primitive_preflight_failure_never_initializes_an_outcome_service() {
+        let mut preferences = App::new(3);
+        preferences.volume = 1;
+        preferences.music = false;
+        let (mut controller, mut app) =
+            Controller::<TestEntropy>::failed_boot(Fault::Crypto(-1), 4, Some(&preferences));
+        assert_eq!(controller.fault(), Some(Fault::Crypto(-1)));
+        assert_eq!(controller.entropy_captures(), 0);
+        assert_eq!(app.game.credits, 0);
+        assert_eq!(app.game.spins, 0);
+        assert_eq!(app.auto, 0);
+        assert_eq!(app.volume, 1);
+        assert!(!app.music);
+        assert_eq!(app.screen, Screen::Menu);
+        controller.large_button(&mut app, false, 10);
+        assert_eq!(app.screen, Screen::Volume);
+        controller.large_button(&mut app, false, 11);
+        assert_eq!(app.volume, 0);
+    }
+    #[test]
     fn seed_and_startup_draw_failures_boot_unfunded_and_preserve_quiet_preferences() {
         let mut prefs = App::new(1);
         prefs.volume = 1;
@@ -206,7 +237,7 @@ mod tests {
         let (mut controller, mut app) = Controller::boot(&mut context, &mut source, 7, None);
         assert_eq!(controller.entropy_captures(), 2);
         let replay = app.game.rng;
-        app.small_button(false, 10);
+        app.small_button(true, 10);
         controller.large_button(&mut app, false, 11);
         assert_eq!(app.screen, Screen::Volume);
         for now in 12..100 {

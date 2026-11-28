@@ -6,7 +6,6 @@ use wanted_round::{
 };
 fn funded(seed: u64) -> App {
     let mut a = App::fresh_boot(seed, None);
-    a.large_button(false, 0);
     for _ in 0..5 {
         a.large_button(false, 0)
     }

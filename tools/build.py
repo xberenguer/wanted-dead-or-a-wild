@@ -141,10 +141,15 @@ def validate_descriptor(payload, version, project, elf_hash):
             'Image descriptor does not contain the actual ELF hash')
 
 
-def build(root=ROOT, slot='ota1', replace=False):
+def build(root=ROOT, slot='ota1', replace=False, features=()):
     root = Path(root).resolve()
     version = package_version(root)
     project = tomllib.loads((root / 'firmware/Cargo.toml').read_text())['package']['name']
+    declared_features = tomllib.loads((root / 'firmware/Cargo.toml').read_text()).get('features', {})
+    require(isinstance(features, (tuple, list)) and all(isinstance(f, str) and f in declared_features for f in features),
+            'Requested firmware feature is not declared')
+    require(len(set(features)) == len(features), 'Duplicate firmware features')
+    features = sorted(features)
     offset, limit = slot_geometry(root, slot)
     output = root / 'release'
     require(not output.is_symlink(), 'Release directory must not be a symlink')
@@ -159,6 +164,8 @@ def build(root=ROOT, slot='ota1', replace=False):
     env = dict(os.environ, CARGO_TARGET_DIR=str(target))
     before = fingerprints(root)
     compile_command = [cargo, 'build', '--release', '--offline', '--locked']
+    if features:
+        compile_command += ['--features', ','.join(features)]
     subprocess.run(compile_command, cwd=root / 'firmware', env=env, check=True)
     elf = target / 'xtensa-esp32s3-none-elf/release/wanted-waveshare'
     with tempfile.TemporaryDirectory(prefix='.wanted-image-', dir=output) as scratch:
@@ -173,6 +180,7 @@ def build(root=ROOT, slot='ota1', replace=False):
         record = {'version': version, 'status': 'Compiled only; not flashed or published',
                   'filename': destination.name, 'app_slot': slot, 'app_offset': hex(offset),
                   'maximum_app_bytes': limit, 'bytes': temporary.stat().st_size,
+                  'requested_features': features,
                   'app_sha256': sha(temporary), 'elf_sha256': elf_hash, 'source_files': before,
                   'build_command': compile_command, 'image_command': image_command,
                   'rustc': subprocess.check_output(['rustc', '-Vv'], cwd=root / 'firmware', env=env, text=True)}
@@ -188,8 +196,9 @@ def main():
     parser.add_argument('--app-slot', choices=SLOTS, default='ota1',
                         help='Capacity check only; ota0 requires a separate guarded migration before use.')
     parser.add_argument('--replace', action='store_true', help='Replace a differing versioned build, never the generic recovery image.')
+    parser.add_argument('--feature', action='append', default=[], help='Enable a declared firmware feature; repeat for multiple features. Recorded in the receipt.')
     args = parser.parse_args()
-    record = build(slot=args.app_slot, replace=args.replace)
+    record = build(slot=args.app_slot, replace=args.replace, features=args.feature)
     print(json.dumps({key: value for key, value in record.items() if key != 'source_files'}))
 
 

@@ -93,7 +93,7 @@ int main(void) {
 }
 ''')
         command = [os.environ.get("CC", "cc"), "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
-                   "-DWANTED_RNG_SELF_TEST", "-I" + str(root / "third_party"), "-I" + str(imported)]
+                   "-DWANTED_RNG_SELF_TEST", "-Dprintf=wanted_rng_selftest_printf", "-I" + str(root / "third_party"), "-I" + str(imported)]
         if args.sanitize:
             command += ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"]
         command += [str(probe)] + [str(imported / "library" / name) for name in ("aes.c", "ctr_drbg.c", "platform_util.c")]
