@@ -1,0 +1,14 @@
+{
+  "src/lib.rs": "c4ae6bb4e012494d95067ffc47fa329bdfd968f1125c35cbe686fa4f9d19285a",
+  "src/symbol_animation.rs": "1a74f6329d155641c2c755085f03a6e87053de2187ff93c3edb00651ca4c78e8",
+  "tests/symbol_animation.rs": "94fa882fe3d3abc18a182854c7f837e84a2878a19284f232c8b31c6c111bb133",
+  ".github/workflows/host.yml": "19b68895b3a4280aa475ddfda62db2398f10ae3a64db8c8ebd50013cb85af921",
+  "tests/fixtures/symbol_owner/probe.cjs": "6ed06061a5ce162fe5287d53d749f9a840156056011d04cfbf64453f7e9a8fa5",
+  "tests/fixtures/symbol_owner/source.json": "da95c2b030e1f94455b0173f903b99c7d8de07d7cf653f4c8f5d7749e668188a",
+  "tests/fixtures/symbol_owner/README.md": "a41e968f234bd726d4c0b2c2b948615bf01cd02319988b6ff7d016ab3b43ca01",
+  "tests/fixtures/symbol_owner/goldens.txt": "528d78d0a6684829c9cc5c7c80355427058a076c3e2a6c77ae98a4226205d37d",
+  "src/tile_animation.rs": "4c60964fbc8f8ab639cc37767519dd24bf771fd08927e4f678634a0b3b25ccb8",
+  "tests/fixtures/symbol_animation/source.json": "cc09010dd4e61917529fa6af89d71789c5d6a45ccdb4912780b9c5981b03394e",
+  "src/reel_objects/mod.rs": "7f03d20d757d0ec1773476c472ef58b2db71b7cdf4cf871dfed01eb41337df1b",
+  "src/reel_objects/identity.rs": "fc263525c670cecb081ba415fd4d582b2ef8f8703163792bd3a0617bc1473bbe"
+}

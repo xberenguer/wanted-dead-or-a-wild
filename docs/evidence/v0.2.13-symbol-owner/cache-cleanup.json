@@ -1,0 +1,33 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-owner",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 7168000000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-owner/xtensa-build",
+      "logical_bytes": 107495295,
+      "last_modified": 1795872581.5356312
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-owner/host-build",
+      "logical_bytes": 2332436880,
+      "last_modified": 1795872575.011024
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-owner/xtensa-build",
+      "logical_bytes": 107495295,
+      "last_modified": 1795872581.5356312
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-owner/host-build",
+      "logical_bytes": 2332436880,
+      "last_modified": 1795872575.011024
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9543680000,
+  "reclaimed_bytes": 2375680000
+}

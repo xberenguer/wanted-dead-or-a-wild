@@ -1,0 +1,96 @@
+{
+  "configuration": {
+    "symbols": 768,
+    "tile_entries": 64,
+    "delayed_handlers": 128,
+    "scene_call_frames": 16,
+    "tile_call_frames": 8
+  },
+  "sizes": {
+    "wanted_symbols_bytes": 65936,
+    "wanted_symbol_state_bytes": 48
+  },
+  "frames": [
+    {
+      "symbol": "_RINvMNtCsjJ35ykBksse_12wanted_round14tile_animationNtB3_8Animator12reset_fieldsNtCshBJVZGvD1wE_25wanted_symbol_owner_check7SurfaceEB1h_",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RINvMNtCsjJ35ykBksse_12wanted_round14tile_animationNtB3_8Animator4playNtCshBJVZGvD1wE_25wanted_symbol_owner_check7SurfaceEB18_",
+      "frame_bytes": 112
+    },
+    {
+      "symbol": "_RINvMs2_NtCsjJ35ykBksse_12wanted_round16symbol_animationINtB6_7SymbolsKj300_Kj40_Kj80_Kj10_E9play_tileNtCshBJVZGvD1wE_25wanted_symbol_owner_check6LayoutEB1E_",
+      "frame_bytes": 368
+    },
+    {
+      "symbol": "_RINvNtNtNtCsl0oeNk2RCTH_4core5slice4sort8unstable7ipnsortNtNtCsjJ35ykBksse_12wanted_round16symbol_animation6HandleNCINvMB6_SBT_20sort_unstable_by_keymNCNvMs2_BV_INtBV_7SymbolsKj300_Kj40_Kj80_Kj10_E6mappeds_0E0ECshBJVZGvD1wE_25wanted_symbol_owner_check",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RINvNtNtNtNtCsl0oeNk2RCTH_4core5slice4sort6shared5pivot11median3_recNtNtCsjJ35ykBksse_12wanted_round16symbol_animation6HandleNCINvMB8_SB14_20sort_unstable_by_keymNCNvMs2_B16_INtB16_7SymbolsKj300_Kj40_Kj80_Kj10_E6mappeds_0E0ECshBJVZGvD1wE_25wanted_symbol_owner_check",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RINvNtNtNtNtCsl0oeNk2RCTH_4core5slice4sort6shared9smallsort25insertion_sort_shift_leftNtNtCsjJ35ykBksse_12wanted_round16symbol_animation6HandleNCINvMB8_SB1m_20sort_unstable_by_keymNCNvMs2_B1o_INtB1o_7SymbolsKj300_Kj40_Kj80_Kj10_E6mappeds_0E0ECshBJVZGvD1wE_25wanted_symbol_owner_check",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RINvNtNtNtNtCsl0oeNk2RCTH_4core5slice4sort8unstable8heapsort8heapsortNtNtCsjJ35ykBksse_12wanted_round16symbol_animation6HandleNCINvMB8_SB15_20sort_unstable_by_keymNCNvMs2_B17_INtB17_7SymbolsKj300_Kj40_Kj80_Kj10_E6mappeds_0E0ECshBJVZGvD1wE_25wanted_symbol_owner_check",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RINvNtNtNtNtCsl0oeNk2RCTH_4core5slice4sort8unstable9quicksort9quicksortNtNtCsjJ35ykBksse_12wanted_round16symbol_animation6HandleNCINvMB8_SB17_20sort_unstable_by_keymNCNvMs2_B19_INtB19_7SymbolsKj300_Kj40_Kj80_Kj10_E6mappeds_0E0ECshBJVZGvD1wE_25wanted_symbol_owner_check",
+      "frame_bytes": 272
+    },
+    {
+      "symbol": "_RNvMs1_NtCsjJ35ykBksse_12wanted_round16symbol_animationNtB5_4Node5scale",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RNvMs1_NtCsjJ35ykBksse_12wanted_round16symbol_animationNtB5_4Node6offset",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RNvMs2_NtCsjJ35ykBksse_12wanted_round16symbol_animationINtB5_7SymbolsKj300_Kj40_Kj80_Kj10_E4clipCshBJVZGvD1wE_25wanted_symbol_owner_check",
+      "frame_bytes": 144
+    },
+    {
+      "symbol": "wanted_symbol_state_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_symbols_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_symbols_cancel",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_symbols_init",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_symbols_next",
+      "frame_bytes": 816
+    },
+    {
+      "symbol": "wanted_symbols_play",
+      "frame_bytes": 48
+    },
+    {
+      "symbol": "wanted_symbols_register",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_symbols_release",
+      "frame_bytes": 64
+    },
+    {
+      "symbol": "wanted_symbols_update",
+      "frame_bytes": 48
+    }
+  ],
+  "scope": "No_std library code generation with controlled scene wrapper; not complete firmware memory/stack/FPS acceptance"
+}

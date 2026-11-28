@@ -51,3 +51,5 @@ pub mod text_presentation;
 pub mod renderer_admission;
 
 pub mod tile_animation;
+
+pub mod symbol_animation;

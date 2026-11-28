@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "tests": 556,
+  "executables": 88,
+  "features": [
+    "rng-self-test"
+  ],
+  "profile": {
+    "opt_level": 1,
+    "debug": 0
+  }
+}

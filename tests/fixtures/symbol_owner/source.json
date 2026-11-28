@@ -1,0 +1,74 @@
+{
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "functions": {
+    "playAnimation": {
+      "source": "function(e,t){null==t&&(t=0);var n=this,i=(this._queue=[],this.overrideAnimation);if(null!=i&&(e=i),!Object.prototype.hasOwnProperty.call(this.animations.h,e))return new S1(new k1(null));var s=this.animations.h[e];switch(s._hx_index){case 0:var a=s.anim;return this.duration=a.animation.animationData.frames.length/a.animation.fps,a.tile=a.animation.animationData.frames[0],a.name=null!=e?e:\"default\",0<t?(this._queue.push(new nu(t,Eh.Tile(a))),(r=G.irreversible(function(e){n._doneHandlers.h[a.name]=e})).eager(),r):this.playTileAnimation(a);case 1:throw new nr(\"Not implemented\");case 2:var r,l=s.anim;return l.name=null!=e?e:\"default\",0<t?(this._queue.push(new nu(t,Eh.Spine(l))),(r=G.irreversible(function(e){n._doneHandlers.h[l.name]=e})).eager(),r):this.playSpineAnimation(l)}}",
+      "utf8_offset": 835952,
+      "sha256": "b4442842bd563427a93325eeece5e94917d485f9b35ee3f310e1ffdc2892d1e5"
+    },
+    "stop": {
+      "source": "function(){for(var e=this._activeAnimations.h,t=Object.keys(e),n=t.length,i=0;i<n;){var s=e[t[i++]];switch(s._hx_index){case 0:s.anim.animator.stop();break;case 1:throw new nr(\"Not implemented\");case 2:G.noise(s.anim.element.get_animator().stopAllTracks())}}this._doneHandlers=new Ie}",
+      "utf8_offset": 836741,
+      "sha256": "74596ee4cd34436516a244e3bc9a40025dc2b482838b36f7e7413d16c442c24e"
+    },
+    "cancel": {
+      "source": "function(){for(var e=this._activeAnimations.h,t=Object.keys(e),n=t.length,i=0;i<n;){var s=e[t[i++]];switch(s._hx_index){case 0:s.anim.animator.cancel();break;case 1:throw new nr(\"Not implemented\");case 2:var a=s.anim;a.element.get_animator().cancel(a.element.skeleton)}}for(var r=this._config.symbol.object.object.children,l=0,o=r.length;l<o;){var h=r[l++];null!=h&&null!=h.name&&\"Anim|\"==Un.substr(h.name,0,5)&&null!=h&&null!=h.parent&&h.parent.removeChild(h)}this._activeAnimations.h=Object.create(null),this._doneHandlers=new Ie}",
+      "utf8_offset": 837033,
+      "sha256": "f986350ef499110b4865db9099f4aa256f1de563f347392ec58eeae9a4850512"
+    },
+    "update": {
+      "source": "function(e){for(var t=this._queue,n=[],i=0;i<t.length;){var s,a=t[i];if(++i,a.delay-=e,a.delay<=0){var r=a.animationType;switch(r._hx_index){case 0:this.playTileAnimation(r.anim);break;case 1:throw new nr(\"Not implemented\");case 2:this.playSpineAnimation(r.anim)}s=!1}else s=!0;s&&n.push(a)}if(this._queue=n,0<Vn.count(this._activeAnimations))for(var l=this._activeAnimations.h,o=Object.keys(l),h=o.length,u=0;u<h;){var c=l[o[u++]];switch(c._hx_index){case 0:c.anim.animator.update(e);break;case 1:throw new nr(\"Not implemented\");case 2:c.anim.element.update(e)}}}",
+      "utf8_offset": 837573,
+      "sha256": "180dba2874b5cd3a7edda5dd311a7b31ca97fa806412a81794496ca8c227ca69"
+    },
+    "setSpeed": {
+      "source": "function(e){for(var t=this._activeAnimations.h,n=Object.keys(t),i=n.length,s=0;s<i;){var a=t[n[s++]];switch(a._hx_index){case 0:a.anim.animation.fps=e;break;case 1:throw new nr(\"Not implemented\");case 2:a.anim.element.get_animator().setTimescale(e)}}}",
+      "utf8_offset": 838147,
+      "sha256": "a323a66b7321995124f14cd5bda4655117bc06f8516fbd7d550a35b8a3264c0c"
+    },
+    "stencilActiveAnimations": {
+      "source": "function(e){null==e&&(e=!0);for(var t=this._config.symbol.object.getChildAt(0).getMeshes()[0],n=!e||null==t?null:t.material.passes.stencil,i=this._activeAnimations.h,s=Object.keys(i),a=s.length,r=0;r<a;){var l=i[s[r++]];switch(l._hx_index){case 0:l.anim.element.get_mesh().material.passes.stencil=n;break;case 1:throw new nr(\"Not implemented\");case 2:l.anim.element.mesh.material.passes.stencil=n}}}",
+      "utf8_offset": 838423,
+      "sha256": "cd4cf21569dfa92fc3fe4291e574056d6c1f18cc3cc6d6b57daa89287855a7ea"
+    },
+    "playTileAnimation": {
+      "source": "function(e){var i=this,t=this._config.symbol.object.object,s=t.children[0],a=e.animation,r=e.name,l=null;if(Object.prototype.hasOwnProperty.call(this._activeAnimations.h,r)){a.replace&&(s.flags&=-3);var n=this._activeAnimations.h[r];if(null==n)throw new nr(\"Wrong animation type\");if(0!=n._hx_index)throw new nr(\"Wrong animation type\");var n=n.anim;n.element.flags|=2,a.overlay&&(m=null==(p=a.offset)?ve.fromBacking(new be(0,0,.01,null)):p,c=n.element,f=m.x,h=m.y,u=m.z,c.x!=f&&(c.flags|=1,0!=(131072&c.flags))&&(c.flags|=262144),c.x=f,c.y!=h&&(c.flags|=1,0!=(131072&c.flags))&&(c.flags|=262144),c.y=h,c.z!=u&&(c.flags|=1,0!=(131072&c.flags))&&(c.flags|=262144),c.z=u),n=n.animator}else{var o,h,u,c,_=a.animationData.width*a.scale|0,d=a.animationData.height*a.scale|0,p=(a.overlay?(null==(o=t.getObjectByName(\"Anim|\"+r))&&((o=ju.create(new Yu(e.tile,null,null,null,a.blendMode,a.depthTest,null,null,a.shadows,a.shadows,a.animationData.width,a.animationData.height,null,null))).name=\"Anim|\"+r,t.addChild(o)),a.replace&&(s.flags&=-3),o.flags|=2,f=(m=null==(p=a.offset)?ve.fromBacking(new be(0,0,.01,null)):p).x,h=m.y,u=m.z,o.x!=f&&(o.flags|=1,0!=(131072&o.flags))&&(o.flags|=262144),o.x=f,o.y!=h&&(o.flags|=1,0!=(131072&o.flags))&&(o.flags|=262144),o.y=h,o.z!=u&&(o.flags|=1,0!=(131072&o.flags))&&(o.flags|=262144),o.z=u):l=ve.fromBacking(new be((o=s).get_mesh().scaleX,o.get_mesh().scaleY,null,null)),(a.resetScale||a.overlay)&&((c=o.get_mesh()).scaleX!=(t=_/ar.REFERENCE_SIZE)&&(c.flags|=1,0!=(131072&c.flags))&&(c.flags|=262144),c.scaleX=t,(c=o.get_mesh()).scaleY!=(t=d/ar.REFERENCE_SIZE)&&(c.flags|=1,0!=(131072&c.flags))&&(c.flags|=262144),c.scaleY=t),new oc(o.getMaterials()[0])),m=new za(r,p,e.tile,o,a,null);this._activeAnimations.h[r]=Eh.Tile(m),n=m.animator}var f=n.play(a);return f.handle(function(){var e,t,n=i._activeAnimations.h[r];if(null==n)throw new nr(\"Wrong animation type\");if(0!=n._hx_index)throw new nr(\"Wrong animation type\");n=n.anim.element,null!=s&&a.overlay&&!a.loop&&(a.remainAfterReplace||!a.replace?s.flags|=2:s.flags&=-3),null!=n&&a.overlay&&(a.keepOverlayVisible?n.flags|=2:n.flags&=-3),null==n||a.overlay||null==l||(t=n.get_mesh(),e=l.x,t.scaleX!=e&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.scaleX=e,t=n.get_mesh(),e=l.y,t.scaleY!=e&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.scaleY=e),Object.prototype.hasOwnProperty.call(i._doneHandlers.h,r)&&(i._doneHandlers.h[r](null),t=i._doneHandlers,Object.prototype.hasOwnProperty.call(t.h,r))&&delete t.h[r]}),f}",
+      "utf8_offset": 838841,
+      "sha256": "4cfadee3486b8eba1194e4dd1caf8b2ed265d0d13218415b870ff3ff66d9e74c"
+    },
+    "get_activeAnimations": {
+      "source": "function(){return this._activeAnimations}",
+      "utf8_offset": 844098,
+      "sha256": "396ffcaa7c0ba95f30a2314140f54133894bda9332baf06671fdf8911b64c03c"
+    },
+    "constructor": {
+      "source": "function Ja(e){this._doneHandlers=new Ie,this._queue=[],this._activeAnimations=new Ie,this.duration=null,this.activeAnimations=new Ie,this.animations=new Ie,this._config=e,this.animations=this._config.animations}",
+      "utf8_offset": 235913,
+      "sha256": "88ec74271923b272414f6a92ca7c52168d74074da29cc5a9a6052f327836f1e1"
+    },
+    "config": {
+      "source": "function $a(e,t,n,i){this.fixedHeight=null,this.fixedWidth=null,this.animations=null,this.symbol=e,null!=t&&(this.animations=t),null!=n&&(this.fixedWidth=n),null!=i&&(this.fixedHeight=i)}",
+      "utf8_offset": 236125,
+      "sha256": "59f6ce8bd33f70848eb78daae05372625080ffa56beb4b2155833e3e431e8400"
+    },
+    "queue_item": {
+      "source": "function(e,t){this.delay=e,this.animationType=t}",
+      "utf8_offset": 844340,
+      "sha256": "8619e684949dbd3bb7daa6949150a12357a0a4002131feb65a737dbc31ae7cf8"
+    },
+    "tile_wrapper_ctor": {
+      "source": "function za(e,t,n,i,s,a){this.isSymbol=!1,this.animation=null,this.element=null,this.tile=null,this.animator=null,this.name=e,null!=t&&(this.animator=t),null!=n&&(this.tile=n),null!=i&&(this.element=i),null!=s&&(this.animation=s),null!=a&&(this.isSymbol=a)}",
+      "utf8_offset": 230908,
+      "sha256": "d69ada71113cf919e005a6290c0fd926fb123ade4266dbc18fd64d169b35b2aa"
+    }
+  },
+  "scope": "Literal tile-only SymbolAnimator methods; material/tree/future leaves are controlled. No Spine, original UID, full rendering or game-gate claim.",
+  "constants": {
+    "reference_size": {
+      "value": 512,
+      "source": "ar.REFERENCE_SIZE=512",
+      "utf8_offset": 2744197,
+      "sha256": "d0272be91179e91d2beb2a389b2dfd313fff36da08d46ffe5dc8ea774c9776ac"
+    }
+  }
+}
