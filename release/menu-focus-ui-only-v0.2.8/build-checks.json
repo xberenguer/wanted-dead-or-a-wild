@@ -1,0 +1,46 @@
+{
+  "status": "Compiled/checks PASS; not flashed",
+  "source_root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/ui-only-v028/current-core-v7-main",
+  "source_base_current_commit": "92759b76d301a33cccfd604cf4ff8cf84ba56525",
+  "native_main_base_commit": "899e474ca811b5f60616dafe523e748f8ec82631",
+  "main_sha256": "d79e12c0852668902e0627c7984366dedb2a9120d256e4acca811fb4ac48289b",
+  "render_sha256": "63bae141c9e15782a6fbb2c4c3c088d1d4f4639c3747fe4a9ddab18fab1a559e",
+  "source_files_verified": 477,
+  "app": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/ui-only-v028/current-core-v7-main/release/wanted-waveshare-v0.2.8.bin",
+  "app_sha256": "72c2f5dab83698eb41a763314df3b54d5e89cb5bb830128e9c2c43d811606b2f",
+  "elf": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/ui-only-v028/ui-only-cap1.elf",
+  "elf_sha256": "d671ff55960ccc4c990e726ab5f3e1dfc3d729148bbdad9f7d6eb0138dff7bfa",
+  "receipt": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/ui-only-v028/current-core-v7-main/release/wanted-waveshare-v0.2.8.build.json",
+  "receipt_sha256": "e8d2b01b92bb0717e3e9f47f0603ae22bf9c350536df37b44d065421f9f9aecc",
+  "image_bytes": 1111040,
+  "slot_offset": "0xef0000",
+  "slot_bytes": 1114112,
+  "spare_bytes": 3072,
+  "quiet_cap_before_speaker_amp_pump": true,
+  "preserves_mute_zero": true,
+  "models_save_store_byte_identical_v7": [
+    "src/app.rs",
+    "src/game.rs",
+    "src/save.rs",
+    "firmware/src/store.rs"
+  ],
+  "native_boot_identity_and_retained_owner_not_referenced": true,
+  "core_retained_draw_backings_default": "Current core retains additive interface; restored nativeFrame inherits false and follows legacy draw. No nativeOwner update/buffer allocation exists.",
+  "descriptor_checks": "S3/0.2.8/project/actualELF passed; independent image checksum+appendedSHA/exactlength passed",
+  "sdk_log": "work/ui-only-v028/current-core-v7-main-cap1-build.log",
+  "historical_artifacts_preserved": [
+    "retained-ui-978b60cc.elf",
+    "retained-ui-0c24f2ee.bin",
+    "retained-ui-0c24f2ee.build.json",
+    "ui-only-cap10-e55b03bf.elf",
+    "ui-only-cap10-4cec26d2.bin",
+    "ui-only-cap10-4cec26d2.build.json"
+  ],
+  "limits": [
+    "No serial or hardware access",
+    "No FPS/optical/audio acceptance claim",
+    "No raw journal repair: native preferencegate may persist legitimate startupcap on first app run",
+    "Rollbackoldv7mustremainROM pendingquietboot policy",
+    "SDKtarget released after this archival"
+  ]
+}
