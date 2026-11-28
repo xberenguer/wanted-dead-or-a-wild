@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "standalone_tests": 40,
+  "modules": [
+    {
+      "module": "round_panel_layout",
+      "result": "running 7 tests\n.......\ntest result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s"
+    },
+    {
+      "module": "panel_worker_host",
+      "result": "running 14 tests\n..............\ntest result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.20s"
+    },
+    {
+      "module": "buttons",
+      "result": "running 12 tests\n............\ntest result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    },
+    {
+      "module": "te_probe",
+      "result": "running 5 tests\n.....\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    },
+    {
+      "module": "frame_dump",
+      "result": "running 2 tests\n..\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    }
+  ],
+  "builder_tests": 14,
+  "cleanup_tests": 5,
+  "release_verifier_tests": 14,
+  "updater_guard_tests": 7,
+  "source_replays": [
+    "scene order/Train lifecycle",
+    "native backing/sticky order",
+    "250 win-grouping cases"
+  ],
+  "crypto_primitive_and_bridge_sanitizers": "passed; 23 local hashes, target entropy not tested by this check",
+  "source_files_sha256": {
+    "firmware/src/round_panel_layout.rs": "74051ed1fa4e1756f3cd7382e26e4e1460d877da06b02c5db8f64e9fbae0e9f0",
+    "firmware/src/panel_worker_host.rs": "df67f7d3f13359301b167ad9bd4c741a87715724cd1dcf74ad31c94e6b1a1a97",
+    "firmware/src/buttons.rs": "3c8835be2cde71aae1f3ac23997f94950cd0faedd5606ceff7a30b617eab0ba3",
+    "firmware/src/te_probe.rs": "8164b70046bf1c7ceff83b6035de82d408d12b039b7dae7e24a3d5160cffafd1",
+    "firmware/src/frame_dump.rs": "326dd51ba79b2652b09b7f64c6ac175ec8237ddf9d513b4eab22fffe8b6ca9fe"
+  },
+  "scope": "40 standalone firmware-module tests retained from the same byte-identical module sources; 14 builder,5 cleanup and14 release-verifier tests are separate. Does not exercise the ESP main loop."
+}

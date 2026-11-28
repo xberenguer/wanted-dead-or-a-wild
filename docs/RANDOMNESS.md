@@ -160,12 +160,13 @@ settings. The existing 12 word-boundary tests also pass. The retained pre-change
 400-round replay trace still matches all 31,787,919 bytes. The C bridge and
 primitive checks pass with address/undefined-behavior sanitizers; 12 artifact
 boundary tests pass. The default native image links and converts successfully;
-the explicit diagnostic feature typechecks. Native execution remains pending.
+the explicit diagnostic feature typechecks. Native execution was pending at that
+checkpoint; the later native checks below supply bounded execution evidence.
 [Exact checks, source binding and candidate hashes](evidence/v0.2.10-crypto-service/checks.json)
 
-## Installed QA2 native checks
+## Historical QA2 native checks
 
-The active OTA0 image is **0.2.10-qa.2**, SHA256
+The earlier OTA0 QA image was **0.2.10-qa.2**, SHA256
 `7f99ded2617323b0113957fbe7301561ccb6aec6477b5a4cb680b20dc22de1de`.
 The full staged envelope matches byte-for-byte; two fresh reset proofs identify
 its actual mapped slot/ELF. Complete protected spans match calibrated native
@@ -186,10 +187,24 @@ win value. The controller stops play and keeps volume accessible;1%→0%→1%
 works during the fault. Reset clears the diagnostic request, reseeds normally
 and starts at zero credits with healthy RNG and retained quiet preferences.
 No entropy bytes, keys or generator state are exported. The app's diagnostic
-feature will be disabled for the final normal release.
+feature is disabled in the later normal build described below.
 [Native source/fault/credit checks](evidence/v0.2.10-credit-direct/native-checks.json)
 
 The complete QA2 source suite passes477 tests across70 executables, with no
 failed/ignored tests. The first-press change updates the public funding sequences
 to five increments for$5,000; existing financial test baselines remain unchanged.
 [Full current host checks](evidence/v0.2.10-credit-direct/host-checks.json)
+
+## Installed normal v0.2.10
+
+The active local normal image is1,220,016 bytes, SHA256
+`f3279996e21a3e4ce8970b0ea80168a9cc82272685d385f8901e3e070527877d`.
+It enables the primitive self-test by default and disables forced-outcome/fault
+diagnostics. Full app-envelope readback and two fresh mapped boot proofs pass.
+The later native check confirms target known-answer preflight, actual paid-spin
+use of the cryptographic service, and ignored diagnostic commands without game
+or entropy-counter changes. The complete source suite passes478 host tests
+across70 executables. Physical entropy qualification, certification and original
+probability-model parity remain unproven. The simulated failure evidence above
+belongs to QA2, where the diagnostic was deliberately enabled.
+[Current local source/build/native record](../release/development-v0.2.10.json)

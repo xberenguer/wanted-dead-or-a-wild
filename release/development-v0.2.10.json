@@ -1,0 +1,70 @@
+{
+  "version": "0.2.10",
+  "status": "Installed local development checkpoint; GitHub publication/media refresh pending",
+  "source_equivalent_commit": "40912f058e3bf75736806387a473e84790cf66a9",
+  "source": {
+    "commit": "40912f058e3bf75736806387a473e84790cf66a9",
+    "fingerprints": "release/wanted-waveshare-v0.2.10.build.json"
+  },
+  "firmware": {
+    "filename": "wanted-waveshare-v0.2.10.bin",
+    "sha256": "f3279996e21a3e4ce8970b0ea80168a9cc82272685d385f8901e3e070527877d",
+    "elf_sha256": "fc1d3b7340b88ad1e03e3154419b918b5f30f5d6d7b782bafdb37086d4fcc16a",
+    "bytes": 1220016,
+    "app_offset": "0x200000",
+    "app_slot": "ota0",
+    "app_limit_bytes": 5701632,
+    "requested_features": [],
+    "declared_default_features": [
+      "rng-self-test"
+    ]
+  },
+  "installation": {
+    "installed": true,
+    "readback_verified": true,
+    "current_device_version": "0.2.10",
+    "evidence": "docs/evidence/v0.2.10-menu-volume/install.json",
+    "host_journal_writes": false,
+    "partition_table_written": false,
+    "selector_sector1_written": false
+  },
+  "checks": {
+    "host_tests": 478,
+    "host_evidence": "docs/evidence/v0.2.10-menu-volume/host-checks.json",
+    "standalone_tests": 40,
+    "standalone_evidence": "docs/evidence/v0.2.10-menu-volume/standalone-checks.json",
+    "native_smoke_passed": true,
+    "native_evidence": "docs/evidence/v0.2.10-menu-volume/native-checks.json",
+    "full_suite_pending": false,
+    "full_host_tests": 478,
+    "full_host_executables": 70
+  },
+  "limits": [
+    "Original weighted outcome model and remaining cinematic/countup/lighting presentation are unfinished",
+    "No new complete gameplay FPS, optical/audio acceptance or independent entropy/certification claim",
+    "Earlier QA2 three-bonus continuation and sub-30FPS VS/unsupported ownership observations remain historical, not retested across all features in this final image",
+    "GitHub published release and public GIFs remain v0.2.5 pending the v0.2.10 publication checkpoint"
+  ],
+  "evidence_sha256": {
+    "docs/evidence/v0.2.10-menu-volume/frames.json": "103904d1c0ced456fc9d43a3557643db058c72fc9f9fb3d3f5bf90444d2f522d",
+    "docs/evidence/v0.2.10-menu-volume/host-checks.json": "5d7c7d33679780c2568ed409fbaf073dc6369634eaa12ff517949911033dafca",
+    "docs/evidence/v0.2.10-menu-volume/host-menu-one.png": "c745db6ce7c5d97f38c011fd63e0d19e484dee09e0c2be3e7976d12b021991b5",
+    "docs/evidence/v0.2.10-menu-volume/host-menu-ten.png": "865119f71e88bd4e512ea52e2ad4efd97f97698351dcb6652cb13c2e6c023ffb",
+    "docs/evidence/v0.2.10-menu-volume/host-tests.log": "e2e7eb340ae19f908c62d138339f2bb015e21a7c6d58ad74b2560111c855448e",
+    "docs/evidence/v0.2.10-menu-volume/host-volume-one.png": "914718642efc3c950075786c2ecfbbd6195fca9850f8535e191f075a226ef65d",
+    "docs/evidence/v0.2.10-menu-volume/host-volume-ten.png": "db06f7b31a934ec452bc525793eec8503e18ba2003f3c24f01a832c7a8a9b61f",
+    "docs/evidence/v0.2.10-menu-volume/host-volume-zero.png": "e45d892b1a0d1c4808ddd4237948af5ff4288c902ca7009e4206f696501087d8",
+    "docs/evidence/v0.2.10-menu-volume/install.json": "4547d6bb27565814290bd034b3c3740b7d7b5a4ec59091f3aff44bf80cfa5813",
+    "docs/evidence/v0.2.10-menu-volume/native-boot-zero.png": "c33e2b2d0524598c3b6b96e1eaf711a2167ad29ebda51ab565345b5b535698a9",
+    "docs/evidence/v0.2.10-menu-volume/native-checks.json": "69f62ae80f1d3f46ed5a7568b0b8a0dd555394dc51fb794c514f1e959d8520e8",
+    "docs/evidence/v0.2.10-menu-volume/native-first-press.png": "03f25cd555a0e113d6af7c562998a696f7bfc0bf7766e826590db451250e7555",
+    "docs/evidence/v0.2.10-menu-volume/native-menu-version-one.png": "c745db6ce7c5d97f38c011fd63e0d19e484dee09e0c2be3e7976d12b021991b5",
+    "docs/evidence/v0.2.10-menu-volume/native-menu-version-ten.png": "865119f71e88bd4e512ea52e2ad4efd97f97698351dcb6652cb13c2e6c023ffb",
+    "docs/evidence/v0.2.10-menu-volume/native-startup-ten.png": "c33e2b2d0524598c3b6b96e1eaf711a2167ad29ebda51ab565345b5b535698a9",
+    "docs/evidence/v0.2.10-menu-volume/native-volume-one.png": "914718642efc3c950075786c2ecfbbd6195fca9850f8535e191f075a226ef65d",
+    "docs/evidence/v0.2.10-menu-volume/native-volume-ten.png": "db06f7b31a934ec452bc525793eec8503e18ba2003f3c24f01a832c7a8a9b61f",
+    "docs/evidence/v0.2.10-menu-volume/native-volume-zero.png": "e45d892b1a0d1c4808ddd4237948af5ff4288c902ca7009e4206f696501087d8",
+    "docs/evidence/v0.2.10-menu-volume/standalone-checks.json": "8e50e6d8a08329b5768d9af5a84c07ca753ab0968046f72994239eec6e217f8e",
+    "docs/evidence/v0.2.10-menu-volume/README.md": "ae7fde3692f671ad55b0f990ebdd0642ec695284d313c01e9fa0d779b21f6d51"
+  }
+}

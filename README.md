@@ -4,13 +4,13 @@ A Rust, offline, play-money recreation of **Wanted Dead or a Wild**. The current
 
 **Published version: v0.2.5 development preview.** [Firmware and release assets](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.5) · [Current build and device verification](release/current.json) · [Gameplay and gallery](docs/GAMEPLAY.md). The full-fidelity goal is unfinished.
 
-The connected Waveshare was last verified on **0.2.10-qa.2**, a local QA prerelease. The full credit editor appears at boot; one large-button tap increments the highlighted zero without resizing the card. Both native frames match all217,156 checked host pixels. A real paid spin uses the cryptographic RNG; a labelled simulated source failure preserves the next stake and leaves quiet volume accessible. Reset returns to zero credits at1%, sound on/music off. [Native evidence](docs/evidence/v0.2.10-credit-direct/native-checks.json)
+The connected Waveshare was last verified on **v0.2.10**, a local development checkpoint. The menu shows a small automatic version label. The Volume editor now uses **large: louder / small: quieter**, with small-hold back. The default is **10%**; saved levels, including mute, are retained without a forced startup cap. The actual device is left at10%, sound on/music off, with fresh-zero reboot verified. [Native menu/volume evidence](docs/evidence/v0.2.10-menu-volume/README.md)
 
-The1,234,384-byte QA2 image is installed in OTA0 with complete staged readback and fresh mapped-slot/ELF nonce proofs. No partition-table, selector or asset writes were requested. The earlier v0.2.8 recovery app is retained. AES/CTR-DRBG known-answer tests pass on the actual target in about429ms. Broader gameplay cadence, optical/audio acceptance, original probability mapping and remaining presentation fidelity are unfinished.
+The **1,220,016-byte** normal image is installed in OTA0 with complete staged readback and two fresh mapped-slot/ELF nonce proofs. Forced-outcome/fault diagnostics are disabled; the default AES/CTR-DRBG known-answer preflight passes on the target. Both initial credit frames match all217,156 checked host pixels, and five menu/volume panels each match all92,480 panel pixels. A real paid spin completes using the cryptographic outcome service.
 
-All **477 host tests across70 executables** pass, including the updated first-press/funding flow and full/compact pixel regressions. [Checks](docs/evidence/v0.2.10-credit-direct/host-checks.json)
+All **478 host tests across70 executables** pass. [Current local device record](release/development-v0.2.10.json) · [Host checks](docs/evidence/v0.2.10-menu-volume/host-checks.json)
 
-Published firmware and gameplay GIFs remain **v0.2.5** until the final v0.2.10 checkpoint. The earlier v0.2.9 cadence sample remains historical:35.56FPS for steady partial transfers and27.58FPS in its VS subset, below target. It is not a QA2 timing measurement. [Historical device evidence](release/development-v0.2.9.json)
+Published firmware and gameplay GIFs remain **v0.2.5** until the v0.2.10 GitHub checkpoint is published. The earlier QA2 three-bonus autoplay check remains separate: Train, Duel and Dead continue into the next paid Base spin, but its VS subset averaged27.86FPS and Duel/Dead invalidated source-backed reel ownership with an unsupported fallback. These were not remeasured across all features in the final menu/volume image. [QA2 bonus evidence and limits](docs/evidence/v0.2.10-bonus-continuation/README.md)
 
 ## Watch gameplay
 
@@ -26,9 +26,16 @@ These are **silent recordings of the published v0.2.5 Rust simulator on the host
 
 [GIF capture details](docs/media/animations.json) · [Developer reproduction guide](docs/media/recorder/README.md)
 
-The fixed seed belongs to these repeatable host recordings. Installed QA2 connects AES-256 CTR-DRBG and the reviewed offline SAR entropy adapter. Target known-answer tests, actual outcome use and a labelled simulated fault path pass; independent entropy/certification and original probability-model parity are not established. [Current randomness, standards gaps and Phoenix comparison](docs/RANDOMNESS.md)
+The fixed seed belongs to these repeatable host recordings. The installed v0.2.10 connects AES-256 CTR-DRBG and the reviewed offline SAR entropy adapter. Target known-answer tests and actual outcome use pass in the normal build; the labelled simulated fault path was checked separately in QA2. Independent entropy/certification and original probability-model parity are not established. [Current randomness, standards gaps and Phoenix comparison](docs/RANDOMNESS.md)
 
 ## Native display captures
+
+**v0.2.10 actual native captures**
+
+| Menu version and saved10% | Large raises, small lowers |
+|---|---|
+| ![Actual native menu with version](docs/evidence/v0.2.10-menu-volume/native-menu-version-ten.png) | ![Actual native volume controls](docs/evidence/v0.2.10-menu-volume/native-volume-ten.png) |
+
 
 **v0.2.9 actual paid-spin framebuffer** — the captured rolling frame preserves all 942 checked original green-title pixels. This is a native framebuffer capture, not a camera photo or animation recording.
 

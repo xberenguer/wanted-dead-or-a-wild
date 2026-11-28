@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "tests": 478,
+  "failed": 0,
+  "ignored": 0,
+  "test_executables": 70,
+  "command": "cargo +stable test --locked --all-targets --features rng-self-test",
+  "environment": {
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0"
+  },
+  "raw_log_sha256": "cd2b314b9e7f0f5b15871dacc274e36889c335a1561cc043ea535a8bf437c910",
+  "scope": "Final menu/version/volume v0.2.10 source; not native or original-game parity"
+}

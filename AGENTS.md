@@ -38,6 +38,15 @@ Follow RELEASE_PROCESS.md and validate tools/check_current_release.py before
 publication. A source push, CI pass, release upload, flash readback and physical
 acceptance are separate outcomes. Never retag a published release to new code.
 
+# Volume and menu preferences
+
+The user requested a10% factory default, retaining saved levels including mute.
+Do not reintroduce forced1% or10% startup caps. In Volume, the large button raises,
+the small button lowers, and small hold returns without an extra level change.
+Keep1% increments through10%, then10% increments. The Menu shows the built version.
+If quiet device QA temporarily lowers a user's volume, restore the prior level
+before handing the device back; do not silently leave a test override saved.
+
 # Isolated prototypes and exports
 
 Shared source assets and fixture symlinks in a work copy are read-only. Resolve
