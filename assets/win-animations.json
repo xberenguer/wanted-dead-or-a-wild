@@ -1,1774 +1,2469 @@
 {
-  "format": "row-rle-palette-v1",
-  "bytes": 493200,
+  "format": "WANTAN02-row-rle-palette",
+  "canonical_metadata": "symbol-projection.json",
+  "bytes": 1027116,
+  "sha256": "550df6c193c0f0d1eebe8a9195dda223a944ec9879960a1dd255bf5d54f6509d",
+  "canvas": [
+    96,
+    96
+  ],
+  "fps": 35,
   "clips": [
     {
       "name": "high_1",
       "fps": 35,
-      "width": 64,
-      "height": 64,
       "frame_count": 41,
       "unique_frames": 36,
       "palette_offset": 64,
       "frames": [
         {
           "offset": 576,
-          "bytes": 1862
+          "bytes": 2537
         },
         {
           "offset": 576,
-          "bytes": 1862
+          "bytes": 2537
         },
         {
           "offset": 576,
-          "bytes": 1862
+          "bytes": 2537
         },
         {
           "offset": 576,
-          "bytes": 1862
+          "bytes": 2537
         },
         {
           "offset": 576,
-          "bytes": 1862
+          "bytes": 2537
         },
         {
-          "offset": 2438,
-          "bytes": 1881
+          "offset": 3113,
+          "bytes": 2537
         },
         {
-          "offset": 4319,
-          "bytes": 1907
+          "offset": 5650,
+          "bytes": 2575
         },
         {
-          "offset": 6226,
-          "bytes": 1916
+          "offset": 8225,
+          "bytes": 2604
         },
         {
-          "offset": 8142,
-          "bytes": 1944
+          "offset": 10829,
+          "bytes": 2683
         },
         {
-          "offset": 10086,
-          "bytes": 2012
+          "offset": 13512,
+          "bytes": 2797
         },
         {
-          "offset": 12098,
-          "bytes": 1967
+          "offset": 16309,
+          "bytes": 2692
         },
         {
-          "offset": 14065,
-          "bytes": 1889
+          "offset": 19001,
+          "bytes": 2620
         },
         {
-          "offset": 15954,
-          "bytes": 1871
+          "offset": 21621,
+          "bytes": 2606
         },
         {
-          "offset": 17825,
-          "bytes": 1978
+          "offset": 24227,
+          "bytes": 2727
         },
         {
-          "offset": 19803,
-          "bytes": 2093
+          "offset": 26954,
+          "bytes": 2889
         },
         {
-          "offset": 21896,
-          "bytes": 2154
+          "offset": 29843,
+          "bytes": 2977
         },
         {
-          "offset": 24050,
-          "bytes": 2090
+          "offset": 32820,
+          "bytes": 2910
         },
         {
-          "offset": 26140,
-          "bytes": 1980
+          "offset": 35730,
+          "bytes": 2729
         },
         {
-          "offset": 28120,
-          "bytes": 1846
+          "offset": 38459,
+          "bytes": 2544
         },
         {
-          "offset": 29966,
-          "bytes": 1801
+          "offset": 41003,
+          "bytes": 2478
         },
         {
-          "offset": 31767,
-          "bytes": 1862
+          "offset": 43481,
+          "bytes": 2575
         },
         {
-          "offset": 33629,
-          "bytes": 1965
+          "offset": 46056,
+          "bytes": 2719
         },
         {
-          "offset": 35594,
-          "bytes": 2004
+          "offset": 48775,
+          "bytes": 2785
         },
         {
-          "offset": 37598,
-          "bytes": 2009
+          "offset": 51560,
+          "bytes": 2774
         },
         {
-          "offset": 39607,
-          "bytes": 1984
+          "offset": 54334,
+          "bytes": 2759
         },
         {
-          "offset": 41591,
-          "bytes": 1974
+          "offset": 57093,
+          "bytes": 2727
         },
         {
-          "offset": 43565,
-          "bytes": 1954
+          "offset": 59820,
+          "bytes": 2689
         },
         {
-          "offset": 45519,
-          "bytes": 1928
+          "offset": 62509,
+          "bytes": 2668
         },
         {
-          "offset": 47447,
-          "bytes": 1925
+          "offset": 65177,
+          "bytes": 2660
         },
         {
-          "offset": 49372,
-          "bytes": 1920
+          "offset": 67837,
+          "bytes": 2632
         },
         {
-          "offset": 51292,
-          "bytes": 1919
+          "offset": 70469,
+          "bytes": 2631
         },
         {
-          "offset": 53211,
-          "bytes": 1919
+          "offset": 73100,
+          "bytes": 2617
         },
         {
-          "offset": 55130,
-          "bytes": 1918
+          "offset": 75717,
+          "bytes": 2606
         },
         {
-          "offset": 57048,
-          "bytes": 1915
+          "offset": 78323,
+          "bytes": 2595
         },
         {
-          "offset": 58963,
-          "bytes": 1914
+          "offset": 80918,
+          "bytes": 2571
         },
         {
-          "offset": 60877,
-          "bytes": 1912
+          "offset": 83489,
+          "bytes": 2569
         },
         {
-          "offset": 62789,
-          "bytes": 1889
+          "offset": 86058,
+          "bytes": 2565
         },
         {
-          "offset": 64678,
-          "bytes": 1887
+          "offset": 88623,
+          "bytes": 2536
         },
         {
-          "offset": 66565,
-          "bytes": 1881
+          "offset": 91159,
+          "bytes": 2536
         },
         {
-          "offset": 68446,
-          "bytes": 1859
+          "offset": 93695,
+          "bytes": 2537
         },
         {
-          "offset": 68446,
-          "bytes": 1859
+          "offset": 93695,
+          "bytes": 2537
         }
       ]
     },
     {
       "name": "high_2",
       "fps": 35,
-      "width": 64,
-      "height": 64,
       "frame_count": 41,
       "unique_frames": 36,
-      "palette_offset": 70305,
+      "palette_offset": 96232,
       "frames": [
         {
-          "offset": 70817,
-          "bytes": 1833
+          "offset": 96744,
+          "bytes": 2553
         },
         {
-          "offset": 70817,
-          "bytes": 1833
+          "offset": 96744,
+          "bytes": 2553
         },
         {
-          "offset": 70817,
-          "bytes": 1833
+          "offset": 96744,
+          "bytes": 2553
         },
         {
-          "offset": 70817,
-          "bytes": 1833
+          "offset": 96744,
+          "bytes": 2553
         },
         {
-          "offset": 70817,
-          "bytes": 1833
+          "offset": 96744,
+          "bytes": 2553
         },
         {
-          "offset": 72650,
-          "bytes": 1834
+          "offset": 99297,
+          "bytes": 2553
         },
         {
-          "offset": 74484,
-          "bytes": 1888
+          "offset": 101850,
+          "bytes": 2572
         },
         {
-          "offset": 76372,
-          "bytes": 1921
+          "offset": 104422,
+          "bytes": 2630
         },
         {
-          "offset": 78293,
-          "bytes": 1982
+          "offset": 107052,
+          "bytes": 2722
         },
         {
-          "offset": 80275,
-          "bytes": 2063
+          "offset": 109774,
+          "bytes": 2822
         },
         {
-          "offset": 82338,
-          "bytes": 2018
+          "offset": 112596,
+          "bytes": 2809
         },
         {
-          "offset": 84356,
-          "bytes": 2020
+          "offset": 115405,
+          "bytes": 2781
         },
         {
-          "offset": 86376,
-          "bytes": 2094
+          "offset": 118186,
+          "bytes": 2889
         },
         {
-          "offset": 88470,
-          "bytes": 2230
+          "offset": 121075,
+          "bytes": 3080
         },
         {
-          "offset": 90700,
-          "bytes": 2358
+          "offset": 124155,
+          "bytes": 3261
         },
         {
-          "offset": 93058,
-          "bytes": 2386
+          "offset": 127416,
+          "bytes": 3331
         },
         {
-          "offset": 95444,
-          "bytes": 2342
+          "offset": 130747,
+          "bytes": 3229
         },
         {
-          "offset": 97786,
-          "bytes": 2178
+          "offset": 133976,
+          "bytes": 3012
         },
         {
-          "offset": 99964,
-          "bytes": 1995
+          "offset": 136988,
+          "bytes": 2759
         },
         {
-          "offset": 101959,
-          "bytes": 1893
+          "offset": 139747,
+          "bytes": 2618
         },
         {
-          "offset": 103852,
-          "bytes": 1911
+          "offset": 142365,
+          "bytes": 2635
         },
         {
-          "offset": 105763,
-          "bytes": 1982
+          "offset": 145000,
+          "bytes": 2746
         },
         {
-          "offset": 107745,
-          "bytes": 2027
+          "offset": 147746,
+          "bytes": 2809
         },
         {
-          "offset": 109772,
-          "bytes": 2030
+          "offset": 150555,
+          "bytes": 2800
         },
         {
-          "offset": 111802,
-          "bytes": 2014
+          "offset": 153355,
+          "bytes": 2789
         },
         {
-          "offset": 113816,
-          "bytes": 1994
+          "offset": 156144,
+          "bytes": 2745
         },
         {
-          "offset": 115810,
-          "bytes": 1969
+          "offset": 158889,
+          "bytes": 2706
         },
         {
-          "offset": 117779,
-          "bytes": 1947
+          "offset": 161595,
+          "bytes": 2683
         },
         {
-          "offset": 119726,
-          "bytes": 1935
+          "offset": 164278,
+          "bytes": 2662
         },
         {
-          "offset": 121661,
-          "bytes": 1930
+          "offset": 166940,
+          "bytes": 2634
         },
         {
-          "offset": 123591,
-          "bytes": 1916
+          "offset": 169574,
+          "bytes": 2629
         },
         {
-          "offset": 125507,
-          "bytes": 1913
+          "offset": 172203,
+          "bytes": 2598
         },
         {
-          "offset": 127420,
-          "bytes": 1900
+          "offset": 174801,
+          "bytes": 2595
         },
         {
-          "offset": 129320,
-          "bytes": 1893
+          "offset": 177396,
+          "bytes": 2589
         },
         {
-          "offset": 131213,
-          "bytes": 1891
+          "offset": 179985,
+          "bytes": 2567
         },
         {
-          "offset": 133104,
-          "bytes": 1887
+          "offset": 182552,
+          "bytes": 2559
         },
         {
-          "offset": 134991,
-          "bytes": 1875
+          "offset": 185111,
+          "bytes": 2558
         },
         {
-          "offset": 136866,
-          "bytes": 1835
+          "offset": 187669,
+          "bytes": 2558
         },
         {
-          "offset": 138701,
-          "bytes": 1833
+          "offset": 190227,
+          "bytes": 2553
         },
         {
-          "offset": 140534,
-          "bytes": 1833
+          "offset": 192780,
+          "bytes": 2554
         },
         {
-          "offset": 140534,
-          "bytes": 1833
+          "offset": 192780,
+          "bytes": 2554
         }
       ]
     },
     {
       "name": "high_3",
       "fps": 35,
-      "width": 64,
-      "height": 64,
       "frame_count": 41,
       "unique_frames": 36,
-      "palette_offset": 142367,
+      "palette_offset": 195334,
       "frames": [
         {
-          "offset": 142879,
-          "bytes": 1862
+          "offset": 195846,
+          "bytes": 2555
         },
         {
-          "offset": 142879,
-          "bytes": 1862
+          "offset": 195846,
+          "bytes": 2555
         },
         {
-          "offset": 142879,
-          "bytes": 1862
+          "offset": 195846,
+          "bytes": 2555
         },
         {
-          "offset": 142879,
-          "bytes": 1862
+          "offset": 195846,
+          "bytes": 2555
         },
         {
-          "offset": 142879,
-          "bytes": 1862
+          "offset": 195846,
+          "bytes": 2555
         },
         {
-          "offset": 144741,
-          "bytes": 1892
+          "offset": 198401,
+          "bytes": 2555
         },
         {
-          "offset": 146633,
-          "bytes": 1926
+          "offset": 200956,
+          "bytes": 2610
         },
         {
-          "offset": 148559,
-          "bytes": 1934
+          "offset": 203566,
+          "bytes": 2650
         },
         {
-          "offset": 150493,
-          "bytes": 1983
+          "offset": 206216,
+          "bytes": 2725
         },
         {
-          "offset": 152476,
-          "bytes": 2047
+          "offset": 208941,
+          "bytes": 2810
         },
         {
-          "offset": 154523,
-          "bytes": 2016
+          "offset": 211751,
+          "bytes": 2793
         },
         {
-          "offset": 156539,
-          "bytes": 2078
+          "offset": 214544,
+          "bytes": 2865
         },
         {
-          "offset": 158617,
-          "bytes": 2181
+          "offset": 217409,
+          "bytes": 3010
         },
         {
-          "offset": 160798,
-          "bytes": 2332
+          "offset": 220419,
+          "bytes": 3223
         },
         {
-          "offset": 163130,
-          "bytes": 2438
+          "offset": 223642,
+          "bytes": 3383
         },
         {
-          "offset": 165568,
-          "bytes": 2484
+          "offset": 227025,
+          "bytes": 3432
         },
         {
-          "offset": 168052,
-          "bytes": 2408
+          "offset": 230457,
+          "bytes": 3312
         },
         {
-          "offset": 170460,
-          "bytes": 2245
+          "offset": 233769,
+          "bytes": 3085
         },
         {
-          "offset": 172705,
-          "bytes": 2038
+          "offset": 236854,
+          "bytes": 2819
         },
         {
-          "offset": 174743,
-          "bytes": 1927
+          "offset": 239673,
+          "bytes": 2664
         },
         {
-          "offset": 176670,
-          "bytes": 1933
+          "offset": 242337,
+          "bytes": 2654
         },
         {
-          "offset": 178603,
-          "bytes": 2013
+          "offset": 244991,
+          "bytes": 2758
         },
         {
-          "offset": 180616,
-          "bytes": 2036
+          "offset": 247749,
+          "bytes": 2829
         },
         {
-          "offset": 182652,
-          "bytes": 2036
+          "offset": 250578,
+          "bytes": 2816
         },
         {
-          "offset": 184688,
-          "bytes": 2016
+          "offset": 253394,
+          "bytes": 2791
         },
         {
-          "offset": 186704,
-          "bytes": 1998
+          "offset": 256185,
+          "bytes": 2754
         },
         {
-          "offset": 188702,
-          "bytes": 1976
+          "offset": 258939,
+          "bytes": 2730
         },
         {
-          "offset": 190678,
-          "bytes": 1953
+          "offset": 261669,
+          "bytes": 2691
         },
         {
-          "offset": 192631,
-          "bytes": 1937
+          "offset": 264360,
+          "bytes": 2676
         },
         {
-          "offset": 194568,
-          "bytes": 1934
+          "offset": 267036,
+          "bytes": 2666
         },
         {
-          "offset": 196502,
-          "bytes": 1935
+          "offset": 269702,
+          "bytes": 2648
         },
         {
-          "offset": 198437,
-          "bytes": 1935
+          "offset": 272350,
+          "bytes": 2638
         },
         {
-          "offset": 200372,
-          "bytes": 1934
+          "offset": 274988,
+          "bytes": 2638
         },
         {
-          "offset": 202306,
-          "bytes": 1933
+          "offset": 277626,
+          "bytes": 2629
         },
         {
-          "offset": 204239,
-          "bytes": 1933
+          "offset": 280255,
+          "bytes": 2602
         },
         {
-          "offset": 206172,
-          "bytes": 1933
+          "offset": 282857,
+          "bytes": 2592
         },
         {
-          "offset": 208105,
-          "bytes": 1901
+          "offset": 285449,
+          "bytes": 2568
         },
         {
-          "offset": 210006,
-          "bytes": 1885
+          "offset": 288017,
+          "bytes": 2555
         },
         {
-          "offset": 211891,
-          "bytes": 1895
+          "offset": 290572,
+          "bytes": 2554
         },
         {
-          "offset": 213786,
-          "bytes": 1861
+          "offset": 293126,
+          "bytes": 2555
         },
         {
-          "offset": 213786,
-          "bytes": 1861
+          "offset": 293126,
+          "bytes": 2555
         }
       ]
     },
     {
       "name": "high_4",
       "fps": 35,
-      "width": 64,
-      "height": 64,
       "frame_count": 41,
       "unique_frames": 36,
-      "palette_offset": 215647,
+      "palette_offset": 295681,
       "frames": [
         {
-          "offset": 216159,
-          "bytes": 1871
+          "offset": 296193,
+          "bytes": 2568
         },
         {
-          "offset": 216159,
-          "bytes": 1871
+          "offset": 296193,
+          "bytes": 2568
         },
         {
-          "offset": 216159,
-          "bytes": 1871
+          "offset": 296193,
+          "bytes": 2568
         },
         {
-          "offset": 216159,
-          "bytes": 1871
+          "offset": 296193,
+          "bytes": 2568
         },
         {
-          "offset": 216159,
-          "bytes": 1871
+          "offset": 296193,
+          "bytes": 2568
         },
         {
-          "offset": 218030,
-          "bytes": 1894
+          "offset": 298761,
+          "bytes": 2569
         },
         {
-          "offset": 219924,
-          "bytes": 1938
+          "offset": 301330,
+          "bytes": 2625
         },
         {
-          "offset": 221862,
-          "bytes": 1946
+          "offset": 303955,
+          "bytes": 2670
         },
         {
-          "offset": 223808,
-          "bytes": 1997
+          "offset": 306625,
+          "bytes": 2751
         },
         {
-          "offset": 225805,
-          "bytes": 2091
+          "offset": 309376,
+          "bytes": 2877
         },
         {
-          "offset": 227896,
-          "bytes": 2074
+          "offset": 312253,
+          "bytes": 2847
         },
         {
-          "offset": 229970,
-          "bytes": 2061
+          "offset": 315100,
+          "bytes": 2850
         },
         {
-          "offset": 232031,
-          "bytes": 2087
+          "offset": 317950,
+          "bytes": 2882
         },
         {
-          "offset": 234118,
-          "bytes": 2156
+          "offset": 320832,
+          "bytes": 2975
         },
         {
-          "offset": 236274,
-          "bytes": 2231
+          "offset": 323807,
+          "bytes": 3086
         },
         {
-          "offset": 238505,
-          "bytes": 2242
+          "offset": 326893,
+          "bytes": 3092
         },
         {
-          "offset": 240747,
-          "bytes": 2146
+          "offset": 329985,
+          "bytes": 2965
         },
         {
-          "offset": 242893,
-          "bytes": 2009
+          "offset": 332950,
+          "bytes": 2780
         },
         {
-          "offset": 244902,
-          "bytes": 1897
+          "offset": 335730,
+          "bytes": 2624
         },
         {
-          "offset": 246799,
-          "bytes": 1858
+          "offset": 338354,
+          "bytes": 2553
         },
         {
-          "offset": 248657,
-          "bytes": 1918
+          "offset": 340907,
+          "bytes": 2644
         },
         {
-          "offset": 250575,
-          "bytes": 2018
+          "offset": 343551,
+          "bytes": 2782
         },
         {
-          "offset": 252593,
-          "bytes": 2062
+          "offset": 346333,
+          "bytes": 2848
         },
         {
-          "offset": 254655,
-          "bytes": 2060
+          "offset": 349181,
+          "bytes": 2844
         },
         {
-          "offset": 256715,
-          "bytes": 2040
+          "offset": 352025,
+          "bytes": 2827
         },
         {
-          "offset": 258755,
-          "bytes": 2021
+          "offset": 354852,
+          "bytes": 2778
         },
         {
-          "offset": 260776,
-          "bytes": 1987
+          "offset": 357630,
+          "bytes": 2756
         },
         {
-          "offset": 262763,
-          "bytes": 1969
+          "offset": 360386,
+          "bytes": 2726
         },
         {
-          "offset": 264732,
-          "bytes": 1952
+          "offset": 363112,
+          "bytes": 2706
         },
         {
-          "offset": 266684,
-          "bytes": 1949
+          "offset": 365818,
+          "bytes": 2685
         },
         {
-          "offset": 268633,
-          "bytes": 1948
+          "offset": 368503,
+          "bytes": 2666
         },
         {
-          "offset": 270581,
-          "bytes": 1947
+          "offset": 371169,
+          "bytes": 2658
         },
         {
-          "offset": 272528,
-          "bytes": 1946
+          "offset": 373827,
+          "bytes": 2656
         },
         {
-          "offset": 274474,
-          "bytes": 1946
+          "offset": 376483,
+          "bytes": 2645
         },
         {
-          "offset": 276420,
-          "bytes": 1946
+          "offset": 379128,
+          "bytes": 2623
         },
         {
-          "offset": 278366,
-          "bytes": 1939
+          "offset": 381751,
+          "bytes": 2604
         },
         {
-          "offset": 280305,
-          "bytes": 1916
+          "offset": 384355,
+          "bytes": 2574
         },
         {
-          "offset": 282221,
-          "bytes": 1907
+          "offset": 386929,
+          "bytes": 2569
         },
         {
-          "offset": 284128,
-          "bytes": 1903
+          "offset": 389498,
+          "bytes": 2569
         },
         {
-          "offset": 286031,
-          "bytes": 1871
+          "offset": 392067,
+          "bytes": 2568
         },
         {
-          "offset": 286031,
-          "bytes": 1871
+          "offset": 392067,
+          "bytes": 2568
         }
       ]
     },
     {
       "name": "high_5",
       "fps": 35,
-      "width": 64,
-      "height": 64,
       "frame_count": 41,
       "unique_frames": 30,
-      "palette_offset": 287902,
+      "palette_offset": 394635,
       "frames": [
         {
-          "offset": 288414,
-          "bytes": 1832
+          "offset": 395147,
+          "bytes": 2512
         },
         {
-          "offset": 288414,
-          "bytes": 1832
+          "offset": 395147,
+          "bytes": 2512
         },
         {
-          "offset": 288414,
-          "bytes": 1832
+          "offset": 395147,
+          "bytes": 2512
         },
         {
-          "offset": 288414,
-          "bytes": 1832
+          "offset": 395147,
+          "bytes": 2512
         },
         {
-          "offset": 288414,
-          "bytes": 1832
+          "offset": 395147,
+          "bytes": 2512
         },
         {
-          "offset": 290246,
-          "bytes": 1833
+          "offset": 397659,
+          "bytes": 2512
         },
         {
-          "offset": 292079,
-          "bytes": 1895
+          "offset": 400171,
+          "bytes": 2566
         },
         {
-          "offset": 293974,
-          "bytes": 1907
+          "offset": 402737,
+          "bytes": 2614
         },
         {
-          "offset": 295881,
-          "bytes": 1966
+          "offset": 405351,
+          "bytes": 2690
         },
         {
-          "offset": 297847,
-          "bytes": 2029
+          "offset": 408041,
+          "bytes": 2771
         },
         {
-          "offset": 299876,
-          "bytes": 1948
+          "offset": 410812,
+          "bytes": 2711
         },
         {
-          "offset": 301824,
-          "bytes": 1893
+          "offset": 413523,
+          "bytes": 2602
         },
         {
-          "offset": 303717,
-          "bytes": 1845
+          "offset": 416125,
+          "bytes": 2544
         },
         {
-          "offset": 305562,
-          "bytes": 1810
+          "offset": 418669,
+          "bytes": 2501
         },
         {
-          "offset": 307372,
-          "bytes": 1797
+          "offset": 421170,
+          "bytes": 2476
         },
         {
-          "offset": 309169,
-          "bytes": 1761
+          "offset": 423646,
+          "bytes": 2427
         },
         {
-          "offset": 310930,
-          "bytes": 1698
+          "offset": 426073,
+          "bytes": 2346
         },
         {
-          "offset": 312628,
-          "bytes": 1639
+          "offset": 428419,
+          "bytes": 2258
         },
         {
-          "offset": 314267,
-          "bytes": 1661
+          "offset": 430677,
+          "bytes": 2285
         },
         {
-          "offset": 315928,
-          "bytes": 1737
+          "offset": 432962,
+          "bytes": 2381
         },
         {
-          "offset": 317665,
-          "bytes": 1840
+          "offset": 435343,
+          "bytes": 2531
         },
         {
-          "offset": 319505,
-          "bytes": 1928
+          "offset": 437874,
+          "bytes": 2657
         },
         {
-          "offset": 321433,
-          "bytes": 1957
+          "offset": 440531,
+          "bytes": 2698
         },
         {
-          "offset": 323390,
-          "bytes": 1922
+          "offset": 443229,
+          "bytes": 2674
         },
         {
-          "offset": 325312,
-          "bytes": 1915
+          "offset": 445903,
+          "bytes": 2654
         },
         {
-          "offset": 327227,
-          "bytes": 1909
+          "offset": 448557,
+          "bytes": 2616
         },
         {
-          "offset": 329136,
-          "bytes": 1903
+          "offset": 451173,
+          "bytes": 2595
         },
         {
-          "offset": 331039,
-          "bytes": 1902
+          "offset": 453768,
+          "bytes": 2595
         },
         {
-          "offset": 332941,
-          "bytes": 1902
+          "offset": 456363,
+          "bytes": 2592
         },
         {
-          "offset": 334843,
-          "bytes": 1902
+          "offset": 458955,
+          "bytes": 2571
         },
         {
-          "offset": 336745,
-          "bytes": 1902
+          "offset": 461526,
+          "bytes": 2554
         },
         {
-          "offset": 338647,
-          "bytes": 1868
+          "offset": 464080,
+          "bytes": 2549
         },
         {
-          "offset": 340515,
-          "bytes": 1863
+          "offset": 466629,
+          "bytes": 2512
         },
         {
-          "offset": 342378,
-          "bytes": 1832
+          "offset": 469141,
+          "bytes": 2512
         },
         {
-          "offset": 342378,
-          "bytes": 1832
+          "offset": 469141,
+          "bytes": 2512
         },
         {
-          "offset": 342378,
-          "bytes": 1832
+          "offset": 469141,
+          "bytes": 2512
         },
         {
-          "offset": 342378,
-          "bytes": 1832
+          "offset": 469141,
+          "bytes": 2512
         },
         {
-          "offset": 342378,
-          "bytes": 1832
+          "offset": 469141,
+          "bytes": 2512
         },
         {
-          "offset": 342378,
-          "bytes": 1832
+          "offset": 469141,
+          "bytes": 2512
         },
         {
-          "offset": 342378,
-          "bytes": 1832
+          "offset": 469141,
+          "bytes": 2512
         },
         {
-          "offset": 342378,
-          "bytes": 1832
+          "offset": 469141,
+          "bytes": 2512
         }
       ]
     },
     {
       "name": "low_1",
       "fps": 35,
-      "width": 64,
-      "height": 64,
       "frame_count": 42,
       "unique_frames": 21,
-      "palette_offset": 344210,
+      "palette_offset": 471653,
       "frames": [
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 472165,
+          "bytes": 1536
         },
         {
-          "offset": 345837,
-          "bytes": 1125
+          "offset": 473701,
+          "bytes": 1544
         },
         {
-          "offset": 346962,
-          "bytes": 1144
+          "offset": 475245,
+          "bytes": 1575
         },
         {
-          "offset": 348106,
-          "bytes": 1192
-        },
-        {
-          "offset": 349298,
-          "bytes": 1278
-        },
-        {
-          "offset": 350576,
-          "bytes": 1388
-        },
-        {
-          "offset": 351964,
-          "bytes": 1509
-        },
-        {
-          "offset": 353473,
-          "bytes": 1636
-        },
-        {
-          "offset": 355109,
-          "bytes": 1747
-        },
-        {
-          "offset": 356856,
-          "bytes": 1797
-        },
-        {
-          "offset": 358653,
-          "bytes": 1788
-        },
-        {
-          "offset": 360441,
-          "bytes": 1736
-        },
-        {
-          "offset": 362177,
+          "offset": 476820,
           "bytes": 1638
         },
         {
-          "offset": 363815,
-          "bytes": 1542
+          "offset": 478458,
+          "bytes": 1763
         },
         {
-          "offset": 365357,
-          "bytes": 1443
+          "offset": 480221,
+          "bytes": 1914
         },
         {
-          "offset": 366800,
-          "bytes": 1351
+          "offset": 482135,
+          "bytes": 2082
         },
         {
-          "offset": 368151,
-          "bytes": 1280
+          "offset": 484217,
+          "bytes": 2253
         },
         {
-          "offset": 369431,
-          "bytes": 1190
+          "offset": 486470,
+          "bytes": 2408
         },
         {
-          "offset": 370621,
-          "bytes": 1147
+          "offset": 488878,
+          "bytes": 2475
         },
         {
-          "offset": 371768,
-          "bytes": 1124
+          "offset": 491353,
+          "bytes": 2462
         },
         {
-          "offset": 372892,
-          "bytes": 1116
+          "offset": 493815,
+          "bytes": 2385
         },
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 496200,
+          "bytes": 2264
         },
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 498464,
+          "bytes": 2134
         },
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 500598,
+          "bytes": 1997
         },
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 502595,
+          "bytes": 1866
         },
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 504461,
+          "bytes": 1734
         },
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 506195,
+          "bytes": 1642
         },
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 507837,
+          "bytes": 1580
         },
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 509417,
+          "bytes": 1543
         },
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 510960,
+          "bytes": 1537
         },
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 472165,
+          "bytes": 1536
         },
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 472165,
+          "bytes": 1536
         },
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 472165,
+          "bytes": 1536
         },
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 472165,
+          "bytes": 1536
         },
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 472165,
+          "bytes": 1536
         },
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 472165,
+          "bytes": 1536
         },
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 472165,
+          "bytes": 1536
         },
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 472165,
+          "bytes": 1536
         },
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 472165,
+          "bytes": 1536
         },
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 472165,
+          "bytes": 1536
         },
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 472165,
+          "bytes": 1536
         },
         {
-          "offset": 344722,
-          "bytes": 1115
+          "offset": 472165,
+          "bytes": 1536
+        },
+        {
+          "offset": 472165,
+          "bytes": 1536
+        },
+        {
+          "offset": 472165,
+          "bytes": 1536
+        },
+        {
+          "offset": 472165,
+          "bytes": 1536
+        },
+        {
+          "offset": 472165,
+          "bytes": 1536
+        },
+        {
+          "offset": 472165,
+          "bytes": 1536
+        },
+        {
+          "offset": 472165,
+          "bytes": 1536
+        },
+        {
+          "offset": 472165,
+          "bytes": 1536
+        },
+        {
+          "offset": 472165,
+          "bytes": 1536
+        },
+        {
+          "offset": 472165,
+          "bytes": 1536
         }
       ]
     },
     {
       "name": "low_2",
       "fps": 35,
-      "width": 64,
-      "height": 64,
       "frame_count": 42,
       "unique_frames": 21,
-      "palette_offset": 374008,
+      "palette_offset": 512497,
       "frames": [
         {
-          "offset": 374520,
-          "bytes": 1115
+          "offset": 513009,
+          "bytes": 1535
         },
         {
-          "offset": 375635,
-          "bytes": 1124
+          "offset": 514544,
+          "bytes": 1545
         },
         {
-          "offset": 376759,
-          "bytes": 1144
+          "offset": 516089,
+          "bytes": 1574
         },
         {
-          "offset": 377903,
-          "bytes": 1192
+          "offset": 517663,
+          "bytes": 1639
         },
         {
-          "offset": 379095,
-          "bytes": 1278
+          "offset": 519302,
+          "bytes": 1762
         },
         {
-          "offset": 380373,
-          "bytes": 1388
+          "offset": 521064,
+          "bytes": 1911
         },
         {
-          "offset": 381761,
-          "bytes": 1509
+          "offset": 522975,
+          "bytes": 2081
         },
         {
-          "offset": 383270,
-          "bytes": 1635
+          "offset": 525056,
+          "bytes": 2255
         },
         {
-          "offset": 384905,
-          "bytes": 1747
+          "offset": 527311,
+          "bytes": 2408
         },
         {
-          "offset": 386652,
-          "bytes": 1798
+          "offset": 529719,
+          "bytes": 2474
         },
         {
-          "offset": 388450,
-          "bytes": 1789
+          "offset": 532193,
+          "bytes": 2462
         },
         {
-          "offset": 390239,
-          "bytes": 1736
+          "offset": 534655,
+          "bytes": 2385
         },
         {
-          "offset": 391975,
+          "offset": 537040,
+          "bytes": 2267
+        },
+        {
+          "offset": 539307,
+          "bytes": 2134
+        },
+        {
+          "offset": 541441,
+          "bytes": 1998
+        },
+        {
+          "offset": 543439,
+          "bytes": 1866
+        },
+        {
+          "offset": 545305,
+          "bytes": 1734
+        },
+        {
+          "offset": 547039,
           "bytes": 1640
         },
         {
-          "offset": 393615,
-          "bytes": 1542
+          "offset": 548679,
+          "bytes": 1581
         },
         {
-          "offset": 395157,
-          "bytes": 1443
+          "offset": 550260,
+          "bytes": 1543
         },
         {
-          "offset": 396600,
-          "bytes": 1352
+          "offset": 551803,
+          "bytes": 1537
         },
         {
-          "offset": 397952,
-          "bytes": 1280
+          "offset": 513009,
+          "bytes": 1535
         },
         {
-          "offset": 399232,
-          "bytes": 1189
+          "offset": 513009,
+          "bytes": 1535
         },
         {
-          "offset": 400421,
-          "bytes": 1147
+          "offset": 513009,
+          "bytes": 1535
         },
         {
-          "offset": 401568,
-          "bytes": 1124
+          "offset": 513009,
+          "bytes": 1535
         },
         {
-          "offset": 402692,
-          "bytes": 1116
+          "offset": 513009,
+          "bytes": 1535
         },
         {
-          "offset": 374520,
-          "bytes": 1115
+          "offset": 513009,
+          "bytes": 1535
         },
         {
-          "offset": 374520,
-          "bytes": 1115
+          "offset": 513009,
+          "bytes": 1535
         },
         {
-          "offset": 374520,
-          "bytes": 1115
+          "offset": 513009,
+          "bytes": 1535
         },
         {
-          "offset": 374520,
-          "bytes": 1115
+          "offset": 513009,
+          "bytes": 1535
         },
         {
-          "offset": 374520,
-          "bytes": 1115
+          "offset": 513009,
+          "bytes": 1535
         },
         {
-          "offset": 374520,
-          "bytes": 1115
+          "offset": 513009,
+          "bytes": 1535
         },
         {
-          "offset": 374520,
-          "bytes": 1115
+          "offset": 513009,
+          "bytes": 1535
         },
         {
-          "offset": 374520,
-          "bytes": 1115
+          "offset": 513009,
+          "bytes": 1535
         },
         {
-          "offset": 374520,
-          "bytes": 1115
+          "offset": 513009,
+          "bytes": 1535
         },
         {
-          "offset": 374520,
-          "bytes": 1115
+          "offset": 513009,
+          "bytes": 1535
         },
         {
-          "offset": 374520,
-          "bytes": 1115
+          "offset": 513009,
+          "bytes": 1535
         },
         {
-          "offset": 374520,
-          "bytes": 1115
+          "offset": 513009,
+          "bytes": 1535
         },
         {
-          "offset": 374520,
-          "bytes": 1115
+          "offset": 513009,
+          "bytes": 1535
         },
         {
-          "offset": 374520,
-          "bytes": 1115
+          "offset": 513009,
+          "bytes": 1535
         },
         {
-          "offset": 374520,
-          "bytes": 1115
+          "offset": 513009,
+          "bytes": 1535
         },
         {
-          "offset": 374520,
-          "bytes": 1115
-        },
-        {
-          "offset": 374520,
-          "bytes": 1115
-        },
-        {
-          "offset": 374520,
-          "bytes": 1115
-        },
-        {
-          "offset": 374520,
-          "bytes": 1115
-        },
-        {
-          "offset": 374520,
-          "bytes": 1115
-        },
-        {
-          "offset": 374520,
-          "bytes": 1115
+          "offset": 513009,
+          "bytes": 1535
         }
       ]
     },
     {
       "name": "low_3",
       "fps": 35,
-      "width": 64,
-      "height": 64,
       "frame_count": 42,
       "unique_frames": 21,
-      "palette_offset": 403808,
+      "palette_offset": 553340,
       "frames": [
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         },
         {
-          "offset": 405435,
-          "bytes": 1124
+          "offset": 555389,
+          "bytes": 1544
         },
         {
-          "offset": 406559,
-          "bytes": 1144
+          "offset": 556933,
+          "bytes": 1575
         },
         {
-          "offset": 407703,
-          "bytes": 1192
+          "offset": 558508,
+          "bytes": 1639
         },
         {
-          "offset": 408895,
-          "bytes": 1278
+          "offset": 560147,
+          "bytes": 1763
         },
         {
-          "offset": 410173,
-          "bytes": 1388
+          "offset": 561910,
+          "bytes": 1913
         },
         {
-          "offset": 411561,
-          "bytes": 1509
+          "offset": 563823,
+          "bytes": 2081
         },
         {
-          "offset": 413070,
-          "bytes": 1634
+          "offset": 565904,
+          "bytes": 2255
         },
         {
-          "offset": 414704,
-          "bytes": 1747
+          "offset": 568159,
+          "bytes": 2407
         },
         {
-          "offset": 416451,
-          "bytes": 1796
+          "offset": 570566,
+          "bytes": 2475
         },
         {
-          "offset": 418247,
-          "bytes": 1790
+          "offset": 573041,
+          "bytes": 2462
         },
         {
-          "offset": 420037,
-          "bytes": 1736
+          "offset": 575503,
+          "bytes": 2385
         },
         {
-          "offset": 421773,
-          "bytes": 1638
+          "offset": 577888,
+          "bytes": 2262
         },
         {
-          "offset": 423411,
-          "bytes": 1541
+          "offset": 580150,
+          "bytes": 2133
         },
         {
-          "offset": 424952,
-          "bytes": 1443
+          "offset": 582283,
+          "bytes": 1997
         },
         {
-          "offset": 426395,
-          "bytes": 1351
+          "offset": 584280,
+          "bytes": 1867
         },
         {
-          "offset": 427746,
-          "bytes": 1280
+          "offset": 586147,
+          "bytes": 1734
         },
         {
-          "offset": 429026,
-          "bytes": 1189
+          "offset": 587881,
+          "bytes": 1640
         },
         {
-          "offset": 430215,
-          "bytes": 1147
+          "offset": 589521,
+          "bytes": 1581
         },
         {
-          "offset": 431362,
-          "bytes": 1124
+          "offset": 591102,
+          "bytes": 1542
         },
         {
-          "offset": 432486,
-          "bytes": 1116
+          "offset": 592644,
+          "bytes": 1536
         },
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         },
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         },
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         },
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         },
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         },
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         },
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         },
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         },
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         },
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         },
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         },
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         },
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         },
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         },
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         },
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         },
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         },
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         },
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         },
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         },
         {
-          "offset": 404320,
-          "bytes": 1115
+          "offset": 553852,
+          "bytes": 1537
         }
       ]
     },
     {
       "name": "low_4",
       "fps": 35,
-      "width": 64,
-      "height": 64,
       "frame_count": 42,
       "unique_frames": 21,
-      "palette_offset": 433602,
+      "palette_offset": 594180,
       "frames": [
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         },
         {
-          "offset": 435228,
-          "bytes": 1124
+          "offset": 596229,
+          "bytes": 1544
         },
         {
-          "offset": 436352,
-          "bytes": 1144
+          "offset": 597773,
+          "bytes": 1575
         },
         {
-          "offset": 437496,
-          "bytes": 1192
+          "offset": 599348,
+          "bytes": 1639
         },
         {
-          "offset": 438688,
-          "bytes": 1277
+          "offset": 600987,
+          "bytes": 1763
         },
         {
-          "offset": 439965,
-          "bytes": 1388
+          "offset": 602750,
+          "bytes": 1912
         },
         {
-          "offset": 441353,
-          "bytes": 1509
+          "offset": 604662,
+          "bytes": 2082
         },
         {
-          "offset": 442862,
-          "bytes": 1635
+          "offset": 606744,
+          "bytes": 2254
         },
         {
-          "offset": 444497,
-          "bytes": 1747
+          "offset": 608998,
+          "bytes": 2407
         },
         {
-          "offset": 446244,
-          "bytes": 1796
+          "offset": 611405,
+          "bytes": 2475
         },
         {
-          "offset": 448040,
-          "bytes": 1789
+          "offset": 613880,
+          "bytes": 2462
         },
         {
-          "offset": 449829,
-          "bytes": 1736
+          "offset": 616342,
+          "bytes": 2385
         },
         {
-          "offset": 451565,
-          "bytes": 1638
+          "offset": 618727,
+          "bytes": 2265
         },
         {
-          "offset": 453203,
-          "bytes": 1542
+          "offset": 620992,
+          "bytes": 2134
         },
         {
-          "offset": 454745,
-          "bytes": 1443
+          "offset": 623126,
+          "bytes": 1997
         },
         {
-          "offset": 456188,
-          "bytes": 1351
+          "offset": 625123,
+          "bytes": 1866
         },
         {
-          "offset": 457539,
-          "bytes": 1281
+          "offset": 626989,
+          "bytes": 1732
         },
         {
-          "offset": 458820,
-          "bytes": 1190
+          "offset": 628721,
+          "bytes": 1641
         },
         {
-          "offset": 460010,
-          "bytes": 1147
+          "offset": 630362,
+          "bytes": 1582
         },
         {
-          "offset": 461157,
-          "bytes": 1124
+          "offset": 631944,
+          "bytes": 1543
         },
         {
-          "offset": 462281,
-          "bytes": 1116
+          "offset": 633487,
+          "bytes": 1536
         },
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         },
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         },
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         },
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         },
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         },
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         },
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         },
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         },
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         },
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         },
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         },
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         },
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         },
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         },
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         },
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         },
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         },
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         },
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         },
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         },
         {
-          "offset": 434114,
-          "bytes": 1114
+          "offset": 594692,
+          "bytes": 1537
         }
       ]
     },
     {
       "name": "low_5",
       "fps": 35,
-      "width": 64,
-      "height": 64,
       "frame_count": 42,
       "unique_frames": 21,
-      "palette_offset": 463397,
+      "palette_offset": 635023,
       "frames": [
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 635535,
+          "bytes": 1535
         },
         {
-          "offset": 465025,
-          "bytes": 1125
+          "offset": 637070,
+          "bytes": 1545
         },
         {
-          "offset": 466150,
-          "bytes": 1144
+          "offset": 638615,
+          "bytes": 1575
         },
         {
-          "offset": 467294,
-          "bytes": 1192
-        },
-        {
-          "offset": 468486,
-          "bytes": 1278
-        },
-        {
-          "offset": 469764,
-          "bytes": 1388
-        },
-        {
-          "offset": 471152,
-          "bytes": 1509
-        },
-        {
-          "offset": 472661,
-          "bytes": 1636
-        },
-        {
-          "offset": 474297,
-          "bytes": 1747
-        },
-        {
-          "offset": 476044,
-          "bytes": 1798
-        },
-        {
-          "offset": 477842,
-          "bytes": 1789
-        },
-        {
-          "offset": 479631,
-          "bytes": 1737
-        },
-        {
-          "offset": 481368,
+          "offset": 640190,
           "bytes": 1638
         },
         {
-          "offset": 483006,
-          "bytes": 1542
+          "offset": 641828,
+          "bytes": 1763
         },
         {
-          "offset": 484548,
-          "bytes": 1443
+          "offset": 643591,
+          "bytes": 1913
         },
         {
-          "offset": 485991,
-          "bytes": 1351
+          "offset": 645504,
+          "bytes": 2080
         },
         {
-          "offset": 487342,
-          "bytes": 1280
+          "offset": 647584,
+          "bytes": 2254
         },
         {
-          "offset": 488622,
-          "bytes": 1189
+          "offset": 649838,
+          "bytes": 2407
         },
         {
-          "offset": 489811,
-          "bytes": 1147
+          "offset": 652245,
+          "bytes": 2474
         },
         {
-          "offset": 490958,
-          "bytes": 1124
+          "offset": 654719,
+          "bytes": 2462
         },
         {
-          "offset": 492082,
-          "bytes": 1116
+          "offset": 657181,
+          "bytes": 2385
         },
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 659566,
+          "bytes": 2265
         },
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 661831,
+          "bytes": 2134
         },
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 663965,
+          "bytes": 1997
         },
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 665962,
+          "bytes": 1867
         },
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 667829,
+          "bytes": 1733
         },
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 669562,
+          "bytes": 1640
         },
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 671202,
+          "bytes": 1581
         },
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 672783,
+          "bytes": 1543
         },
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 674326,
+          "bytes": 1536
         },
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 635535,
+          "bytes": 1535
         },
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 635535,
+          "bytes": 1535
         },
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 635535,
+          "bytes": 1535
         },
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 635535,
+          "bytes": 1535
         },
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 635535,
+          "bytes": 1535
         },
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 635535,
+          "bytes": 1535
         },
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 635535,
+          "bytes": 1535
         },
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 635535,
+          "bytes": 1535
         },
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 635535,
+          "bytes": 1535
         },
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 635535,
+          "bytes": 1535
         },
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 635535,
+          "bytes": 1535
         },
         {
-          "offset": 463909,
-          "bytes": 1116
+          "offset": 635535,
+          "bytes": 1535
+        },
+        {
+          "offset": 635535,
+          "bytes": 1535
+        },
+        {
+          "offset": 635535,
+          "bytes": 1535
+        },
+        {
+          "offset": 635535,
+          "bytes": 1535
+        },
+        {
+          "offset": 635535,
+          "bytes": 1535
+        },
+        {
+          "offset": 635535,
+          "bytes": 1535
+        },
+        {
+          "offset": 635535,
+          "bytes": 1535
+        },
+        {
+          "offset": 635535,
+          "bytes": 1535
+        },
+        {
+          "offset": 635535,
+          "bytes": 1535
+        },
+        {
+          "offset": 635535,
+          "bytes": 1535
+        }
+      ]
+    },
+    {
+      "name": "wild",
+      "fps": 35,
+      "frame_count": 42,
+      "unique_frames": 35,
+      "palette_offset": 675864,
+      "frames": [
+        {
+          "offset": 676376,
+          "bytes": 2505
+        },
+        {
+          "offset": 676376,
+          "bytes": 2505
+        },
+        {
+          "offset": 676376,
+          "bytes": 2505
+        },
+        {
+          "offset": 676376,
+          "bytes": 2505
+        },
+        {
+          "offset": 676376,
+          "bytes": 2505
+        },
+        {
+          "offset": 678881,
+          "bytes": 2506
+        },
+        {
+          "offset": 681387,
+          "bytes": 2539
+        },
+        {
+          "offset": 683926,
+          "bytes": 2636
+        },
+        {
+          "offset": 686562,
+          "bytes": 2770
+        },
+        {
+          "offset": 689332,
+          "bytes": 2900
+        },
+        {
+          "offset": 692232,
+          "bytes": 2947
+        },
+        {
+          "offset": 695179,
+          "bytes": 2950
+        },
+        {
+          "offset": 698129,
+          "bytes": 2963
+        },
+        {
+          "offset": 701092,
+          "bytes": 2959
+        },
+        {
+          "offset": 704051,
+          "bytes": 2910
+        },
+        {
+          "offset": 706961,
+          "bytes": 2826
+        },
+        {
+          "offset": 709787,
+          "bytes": 2693
+        },
+        {
+          "offset": 712480,
+          "bytes": 2595
+        },
+        {
+          "offset": 715075,
+          "bytes": 2543
+        },
+        {
+          "offset": 717618,
+          "bytes": 2574
+        },
+        {
+          "offset": 720192,
+          "bytes": 2656
+        },
+        {
+          "offset": 722848,
+          "bytes": 2742
+        },
+        {
+          "offset": 725590,
+          "bytes": 2772
+        },
+        {
+          "offset": 728362,
+          "bytes": 2773
+        },
+        {
+          "offset": 731135,
+          "bytes": 2722
+        },
+        {
+          "offset": 733857,
+          "bytes": 2696
+        },
+        {
+          "offset": 736553,
+          "bytes": 2671
+        },
+        {
+          "offset": 739224,
+          "bytes": 2655
+        },
+        {
+          "offset": 741879,
+          "bytes": 2625
+        },
+        {
+          "offset": 744504,
+          "bytes": 2591
+        },
+        {
+          "offset": 747095,
+          "bytes": 2576
+        },
+        {
+          "offset": 749671,
+          "bytes": 2563
+        },
+        {
+          "offset": 752234,
+          "bytes": 2550
+        },
+        {
+          "offset": 754784,
+          "bytes": 2538
+        },
+        {
+          "offset": 757322,
+          "bytes": 2527
+        },
+        {
+          "offset": 759849,
+          "bytes": 2520
+        },
+        {
+          "offset": 762369,
+          "bytes": 2518
+        },
+        {
+          "offset": 764887,
+          "bytes": 2511
+        },
+        {
+          "offset": 767398,
+          "bytes": 2506
+        },
+        {
+          "offset": 767398,
+          "bytes": 2506
+        },
+        {
+          "offset": 767398,
+          "bytes": 2506
+        },
+        {
+          "offset": 767398,
+          "bytes": 2506
+        }
+      ]
+    },
+    {
+      "name": "fs_train",
+      "fps": 35,
+      "frame_count": 42,
+      "unique_frames": 35,
+      "palette_offset": 769904,
+      "frames": [
+        {
+          "offset": 770416,
+          "bytes": 2458
+        },
+        {
+          "offset": 770416,
+          "bytes": 2458
+        },
+        {
+          "offset": 770416,
+          "bytes": 2458
+        },
+        {
+          "offset": 770416,
+          "bytes": 2458
+        },
+        {
+          "offset": 770416,
+          "bytes": 2458
+        },
+        {
+          "offset": 772874,
+          "bytes": 2458
+        },
+        {
+          "offset": 775332,
+          "bytes": 2467
+        },
+        {
+          "offset": 777799,
+          "bytes": 2473
+        },
+        {
+          "offset": 780272,
+          "bytes": 2495
+        },
+        {
+          "offset": 782767,
+          "bytes": 2672
+        },
+        {
+          "offset": 785439,
+          "bytes": 2890
+        },
+        {
+          "offset": 788329,
+          "bytes": 2845
+        },
+        {
+          "offset": 791174,
+          "bytes": 2727
+        },
+        {
+          "offset": 793901,
+          "bytes": 2625
+        },
+        {
+          "offset": 796526,
+          "bytes": 2484
+        },
+        {
+          "offset": 799010,
+          "bytes": 2357
+        },
+        {
+          "offset": 801367,
+          "bytes": 2238
+        },
+        {
+          "offset": 803605,
+          "bytes": 2212
+        },
+        {
+          "offset": 805817,
+          "bytes": 2186
+        },
+        {
+          "offset": 808003,
+          "bytes": 2249
+        },
+        {
+          "offset": 810252,
+          "bytes": 2359
+        },
+        {
+          "offset": 812611,
+          "bytes": 2493
+        },
+        {
+          "offset": 815104,
+          "bytes": 2523
+        },
+        {
+          "offset": 817627,
+          "bytes": 2524
+        },
+        {
+          "offset": 820151,
+          "bytes": 2521
+        },
+        {
+          "offset": 822672,
+          "bytes": 2499
+        },
+        {
+          "offset": 825171,
+          "bytes": 2493
+        },
+        {
+          "offset": 827664,
+          "bytes": 2482
+        },
+        {
+          "offset": 830146,
+          "bytes": 2478
+        },
+        {
+          "offset": 832624,
+          "bytes": 2474
+        },
+        {
+          "offset": 835098,
+          "bytes": 2475
+        },
+        {
+          "offset": 837573,
+          "bytes": 2471
+        },
+        {
+          "offset": 840044,
+          "bytes": 2466
+        },
+        {
+          "offset": 842510,
+          "bytes": 2465
+        },
+        {
+          "offset": 844975,
+          "bytes": 2464
+        },
+        {
+          "offset": 847439,
+          "bytes": 2462
+        },
+        {
+          "offset": 849901,
+          "bytes": 2460
+        },
+        {
+          "offset": 852361,
+          "bytes": 2460
+        },
+        {
+          "offset": 854821,
+          "bytes": 2458
+        },
+        {
+          "offset": 854821,
+          "bytes": 2458
+        },
+        {
+          "offset": 854821,
+          "bytes": 2458
+        },
+        {
+          "offset": 854821,
+          "bytes": 2458
+        }
+      ]
+    },
+    {
+      "name": "fs_duel",
+      "fps": 35,
+      "frame_count": 42,
+      "unique_frames": 35,
+      "palette_offset": 857279,
+      "frames": [
+        {
+          "offset": 857791,
+          "bytes": 2494
+        },
+        {
+          "offset": 857791,
+          "bytes": 2494
+        },
+        {
+          "offset": 857791,
+          "bytes": 2494
+        },
+        {
+          "offset": 857791,
+          "bytes": 2494
+        },
+        {
+          "offset": 857791,
+          "bytes": 2494
+        },
+        {
+          "offset": 860285,
+          "bytes": 2495
+        },
+        {
+          "offset": 862780,
+          "bytes": 2513
+        },
+        {
+          "offset": 865293,
+          "bytes": 2598
+        },
+        {
+          "offset": 867891,
+          "bytes": 2745
+        },
+        {
+          "offset": 870636,
+          "bytes": 2850
+        },
+        {
+          "offset": 873486,
+          "bytes": 2823
+        },
+        {
+          "offset": 876309,
+          "bytes": 2810
+        },
+        {
+          "offset": 879119,
+          "bytes": 2807
+        },
+        {
+          "offset": 881926,
+          "bytes": 2849
+        },
+        {
+          "offset": 884775,
+          "bytes": 2882
+        },
+        {
+          "offset": 887657,
+          "bytes": 2874
+        },
+        {
+          "offset": 890531,
+          "bytes": 2854
+        },
+        {
+          "offset": 893385,
+          "bytes": 2810
+        },
+        {
+          "offset": 896195,
+          "bytes": 2716
+        },
+        {
+          "offset": 898911,
+          "bytes": 2678
+        },
+        {
+          "offset": 901589,
+          "bytes": 2737
+        },
+        {
+          "offset": 904326,
+          "bytes": 2829
+        },
+        {
+          "offset": 907155,
+          "bytes": 2863
+        },
+        {
+          "offset": 910018,
+          "bytes": 2855
+        },
+        {
+          "offset": 912873,
+          "bytes": 2799
+        },
+        {
+          "offset": 915672,
+          "bytes": 2766
+        },
+        {
+          "offset": 918438,
+          "bytes": 2737
+        },
+        {
+          "offset": 921175,
+          "bytes": 2707
+        },
+        {
+          "offset": 923882,
+          "bytes": 2668
+        },
+        {
+          "offset": 926550,
+          "bytes": 2643
+        },
+        {
+          "offset": 929193,
+          "bytes": 2599
+        },
+        {
+          "offset": 931792,
+          "bytes": 2567
+        },
+        {
+          "offset": 934359,
+          "bytes": 2540
+        },
+        {
+          "offset": 936899,
+          "bytes": 2525
+        },
+        {
+          "offset": 939424,
+          "bytes": 2515
+        },
+        {
+          "offset": 941939,
+          "bytes": 2507
+        },
+        {
+          "offset": 944446,
+          "bytes": 2501
+        },
+        {
+          "offset": 946947,
+          "bytes": 2496
+        },
+        {
+          "offset": 949443,
+          "bytes": 2494
+        },
+        {
+          "offset": 949443,
+          "bytes": 2494
+        },
+        {
+          "offset": 949443,
+          "bytes": 2494
+        },
+        {
+          "offset": 949443,
+          "bytes": 2494
+        }
+      ]
+    },
+    {
+      "name": "fs_dead",
+      "fps": 35,
+      "frame_count": 42,
+      "unique_frames": 32,
+      "palette_offset": 951937,
+      "frames": [
+        {
+          "offset": 952449,
+          "bytes": 2300
+        },
+        {
+          "offset": 952449,
+          "bytes": 2300
+        },
+        {
+          "offset": 952449,
+          "bytes": 2300
+        },
+        {
+          "offset": 954749,
+          "bytes": 2300
+        },
+        {
+          "offset": 957049,
+          "bytes": 2299
+        },
+        {
+          "offset": 959348,
+          "bytes": 2304
+        },
+        {
+          "offset": 961652,
+          "bytes": 2333
+        },
+        {
+          "offset": 963985,
+          "bytes": 2429
+        },
+        {
+          "offset": 966414,
+          "bytes": 2529
+        },
+        {
+          "offset": 968943,
+          "bytes": 2599
+        },
+        {
+          "offset": 971542,
+          "bytes": 2603
+        },
+        {
+          "offset": 974145,
+          "bytes": 2594
+        },
+        {
+          "offset": 976739,
+          "bytes": 2538
+        },
+        {
+          "offset": 979277,
+          "bytes": 2422
+        },
+        {
+          "offset": 981699,
+          "bytes": 2270
+        },
+        {
+          "offset": 983969,
+          "bytes": 2113
+        },
+        {
+          "offset": 986082,
+          "bytes": 2026
+        },
+        {
+          "offset": 988108,
+          "bytes": 2015
+        },
+        {
+          "offset": 990123,
+          "bytes": 2056
+        },
+        {
+          "offset": 992179,
+          "bytes": 2149
+        },
+        {
+          "offset": 994328,
+          "bytes": 2260
+        },
+        {
+          "offset": 996588,
+          "bytes": 2380
+        },
+        {
+          "offset": 998968,
+          "bytes": 2421
+        },
+        {
+          "offset": 1001389,
+          "bytes": 2406
+        },
+        {
+          "offset": 1003795,
+          "bytes": 2390
+        },
+        {
+          "offset": 1006185,
+          "bytes": 2370
+        },
+        {
+          "offset": 1008555,
+          "bytes": 2361
+        },
+        {
+          "offset": 1010916,
+          "bytes": 2346
+        },
+        {
+          "offset": 1013262,
+          "bytes": 2323
+        },
+        {
+          "offset": 1015585,
+          "bytes": 2316
+        },
+        {
+          "offset": 1017901,
+          "bytes": 2309
+        },
+        {
+          "offset": 1020210,
+          "bytes": 2306
+        },
+        {
+          "offset": 1022516,
+          "bytes": 2298
+        },
+        {
+          "offset": 1024814,
+          "bytes": 2300
+        },
+        {
+          "offset": 1024814,
+          "bytes": 2300
+        },
+        {
+          "offset": 1024814,
+          "bytes": 2300
+        },
+        {
+          "offset": 1024814,
+          "bytes": 2300
+        },
+        {
+          "offset": 1024814,
+          "bytes": 2300
+        },
+        {
+          "offset": 1024814,
+          "bytes": 2300
+        },
+        {
+          "offset": 1024814,
+          "bytes": 2300
+        },
+        {
+          "offset": 1024814,
+          "bytes": 2300
+        },
+        {
+          "offset": 1024814,
+          "bytes": 2300
         }
       ]
     }

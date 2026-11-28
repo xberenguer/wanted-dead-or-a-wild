@@ -1,0 +1,53 @@
+{
+  "retrieved_utc": "2026-11-28T15:09:11.526378+00:00",
+  "files": [
+    {
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/wild.atlas",
+      "file": "wild.atlas",
+      "bytes": 4505,
+      "sha256": "0c7ad0417331143c39f8d229f8ca8d462674774113707630334af0c788c6ecdb"
+    },
+    {
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/wild.ktx2",
+      "file": "wild.ktx2",
+      "bytes": 447432,
+      "sha256": "e20603d4909a13357721f8284826461768a1dc3530b37fe907948e4ddb752c67"
+    },
+    {
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/fs_train.atlas",
+      "file": "fs_train.atlas",
+      "bytes": 4655,
+      "sha256": "6f267ebb51aba3da13c19dec055ca0f309914cd7a16cd3abd2e7fe732f8d6197"
+    },
+    {
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/fs_train.ktx2",
+      "file": "fs_train.ktx2",
+      "bytes": 1735629,
+      "sha256": "1e75b6c82c1f6974d640c32df4f7095722f029d9157b63171c9e0fb29799850f"
+    },
+    {
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/fs_duel.atlas",
+      "file": "fs_duel.atlas",
+      "bytes": 4477,
+      "sha256": "cf0e97c8da258189ff2ad9db9f2dd93cdd063a0ce711bb274f72d0ab52103b63"
+    },
+    {
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/fs_duel.ktx2",
+      "file": "fs_duel.ktx2",
+      "bytes": 1937673,
+      "sha256": "1e0c79bf3f72a02c63236e280291d9538fda0126a5ffb2066c650123f6158049"
+    },
+    {
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/fs_dead.atlas",
+      "file": "fs_dead.atlas",
+      "bytes": 4494,
+      "sha256": "7e9ddde43ac99aa28b92b512ffdff081481f0f9f9fb7554f630f10dc3b7c7cf8"
+    },
+    {
+      "url": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/fs_dead.ktx2",
+      "file": "fs_dead.ktx2",
+      "bytes": 347523,
+      "sha256": "1ab928d0192a337aa17e8df3d4ca5a02b1188b650719292f1ff3816d30ebe07c"
+    }
+  ]
+}

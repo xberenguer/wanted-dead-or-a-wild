@@ -44,7 +44,12 @@ def rgb565(im):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('reference', type=Path)
+    ap.add_argument('--additional-reference', type=Path,
+                    help='Pinned wild/free-spin atlases required to retain the extended pack.')
     args = ap.parse_args()
+    current = json.loads((ROOT / 'assets/symbol-projection.json').read_text())
+    if current.get('additional_reference') and args.additional_reference is None:
+        ap.error('The extended pack is present; pass --additional-reference before regenerating.')
     ref = args.reference
     constants = {
         'REEL_X': LAYOUT['grid_origin'][0], 'REEL_Y': LAYOUT['grid_origin'][1],
@@ -145,6 +150,10 @@ def main():
         'clips': clips,
     }
     (ROOT / 'assets/symbol-projection.json').write_text(json.dumps(evidence, indent=2) + '\n')
+    if args.additional_reference is not None:
+        import subprocess, sys
+        subprocess.run([sys.executable, str(ROOT / 'tools/extend_symbol_pack.py'),
+                        str(args.additional_reference.resolve()), '--write'], check=True)
     print(json.dumps({k: v for k, v in evidence.items() if k != 'clips'}, indent=2))
 
 

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "tests": 572,
+  "executables": 95,
+  "features": [
+    "rng-self-test"
+  ],
+  "profile": {
+    "opt-level": 1,
+    "debug": 0
+  },
+  "scope": "Complete host suite including415 unchanged legacy frame CRCs,168 added original-frame CRCs and captured22definition catalog; not device FPS or full native scene acceptance"
+}

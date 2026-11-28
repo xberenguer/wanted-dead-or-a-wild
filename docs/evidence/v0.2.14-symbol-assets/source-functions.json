@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "literal_functions": 3,
+  "all_found_verbatim": true,
+  "scope": "Literal Wanted getAnimations, TileTargetAnimationConfig and TileAnimator wrapper constructor with controlled atlas, Spine constructors and rig leaves. No server IDs or wild/scatter flags inferred."
+}

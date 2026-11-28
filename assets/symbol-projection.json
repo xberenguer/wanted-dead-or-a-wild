@@ -44,9 +44,9 @@
   ],
   "display_radius": 233,
   "adaptation": "Largest integer cell pitches preserving the client aspect ratio within pixel rounding while fitting the complete original cabinet alpha outline inside the circle. Static and win effects use the same original 350px canvas projection, clipped at the grid boundary.",
-  "timeline_frames": 415,
+  "timeline_frames": 583,
   "fps": 35,
-  "animation_bytes": 675864,
+  "animation_bytes": 1027116,
   "clips": [
     {
       "name": "high_1",
@@ -1797,6 +1797,781 @@
           "bytes": 1535
         }
       ]
+    },
+    {
+      "name": "wild",
+      "fps": 35,
+      "frame_count": 42,
+      "unique_frames": 35,
+      "palette_offset": 675864,
+      "frames": [
+        {
+          "offset": 676376,
+          "bytes": 2505
+        },
+        {
+          "offset": 676376,
+          "bytes": 2505
+        },
+        {
+          "offset": 676376,
+          "bytes": 2505
+        },
+        {
+          "offset": 676376,
+          "bytes": 2505
+        },
+        {
+          "offset": 676376,
+          "bytes": 2505
+        },
+        {
+          "offset": 678881,
+          "bytes": 2506
+        },
+        {
+          "offset": 681387,
+          "bytes": 2539
+        },
+        {
+          "offset": 683926,
+          "bytes": 2636
+        },
+        {
+          "offset": 686562,
+          "bytes": 2770
+        },
+        {
+          "offset": 689332,
+          "bytes": 2900
+        },
+        {
+          "offset": 692232,
+          "bytes": 2947
+        },
+        {
+          "offset": 695179,
+          "bytes": 2950
+        },
+        {
+          "offset": 698129,
+          "bytes": 2963
+        },
+        {
+          "offset": 701092,
+          "bytes": 2959
+        },
+        {
+          "offset": 704051,
+          "bytes": 2910
+        },
+        {
+          "offset": 706961,
+          "bytes": 2826
+        },
+        {
+          "offset": 709787,
+          "bytes": 2693
+        },
+        {
+          "offset": 712480,
+          "bytes": 2595
+        },
+        {
+          "offset": 715075,
+          "bytes": 2543
+        },
+        {
+          "offset": 717618,
+          "bytes": 2574
+        },
+        {
+          "offset": 720192,
+          "bytes": 2656
+        },
+        {
+          "offset": 722848,
+          "bytes": 2742
+        },
+        {
+          "offset": 725590,
+          "bytes": 2772
+        },
+        {
+          "offset": 728362,
+          "bytes": 2773
+        },
+        {
+          "offset": 731135,
+          "bytes": 2722
+        },
+        {
+          "offset": 733857,
+          "bytes": 2696
+        },
+        {
+          "offset": 736553,
+          "bytes": 2671
+        },
+        {
+          "offset": 739224,
+          "bytes": 2655
+        },
+        {
+          "offset": 741879,
+          "bytes": 2625
+        },
+        {
+          "offset": 744504,
+          "bytes": 2591
+        },
+        {
+          "offset": 747095,
+          "bytes": 2576
+        },
+        {
+          "offset": 749671,
+          "bytes": 2563
+        },
+        {
+          "offset": 752234,
+          "bytes": 2550
+        },
+        {
+          "offset": 754784,
+          "bytes": 2538
+        },
+        {
+          "offset": 757322,
+          "bytes": 2527
+        },
+        {
+          "offset": 759849,
+          "bytes": 2520
+        },
+        {
+          "offset": 762369,
+          "bytes": 2518
+        },
+        {
+          "offset": 764887,
+          "bytes": 2511
+        },
+        {
+          "offset": 767398,
+          "bytes": 2506
+        },
+        {
+          "offset": 767398,
+          "bytes": 2506
+        },
+        {
+          "offset": 767398,
+          "bytes": 2506
+        },
+        {
+          "offset": 767398,
+          "bytes": 2506
+        }
+      ]
+    },
+    {
+      "name": "fs_train",
+      "fps": 35,
+      "frame_count": 42,
+      "unique_frames": 35,
+      "palette_offset": 769904,
+      "frames": [
+        {
+          "offset": 770416,
+          "bytes": 2458
+        },
+        {
+          "offset": 770416,
+          "bytes": 2458
+        },
+        {
+          "offset": 770416,
+          "bytes": 2458
+        },
+        {
+          "offset": 770416,
+          "bytes": 2458
+        },
+        {
+          "offset": 770416,
+          "bytes": 2458
+        },
+        {
+          "offset": 772874,
+          "bytes": 2458
+        },
+        {
+          "offset": 775332,
+          "bytes": 2467
+        },
+        {
+          "offset": 777799,
+          "bytes": 2473
+        },
+        {
+          "offset": 780272,
+          "bytes": 2495
+        },
+        {
+          "offset": 782767,
+          "bytes": 2672
+        },
+        {
+          "offset": 785439,
+          "bytes": 2890
+        },
+        {
+          "offset": 788329,
+          "bytes": 2845
+        },
+        {
+          "offset": 791174,
+          "bytes": 2727
+        },
+        {
+          "offset": 793901,
+          "bytes": 2625
+        },
+        {
+          "offset": 796526,
+          "bytes": 2484
+        },
+        {
+          "offset": 799010,
+          "bytes": 2357
+        },
+        {
+          "offset": 801367,
+          "bytes": 2238
+        },
+        {
+          "offset": 803605,
+          "bytes": 2212
+        },
+        {
+          "offset": 805817,
+          "bytes": 2186
+        },
+        {
+          "offset": 808003,
+          "bytes": 2249
+        },
+        {
+          "offset": 810252,
+          "bytes": 2359
+        },
+        {
+          "offset": 812611,
+          "bytes": 2493
+        },
+        {
+          "offset": 815104,
+          "bytes": 2523
+        },
+        {
+          "offset": 817627,
+          "bytes": 2524
+        },
+        {
+          "offset": 820151,
+          "bytes": 2521
+        },
+        {
+          "offset": 822672,
+          "bytes": 2499
+        },
+        {
+          "offset": 825171,
+          "bytes": 2493
+        },
+        {
+          "offset": 827664,
+          "bytes": 2482
+        },
+        {
+          "offset": 830146,
+          "bytes": 2478
+        },
+        {
+          "offset": 832624,
+          "bytes": 2474
+        },
+        {
+          "offset": 835098,
+          "bytes": 2475
+        },
+        {
+          "offset": 837573,
+          "bytes": 2471
+        },
+        {
+          "offset": 840044,
+          "bytes": 2466
+        },
+        {
+          "offset": 842510,
+          "bytes": 2465
+        },
+        {
+          "offset": 844975,
+          "bytes": 2464
+        },
+        {
+          "offset": 847439,
+          "bytes": 2462
+        },
+        {
+          "offset": 849901,
+          "bytes": 2460
+        },
+        {
+          "offset": 852361,
+          "bytes": 2460
+        },
+        {
+          "offset": 854821,
+          "bytes": 2458
+        },
+        {
+          "offset": 854821,
+          "bytes": 2458
+        },
+        {
+          "offset": 854821,
+          "bytes": 2458
+        },
+        {
+          "offset": 854821,
+          "bytes": 2458
+        }
+      ]
+    },
+    {
+      "name": "fs_duel",
+      "fps": 35,
+      "frame_count": 42,
+      "unique_frames": 35,
+      "palette_offset": 857279,
+      "frames": [
+        {
+          "offset": 857791,
+          "bytes": 2494
+        },
+        {
+          "offset": 857791,
+          "bytes": 2494
+        },
+        {
+          "offset": 857791,
+          "bytes": 2494
+        },
+        {
+          "offset": 857791,
+          "bytes": 2494
+        },
+        {
+          "offset": 857791,
+          "bytes": 2494
+        },
+        {
+          "offset": 860285,
+          "bytes": 2495
+        },
+        {
+          "offset": 862780,
+          "bytes": 2513
+        },
+        {
+          "offset": 865293,
+          "bytes": 2598
+        },
+        {
+          "offset": 867891,
+          "bytes": 2745
+        },
+        {
+          "offset": 870636,
+          "bytes": 2850
+        },
+        {
+          "offset": 873486,
+          "bytes": 2823
+        },
+        {
+          "offset": 876309,
+          "bytes": 2810
+        },
+        {
+          "offset": 879119,
+          "bytes": 2807
+        },
+        {
+          "offset": 881926,
+          "bytes": 2849
+        },
+        {
+          "offset": 884775,
+          "bytes": 2882
+        },
+        {
+          "offset": 887657,
+          "bytes": 2874
+        },
+        {
+          "offset": 890531,
+          "bytes": 2854
+        },
+        {
+          "offset": 893385,
+          "bytes": 2810
+        },
+        {
+          "offset": 896195,
+          "bytes": 2716
+        },
+        {
+          "offset": 898911,
+          "bytes": 2678
+        },
+        {
+          "offset": 901589,
+          "bytes": 2737
+        },
+        {
+          "offset": 904326,
+          "bytes": 2829
+        },
+        {
+          "offset": 907155,
+          "bytes": 2863
+        },
+        {
+          "offset": 910018,
+          "bytes": 2855
+        },
+        {
+          "offset": 912873,
+          "bytes": 2799
+        },
+        {
+          "offset": 915672,
+          "bytes": 2766
+        },
+        {
+          "offset": 918438,
+          "bytes": 2737
+        },
+        {
+          "offset": 921175,
+          "bytes": 2707
+        },
+        {
+          "offset": 923882,
+          "bytes": 2668
+        },
+        {
+          "offset": 926550,
+          "bytes": 2643
+        },
+        {
+          "offset": 929193,
+          "bytes": 2599
+        },
+        {
+          "offset": 931792,
+          "bytes": 2567
+        },
+        {
+          "offset": 934359,
+          "bytes": 2540
+        },
+        {
+          "offset": 936899,
+          "bytes": 2525
+        },
+        {
+          "offset": 939424,
+          "bytes": 2515
+        },
+        {
+          "offset": 941939,
+          "bytes": 2507
+        },
+        {
+          "offset": 944446,
+          "bytes": 2501
+        },
+        {
+          "offset": 946947,
+          "bytes": 2496
+        },
+        {
+          "offset": 949443,
+          "bytes": 2494
+        },
+        {
+          "offset": 949443,
+          "bytes": 2494
+        },
+        {
+          "offset": 949443,
+          "bytes": 2494
+        },
+        {
+          "offset": 949443,
+          "bytes": 2494
+        }
+      ]
+    },
+    {
+      "name": "fs_dead",
+      "fps": 35,
+      "frame_count": 42,
+      "unique_frames": 32,
+      "palette_offset": 951937,
+      "frames": [
+        {
+          "offset": 952449,
+          "bytes": 2300
+        },
+        {
+          "offset": 952449,
+          "bytes": 2300
+        },
+        {
+          "offset": 952449,
+          "bytes": 2300
+        },
+        {
+          "offset": 954749,
+          "bytes": 2300
+        },
+        {
+          "offset": 957049,
+          "bytes": 2299
+        },
+        {
+          "offset": 959348,
+          "bytes": 2304
+        },
+        {
+          "offset": 961652,
+          "bytes": 2333
+        },
+        {
+          "offset": 963985,
+          "bytes": 2429
+        },
+        {
+          "offset": 966414,
+          "bytes": 2529
+        },
+        {
+          "offset": 968943,
+          "bytes": 2599
+        },
+        {
+          "offset": 971542,
+          "bytes": 2603
+        },
+        {
+          "offset": 974145,
+          "bytes": 2594
+        },
+        {
+          "offset": 976739,
+          "bytes": 2538
+        },
+        {
+          "offset": 979277,
+          "bytes": 2422
+        },
+        {
+          "offset": 981699,
+          "bytes": 2270
+        },
+        {
+          "offset": 983969,
+          "bytes": 2113
+        },
+        {
+          "offset": 986082,
+          "bytes": 2026
+        },
+        {
+          "offset": 988108,
+          "bytes": 2015
+        },
+        {
+          "offset": 990123,
+          "bytes": 2056
+        },
+        {
+          "offset": 992179,
+          "bytes": 2149
+        },
+        {
+          "offset": 994328,
+          "bytes": 2260
+        },
+        {
+          "offset": 996588,
+          "bytes": 2380
+        },
+        {
+          "offset": 998968,
+          "bytes": 2421
+        },
+        {
+          "offset": 1001389,
+          "bytes": 2406
+        },
+        {
+          "offset": 1003795,
+          "bytes": 2390
+        },
+        {
+          "offset": 1006185,
+          "bytes": 2370
+        },
+        {
+          "offset": 1008555,
+          "bytes": 2361
+        },
+        {
+          "offset": 1010916,
+          "bytes": 2346
+        },
+        {
+          "offset": 1013262,
+          "bytes": 2323
+        },
+        {
+          "offset": 1015585,
+          "bytes": 2316
+        },
+        {
+          "offset": 1017901,
+          "bytes": 2309
+        },
+        {
+          "offset": 1020210,
+          "bytes": 2306
+        },
+        {
+          "offset": 1022516,
+          "bytes": 2298
+        },
+        {
+          "offset": 1024814,
+          "bytes": 2300
+        },
+        {
+          "offset": 1024814,
+          "bytes": 2300
+        },
+        {
+          "offset": 1024814,
+          "bytes": 2300
+        },
+        {
+          "offset": 1024814,
+          "bytes": 2300
+        },
+        {
+          "offset": 1024814,
+          "bytes": 2300
+        },
+        {
+          "offset": 1024814,
+          "bytes": 2300
+        },
+        {
+          "offset": 1024814,
+          "bytes": 2300
+        },
+        {
+          "offset": 1024814,
+          "bytes": 2300
+        },
+        {
+          "offset": 1024814,
+          "bytes": 2300
+        }
+      ]
     }
-  ]
+  ],
+  "additional_reference": {
+    "scope": "Original wild/free-spin frame atlases with the existing declared96px palette/RGB565/alpha-threshold conversion; not GPU/alpha8 identity. Existing10clip payload bytes unchanged.",
+    "base_bytes": 675864,
+    "base_sha256": "f2be0079f7f04543cc3a541bab42407303dc73944370814af5ad091f744ea746",
+    "sources": [
+      {
+        "name": "wild",
+        "atlas_sha256": "0c7ad0417331143c39f8d229f8ca8d462674774113707630334af0c788c6ecdb",
+        "ktx2_sha256": "e20603d4909a13357721f8284826461768a1dc3530b37fe907948e4ddb752c67",
+        "decoded_rgba_sha256": "0c53b0721111f23cb65f123306524b5e2e6f164f0d4116333f19a37ce23449e2",
+        "frames": 42,
+        "orig": [
+          350,
+          350
+        ],
+        "urls": [
+          "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/wild.atlas",
+          "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/wild.ktx2"
+        ]
+      },
+      {
+        "name": "fs_train",
+        "atlas_sha256": "6f267ebb51aba3da13c19dec055ca0f309914cd7a16cd3abd2e7fe732f8d6197",
+        "ktx2_sha256": "1e75b6c82c1f6974d640c32df4f7095722f029d9157b63171c9e0fb29799850f",
+        "decoded_rgba_sha256": "89b4049f7129a4e9fb28c1b3a70c8c9bf53cd64a7452514fc6d4bacb711b725e",
+        "frames": 42,
+        "orig": [
+          350,
+          350
+        ],
+        "urls": [
+          "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/fs_train.atlas",
+          "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/fs_train.ktx2"
+        ]
+      },
+      {
+        "name": "fs_duel",
+        "atlas_sha256": "cf0e97c8da258189ff2ad9db9f2dd93cdd063a0ce711bb274f72d0ab52103b63",
+        "ktx2_sha256": "1e0c79bf3f72a02c63236e280291d9538fda0126a5ffb2066c650123f6158049",
+        "decoded_rgba_sha256": "0e85acb5de549dd4d3cfb4ec3dbca59b704a4aee651f48cbadaf55ac80a19c7d",
+        "frames": 42,
+        "orig": [
+          350,
+          350
+        ],
+        "urls": [
+          "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/fs_duel.atlas",
+          "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/fs_duel.ktx2"
+        ]
+      },
+      {
+        "name": "fs_dead",
+        "atlas_sha256": "7e9ddde43ac99aa28b92b512ffdff081481f0f9f9fb7554f630f10dc3b7c7cf8",
+        "ktx2_sha256": "1ab928d0192a337aa17e8df3d4ca5a02b1188b650719292f1ff3816d30ebe07c",
+        "decoded_rgba_sha256": "c96a07dbfaa5fbb037723848cc1d3734825606c41642b9f0e436bc82e99f7464",
+        "frames": 42,
+        "orig": [
+          350,
+          350
+        ],
+        "urls": [
+          "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/fs_dead.atlas",
+          "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/fs_dead.ktx2"
+        ]
+      }
+    ]
+  }
 }

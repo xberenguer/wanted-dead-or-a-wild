@@ -4,7 +4,7 @@ A Rust, offline, play-money recreation of **Wanted Dead or a Wild** for the **Wa
 
 **v0.2.10 development preview.** [Firmware and release assets](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.10) · [Current build and verification](release/current.json). The full-fidelity goal remains unfinished.
 
-**Latest local device build: v0.2.13.** The menu version now sits in the upper-right corner. [Native captures and checks](docs/evidence/v0.2.13-menu-corner/README.md). The balanced local RTP model is unchanged from v0.2.12.
+**Latest local device build: v0.2.14.** Adds 168 original wild/free-spin-symbol frames while preserving the existing 415 low/high frames. Awarded wilds can now use the original sequence. All three generated feature buys, Showdown and infinite-auto continuation pass on the device; saved 10% volume is restored. [Native checks and asset inspection](docs/evidence/v0.2.14-symbol-assets/README.md). The balanced local RTP model is unchanged from v0.2.12. Full source-timed renderer integration and the 30 FPS target remain open.
 
 Gameplay, controls, feature descriptions, recordings, device galleries and RTP results are collected below.
 
@@ -48,7 +48,7 @@ The Dead clip is a continuous 25–46 second source window: the collection final
 | Volume | Raise volume. | Tap: lower volume. Hold: return to Menu. |
 | Bonus-buy card | Tap: select Buy/−/+; Buy arms confirmation, then a second tap confirms. Holds do not purchase. | Tap: next action, or cancel an armed purchase. Hold: back to Menu. |
 
-Hold both buttons for two seconds to restart. Every boot starts at zero credits and clears the current round/history. Preferences are saved; active autoplay stops after reboot. The default volume is 10%; a saved level, including mute, is retained without a startup cap. Quiet values below 10% remain available. The local v0.2.13 build places a small version label in the Menu’s upper-right corner, alongside the heading; the published v0.2.10 preview uses a footer label.
+Hold both buttons for two seconds to restart. Every boot starts at zero credits and clears the current round/history. Preferences are saved; active autoplay stops after reboot. The default volume is 10%; a saved level, including mute, is retained without a startup cap. Quiet values below 10% remain available. Local builds from v0.2.13 place a small version label in the Menu’s upper-right corner, alongside the heading; the published v0.2.10 preview uses a footer label.
 
 The installed volume grid uses 1% steps through 10%, then 10% steps above it. Native quiet checks cover 1% → mute → 1% with sound/music choices preserved.
 

@@ -1,0 +1,12 @@
+{
+  "source": "Current encoded RGB565 palette/RLE frames from original KTX2 atlases",
+  "kind": "Host asset inspection; not actual gameplay or physical frame rate",
+  "authored_frames": 42,
+  "encoded_gif_frames": 37,
+  "authored_fps": 35,
+  "duration_ms": 1200,
+  "files": {
+    "original-frame-contact.png": "fe25a2a3c3ae33bd32fac0c32b54bd1e5ec36bc836f78880e483d571bcdcdda9",
+    "original-symbol-assets.gif": "5d899bc449b34f671c94d3f4432249a50e1e66ddbb4fcf096f5e5075fd1da994"
+  }
+}

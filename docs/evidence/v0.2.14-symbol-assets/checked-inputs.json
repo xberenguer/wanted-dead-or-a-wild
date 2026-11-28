@@ -1,0 +1,28 @@
+{
+  "scope": "Current source/asset/fixture inputs verified by host/source replays and compiled image",
+  "sha256": {
+    "src/animation.rs": "4ad722c5110c354c218f670d734f854915149646a7efeeb253551ec60b6c1667",
+    "src/symbol_catalog/mod.rs": "72cd84b32725d402bcc24610a006f6c9da49d6218bbeabac89f2e80cccbe9510",
+    "src/symbol_catalog/generated.rs": "b26c9a86ba13ed089f808e35e41f2df6152ac3442c15502cae359b3211da80f2",
+    "src/lib.rs": "fe28900b48b7ca4fa347b8308f161e2cf396749e89142c5b836245992ccdc275",
+    "Cargo.toml": "4201f36031eaee97feaf42a366c976927312a3e778404e04ff2ae07630f25ed2",
+    "Cargo.lock": "dd7423bb78646109966135deb2bdd003fc0e13c68ade7a306b763992c95fb2a5",
+    "firmware/Cargo.toml": "0a41d133c6d7a7c87edffe08d54b671856835e96a927cc15613a0be81bc7def6",
+    "firmware/Cargo.lock": "8aa99290f822e850e89889578d22dfeae58cbb3a2b2a57a1a06f7e86f6a29229",
+    "assets/win-animations.bin": "550df6c193c0f0d1eebe8a9195dda223a944ec9879960a1dd255bf5d54f6509d",
+    "assets/win-animations.json": "39e3232d88e508948632db3067d8e0f76802b45fd5ea97ce7dc105cf624ccbf5",
+    "assets/symbol-projection.json": "325142a84abe7a42675835e0249511ec004bbac08861e5ac54673c2c2718360c",
+    "tests/animation_decode.rs": "2531afe2313202705d2a62a818b157731f1c9c99366e9394fc2eacad83e9409d",
+    "tests/extra_animation_golden.rs": "5648f306446ea5f134c07f90b5ddcd833e0cdd928d93d5bf929b12916e36e8e0",
+    "tests/symbol_catalog.rs": "2ab470b8cabeda01070515c0aefdd6cc3258b653c55d78d2e64ecd7e0e070d83",
+    "tools/extend_symbol_pack.py": "a23cd11d5994dc49c0d8f0ec43ddff7d043c0fee72d2953467c08fb45ba1c294",
+    "tools/generate_symbol_catalog.py": "bb44aa89b4199d9ea89aa6202681146dbeef4456fe78264b52c28ea29a90a451",
+    "tools/project_symbols.py": "f408365e972c0be6b057c2dfedbbcc0873c7a56b06266f203fd24a242c50458d",
+    ".github/workflows/host.yml": "6f15905571ff9456ca9242ffb6e41c8c24a8792d2b13888aa6b8c583c1f40f90",
+    "tests/fixtures/symbol_catalog/fields.tsv": "ce8c19570cdab77ad6ef36e7b1c5325bfe733793b55c1fdaf14542e66de17ef1",
+    "tests/fixtures/symbol_catalog/probe.cjs": "c8e2c52f503445d20e3d920338d027ae9e3d3f60bf2e74657e534fcfa60c24d6",
+    "tests/fixtures/symbol_catalog/source.json": "f7e342885a114891c3e23ae5b34e8ed018a64c7a92edfbb026080fd5e0918c79",
+    "tests/fixtures/symbol_catalog/README.md": "ff44b557fb3e77a851e96fb12af0a835b37ce4ccc0985f17a606a6317cba07ae",
+    "tests/fixtures/symbol_catalog/goldens.json": "2cbc4d52ae1478033a296cf8227e6ef2439ddef3e56bee086b770555b1338b10"
+  }
+}

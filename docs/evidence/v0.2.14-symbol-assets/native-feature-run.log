@@ -1,0 +1,101 @@
+Connecting...
+Connecting...
+{"feature": "Train", "mode": "Train", "phase": "Intro", "remaining": "10", "entropy_captures": 3}
+{"feature": "Train", "mode": "Train", "phase": "Ready", "remaining": "10", "entropy_captures": 3}
+{"feature": "Train", "mode": "Train", "phase": "Spin", "remaining": "9", "entropy_captures": 4}
+{"feature": "Train", "mode": "Train", "phase": "Award", "remaining": "9", "entropy_captures": 4}
+{"feature": "Train", "mode": "Train", "phase": "Ready", "remaining": "9", "entropy_captures": 4}
+{"feature": "Train", "mode": "Train", "phase": "Spin", "remaining": "8", "entropy_captures": 5}
+{"feature": "Train", "mode": "Train", "phase": "Award", "remaining": "8", "entropy_captures": 5}
+{"feature": "Train", "mode": "Train", "phase": "Ready", "remaining": "8", "entropy_captures": 5}
+{"feature": "Train", "mode": "Train", "phase": "Spin", "remaining": "7", "entropy_captures": 6}
+{"feature": "Train", "mode": "Train", "phase": "Award", "remaining": "7", "entropy_captures": 6}
+{"feature": "Train", "mode": "Train", "phase": "Ready", "remaining": "7", "entropy_captures": 6}
+{"feature": "Train", "mode": "Train", "phase": "Spin", "remaining": "6", "entropy_captures": 7}
+{"feature": "Train", "mode": "Train", "phase": "Award", "remaining": "6", "entropy_captures": 7}
+{"feature": "Train", "mode": "Train", "phase": "Ready", "remaining": "6", "entropy_captures": 7}
+{"feature": "Train", "mode": "Train", "phase": "Spin", "remaining": "5", "entropy_captures": 8}
+{"feature": "Train", "mode": "Train", "phase": "Award", "remaining": "5", "entropy_captures": 8}
+{"feature": "Train", "mode": "Train", "phase": "Ready", "remaining": "5", "entropy_captures": 8}
+{"feature": "Train", "mode": "Train", "phase": "Spin", "remaining": "4", "entropy_captures": 9}
+{"feature": "Train", "mode": "Train", "phase": "Award", "remaining": "4", "entropy_captures": 9}
+{"feature": "Train", "mode": "Train", "phase": "Ready", "remaining": "4", "entropy_captures": 9}
+{"feature": "Train", "mode": "Train", "phase": "Spin", "remaining": "3", "entropy_captures": 10}
+{"feature": "Train", "mode": "Train", "phase": "Award", "remaining": "3", "entropy_captures": 10}
+{"feature": "Train", "mode": "Train", "phase": "Ready", "remaining": "3", "entropy_captures": 10}
+{"feature": "Train", "mode": "Train", "phase": "Spin", "remaining": "2", "entropy_captures": 11}
+{"feature": "Train", "mode": "Train", "phase": "Award", "remaining": "2", "entropy_captures": 11}
+{"feature": "Train", "mode": "Train", "phase": "Ready", "remaining": "2", "entropy_captures": 11}
+{"feature": "Train", "mode": "Train", "phase": "Spin", "remaining": "1", "entropy_captures": 12}
+{"feature": "Train", "mode": "Train", "phase": "Award", "remaining": "1", "entropy_captures": 12}
+{"feature": "Train", "mode": "Train", "phase": "Ready", "remaining": "1", "entropy_captures": 12}
+{"feature": "Train", "mode": "Train", "phase": "Spin", "remaining": "0", "entropy_captures": 13}
+{"feature": "Train", "mode": "Train", "phase": "Award", "remaining": "0", "entropy_captures": 13}
+{"feature": "Train", "mode": "Train", "phase": "Summary", "remaining": "0", "entropy_captures": 13}
+{"feature": "Train", "mode": "Base", "phase": "Spin", "remaining": "0", "entropy_captures": 14}
+{"mode": "Train", "stake_minor": 100, "purchase_minor": 8000, "states_seen": [["Train", "Intro", "10"], ["Train", "Ready", "10"], ["Train", "Spin", "9"], ["Train", "Award", "9"], ["Train", "Ready", "9"], ["Train", "Spin", "8"], ["Train", "Award", "8"], ["Train", "Ready", "8"], ["Train", "Spin", "7"], ["Train", "Award", "7"], ["Train", "Ready", "7"], ["Train", "Spin", "6"], ["Train", "Award", "6"], ["Train", "Ready", "6"], ["Train", "Spin", "5"], ["Train", "Award", "5"], ["Train", "Ready", "5"], ["Train", "Spin", "4"], ["Train", "Award", "4"], ["Train", "Ready", "4"], ["Train", "Spin", "3"], ["Train", "Award", "3"], ["Train", "Ready", "3"], ["Train", "Spin", "2"], ["Train", "Award", "2"], ["Train", "Ready", "2"], ["Train", "Spin", "1"], ["Train", "Award", "1"], ["Train", "Ready", "1"], ["Train", "Spin", "0"], ["Train", "Award", "0"], ["Train", "Summary", "0"], ["Base", "Spin", "0"]], "feature_to_base_paid_spin": true, "auto_never_stopped_in_feature": true, "cadence_scope": "Deltas between consecutive status samples within this feature; partial motion transfers only; transitions/full frames excluded", "entropy_captures_during_feature": 11, "partial_motion": {"intervals": 983, "total_us": 42529456, "fps": 23.11339228039973}, "vs_partial": {"intervals": 0, "total_us": 0, "fps": null}, "worst_partial_us": 62968, "owner_usable_after_feature": "true", "owner_faults": 0, "owner_error": "None", "audio_underruns": 0}
+Connecting...
+{"feature": "Duel", "mode": "Duel", "phase": "Intro", "remaining": "10", "entropy_captures": 3}
+{"feature": "Duel", "mode": "Duel", "phase": "Ready", "remaining": "10", "entropy_captures": 3}
+{"feature": "Duel", "mode": "Duel", "phase": "Spin", "remaining": "9", "entropy_captures": 4}
+{"feature": "Duel", "mode": "Duel", "phase": "Award", "remaining": "9", "entropy_captures": 4}
+{"feature": "Duel", "mode": "Duel", "phase": "Ready", "remaining": "9", "entropy_captures": 4}
+{"feature": "Duel", "mode": "Duel", "phase": "Spin", "remaining": "8", "entropy_captures": 5}
+{"feature": "Duel", "mode": "Duel", "phase": "Award", "remaining": "8", "entropy_captures": 5}
+{"feature": "Duel", "mode": "Duel", "phase": "Ready", "remaining": "8", "entropy_captures": 5}
+{"feature": "Duel", "mode": "Duel", "phase": "Spin", "remaining": "7", "entropy_captures": 6}
+{"feature": "Duel", "mode": "Duel", "phase": "Award", "remaining": "7", "entropy_captures": 6}
+{"feature": "Duel", "mode": "Duel", "phase": "Ready", "remaining": "7", "entropy_captures": 6}
+{"feature": "Duel", "mode": "Duel", "phase": "Spin", "remaining": "6", "entropy_captures": 7}
+{"feature": "Duel", "mode": "Duel", "phase": "Award", "remaining": "6", "entropy_captures": 7}
+{"feature": "Duel", "mode": "Duel", "phase": "Ready", "remaining": "6", "entropy_captures": 7}
+{"feature": "Duel", "mode": "Duel", "phase": "Spin", "remaining": "5", "entropy_captures": 8}
+{"feature": "Duel", "mode": "Duel", "phase": "Award", "remaining": "5", "entropy_captures": 8}
+{"feature": "Duel", "mode": "Duel", "phase": "Ready", "remaining": "5", "entropy_captures": 8}
+{"feature": "Duel", "mode": "Duel", "phase": "Spin", "remaining": "4", "entropy_captures": 9}
+{"feature": "Duel", "mode": "Duel", "phase": "Duel", "remaining": "4", "entropy_captures": 10}
+{"feature": "Duel", "mode": "Duel", "phase": "Award", "remaining": "4", "entropy_captures": 10}
+{"feature": "Duel", "mode": "Duel", "phase": "Ready", "remaining": "4", "entropy_captures": 10}
+{"feature": "Duel", "mode": "Duel", "phase": "Spin", "remaining": "3", "entropy_captures": 11}
+{"feature": "Duel", "mode": "Duel", "phase": "Duel", "remaining": "3", "entropy_captures": 12}
+{"feature": "Duel", "mode": "Duel", "phase": "Award", "remaining": "3", "entropy_captures": 12}
+{"feature": "Duel", "mode": "Duel", "phase": "Ready", "remaining": "3", "entropy_captures": 12}
+{"feature": "Duel", "mode": "Duel", "phase": "Spin", "remaining": "2", "entropy_captures": 13}
+{"feature": "Duel", "mode": "Duel", "phase": "Duel", "remaining": "2", "entropy_captures": 14}
+{"feature": "Duel", "mode": "Duel", "phase": "Award", "remaining": "2", "entropy_captures": 14}
+{"feature": "Duel", "mode": "Duel", "phase": "Ready", "remaining": "2", "entropy_captures": 14}
+{"feature": "Duel", "mode": "Duel", "phase": "Spin", "remaining": "1", "entropy_captures": 15}
+{"feature": "Duel", "mode": "Duel", "phase": "Duel", "remaining": "1", "entropy_captures": 16}
+{"feature": "Duel", "mode": "Duel", "phase": "Award", "remaining": "1", "entropy_captures": 16}
+{"feature": "Duel", "mode": "Duel", "phase": "Ready", "remaining": "1", "entropy_captures": 16}
+{"feature": "Duel", "mode": "Duel", "phase": "Spin", "remaining": "0", "entropy_captures": 17}
+{"feature": "Duel", "mode": "Duel", "phase": "Award", "remaining": "0", "entropy_captures": 17}
+{"feature": "Duel", "mode": "Duel", "phase": "Summary", "remaining": "0", "entropy_captures": 17}
+{"feature": "Duel", "mode": "Base", "phase": "Spin", "remaining": "0", "entropy_captures": 18}
+{"mode": "Duel", "stake_minor": 100, "purchase_minor": 20000, "states_seen": [["Duel", "Intro", "10"], ["Duel", "Ready", "10"], ["Duel", "Spin", "9"], ["Duel", "Award", "9"], ["Duel", "Ready", "9"], ["Duel", "Spin", "8"], ["Duel", "Award", "8"], ["Duel", "Ready", "8"], ["Duel", "Spin", "7"], ["Duel", "Award", "7"], ["Duel", "Ready", "7"], ["Duel", "Spin", "6"], ["Duel", "Award", "6"], ["Duel", "Ready", "6"], ["Duel", "Spin", "5"], ["Duel", "Award", "5"], ["Duel", "Ready", "5"], ["Duel", "Spin", "4"], ["Duel", "Duel", "4"], ["Duel", "Award", "4"], ["Duel", "Ready", "4"], ["Duel", "Spin", "3"], ["Duel", "Duel", "3"], ["Duel", "Award", "3"], ["Duel", "Ready", "3"], ["Duel", "Spin", "2"], ["Duel", "Duel", "2"], ["Duel", "Award", "2"], ["Duel", "Ready", "2"], ["Duel", "Spin", "1"], ["Duel", "Duel", "1"], ["Duel", "Award", "1"], ["Duel", "Ready", "1"], ["Duel", "Spin", "0"], ["Duel", "Award", "0"], ["Duel", "Summary", "0"], ["Base", "Spin", "0"]], "feature_to_base_paid_spin": true, "auto_never_stopped_in_feature": true, "cadence_scope": "Deltas between consecutive status samples within this feature; partial motion transfers only; transitions/full frames excluded", "entropy_captures_during_feature": 15, "partial_motion": {"intervals": 1893, "total_us": 61813823, "fps": 30.62421814615802}, "vs_partial": {"intervals": 728, "total_us": 27578214, "fps": 26.3976485206765}, "worst_partial_us": 82372, "owner_usable_after_feature": "true", "owner_faults": 0, "owner_error": "None", "audio_underruns": 0}
+Connecting...
+{"feature": "Collect", "mode": "Collect", "phase": "Intro", "remaining": "3", "entropy_captures": 3}
+{"feature": "Collect", "mode": "Collect", "phase": "Ready", "remaining": "3", "entropy_captures": 3}
+{"feature": "Collect", "mode": "Collect", "phase": "Spin", "remaining": "2", "entropy_captures": 4}
+{"feature": "Collect", "mode": "Collect", "phase": "Award", "remaining": "2", "entropy_captures": 4}
+{"feature": "Collect", "mode": "Collect", "phase": "Ready", "remaining": "2", "entropy_captures": 4}
+{"feature": "Collect", "mode": "Collect", "phase": "Spin", "remaining": "1", "entropy_captures": 5}
+{"feature": "Collect", "mode": "Collect", "phase": "Award", "remaining": "1", "entropy_captures": 5}
+{"feature": "Collect", "mode": "Collect", "phase": "Ready", "remaining": "1", "entropy_captures": 5}
+{"feature": "Collect", "mode": "Collect", "phase": "Spin", "remaining": "0", "entropy_captures": 6}
+{"feature": "Collect", "mode": "Collect", "phase": "Award", "remaining": "0", "entropy_captures": 6}
+{"feature": "Collect", "mode": "Showdown", "phase": "Intro", "remaining": "3", "entropy_captures": 6}
+{"feature": "Collect", "mode": "Showdown", "phase": "Ready", "remaining": "3", "entropy_captures": 6}
+{"feature": "Collect", "mode": "Showdown", "phase": "Spin", "remaining": "2", "entropy_captures": 7}
+{"feature": "Collect", "mode": "Showdown", "phase": "Award", "remaining": "2", "entropy_captures": 7}
+{"feature": "Collect", "mode": "Showdown", "phase": "Ready", "remaining": "2", "entropy_captures": 7}
+{"feature": "Collect", "mode": "Showdown", "phase": "Spin", "remaining": "1", "entropy_captures": 8}
+{"feature": "Collect", "mode": "Showdown", "phase": "Award", "remaining": "1", "entropy_captures": 8}
+{"feature": "Collect", "mode": "Showdown", "phase": "Ready", "remaining": "1", "entropy_captures": 8}
+{"feature": "Collect", "mode": "Showdown", "phase": "Spin", "remaining": "0", "entropy_captures": 9}
+{"feature": "Collect", "mode": "Showdown", "phase": "Award", "remaining": "0", "entropy_captures": 9}
+{"feature": "Collect", "mode": "Showdown", "phase": "Summary", "remaining": "0", "entropy_captures": 9}
+{"feature": "Collect", "mode": "Base", "phase": "Spin", "remaining": "0", "entropy_captures": 10}
+{"mode": "Collect", "stake_minor": 100, "purchase_minor": 40000, "states_seen": [["Collect", "Intro", "3"], ["Collect", "Ready", "3"], ["Collect", "Spin", "2"], ["Collect", "Award", "2"], ["Collect", "Ready", "2"], ["Collect", "Spin", "1"], ["Collect", "Award", "1"], ["Collect", "Ready", "1"], ["Collect", "Spin", "0"], ["Collect", "Award", "0"], ["Showdown", "Intro", "3"], ["Showdown", "Ready", "3"], ["Showdown", "Spin", "2"], ["Showdown", "Award", "2"], ["Showdown", "Ready", "2"], ["Showdown", "Spin", "1"], ["Showdown", "Award", "1"], ["Showdown", "Ready", "1"], ["Showdown", "Spin", "0"], ["Showdown", "Award", "0"], ["Showdown", "Summary", "0"], ["Base", "Spin", "0"]], "feature_to_base_paid_spin": true, "auto_never_stopped_in_feature": true, "cadence_scope": "Deltas between consecutive status samples within this feature; partial motion transfers only; transitions/full frames excluded", "entropy_captures_during_feature": 7, "partial_motion": {"intervals": 577, "total_us": 16557759, "fps": 34.847710973447555}, "vs_partial": {"intervals": 0, "total_us": 0, "fps": null}, "worst_partial_us": 32177, "owner_usable_after_feature": "true", "owner_faults": 0, "owner_error": "None", "audio_underruns": 0}
+Connecting...
+{"passed": true, "cases": 3, "final_volume": "10"}

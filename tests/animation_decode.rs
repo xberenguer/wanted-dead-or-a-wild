@@ -129,7 +129,7 @@ fn negative_and_outside_image_coordinates_are_clipped_without_other_writes() {
 fn unsupported_symbols_and_invalid_indices_fail_without_drawing() {
     let mut pixels = canvas();
     let mut tile = [SENTINEL; SIDE * SIDE];
-    for symbol in [0, 11, 255] {
+    for symbol in [11, 16, 255] {
         assert_eq!(animation::frame_index(symbol, 0), None);
         assert!(!animation::draw_frame(&mut pixels, symbol, 0, 0, 0));
         assert!(!animation::decode_frame(symbol, 0, &mut tile));
@@ -169,5 +169,28 @@ fn oversized_win_effects_respect_the_reel_stencil_and_leave_hud_untouched() {
                 );
             }
         }
+    }
+}
+
+#[test]
+fn original_wild_and_feature_frames_match_independent_projection_and_multiplier_alias() {
+    mod extra {
+        include!("extra_animation_golden.rs");
+    }
+    assert_eq!(extra::GOLDEN.len(), 168);
+    let mut tile = [0; SIDE * SIDE];
+    let mut alias = [0; SIDE * SIDE];
+    for &(symbol, frame, expected) in extra::GOLDEN {
+        assert!(animation::decode_frame(symbol, frame, &mut tile));
+        assert_eq!(crc(&tile), expected, "symbol{symbol} frame{frame}");
+        if symbol == 0 {
+            assert!(animation::decode_frame(15, frame, &mut alias));
+            assert_eq!(alias, tile)
+        }
+    }
+    for symbol in [0, 12, 13, 14, 15] {
+        assert_eq!(animation::frame_count(symbol), Some(42));
+        assert_eq!(animation::frame_index(symbol, u32::MAX), Some(41));
+        assert!(!animation::decode_frame(symbol, 42, &mut tile));
     }
 }

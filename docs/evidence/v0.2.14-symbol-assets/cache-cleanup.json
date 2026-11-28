@@ -1,0 +1,33 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/native-animation-scene",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 6758400000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/native-animation-scene/firmware-build",
+      "logical_bytes": 590071745,
+      "last_modified": 1795879333.944887
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/native-animation-scene/host-build",
+      "logical_bytes": 2158798033,
+      "last_modified": 1795879288.7971225
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/native-animation-scene/firmware-build",
+      "logical_bytes": 590071745,
+      "last_modified": 1795879333.944887
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/native-animation-scene/host-build",
+      "logical_bytes": 2158798033,
+      "last_modified": 1795879288.7971225
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9461760000,
+  "reclaimed_bytes": 2703360000
+}

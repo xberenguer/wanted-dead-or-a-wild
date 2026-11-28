@@ -17,13 +17,11 @@ struct Clip {
     frames: &'static [Frame],
 }
 fn clip(symbol: u8) -> Option<&'static Clip> {
-    if !(1..=10).contains(&symbol) {
-        return None;
-    }
-    Some(&CLIPS[symbol as usize - 1])
+    Some(&CLIPS[(*SYMBOL_CLIPS.get(symbol as usize)?)?])
 }
 /// Original timeline index at this elapsed time, clamped after playback ends.
-/// 1..=5 are the low symbols; 6..=10 are high_1..=high_5.
+/// Native0 is WILD,1..=5 low,6..=10 high,12..=14 feature symbols,
+/// and15 MULTIPLIER shares WILD artwork. DUEL/BLANK use separate paths.
 pub fn frame_index(symbol: u8, elapsed_ms: u32) -> Option<usize> {
     let clip = clip(symbol)?;
     Some(((elapsed_ms as u64 * 35 / 1000) as usize).min(clip.frames.len() - 1))
@@ -1847,6 +1845,686 @@ const LOW_5: &[Frame] = &[
         bytes: 1535,
     },
 ];
+const WILD: &[Frame] = &[
+    Frame {
+        offset: 676376,
+        bytes: 2505,
+    },
+    Frame {
+        offset: 676376,
+        bytes: 2505,
+    },
+    Frame {
+        offset: 676376,
+        bytes: 2505,
+    },
+    Frame {
+        offset: 676376,
+        bytes: 2505,
+    },
+    Frame {
+        offset: 676376,
+        bytes: 2505,
+    },
+    Frame {
+        offset: 678881,
+        bytes: 2506,
+    },
+    Frame {
+        offset: 681387,
+        bytes: 2539,
+    },
+    Frame {
+        offset: 683926,
+        bytes: 2636,
+    },
+    Frame {
+        offset: 686562,
+        bytes: 2770,
+    },
+    Frame {
+        offset: 689332,
+        bytes: 2900,
+    },
+    Frame {
+        offset: 692232,
+        bytes: 2947,
+    },
+    Frame {
+        offset: 695179,
+        bytes: 2950,
+    },
+    Frame {
+        offset: 698129,
+        bytes: 2963,
+    },
+    Frame {
+        offset: 701092,
+        bytes: 2959,
+    },
+    Frame {
+        offset: 704051,
+        bytes: 2910,
+    },
+    Frame {
+        offset: 706961,
+        bytes: 2826,
+    },
+    Frame {
+        offset: 709787,
+        bytes: 2693,
+    },
+    Frame {
+        offset: 712480,
+        bytes: 2595,
+    },
+    Frame {
+        offset: 715075,
+        bytes: 2543,
+    },
+    Frame {
+        offset: 717618,
+        bytes: 2574,
+    },
+    Frame {
+        offset: 720192,
+        bytes: 2656,
+    },
+    Frame {
+        offset: 722848,
+        bytes: 2742,
+    },
+    Frame {
+        offset: 725590,
+        bytes: 2772,
+    },
+    Frame {
+        offset: 728362,
+        bytes: 2773,
+    },
+    Frame {
+        offset: 731135,
+        bytes: 2722,
+    },
+    Frame {
+        offset: 733857,
+        bytes: 2696,
+    },
+    Frame {
+        offset: 736553,
+        bytes: 2671,
+    },
+    Frame {
+        offset: 739224,
+        bytes: 2655,
+    },
+    Frame {
+        offset: 741879,
+        bytes: 2625,
+    },
+    Frame {
+        offset: 744504,
+        bytes: 2591,
+    },
+    Frame {
+        offset: 747095,
+        bytes: 2576,
+    },
+    Frame {
+        offset: 749671,
+        bytes: 2563,
+    },
+    Frame {
+        offset: 752234,
+        bytes: 2550,
+    },
+    Frame {
+        offset: 754784,
+        bytes: 2538,
+    },
+    Frame {
+        offset: 757322,
+        bytes: 2527,
+    },
+    Frame {
+        offset: 759849,
+        bytes: 2520,
+    },
+    Frame {
+        offset: 762369,
+        bytes: 2518,
+    },
+    Frame {
+        offset: 764887,
+        bytes: 2511,
+    },
+    Frame {
+        offset: 767398,
+        bytes: 2506,
+    },
+    Frame {
+        offset: 767398,
+        bytes: 2506,
+    },
+    Frame {
+        offset: 767398,
+        bytes: 2506,
+    },
+    Frame {
+        offset: 767398,
+        bytes: 2506,
+    },
+];
+const FS_TRAIN: &[Frame] = &[
+    Frame {
+        offset: 770416,
+        bytes: 2458,
+    },
+    Frame {
+        offset: 770416,
+        bytes: 2458,
+    },
+    Frame {
+        offset: 770416,
+        bytes: 2458,
+    },
+    Frame {
+        offset: 770416,
+        bytes: 2458,
+    },
+    Frame {
+        offset: 770416,
+        bytes: 2458,
+    },
+    Frame {
+        offset: 772874,
+        bytes: 2458,
+    },
+    Frame {
+        offset: 775332,
+        bytes: 2467,
+    },
+    Frame {
+        offset: 777799,
+        bytes: 2473,
+    },
+    Frame {
+        offset: 780272,
+        bytes: 2495,
+    },
+    Frame {
+        offset: 782767,
+        bytes: 2672,
+    },
+    Frame {
+        offset: 785439,
+        bytes: 2890,
+    },
+    Frame {
+        offset: 788329,
+        bytes: 2845,
+    },
+    Frame {
+        offset: 791174,
+        bytes: 2727,
+    },
+    Frame {
+        offset: 793901,
+        bytes: 2625,
+    },
+    Frame {
+        offset: 796526,
+        bytes: 2484,
+    },
+    Frame {
+        offset: 799010,
+        bytes: 2357,
+    },
+    Frame {
+        offset: 801367,
+        bytes: 2238,
+    },
+    Frame {
+        offset: 803605,
+        bytes: 2212,
+    },
+    Frame {
+        offset: 805817,
+        bytes: 2186,
+    },
+    Frame {
+        offset: 808003,
+        bytes: 2249,
+    },
+    Frame {
+        offset: 810252,
+        bytes: 2359,
+    },
+    Frame {
+        offset: 812611,
+        bytes: 2493,
+    },
+    Frame {
+        offset: 815104,
+        bytes: 2523,
+    },
+    Frame {
+        offset: 817627,
+        bytes: 2524,
+    },
+    Frame {
+        offset: 820151,
+        bytes: 2521,
+    },
+    Frame {
+        offset: 822672,
+        bytes: 2499,
+    },
+    Frame {
+        offset: 825171,
+        bytes: 2493,
+    },
+    Frame {
+        offset: 827664,
+        bytes: 2482,
+    },
+    Frame {
+        offset: 830146,
+        bytes: 2478,
+    },
+    Frame {
+        offset: 832624,
+        bytes: 2474,
+    },
+    Frame {
+        offset: 835098,
+        bytes: 2475,
+    },
+    Frame {
+        offset: 837573,
+        bytes: 2471,
+    },
+    Frame {
+        offset: 840044,
+        bytes: 2466,
+    },
+    Frame {
+        offset: 842510,
+        bytes: 2465,
+    },
+    Frame {
+        offset: 844975,
+        bytes: 2464,
+    },
+    Frame {
+        offset: 847439,
+        bytes: 2462,
+    },
+    Frame {
+        offset: 849901,
+        bytes: 2460,
+    },
+    Frame {
+        offset: 852361,
+        bytes: 2460,
+    },
+    Frame {
+        offset: 854821,
+        bytes: 2458,
+    },
+    Frame {
+        offset: 854821,
+        bytes: 2458,
+    },
+    Frame {
+        offset: 854821,
+        bytes: 2458,
+    },
+    Frame {
+        offset: 854821,
+        bytes: 2458,
+    },
+];
+const FS_DUEL: &[Frame] = &[
+    Frame {
+        offset: 857791,
+        bytes: 2494,
+    },
+    Frame {
+        offset: 857791,
+        bytes: 2494,
+    },
+    Frame {
+        offset: 857791,
+        bytes: 2494,
+    },
+    Frame {
+        offset: 857791,
+        bytes: 2494,
+    },
+    Frame {
+        offset: 857791,
+        bytes: 2494,
+    },
+    Frame {
+        offset: 860285,
+        bytes: 2495,
+    },
+    Frame {
+        offset: 862780,
+        bytes: 2513,
+    },
+    Frame {
+        offset: 865293,
+        bytes: 2598,
+    },
+    Frame {
+        offset: 867891,
+        bytes: 2745,
+    },
+    Frame {
+        offset: 870636,
+        bytes: 2850,
+    },
+    Frame {
+        offset: 873486,
+        bytes: 2823,
+    },
+    Frame {
+        offset: 876309,
+        bytes: 2810,
+    },
+    Frame {
+        offset: 879119,
+        bytes: 2807,
+    },
+    Frame {
+        offset: 881926,
+        bytes: 2849,
+    },
+    Frame {
+        offset: 884775,
+        bytes: 2882,
+    },
+    Frame {
+        offset: 887657,
+        bytes: 2874,
+    },
+    Frame {
+        offset: 890531,
+        bytes: 2854,
+    },
+    Frame {
+        offset: 893385,
+        bytes: 2810,
+    },
+    Frame {
+        offset: 896195,
+        bytes: 2716,
+    },
+    Frame {
+        offset: 898911,
+        bytes: 2678,
+    },
+    Frame {
+        offset: 901589,
+        bytes: 2737,
+    },
+    Frame {
+        offset: 904326,
+        bytes: 2829,
+    },
+    Frame {
+        offset: 907155,
+        bytes: 2863,
+    },
+    Frame {
+        offset: 910018,
+        bytes: 2855,
+    },
+    Frame {
+        offset: 912873,
+        bytes: 2799,
+    },
+    Frame {
+        offset: 915672,
+        bytes: 2766,
+    },
+    Frame {
+        offset: 918438,
+        bytes: 2737,
+    },
+    Frame {
+        offset: 921175,
+        bytes: 2707,
+    },
+    Frame {
+        offset: 923882,
+        bytes: 2668,
+    },
+    Frame {
+        offset: 926550,
+        bytes: 2643,
+    },
+    Frame {
+        offset: 929193,
+        bytes: 2599,
+    },
+    Frame {
+        offset: 931792,
+        bytes: 2567,
+    },
+    Frame {
+        offset: 934359,
+        bytes: 2540,
+    },
+    Frame {
+        offset: 936899,
+        bytes: 2525,
+    },
+    Frame {
+        offset: 939424,
+        bytes: 2515,
+    },
+    Frame {
+        offset: 941939,
+        bytes: 2507,
+    },
+    Frame {
+        offset: 944446,
+        bytes: 2501,
+    },
+    Frame {
+        offset: 946947,
+        bytes: 2496,
+    },
+    Frame {
+        offset: 949443,
+        bytes: 2494,
+    },
+    Frame {
+        offset: 949443,
+        bytes: 2494,
+    },
+    Frame {
+        offset: 949443,
+        bytes: 2494,
+    },
+    Frame {
+        offset: 949443,
+        bytes: 2494,
+    },
+];
+const FS_DEAD: &[Frame] = &[
+    Frame {
+        offset: 952449,
+        bytes: 2300,
+    },
+    Frame {
+        offset: 952449,
+        bytes: 2300,
+    },
+    Frame {
+        offset: 952449,
+        bytes: 2300,
+    },
+    Frame {
+        offset: 954749,
+        bytes: 2300,
+    },
+    Frame {
+        offset: 957049,
+        bytes: 2299,
+    },
+    Frame {
+        offset: 959348,
+        bytes: 2304,
+    },
+    Frame {
+        offset: 961652,
+        bytes: 2333,
+    },
+    Frame {
+        offset: 963985,
+        bytes: 2429,
+    },
+    Frame {
+        offset: 966414,
+        bytes: 2529,
+    },
+    Frame {
+        offset: 968943,
+        bytes: 2599,
+    },
+    Frame {
+        offset: 971542,
+        bytes: 2603,
+    },
+    Frame {
+        offset: 974145,
+        bytes: 2594,
+    },
+    Frame {
+        offset: 976739,
+        bytes: 2538,
+    },
+    Frame {
+        offset: 979277,
+        bytes: 2422,
+    },
+    Frame {
+        offset: 981699,
+        bytes: 2270,
+    },
+    Frame {
+        offset: 983969,
+        bytes: 2113,
+    },
+    Frame {
+        offset: 986082,
+        bytes: 2026,
+    },
+    Frame {
+        offset: 988108,
+        bytes: 2015,
+    },
+    Frame {
+        offset: 990123,
+        bytes: 2056,
+    },
+    Frame {
+        offset: 992179,
+        bytes: 2149,
+    },
+    Frame {
+        offset: 994328,
+        bytes: 2260,
+    },
+    Frame {
+        offset: 996588,
+        bytes: 2380,
+    },
+    Frame {
+        offset: 998968,
+        bytes: 2421,
+    },
+    Frame {
+        offset: 1001389,
+        bytes: 2406,
+    },
+    Frame {
+        offset: 1003795,
+        bytes: 2390,
+    },
+    Frame {
+        offset: 1006185,
+        bytes: 2370,
+    },
+    Frame {
+        offset: 1008555,
+        bytes: 2361,
+    },
+    Frame {
+        offset: 1010916,
+        bytes: 2346,
+    },
+    Frame {
+        offset: 1013262,
+        bytes: 2323,
+    },
+    Frame {
+        offset: 1015585,
+        bytes: 2316,
+    },
+    Frame {
+        offset: 1017901,
+        bytes: 2309,
+    },
+    Frame {
+        offset: 1020210,
+        bytes: 2306,
+    },
+    Frame {
+        offset: 1022516,
+        bytes: 2298,
+    },
+    Frame {
+        offset: 1024814,
+        bytes: 2300,
+    },
+    Frame {
+        offset: 1024814,
+        bytes: 2300,
+    },
+    Frame {
+        offset: 1024814,
+        bytes: 2300,
+    },
+    Frame {
+        offset: 1024814,
+        bytes: 2300,
+    },
+    Frame {
+        offset: 1024814,
+        bytes: 2300,
+    },
+    Frame {
+        offset: 1024814,
+        bytes: 2300,
+    },
+    Frame {
+        offset: 1024814,
+        bytes: 2300,
+    },
+    Frame {
+        offset: 1024814,
+        bytes: 2300,
+    },
+    Frame {
+        offset: 1024814,
+        bytes: 2300,
+    },
+];
 const CLIPS: &[Clip] = &[
     Clip {
         palette: 471653,
@@ -1888,4 +2566,39 @@ const CLIPS: &[Clip] = &[
         palette: 394635,
         frames: HIGH_5,
     },
+    Clip {
+        palette: 675864,
+        frames: WILD,
+    },
+    Clip {
+        palette: 769904,
+        frames: FS_TRAIN,
+    },
+    Clip {
+        palette: 857279,
+        frames: FS_DUEL,
+    },
+    Clip {
+        palette: 951937,
+        frames: FS_DEAD,
+    },
+];
+const SYMBOL_CLIPS: [Option<usize>; 17] = [
+    Some(10),
+    Some(0),
+    Some(1),
+    Some(2),
+    Some(3),
+    Some(4),
+    Some(5),
+    Some(6),
+    Some(7),
+    Some(8),
+    Some(9),
+    None,
+    Some(11),
+    Some(12),
+    Some(13),
+    Some(10),
+    None,
 ];

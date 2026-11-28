@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "sha256": {
+    "v013-menu/artifacts/wanted-v0.2.13.bin": "9ee4848990c1478dda8bd788a2ae2fdbc82389f81cc768c1100cce8160efe2c5",
+    "v013-menu/artifacts/wanted-v0.2.13.elf": "3588d43429b693d7f65c4a2dadfd806aa4d8dd5c562c0076cdda656a6cec43f7",
+    "v012-native-artifacts/wanted-v0.2.12.bin": "4c61d566bb1ec365689273619c61ffcb7e668f1b44feaf7c26f0a087dca5cf35",
+    "v012-native-artifacts/wanted-v0.2.12.elf": "e8f71b1c3f08b81c116cdaca3586494494429840c33fc1dbffce3fe06f0bdb00",
+    "rtp-rebalance/host-executables.tar.gz": "c413033eeaa9b198e034888db8786eab99b4ea74bb2020067b3cbd234a59420b",
+    "native-animation-scene/artifacts/wanted-v0.2.14.bin": "2f01e0289b67ca8768556717e11d687d5a64ac4081f9b81402bcd7d115a52c88",
+    "native-animation-scene/artifacts/wanted-v0.2.14.elf": "e6ee73ef6f708cbd66dd107adadcf4bf48e5eb9adcca44e2531db2a7b18c1421"
+  },
+  "focused_executables": {
+    "animation_decode-3c6d65b2dd85c95a": "b708dfc2e3da9cfc0733595e330ebe1ff4f8384c77bffb2bba2153d094948caa",
+    "symbol_catalog-d513a9841c2d65da": "62cda51e104906a924bd17d4c12988473c35619e427b95001af415f134998b94",
+    "animation_decode-55c229cb9ef99646": "8d72a233cf2ca9818c5a9ce7b09dc14a3c4af2be08e659af2f19e70b60795cfa",
+    "symbol_catalog-07cb15fb57a79b62": "71a9d38009bb66ba600306345fc6bf0171aa6337e4b1f242787201558b0ea4cd"
+  }
+}
