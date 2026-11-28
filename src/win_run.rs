@@ -45,6 +45,43 @@ const EMPTY: Win = Win {
         multipliers: None,
     },
 };
+impl Win {
+    /// Actual source-style lookup key for this captured native win. Position
+    /// and payline IDs are explicit event metadata supplied by the caller:
+    /// neither a drawing midpoint nor an invented server line ID is substituted.
+    /// Base amount and factor are deliberately absent from original rl.id.
+    pub fn presentation_key<const B: usize>(
+        &self,
+        position: Option<[&str; 2]>,
+        payline_ids: Option<&[u16]>,
+    ) -> Result<crate::win_key::Key<B>, crate::win_key::Error> {
+        let mut values = [0u16; 5];
+        let len = if let Some(m) = self.text.multipliers {
+            if usize::from(m.len) > values.len() {
+                return Err(crate::win_key::Error::Input);
+            }
+            for (out, &value) in values.iter_mut().zip(&m.values[..usize::from(m.len)]) {
+                let integer = value as u16;
+                if f64::from(integer) != value {
+                    return Err(crate::win_key::Error::Input);
+                }
+                *out = integer;
+            }
+            Some(usize::from(m.len))
+        } else {
+            None
+        };
+        crate::win_key::Key::native(
+            self.symbol,
+            self.mask,
+            self.count,
+            self.cents,
+            len.map(|len| &values[..len]),
+            position,
+            payline_ids,
+        )
+    }
+}
 /// Original ordinary summarizeWins(center=true): all-grid mask, null symbol
 /// and multipliers, literal zero base amount, summed counts/cents and the sum
 /// of already computed per-win factors. Overflow is outside the native domain.

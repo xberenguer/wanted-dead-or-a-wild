@@ -5,7 +5,7 @@ use wanted_round::{
     reel_vs::native::{Award, Session},
     text_presentation::Input,
     win_events::currency_amount,
-    win_run::{summarize, Run, Win},
+    win_run::{Run, Win, summarize},
     win_sequence::{Command, Context, Execution, Mode as PresentationMode, Selection},
 };
 struct Reader<'a>(&'a [u8]);
@@ -264,12 +264,12 @@ fn waiting_tokens_and_cancellation_cannot_resolve_another_captured_round() {
 fn genuine_paid_summary_drives_real_retained_text_until_its_start_gate_and_natural_disposal() {
     use wanted_round::{
         text_presentation::{
+            Event,
             fit::Bounds,
-            layer::Layer,
+            keyed::KeyedLayer,
             owners::OwnerEvent,
             placement,
-            resources::{matrix::Affine, Money},
-            Event,
+            resources::{Money, matrix::Affine},
         },
         win_sequence::{Phase as WinPhase, SummaryBehavior, TextFilters},
     };
@@ -317,13 +317,13 @@ fn genuine_paid_summary_drives_real_retained_text_until_its_start_gate_and_natur
     assert_eq!(selected.len(), 1);
     let binding = selected[0];
     let position = placement::from_mask(win.mask, [0.55, 0.5], binding.offset).unwrap();
-    let mut arena = Box::<Layer<4, 8>>::new_uninit();
-    let layer = Layer::initialize(&mut arena).unwrap();
-    // A caller-owned native key is distinct from both the u64 reveal identity
-    // and the original web client's object IDs.
-    let key = 42u64 << 32 | 0xffff;
+    let mut arena = Box::<KeyedLayer<4, 8, 8, 192>>::new_uninit();
+    let layer = KeyedLayer::initialize(&mut arena).unwrap();
+    // Explicit local event metadata: no source server position or payline IDs
+    // are invented. Identity comes from the actual semantic win, not run 42.
+    let key = win.presentation_key::<192>(None, Some(&[])).unwrap();
     let handle = layer
-        .start(binding.variant, key, win.text, position.position)
+        .start(binding.variant, &key, win.text, position.position)
         .unwrap();
     let money = Money {
         decimal_digits: 2,
@@ -355,7 +355,7 @@ fn genuine_paid_summary_drives_real_retained_text_until_its_start_gate_and_natur
                 // This test's other renderer/timer futures are controlled.
                 // The text gate itself comes only from the real shared source
                 // registration queue, not Game's existing Award age.
-                layer.end_key(binding.variant, key).unwrap();
+                layer.end_key(binding.variant, &key).unwrap();
                 run.resolve(token).unwrap();
             }
         }
@@ -372,7 +372,7 @@ fn genuine_paid_summary_drives_real_retained_text_until_its_start_gate_and_natur
                     } => {
                         assert!(!gate);
                         gate = true;
-                        layer.end_key(binding.variant, key).unwrap();
+                        layer.end_key(binding.variant, &key).unwrap();
                         run.resolve(token).unwrap()
                     }
                     OwnerEvent::Actor {
@@ -405,5 +405,55 @@ fn genuine_paid_summary_drives_real_retained_text_until_its_start_gate_and_natur
     }
     assert!(gate && held_tail && removed && run.finished());
     assert_eq!(layer.occupied(), 0);
+    assert_eq!(layer.key_count(), 0);
     assert!(layer.usable());
+}
+
+#[test]
+fn native_semantic_keys_use_cents_and_reject_unrepresentable_multiplier_metadata() {
+    use wanted_round::{
+        text_presentation::Multipliers,
+        win_key::{Fields, Key},
+    };
+    let mut win = Win {
+        symbol: Some(3),
+        mask: 31,
+        count: 5,
+        cents: 100,
+        factor: 2.,
+        text: Input {
+            amount: 1.,
+            base_amount: Some(0.5),
+            multipliers: Some(Multipliers {
+                values: [2., 3., 0., 0., 0.],
+                len: 2,
+            }),
+        },
+    };
+    let key = win.presentation_key::<192>(None, Some(&[])).unwrap();
+    let expected = Key::encode(Fields {
+        symbol: Some("3"),
+        mask: "1111100000000000000000000",
+        count: "5",
+        position: None,
+        amount: "100",
+        multipliers: Some(&[2, 3]),
+        payline_ids: Some(&[]),
+    })
+    .unwrap();
+    assert_eq!(key, expected);
+    win.factor = 999.;
+    win.text.base_amount = None;
+    assert_eq!(win.presentation_key::<192>(None, Some(&[])).unwrap(), key);
+    assert_ne!(
+        win.presentation_key::<192>(Some(["1.25", "0"]), Some(&[]))
+            .unwrap(),
+        key
+    );
+    for value in [f64::NAN, f64::INFINITY, -1., 1.5, 65536.] {
+        win.text.multipliers.as_mut().unwrap().values[0] = value;
+        assert!(win.presentation_key::<192>(None, Some(&[])).is_err());
+    }
+    win.text.multipliers.as_mut().unwrap().len = 6;
+    assert!(win.presentation_key::<192>(None, Some(&[])).is_err());
 }

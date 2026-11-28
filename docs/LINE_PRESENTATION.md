@@ -44,13 +44,20 @@ denied. This does not establish SDK-linked firmware, full native scene
 integration, original GPU pixels, optical acceptance or device frame rate.
 [Exact checkpoint evidence](evidence/v0.2.12-line-materials/README.md)
 
-Remaining work includes actual win-key interning, repeated end batches,
+Semantic win-key ownership is now connected to captured native wins and the
+retained text layer: [key integration](WIN_KEYS.md). Remaining line work includes
+repeated end batches,
 registration/material snapshot ownership and cleanup, symbol tile/tween
 activity against retained pooled objects, actual native camera/pass drawing,
 the Game phase-completion gate, tier/publication/audio routing and native
 timing. The original rl.id is a semantic string including symbol, mask, count,
 position, amount, reversed multipliers and reversed concatenated payline IDs;
 an arbitrary per-round counter does not supply that source key contract.
+
+The additional compare-only source oracle includes 63 repeated-end cases;
+these are not yet ported by Actor. Original Nt cancellation resolves a future
+with false, which still resolves the end join. Material snapshot and key leases
+must outlive that early completion callback.
 
 At this source checkpoint, the verified device image was v0.2.11. The later
 v0.2.12 math update leaves these new line/countup actors unwired; existing Game

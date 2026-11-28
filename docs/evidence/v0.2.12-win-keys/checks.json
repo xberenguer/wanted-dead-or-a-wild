@@ -1,0 +1,59 @@
+{
+  "scope": "Semantic key/text source integration, not SDK-linked/native scene admission",
+  "host": {
+    "passed": true,
+    "tests": 538,
+    "executables": 84,
+    "retained_focused_executables": 3
+  },
+  "source_keys": {
+    "passed": true,
+    "cases": 808,
+    "literal_helpers": [
+      "rl.id",
+      "sr.reduce"
+    ],
+    "binary_sha256": "ea7dce1bbd5b6dbb9f129e319e2351e6d30180b75ac32b97e623a992c03bdb36"
+  },
+  "key_lifetime": {
+    "replacement_tested": true,
+    "removed_callback_retains_lease": true,
+    "resource_teardown_releases_lease": true,
+    "external_leases_tested": true,
+    "stale_ids_tested": true,
+    "original_event_order_retained": true,
+    "genuine_paid_summary_connected": true,
+    "geometry_fault_missing_key_cannot_resolve": true
+  },
+  "xtensa": {
+    "no_std_library_passed": true,
+    "warnings_denied": true,
+    "keyed_layer_32_64_64_192_bytes": 298256,
+    "wrapper_stack_bytes": {
+      "initialize": 32,
+      "native_key": 320,
+      "start": 8912,
+      "next": 1792,
+      "end": 48
+    },
+    "sdk_linked": false,
+    "flashed": false
+  },
+  "repeated_end_oracle": {
+    "replay_passed": true,
+    "total_cases": 252,
+    "repeated_cases": 63,
+    "frames": 11979,
+    "callbacks": 315,
+    "ported": false
+  },
+  "installed_version": "0.2.12",
+  "installed_firmware_sha256": "4c61d566bb1ec365689273619c61ffcb7e668f1b44feaf7c26f0a087dca5cf35",
+  "remaining": [
+    "Repeated line-end cancellation",
+    "Line registration/material snapshot ownership",
+    "Symbol tile/tween playback against retained objects",
+    "Native camera/pass drawing and Game completion gating",
+    "Physical animation/audio/performance acceptance"
+  ]
+}

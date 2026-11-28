@@ -1,0 +1,4 @@
+PASS: 42 original Nt + Winline.end traces across all7variants,1/3paths,3cadences
+{"cases":189,"frames":10725,"callbacks":243,"bytes":1008449,"sha256":"20fe9456904f5ed05cba2c5aae6a6f54676c74349566831d48ff2ad94f4a9b25"}
+{"cases":252,"frames":11979,"callbacks":315,"bytes":1183873,"sha256":"17eca37b28fac0483ce69c2d11dfafc78dc0c47ff4bd86e10704d7bfb5d0a96d"}
+Original shader/registration/repeated-end oracles replay unchanged; repeated ends remain unported.

@@ -6,5 +6,13 @@
     "baseline": "Frozen solely from literal original G_ / Nt / de JavaScript before Rust assertions; no Rust output used",
     "binary_sha256": "20fe9456904f5ed05cba2c5aae6a6f54676c74349566831d48ff2ad94f4a9b25",
     "export_summary_sha256": "7023aec76625fe5bf8bb13f26790900c7f4242c10d03b5fcb6b2746389827ab5"
+  },
+  "repeated_end_source": {
+    "scope": "63 repeated-end cases plus the existing189 source cases. Oracle only: Actor still explicitly rejects repeated end; no port-parity claim.",
+    "binary_sha256": "17eca37b28fac0483ce69c2d11dfafc78dc0c47ff4bd86e10704d7bfb5d0a96d",
+    "summary_sha256": "5f4321d6c981547858cefd175c6fb0031eb3843754b712f3fdb20d6e5c165c78",
+    "cases": 252,
+    "frames": 11979,
+    "callbacks": 315
   }
 }

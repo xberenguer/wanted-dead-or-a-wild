@@ -1,0 +1,15 @@
+{
+  "client_url": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "key": {
+    "source": "function(e){var t,n=null!=e.winMultipliers?sr.reduce(e.winMultipliers,function(e,t){return t+(\"\"!=e?\"_\"+e:\"\")},\"\"):\"0\",i=e.paylineIds,i=null==i||0==i.length?\"\":sr.reduce(e.paylineIds,function(e,t){return\"\"+t+e},\"_\");return t=null==e.pos?\"null\":(t=e.pos).x+\"_\"+t.y,e.symbol+\"_\"+e.mask+\"_\"+e.count+\"_\"+t+\"_\"+e.winAmount+\"_\"+n+i}",
+    "utf8_offset": 1085412,
+    "sha256": "5b5a42954bc225e2c163aafeba14ae4ffc7a1d9006d154985d23d48ca6271b8b"
+  },
+  "scope": "Literal original rl.id and sr.reduce; native numeric domain and preserved string lexemes. No server metadata or numeric-to-JS-string formatter is inferred.",
+  "reduce": {
+    "source": "function(e,t,n){for(var i=0,s=e;i<s.length;)n=t(n,s[i++]);return n}",
+    "utf8_offset": 2355332,
+    "sha256": "0113cac9eca0bf5578d12275673420b6bc7702c72383583a771137fe8c6e8a80"
+  }
+}

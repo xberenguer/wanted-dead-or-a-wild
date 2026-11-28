@@ -1,6 +1,8 @@
 # Changelog
 
-## v0.2.12 — in development, not flashed
+## v0.2.12 — installed; further presentation work in progress
+
+- Add exact original semantic win-key encoding, leased lookup identities and retained-text ownership. Match 808 literal source cases and connect genuine captured paid-win text without round-counter keys. Preserve overlapping tails and Removed-callback lifetime; all 538 host tests pass. Add 63 original repeated-end cases as an explicitly unported line-owner contract. These presentation changes are source integration only, not new device visuals.
 
 - Rebalance all four local RTP policies with explicit outcome weights, a fresh 115-million-paid-transaction audit and independent sub-100% confidence checks. Prices, payouts and the whole-round cap are unchanged; this is not recovered original math.
 - Flash the normal v0.2.12 app with complete envelope readback and two fresh boot proofs. All three native buys retain healthy reel ownership and infinite paid continuation; QA restores 10% volume and zero-credit Startup. Published firmware remains v0.2.10 until the next scheduled checkpoint.

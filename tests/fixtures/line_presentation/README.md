@@ -51,3 +51,16 @@ cargo +stable test --locked --test line_presentation --test win_assets
 
 Replay validates pinned hashes, exports into a fresh repository `target/` or
 workspace `work/` directory, and compares without overwriting frozen fixtures.
+
+## Repeated-end source oracle (not yet ported)
+
+`repeated-probe.cjs` adds a second end request during erasure, using the same
+literal original registration, Component timer, shader and Nt functions. Its
+252 cases include 63 repeated-end cases (11,979 total frames / 315 callbacks).
+`repeat-source.bin` is original-JavaScript output, not a Rust golden.
+
+The source Nt cancellation invokes the canceled tween signal with false; the
+joined end future still resolves. This can remove a presentation while a later
+erase or a captured material traversal is still alive. `Actor::request_end`
+currently rejects repeated ends; these 63 cases identify unfinished port work,
+not additional passing Actor tests. No GPU or native-frame-rate claim follows.

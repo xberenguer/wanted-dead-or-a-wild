@@ -45,6 +45,8 @@ jobs:
         run: python3 tests/fixtures/win_run/replay.py target/win-run-source
       - name: Compare original per-material payline callbacks and shader values
         run: python3 tests/fixtures/line_presentation/replay.py target/line-presentation-source
+      - name: Compare original semantic presentation keys
+        run: python3 tests/fixtures/win_keys/replay.py target/win-key-source
       - name: Install stable Rust
         run: rustup toolchain install stable --profile minimal
       - name: Test engine, assets, animation, audio, and rendering

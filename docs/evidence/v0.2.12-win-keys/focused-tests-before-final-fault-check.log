@@ -1,0 +1,32 @@
+   Compiling wanted-round v0.2.12 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [optimized] target(s) in 2.31s
+     Running tests/keyed_text.rs (../../work/v012-win-keys/host-build/debug/deps/keyed_text-e8de5a82e6e484df)
+
+running 3 tests
+test key_capacity_and_invalid_text_do_not_evict_or_end_live_instances ... ok
+test keyed_resource_layer_retains_the_actual_existing_layer_event_order ... ok
+test same_key_replacement_keeps_leases_through_removed_callbacks_and_resource_teardown ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/win_keys.rs (../../work/v012-win-keys/host-build/debug/deps/win_keys-98534a9dd4f067cf)
+
+running 4 tests
+test bounded_encoding_rejects_without_truncation ... ok
+test intentional_collisions_and_distinct_order_are_preserved ... ok
+test leases_prevent_aliasing_and_eviction_until_all_real_owners_release ... ok
+test all_literal_original_key_spellings_match ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/win_run.rs (../../work/v012-win-keys/host-build/debug/deps/win_run-daf743ac3d89ad5e)
+
+running 5 tests
+test native_semantic_keys_use_cents_and_reject_unrepresentable_multiplier_metadata ... ok
+test source_summaries_preserve_full_grid_zero_base_and_per_win_f64_addition ... ok
+test waiting_tokens_and_cancellation_cannot_resolve_another_captured_round ... ok
+test genuine_paid_summary_drives_real_retained_text_until_its_start_gate_and_natural_disposal ... ok
+test actual_paid_and_purchased_train_awards_bind_all_source_requests_without_financial_mutation ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+

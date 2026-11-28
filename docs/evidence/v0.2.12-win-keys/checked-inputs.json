@@ -1,0 +1,33 @@
+{
+  "scope": "Final source/test/fixture hashes after final538 tests, source replay and target compilation",
+  "sha256": {
+    ".github/workflows/host.yml": "02647c31f24e5c054407a8a5809099c0186beef10792bc0c94fd8d5f4f4f240b",
+    "src/lib.rs": "c7aa1cff5aec1e2236df27f7a808a57a5bceb9d669e92410bcbc21a5f6d66389",
+    "src/text_presentation.rs": "621835958ab2dcec96b739aec221344e89a24bb4d34b00f578fbabfaac8dd4b8",
+    "src/text_presentation/keyed.rs": "ab5c8bffa4c708202399691f6b385e935fb05a7a7c470c4db932b26dacf1a6d4",
+    "src/win_key.rs": "97b5973220a1b1f47e6abace90ddebce0faa5de5d98dd706d3bc3527efd138f7",
+    "src/win_run.rs": "1519dd834ef3b37cc5548b092565f1ab557df1ece8c0050abbca8a204dabfd78",
+    "tests/fixtures/line_presentation/README.md": "b32109bfdec29586d7d2931e03ba3bcc7379c1ce24ec70625a6eede7ac24cc87",
+    "tests/fixtures/line_presentation/SHA256SUMS": "a755c948864f5d82234b97a44447c8750b0ef9fcd5b35e09e19f2450fd340479",
+    "tests/fixtures/line_presentation/probe.cjs": "1b375e06c5ea0f892594d82840aaea5af2f4bb7a87c0b164130f0ac5c4f25817",
+    "tests/fixtures/line_presentation/provenance.json": "21d10e95840b65db96c1a7a389cd2e81ae27e52b74eafbb0b10f2b28b242bfa2",
+    "tests/fixtures/line_presentation/registration-probe.cjs": "2dddf4a4c8a4dbb9fb662806db364288e52a29de8dbc6810fee633e36bb93098",
+    "tests/fixtures/line_presentation/registration-source.bin": "20fe9456904f5ed05cba2c5aae6a6f54676c74349566831d48ff2ad94f4a9b25",
+    "tests/fixtures/line_presentation/registration-source.json": "f7a538c193b37b5159dc33146c908272bf1a62e9929dc7e9bb64b0ac05d0ef71",
+    "tests/fixtures/line_presentation/repeat-source.bin": "17eca37b28fac0483ce69c2d11dfafc78dc0c47ff4bd86e10704d7bfb5d0a96d",
+    "tests/fixtures/line_presentation/repeat-summary.json": "5f4321d6c981547858cefd175c6fb0031eb3843754b712f3fdb20d6e5c165c78",
+    "tests/fixtures/line_presentation/repeated-probe.cjs": "48aec8d3243171b62d0244285e13da71e6e2872a47bd187aaf655cd7612c6d67",
+    "tests/fixtures/line_presentation/replay.py": "9bbc9c5c4eebfdd4e87771993f7d258afbf452769580426680002da61869caa4",
+    "tests/fixtures/line_presentation/shader-source.bin": "52845e065432c213790e6c47de8458a85c8317da91c2cf4b19815c171aa69254",
+    "tests/fixtures/win_keys/README.md": "b448a43be455fcf041d68addcc6dd4347ff120f66e671592e569586e7d17dc62",
+    "tests/fixtures/win_keys/SHA256SUMS": "15e44d1d8da36a0d58e102534db52b3b086a6bf6a1895e880c75420ab4dce2c0",
+    "tests/fixtures/win_keys/probe.cjs": "5c130ad65cc01a4d98443bb68909b1366769b4222ddabc8c99c630b3ef5b39bf",
+    "tests/fixtures/win_keys/replay.py": "e711c51be41b3389be4c8fd65e17930cc4f29f5cbbdeaa473f755f53bdf6f963",
+    "tests/fixtures/win_keys/source-keys.bin": "ea7dce1bbd5b6dbb9f129e319e2351e6d30180b75ac32b97e623a992c03bdb36",
+    "tests/fixtures/win_keys/source-summary.json": "50bb04f5cc1011d0c077ca54f510869087f08456ab65881f55193623e282bc23",
+    "tests/fixtures/win_keys/source.json": "c2d65c80aa3c2fe83860ddb59ba7c33d8718fec58d6c3adc1ee1ee8b1938106e",
+    "tests/keyed_text.rs": "8dac5e6ea6ce2fa068827b5779c72adb9dd50ec0aed0766ab964e5cb8c14a09b",
+    "tests/win_keys.rs": "edbf86c71535ee18b1050a110010fb0f5d30177c55fef332378b68e41090578c",
+    "tests/win_run.rs": "255d115d2a81005dca11a2cbd6acc287b3a98594a52323efc431b587f4907489"
+  }
+}

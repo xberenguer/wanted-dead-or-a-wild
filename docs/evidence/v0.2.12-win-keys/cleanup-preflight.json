@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "terminal_build_handles": [
+    32487,
+    82713
+  ],
+  "retained_focused_binaries_verified": 3,
+  "installed_and_rollback_firmware_pairs_verified": true,
+  "installed_full_test_archive_verified": true
+}

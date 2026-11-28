@@ -14,11 +14,13 @@ for line in (here / 'SHA256SUMS').read_text().splitlines():
     digest, name = line.split('  ', 1)
     assert hashlib.sha256((here / name).read_bytes()).hexdigest() == digest, name
 out.mkdir(parents=True)
-for script in ['probe.cjs', 'registration-probe.cjs']:
+for script in ['probe.cjs', 'registration-probe.cjs', 'repeated-probe.cjs']:
     subprocess.run(['node', str(here / script), str(out)], check=True)
 for generated, frozen in [('line-source-traces.bin', 'shader-source.bin'),
-                          ('registration-source.bin', 'registration-source.bin')]:
+                          ('registration-source.bin', 'registration-source.bin'),
+                          ('repeat-source.bin', 'repeat-source.bin'),
+                          ('repeat-summary.json', 'repeat-summary.json')]:
     assert (out / generated).read_bytes() == (here / frozen).read_bytes(), frozen
 provenance = json.loads((here / 'provenance.json').read_text())
 assert hashlib.sha256((out / 'registration-summary.json').read_bytes()).hexdigest() == provenance['full_registration']['export_summary_sha256']
-print('Original shader and registration replays match; frozen source fixtures unchanged.')
+print('Original shader/registration/repeated-end oracles replay unchanged; repeated ends remain unported.')
