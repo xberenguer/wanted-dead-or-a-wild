@@ -8,7 +8,7 @@ The connected Waveshare runs **v0.2.8**: clearer feature-buy controls and main-m
 
 The retained-reel/larger-slot runtime remains an uninstalled study. Published firmware and the gameplay GIFs below remain v0.2.5 until the scheduled v0.2.10 checkpoint.
 
-Development **v0.2.9** now includes source-tested VS holder ownership and translated body/numeric rendering. It is not installed; native wiring remains pending. [Scope and checks](docs/VS_OWNERSHIP.md)
+Development **v0.2.9** now includes source-tested VS holder ownership and translated body/numeric rendering. The native owner is wired and compiles at1,192,016 bytes; guarded larger-slot installation and device acceptance remain pending. [Scope and checks](docs/VS_OWNERSHIP.md)
 
 ## Watch gameplay
 

@@ -13,8 +13,8 @@ current host-rendered pixel. See [device evidence](release/development-v0.2.8.js
 
 The published GitHub release remains **v0.2.5** until the scheduled v0.2.10
 checkpoint. Development v0.2.9 now integrates source-tested VS holder lifetime
-and translated body/numeric rendering in the library; firmware wiring and
-native acceptance remain pending. [VS ownership](docs/VS_OWNERSHIP.md)
+and translated body/numeric rendering in the library; the native owner is wired and the1,192,016-byte SDK candidate compiles.
+Guarded larger-slot installation and native acceptance remain pending. [VS ownership](docs/VS_OWNERSHIP.md)
 
 The corrected static Duel image is installed; its original four-second mascot loop, flicker/fades and complete entry choreography are unfinished. The genuine Train blue overlay still lacks its separate carriage/rails/fog/focus scene. Full ordinary wins, green paylines/countups, moving-object lifecycle/depth, other feature cinematics, lighting, audio synchronization and optical acceptance remain open. The historical corrected 25-glow Train sample averaged about **16.6 FPS**, below target. The final normal-mode instrumented Duel VS subset averaged about **28.23 FPS** over 254 intervals, with a 78.605 ms worst interval. The earlier 396abab sample (28.10 FPS over 380 intervals) remains historical; neither run measures heavy Train performance or establishes a minimum rate.
 
@@ -31,7 +31,7 @@ Original VS body, numeral motion and cue-routing scopes once allocated to v0.2.6
 | v0.2.6 | Profile frame times and audit unnecessary gameplay/save writes under fresh-zero boot, preserving preference durability. |
 | v0.2.7 | Improve memory/cache layout and asset loading within the measured device budget. |
 | v0.2.8 | Delivered clearer menu/bonus-buy focus and1% quiet startup on the existing app slot. |
-| v0.2.9 | Connect retained reel/VS ownership, movement, clipping and draw order; source library integration is host-checked, device wiring remains. |
+| v0.2.9 | Connect retained reel/VS ownership, movement, clipping and draw order; source/native wiring is checked and compiled; larger-slot installation and device acceptance remain. |
 | **v0.2.10** | **Connect source countups and original fonts; regular GitHub checkpoint.** |
 | v0.2.11 | Implement the authentic original preloader and progress presentation. |
 | v0.2.12 | Match the original startup splash/cards and quick continuation, retaining the requested device funding flow. |

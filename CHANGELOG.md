@@ -4,7 +4,7 @@
 
 - Integrate source-backed VS activation, callbacks, reset/disposal and same-registry next-spin ownership. Reject fresh seeding when prior VS ownership history is missing.
 - Add coherent body/numeric translation and detached-child suppression, preserving default compositor pixels and cache boundaries.
-- Twelve focused tests pass, including17 literal VS snapshots,12 quick-stop cases/49 snapshots,1390 frozen compositor cases and360 coverage cases. Native wiring and original fast-stop motion remain pending. [Scope](docs/VS_OWNERSHIP.md)
+- Twelve focused tests pass, including17 literal VS snapshots,12 quick-stop cases/49 snapshots,1390 frozen compositor cases and360 coverage cases. The actual firmware owner integration test also passes; a1,192,016-byte SDK candidate compiles. Guarded larger-slot installation, native acceptance and original fast-stop motion remain pending. [Scope](docs/VS_OWNERSHIP.md)
 
 ## v0.2.8 — installed and UI-tested
 

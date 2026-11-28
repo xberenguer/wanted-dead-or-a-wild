@@ -16,9 +16,17 @@ Twelve focused host tests pass: literal VS/quick-stop traces, real seeded paid
 VS→next-spin continuation with unchanged payment/RNG, ownership guards and pixel
 composition. Evidence is in evidence/v0.2.9-core/checks.json.
 
-This code is not yet connected to the firmware main. The device remains on the
-verified v0.2.8 UI build. Native arena/renderer wiring, linked size, supported
-slot installation, frame timing and optical acceptance remain open. Quick-stop
+The owner is now connected to every native input/tick, the single traversal
+clock and both backing/body draw passes. Anchored coverage masks are disabled
+for coherent retained VS scenes. One additional test drives the actual firmware
+owner through a genuine paid VS round and next spin, then verifies complete
+fallback on an unsupported scene.
+
+The SDK image compiles at1,192,016 bytes and exceeds the current app slot by
+77,904 bytes. It needs a guarded larger-slot installation with refreshed
+v0.2.8 baseline evidence. The device remains on the verified v0.2.8 UI build;
+slot installation, native frame timing and optical acceptance remain open.
+See [candidate evidence](../release/development-v0.2.9.json) for exact hashes. Quick-stop
 future semantics are implemented; original stop motion/phase futures still
 need connecting. Duel-feature scene ownership, full ordinary actor peers,
 Train foreground identity and full GPU material/stencil sampling are unfinished.

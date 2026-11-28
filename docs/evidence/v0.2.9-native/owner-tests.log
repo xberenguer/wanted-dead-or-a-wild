@@ -1,0 +1,59 @@
+   Compiling wanted-round v0.2.9 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+warning: constant `ALIGNMENT` is never used
+  --> tests/../firmware/src/reel_owner.rs:17:11
+   |
+17 | pub const ALIGNMENT: usize = core::mem::align_of::<Arena>();
+   |           ^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `MEMORY_BYTES` is never used
+  --> tests/../firmware/src/reel_owner.rs:18:11
+   |
+18 | pub const MEMORY_BYTES: usize = core::mem::size_of::<Arena>();
+   |           ^^^^^^^^^^^^
+
+warning: fields `draws` and `scope` are never read
+  --> tests/../firmware/src/reel_owner.rs:27:5
+   |
+25 | pub struct Owner<'a> {
+   |            ----- fields in this struct
+26 |     model: &'a mut Retained<OBJECTS, 17>,
+27 |     draws: &'a mut [depth::Draw; 35],
+   |     ^^^^^
+28 |     scope: &'a mut [Handle; OBJECTS],
+   |     ^^^^^
+
+warning: methods `invalidate` and `frame` are never used
+   --> tests/../firmware/src/reel_owner.rs:120:12
+    |
+ 34 | impl<'a> Owner<'a> {
+    | ------------------ methods in this implementation
+...
+120 |     pub fn invalidate(&mut self) {
+    |            ^^^^^^^^^^
+...
+140 |     pub fn frame<'s, D: RenderAssets + Copy>(
+    |            ^^^^^
+
+warning: function `camera` is never used
+   --> tests/../firmware/src/reel_owner.rs:160:4
+    |
+160 | fn camera() -> depth::Camera {
+    |    ^^^^^^
+
+warning: function `parent` is never used
+   --> tests/../firmware/src/reel_owner.rs:172:4
+    |
+172 | fn parent() -> depth::Parent {
+    |    ^^^^^^
+
+warning: `wanted-round` (test "reel_vs_firmware_owner") generated 6 warnings
+    Finished `release` profile [optimized] target(s) in 8.39s
+     Running tests/reel_vs_firmware_owner.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v029-core-checks/release/deps/reel_vs_firmware_owner-88c363a272532e4f)
+
+running 1 test
+test firmware_owner_keeps_base_vs_live_through_next_spin_and_falls_back_on_unknown_scene ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

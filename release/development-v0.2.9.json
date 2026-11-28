@@ -1,0 +1,49 @@
+{
+  "version": "0.2.9",
+  "status": "Compiled with connected VS owner; not flashed",
+  "source_equivalent_commit": "75f2022ab855f6e2b38f3ed2e5de412910bceb3b",
+  "source": {
+    "commit": "75f2022ab855f6e2b38f3ed2e5de412910bceb3b",
+    "fingerprints": "release/wanted-waveshare-v0.2.9.build.json"
+  },
+  "firmware": {
+    "filename": "wanted-waveshare-v0.2.9.bin",
+    "sha256": "a86c33172ffa8c239ca2a8cc49bb2327510e1884566ad881ccbaa155e871bf25",
+    "elf_sha256": "dceffeca0b2ebecc06fd65158e1129a0b8b06bd4ab95ba17a9a6d1e4e72ca7f2",
+    "bytes": 1192016,
+    "app_offset": "0x200000",
+    "app_slot": "ota0",
+    "app_limit_bytes": 5701632,
+    "current_ota1_overflow_bytes": 77904
+  },
+  "installation": {
+    "installed": false,
+    "readback_verified": false,
+    "current_device_version": "0.2.8"
+  },
+  "checks": {
+    "source_files_verified": 481,
+    "core_tests": 12,
+    "firmware_owner_integration_tests": 1,
+    "core_evidence": "docs/evidence/v0.2.9-core/checks.json",
+    "native_build_log": "docs/evidence/v0.2.9-native/sdk.log",
+    "owner_log": "docs/evidence/v0.2.9-native/owner-tests.log",
+    "native_gameplay_fps": null
+  },
+  "scope": [
+    "Each actual input/tick observes the same session; one update per animation traversal",
+    "Backing/body/numeric draws share immutable owner state; no draw advances callbacks",
+    "Anchored occlusion/background masks disabled for coherent retained VS scenes",
+    "Quiet startup1percent and freshzero session retained"
+  ],
+  "limits": [
+    "Larger-slot installation guard still needs currentv0.2.8 baseline and candidate refresh; olderv7 guard must refuse this state",
+    "No native boot/mapping/FPS/optical/audio acceptance yet",
+    "Fast-stop movement, feature-scene ownership and full actor peers remain incomplete",
+    "Original outcome probabilities unchanged/unrecovered"
+  ],
+  "evidence_sha256": {
+    "docs/evidence/v0.2.9-native/owner-tests.log": "a9719cf87cd13765319ca4726999e75a65f2c4fc0840ba6dfa1434eba6a88277",
+    "docs/evidence/v0.2.9-native/sdk.log": "0c30b47ab2beddb7c983138e21701af1484eac491675315cbeb3f16815001e45"
+  }
+}
