@@ -30,3 +30,8 @@ See [candidate evidence](../release/development-v0.2.9.json) for exact hashes. Q
 future semantics are implemented; original stop motion/phase futures still
 need connecting. Duel-feature scene ownership, full ordinary actor peers,
 Train foreground identity and full GPU material/stencil sampling are unfinished.
+
+The full all-targets host suite now passes444 tests across67 executables.
+The linked CPU0 stack region is140,444 bytes; Owner::initialize reserves3,392
+bytes in its prologue. These static sizes do not establish call-chain or native
+high-water usage. See evidence/v0.2.9-native for logs and scope.

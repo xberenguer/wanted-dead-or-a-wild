@@ -1,0 +1,15 @@
+{
+  "main_stack_linked_bytes": 140444,
+  "functions": [
+    {
+      "address": "420cc930",
+      "symbol": "_RNvMNtCs7KCV7NfOmox_16wanted_waveshare10reel_ownerNtB2_5Owner10initialize",
+      "prologue": [
+        "420cc930:\t1a8136        \tentry\ta1, 0xd40",
+        "420cc933:\t07bd      \tmov.n\ta11, a7",
+        "420cc935:\t1f6152        \ts32i\ta5, a1, 124"
+      ]
+    }
+  ],
+  "scope": "Static link/prologue sizes only; not call-chain/high-water proof"
+}

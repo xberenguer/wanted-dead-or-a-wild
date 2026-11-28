@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "tests": 444,
+  "failed": 0,
+  "test_executables": 67,
+  "ignored": 0,
+  "command": "cargo +stable test --release --locked --offline --all-targets --jobs 2",
+  "log_sha256": "b17574633fd313e3bb09b2aa43fd0c0f252857a43c6a2ec1cfcf380de8443f4e",
+  "warnings_present": true,
+  "scope": "Complete host all-targets suite; not physical device acceptance"
+}

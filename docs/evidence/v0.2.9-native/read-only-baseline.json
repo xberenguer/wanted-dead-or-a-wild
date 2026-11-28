@@ -1,0 +1,28 @@
+{
+  "snapshot_verified": true,
+  "native_return_verified": true,
+  "programming_attempted": false,
+  "continuous_rom_halt_verified": false,
+  "errors": [],
+  "actual_preferences": {
+    "saved": true,
+    "sequence": 15393,
+    "volume_percent": 1,
+    "sound": true,
+    "music": false,
+    "quiet": true,
+    "fresh_credits": 0,
+    "active_auto": 0
+  },
+  "backup_bytes": 33554432,
+  "known_asset_payloads_verified": 11,
+  "native_return": {
+    "version": "0.2.8",
+    "volume_percent": 1,
+    "credits": 0,
+    "active_auto": 0,
+    "screen": "Startup"
+  },
+  "scope": "Actual read-only full-flash backup and source-asset comparisons, followed by controlled return to v0.2.8; not v0.2.9 installation or atomic/uninterrupted-ROM proof",
+  "collector_sha256": "ba855cd719a5cbdc2eef54fd1f645777df113e836e305a10c8ff61be07a26116"
+}

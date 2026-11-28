@@ -28,7 +28,13 @@
     "core_evidence": "docs/evidence/v0.2.9-core/checks.json",
     "native_build_log": "docs/evidence/v0.2.9-native/sdk.log",
     "owner_log": "docs/evidence/v0.2.9-native/owner-tests.log",
-    "native_gameplay_fps": null
+    "native_gameplay_fps": null,
+    "full_host_tests": 444,
+    "full_host_executables": 67,
+    "full_host_evidence": "docs/evidence/v0.2.9-native/all-host-tests.json",
+    "read_only_baseline_evidence": "docs/evidence/v0.2.9-native/read-only-baseline.json",
+    "full_flash_backup_bytes": 33554432,
+    "physical_asset_payloads_matched": 11
   },
   "scope": [
     "Each actual input/tick observes the same session; one update per animation traversal",
@@ -44,6 +50,16 @@
   ],
   "evidence_sha256": {
     "docs/evidence/v0.2.9-native/owner-tests.log": "a9719cf87cd13765319ca4726999e75a65f2c4fc0840ba6dfa1434eba6a88277",
-    "docs/evidence/v0.2.9-native/sdk.log": "0c30b47ab2beddb7c983138e21701af1484eac491675315cbeb3f16815001e45"
+    "docs/evidence/v0.2.9-native/sdk.log": "0c30b47ab2beddb7c983138e21701af1484eac491675315cbeb3f16815001e45",
+    "docs/evidence/v0.2.9-native/all-host-tests.json": "eb53a4700843ddf9db6e6dae5f373181918cc31bd48d54a53788780bebb83ef2",
+    "docs/evidence/v0.2.9-native/all-host-tests.log": "b17574633fd313e3bb09b2aa43fd0c0f252857a43c6a2ec1cfcf380de8443f4e",
+    "docs/evidence/v0.2.9-native/stack-static.json": "72b91854e0d7eaef9eed2f3becedb704e41f4197bfd683347688a0ea9752300e",
+    "docs/evidence/v0.2.9-native/read-only-baseline.json": "cd157f82a6f3ffe19e570f978d76aab681bc82aba7590e4c71b5b0b2f5f5c264"
+  },
+  "static_stack": {
+    "linked_cpu0_region_bytes": 140444,
+    "owner_initialize_frame_bytes": 3392,
+    "native_high_water_measured": false,
+    "evidence": "docs/evidence/v0.2.9-native/stack-static.json"
   }
 }
