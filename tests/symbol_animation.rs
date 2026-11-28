@@ -600,3 +600,278 @@ fn pooled_object_reuse_retains_its_queue_and_duration_without_retargeting() {
         assert_eq!(m.state(reused).unwrap().references, None);
     });
 }
+
+#[test]
+fn presentation_races_use_real_pooled_activity_and_requested_catalog_loop_with_overrides() {
+    use wanted_round::{
+        animation_presentation as ap, presentation_instances as pi,
+        presentation_timers::{Cursor, TimerPool},
+        reel_objects::{Fresh, Provenance, Registration, Retained},
+        win_key::Key,
+    };
+    type Owner = pi::Instances<8, 8, 8, 8, 192, 1, 8>;
+    type Front = ap::Presentations<8, 8>;
+    fn drain(
+        scope: ap::Scope,
+        f: &mut Front,
+        o: &mut Owner,
+        e: &mut Engine,
+        b: &mut Bank<'_, '_>,
+        g: &mut Graph,
+        m: &mut Retained<4, 2>,
+        h: wanted_round::reel_objects::Handle,
+        callbacks: &mut Vec<ap::Callback>,
+        timers: &mut TimerPool<8, 1>,
+        complete: &mut usize,
+    ) {
+        while let Some(event) = f.next_event(scope, o).unwrap() {
+            match event {
+                ap::Event::Activate { symbol, front, .. } => {
+                    assert_eq!(symbol, Symbol::pooled(h));
+                    assert!(!front);
+                    m.activate_after_front_work(h).unwrap();
+                }
+                ap::Event::Play {
+                    cell,
+                    symbol,
+                    name,
+                    delay,
+                } => {
+                    let s = e
+                        .begin_play(symbol, name, delay, Future::Observed(cell.value()))
+                        .unwrap();
+                    while let Some(Event::Complete(tag)) = e.next_event(s, b, g).unwrap() {
+                        assert_eq!(tag, cell.value());
+                        if let Some(child) = f.begin_symbol_done(cell).unwrap() {
+                            drain(child, f, o, e, b, g, m, h, callbacks, timers, complete)
+                        }
+                    }
+                    f.play_result(
+                        scope,
+                        e.state(symbol).unwrap().duration,
+                        b.requested_loop(symbol, name).unwrap(),
+                    )
+                    .unwrap();
+                }
+                ap::Event::Schedule {
+                    callback,
+                    reg,
+                    seconds,
+                } => {
+                    callbacks.push(callback);
+                    timers
+                        .schedule_source(reg, seconds, callbacks.len() as u32)
+                        .unwrap()
+                }
+                ap::Event::Deactivate { symbol, front, .. } => {
+                    assert_eq!(symbol, Symbol::pooled(h));
+                    assert!(!front);
+                    m.deactivate(h).unwrap()
+                }
+                ap::Event::Complete(_) => *complete += 1,
+                ap::Event::Returned(_) | ap::Event::Publish { .. } => {}
+            }
+        }
+    }
+    for requested_loop in [false, true] {
+        let mut retained_storage = Box::<Retained<4, 2>>::new_uninit();
+        let m = Retained::initialize(
+            &mut retained_storage,
+            &[
+                Registration {
+                    kind: 1,
+                    preallocate: 1,
+                },
+                Registration {
+                    kind: 6,
+                    preallocate: 1,
+                },
+            ],
+            Provenance::NativePolicy { sha256: [7; 32] },
+        )
+        .unwrap();
+        let h = m
+            .checkout(
+                1,
+                Fresh {
+                    x: 0.,
+                    y: 0.,
+                    z: 0.,
+                    resting_z: 0.,
+                    visible: true,
+                    layer: 0,
+                    flags: 2,
+                    stenciled: None,
+                },
+            )
+            .unwrap();
+        m.parent_write(h, true).unwrap();
+        let mut os = Box::<Owner>::new_uninit();
+        let o = Owner::initialize(&mut os).unwrap();
+        o.register(
+            0,
+            pi::Config {
+                duration: None,
+                has_end_duration: false,
+                indefinite: false,
+            },
+        )
+        .unwrap();
+        let key = Key::native(Some(1), 1, 1, 100, None, None, None).unwrap();
+        let call = o
+            .begin_create(0, &key, pi::Win(0x1_0000_0001), Some(4))
+            .unwrap();
+        let mut instance = None;
+        while let Some(event) = o.next_event(call).unwrap() {
+            if let pi::Event::Created(h) = event {
+                instance = Some(h)
+            }
+        }
+        let instance = instance.unwrap();
+        let mut fs = Box::<Front>::new_uninit();
+        let f = Front::initialize(&mut fs).unwrap();
+        let mut callbacks = Vec::new();
+        let mut timers = TimerPool::<8, 1>::new();
+        let mut complete = 0;
+        small_bank(|e, original, g| {
+            let mut clips = [original.clips[0]; 2];
+            clips[1].fps = 10.;
+            clips[1].looping = true;
+            let mut definitions = [
+                Definition {
+                    name: Name(1),
+                    tile: None,
+                    clip: 0,
+                },
+                Definition {
+                    name: Name(2),
+                    tile: None,
+                    clip: 1,
+                },
+            ];
+            let bindings = [
+                Binding {
+                    symbol: None,
+                    name: Name(1),
+                    definition: 0,
+                },
+                Binding {
+                    symbol: None,
+                    name: Name(2),
+                    definition: 1,
+                },
+            ];
+            let styles = [original.styles[0]; 2];
+            let b = &mut Bank {
+                bindings: &bindings,
+                definitions: &mut definitions,
+                clips: &mut clips,
+                styles: &styles,
+            };
+            let (requested, effective) = if requested_loop {
+                (Name(2), Name(1))
+            } else {
+                (Name(1), Name(2))
+            };
+            e.set_override(Symbol::pooled(h), Some(effective)).unwrap();
+            assert!(!b.requested_loop(Symbol::pooled(h), Name(99)).unwrap());
+            let (cell, scope) = f
+                .begin_present(
+                    o,
+                    instance,
+                    Symbol::pooled(h),
+                    0,
+                    0.,
+                    ap::Config {
+                        duration: ap::Duration::Undefined,
+                        name: requested,
+                        bring_to_front: false,
+                    },
+                    false,
+                )
+                .unwrap();
+            drain(
+                scope,
+                f,
+                o,
+                e,
+                b,
+                g,
+                m,
+                h,
+                &mut callbacks,
+                &mut timers,
+                &mut complete,
+            );
+            let scope = f.begin_observe(cell).unwrap();
+            drain(
+                scope,
+                f,
+                o,
+                e,
+                b,
+                g,
+                m,
+                h,
+                &mut callbacks,
+                &mut timers,
+                &mut complete,
+            );
+            assert_eq!(m.state(h).unwrap().references, Some(1));
+            assert_eq!(o.config(0).unwrap().indefinite, requested_loop);
+            let duration = e.state(Symbol::pooled(h)).unwrap().duration.unwrap();
+            assert_eq!(o.view(instance).unwrap().metrics.run, Some(duration));
+            assert_eq!(duration, if requested_loop { 3. / 35. } else { 3. / 10. });
+            let update = e.begin_update(Symbol::pooled(h), 1.).unwrap();
+            let mut emitted = 0;
+            while let Some(Event::Complete(token)) = e.next_event(update, b, g).unwrap() {
+                assert_eq!(token, cell.value());
+                emitted += 1;
+                let scope = f.begin_symbol_done(cell).unwrap().unwrap();
+                drain(
+                    scope,
+                    f,
+                    o,
+                    e,
+                    b,
+                    g,
+                    m,
+                    h,
+                    &mut callbacks,
+                    &mut timers,
+                    &mut complete,
+                )
+            }
+            assert_eq!(emitted, 1);
+            assert_eq!(complete, 1);
+            assert_eq!(
+                m.state(h).unwrap().references,
+                if requested_loop { Some(1) } else { None }
+            );
+            assert_eq!(timers.live(), 2);
+            for _ in 0..2 {
+                let mut cursor = Cursor::new(0, 2.).unwrap();
+                while let Some(id) = timers.next_expired(&mut cursor) {
+                    if let Some(scope) = f.begin_timer(callbacks[id as usize - 1]).unwrap() {
+                        drain(
+                            scope,
+                            f,
+                            o,
+                            e,
+                            b,
+                            g,
+                            m,
+                            h,
+                            &mut callbacks,
+                            &mut timers,
+                            &mut complete,
+                        )
+                    }
+                }
+            }
+            assert_eq!(timers.live(), 0);
+            assert_eq!(complete, 1);
+            f.release(cell).unwrap();
+        });
+    }
+}

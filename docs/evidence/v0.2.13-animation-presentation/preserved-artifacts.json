@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "sha256": {
+    "v013-menu/artifacts/wanted-v0.2.13.bin": "9ee4848990c1478dda8bd788a2ae2fdbc82389f81cc768c1100cce8160efe2c5",
+    "v013-menu/artifacts/wanted-v0.2.13.elf": "3588d43429b693d7f65c4a2dadfd806aa4d8dd5c562c0076cdda656a6cec43f7",
+    "v012-native-artifacts/wanted-v0.2.12.bin": "4c61d566bb1ec365689273619c61ffcb7e668f1b44feaf7c26f0a087dca5cf35",
+    "v012-native-artifacts/wanted-v0.2.12.elf": "e8f71b1c3f08b81c116cdaca3586494494429840c33fc1dbffce3fe06f0bdb00",
+    "rtp-rebalance/host-executables.tar.gz": "c413033eeaa9b198e034888db8786eab99b4ea74bb2020067b3cbd234a59420b"
+  },
+  "focused_executables": {
+    "animation_presentation-c2441831aa11a08f": "019f84a3c5a3d1ab9f37bf0821b7db098f6456044cdc39623a16f894d70f968b",
+    "symbol_animation-e5bd7184d6071680": "ef7923529f75cda2a7225a03889e8487235f197cc94830f314f1d66aa657322b",
+    "animation_presentation-d9202b4b5b58be08": "25b6115470368331ec57a0c0ebef0205c4889332a65506b1cbb9b3d4b0543c93",
+    "symbol_animation-a226a8d400348999": "b3fcab1a1605f785c2138ce9ceff48aec8f5816d8a568da2cd6d895224207f96"
+  }
+}

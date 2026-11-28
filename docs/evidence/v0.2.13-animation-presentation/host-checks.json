@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "tests": 566,
+  "executables": 92,
+  "features": [
+    "rng-self-test"
+  ],
+  "profile": {
+    "opt-level": 1,
+    "debug": 0
+  },
+  "command": "CARGO_PROFILE_TEST_OPT_LEVEL=1 CARGO_PROFILE_TEST_DEBUG=0 cargo +stable test --locked --offline --all-targets --features rng-self-test --target-dir ../../work/animation-present/host-build",
+  "scope": "Complete host suite; no new live-device acceptance, firmware flash or GitHub publication"
+}

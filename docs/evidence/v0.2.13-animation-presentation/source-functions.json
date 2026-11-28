@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "literal_functions": 15,
+  "all_literals_found_in_cached_original": true,
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "scope": "Literal SymbolAnimation.presentSymbol with common Kc instance lifecycle and Component timer methods; literal G.or and G.first with controlled one-shot/lazy future and activity/animator/publication leaves. Kc.start selection/join and full future classes are outside this fixture."
+}

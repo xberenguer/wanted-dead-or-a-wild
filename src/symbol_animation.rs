@@ -73,6 +73,24 @@ pub struct Bank<'a, 'b> {
     pub clips: &'a mut [Animation<'b>],
     pub styles: &'a [Style],
 }
+impl Bank<'_, '_> {
+    /// SymbolAnimation reads the requested catalog name after playAnimation;
+    /// an animator override changes playback/duration but not this loop flag.
+    pub fn requested_loop(&self, symbol: Symbol, name: Name) -> Result<bool, Error> {
+        let Some(binding) = self
+            .bindings
+            .iter()
+            .find(|b| b.name == name && b.symbol.is_none_or(|s| s == symbol))
+        else {
+            return Ok(false);
+        };
+        let definition = self
+            .definitions
+            .get(binding.definition)
+            .ok_or(Error::Input)?;
+        Ok(self.clips.get(definition.clip).ok_or(Error::Input)?.looping)
+    }
+}
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Node {
     pub position: [f64; 3],

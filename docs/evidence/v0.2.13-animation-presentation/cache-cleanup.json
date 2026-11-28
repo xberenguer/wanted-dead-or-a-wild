@@ -1,0 +1,33 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/animation-present",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 7168000000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/animation-present/xtensa-build",
+      "logical_bytes": 108324118,
+      "last_modified": 1795876568.0148938
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/animation-present/host-build",
+      "logical_bytes": 2405313226,
+      "last_modified": 1795876495.7992957
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/animation-present/xtensa-build",
+      "logical_bytes": 108324118,
+      "last_modified": 1795876568.0148938
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/animation-present/host-build",
+      "logical_bytes": 2405313226,
+      "last_modified": 1795876495.7992957
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9584640000,
+  "reclaimed_bytes": 2416640000
+}

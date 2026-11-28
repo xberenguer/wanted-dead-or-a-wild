@@ -123,6 +123,15 @@ impl<const N: usize, const BANKS: usize> TimerPool<N, BANKS> {
         if !seconds.is_finite() || seconds < 0. {
             return Err(Error::Delay);
         }
+        self.schedule_source(bank, seconds, tag)
+    }
+    /// Literal Component.after input. NaN/infinite timers remain scheduled;
+    /// negative timers expire on the next update, as in the original client.
+    /// Prefer schedule for callers whose input domain must be validated.
+    pub fn schedule_source(&mut self, bank: u8, seconds: f64, tag: u32) -> Result<(), Error> {
+        if BANKS == 0 || BANKS > 256 || bank as usize >= BANKS {
+            return Err(Error::Bank);
+        }
         if N > u16::MAX as usize {
             return Err(Error::Capacity);
         }

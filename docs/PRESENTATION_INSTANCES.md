@@ -41,6 +41,8 @@ mapped, incomplete or referenced instances. It never evicts to fit a resource
 limit; capacity errors must be handled explicitly by the native coordinator.
 Handles are never reused during an owner lifetime.
 
+[Per-symbol animation flow](ANIMATION_PRESENTATION.md) now connects this owner
+to retained animation and timer races at the explicit effect boundary.
 [Original-method fixture](../tests/fixtures/presentation_instances/README.md)
 defines the verified boundary and controlled leaves. Full animation/timer races,
 subscriber ordering, activity ownership, phase joins, drawing and the Game gate

@@ -1,0 +1,21 @@
+   Compiling wanted-round v0.2.13 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.08s
+     Running tests/animation_presentation.rs (../../work/animation-present/host-build/debug/deps/animation_presentation-c2441831aa11a08f)
+
+running 3 tests
+test literal_component_after_nonfinite_and_negative_delays_match ... ok
+test timers_survive_early_symbol_resolution_and_stale_tokens_cannot_complete_a_new_cell ... ok
+test original_present_symbol_metrics_activity_races_and_reentrant_callbacks_match ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/symbol_animation.rs (../../work/animation-present/host-build/debug/deps/symbol_animation-e5bd7184d6071680)
+
+running 4 tests
+test suspended_old_map_members_cannot_be_released_during_nested_cancellation ... ok
+test pooled_object_reuse_retains_its_queue_and_duration_without_retargeting ... ok
+test presentation_races_use_real_pooled_activity_and_requested_catalog_loop_with_overrides ... ok
+test original_named_maps_queues_overlays_callbacks_and_shared_descriptors_match ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.07s
+

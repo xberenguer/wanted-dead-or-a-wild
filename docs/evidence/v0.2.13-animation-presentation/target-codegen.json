@@ -1,0 +1,102 @@
+{
+  "configuration": {
+    "cell_continuations": 256,
+    "suspended_calls": 16,
+    "owner": "Instances<768,64,128,16,192,147,32>"
+  },
+  "sizes": {
+    "wanted_animation_presentations_bytes": 11408,
+    "wanted_animation_presentations_event_bytes": 24,
+    "wanted_current_instances_bytes": 58488,
+    "wanted_current_lines_bytes": 360224,
+    "wanted_current_symbols_bytes": 65936,
+    "wanted_current_texts_bytes": 298784,
+    "wanted_current_timers_bytes": 12880
+  },
+  "component_total_bytes": 807720,
+  "historical_installed_free_psram_bytes": 891728,
+  "planning_remainder_bytes": 84008,
+  "frames": [
+    {
+      "symbol": "_RNvMs0_NtCsjJ35ykBksse_12wanted_round22presentation_instancesINtB5_9InstancesKj300_Kj40_Kj80_Kj10_E4viewCsdoYA2e9vVBp_35wanted_animation_presentation_check",
+      "frame_bytes": 80
+    },
+    {
+      "symbol": "_RNvXs1_NtCsjJ35ykBksse_12wanted_round22animation_presentationINtNtB7_22presentation_instances9InstancesKj300_Kj40_Kj80_Kj10_ENtB5_13InstanceStore6retainCsdoYA2e9vVBp_35wanted_animation_presentation_check",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RNvXs1_NtCsjJ35ykBksse_12wanted_round22animation_presentationINtNtB7_22presentation_instances9InstancesKj300_Kj40_Kj80_Kj10_ENtB5_13InstanceStore8unretainCsdoYA2e9vVBp_35wanted_animation_presentation_check",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_animation_presentations_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_animation_presentations_event_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_animation_presentations_init",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_animation_presentations_next",
+      "frame_bytes": 320
+    },
+    {
+      "symbol": "wanted_animation_presentations_observe",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_animation_presentations_release",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_animation_presentations_result",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_animation_presentations_start",
+      "frame_bytes": 208
+    },
+    {
+      "symbol": "wanted_animation_presentations_symbol",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_animation_presentations_timer",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_current_instances_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_current_lines_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_current_symbols_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_current_texts_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_current_timers_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_requested_loop",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_schedule_source_timer",
+      "frame_bytes": 32
+    }
+  ],
+  "scope": "No_std Xtensa component code generation only; candidate capacity not a full native scene bound or linked memory/stack/FPS acceptance"
+}

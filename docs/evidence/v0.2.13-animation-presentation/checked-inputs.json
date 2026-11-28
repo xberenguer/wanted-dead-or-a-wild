@@ -1,0 +1,21 @@
+{
+  "scope": "Exact source and fixture inputs checked; not a new installed firmware snapshot",
+  "sha256": {
+    "src/lib.rs": "fc290304d2cf64103085a9e87c9571e1ca1bd729c3af45fe9fcc0324cd63f562",
+    "src/animation_presentation.rs": "36cba2e6aac05ff9e057f881582c7bbb5aacdc1c0291905f0b3d56df59806d53",
+    "src/presentation_instances.rs": "b46739cb731a2398e8f4e8410ddfbe0afc613ba4bd77351b8a02fe87a80c2ac9",
+    "src/presentation_timers.rs": "977f919c4194989e0a39dc55a1d2cc4b9829039ffba12b244541391ceb80b6ab",
+    "src/symbol_animation.rs": "ad77a8a5ef628b64462ee6246a6e45cea06da21119dd4e382f00f5f6d59fe135",
+    "tests/animation_presentation.rs": "69a0391d2112d628e1bd68b12d771494f074e7246b7d21a299e6f9f49bdf7ed1",
+    "tests/symbol_animation.rs": "5b621f0caee424f3f4bfb13a1c1013b801484f244f308ce85126a0e93d337df2",
+    ".github/workflows/host.yml": "f4c326d62c381ea81e6119893acb77a58fccd16c0eec736faf2c16b5b3f1c9cc",
+    "Cargo.toml": "658fcee347a752409daa2402d5f5710ea19103f2dd7dc2767ca5b9b047da93da",
+    "Cargo.lock": "1ee69dee8b54c20ad41cfe92a4cdd2dd3425eb34edaf32bdc99263ecacbe6cfc",
+    "tests/fixtures/animation_presentation/probe.cjs": "fb2232b926372271f5c348a9ea0515ec7f72fd5ec9a8489fb9a9208668828448",
+    "tests/fixtures/animation_presentation/timer_edges.cjs": "b6611714f26e1e169896c00bd8b79cf6c0a83c84eb2c79a06bf55a12f0d50944",
+    "tests/fixtures/animation_presentation/source.json": "b58275b6b3f781169623dcb8ea1da7c747517ccb50e54dd5c0a07d71e5ed7734",
+    "tests/fixtures/animation_presentation/README.md": "fec107b49913c03b508ff0e357d3fcfd34cf690e08b3a03ca8b12ede8415aa2f",
+    "tests/fixtures/animation_presentation/goldens.txt": "bc0f9416f8cb61804c7ab2a7f7eb41f6930fd1a1e574190227772e7c97c405d8",
+    "tests/fixtures/animation_presentation/timer-edges.txt": "fc439d45b81173eacd7c1d00e5a3b76e2387642f8efe717f37709a9ac6f39c4a"
+  }
+}
