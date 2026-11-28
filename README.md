@@ -6,7 +6,7 @@ A Rust, offline, play-money recreation of **Wanted Dead or a Wild**. The current
 
 The connected Waveshare now runs **v0.2.7**, with full app readback, saved 1% sound/music-off reboot and all 217,156 startup pixels verified. **410 host tests and 40 standalone firmware tests pass.** Gameplay performance and broader physical acceptance remain pending. GitHub publication and the gallery below remain v0.2.5 until the next scheduled checkpoint. [Current device evidence](release/development-v0.2.7.json)
 
-Local **v0.2.8** adds retained reel backings and compiles at 1,167,296 bytes; **433 host and 40 standalone tests pass**. It requires a guarded move to the existing larger app slot and has not been installed. [Candidate and limits](release/development-v0.2.8.json), [reel lifecycle](docs/REEL_LIFECYCLE.md).
+Local **v0.2.8** adds retained reel backings and clearer feature-buy/menu focus, compiling at 1,167,408 bytes. The retained-reel candidate passed **433 host and 40 standalone tests**; the requested UI revision passed **23 focused tests and 33 preview-state reviews**. It requires a guarded move to the existing larger app slot and has not been installed. [Candidate and limits](release/development-v0.2.8.json), [reel lifecycle](docs/REEL_LIFECYCLE.md).
 
 ## Watch gameplay
 

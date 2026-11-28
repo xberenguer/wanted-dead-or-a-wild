@@ -1,0 +1,68 @@
+{
+  "status": "PASS within source/artifact review scope; no remaining source blocker found",
+  "scope": "Independent read-only refresh; no collector/inspector/test/device invocation; no production or guard-source edits",
+  "collector_sha256": "7874898f346e58f360c1fc37cb20316eebbf9224790923084b2745475e01485e",
+  "declared_source_commit": "bd75a41039fc3650522126b8b901b1f9f56cf479",
+  "artifacts": {
+    "work/ui-focus-build/wanted-v0.2.8.bin": {
+      "bytes": 1167408,
+      "sha256": "0c24f2eef0a28ad8deb2bc6d179a84b1d21db04d026f50904d84c94e4c8cbe41"
+    },
+    "work/ui-focus-build/wanted-v0.2.8.elf": {
+      "bytes": 4468460,
+      "sha256": "978b60cc893f1d151c6d52ad46d902bfe8302cf542cbc5cdd601ccbdccebb588"
+    },
+    "outputs/wanted-round/release/menu-focus-v0.2.8/build.json": {
+      "bytes": 55772,
+      "sha256": "e989c21e81ced64c379b9111e6828d7978c833a8e12f9c54e25591e60f409666"
+    },
+    "outputs/wanted-round/release/current.json": {
+      "bytes": 10437,
+      "sha256": "e9b2f1b5c01e64c62cc7a79202bba6a03357cd1ef0affeb5792ebe7c83f6e6ca"
+    },
+    "work/ota0-staging-planner/runtime-freeze.json": {
+      "bytes": 1604,
+      "sha256": "aa689b8b08a570590d4e0274b34d21135e34e9f504b74c43183bcd5bde846db7"
+    }
+  },
+  "read_only_checks": {
+    "guard_files": 18,
+    "all_guard_sources_match": true,
+    "compiled_input_count": 477,
+    "all_compiled_inputs_match": true,
+    "exact_asset_count": 11,
+    "all_asset_sources_match": true,
+    "secure_version": 0,
+    "descriptor_matches_actual_elf": true
+  },
+  "resolved_findings": [
+    {
+      "id": "guard_sources",
+      "line": 24,
+      "status": "RESOLVED: exact reviewed aa689b8b manifest and18 hashes before imports, recheck before collection"
+    },
+    {
+      "id": "asset_manifest",
+      "line": 68,
+      "status": "RESOLVED: exact e9b2f1b5 metadata SHA, exact11 keys, captured before port selection and equality recheck before byte comparisons"
+    }
+  ],
+  "source_boundaries": {
+    "explicit_collect_only": 257,
+    "actual_security_read": 162,
+    "quiet_inspection": 170,
+    "all_payload_bytes": 195,
+    "backend_free_dry_run": 223,
+    "quiet_recovery_gate": 235
+  },
+  "owner_test_scope": "Owner reports477-input default dry-run passing and3 synthetic boundary checks; this reviewer did not rerun tests or treat mock results as hardware evidence.",
+  "native_limits": [
+    "Per-command verified ROM reentries and after:no_reset policy do not independently establish uninterrupted ROM halt across USB close/reopen or power loss.",
+    "No fresh physical security/fullflash snapshot/stage/readback/selector/mapped-slot/ELF/nonce acceptance was performed in this review.",
+    "Current device remains the previously verified v7 until root executes separate authorized operations; this report does not claim v8 installed."
+  ],
+  "hardware_calls": 0,
+  "tests_rerun": false,
+  "production_edits": false,
+  "guard_sources_changed": false
+}

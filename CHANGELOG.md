@@ -7,7 +7,8 @@
 - Produce explicitly versioned firmware and build receipts. Validate the actual ELF, descriptor version/project and partition capacity; preserve prior artifacts on failed promotion. Eleven artifact/pipeline tests and a real SDK old-slot rejection pass.
 - Connect persistent native backing objects, seven-row margins, pooled handles, source depth/replacement/end-reel rules and delayed stencil callbacks. Observe each actual input/tick but update once per animation traversal; both drawing buffers remain read-only.
 - Keep complete existing rendering for incoherent frames and permanently unsupported/faulted sessions. VS/feature/fast-stop and real win-actor ownership still need their source lifecycles; no registry reseeding or invented callbacks.
-- Full SDK image: **1,167,296 bytes**, intended for the separately guarded existing ota0 slot. **433 host tests, 40 standalone firmware tests and three source replays pass.** No v0.2.8 native acceptance yet; installed build remains v0.2.7. [Candidate evidence](release/development-v0.2.8.json)
+- Make the focused +/- control, BUY/CONFIRM and all main-menu rows clearly visible with light selection fills or a dark outline. Retain the original card art/colors; Startup, Credits and Volume stay pixel-identical. Review all 33 UI states and pass 23 focused tests, including every pixel in all 54 full/compact diagnostics.
+- Full SDK image: **1,167,408 bytes**, intended for the separately guarded existing ota0 slot. **433 host tests, 40 standalone firmware tests and three source replays passed before the UI revision; 23 focused tests pass after it.** No v0.2.8 native acceptance yet; installed build remains v0.2.7. [Candidate evidence](release/development-v0.2.8.json)
 
 ## v0.2.7 — installed and smoke-tested
 

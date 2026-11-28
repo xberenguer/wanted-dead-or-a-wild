@@ -1,0 +1,208 @@
+{
+  "scope": "Controlled host UI previews only; not native captures or natural gameplay",
+  "states": [
+    {
+      "state": "buy-Collect-Buy",
+      "changed_pixels": 1578,
+      "before_sha256": "790502110140bbf51ba96aa23026c144114b8142bf737886ff072fb4a4e77510",
+      "after_sha256": "af3893ac6cf3894bc99443c79398164dc45c6a4cb643f25dc7c0513462987c34"
+    },
+    {
+      "state": "buy-Collect-DecreaseBet",
+      "changed_pixels": 1525,
+      "before_sha256": "21f40e66640d735b3cd8a0bda241ddf5a0e13d7ef8398eaecb73eae9e4685a31",
+      "after_sha256": "cd7a06b2ce2a7625d18615d61e4cfbc16d527d020369840e21be762c283d183b"
+    },
+    {
+      "state": "buy-Collect-IncreaseBet",
+      "changed_pixels": 1516,
+      "before_sha256": "bcdf815db02b69c71b469cf8c492e78849975f5662d7b1e5aa651bae69bcdb23",
+      "after_sha256": "074afba6dbde1c5da5381b5dfe531d0eac73cb3e474a8f28cbfada2acfeeddfb"
+    },
+    {
+      "state": "buy-Duel-Buy",
+      "changed_pixels": 1578,
+      "before_sha256": "791041675b28c6d224c082d2d7a8185a30c9e2aa70413fa3a90e159b627e7e3a",
+      "after_sha256": "e5453b9dd5b042c9dc37c502cfb13b11dfb1fc373fafe632a07d0ff178321ff4"
+    },
+    {
+      "state": "buy-Duel-DecreaseBet",
+      "changed_pixels": 1525,
+      "before_sha256": "b3ba41ec3076a2b89621261cd19fca8eb8cab686531ede07c1f3d2ee7ef93d1f",
+      "after_sha256": "c7cfbd18d22869672bdec8def9eb30584b74c9acd382e48bdb3cf8824fea1a8b"
+    },
+    {
+      "state": "buy-Duel-IncreaseBet",
+      "changed_pixels": 1516,
+      "before_sha256": "16ca03912bda76f52d8e9a79b73f6699125e0e9adc0cd0ae8b9712759003d4e3",
+      "after_sha256": "53022c7185b2adaf55213ca04f0c3612b9673d30bbea2919994f83a347fb17a6"
+    },
+    {
+      "state": "buy-Train-Buy",
+      "changed_pixels": 1578,
+      "before_sha256": "32286fc569e4f93a7b79d926eb1cdcf852c931cf79bcb64e689f548182f7ca65",
+      "after_sha256": "a7aebab58a77626c1f116269724c35b002e55bafa8333731a68f453d1cc6958f"
+    },
+    {
+      "state": "buy-Train-DecreaseBet",
+      "changed_pixels": 1525,
+      "before_sha256": "d59a1b10ef6dbf418b5275b3e61831ac174469080352a6b7bb2832719fb9b261",
+      "after_sha256": "6c66d9ffc16b0458f423801eb6c69382461418fce8f82e08d151b737f75aedab"
+    },
+    {
+      "state": "buy-Train-IncreaseBet",
+      "changed_pixels": 1516,
+      "before_sha256": "5f188707a178e081cb6350a3aa6babd1d103c1441e7efe5f6d0094e757a4b6fc",
+      "after_sha256": "a538bdefd376e310357d908cf32065f8f62250c648b01c1867c5e12dc643c7db"
+    },
+    {
+      "state": "credits",
+      "changed_pixels": 0,
+      "before_sha256": "5fcd9a1254df74a02feed9b4ba752815efcbd2cd6c84ed26163b60c9a581a85e",
+      "after_sha256": "5fcd9a1254df74a02feed9b4ba752815efcbd2cd6c84ed26163b60c9a581a85e"
+    },
+    {
+      "state": "duel-armed",
+      "changed_pixels": 1212,
+      "before_sha256": "6ea5458a0ecbe3350a537b9881638d14af9a706a17bb7fe6611498533e818762",
+      "after_sha256": "718e4975afbf77fc1edea743b2b0dfd5f117d5b9759005b9f2bcc376b4991b7f"
+    },
+    {
+      "state": "duel-low",
+      "changed_pixels": 1578,
+      "before_sha256": "5a28e5b1f6ecc23c6076abba28cd032bf90194c901ce77857b80af5ecfdafc31",
+      "after_sha256": "03b1ea2d65411a1484b1f2f13ac71b71cb082878138e7f43331835195445121d"
+    },
+    {
+      "state": "duel-max",
+      "changed_pixels": 1503,
+      "before_sha256": "75171b9372aef958b41aea5208680200cd07d4b34b96bbc8d0408301c2366a86",
+      "after_sha256": "d80d7d234b0184109ba60146f9983938566333a64cd3f8fac1d2054dd1700047"
+    },
+    {
+      "state": "duel-min",
+      "changed_pixels": 1472,
+      "before_sha256": "3dc645d80bed568be27b919efa92702c63023d1d1f8411c8e75211de2d7540f0",
+      "after_sha256": "0169ed257fae7175cab8d32b1920a97e3b87c8ad770b0bcb6d2f841214dec526"
+    },
+    {
+      "state": "duel-unavailable",
+      "changed_pixels": 1578,
+      "before_sha256": "37545b2ad67cc4c4ee962e36213b0ac500b48528b99eb8a7ba0210848035f1b7",
+      "after_sha256": "b8e75c9bdf4a4c5ef097ac52a59e155ec03172f004d55d82b5bbb4c0da7cce44"
+    },
+    {
+      "state": "menu-00",
+      "changed_pixels": 8050,
+      "before_sha256": "16c0b38b0fbffff9a605e36577041d5df882b6699c55fc7920470251bc58798b",
+      "after_sha256": "84cf5ab6d97cf26e7dd10f1fd6d1ed5a2e6d618a6c39dd964b5d38a0d8e90e91"
+    },
+    {
+      "state": "menu-01",
+      "changed_pixels": 8050,
+      "before_sha256": "1a782b3293fce75d32e14b9766b661227b02a9a31c509c8e3c6cf28dfe2b5f91",
+      "after_sha256": "d8cd0948c4eb5d6655c53e212800063cc54e4e080497971527f4fb57fd6fdf6e"
+    },
+    {
+      "state": "menu-02",
+      "changed_pixels": 8050,
+      "before_sha256": "7a7736baa0932db51230a420f60728e6a0e6497e0f0380cbbbc64f8b00c0f643",
+      "after_sha256": "639959de9250d8aac7b9dd2f1ed082985a8905a0ecd07b09f4dbf82bbf073bd7"
+    },
+    {
+      "state": "menu-03",
+      "changed_pixels": 8050,
+      "before_sha256": "fd098c33b41faec1c073a73e56abc49741392468947320fae6a5e0f0686fe816",
+      "after_sha256": "5e3ad1992ed904b831aa15af4176deef5fd4e0eab234fe5e27c1ef828aa3d0f4"
+    },
+    {
+      "state": "menu-04",
+      "changed_pixels": 8050,
+      "before_sha256": "27d768772be389d4ae84462b7c9755068a4ce318e852022d4e27e9c59c69802d",
+      "after_sha256": "ea02826caf97c47f1ad348930d91480c11ef73b9b1dff852e758c6f1aab0d693"
+    },
+    {
+      "state": "menu-05",
+      "changed_pixels": 8050,
+      "before_sha256": "5c1a7bf3501dea5d15c18a4c206e0d2b194f150939702ea7dc3b5eacc3c5b71f",
+      "after_sha256": "65539d52a93c63ae3a51391c1684809b16e151c10a7002c7b32e4d58aaa7a61f"
+    },
+    {
+      "state": "menu-06",
+      "changed_pixels": 8050,
+      "before_sha256": "6df3b39e4349b15d13aaa78ba8498e4726549effe40eee7dcafb882a56faf5b1",
+      "after_sha256": "765f2a1517bd25d79e77f5217c811ce99b9a7cbaa68d0ffbe6759e0baa8b04cb"
+    },
+    {
+      "state": "menu-07",
+      "changed_pixels": 8050,
+      "before_sha256": "e8e99605d1036cacbee4250054e7c7c5d9d64336fec6c8754a2656b1f772f2f9",
+      "after_sha256": "ece3c925efb57d5b9ae35787676de8c3d55a6759f6406be182bff8a5dd623041"
+    },
+    {
+      "state": "menu-08",
+      "changed_pixels": 8050,
+      "before_sha256": "004b562b63d521ca7846e3281a03092314f3203531860624f801d76632957a0e",
+      "after_sha256": "f832d1f5329c9912e5d6a53547b6e2ad4bd354ae7e550da18e8b68ca2639ab29"
+    },
+    {
+      "state": "menu-09",
+      "changed_pixels": 8050,
+      "before_sha256": "ea13011eb05633f2c963d0e0dacffa49311d26e04fe2d323ac6b8ccbc683022e",
+      "after_sha256": "e80cc35cf47bd744de8d8a7403bbfc0540ac48ce54da9b6d46c7b0332d2d8cf0"
+    },
+    {
+      "state": "menu-10",
+      "changed_pixels": 8050,
+      "before_sha256": "2d96b0e9be3a7b306d22df26c5406b880248ed8b39ec6cc47a8de3298638a34e",
+      "after_sha256": "ddafc523eccbda99517d0cd895881d9c395eac4720d102dc50bef05f7c39da06"
+    },
+    {
+      "state": "menu-11",
+      "changed_pixels": 8050,
+      "before_sha256": "51a62503e0c2f015302246a74dc0272207a55f5109772df3ff32915f9f6e29a1",
+      "after_sha256": "f6fe9d72da1610a8cb896218dae45536c4dc51a6cca49f8f42e791124d5df6ea"
+    },
+    {
+      "state": "menu-12",
+      "changed_pixels": 8050,
+      "before_sha256": "8263e26faff2208b63926a9df5ffd715574d38e08678466549930d01f2f20840",
+      "after_sha256": "398baede0a3197c469799426b808a82d9c3cb074b7bf82551e52e2b7f7e14559"
+    },
+    {
+      "state": "menu-13",
+      "changed_pixels": 8050,
+      "before_sha256": "a12f1a96c0bf74e4cddf044aab1932e028db7856aeca364b63040aa7bf7cb3f0",
+      "after_sha256": "d5f3884ab01beb2db55104d2f7ac18b58b1d56d53100d7856063bfd8d50a718f"
+    },
+    {
+      "state": "menu-14",
+      "changed_pixels": 8050,
+      "before_sha256": "585d74f3e35c62bb27cac8c76ba92efdde983a277b2a2095235ecce860c61426",
+      "after_sha256": "b2a401310a2c82bc64e289dce0d8cde88128850d3c91f7c9429228dded0238cc"
+    },
+    {
+      "state": "menu-15",
+      "changed_pixels": 8050,
+      "before_sha256": "96a0c19768493027b0f034b99d1b0832417a70d10514931e9a3cbe440276751c",
+      "after_sha256": "1fd70873340272c9a4e619a2c940fc3232c8373c16196cc80e36102e1116718b"
+    },
+    {
+      "state": "startup",
+      "changed_pixels": 0,
+      "before_sha256": "51c23997985228351c0ce93090a8284d29f4db6222a8e97515508963d3262ac7",
+      "after_sha256": "51c23997985228351c0ce93090a8284d29f4db6222a8e97515508963d3262ac7"
+    },
+    {
+      "state": "volume-01",
+      "changed_pixels": 0,
+      "before_sha256": "c60e8d953431c883f23883de2bf057c6e462ea9d3e21218cdd8a8ba40363b562",
+      "after_sha256": "c60e8d953431c883f23883de2bf057c6e462ea9d3e21218cdd8a8ba40363b562"
+    }
+  ],
+  "unchanged": [
+    "startup",
+    "credits",
+    "volume-01"
+  ]
+}

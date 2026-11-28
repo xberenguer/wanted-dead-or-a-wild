@@ -1,0 +1,226 @@
+{
+  "scope": "Independent read-only raw preview validation; no renderer execution, Cargo, device or production edits",
+  "source_render_sha256": "7e4f216d70c25d10e26f56cb2223bddc4fa05ac52a7160378f4fa5c4290ff4fc",
+  "preview_generator_sha256": "f0496be3cf859796f99df691d50505f78f8d77f800f9070b966b9cbd2344bd3c",
+  "comparison_sha256": "939bf400a625378673f51f1b9749e9c8eb80ed66b26e9b60bcb62f910e71565a",
+  "states_checked": 33,
+  "changed_states": 30,
+  "unchanged_states": [
+    "credits",
+    "startup",
+    "volume-01"
+  ],
+  "results": [
+    {
+      "state": "buy-Collect-Buy",
+      "changed_pixels": 1578,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "buy-Collect-DecreaseBet",
+      "changed_pixels": 1525,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "buy-Collect-IncreaseBet",
+      "changed_pixels": 1516,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "buy-Duel-Buy",
+      "changed_pixels": 1578,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "buy-Duel-DecreaseBet",
+      "changed_pixels": 1525,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "buy-Duel-IncreaseBet",
+      "changed_pixels": 1516,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "buy-Train-Buy",
+      "changed_pixels": 1578,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "buy-Train-DecreaseBet",
+      "changed_pixels": 1525,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "buy-Train-IncreaseBet",
+      "changed_pixels": 1516,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "credits",
+      "changed_pixels": 0,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "duel-armed",
+      "changed_pixels": 1212,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "duel-low",
+      "changed_pixels": 1578,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "duel-max",
+      "changed_pixels": 1503,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "duel-min",
+      "changed_pixels": 1472,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "duel-unavailable",
+      "changed_pixels": 1578,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "menu-00",
+      "changed_pixels": 8050,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "menu-01",
+      "changed_pixels": 8050,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "menu-02",
+      "changed_pixels": 8050,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "menu-03",
+      "changed_pixels": 8050,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "menu-04",
+      "changed_pixels": 8050,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "menu-05",
+      "changed_pixels": 8050,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "menu-06",
+      "changed_pixels": 8050,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "menu-07",
+      "changed_pixels": 8050,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "menu-08",
+      "changed_pixels": 8050,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "menu-09",
+      "changed_pixels": 8050,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "menu-10",
+      "changed_pixels": 8050,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "menu-11",
+      "changed_pixels": 8050,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "menu-12",
+      "changed_pixels": 8050,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "menu-13",
+      "changed_pixels": 8050,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "menu-14",
+      "changed_pixels": 8050,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "menu-15",
+      "changed_pixels": 8050,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "startup",
+      "changed_pixels": 0,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    },
+    {
+      "state": "volume-01",
+      "changed_pixels": 0,
+      "round_mask": true,
+      "changes_within_focus_regions": true
+    }
+  ],
+  "visual_review": [
+    "buy-Duel-Buy",
+    "buy-Duel-IncreaseBet",
+    "duel-armed",
+    "duel-min",
+    "duel-max",
+    "duel-low",
+    "menu-03",
+    "menu-05",
+    "menu-12",
+    "menu-15"
+  ],
+  "finding": "No readability, bounds or clutter blocker found. Selected/unselected controls are unambiguous; action hints remain contextual. Credits/startup/volume are byte-identical."
+}

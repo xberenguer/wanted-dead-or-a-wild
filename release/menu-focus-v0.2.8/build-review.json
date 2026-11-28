@@ -1,0 +1,78 @@
+{
+  "result": "PASS: actual current source, descriptor, binary and ELF agree",
+  "scope": "Read-only; no build, tests, serial/device access or production edits",
+  "reviewed_utc": "2026-11-28T00:37:09.280154+00:00",
+  "git_head_observed": "bd75a41039fc3650522126b8b901b1f9f56cf479",
+  "receipt_path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/release/wanted-waveshare-v0.2.8.build.json",
+  "receipt_sha256": "e989c21e81ced64c379b9111e6828d7978c833a8e12f9c54e25591e60f409666",
+  "source_files_verified": 477,
+  "post_rustfmt_render_sha256": "63bae141c9e15782a6fbb2c4c3c088d1d4f4639c3747fe4a9ddab18fab1a559e",
+  "previous_pre_rustfmt_visual_review_render_sha256": "7e4f216d70c25d10e26f56cb2223bddc4fa05ac52a7160378f4fa5c4290ff4fc",
+  "app_sha256": "0c24f2eef0a28ad8deb2bc6d179a84b1d21db04d026f50904d84c94e4c8cbe41",
+  "elf_path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/firmware-build/xtensa-esp32s3-none-elf/release/wanted-waveshare",
+  "actual_elf_sha256": "978b60cc893f1d151c6d52ad46d902bfe8302cf542cbc5cdd601ccbdccebb588",
+  "image_bytes": 1167408,
+  "prior_candidate_bytes": 1167296,
+  "byte_delta": 112,
+  "app_slot": "ota0",
+  "app_offset": "0x200000",
+  "slot_bytes": 5701632,
+  "slot_spare_bytes": 4534224,
+  "old_slot_bytes": 1114112,
+  "old_slot_overflow_bytes": 53296,
+  "descriptor": {
+    "chip_id": 9,
+    "magic": "0xabcd5432",
+    "version": "0.2.8",
+    "project": "wanted-waveshare",
+    "secure_version": 0,
+    "mapped_elf_hash_field_matches_actual_elf": true
+  },
+  "image_structure": {
+    "segments": [
+      {
+        "load_address": "0x3c000020",
+        "bytes": 729644
+      },
+      {
+        "load_address": "0x3fc8abd8",
+        "bytes": 9136
+      },
+      {
+        "load_address": "0x40378000",
+        "bytes": 11224
+      },
+      {
+        "load_address": "0x0",
+        "bytes": 36396
+      },
+      {
+        "load_address": "0x420c0020",
+        "bytes": 380896
+      }
+    ],
+    "checksum_offset": 1167375,
+    "checksum": 104,
+    "checksum_valid": true,
+    "appended_sha256_valid": true,
+    "image_exact_length": true
+  },
+  "changed_build_fingerprint_paths_since_prior_16505_candidate": [
+    "src/reel_producer/native.rs",
+    "src/render.rs"
+  ],
+  "historical_review": {
+    "path": "work/v028-owner-review/REPORT.json",
+    "app_sha256": "16505ae1e5b157d34dae4844387cef5374c3b1f9b118714ba0c3b5f35b7dec74",
+    "elf_sha256": "ad8c9d2a7a10d03e8fe643df9e1330673ae4264ba597497a66747e6e79aa7f9e",
+    "status": "Historical prior-candidate review; not relabeled"
+  },
+  "ui_behavior_reinspection": "Post-rustfmt source retains the reviewed ivory bet-control focus, 2px dark outlines/inset, contextual hints, ivory/dark menu label+value, and untouched credit/Volume paths.",
+  "limits": [
+    "Receipt says compiled only; no installed/native acceptance claimed.",
+    "Image exceeds old ota1 slot and requires separately guarded OTA0 migration.",
+    "Review does not make the two-file artifact pair power-fail atomic; consumers must verify matching hashes.",
+    "No actual device boot mapping, USB reset survival, audio or optical performance evidence was collected."
+  ],
+  "other_changed_source_scope": "src/reel_producer/native.rs differs from c02f422 only in a three-line explanatory VS lifecycle comment; inspected git diff. No executable change there."
+}

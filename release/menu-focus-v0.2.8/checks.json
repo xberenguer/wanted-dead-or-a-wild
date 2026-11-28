@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "scope": "Focused existing purchase/navigation/credit and54full-vs-compact renderer checks after requested focus revision",
+  "tests": 23,
+  "test_executables": 4,
+  "log_sha256": "8a4775478695d20e1fecd3859034eadfe73337e5828ffbfd2b3d91a407fa59aa",
+  "ui_states": 33,
+  "ui_changed_states": 30,
+  "unchanged_states": [
+    "startup",
+    "credits",
+    "volume-01"
+  ]
+}

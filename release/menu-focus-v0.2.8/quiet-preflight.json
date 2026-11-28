@@ -1,0 +1,10 @@
+{
+  "scope": "Actual read-only preflash observation; no app or selector programming",
+  "passed": false,
+  "programming_attempted": false,
+  "native_reboot_attempted": false,
+  "saved_volume_percent": 100,
+  "sound": true,
+  "music": false,
+  "action": "Refused native boot and migration until saved volume can be safely lowered; device left in ROM."
+}

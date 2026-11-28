@@ -1,0 +1,49 @@
+   Compiling wanted-round v0.2.8 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `release` profile [optimized] target(s) in 38.59s
+     Running tests/bonus_buy_ui.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/ui-focus-check-target/release/deps/bonus_buy_ui-7685adb4114e61f0)
+
+running 9 tests
+test a_changed_quote_requires_new_confirmation_and_never_buys_a_different_stake ... ok
+test balance_and_round_gates_are_rechecked_at_final_confirmation ... ok
+test bet_controls_reprice_the_card_without_wrapping_at_either_endpoint ... ok
+test feature_cards_quote_the_live_stake_and_only_confirmed_purchases_debit_once ... ok
+test optional_layout_previews ... ok
+test physical_navigation_and_holds_cannot_purchase_or_start_autoplay ... ok
+test reopening_and_rebooting_never_restore_purchase_consent ... ok
+test changed_bet_updates_both_displayed_stake_and_feature_price ... ok
+test focused_card_preserves_the_original_white_green_palette_and_fits_the_circle ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/compact_parity.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/ui-focus-check-target/release/deps/compact_parity-8c3a10787a896260)
+
+running 1 test
+test frozen54_diagnostics_full_api_and_compact_are_pixel_identical ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+
+     Running tests/compact_routes.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/ui-focus-check-target/release/deps/compact_routes-9d4dfb41f2e84f6b)
+
+running 6 tests
+test invalid_required_art_never_constructs_a_compact_view_and_reload_never_exposes_mixed_modes ... ok
+test synthetic_native_background_keeps_opaque_key_at_every_origin_and_scale_matches_legacy ... ok
+test first_background_audio_polls_use_explicit_quiet_preferences_never_speaker_defaults ... ok
+test all_four_backgrounds_match_shifted_scaled_scissored_and_odd_cache_paths ... ok
+test actual_screen_requests_choose_base_for_credit_utilities_and_reopen_bonus_menus ... ok
+test every_retained_raster_cache_fallback_rescale_and_clip_matches_frozen_full_renderer ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+     Running tests/credits_display.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/ui-focus-check-target/release/deps/credits_display-8fbf2dc9267dd591)
+
+running 7 tests
+test all_focus_rows_keep_four_integer_digits_and_the_first_increment_has_no_jump ... ok
+test cents_dollars_and_wider_amounts_have_correct_adapted_places ... ok
+test display_helpers_do_not_mutate_the_draft_or_credit_backend ... ok
+test selected_actions_have_a_slim_dark_outline_green_fill_and_no_side_arrows ... ok
+test initial_startup_and_editor_balance_readouts_share_the_four_zero_display ... ok
+test every_source_digit_index_underlines_its_actual_displayed_place ... ok
+test funded_balances_keep_normal_currency_format_and_fit_the_circle ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
