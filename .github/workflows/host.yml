@@ -63,6 +63,11 @@ jobs:
         run: |
           python3 tools/test_check_current_release.py
           python3 tools/check_current_release.py
+      - name: Check balanced local model evidence and admission failures
+        run: |
+          python3 tools/check_math_balance.py docs/math-balance-2026-11-28.json
+          python3 tools/train_expectation.py
+          python3 tools/test_check_math_balance.py
       - name: Build the reproducible host gameplay recorder
         run: cargo +stable build --locked --offline --manifest-path docs/media/recorder/Cargo.toml --target-dir target
       - name: Test panel rotation and framebuffer ownership on the host

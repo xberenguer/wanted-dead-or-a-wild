@@ -289,9 +289,9 @@ fn drain_cues(app: &mut App) {
 
 #[test]
 fn natural_base_triggers_finish_all_ten_free_spins_then_continue_forever() {
-    // Frozen seeds use the public unchanged game RNG and actual landed grids.
+    // Frozen seeds use the balanced local model and actual landed grids.
     // Neither scatter triggers nor bonus results are injected in this test.
-    for (mode, seed) in [(Mode::Train, 1267), (Mode::Duel, 2373)] {
+    for (mode, seed) in [(Mode::Train, 1267), (Mode::Duel, 5587)] {
         let mut app = App::new(seed);
         let opening_credits = app.game.credits;
         let bet = app.game.bet() as u64;

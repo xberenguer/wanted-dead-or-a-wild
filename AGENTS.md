@@ -57,6 +57,14 @@ before handing the device back; do not silently leave a test override saved.
 
 # Isolated prototypes and exports
 
+The local balanced model lives in `src/math_model.rs`. Probability/payout changes
+require a fresh complete-paid-round audit of Base and all three buys, with
+separate calibration and validation seeds and actual purchase-cost denominators.
+Run `tools/check_math_balance.py` and preserve the source fingerprints and
+confidence limits. Never suppress rare outcomes, truncate feature tails, adjust
+results against session history or describe local tuning as original server math.
+
+
 Shared source assets and fixture symlinks in a work copy are read-only. Resolve
 the destination and every existing parent before creating directories or
 writing exports; require the resolved path to stay inside the intended work

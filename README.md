@@ -163,6 +163,15 @@ Framebuffer checks do not establish optical tearing, original GPU pixels or phys
 
 ## Mathematics
 
+Local development **v0.2.12** has a new balanced model: **97.27% normal play,
+96.30% Train, 96.70% Duel and 96.72% Dead**, measured over 115 million complete
+paid transactions. Every policy's 99% batch-confidence upper bound is below
+100%. These are host estimates of local weights; original-math parity remains
+unverified. [Results, confidence intervals, parameter changes and reproduction](docs/MATH_BALANCE.md).
+
+The table below retains the **published v0.2.10 / earlier v0.2.11 model's** audit;
+it does not describe the new v0.2.12 weights.
+
 **The simulator does not reproduce the original game's odds or RTP.** Original proprietary reel strips and probabilities are unavailable; local weights remain provisional and substantially unbalanced.
 
 A host audit of **23 million complete paid transactions** produced the following estimates. Normal paid rounds include all naturally triggered free spins and features before returning to Base. Bonus-buy returns are divided by the **full purchase cost**, not just the base stake.

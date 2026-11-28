@@ -12,6 +12,7 @@ pub mod duel;
 pub mod feature_art;
 pub mod feature_intro;
 pub mod game;
+pub mod math_model;
 pub mod layout;
 pub mod numeric_overlay;
 pub mod preferences;

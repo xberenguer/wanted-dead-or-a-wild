@@ -1,5 +1,6 @@
 //! Public rules reconstructed from the official 1.75.1 demo. Outcome weights
 //! below are simulation parameters, NOT Hacksaw's proprietary reel/math model.
+use crate::math_model as math;
 use crate::reel_motion::{self, Config as MotionConfig, Speed};
 pub type Grid = [[u8; 5]; 5]; // row, column
 pub const WILD: u8 = 0;
@@ -337,16 +338,16 @@ impl Game {
                 let x = crate::outcome_random::below(words, 10000)?;
                 self.grid[r][c] = match self.mode {
                     Mode::Collect => {
-                        if x < 140 {
+                        if x < math::COLLECT_WILD {
                             WILD
-                        } else if x < 240 {
+                        } else if x < math::COLLECT_WILD + math::COLLECT_MULT {
                             MULT
                         } else {
                             BLANK
                         }
                     }
                     Mode::Train => {
-                        if x < 250 {
+                        if x < math::TRAIN_WILD {
                             WILD
                         } else {
                             self.regular_with_words(words)?
@@ -354,12 +355,12 @@ impl Game {
                     }
                     Mode::Showdown => self.regular_with_words(words)?,
                     _ => {
-                        let vs = if self.mode == Mode::Duel { 220 } else { 28 };
+                        let vs = if self.mode == Mode::Duel { math::DUEL_VS } else { math::BASE_VS };
                         if x < vs && has_vs & (1 << c) == 0 {
                             has_vs |= 1 << c;
                             VS
-                        } else if self.mode == Mode::Base && x >= vs && x < vs + 210 {
-                            match (x - vs) / 70 {
+                        } else if self.mode == Mode::Base && x >= vs && x < vs + 3 * math::SCATTER_EACH {
+                            match (x - vs) / math::SCATTER_EACH {
                                 0 => TRAIN,
                                 1 => DUEL,
                                 _ => DEAD,

@@ -1,5 +1,11 @@
 # Native mathematics audit — 27 November 2026
 
+**Historical model:** the figures below describe the original unbalanced local
+parameters, including published v0.2.10 and installed v0.2.11. Development
+v0.2.12 replaces those weights with the [balanced local model and new
+115-million-transaction audit](MATH_BALANCE.md). This report and its raw results
+remain unchanged historical evidence; they do not describe the rebalanced model.
+
 **The current simulator's mathematics does not reproduce the original game's mathematics.** Across 20 million complete paid Base rounds, measured RTP was **104.7073%**. Across one million purchases each, Train returned **14.3139%**, Duel **56.5300%**, and Dead Man's Hand **202.0446%** of their native purchase costs. These are results of the unchanged local Rust parameters. This audit did not retune those parameters.
 
 ## Measured model versus verified original figures

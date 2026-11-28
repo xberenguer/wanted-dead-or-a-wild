@@ -388,6 +388,8 @@ fn ci(values: &[f64]) -> String {
 }
 fn source_json() -> String {
     let entries = [
+        ("math_model.rs", include_bytes!("../src/math_model.rs").as_slice()),
+        ("outcome_random.rs", include_bytes!("../src/outcome_random.rs").as_slice()),
         ("game.rs", include_bytes!("../src/game.rs").as_slice()),
         ("duel.rs", include_bytes!("../src/duel.rs").as_slice()),
         (
