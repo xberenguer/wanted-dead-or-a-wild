@@ -1,0 +1,25 @@
+{
+  "host_tests": 547,
+  "host_executables": 85,
+  "host_warning_clean": false,
+  "source_functions": 39,
+  "cases": 378,
+  "frames": 30240,
+  "callbacks": 3752,
+  "source_binary_sha256": "16e7ecd0b129c5da449a12e6e789bc10fcfb738b28b6d01b7f83e72a04f82c1f",
+  "new_owner_tests": 6,
+  "old_material_tests": 8,
+  "independent_png_rasters": 140,
+  "source_replay_compare_only": true,
+  "xtensa_no_std_warnings_denied": true,
+  "math_model_changed": false,
+  "firmware_built_or_flashed": false,
+  "installed_device_remains": "0.2.13",
+  "published_firmware_remains": "0.2.10",
+  "remaining": [
+    "Original renderer filter admission",
+    "Cross-presentation and symbol activity/lifetime integration",
+    "Actual camera/pass and Game completion wiring",
+    "Linked memory, native cadence, optical/audio acceptance"
+  ]
+}

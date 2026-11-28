@@ -17,8 +17,10 @@ impl Kind {
 #[derive(Clone, Copy, Debug)]
 pub(super) struct Node {
     pub id: u32,
-    pub delay: f64,
-    pub time: f64,
+    // Pending: remaining delay. Active: elapsed time. setupTween crosses
+    // those phases by resetting time to zero; both values are never needed
+    // together by these ordinary nonrepeating shader configs.
+    clock: f64,
     pub kind: Kind,
     pub group: u8,
     axes: u8,
@@ -26,39 +28,40 @@ pub(super) struct Node {
 impl Node {
     const EMPTY: Self = Self {
         id: 0,
-        delay: 0.,
-        time: 0.,
+        clock: 0.,
         kind: Kind::Reveal,
         group: 0,
         axes: 0,
     };
 }
 #[derive(Clone, Copy, Debug)]
+// Queue entries are live node slots. Removal precedes slot reuse. Captured
+// cancellation lists still keep never-reused u32 IDs across callbacks.
 struct Queue {
-    ids: [u32; CAP],
+    slots: [u8; CAP],
     len: u8,
 }
 impl Queue {
     const EMPTY: Self = Self {
-        ids: [0; CAP],
+        slots: [0; CAP],
         len: 0,
     };
-    fn at(&self, index: usize) -> Option<u32> {
-        (index < usize::from(self.len)).then(|| self.ids[index])
+    fn at(&self, index: usize) -> Option<u8> {
+        (index < usize::from(self.len)).then(|| self.slots[index])
     }
-    fn push(&mut self, id: u32) -> Result<(), ()> {
+    fn push(&mut self, id: u8) -> Result<(), ()> {
         let n = usize::from(self.len);
         if n == CAP {
             return Err(());
         }
-        self.ids[n] = id;
+        self.slots[n] = id;
         self.len += 1;
         Ok(())
     }
-    fn remove(&mut self, id: u32) {
+    fn remove(&mut self, id: u8) {
         let n = usize::from(self.len);
-        if let Some(at) = self.ids[..n].iter().position(|&v| v == id) {
-            self.ids.copy_within(at + 1..n, at);
+        if let Some(at) = self.slots[..n].iter().position(|&v| v == id) {
+            self.slots.copy_within(at + 1..n, at);
             self.len -= 1;
         }
     }
@@ -93,10 +96,14 @@ impl Shader {
             .ok_or(())
     }
     pub fn pending_at(&self, index: usize) -> Option<u32> {
-        self.pending.at(index)
+        self.pending
+            .at(index)
+            .map(|slot| self.nodes[usize::from(slot)].id)
     }
     pub fn active_at(&self, index: usize) -> Option<u32> {
-        self.active.at(index)
+        self.active
+            .at(index)
+            .map(|slot| self.nodes[usize::from(slot)].id)
     }
     pub fn add(&mut self, id: u32, kind: Kind, group: u8, delay: f64) -> Result<(), ()> {
         if id == 0 || self.nodes.iter().any(|n| n.id == id) {
@@ -107,21 +114,21 @@ impl Shader {
             id,
             kind,
             group,
-            delay,
-            time: 0.,
+            clock: delay,
             axes: kind.axis(),
         };
         Ok(())
     }
     pub fn schedule(&mut self, id: u32) -> Result<(), ()> {
-        self.pending.push(id)
+        self.pending.push(self.index(id)? as u8)
     }
     pub fn decrement_delay(&mut self, id: u32, dt: f64) -> Result<bool, ()> {
-        let n = &mut self.nodes[self.index(id)?];
-        n.delay -= dt;
-        if n.delay <= 0. {
-            n.delay = 0.;
-            self.pending.remove(id);
+        let slot = self.index(id)?;
+        let n = &mut self.nodes[slot];
+        n.clock -= dt;
+        if n.clock <= 0. {
+            n.clock = 0.;
+            self.pending.remove(slot as u8);
             Ok(true)
         } else {
             Ok(false)
@@ -138,8 +145,11 @@ impl Shader {
         // The original first collects ALL now-empty active tweens, before
         // invoking any signals. Its second loop uses that captured list.
         for index in 0..usize::from(self.active.len) {
-            let old = self.active.ids[index];
-            let slot = self.index(old)?;
+            let slot = usize::from(self.active.slots[index]);
+            let old = self.nodes[slot].id;
+            if old == 0 {
+                return Err(());
+            }
             self.nodes[slot].axes &= !axes;
             if self.nodes[slot].axes == 0 {
                 out.cancel[usize::from(out.len)] = old;
@@ -157,7 +167,7 @@ impl Shader {
             p.at += 1;
             if let Ok(slot) = self.index(id) {
                 let node = self.nodes[slot];
-                self.active.remove(id);
+                self.active.remove(slot as u8);
                 self.nodes[slot] = Node::EMPTY;
                 return Some(node);
             }
@@ -166,13 +176,13 @@ impl Shader {
     }
     pub fn finish_prepare(&mut self, p: Prepare) -> Result<(), ()> {
         let slot = self.index(p.id)?;
-        self.nodes[slot].time = 0.;
-        self.active.push(p.id)
+        self.nodes[slot].clock = 0.;
+        self.active.push(slot as u8)
     }
     pub fn step(&mut self, id: u32, dt: f64, reveal: f64, erase: f64) -> Result<Option<Node>, ()> {
         let slot = self.index(id)?;
         let n = &mut self.nodes[slot];
-        n.time += dt;
+        n.clock += dt;
         let duration = match n.kind {
             Kind::Reveal => reveal,
             Kind::Erase => erase,
@@ -181,7 +191,7 @@ impl Shader {
         let t = if duration <= 0. {
             1.
         } else {
-            (n.time / duration).clamp(0., 1.)
+            (n.clock / duration).clamp(0., 1.)
         };
         if n.axes & 1 != 0 {
             self.value[0] = if n.kind == Kind::Reveal {
@@ -195,7 +205,7 @@ impl Shader {
         }
         if t >= 1. {
             let node = *n;
-            self.active.remove(id);
+            self.active.remove(slot as u8);
             self.nodes[slot] = Node::EMPTY;
             Ok(Some(node))
         } else {

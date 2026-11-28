@@ -1,0 +1,91 @@
+{
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "scope": "Literal ObjectMap, Type and TilePlane -> TileElement -> fresh TileMaterial creation. Graphics/component roots, matrix/grid leaves and shader storage are controlled; not full Heaps/GPU identity.",
+  "functions": {
+    "map_ctor": {
+      "source": "function(){this.h={__keys__:{}}}",
+      "utf8_offset": 1661022,
+      "sha256": "24f5d26e54ea7124f0cd3c45998e0de292606775efb2d8062cd3f29a69b0db0d"
+    },
+    "map_set": {
+      "source": "function(e,t){var n=e.__id__;null==n&&(n=e.__id__=d.$haxeUID++),this.h[n]=t,this.h.__keys__[n]=e}",
+      "utf8_offset": 1661158,
+      "sha256": "8632f9d3e07ffae56edc4f3d2dd9d6c8bcfda226e92c0d03261a55b3bb8e3312"
+    },
+    "map_get": {
+      "source": "function(e){return this.h[e.__id__]}",
+      "utf8_offset": 1661260,
+      "sha256": "b09971ddb4579344012504ac6a1423d8496ce0b4d7150c60ba55958302d78ddf"
+    },
+    "map_remove": {
+      "source": "function(e){e=e.__id__;return null!=this.h.__keys__[e]&&(delete this.h[e],delete this.h.__keys__[e],!0)}",
+      "utf8_offset": 1661304,
+      "sha256": "97ff969873c45ce066373faf402c73e56c1ae1f5ab088b35a1c2bc6ea2b828eb"
+    },
+    "map_keys": {
+      "source": "function(){var e,t=[];for(e in this.h.__keys__)this.h.hasOwnProperty(e)&&t.push(this.h.__keys__[e]);return new ox(t)}",
+      "utf8_offset": 1661414,
+      "sha256": "89bbc2ab677e47adac1855edce921c3d693e5d84d8aa49fa99418e55adaf49ff"
+    },
+    "map_copy": {
+      "source": "function(){for(var e=new Xg,t=this.keys();t.hasNext();){var n=t.next();e.set(n,this.h[n.__id__])}return e}",
+      "utf8_offset": 1661537,
+      "sha256": "fe86ed01c27be1f2511d66c0f4688de9cb9ae4526b91f061a12781f94bbac212"
+    },
+    "type_create": {
+      "source": "function(e,t){return new(Function.prototype.bind.apply(e,[null].concat(t)))}",
+      "utf8_offset": 14707,
+      "sha256": "bbb7aa99fe5d62e25df08f56f5b8bccc4852e268523d3efa4a2a962f59b1ed3c"
+    },
+    "tile_component_ctor": {
+      "source": "function Sa(e){this._config=e,Mh.call(this,this._config.tile),this.object.object.flags|=524288}",
+      "utf8_offset": 228061,
+      "sha256": "604417aa58a763f5e2597619e2f91fbed00af2916ddd8daa953dcafb6c7cd0a3"
+    },
+    "tile_target_ctor": {
+      "source": "function(e){F.call(this);var t=Ml.fromColor(0,1,1,0);this.setTile(e=null==e?t:e)}",
+      "utf8_offset": 771030,
+      "sha256": "474992abbfbcdf73a8a5c3b42fdd2d3e040bcac2cbcafabb8a7e687ee8acdab7"
+    },
+    "tile_set": {
+      "source": "function(e,t){null!=e&&(null==this.tileElement?(this.tileElement=this.createElement(e),this.object.addChild(this.tileElement)):this.tileElement.setTile(e,t))}",
+      "utf8_offset": 771295,
+      "sha256": "56c9df6b2cdd7cc9fe9a59bf3f7cef01bb5db7633a7745769e03f310305aee2d"
+    },
+    "tile_create_element": {
+      "source": "function(e){return ju.create(new Yu(e,null,null,this._config.scale,this._config.blendMode,this._config.depthTest,null,null,this._config.shadows,this._config.shadows,this._config.fixedWidth,this._config.fixedHeight,null,null))}",
+      "utf8_offset": 772250,
+      "sha256": "2718c21b0e41b2b58fbb7a7937d549bdbbdacb034135d4e02e2afe0823800a76"
+    },
+    "tile_element_ctor": {
+      "source": "function(e,t){null==t&&(t=!1),qa.call(this,e.parent),this._config=e;var n,i=new zt(this);z.init(i,null),this.tweenObject=i,this.tweenObject.object.flags|=524288,t||((i=au.create(e.tile,e.normalMap)).passes.set_depthTest(e.depthTest),i.set_blendMode(e.blendMode),i.set_receiveShadows(e.receiveShadows),i.set_castShadows(e.castShadows),i.setFixedWidth(e.fixedWidth),i.setFixedHeight(e.fixedHeight),this.set_mesh(null!=e.createMesh?e.createMesh(i):this.createMeshDefault(i)),t=this.get_mesh(),i=e.scale,n=t.scaleX*i,t.scaleX!=n&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.scaleX=n,t.scaleY!=(n=t.scaleY*i)&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.scaleY=n,t.scaleZ!=(n=t.scaleZ*i)&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.scaleZ=n,t.flags|=1,0!=(131072&t.flags)&&(t.flags|=262144),this.position(),null!=e.offset&&(t=this.get_mesh(),i=e.offset.x,n=e.offset.y,e=e.offset.z,t.x!=i&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.x=i,t.y!=n&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.y=n,t.z!=e&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.z=e),this.addChild(this.get_mesh()))}",
+      "utf8_offset": 986869,
+      "sha256": "50acab2f0719522e765e7a5a051a34b24e924706f983f1ee02315facdd68304a"
+    },
+    "tile_element_create": {
+      "source": "function(e){return new ju(e)}",
+      "utf8_offset": 988112,
+      "sha256": "faf57ed68c63b5df77a6c13182de28aea40344a66a74f7b1e7f1f967467de30b"
+    },
+    "tile_config_ctor": {
+      "source": "function(e,t,n,i,s,a,r,l,o,h,u,c,_,d){this.anchor=Je.NONE,this.parent=null,this.fixedHeight=null,this.fixedWidth=null,this.receiveShadows=!1,this.castShadows=!1,this.createAnimator=!1,this.createMesh=null,this.depthTest=eo.LessEqual,this.blendMode=xl.Alpha,this.scale=1,this.offset=null,this.normalMap=null,(this.tile=null)!=e&&(this.tile=e),null!=t&&(this.normalMap=t),null!=n&&(this.offset=n),null!=i&&(this.scale=i),null!=s&&(this.blendMode=s),null!=a&&(this.depthTest=a),null!=r&&(this.createMesh=r),null!=l&&(this.createAnimator=l),null!=o&&(this.castShadows=o),null!=h&&(this.receiveShadows=h),null!=u&&(this.fixedWidth=u),null!=c&&(this.fixedHeight=c),null!=_&&(this.parent=_),null!=d&&(this.anchor=d)}",
+      "utf8_offset": 991711,
+      "sha256": "fb02199502fc5b1678652359e67c37e301170144d9c65d7eedca5385c9570dd2"
+    },
+    "material_create": {
+      "source": "function(e,t){var n=new au;return null!=e&&n.setDiffuse(e),null!=t&&n.set_normalMap(t.innerTex),n.set_props(n.getDefaultProps()),n}",
+      "utf8_offset": 851106,
+      "sha256": "7af3a10c6384cbac34c356ade51011a2a27d8558eb981061c9b13b29f1c20244"
+    },
+    "material_ctor": {
+      "source": "function(e){this._uvRotationFit=0,this._uvRotation=0,this._diffuseTileProps=new xt,this.noShader=!1,Kn.call(this,e)}",
+      "utf8_offset": 850885,
+      "sha256": "e6757c4189ee5b7aae55c444d372cb6bba35a703c714586b3aadf823efa1dd26"
+    },
+    "base_max_duration": {
+      "source": "function(){var e=m1.reduce(this._instances,function(e,t){var n=t._1.runDuration;return Math.max(e,(null==n?0:n)+t._1.delay)},0);return null!=this._configDuration?Math.max(this._configDuration,e):e}",
+      "utf8_offset": 1323040,
+      "sha256": "e095e8c1414ad54baf4e9e7913a7ddd7542903e1c9759bf71b78233f2851aa58"
+    }
+  }
+}

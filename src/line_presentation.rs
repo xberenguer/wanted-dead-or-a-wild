@@ -41,6 +41,7 @@ pub struct State {
     pub attached: bool,
 }
 mod engine;
+pub mod owners;
 use core::mem::MaybeUninit;
 use engine::{END_CAP, Kind, Node, Prepare, Shader};
 #[derive(Clone, Copy, Debug)]
@@ -62,6 +63,7 @@ struct EndGroup {
     live: bool,
     left: u8,
     armed: bool,
+    cleaned: bool,
     constructing: bool,
     first_id: u32,
     material: usize,
@@ -74,6 +76,7 @@ impl EndGroup {
         live: false,
         left: 0,
         armed: false,
+        cleaned: false,
         constructing: false,
         first_id: 0,
         material: 0,
@@ -95,10 +98,12 @@ pub struct Actor {
     waiting: [u8; END_CAP],
     waiting_len: usize,
     next_id: u32,
+    run_duration: Option<f64>,
     state: State,
     trigger_present: bool,
     pending_gate: bool,
     pending_removed: bool,
+    pending_cleanups: u8,
     show_pending: bool,
     update: Option<Update>,
 }
@@ -163,6 +168,11 @@ impl Actor {
             core::ptr::addr_of_mut!((*p).waiting).write([0; END_CAP]);
             core::ptr::addr_of_mut!((*p).waiting_len).write(0);
             core::ptr::addr_of_mut!((*p).next_id).write(1);
+            let duration = if paths == 0 { None } else {
+                let config = variant.config();
+                Some((0..4).map(|segment| config.reveal_seconds + segment as f64 * config.start_column_delay).fold(0., f64::max))
+            };
+            core::ptr::addr_of_mut!((*p).run_duration).write(duration);
             core::ptr::addr_of_mut!((*p).state).write(State {
                 shown: paths == 0,
                 ending: false,
@@ -174,6 +184,7 @@ impl Actor {
             core::ptr::addr_of_mut!((*p).trigger_present).write(true);
             core::ptr::addr_of_mut!((*p).pending_gate).write(false);
             core::ptr::addr_of_mut!((*p).pending_removed).write(false);
+            core::ptr::addr_of_mut!((*p).pending_cleanups).write(0);
             core::ptr::addr_of_mut!((*p).show_pending).write(false);
             core::ptr::addr_of_mut!((*p).update).write(None);
             let out = &mut *p;
@@ -208,6 +219,9 @@ impl Actor {
     }
     pub fn variant(&self) -> LineVariant {
         self.variant
+    }
+    pub fn run_duration(&self) -> Option<f64> {
+        self.run_duration
     }
     pub fn paths(&self) -> u16 {
         self.paths
@@ -297,11 +311,21 @@ impl Actor {
     }
     fn complete_group(&mut self, group: usize) {
         if self.groups[group].armed && self.groups[group].left == 0 {
+            if !self.groups[group].cleaned {
+                self.groups[group].cleaned = true;
+                self.pending_cleanups += 1;
+            }
             if !self.groups[group].constructing {
                 self.groups[group].live = false;
             }
             self.removed();
         }
+    }
+    /// Every removeInstance join runs lookup/material cleanup, even after its
+    /// one-shot completeTrigger was resolved by an earlier removal. The owner
+    /// consumes these before delivering the next external callback.
+    pub(crate) fn take_cleanups(&mut self) -> u8 {
+        core::mem::replace(&mut self.pending_cleanups, 0)
     }
     fn resolved(&mut self, node: Node) -> Result<(), Error> {
         // Both true and false tween resolutions complete source inParallel.
@@ -329,7 +353,19 @@ impl Actor {
     /// before its replacement tween is appended. Reentrant calls are stacked;
     /// callbacks registered before show run in original registration order.
     pub fn request_end(&mut self) -> Result<(), Error> {
+        self.queue_removal(true)
+    }
+    /// G_.start replaces a mapped instance by waiting on its showTrigger and
+    /// calling removeInstance. Unlike G_.end, it leaves the old trigger intact:
+    /// a retained override timer may publish GateReady even after removal.
+    pub fn remove_when_shown(&mut self) -> Result<(), Error> {
+        self.queue_removal(false)
+    }
+    fn queue_removal(&mut self, cancel_gate: bool) -> Result<(), Error> {
         if self.state.removed {
+            if cancel_gate {
+                self.trigger_present = false;
+            }
             return Ok(());
         }
         let group = self
@@ -347,7 +383,9 @@ impl Actor {
             ..EndGroup::EMPTY
         };
         self.next_id = next;
-        self.trigger_present = false;
+        if cancel_gate {
+            self.trigger_present = false;
+        }
         self.state.ending = true;
         if self.state.shown {
             self.jobs[self.job_len] = group as u8;
@@ -423,6 +461,12 @@ impl Actor {
         };
         let delay = (g.material % 4) as f64 * self.variant.config().end_column_delay;
         let shader = &mut self.shaders[g.material];
+        if g.axis == 0 {
+            // tweenWinlineShader clones BOTH end tweens and extends the
+            // instance duration before either tween can cancel an old join.
+            let duration = self.variant.config().erase_seconds + delay;
+            self.run_duration = Some(self.run_duration.unwrap_or(0.).max(duration));
+        }
         shader
             .add(id, kind, (slot + 1) as u8, delay)
             .map_err(|_| Error::Capacity)?;

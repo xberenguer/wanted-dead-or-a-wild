@@ -1,0 +1,143 @@
+{
+  "sizes": {
+    "wanted_lines_bytes": 360080,
+    "wanted_line_bytes": 21648,
+    "wanted_texts_bytes": 298256
+  },
+  "frames": [
+    {
+      "symbol": "_RNvMNtNtCsjJ35ykBksse_12wanted_round17line_presentation6ownersINtB2_6OwnersKj10_KB1c_Kj20_Kjc0_E10referencedCsTt8POVPpRk_23wanted_line_owner_check",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RNvMNtNtCsjJ35ykBksse_12wanted_round17line_presentation6ownersINtB2_6OwnersKj10_KB1c_Kj20_Kjc0_E13command_innerCsTt8POVPpRk_23wanted_line_owner_check",
+      "frame_bytes": 320
+    },
+    {
+      "symbol": "_RNvMNtNtCsjJ35ykBksse_12wanted_round17line_presentation6ownersINtB2_6OwnersKj10_KB1c_Kj20_Kjc0_E6lookupCsTt8POVPpRk_23wanted_line_owner_check",
+      "frame_bytes": 64
+    },
+    {
+      "symbol": "_RNvMNtNtCsjJ35ykBksse_12wanted_round17line_presentation6ownersINtB2_6OwnersKj10_KB1c_Kj20_Kjc0_E7advanceCsTt8POVPpRk_23wanted_line_owner_check",
+      "frame_bytes": 320
+    },
+    {
+      "symbol": "wanted_line_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_lines_begin",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_lines_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_lines_clear",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_lines_command",
+      "frame_bytes": 80
+    },
+    {
+      "symbol": "wanted_lines_duration",
+      "frame_bytes": 64
+    },
+    {
+      "symbol": "wanted_lines_end",
+      "frame_bytes": 464
+    },
+    {
+      "symbol": "wanted_lines_initialize",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_lines_next",
+      "frame_bytes": 624
+    },
+    {
+      "symbol": "wanted_lines_read",
+      "frame_bytes": 192
+    },
+    {
+      "symbol": "wanted_lines_release",
+      "frame_bytes": 64
+    },
+    {
+      "symbol": "wanted_lines_start",
+      "frame_bytes": 464
+    },
+    {
+      "symbol": "wanted_texts_bytes",
+      "frame_bytes": 32
+    }
+  ],
+  "actor_frames": [
+    {
+      "symbol": "_RNvMs1_NtNtCsjJ35ykBksse_12wanted_round17line_presentation6engineNtB5_6Shader11next_cancel",
+      "frame_bytes": 112
+    },
+    {
+      "symbol": "_RNvMs1_NtNtCsjJ35ykBksse_12wanted_round17line_presentation6engineNtB5_6Shader14finish_prepare",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RNvMs1_NtNtCsjJ35ykBksse_12wanted_round17line_presentation6engineNtB5_6Shader3add",
+      "frame_bytes": 80
+    },
+    {
+      "symbol": "_RNvMs1_NtNtCsjJ35ykBksse_12wanted_round17line_presentation6engineNtB5_6Shader7prepare",
+      "frame_bytes": 112
+    },
+    {
+      "symbol": "_RNvMs1_NtNtCsjJ35ykBksse_12wanted_round17line_presentation6engineNtB5_6Shader8schedule",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RNvMs_NtCsjJ35ykBksse_12wanted_round17line_presentationNtB4_5Actor10initialize",
+      "frame_bytes": 176
+    },
+    {
+      "symbol": "_RNvMs_NtCsjJ35ykBksse_12wanted_round17line_presentationNtB4_5Actor10next_event",
+      "frame_bytes": 544
+    },
+    {
+      "symbol": "_RNvMs_NtCsjJ35ykBksse_12wanted_round17line_presentationNtB4_5Actor11request_end",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RNvMs_NtCsjJ35ykBksse_12wanted_round17line_presentationNtB4_5Actor12end_job_step",
+      "frame_bytes": 448
+    },
+    {
+      "symbol": "_RNvMs_NtCsjJ35ykBksse_12wanted_round17line_presentationNtB4_5Actor13queue_removal",
+      "frame_bytes": 48
+    },
+    {
+      "symbol": "_RNvMs_NtCsjJ35ykBksse_12wanted_round17line_presentationNtB4_5Actor17remove_when_shown",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RNvMs_NtCsjJ35ykBksse_12wanted_round17line_presentationNtB4_5Actor18next_command_event",
+      "frame_bytes": 48
+    },
+    {
+      "symbol": "_RNvMs_NtCsjJ35ykBksse_12wanted_round17line_presentationNtB4_5Actor3new",
+      "frame_bytes": 21696
+    },
+    {
+      "symbol": "_RNvMs_NtCsjJ35ykBksse_12wanted_round17line_presentationNtB4_5Actor8resolved",
+      "frame_bytes": 32
+    }
+  ],
+  "full_actor_assembly_sha256": "a4d855cf736ee2eff8106829a5cd22e6bdf244748d105787157b0360c847274e",
+  "selected_actor_assembly_sha256": "af953515d623eb0f60460aaf754980f113b743b424da4e89106543651d0e008b",
+  "scope": "No_std library code generation, not SDK-linked/task high-water/native cadence or final firmware RAM acceptance",
+  "combined_line_text_bytes": 658336,
+  "initial_line_owner_bytes_observed_before_compaction": 590480,
+  "line_arena_bytes_saved": 230400,
+  "retained_precision": "f64",
+  "retained_end_capacity": 8
+}

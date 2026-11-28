@@ -44,8 +44,8 @@ existing independent original-PNG CPU raster references match through actual
 actor drawing, with unchanged clocks. Whole-engine UID/material policy, mesh
 factories, matrix/grid-area leaves and filters remain outside that oracle.
 
-All 541 host tests across 84 executables pass. Xtensa no_std library compilation passes with warnings
-denied. This does not establish SDK-linked firmware, full native scene
+The earlier per-material checkpoint passed 541 host tests across 84 executables
+and Xtensa no_std library compilation with warnings denied. This does not establish SDK-linked firmware, full native scene
 integration, original GPU pixels, optical acceptance or device frame rate.
 [Cancellation checkpoint evidence](evidence/v0.2.12-line-cancellation/README.md)
 
@@ -55,18 +55,40 @@ with a renderer-owned PSRAM slot rather than putting a whole actor on the task
 stack. The bounded admission policy is a hardware constraint, not an original
 engine limit.
 
-Semantic win-key ownership is now connected to captured native wins and the
-retained text layer: [key integration](WIN_KEYS.md). Remaining line work includes
-registration/material snapshot ownership and cleanup, symbol tile/tween
-activity against retained pooled objects, actual native camera/pass drawing,
-the Game phase-completion gate, tier/publication/audio routing and native
-timing. The original rl.id is a semantic string including symbol, mask, count,
-position, amount, reversed multipliers and reversed concatenated payline IDs;
-an arbitrary per-round counter does not supply that source key contract.
+Semantic keys also identify the shared line owners. The new
+[`line_presentation::owners::Owners`](../src/line_presentation/owners.rs) keeps
+original replacement/end semantics, actual per-path AreaWin boundaries,
+registration timers, material membership and captured material order. Nested
+calls have an explicit scope; draining a child cannot resume its parent call.
+A replacement preserves the old completion trigger. Each erase join runs key
+cleanup, even after the one-shot completion future has fired. Empty geometry
+retains its lookup because the original deletion is inside the per-line loop.
+Clear detaches mapped lines while dropping all material membership; an unmapped
+old tail can remain attached. Actual timer/snapshot/active references prevent
+release, and the renderer explicitly releases a completed entry only after all
+those references end. `run_duration` and mapped `max_duration` match the source.
 
-Material snapshot and key leases must outlive early removal callbacks while
-later erases and captured material traversals still exist. The per-actor port
-does not itself provide that containing registration-owner contract.
+The new source replay executes 39 literal functions, including real ObjectMap
+and Type/TilePlane/TileElement/TileMaterial construction. All **378 cases /
+30,240 frames / 3,752 callback snapshots** match. Native material ranks preserve
+relative insertion order of the fresh ordinary materials, not numeric global
+Haxe UIDs. Controlled graphics roots and eligibility remain outside the oracle.
+[Fixture contract](../tests/fixtures/line_owners/README.md).
+
+The compact tween storage preserves f64 precision and all eight simultaneous
+end joins. Pending delay and active elapsed time share one slot; live queues
+use compact slot indices while cancellation snapshots retain never-reused IDs.
+Target Actor size is now **21,648 bytes**. `Owners<16,16,32,192>` is **360,080
+bytes**, 230,400 bytes below its initial implementation. The retained text arena
+`KeyedLayer<32,64,64,192>` adds 298,256 bytes. Their combined 658,336 bytes are
+library sizes, not a fully integrated firmware memory or performance check.
+
+All **547 host tests across 85 executables** pass; no_std Xtensa compilation
+passes with warnings denied. [Ownership checkpoint evidence](evidence/v0.2.13-line-owners/README.md).
+Remaining work includes original registration-filter admission, symbol tile/tween
+activity on retained pooled objects, native camera/pass drawing, the Game
+phase-completion gate, cross-presentation publications/audio and native timing.
+These owners have not yet been connected to that complete native scene.
 
 The verified device image is now v0.2.13 with the menu-corner update. These new line/countup actors remain
 unwired; existing Game

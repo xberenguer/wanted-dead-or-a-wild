@@ -1,0 +1,33 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/line-ownership",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 7004160000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/line-ownership/xtensa-build",
+      "logical_bytes": 129576072,
+      "last_modified": 1795867474.1254227
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/line-ownership/host-build",
+      "logical_bytes": 3482135928,
+      "last_modified": 1795867231.211333
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/line-ownership/xtensa-build",
+      "logical_bytes": 129576072,
+      "last_modified": 1795867474.1254227
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/line-ownership/host-build",
+      "logical_bytes": 3482135928,
+      "last_modified": 1795867231.211333
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9871360000,
+  "reclaimed_bytes": 2867200000
+}

@@ -2,6 +2,8 @@
 
 ## v0.2.13 — installed menu-corner development build
 
+- Further source work: add shared payline ownership, scoped nested calls, actual material snapshots, lookup cleanup and source duration metadata. Match 378 original-code cases / 30,240 frames / 3,752 callbacks. Compact tween storage saves 230,400 bytes for sixteen owners without reducing precision or eight-end capacity; all 547 host tests pass. These changes remain unwired source integration; the installed v0.2.13 menu image is unchanged.
+
 - Move the version to a small, muted label in the menu’s upper-right corner, freeing its separate footer row. Preserve all menu actions and button hints. Complete app readback, two fresh boot proofs and all three native menu-page checks pass. All 541 host tests and 40 firmware-helper tests pass. Saved audio remains unchanged. [Evidence](docs/evidence/v0.2.13-menu-corner/README.md)
 - Port repeated payline-end cancellation and multiple end joins, including empty summary geometry. Source traces and callback states match; full native win-scene integration remains unfinished.
 

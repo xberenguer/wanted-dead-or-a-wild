@@ -39,9 +39,10 @@ The later [payline cancellation checkpoint](LINE_PRESENTATION.md) ports the
 63 repeated-end cases and adds 630 multiple-end/empty-geometry source cases.
 Canceled Nt tweens resolve their futures with false, which still resolves an
 ignored-value join. Removing an old presentation can therefore precede later
-erases and the end of a captured material traversal. The containing line owner
-must retain keys, materials and timers through those actual lifetimes before
-native scene admission.
+erases and the end of a captured material traversal. The later [shared line-owner port](LINE_PRESENTATION.md) retains complete
+semantic keys through the actual timer, active-presentation and material-snapshot
+lifetimes. It also preserves the empty-geometry exception to lookup deletion.
+Native registration admission and full scene wiring remain unfinished.
 
 The device now runs verified v0.2.13, with the same balanced-RTP model and a menu-corner update. These key/text
 changes are source integration only; original paylines/countups are not yet
