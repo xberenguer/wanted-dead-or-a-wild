@@ -21,6 +21,14 @@ alone as authorization to delete it. Do not delete personal files or system
 files. The daily app automation performs aged-cache checks; do the same during
 large development sessions rather than relying on the scheduled run alone.
 
+Private host-test executable archives are regenerable build outputs. Keep the
+latest complete validated archive and its manifest. Once a replacement archive
+and the current/rollback firmware pairs have been hash-verified, superseded
+host-only archives may be removed by exact path and matching manifest hash.
+Preserve their JSON manifests, source commits, fixtures and raw reports. This
+does not authorize deleting firmware, recovery, original-asset or deliverable
+archives. Do not accumulate a full host binary bundle at every source substep.
+
 # GitHub checkpoints
 
 The user requested GitHub updates every tenth patch version: v0.2.10,

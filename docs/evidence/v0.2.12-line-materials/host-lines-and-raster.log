@@ -1,0 +1,13 @@
+   Compiling wanted-round v0.2.12 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [optimized] target(s) in 1.42s
+     Running tests/line_presentation.rs (../../work/v012-lines-host-build/debug/deps/line_presentation-9f41b7875ee2ba81)
+
+running 5 tests
+test clear_is_detachment_not_an_invented_completion_and_input_guards_preserve_state ... ok
+test natural_gate_pauses_before_show_and_committed_shader_fields_then_resumes_same_nt_loop ... ok
+test every_path_and_material_matches_the_existing_42_original_shader_traces ... ok
+test literal_original_registration_futures_material_updates_and_clear_match_every_frame_and_callback ... ok
+test actual_line_actor_draws_match_all_140_independent_original_png_rasters_without_clock_changes ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
+

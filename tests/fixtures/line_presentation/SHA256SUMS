@@ -1,0 +1,13 @@
+e0ec9b3625b281ea01a55e8c6c0134467329cde11ca46e84a2b5c919a7609496  README.md
+1b375e06c5ea0f892594d82840aaea5af2f4bb7a87c0b164130f0ac5c4f25817  probe.cjs
+b656bf0ae8cee28595eb92a157fd645351cb6a66899388850eafd5ec11cf601e  provenance.json
+2dddf4a4c8a4dbb9fb662806db364288e52a29de8dbc6810fee633e36bb93098  registration-probe.cjs
+20fe9456904f5ed05cba2c5aae6a6f54676c74349566831d48ff2ad94f4a9b25  registration-source.bin
+f7a538c193b37b5159dc33146c908272bf1a62e9929dc7e9bb64b0ac05d0ef71  registration-source.json
+d7345336af7e788b92131a3fb5b9be9094128022b52f4ed695c911b6312cd7ba  replay.py
+52845e065432c213790e6c47de8458a85c8317da91c2cf4b19815c171aa69254  shader-source.bin
+ecab0771816900674da2a3f906ea43b8c1203d4cd912446795253395978b12d1  ../text_resources/exports.py
+828b62602960fc62684282de270dddb9f94e227bb9a9bf0f6bdf35813820af2e  ../../../assets/winfx/tools/source_probe_setup.cjs
+aeb87b2669f883f75b992a04e6d37174ed5ba0555b280697f2a97322b4563402  ../../../assets/winfx/presentation-source-evidence.json
+1154e3ac1106f5f8dee6d71b45b8856158a29e4962d626348fc0794956e504c5  ../../../assets/winfx/source-extra.json
+c6c2ed10a19a06afd8241360b949a4934da48d4dbd0e71debe1e8841c48e53e0  ../../../assets/winfx/animation-frames-summary.json

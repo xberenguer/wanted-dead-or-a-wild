@@ -1,0 +1,53 @@
+# Original per-material payline presentation
+
+The retained Rust actor has an independent shader for every selected path and
+segment. Its resumable material update preserves the actual `Nt` scheduled and
+active array loops. Natural start completion can publish its gate before
+`showTrigger`, while an end callback appends erases inside the current shader
+update. Shader fields commit only after the complete `Nt` update returns.
+
+Two independent JavaScript corpora are frozen here; neither is derived from
+Rust output:
+
+- `shader-source.bin`: the existing 42 original Nt + Winline.end vector traces,
+  covering seven profiles, one/three paths and three cadences.
+- `registration-source.bin`: 189 cases / 10,725 frames / 243 callbacks executing
+  literal original G_.start/update/end/removeInstance/clear, Kc instance
+  creation/lookup, rl.id, Component timers, de shader updates and Nt tweens.
+  Cases cover seven profiles, one/three/fifteen paths, three cadences and
+  automatic end, early end and clear. Both tween vectors and committed shader
+  fields are compared on every frame and inside callbacks. The source emits
+  its real material snapshot order and actual override-timer callback inputs.
+
+Source is client 1.75.1, SHA256
+`2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d`.
+Additional literal methods, offsets and hashes are in `registration-source.json`;
+existing registration/config/source snippets remain in `assets/winfx/`.
+
+Mesh/matrix/grid-area and resource factories are declared leaves. The Map leaf
+assigns fresh monotonic material keys and implements copy/iteration/removal;
+it is not whole-engine material/UID policy. Filters are preselected. There are
+no proprietary server probabilities or physical-device frame-rate claims.
+Ordinary shader configs are Full mode with one end request per instance.
+Repeated end-batch cancellation still requires a registration-owner contract;
+the actor explicitly rejects it rather than manufacturing a completion.
+
+`clear` is detachment, not a successful start/end future. Caller-owned snapshot
+and timer leases may still deliver actual callbacks; clearing must not silently
+finish a round. Native registration ownership, material lifetimes/global order,
+original win-key interning, eligibility, tier/audio publication and Game phase
+admission remain integration work.
+
+The immutable draw adapter uses the original streamed green texture and actual
+committed shader pose. All 140 existing independent original-PNG CPU rasters
+match through the adapter. Explicit projected quads avoid silently choosing the
+shifted symbol-renderer origin for model-owned line meshes. This is a CPU
+RGB565/f32 policy, not original Heaps/GPU identity or final camera acceptance.
+
+```sh
+python3 tests/fixtures/line_presentation/replay.py target/line-presentation-source
+cargo +stable test --locked --test line_presentation --test win_assets
+```
+
+Replay validates pinned hashes, exports into a fresh repository `target/` or
+workspace `work/` directory, and compares without overwriting frozen fixtures.

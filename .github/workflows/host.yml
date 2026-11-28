@@ -43,6 +43,8 @@ jobs:
           python3 tests/fixtures/win_events/check.py
       - name: Compare original ordinary summary and currency inputs
         run: python3 tests/fixtures/win_run/replay.py target/win-run-source
+      - name: Compare original per-material payline callbacks and shader values
+        run: python3 tests/fixtures/line_presentation/replay.py target/line-presentation-source
       - name: Install stable Rust
         run: rustup toolchain install stable --profile minimal
       - name: Test engine, assets, animation, audio, and rendering

@@ -1,0 +1,39 @@
+{
+  "scope": "Host/source and no_std Xtensa library checkpoint before RTP rebalance; not native integration or firmware installation",
+  "host": {
+    "passed": true,
+    "tests": 529,
+    "executables": 82,
+    "log": "host-all-targets.log"
+  },
+  "source_replay": {
+    "passed": true,
+    "shader_cases": 42,
+    "registration_cases": 189,
+    "frames": 10725,
+    "callback_snapshots": 243,
+    "independent_cpu_png_references": 140
+  },
+  "xtensa": {
+    "passed": true,
+    "warnings_denied": true,
+    "sdk_linked": false,
+    "flashed": false,
+    "actor_bytes": 3960,
+    "constructor_wrapper_stack_bytes": 4000,
+    "next_wrapper_stack_bytes": 32,
+    "draw_wrapper_stack_bytes": 1184
+  },
+  "historical_release_checker": {
+    "passed": true,
+    "working_source_checked": false,
+    "live_device_checked": false
+  },
+  "remaining": [
+    "Semantic win-key interning",
+    "Repeated end batches",
+    "Registration/material snapshot ownership",
+    "Native camera/pass and Game gate integration",
+    "Physical animation/audio/performance acceptance"
+  ]
+}

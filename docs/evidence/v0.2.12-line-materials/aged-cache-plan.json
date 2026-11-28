@@ -1,0 +1,28 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work",
+  "execute": false,
+  "minimum_age_hours": 48.0,
+  "free_before_bytes": 10199040000,
+  "eligible": [],
+  "removed": [],
+  "skipped": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/migration-journal-inspect/target",
+      "reason": "recently modified"
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v010-recording-build",
+      "reason": "recently modified"
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v010-preview-core",
+      "reason": "recently modified"
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/ui-focus-native-goldens/target",
+      "reason": "recently modified"
+    }
+  ],
+  "free_after_bytes": 10199040000,
+  "reclaimed_bytes": 0
+}

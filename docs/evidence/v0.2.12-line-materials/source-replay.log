@@ -1,0 +1,3 @@
+PASS: 42 original Nt + Winline.end traces across all7variants,1/3paths,3cadences
+{"cases":189,"frames":10725,"callbacks":243,"bytes":1008449,"sha256":"20fe9456904f5ed05cba2c5aae6a6f54676c74349566831d48ff2ad94f4a9b25"}
+Original shader and registration replays match; frozen source fixtures unchanged.

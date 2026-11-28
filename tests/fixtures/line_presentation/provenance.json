@@ -1,0 +1,10 @@
+{
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "legacy_corpus_sha256": "52845e065432c213790e6c47de8458a85c8317da91c2cf4b19815c171aa69254",
+  "scope": "Existing independent original Nt + G_.end vector corpus. New actor preserves each path/material independently and exposes callback boundaries; full registration/material snapshot and actual graphics remain separate.",
+  "full_registration": {
+    "baseline": "Frozen solely from literal original G_ / Nt / de JavaScript before Rust assertions; no Rust output used",
+    "binary_sha256": "20fe9456904f5ed05cba2c5aae6a6f54676c74349566831d48ff2ad94f4a9b25",
+    "export_summary_sha256": "7023aec76625fe5bf8bb13f26790900c7f4242c10d03b5fcb6b2746389827ab5"
+  }
+}

@@ -283,10 +283,34 @@ impl<'a, R: ReadAt> Player<'a, R> {
         compressed: &mut [u8],
         cache: &mut RowCache<'_>,
     ) -> Result<usize, Error<R::Error>> {
-        if stride.checked_mul(height).is_none_or(|n| n > dst.len()) || stride == 0 || height == 0 {
+        let q = line_quad(p0, p1);
+        self.draw_line_quad(q, pose, dst, stride, height, clip, compressed, cache)
+    }
+    /// Draw the actual caller-projected source mesh. The segment convenience
+    /// wrapper above retains its frozen canonical geometry; native model-owner
+    /// projection must not silently reuse the shifted symbol-renderer origin.
+    pub fn draw_line_quad(
+        &mut self,
+        q: Quad,
+        pose: LinePose,
+        dst: &mut [u16],
+        stride: usize,
+        height: usize,
+        clip: Rect,
+        compressed: &mut [u8],
+        cache: &mut RowCache<'_>,
+    ) -> Result<usize, Error<R::Error>> {
+        if stride.checked_mul(height).is_none_or(|n| n > dst.len())
+            || stride == 0
+            || height == 0
+            || q.origin
+                .iter()
+                .chain(q.x_axis.iter())
+                .chain(q.y_axis.iter())
+                .any(|v| !v.is_finite())
+        {
             return Err(Error::Bounds);
         }
-        let q = line_quad(p0, p1);
         let [a, c] = q.x_axis;
         let [b, d] = q.y_axis;
         let determinant = a * d - b * c;
@@ -559,11 +583,19 @@ fn smooth(a: f32, b: f32, x: f32) -> f32 {
 }
 fn floor(x: f32) -> i32 {
     let n = x as i32;
-    if x < n as f32 { n.saturating_sub(1) } else { n }
+    if x < n as f32 {
+        n.saturating_sub(1)
+    } else {
+        n
+    }
 }
 fn ceil(x: f32) -> i32 {
     let n = x as i32;
-    if x > n as f32 { n.saturating_add(1) } else { n }
+    if x > n as f32 {
+        n.saturating_add(1)
+    } else {
+        n
+    }
 }
 fn validate_rle(bytes: &[u8], width: usize, height: usize) -> Result<(), ()> {
     let mut at = 0;
@@ -585,7 +617,11 @@ fn validate_rle(bytes: &[u8], width: usize, height: usize) -> Result<(), ()> {
             }
         }
     }
-    if at == bytes.len() { Ok(()) } else { Err(()) }
+    if at == bytes.len() {
+        Ok(())
+    } else {
+        Err(())
+    }
 }
 /// Source Full mode spans all five column anchors (four textured segments),
 /// independent of a winning-count3/4/5. Caller retains actual presentation/depth
@@ -607,7 +643,9 @@ pub fn payline_segments(rows: [u8; 5]) -> Option<[[[f32; 2]; 2]; 4]> {
         ]
     }))
 }
-/// Same frozen Full-mode path, placed at the source-correct live Reel origin.
+/// Legacy symbol-origin alignment helper. Original G_ line meshes attach to
+/// the model owner, separately from the shifted symbol renderer. This unused
+/// convenience is not an authoritative native line-camera projection.
 pub fn runtime_payline_segments(rows: [u8; 5]) -> Option<[[[f32; 2]; 2]; 4]> {
     let mut segments = payline_segments(rows)?;
     let dx = (crate::layout::REEL_X - SOURCE_GRID.left) as f32;

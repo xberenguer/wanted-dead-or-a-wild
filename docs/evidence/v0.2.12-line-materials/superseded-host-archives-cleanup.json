@@ -1,0 +1,45 @@
+{
+  "scope": "Superseded private host-only test executable archives; latest complete82-executable archive kept. JSON manifests, raw reports, source/fixtures, current/rollback firmware and recovery files preserved.",
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-text-integration/connected-text-host-executables.tar.gz",
+      "bytes": 232470531,
+      "sha256": "2217b044f9feb350efee57d4f9e3a251b2ed207205cc589274f4ddc6da6f95e5",
+      "manifest_preserved": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-text-integration/connected-text-host-executables.json"
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-text-integration/final-number-host-executables.tar.gz",
+      "bytes": 218426124,
+      "sha256": "40e8c0af1da99a7e6b5d1398afc2eb441ddf0cc3e9e488614699be4c97a13b7d",
+      "manifest_preserved": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-text-integration/final-number-host-executables.json"
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-text-integration/host-test-executables.tar.gz",
+      "bytes": 7384995,
+      "sha256": "f2a8dc600791f4d5d0c633fbed4958b52b8b0e488c8e73256dadcbcd066aa89d",
+      "manifest_preserved": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-text-integration/host-test-executables.json"
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-text-integration/native-award-host-executables.tar.gz",
+      "bytes": 219530828,
+      "sha256": "44d499528464e188dd6953bb9acef730cba49da6b8202d3bf04e798f31f75729",
+      "manifest_preserved": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-text-integration/native-award-host-executables.json"
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-text-integration/resource-host-executables.tar.gz",
+      "bytes": 231273339,
+      "sha256": "c6cb230bddaa9c4bc97e71043b73d880195d6cc3304f3c14e6648f60ea78ed2d",
+      "manifest_preserved": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-text-integration/resource-host-executables.json"
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-text-integration/reviewed-host-test-executables.tar.gz",
+      "bytes": 7385480,
+      "sha256": "6832cefa4788d52b3c0c3f675af1caad46523ece25fabb24427ef50c99648872",
+      "manifest_preserved": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v012-text-integration/reviewed-host-test-executables.json"
+    }
+  ],
+  "logical_bytes": 916471297,
+  "free_before_bytes": 9297920000,
+  "free_after_bytes": 10199040000,
+  "latest_archive_sha256": "f879cad93ebcd95da4b812588d227c6bc5edfe3be87ffe915eec05acb3ac1fdc"
+}
