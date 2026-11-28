@@ -1,0 +1,6 @@
+Connecting...
+WANTED REGION_BENCH pass=0 hinted=false elapsed_us=266027 fragments=138140 triangles=50 plans=50 certified=138140 fallback=0 mismatches=0 checksum=1612992183 errors=0 equal=true
+WANTED REGION_BENCH pass=1 hinted=true elapsed_us=235260 fragments=138140 triangles=50 plans=50 certified=138140 fallback=0 mismatches=0 checksum=1612992183 errors=0 equal=true
+WANTED REGION_BENCH pass=2 hinted=true elapsed_us=235484 fragments=138140 triangles=50 plans=50 certified=138140 fallback=0 mismatches=0 checksum=1612992183 errors=0 equal=true
+WANTED REGION_BENCH pass=3 hinted=false elapsed_us=265992 fragments=138140 triangles=50 plans=50 certified=138140 fallback=0 mismatches=0 checksum=1612992183 errors=0 equal=true
+{"passed": true, "scope": "Native same-binary old search versus verified root proposals, identical bulk composition; no full gameplay FPS", "comparison": {"unhinted_total_us": 532019, "hinted_total_us": 470744, "hinted_over_unhinted": 0.8848255419449306, "unhinted_average_us": 266009.5, "hinted_average_us": 235372.0, "cases": 1, "samples_per_path": 2, "includes_fill_and_audio_pumping": true, "verification_outside_timing": true}}

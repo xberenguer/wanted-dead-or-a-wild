@@ -1,0 +1,1 @@
+{"preflight_passed": true, "device_calls": 0, "version": "0.2.14-edge-profile", "app_sha256": "7dc29efad571eb3c9b5a568da6baa02a78dcf2c93b317bc46b0d75ab796f8c34", "write_offset": "0x200000", "write_bytes": 2162688, "selector_writes": 0, "asset_writes": 0}

@@ -1,0 +1,14 @@
+{
+  "unhinted_total_us": 532019,
+  "hinted_total_us": 470744,
+  "hinted_over_unhinted": 0.8848255419449306,
+  "unhinted_average_us": 266009.5,
+  "hinted_average_us": 235372.0,
+  "cases": 1,
+  "samples_per_path": 2,
+  "includes_fill_and_audio_pumping": true,
+  "verification_outside_timing": true,
+  "speedup_old_over_hinted": 1.1301662899580238,
+  "percent_less_draw_time": 11.517445805506943,
+  "meets_33ms_budget": false
+}

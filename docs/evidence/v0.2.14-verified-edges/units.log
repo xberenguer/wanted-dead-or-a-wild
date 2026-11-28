@@ -1,0 +1,12 @@
+   Compiling libm v0.2.16
+   Compiling wanted-round v0.2.14 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [optimized] target(s) in 6.22s
+     Running unittests src/lib.rs (../../work/verified-edges/host-build/debug/deps/wanted_round-1d72d0c6f92c17b9)
+
+running 3 tests
+test symbol_scene::raster::span_tests::proposed_cuts_require_original_neighbors_even_at_integer_limits ... ok
+test symbol_scene::raster::span_tests::row_search_is_bounded_and_finiteness_is_certified_before_bisection ... ok
+test symbol_scene::raster::span_tests::hinted_rows_match_original_predicates_with_extreme_scales_and_cancellation ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 29 filtered out; finished in 0.01s
+

@@ -323,16 +323,85 @@ fn finite_lattice(edges: &[Edge; 3]) -> bool {
             .all(|v| v.is_finite() && libm::fabs(v) <= LIMIT)
     })
 }
-fn row_span(edges: &[Edge; 3], mut lo: i32, mut hi: i32, y: i32) -> Row {
+/// Cheap proposals only: f32 rounding, overflow, cancellation or hardware FTZ
+/// may make these arbitrarily inaccurate. No proposal establishes coverage.
+#[derive(Clone, Copy)]
+struct RowHint {
+    slope: f32,
+    intercept: f32,
+}
+impl RowHint {
+    fn new(e: Edge) -> Self {
+        let a = e.a as f32;
+        if a == 0. {
+            return Self {
+                slope: f32::NAN,
+                intercept: f32::NAN,
+            };
+        }
+        Self {
+            slope: -(e.b as f32) / a,
+            intercept: -(e.c as f32) / a - 0.5,
+        }
+    }
+    fn proposal(self, y: i32) -> Option<i32> {
+        let root = self.slope * (y as f32 + 0.5) + self.intercept;
+        if !root.is_finite() {
+            return None;
+        }
+        // Saturation and a failed add only reject a hint. Pixel coordinates
+        // remain i32/f64; they are never reconstructed from this estimate.
+        (root as i32).checked_add(1)
+    }
+}
+/// Accept a proposed cut only when adjacent ORIGINAL predicates prove it.
+/// The finite-lattice caller has already established monotonicity. One-pixel
+/// corrections handle inclusive/exclusive exact-zero ties without an epsilon.
+fn verified_change(
+    proposal: i32,
+    lo: i32,
+    hi: i32,
+    initial: bool,
+    mut inside: impl FnMut(i32) -> bool,
+) -> Option<i32> {
+    if proposal <= lo || proposal >= hi {
+        return None;
+    }
+    if inside(proposal) == initial {
+        let next = proposal + 1; // proposal < hi <= i32::MAX
+        (next < hi && inside(next) != initial).then_some(next)
+    } else if inside(proposal - 1) == initial {
+        Some(proposal)
+    } else if proposal - 1 > lo && inside(proposal - 2) == initial {
+        Some(proposal - 1)
+    } else {
+        None
+    }
+}
+fn row_span(edges: &[Edge; 3], hints: &[RowHint; 3], mut lo: i32, mut hi: i32, y: i32) -> Row {
     if lo >= hi {
         return Row::Empty;
     }
     let cy = f64::from(y) + 0.5;
-    for e in edges {
+    for (e, hint) in edges.iter().zip(hints) {
         // finite_lattice certified every intermediate, not just the potentially
         // cancelling result. IEEE rounded multiplication/addition by finite
         // constants are monotone, so no interior sign change can be hidden.
         let endpoint = |x: i32| e.inside(e.value(f64::from(x) + 0.5, cy));
+        if let Some(cut) = hint.proposal(y).and_then(|p| {
+            // a==0 has no crossing. NaN/nonfinite edges were rejected by the
+            // finite-lattice certificate before row_span could be called.
+            (e.a != 0.)
+                .then(|| verified_change(p, lo, hi, e.a < 0., endpoint))
+                .flatten()
+        }) {
+            if e.a > 0. {
+                lo = cut;
+            } else {
+                hi = cut;
+            }
+            continue;
+        }
         let (left, right) = (endpoint(lo), endpoint(hi - 1));
         match (left, right) {
             (true, true) => {}
@@ -368,6 +437,7 @@ pub struct Prepared {
     front: bool,
     bounds: Rect,
     certified: bool,
+    hints: [RowHint; 3],
 }
 impl Prepared {
     fn new(vertices: [Vertex; 3], state: State) -> Result<Option<Self>, Error> {
@@ -430,6 +500,7 @@ impl Prepared {
             area,
             front,
             certified,
+            hints: edges.map(RowHint::new),
             bounds: Rect {
                 left,
                 right: end,
@@ -489,7 +560,7 @@ impl Prepared {
         let b = self.bounds;
         for y in b.top..b.bottom {
             if SPANS && self.certified {
-                match row_span(&self.edges, b.left, b.right, y) {
+                match row_span(&self.edges, &self.hints, b.left, b.right, y) {
                     Row::Span(range) => {
                         sink(y, range)?;
                         continue;
@@ -777,6 +848,107 @@ impl<'a> Rgb565<'a> {
 #[cfg(test)]
 mod span_tests {
     use super::*;
+    #[test]
+    fn proposed_cuts_require_original_neighbors_even_at_integer_limits() {
+        for (lo, hi) in [
+            (0, 1),
+            (0, 2),
+            (0, 17),
+            (0, 466),
+            (i32::MAX - 466, i32::MAX),
+            (0, i32::MAX),
+        ] {
+            for boundary in [lo, lo + 1, lo + (hi - lo) / 2, hi - 1, hi] {
+                for initial in [false, true] {
+                    for proposal in [
+                        i32::MIN,
+                        lo,
+                        boundary.saturating_sub(2),
+                        boundary.saturating_sub(1),
+                        boundary,
+                        boundary.saturating_add(1),
+                        boundary.saturating_add(2),
+                        hi,
+                        i32::MAX,
+                    ] {
+                        let mut calls = 0;
+                        let result = verified_change(proposal, lo, hi, initial, |x| {
+                            assert!((lo..hi).contains(&x));
+                            calls += 1;
+                            if x < boundary { initial } else { !initial }
+                        });
+                        if let Some(cut) = result {
+                            assert_eq!(cut, boundary);
+                        }
+                        assert!(calls <= 3);
+                        if proposal == boundary && lo < boundary && boundary < hi {
+                            assert_eq!(result, Some(boundary));
+                            assert_eq!(calls, 2);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    #[test]
+    fn hinted_rows_match_original_predicates_with_extreme_scales_and_cancellation() {
+        let mut seed = 0x175c_2856_4aa8_u64;
+        let mut next = || {
+            seed = seed
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
+            (seed >> 32) as u32
+        };
+        let scales = [-1000, -150, -126, -50, 0, 50, 126, 500, 900];
+        let mut accepted = 0;
+        for case in 0..30_000 {
+            let lo = if case % 7 == 0 { i32::MAX - 64 } else { 0 };
+            let hi = lo + 64;
+            let y = (next() & 0x7fff_ffff) as i32;
+            let scale = libm::scalbn(1., scales[case % scales.len()]);
+            let a = (f64::from(next() % 17) - 8.) * scale;
+            let b = (f64::from(next() % 17) - 8.) * scale;
+            let root = f64::from(lo) + f64::from(next() % 257) / 4.;
+            let c = -(a * (root + 0.5) + b * (f64::from(y) + 0.5));
+            let edge = Edge {
+                a,
+                b,
+                c,
+                inclusive: case % 2 == 0,
+            };
+            let edges = [edge; 3];
+            assert!(finite_lattice(&edges));
+            let hints = edges.map(RowHint::new);
+            let inside = |x| edge.inside(edge.value(f64::from(x) + 0.5, f64::from(y) + 0.5));
+            if let Some(p) = hints[0].proposal(y) {
+                if a != 0. && verified_change(p, lo, hi, a < 0., inside).is_some() {
+                    accepted += 1;
+                }
+            }
+            match row_span(&edges, &hints, lo, hi, y) {
+                Row::Span(range) => {
+                    for x in lo..hi {
+                        assert_eq!(range.contains(&x), inside(x), "case {case} x {x}");
+                    }
+                }
+                Row::Empty => assert!((lo..hi).all(|x| !inside(x)), "case {case}"),
+                Row::Fallback => panic!("finite monotone edge unexpectedly fell back"),
+            }
+        }
+        // Large-cancellation and out-of-f32-range cases intentionally reject
+        // hints; ordinary cases must exercise the actually accepted path too.
+        assert!(accepted > 100);
+        for value in [f32::NAN, f32::INFINITY, f32::NEG_INFINITY] {
+            assert_eq!(
+                RowHint {
+                    slope: value,
+                    intercept: 0.
+                }
+                .proposal(1),
+                None
+            );
+        }
+    }
     #[test]
     fn row_search_is_bounded_and_finiteness_is_certified_before_bisection() {
         for width in [

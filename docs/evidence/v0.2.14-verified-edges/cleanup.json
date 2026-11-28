@@ -1,0 +1,33 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/verified-edges",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 5611520000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/verified-edges/host-build",
+      "logical_bytes": 2582677139,
+      "last_modified": 1795904690.0005548
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/verified-edges/native-build",
+      "logical_bytes": 596071785,
+      "last_modified": 1795904452.549798
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/verified-edges/host-build",
+      "logical_bytes": 2582677139,
+      "last_modified": 1795904690.0005548
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/verified-edges/native-build",
+      "logical_bytes": 596071785,
+      "last_modified": 1795904452.549798
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 8724480000,
+  "reclaimed_bytes": 3112960000
+}

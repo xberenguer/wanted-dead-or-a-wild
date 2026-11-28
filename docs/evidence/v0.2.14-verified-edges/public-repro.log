@@ -1,0 +1,3 @@
+    Finished `dev` profile [optimized] target(s) in 0.01s
+     Running `work/verified-edges/host-build/debug/native-preflight`
+{"passed":true,"scope":"Host full-kernel/dataset correctness; simulated clock, not native timing","checksum":1612992183,"fragments":138140,"certified":138140,"fallback":0,"polls":1754}

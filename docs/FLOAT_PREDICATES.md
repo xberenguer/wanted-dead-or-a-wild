@@ -1,9 +1,10 @@
 # Exact renderer comparison predicates
 
 The source renderer now uses integer comparisons of binary64 representations
-for outward stepping, edge inclusion and finite interval extrema. Numeric
+for outward stepping, edge inclusion and finite interval extrema. Pixel-defining
 arithmetic, pixel-center positions, perspective interpolation, clipping and UV
-calculations remain f64. No pose is snapped and no sample is approximated.
+calculations remain f64. The later [verified edge search](VERIFIED_EDGE_SEARCH.md)
+uses f32 only to propose a cut which original neighboring predicates must prove. No pose is snapped and no sample is approximated.
 These predicates have now run in the [bulk-row diagnostic](evidence/v0.2.14-row-compositor/README.md),
 which validates the fixed native frame. Both timed paths use them, so their
 isolated timing effect remains unmeasured. The restored normal build is unchanged.

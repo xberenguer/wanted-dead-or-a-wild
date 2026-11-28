@@ -1,0 +1,157 @@
+--- a/src/symbol_scene/raster.rs
++++ b/src/symbol_scene/raster.rs
+@@ -378,7 +378,7 @@
+         None
+     }
+ }
+-fn row_span(edges: &[Edge; 3], hints: &[RowHint; 3], mut lo: i32, mut hi: i32, y: i32) -> Row {
++fn row_span<const HINTS: bool>(edges: &[Edge; 3], hints: &[RowHint; 3], mut lo: i32, mut hi: i32, y: i32) -> Row {
+     if lo >= hi {
+         return Row::Empty;
+     }
+@@ -388,7 +388,8 @@
+         // cancelling result. IEEE rounded multiplication/addition by finite
+         // constants are monotone, so no interior sign change can be hidden.
+         let endpoint = |x: i32| e.inside(e.value(f64::from(x) + 0.5, cy));
+-        if let Some(cut) = hint.proposal(y).and_then(|p| {
++        let proposal = if HINTS { hint.proposal(y) } else { None };
++        if let Some(cut) = proposal.and_then(|p| {
+             // a==0 has no crossing. NaN/nonfinite edges were rejected by the
+             // finite-lattice certificate before row_span could be called.
+             (e.a != 0.)
+@@ -551,16 +552,20 @@
+         &self,
+         mut sink: impl FnMut(i32, core::ops::Range<i32>) -> Result<(), E>,
+     ) -> Result<(), E> {
+-        self.spans_impl::<true, E>(&mut sink)
+-    }
+-    fn spans_impl<const SPANS: bool, E>(
++        self.spans_impl::<true, true, E>(&mut sink)
++    }
++    // PRIVATE QA-only old-search path. It shares all setup and row composition.
++    pub fn spans_unhinted<E>(&self, mut sink: impl FnMut(i32, core::ops::Range<i32>) -> Result<(), E>) -> Result<(), E> {
++        self.spans_impl::<true, false, E>(&mut sink)
++    }
++    fn spans_impl<const SPANS: bool, const HINTS: bool, E>(
+         &self,
+         sink: &mut impl FnMut(i32, core::ops::Range<i32>) -> Result<(), E>,
+     ) -> Result<(), E> {
+         let b = self.bounds;
+         for y in b.top..b.bottom {
+             if SPANS && self.certified {
+-                match row_span(&self.edges, &self.hints, b.left, b.right, y) {
++                match row_span::<HINTS>(&self.edges, &self.hints, b.left, b.right, y) {
+                     Row::Span(range) => {
+                         sink(y, range)?;
+                         continue;
+@@ -621,7 +626,7 @@
+ ) -> Result<Stats, DrawError<E>> {
+     triangle_visit(vertices, state, &mut |prepared| {
+         let mut count = 0;
+-        prepared.spans_impl::<SPANS, _>(&mut |y, range| {
++        prepared.spans_impl::<SPANS, true, _>(&mut |y, range| {
+             for x in range {
+                 sink(prepared.fragment(x, y)?).map_err(DrawError::Sink)?;
+                 count += 1;
+@@ -706,7 +711,7 @@
+ ) -> Result<Stats, DrawError<E>> {
+     packet_triangles(packet, camera, program, state, |prepared| {
+         let mut count = 0;
+-        prepared.spans_impl::<SPANS, _>(&mut |y, range| {
++        prepared.spans_impl::<SPANS, true, _>(&mut |y, range| {
+             for x in range {
+                 sink(prepared.fragment(x, y)?).map_err(DrawError::Sink)?;
+                 count += 1;
+@@ -925,7 +930,7 @@
+                     accepted += 1;
+                 }
+             }
+-            match row_span(&edges, &hints, lo, hi, y) {
++            match row_span::<true>(&edges, &hints, lo, hi, y) {
+                 Row::Span(range) => {
+                     for x in lo..hi {
+                         assert_eq!(range.contains(&x), inside(x), "case {case} x {x}");
+--- a/src/symbol_scene/paint.rs
++++ b/src/symbol_scene/paint.rs
+@@ -304,3 +304,81 @@
+     })?;
+     Ok(stats)
+ }
++
++// PRIVATE QA-only baseline: same compositor, original binary-search coverage.
++pub fn packet_blend_white_regions_unhinted(
++    packet: &sampler::Packet,
++    camera: sampler::Camera,
++    input: Input<'_, '_>,
++    globals: shader::Globals,
++    state: raster::State,
++    target: &mut raster::Rgb565<'_>,
++    mut poll: impl FnMut(),
++) -> Result<RegionStats, Error<raster::Error>> {
++    use raster::{DrawError, mapping::Plan};
++    if packet.pass != super::INITIAL_PASS
++        || packet.surface.stencil.is_some()
++        || packet.surface.diffuse(0) != Some(input.mapping.tile)
++        || packet.surface.diffuse(1).is_some()
++        || input.image.tile() != input.mapping.tile
++    {
++        return Err(Error::Binding);
++    }
++    if state.extent != target.extent() {
++        return Err(Error::Geometry(raster::Error::Input));
++    }
++    let program = shader::Program::bound(&input.mapping.uniforms, None, globals);
++    let mut stats = RegionStats::default();
++    let mut since_poll = 0usize;
++    stats.raster = raster::packet_triangles(packet, camera, &program, state, |triangle| {
++        stats.region_tests += 1;
++        let plan = Plan::new(triangle, input.image, &input.mapping.uniforms);
++        let mut count = 0;
++        triangle.spans_unhinted(|y, range| {
++            let n = (range.end - range.start) as usize;
++            if let Some(plan) = &plan {
++                plan.blend_row(target, y, range).map_err(|e| match e {
++                    DrawError::Geometry(e) => DrawError::Geometry(e),
++                    DrawError::Sink(e) => DrawError::Sink(Error::Artwork(e)),
++                })?;
++                stats.certified_fragments += n;
++                since_poll += n;
++                if since_poll >= 256 {
++                    poll();
++                    since_poll %= 256;
++                }
++            } else {
++                for x in range {
++                    let f = triangle.fragment(x, y).map_err(DrawError::Geometry)?;
++                    let packed = match program
++                        .single_texture_uv(f.varying)
++                        .map_err(|e| DrawError::Sink(Error::Shader(e)))?
++                    {
++                        Some(uv) => input
++                            .image
++                            .sample_packed(uv)
++                            .map_err(|e| DrawError::Sink(Error::Artwork(e)))?,
++                        None => art::Packed::TRANSPARENT,
++                    };
++                    target
++                        .blend_packed(x as usize, y as usize, packed)
++                        .map_err(DrawError::Geometry)?;
++                    since_poll += 1;
++                    if since_poll >= 256 {
++                        poll();
++                        since_poll = 0;
++                    }
++                }
++                stats.fallback_fragments += n;
++            }
++            count += n;
++            Ok::<(), DrawError<Error<raster::Error>>>(())
++        })?;
++        Ok(count)
++    })
++    .map_err(|e| match e {
++        DrawError::Geometry(e) => Error::Geometry(e),
++        DrawError::Sink(e) => e,
++    })?;
++    Ok(stats)
++}

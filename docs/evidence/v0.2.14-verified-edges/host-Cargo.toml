@@ -1,0 +1,13 @@
+[package]
+name="wanted-edge-native-preflight"
+version="0.0.0"
+edition="2024"
+[workspace]
+[dependencies]
+wanted-round={path="../trial"}
+[profile.dev]
+opt-level=1
+debug=0
+[[bin]]
+name="native-preflight"
+path="main.rs"
