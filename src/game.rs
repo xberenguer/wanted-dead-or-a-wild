@@ -104,7 +104,7 @@ pub enum Cue {
     DuelSkull,
     StickyWild,
 }
-#[derive(Clone, Copy, Default, Debug)]
+#[derive(Clone, Copy, Default, Debug, PartialEq, Eq)]
 pub struct LineWin {
     pub line: u8,
     pub len: u8,
@@ -112,7 +112,7 @@ pub struct LineWin {
     pub value: u64,
     pub multiplier: u16,
 }
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Evaluation {
     pub total: u64,
     pub mask: u32,
@@ -173,7 +173,7 @@ pub struct ReelTravel {
     pub bounce_start_ms: u32,
     pub finished: bool,
 }
-#[derive(Clone)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Game {
     pub grid: Grid,
     pub previous_grid: Grid,
@@ -200,6 +200,7 @@ pub struct Game {
     pub history: [u64; 12],
     pub history_at: usize,
     pub max_win: bool,
+    /// Legacy replay state; injected outcome words never derive from it.
     pub rng: u64,
     /// Mirror of the next queued event, retained for legacy inspection.
     pub cue: Option<Cue>,
@@ -219,6 +220,18 @@ impl Game {
     #[cold]
     #[inline(never)]
     pub fn new(seed: u64) -> Self {
+        let mut words = crate::outcome_random::Replay::new(seed);
+        let mut game = crate::outcome_random::infallible(Self::new_with_words(seed, &mut words));
+        game.rng = words.state();
+        game
+    }
+    /// Initializes unpaid symbols from the supplied provider. The seed is
+    /// replay/cosmetic state only; injected outcome draws do not use xorshift.
+    pub fn new_with_words<W: crate::outcome_random::Words>(
+        seed: u64,
+        words: &mut W,
+    ) -> Result<Self, W::Error> {
+        words.check_ready()?;
         let mut g = Self {
             grid: [[1; 5]; 5],
             previous_grid: [[1; 5]; 5],
@@ -257,21 +270,35 @@ impl Game {
             outgoing_duels: crate::duel::Fade::EMPTY,
             visual_rng: seed.rotate_left(29).wrapping_add(0x9e3779b97f4a7c15).max(1),
         };
-        g.fill();
+        g.fill_with_words(words)?;
         g.previous_grid = g.grid;
-        g
+        Ok(g)
     }
     pub fn random(&mut self, n: u32) -> u32 {
-        // Rejection sampling avoids modulo bias. xorshift64* is a simulator RNG.
-        loop {
-            self.rng ^= self.rng >> 12;
-            self.rng ^= self.rng << 25;
-            self.rng ^= self.rng >> 27;
-            let x = (self.rng.wrapping_mul(2685821657736338717) >> 32) as u32;
-            if x >= n.wrapping_neg() % n {
-                return x % n;
-            }
-        }
+        self.replay(|_, words| crate::outcome_random::below(words, n))
+    }
+    fn replay<T>(
+        &mut self,
+        action: impl FnOnce(
+            &mut Self,
+            &mut crate::outcome_random::Replay,
+        ) -> Result<T, core::convert::Infallible>,
+    ) -> T {
+        let mut words = crate::outcome_random::Replay::new(self.rng);
+        let result = action(self, &mut words);
+        self.rng = words.state();
+        crate::outcome_random::infallible(result)
+    }
+    fn transaction<W: crate::outcome_random::Words, T>(
+        &mut self,
+        words: &mut W,
+        action: impl FnOnce(&mut Self, &mut W) -> Result<T, W::Error>,
+    ) -> Result<T, W::Error> {
+        words.check_ready()?;
+        let mut draft = self.clone();
+        let result = action(&mut draft, words)?;
+        *self = draft;
+        Ok(result)
     }
     pub fn bet(&self) -> u32 {
         BETS[self.bet_index]
@@ -286,7 +313,10 @@ impl Game {
         self.phase = p;
         self.since = now;
     }
-    fn fill(&mut self) {
+    fn fill_with_words<W: crate::outcome_random::Words>(
+        &mut self,
+        words: &mut W,
+    ) -> Result<(), W::Error> {
         let mut has_vs = 0u8;
         for c in 0..5 {
             for r in 0..5 {
@@ -294,7 +324,7 @@ impl Game {
                     self.grid[r][c] = WILD;
                     continue;
                 }
-                let x = self.random(10000);
+                let x = crate::outcome_random::below(words, 10000)?;
                 self.grid[r][c] = match self.mode {
                     Mode::Collect => {
                         if x < 140 {
@@ -309,10 +339,10 @@ impl Game {
                         if x < 250 {
                             WILD
                         } else {
-                            self.regular()
+                            self.regular_with_words(words)?
                         }
                     }
-                    Mode::Showdown => self.regular(),
+                    Mode::Showdown => self.regular_with_words(words)?,
                     _ => {
                         let vs = if self.mode == Mode::Duel { 220 } else { 28 };
                         if x < vs && has_vs & (1 << c) == 0 {
@@ -327,7 +357,7 @@ impl Game {
                         } else if x > 9969 {
                             WILD
                         } else {
-                            self.regular()
+                            self.regular_with_words(words)?
                         }
                     }
                 };
@@ -339,24 +369,28 @@ impl Game {
                 *p = i as u8
             }
             for i in 0..self.collected.min(25) as usize {
-                let j = i + self.random((25 - i) as u32) as usize;
+                let j = i + crate::outcome_random::below(words, (25 - i) as u32)? as usize;
                 positions.swap(i, j);
                 let p = positions[i] as usize;
                 self.grid[p / 5][p % 5] = WILD;
             }
         }
+        Ok(())
     }
-    fn regular(&mut self) -> u8 {
-        let x = self.random(100);
-        if x < 65 {
-            1 + self.random(5) as u8
+    fn regular_with_words<W: crate::outcome_random::Words>(
+        &mut self,
+        words: &mut W,
+    ) -> Result<u8, W::Error> {
+        let x = crate::outcome_random::below(words, 100)?;
+        Ok(if x < 65 {
+            1 + crate::outcome_random::below(words, 5)? as u8
         } else if x < 85 {
-            6 + self.random(2) as u8
+            6 + crate::outcome_random::below(words, 2)? as u8
         } else if x < 97 {
-            8 + self.random(2) as u8
+            8 + crate::outcome_random::below(words, 2)? as u8
         } else {
             10
-        }
+        })
     }
     pub fn buy(&mut self, mode: Mode, now: u32) -> bool {
         if self.mode != Mode::Base || self.phase != Phase::Ready || mode.price() == 0 {
@@ -390,7 +424,21 @@ impl Game {
         });
     }
     pub fn activate(&mut self, now: u32) -> bool {
-        match self.phase {
+        self.replay(|game, words| game.activate_words_inner(now, words))
+    }
+    pub fn activate_with_words<W: crate::outcome_random::Words>(
+        &mut self,
+        now: u32,
+        words: &mut W,
+    ) -> Result<bool, W::Error> {
+        self.transaction(words, |game, words| game.activate_words_inner(now, words))
+    }
+    pub(crate) fn activate_words_inner<W: crate::outcome_random::Words>(
+        &mut self,
+        now: u32,
+        words: &mut W,
+    ) -> Result<bool, W::Error> {
+        Ok(match self.phase {
             Phase::Intro => {
                 self.set(Phase::Ready, now);
                 true
@@ -407,7 +455,7 @@ impl Game {
                 self.set(Phase::Ready, now);
                 true
             }
-            Phase::Ready => self.spin(now),
+            Phase::Ready => self.spin_words_inner(now, words)?,
             Phase::Spin => {
                 self.since = now.wrapping_sub(self.spin_duration_ms());
                 true
@@ -424,15 +472,29 @@ impl Game {
                 }
                 true
             }
-        }
+        })
     }
     pub fn spin(&mut self, now: u32) -> bool {
+        self.replay(|game, words| game.spin_words_inner(now, words))
+    }
+    pub fn spin_with_words<W: crate::outcome_random::Words>(
+        &mut self,
+        now: u32,
+        words: &mut W,
+    ) -> Result<bool, W::Error> {
+        self.transaction(words, |game, words| game.spin_words_inner(now, words))
+    }
+    pub(crate) fn spin_words_inner<W: crate::outcome_random::Words>(
+        &mut self,
+        now: u32,
+        words: &mut W,
+    ) -> Result<bool, W::Error> {
         if self.phase != Phase::Ready {
-            return false;
+            return Ok(false);
         }
         if self.mode == Mode::Base {
             if self.credits < self.bet() as u64 {
-                return false;
+                return Ok(false);
             }
             self.credits -= self.bet() as u64;
             self.round_win = 0;
@@ -441,7 +503,7 @@ impl Game {
             self.pending = Mode::Base;
             self.spins += 1;
         } else if self.remaining == 0 {
-            return false;
+            return Ok(false);
         } else {
             self.remaining -= 1
         }
@@ -460,10 +522,10 @@ impl Game {
         self.result = evaluate(&[[BLANK; 5]; 5], &[0; 5], 0, 1);
         self.previous_grid = self.grid;
         self.spin_turbo = self.turbo;
-        self.fill();
+        self.fill_with_words(words)?;
         self.set(Phase::Spin, now);
         self.emit_cue(Cue::Spin);
-        true
+        Ok(true)
     }
     pub fn spin_motion_config(&self) -> MotionConfig {
         reel_motion::config(
@@ -514,10 +576,24 @@ impl Game {
             .saturating_add(cfg.bounce_duration_ms)
     }
     pub fn tick(&mut self, now: u32) -> bool {
+        self.replay(|game, words| game.tick_words_inner(now, words))
+    }
+    pub fn tick_with_words<W: crate::outcome_random::Words>(
+        &mut self,
+        now: u32,
+        words: &mut W,
+    ) -> Result<bool, W::Error> {
+        self.transaction(words, |game, words| game.tick_words_inner(now, words))
+    }
+    pub(crate) fn tick_words_inner<W: crate::outcome_random::Words>(
+        &mut self,
+        now: u32,
+        words: &mut W,
+    ) -> Result<bool, W::Error> {
         let age = now.wrapping_sub(self.since);
         let speed = if self.turbo { 3 } else { 1 };
         let scaled_age = age.saturating_mul(speed);
-        match self.phase {
+        Ok(match self.phase {
             Phase::Spin => {
                 let cfg = self.spin_motion_config();
                 let first_end = cfg.all_started_ms(5) + cfg.bounce_duration_ms;
@@ -536,7 +612,7 @@ impl Game {
                     self.stopped = stop;
                 }
                 if age >= self.spin_duration_ms() {
-                    self.reveal(now)
+                    self.reveal_with_words(now, words)?
                 }
                 true
             }
@@ -552,11 +628,17 @@ impl Game {
                     false
                 }
             }
-            Phase::Ready if self.mode != Mode::Base && age > 500 => self.spin(now),
+            Phase::Ready if self.mode != Mode::Base && age > 500 => {
+                self.spin_words_inner(now, words)?
+            }
             _ => false,
-        }
+        })
     }
-    fn reveal(&mut self, now: u32) {
+    fn reveal_with_words<W: crate::outcome_random::Words>(
+        &mut self,
+        now: u32,
+        words: &mut W,
+    ) -> Result<(), W::Error> {
         // Scatter triggers belong to the landed grid. A subsequent VS expansion
         // replaces every symbol on its reel, including landed scatters.
         if self.mode == Mode::Base {
@@ -587,7 +669,7 @@ impl Game {
                         got = true;
                         got_wild = true;
                     } else if self.grid[r][c] == MULT {
-                        let m = self.pick_mult();
+                        let m = self.pick_mult_with_words(words)?;
                         self.multiplier = self.multiplier.saturating_add(m);
                         got = true;
                         got_mult = true;
@@ -606,7 +688,7 @@ impl Game {
                 }
             }
             self.set(Phase::Award, now);
-            return;
+            return Ok(());
         }
         if self.mode == Mode::Train {
             for r in 0..5 {
@@ -639,21 +721,25 @@ impl Game {
                 self.vs_reels = reels;
                 for c in 0..5 {
                     if reels & (1 << c) != 0 {
-                        self.mults[c] = self.pick_mult();
-                        self.opponents[c] = self.pick_mult();
+                        self.mults[c] = self.pick_mult_with_words(words)?;
+                        self.opponents[c] = self.pick_mult_with_words(words)?;
                     }
                 }
                 self.set(Phase::Duel, now);
                 self.start_duels(now);
-                return;
+                return Ok(());
             }
         }
-        self.award(now)
+        self.award(now);
+        Ok(())
     }
-    fn pick_mult(&mut self) -> u16 {
-        let n = self.random(1000);
+    fn pick_mult_with_words<W: crate::outcome_random::Words>(
+        &mut self,
+        words: &mut W,
+    ) -> Result<u16, W::Error> {
+        let n = crate::outcome_random::below(words, 1000)?;
         let i = if n < 850 {
-            self.random(9) as usize
+            crate::outcome_random::below(words, 9)? as usize
         } else if n < 950 {
             9
         } else if n < 985 {
@@ -663,7 +749,7 @@ impl Game {
         } else {
             12
         };
-        MULTIPLIERS[i]
+        Ok(MULTIPLIERS[i])
     }
     fn award(&mut self, now: u32) {
         let mut evaluation_grid = self.grid;

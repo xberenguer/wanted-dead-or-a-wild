@@ -2,6 +2,7 @@
 
 ## v0.2.10 — development, not built or installed
 
+- Route outcome selection through fallible injected-word APIs with whole-action Game/App commit on success. Fault injection preserves stakes, free-spin counts, pickups, bonus confirmations and autoplay state. Preserve deterministic replay: 400 complete paid rounds match the retained pre-change library byte-for-byte. Full 458-test host suite and final 12-test focused suite pass; Xtensa library check passes. The actual hardware entropy/DRBG provider remains unconnected; the device still runs v0.2.9. [RNG scope](docs/RANDOMNESS.md)
 - Calculate legacy reel travel only for visible moving fallback columns. Retained backings and stationary phases no longer calculate five unused trajectories per canvas draw. All 18 targeted tests pass, and 60 full host diagnostic frames match the pre-change library byte-for-byte. Native timing benefit remains unmeasured.
 - Add a reproducible original-glyph host workload and record two rejected sampler experiments. Both preserved checked pixels, but neither improved host timing. The installed v0.2.9 firmware and production sampler remain unchanged. [Measurements and scope](docs/RENDER_PERFORMANCE.md)
 - Original countup/native win orchestration and the GitHub checkpoint remain pending.

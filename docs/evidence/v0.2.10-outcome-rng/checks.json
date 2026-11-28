@@ -1,0 +1,53 @@
+{
+  "status": "Injected source/atomic action APIs implemented; production device provider still pending",
+  "full_host": {
+    "passed": true,
+    "tests": 458,
+    "executables": 70,
+    "failed": 0,
+    "ignored": 0,
+    "scope": "Full suite followed by test-only stronger replay-loop/fault-guard coverage in focused rerun"
+  },
+  "focused": {
+    "passed": true,
+    "tests": 12,
+    "scope": "Current fault/readiness/bounded-draw/fresh-boot and200 completed replay-equivalence rounds; forced fault grids are diagnostic only"
+  },
+  "legacy_baseline": {
+    "passed": true,
+    "trace_bytes": 31787919,
+    "trace_sha256": "7e3e7374342a32671da261dc4cfad52c79af40e6e6c53d4792e25e02616c3a63",
+    "paid_rounds": 400,
+    "policies": [
+      "Base",
+      "Train buy",
+      "Duel buy",
+      "Collect buy"
+    ],
+    "baseline_library_sha256": "cb16453dc770af020b39737621e1be7a29c7aee435a463a35a0128d6c491573a",
+    "before_executable_sha256": "5014969a6f3766b222d656b45b8cb9f00b650913dc00721603d19b5c2a805a78",
+    "after_executable_sha256": "8a1f2230e7e5855ba84dec31911e5c1af9dd0549614331dcb63c3c8ed63a64a4",
+    "scope": "Existing deterministic API vs independently retained pre-refactor compiled library; all recorded financial/grid/RNG/duel/history/cue bytes match; no original math or crypto claim"
+  },
+  "xtensa_library_check": true,
+  "native_provider_connected": false,
+  "new_firmware_flashed": false,
+  "source_files": {
+    "src/outcome_random.rs": "5021a57c119c6f5582b5b69c92939aa916142b0311331efd9139cfe5bc2a16de",
+    "src/game.rs": "41af5f0cca62ba588be208e30cf1124a6f436d821faf8cab4d170e01f93a6fd5",
+    "src/app.rs": "efa4c3ef01e9d285de4eccd387fa0fa2aa83ddd615ff6b796de306ad6dd25320",
+    "src/lib.rs": "07965317d5b01717ce17d4bf9839e031f2d93a645cb3a86ed0addd3af0d8cf85",
+    "tests/outcome_random.rs": "5a7e896a2842e881c29a6823c0d99d48018069e7f497aed5aa26d6e0298f672b"
+  },
+  "evidence_sha256": {
+    "xtensa.log": "1648cae0aaac16d3b75021df7d7b9802871a1d70ca8b2cb932ad331fbd25e3ae",
+    "all-host.log": "4bee577479154f23e5e5ace7ccff06bdabf72c582f34eb27b98dd80e3ca280b6",
+    "focused.log": "de07241ba06f353ca5990f4dd182f0630f689235ed278103230fcd871dbccd31"
+  },
+  "limits": [
+    "Words is a fallible input interface, not a cryptographic generator",
+    "Firmware still calls legacy seeded API until entropy/DRBG integration",
+    "No new native frame/audio/peripheral/entropy qualification",
+    "Provisional probability weights unchanged; original mathematics unrecovered"
+  ]
+}

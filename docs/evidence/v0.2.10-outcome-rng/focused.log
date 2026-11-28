@@ -1,0 +1,20 @@
+   Compiling wanted-round v0.2.9 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `release` profile [optimized] target(s) in 9.98s
+     Running tests/outcome_random.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v029-core-checks/release/deps/outcome_random-528ed2c28f27cae3)
+
+running 12 tests
+test bounded_draw_rejects_low_tail_and_does_not_substitute_on_source_error ... ok
+test collection_multiplier_reveal_rolls_back_all_pickups_and_counter_changes ... ok
+test fresh_injected_constructor_resets_game_but_preserves_quiet_preferences ... ok
+test readiness_failure_prevents_mutation_and_never_requests_a_word ... ok
+test paid_spin_is_atomic_at_every_failed_random_word ... ok
+test free_spin_timer_cannot_consume_a_round_on_failed_randomness ... ok
+test failed_service_readiness_cannot_confirm_or_debit_a_bonus_purchase ... ok
+test showdown_filling_and_shuffle_are_one_atomic_selection ... ok
+test startup_has_no_partially_returned_game_and_uses_supplied_words ... ok
+test vs_multiplier_reveal_rolls_back_stops_cues_and_every_partial_multiplier ... ok
+test physical_spin_and_autoplay_failure_preserve_the_entire_app ... ok
+test injected_replay_matches_complete_legacy_rounds_in_every_mode ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

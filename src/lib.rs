@@ -28,6 +28,7 @@ pub mod win_groups;
 pub mod win_presentation;
 pub mod win_sequence;
 pub mod text_tween;
+pub mod outcome_random;
 
 pub mod asset_bank;
 pub mod asset_view;

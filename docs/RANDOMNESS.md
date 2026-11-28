@@ -54,3 +54,30 @@ validate the real device and its audio/frame timing.
 This is an integration requirement, not an implemented upgrade. v0.2.9 remains
 installed. Stronger randomness would not recover the original weighted outcome
 model or repair the provisional RTP differences in [the math audit](MATH_AUDIT.md).
+
+## Development action boundary
+
+The new `outcome_random::Words` interface supplies fallible raw words to every
+outcome decision. `Game` exposes injected-word startup, spin, activate and tick
+methods. `App` exposes fresh startup, physical large-button and tick methods
+using the same provider. Rejection sampling propagates failures without a
+fallback value. The public injected operations commit a draft only after all
+draws succeed; provider consumption is never rewound. The provider's readiness
+guard also rejects a latched failure before a bonus purchase can commit.
+
+The deterministic APIs remain explicit replay paths, preserving existing
+fixtures and recordings. They are still called by the current firmware; the
+new interface alone does not generate cryptographic randomness.
+
+The full host suite passes 458 tests across 70 executables. A subsequent focused
+suite passes 12 current tests, covering failure at every consumed-word boundary
+in paid/free spins, Showdown, VS and collection multiplier selection; complete
+App rollback; startup; rejection scaling; bonus confirmation; and 200 completed
+rounds comparing injected replay with the deterministic API. Forced fault grids
+are diagnostic cases, not generated outcome evidence.
+
+Separately, 400 complete paid transactions across Base and all three purchases
+match an independently retained pre-refactor compiled library byte-for-byte in
+31,787,919 bytes of financial, grid, RNG, duel, history and cue traces. The updated
+library typechecks for Xtensa. This is neither a new firmware flash nor physical
+entropy/DRBG qualification. [Checks](evidence/v0.2.10-outcome-rng/checks.json)

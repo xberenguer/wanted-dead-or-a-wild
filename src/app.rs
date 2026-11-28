@@ -69,6 +69,7 @@ pub const MENU: [&str; 16] = [
     "HISTORY",
     "INSERT CREDITS",
 ];
+#[derive(Clone, Debug)]
 pub struct App {
     pub game: Game,
     pub effect_timer: crate::sticky_presentation::SourceTimer,
@@ -109,8 +110,17 @@ impl App {
     #[cold]
     #[inline(never)]
     pub fn new(seed: u64) -> Self {
+        Self::from_game(Game::new(seed))
+    }
+    pub fn new_with_words<W: crate::outcome_random::Words>(
+        seed: u64,
+        words: &mut W,
+    ) -> Result<Self, W::Error> {
+        Game::new_with_words(seed, words).map(Self::from_game)
+    }
+    fn from_game(game: Game) -> Self {
         Self {
-            game: Game::new(seed),
+            game,
             effect_timer: crate::sticky_presentation::SourceTimer::new(),
             sticky_clocks: crate::sticky_presentation::StickyClocks::new(),
             screen: Screen::Game,
@@ -146,7 +156,17 @@ impl App {
     #[cold]
     #[inline(never)]
     pub fn fresh_boot(seed: u64, saved_preferences: Option<&App>) -> Self {
-        let mut app = Self::new(seed);
+        Self::new(seed).fresh_preferences(saved_preferences)
+    }
+    pub fn fresh_boot_with_words<W: crate::outcome_random::Words>(
+        seed: u64,
+        saved_preferences: Option<&App>,
+        words: &mut W,
+    ) -> Result<Self, W::Error> {
+        Self::new_with_words(seed, words).map(|app| app.fresh_preferences(saved_preferences))
+    }
+    fn fresh_preferences(mut self, saved_preferences: Option<&App>) -> Self {
+        let app = &mut self;
         app.game.credits = 0;
         app.screen = Screen::Startup;
         if let Some(saved) = saved_preferences {
@@ -162,7 +182,30 @@ impl App {
             app.loss_choice = saved.loss_choice.min(4);
             app.win_choice = saved.win_choice.min(4);
         }
-        app
+        self
+    }
+    fn replay<T>(
+        &mut self,
+        action: impl FnOnce(
+            &mut Self,
+            &mut crate::outcome_random::Replay,
+        ) -> Result<T, core::convert::Infallible>,
+    ) -> T {
+        let mut words = crate::outcome_random::Replay::new(self.game.rng);
+        let result = action(self, &mut words);
+        self.game.rng = words.state();
+        crate::outcome_random::infallible(result)
+    }
+    fn transaction<W: crate::outcome_random::Words, T>(
+        &mut self,
+        words: &mut W,
+        action: impl FnOnce(&mut Self, &mut W) -> Result<T, W::Error>,
+    ) -> Result<T, W::Error> {
+        words.check_ready()?;
+        let mut draft = self.clone();
+        let result = action(&mut draft, words)?;
+        *self = draft;
+        Ok(result)
     }
     pub fn funding_ready(&self) -> bool {
         self.game.mode == Mode::Base
@@ -339,6 +382,24 @@ impl App {
     }
     /// Physical large/left button: spin, select, and hold for autoplay.
     pub fn large_button(&mut self, hold: bool, now: u32) {
+        self.replay(|app, words| app.large_button_words_inner(hold, now, words))
+    }
+    pub fn large_button_with_words<W: crate::outcome_random::Words>(
+        &mut self,
+        hold: bool,
+        now: u32,
+        words: &mut W,
+    ) -> Result<(), W::Error> {
+        self.transaction(words, |app, words| {
+            app.large_button_words_inner(hold, now, words)
+        })
+    }
+    fn large_button_words_inner<W: crate::outcome_random::Words>(
+        &mut self,
+        hold: bool,
+        now: u32,
+        words: &mut W,
+    ) -> Result<(), W::Error> {
         match self.screen {
             Screen::Startup => {
                 self.open_credits(now);
@@ -363,7 +424,7 @@ impl App {
                     {
                         self.open_credits(now);
                     } else {
-                        self.game.activate(now);
+                        self.game.activate_words_inner(now, words)?;
                     }
                 }
             }
@@ -420,7 +481,7 @@ impl App {
                 // Holds are not purchase gestures. Release is consumed by the
                 // board button state machine, so it cannot buy on the way back.
                 if hold {
-                    return;
+                    return Ok(());
                 }
                 if self.buy_armed {
                     self.buy_armed = false;
@@ -472,6 +533,7 @@ impl App {
             Screen::Info | Screen::History => self.screen = Screen::Game,
             Screen::Volume => self.adjust_volume(false),
         }
+        Ok(())
     }
     /// Legacy protocol alias for menu/navigation.
     pub fn left(&mut self, hold: bool, now: u32) {
@@ -482,28 +544,42 @@ impl App {
         self.large_button(hold, now);
     }
     pub fn tick(&mut self, now: u32) -> bool {
+        self.replay(|app, words| app.tick_words_inner(now, words))
+    }
+    pub fn tick_with_words<W: crate::outcome_random::Words>(
+        &mut self,
+        now: u32,
+        words: &mut W,
+    ) -> Result<bool, W::Error> {
+        self.transaction(words, |app, words| app.tick_words_inner(now, words))
+    }
+    fn tick_words_inner<W: crate::outcome_random::Words>(
+        &mut self,
+        now: u32,
+        words: &mut W,
+    ) -> Result<bool, W::Error> {
         if self.screen != Screen::Game {
-            return false;
+            return Ok(false);
         }
-        let changed = self.game.tick(now);
+        let changed = self.game.tick_words_inner(now, words)?;
         if self.auto > 0 || self.auto_finishing_round {
             if let Some(wait) = autoplay_presentation_ms(self.game.mode, self.game.phase) {
                 if now.wrapping_sub(self.game.since) >= wait {
-                    return self.game.activate(now) || changed;
+                    return Ok(self.game.activate_words_inner(now, words)? || changed);
                 }
             }
         }
         if self.game.phase == Phase::Ready && self.game.mode == Mode::Base {
             if self.auto == 0 {
                 self.auto_finishing_round = false;
-                return changed;
+                return Ok(changed);
             }
             if now.wrapping_sub(self.game.since) < AUTO_ROUND_DELAY_MS
                 || self
                     .bet_change_since
                     .is_some_and(|at| now.wrapping_sub(at) < 500)
             {
-                return changed;
+                return Ok(changed);
             }
             let loss = [0, 50, 100, 250, 500][self.loss_choice] as u64 * self.game.bet() as u64;
             let win = [0, 10, 50, 100, 500][self.win_choice] as u64 * self.game.bet() as u64;
@@ -514,7 +590,7 @@ impl App {
                         && self.game.round_win >= win))
             {
                 self.stop_autoplay();
-            } else if !self.game.spin(now) {
+            } else if !self.game.spin_words_inner(now, words)? {
                 self.stop_autoplay();
                 self.message = "LOW BALANCE";
                 self.message_until = now.wrapping_add(1800);
@@ -524,8 +600,8 @@ impl App {
                     self.auto -= 1;
                 }
             }
-            return true;
+            return Ok(true);
         }
-        changed
+        Ok(changed)
     }
 }
