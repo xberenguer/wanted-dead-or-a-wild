@@ -1,0 +1,13 @@
+{
+  "source_url": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
+  "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "native_policy": "existing Game outcome/visual RNG and native Fade clock unchanged; original server registration/order/strips unverified",
+  "source_game_sha256": "8f56c7211496a93390db66034654a5a92dbb8e1efbd81937e7483193b22ec8ff",
+  "renderer_baseline_sha256": "ff3ca7a2d750456611cc451d9e47dc1a78a0fa2d0222f1e01e52485bc881d957",
+  "reference_fixtures": {
+    "work/reel-lifecycle-next/fixtures/trace.json": "bda23aa8b1dd46de263e522d72e751135369e48b8b190f4dbe286c969c28fb86",
+    "work/rolling-draw-order/source.json": "030676402d1cf74d0941d473b4e6c01e149f81840f6b7c4806811dfd86a6fe9f",
+    "work/vs-choreography/evidence.json": "ab4ccf44506c5fd8b69a01d95974ad37367ec896e03048acc95c33f588c96d43"
+  },
+  "ownership": "No production/hardware/cache mutation; Root owns adoption; work target only eligible for cleanup after archived proofs"
+}

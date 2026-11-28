@@ -34,3 +34,5 @@ pub mod background;
 
 pub mod reel_objects;
 pub mod reel_producer;
+
+pub mod reel_vs;

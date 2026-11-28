@@ -1,0 +1,3715 @@
+{
+  "schema": 1,
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "scope": "Literal ReelActor.quickStop, ReelSpinActions.stopReel/forceStopReel, actions.update and Legacy.stop. One-shot Future and attention leaves controlled; no physics, result arrival or source clock is invented.",
+  "cases": [
+    {
+      "name": "before-any-stop",
+      "snapshots": [
+        {
+          "op": [
+            "quick",
+            false
+          ],
+          "quick": true,
+          "starting": true,
+          "futures": [],
+          "scheduled": [],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "special-variant-noop",
+      "snapshots": [
+        {
+          "op": [
+            "quick",
+            true
+          ],
+          "quick": false,
+          "starting": true,
+          "futures": [],
+          "scheduled": [],
+          "events": [],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "delayed-then-force",
+      "snapshots": [
+        {
+          "op": [
+            "stop",
+            2,
+            0.16,
+            0.7
+          ],
+          "quick": false,
+          "starting": true,
+          "futures": [
+            null
+          ],
+          "scheduled": [
+            [
+              2,
+              0.16
+            ]
+          ],
+          "events": [],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "quick",
+            false
+          ],
+          "quick": true,
+          "starting": true,
+          "futures": [
+            false
+          ],
+          "scheduled": [
+            [
+              2,
+              0.16
+            ]
+          ],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "resolved",
+              1,
+              false
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "update",
+            0.2
+          ],
+          "quick": true,
+          "starting": true,
+          "futures": [
+            false
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "resolved",
+              1,
+              false
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ],
+            [
+              "attention",
+              2,
+              1,
+              0.7,
+              false
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "attention",
+            1,
+            true
+          ],
+          "quick": true,
+          "starting": true,
+          "futures": [
+            false
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "resolved",
+              1,
+              false
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ],
+            [
+              "attention",
+              2,
+              1,
+              0.7,
+              false
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "quick-before-start-completes",
+      "snapshots": [
+        {
+          "op": [
+            "quick",
+            false
+          ],
+          "quick": true,
+          "starting": true,
+          "futures": [],
+          "scheduled": [],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "stop",
+            1,
+            0.16,
+            0.7
+          ],
+          "quick": true,
+          "starting": true,
+          "futures": [
+            null
+          ],
+          "scheduled": [
+            [
+              1,
+              0.16
+            ]
+          ],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "update",
+            0.1
+          ],
+          "quick": true,
+          "starting": true,
+          "futures": [
+            null
+          ],
+          "scheduled": [
+            [
+              1,
+              0.06
+            ]
+          ],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "update",
+            0.1
+          ],
+          "quick": true,
+          "starting": true,
+          "futures": [
+            null
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ],
+            [
+              "attention",
+              1,
+              1,
+              0.7,
+              false
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "attention",
+            1,
+            true
+          ],
+          "quick": true,
+          "starting": true,
+          "futures": [
+            true
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ],
+            [
+              "attention",
+              1,
+              1,
+              0.7,
+              false
+            ],
+            [
+              "resolved",
+              1,
+              true
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "quick-after-start-completes",
+      "snapshots": [
+        {
+          "op": [
+            "quick",
+            false
+          ],
+          "quick": true,
+          "starting": true,
+          "futures": [],
+          "scheduled": [],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "started"
+          ],
+          "quick": true,
+          "starting": false,
+          "futures": [],
+          "scheduled": [],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "stop",
+            1,
+            0.16,
+            0.7
+          ],
+          "quick": true,
+          "starting": false,
+          "futures": [
+            null
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ],
+            [
+              "attention",
+              1,
+              1,
+              0.7,
+              true
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "attention",
+            1,
+            true
+          ],
+          "quick": true,
+          "starting": false,
+          "futures": [
+            true
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ],
+            [
+              "attention",
+              1,
+              1,
+              0.7,
+              true
+            ],
+            [
+              "resolved",
+              1,
+              true
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "zero-delay-forced",
+      "snapshots": [
+        {
+          "op": [
+            "started"
+          ],
+          "quick": false,
+          "starting": false,
+          "futures": [],
+          "scheduled": [],
+          "events": [],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "stop",
+            0,
+            0,
+            0.7
+          ],
+          "quick": false,
+          "starting": false,
+          "futures": [
+            null
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "attention",
+              0,
+              1,
+              0.7,
+              true
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "quick",
+            false
+          ],
+          "quick": true,
+          "starting": false,
+          "futures": [
+            false
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "attention",
+              0,
+              1,
+              0.7,
+              true
+            ],
+            [
+              "reset",
+              0
+            ],
+            [
+              "resolved",
+              1,
+              false
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "attention",
+            1,
+            true
+          ],
+          "quick": true,
+          "starting": false,
+          "futures": [
+            false
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "attention",
+              0,
+              1,
+              0.7,
+              true
+            ],
+            [
+              "reset",
+              0
+            ],
+            [
+              "resolved",
+              1,
+              false
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "resolved-first-wins",
+      "snapshots": [
+        {
+          "op": [
+            "started"
+          ],
+          "quick": false,
+          "starting": false,
+          "futures": [],
+          "scheduled": [],
+          "events": [],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "stop",
+            0,
+            0,
+            0.7
+          ],
+          "quick": false,
+          "starting": false,
+          "futures": [
+            null
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "attention",
+              0,
+              1,
+              0.7,
+              true
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "attention",
+            1,
+            true
+          ],
+          "quick": false,
+          "starting": false,
+          "futures": [
+            true
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "attention",
+              0,
+              1,
+              0.7,
+              true
+            ],
+            [
+              "resolved",
+              1,
+              true
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "quick",
+            false
+          ],
+          "quick": true,
+          "starting": false,
+          "futures": [
+            true
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "attention",
+              0,
+              1,
+              0.7,
+              true
+            ],
+            [
+              "resolved",
+              1,
+              true
+            ],
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "repeated-click-no-new-resolution",
+      "snapshots": [
+        {
+          "op": [
+            "stop",
+            4,
+            0.1,
+            0
+          ],
+          "quick": false,
+          "starting": true,
+          "futures": [
+            null
+          ],
+          "scheduled": [
+            [
+              4,
+              0.1
+            ]
+          ],
+          "events": [],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "quick",
+            false
+          ],
+          "quick": true,
+          "starting": true,
+          "futures": [
+            false
+          ],
+          "scheduled": [
+            [
+              4,
+              0.1
+            ]
+          ],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ],
+            [
+              "resolved",
+              1,
+              false
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "quick",
+            false
+          ],
+          "quick": true,
+          "starting": true,
+          "futures": [
+            false
+          ],
+          "scheduled": [
+            [
+              4,
+              0.1
+            ]
+          ],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ],
+            [
+              "resolved",
+              1,
+              false
+            ],
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "update",
+            0.1
+          ],
+          "quick": true,
+          "starting": true,
+          "futures": [
+            false
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ],
+            [
+              "resolved",
+              1,
+              false
+            ],
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ],
+            [
+              "attention",
+              4,
+              1,
+              0,
+              false
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "attention",
+            1,
+            false
+          ],
+          "quick": true,
+          "starting": true,
+          "futures": [
+            false
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ],
+            [
+              "resolved",
+              1,
+              false
+            ],
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ],
+            [
+              "attention",
+              4,
+              1,
+              0,
+              false
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "all-five-pending",
+      "snapshots": [
+        {
+          "op": [
+            "stop",
+            0,
+            0.1,
+            0
+          ],
+          "quick": false,
+          "starting": true,
+          "futures": [
+            null
+          ],
+          "scheduled": [
+            [
+              0,
+              0.1
+            ]
+          ],
+          "events": [],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "stop",
+            1,
+            0.1,
+            0
+          ],
+          "quick": false,
+          "starting": true,
+          "futures": [
+            null,
+            null
+          ],
+          "scheduled": [
+            [
+              0,
+              0.1
+            ],
+            [
+              1,
+              0.1
+            ]
+          ],
+          "events": [],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "stop",
+            2,
+            0.1,
+            0
+          ],
+          "quick": false,
+          "starting": true,
+          "futures": [
+            null,
+            null,
+            null
+          ],
+          "scheduled": [
+            [
+              0,
+              0.1
+            ],
+            [
+              1,
+              0.1
+            ],
+            [
+              2,
+              0.1
+            ]
+          ],
+          "events": [],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "stop",
+            3,
+            0.1,
+            0
+          ],
+          "quick": false,
+          "starting": true,
+          "futures": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "scheduled": [
+            [
+              0,
+              0.1
+            ],
+            [
+              1,
+              0.1
+            ],
+            [
+              2,
+              0.1
+            ],
+            [
+              3,
+              0.1
+            ]
+          ],
+          "events": [],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "stop",
+            4,
+            0.1,
+            0
+          ],
+          "quick": false,
+          "starting": true,
+          "futures": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "scheduled": [
+            [
+              0,
+              0.1
+            ],
+            [
+              1,
+              0.1
+            ],
+            [
+              2,
+              0.1
+            ],
+            [
+              3,
+              0.1
+            ],
+            [
+              4,
+              0.1
+            ]
+          ],
+          "events": [],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "quick",
+            false
+          ],
+          "quick": true,
+          "starting": true,
+          "futures": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "scheduled": [
+            [
+              0,
+              0.1
+            ],
+            [
+              1,
+              0.1
+            ],
+            [
+              2,
+              0.1
+            ],
+            [
+              3,
+              0.1
+            ],
+            [
+              4,
+              0.1
+            ]
+          ],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "resolved",
+              1,
+              false
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "resolved",
+              2,
+              false
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "resolved",
+              3,
+              false
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "resolved",
+              4,
+              false
+            ],
+            [
+              "reset",
+              4
+            ],
+            [
+              "resolved",
+              5,
+              false
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "update",
+            0.1
+          ],
+          "quick": true,
+          "starting": true,
+          "futures": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "resolved",
+              1,
+              false
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "resolved",
+              2,
+              false
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "resolved",
+              3,
+              false
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "resolved",
+              4,
+              false
+            ],
+            [
+              "reset",
+              4
+            ],
+            [
+              "resolved",
+              5,
+              false
+            ],
+            [
+              "attention",
+              0,
+              1,
+              0,
+              false
+            ],
+            [
+              "attention",
+              1,
+              2,
+              0,
+              false
+            ],
+            [
+              "attention",
+              2,
+              3,
+              0,
+              false
+            ],
+            [
+              "attention",
+              3,
+              4,
+              0,
+              false
+            ],
+            [
+              "attention",
+              4,
+              5,
+              0,
+              false
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "delayed-not-cleared-by-force",
+      "snapshots": [
+        {
+          "op": [
+            "stop",
+            0,
+            0.4,
+            0
+          ],
+          "quick": false,
+          "starting": true,
+          "futures": [
+            null
+          ],
+          "scheduled": [
+            [
+              0,
+              0.4
+            ]
+          ],
+          "events": [],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "quick",
+            false
+          ],
+          "quick": true,
+          "starting": true,
+          "futures": [
+            false
+          ],
+          "scheduled": [
+            [
+              0,
+              0.4
+            ]
+          ],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "resolved",
+              1,
+              false
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "update",
+            0
+          ],
+          "quick": true,
+          "starting": true,
+          "futures": [
+            false
+          ],
+          "scheduled": [
+            [
+              0,
+              0.4
+            ]
+          ],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "resolved",
+              1,
+              false
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "update",
+            0.39
+          ],
+          "quick": true,
+          "starting": true,
+          "futures": [
+            false
+          ],
+          "scheduled": [
+            [
+              0,
+              0.010000000000000009
+            ]
+          ],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "resolved",
+              1,
+              false
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "update",
+            0.02
+          ],
+          "quick": true,
+          "starting": true,
+          "futures": [
+            false
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "reset",
+              0
+            ],
+            [
+              "resolved",
+              1,
+              false
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ],
+            [
+              "attention",
+              0,
+              1,
+              0,
+              false
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "special-does-not-resolve-existing",
+      "snapshots": [
+        {
+          "op": [
+            "stop",
+            3,
+            0.1,
+            0.7
+          ],
+          "quick": false,
+          "starting": true,
+          "futures": [
+            null
+          ],
+          "scheduled": [
+            [
+              3,
+              0.1
+            ]
+          ],
+          "events": [],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "quick",
+            true
+          ],
+          "quick": false,
+          "starting": true,
+          "futures": [
+            null
+          ],
+          "scheduled": [
+            [
+              3,
+              0.1
+            ]
+          ],
+          "events": [],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "update",
+            0.1
+          ],
+          "quick": false,
+          "starting": true,
+          "futures": [
+            null
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "attention",
+              3,
+              1,
+              0.7,
+              false
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "attention",
+            1,
+            true
+          ],
+          "quick": false,
+          "starting": true,
+          "futures": [
+            true
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "attention",
+              3,
+              1,
+              0.7,
+              false
+            ],
+            [
+              "resolved",
+              1,
+              true
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "zero-attention-late-completion",
+      "snapshots": [
+        {
+          "op": [
+            "started"
+          ],
+          "quick": false,
+          "starting": false,
+          "futures": [],
+          "scheduled": [],
+          "events": [],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "stop",
+            2,
+            0,
+            0
+          ],
+          "quick": false,
+          "starting": false,
+          "futures": [
+            null
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "attention",
+              2,
+              1,
+              0,
+              true
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 0.25,
+              "slowdown": 0.7,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "quick",
+            false
+          ],
+          "quick": true,
+          "starting": false,
+          "futures": [
+            false
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "attention",
+              2,
+              1,
+              0,
+              true
+            ],
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "resolved",
+              1,
+              false
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "attention",
+            1,
+            false
+          ],
+          "quick": true,
+          "starting": false,
+          "futures": [
+            false
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "attention",
+              2,
+              1,
+              0,
+              true
+            ],
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "resolved",
+              1,
+              false
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        },
+        {
+          "op": [
+            "attention",
+            1,
+            true
+          ],
+          "quick": true,
+          "starting": false,
+          "futures": [
+            false
+          ],
+          "scheduled": [],
+          "events": [
+            [
+              "attention",
+              2,
+              1,
+              0,
+              true
+            ],
+            [
+              "reset",
+              0
+            ],
+            [
+              "reset",
+              1
+            ],
+            [
+              "reset",
+              2
+            ],
+            [
+              "resolved",
+              1,
+              false
+            ],
+            [
+              "reset",
+              3
+            ],
+            [
+              "reset",
+              4
+            ]
+          ],
+          "reels": [
+            {
+              "pos": 0.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 1.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 2.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 3.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            },
+            {
+              "pos": 4.25,
+              "velocity": 0.125,
+              "speed": 1,
+              "slowdown": null,
+              "phase": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

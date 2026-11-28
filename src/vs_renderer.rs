@@ -11,6 +11,23 @@ use crate::{
 pub const FINAL_CACHE_SLOTS: usize = vs_final_cache::SLOTS;
 pub const FINAL_CACHE_BYTES: usize = vs_final_cache::BYTES + crate::underlay::BYTES;
 pub const COMPOSITE_BYTES: usize = PIXELS * 2;
+/// Integer native pixel translation of an existing authored body frame. This
+/// preserves source art but does not claim subpixel GPU resampling equivalence.
+#[derive(Clone, Copy, Debug)]
+pub struct Placement {
+    pub dx: i32,
+    pub dy: i32,
+}
+pub trait Placements {
+    fn placement(&mut self, outgoing: bool, index: usize) -> Option<Placement>;
+}
+struct LegacyPlacements;
+impl Placements for LegacyPlacements {
+    fn placement(&mut self, _: bool, _: usize) -> Option<Placement> {
+        Some(Placement { dx: 0, dy: 0 })
+    }
+}
+
 pub const GLYPH_CACHE_BYTES: usize = 26 * numeric_overlay::MAX_CACHED_GLYPH_BYTES;
 pub struct Renderer<'a, B: ReadAt, M: ReadAt, G: ReadAt> {
     pub body: Player<'a, B>,
@@ -245,7 +262,19 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
         game: &Game,
         now: u32,
         pixels: &mut [u16; PIXELS],
+        clock: impl FnMut() -> u64,
+    ) -> bool {
+        self.draw_profiled_with_placements(game, now, pixels, clock, &mut LegacyPlacements)
+    }
+    /// Caller selects one coherent owner snapshot for BOTH backings and body.
+    /// None suppresses a detached/disposed overlay and all its numeric layers.
+    pub fn draw_profiled_with_placements(
+        &mut self,
+        game: &Game,
+        now: u32,
+        pixels: &mut [u16; PIXELS],
         mut clock: impl FnMut() -> u64,
+        placements: &mut impl Placements,
     ) -> bool {
         self.body_us = 0;
         self.numeric_us = 0;
@@ -267,10 +296,12 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
                     alpha,
                     pixels,
                     &mut clock,
+                    true,
+                    placements,
                 );
             }
         }
-        okay &= self.sequence(&game.duels, now, 255, pixels, &mut clock);
+        okay &= self.sequence(&game.duels, now, 255, pixels, &mut clock, false, placements);
         self.frames = self.frames.wrapping_add(1);
         if !okay {
             self.errors = self.errors.saturating_add(1);
@@ -284,8 +315,13 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
         alpha: u8,
         pixels: &mut [u16; PIXELS],
         clock: &mut impl FnMut() -> u64,
+        outgoing: bool,
+        placements: &mut impl Placements,
     ) -> bool {
         for (index, action) in sequence.started().iter().enumerate() {
+            let Some(placement) = placements.placement(outgoing, index) else {
+                continue;
+            };
             let select_at = clock();
             let winner = if action.bottom_wins {
                 Winner::Bottom
@@ -303,9 +339,75 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
             let Ok(selection) = self.body.at_time(clip, time, body_player::Rate::NORMAL) else {
                 return false;
             };
-            let origin_x = self.grid.left + i32::from(action.column) * REEL_PITCH_X;
+            let origin_x = self.grid.left + i32::from(action.column) * REEL_PITCH_X + placement.dx;
+            let origin_y = self.grid.top + placement.dy;
             let body_at = clock();
             self.select_us += body_at.saturating_sub(select_at);
+            // Existing final composite cache is anchored vertically. A moving
+            // owner uses raw authored RGBA, so no shifted cache/mask is reused.
+            if placement.dx != 0 || placement.dy != 0 {
+                let raw_slot = if selection.finished {
+                    self.final_cache.find(Key {
+                        frame: selection.frame_id,
+                        column: action.column,
+                        winner: action.winner,
+                        loser: action.loser,
+                        row: action.row,
+                        bottom_wins: action.bottom_wins,
+                    })
+                } else {
+                    None
+                };
+                let frame = if let Some(slot) = raw_slot {
+                    self.body
+                        .cached_frame(selection.frame_id, self.final_cache.raw(slot))
+                        .ok()
+                } else {
+                    self.body
+                        .decode(selection, self.compressed, self.decoded)
+                        .ok()
+                };
+                let Some(frame) = frame else {
+                    return false;
+                };
+                if frame
+                    .blit_rgb565_alpha(
+                        pixels,
+                        W,
+                        W,
+                        origin_x + body_player::BODY_X_OFFSET,
+                        origin_y,
+                        self.grid,
+                        alpha,
+                    )
+                    .is_err()
+                {
+                    return false;
+                }
+                let numeric_at = clock();
+                self.body_us += numeric_at.saturating_sub(body_at);
+                match self.numeric.draw(
+                    selection,
+                    DrawParams {
+                        winner_value: action.winner,
+                        opponent_value: action.loser,
+                        origin_x,
+                        origin_y,
+                        opacity: alpha,
+                        clip: self.grid,
+                    },
+                    pixels,
+                    W,
+                    W,
+                    self.compressed,
+                    &mut self.glyph_cache,
+                ) {
+                    Ok(stats) => self.numeric_pixels += stats.blended_pixels,
+                    Err(_) => return false,
+                }
+                self.numeric_us += clock().saturating_sub(numeric_at);
+                continue;
+            }
             let mut cached_slot = None;
             if selection.finished {
                 let key = Key {

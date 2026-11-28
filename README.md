@@ -8,6 +8,8 @@ The connected Waveshare runs **v0.2.8**: clearer feature-buy controls and main-m
 
 The retained-reel/larger-slot runtime remains an uninstalled study. Published firmware and the gameplay GIFs below remain v0.2.5 until the scheduled v0.2.10 checkpoint.
 
+Development **v0.2.9** now includes source-tested VS holder ownership and translated body/numeric rendering. It is not installed; native wiring remains pending. [Scope and checks](docs/VS_OWNERSHIP.md)
+
 ## Watch gameplay
 
 These are **silent recordings of the published v0.2.5 Rust simulator on the host computer**, sampled at 30 source frames/second and encoded at 352×352. Symbols, wins and multipliers come from the unchanged simulator's seeded RNG and real credit/buy flow; nothing was hand-posed. GIF downscaling/palette conversion is explicit. This is not physical-device FPS or original-casino footage.

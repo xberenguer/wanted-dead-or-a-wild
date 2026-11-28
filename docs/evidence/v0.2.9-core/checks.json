@@ -1,0 +1,32 @@
+{
+  "status": "Host-validated source integration only; not built or installed as v0.2.9 firmware",
+  "tests": 12,
+  "test_executables": 6,
+  "source_vs_snapshots": 17,
+  "source_quick_stop_cases": 12,
+  "source_quick_stop_snapshots": 49,
+  "compositor_frozen_cases": 1390,
+  "static_coverage_cases": 360,
+  "additional_guard": "Refuse reseeding a Ready game that retains prior VS history, before any holder checkout",
+  "installed_device_version": "0.2.8",
+  "game_math_changed": false,
+  "native_owner_connected": false,
+  "source_sha256": {
+    "src/reel_vs/native.rs": "91414b94c56bce735c3f802a30cc37ed3f634bb2a852467160fc66fc9e5cfb16",
+    "src/reel_vs/render_bridge.rs": "338898ae23ed541442d870f69f1c85b07a6daee2fbd31fc8a1008ecf20c41596",
+    "src/reel_vs/quick_stop.rs": "c4ae796705ea1c5c50986e8c60bd6c02d2499b55c1ec77d7de29979c315c93f6",
+    "src/reel_vs/mod.rs": "05506eb9b33a2e22103348c7ac0a148cc6e71e4acc4e49edb78af62a6e21c850",
+    "src/vs_renderer.rs": "26ac1b90c8e3cf2403fc2929c5cea3f7fa774b71f5bbc12cb65d0d1ea885b01f",
+    "tests/reel_vs_source_quick.rs": "3ffd4e8e2529e3b83947d5d309439903ebf612d24f06fa188f95da206488f4ca",
+    "tests/reel_vs_placements.rs": "ac47dac311efdf57131d5ec918b7c720fe65d0039d62a7ab366ff63ca6ed4489",
+    "tests/reel_vs_native.rs": "90349b5a5eb519ffdf2f301340ea6a1acf8849b41f01097a5b54c061e6e45fc4",
+    "tests/reel_vs_contracts.rs": "b4ecdca17a76d37a3766e85e530a430e8bb2becbbc264d797aa1584c42d803eb",
+    "tests/reel_vs_source_vs.rs": "fa4deaeb83b20b54f80bd1e48c33583ea1d426d9b95cbc7d409c9dc8e0abcdeb",
+    "tests/fixtures/reel-vs/provenance.json": "5d968fdc042e3142eeabd569ab78650e5110d7a779b464d641a9f836d0d8a320",
+    "tests/fixtures/reel-vs/quick-stop-trace.json": "df9c5e4440728e59d7408fe4df83e7ae537dba2884e20f086f18b6120ae11d5b",
+    "tests/fixtures/reel-vs/vs-trace.json": "d60ed8acd56250c59ef667cd60694e74fafc49c0131167042db7e72a724f6f82",
+    "tests/fixtures/reel-vs/vs-trace.bin": "96402bb44976da2ac1b5985a988257d316b15941c45d93ffd73b02fec2b28074",
+    "tests/fixtures/reel-vs/quick-stop-trace.bin": "5ceb98913bd54e000b4de253be27ff6823b8a430c7959a424ea5332c8ba60a4b"
+  },
+  "log_sha256": "aa99ef62a2fc7687fd567248307f67d787e3c1fd981c94d2737c5833549f1ad3"
+}

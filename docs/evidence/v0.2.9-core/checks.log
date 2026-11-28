@@ -1,0 +1,50 @@
+   Compiling wanted-round v0.2.9 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `release` profile [optimized] target(s) in 34.07s
+     Running tests/reel_vs_contracts.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v029-core-checks/release/deps/reel_vs_contracts-849b727bd1529de4)
+
+running 4 tests
+test old_attention_resolver_after_closed_cycle_cannot_resolve_new_stop_future ... ok
+test quick_stop_protocol_keeps_delayed_actions_and_no_teleport ... ok
+test actual_holder_lifetime_group_disposal_and_no_wild_replacement ... ok
+test real_callback_raw_current_view_mask_and_no_reset_completion ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/reel_vs_native.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v029-core-checks/release/deps/reel_vs_native-bf20df362013af37)
+
+running 2 tests
+test ready_result_with_existing_vs_history_cannot_seed_a_new_registry ... ok
+test genuine_base_vs_keeps_identity_and_continues_next_paid_spin_without_reseed ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/reel_vs_placements.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v029-core-checks/release/deps/reel_vs_placements-7b0a882a109382bd)
+
+running 2 tests
+test hidden_owner_does_not_touch_pixels_and_zero_placement_preserves_cache_baseline ... ok
+test shifted_current_and_fading_bodies_match_independent_raw_body_and_numeric_composition ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/reel_vs_source_quick.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v029-core-checks/release/deps/reel_vs_source_quick-e13febeb11c7990b)
+
+running 1 test
+test twelve_literal_quick_stop_methods_and_forty_nine_future_snapshots ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/reel_vs_source_vs.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v029-core-checks/release/deps/reel_vs_source_vs-a25abf1cc331ad7f)
+
+running 1 test
+test seventeen_literal_trigger_reset_child_group_and_current_view_callback_snapshots ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/vs_compositor.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v029-core-checks/release/deps/vs_compositor-da0bf15094250d6f)
+
+running 2 tests
+test skipping_only_provably_covered_static_ink_preserves_the_complete_reel_composition ... ok
+test full_compositor_pixels_match_frozen_preoptimization_baseline ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.34s
+
