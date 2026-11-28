@@ -1,0 +1,66 @@
+{
+  "scope": "Source-only software raster milestone; last installed firmware remains normal v0.2.14",
+  "host_tests": 625,
+  "host_executables": 104,
+  "host_failed": 0,
+  "new_tests": 8,
+  "original_driver_cases": 256,
+  "rational_triangle_cases": 72,
+  "rational_fragments": 389,
+  "outer_ties_checked_separately": 125,
+  "opaque_rgb565_roundtrips": 65536,
+  "preview": {
+    "scope": "Host static paid snapshot; captured source camera plus declared round fit; not original GPU/gameplay timing/native FPS acceptance",
+    "seed": 1,
+    "now_ms": 2410,
+    "credits_minor": 499820,
+    "stake_minor": 200,
+    "grid": [
+      [
+        6,
+        1,
+        1,
+        8,
+        3
+      ],
+      [
+        8,
+        1,
+        4,
+        3,
+        2
+      ],
+      [
+        1,
+        2,
+        1,
+        4,
+        4
+      ],
+      [
+        7,
+        7,
+        8,
+        5,
+        6
+      ],
+      [
+        3,
+        9,
+        4,
+        5,
+        2
+      ]
+    ],
+    "packet_count": 25,
+    "fragments": 138140,
+    "repeat_draw_identical": true,
+    "draw_mutated_money_rng_or_bindings": false
+  },
+  "xtensa_codegen": "passed with warnings denied",
+  "sdk_build": false,
+  "flash": false,
+  "physical_fps_acceptance": false,
+  "original_gpu_identity": false,
+  "math_changed": false
+}

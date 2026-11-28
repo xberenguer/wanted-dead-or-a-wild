@@ -1,0 +1,66 @@
+{
+  "functions": {
+    "gl_run": {
+      "source": "function(e){for(var t=new Yg,n=0,i=e.funs;n<i.length;)this.collectGlobals(t,i[n++].expr);if(this.locals=new xt,this.decls=[],this.buf=new b,this.exprValues=[],1!=e.funs.length)throw nr.thrown(\"assert\");var s=e.funs[0],e=(this.isVertex=s.kind==mA.Vertex,this.isCompute=s.kind==mA.Main,this.isCompute||(this.isVertex?this.decl(\"precision highp float;\"):this.decl(\"precision mediump float;\")),this.initVars(e),this.isCompute&&this.decl(\"layout(local_size_x = \"+this.computeLayout[0]+\", local_size_y = \"+this.computeLayout[1]+\", local_size_z = \"+this.computeLayout[2]+\") in;\"),this.buf);if(this.buf=new b,this.buf.b+=\"void main(void) {\\n\",4==(n=s.expr.e)._hx_index)for(i=n.el,n=0;n<i.length;){var a=i[n];++n,this.buf.b+=\"\\t\",this.addExpr(a,\"\\t\"),this.newLine(a)}else this.addExpr(s.expr,\"\");this.isVertex&&(this.buf.b+=\"\\tgl_Position.z += gl_Position.z - gl_Position.w;\\n\"),this.buf.b+=\"}\",this.exprValues.push(this.buf.b),this.buf=e;for(var r=Vn.array(this.locals),n=(r.sort(function(e,t){return X.compare(e.name,t.name)}),0);n<r.length;)this.addVar(r[n++]),this.buf.b+=\";\\n\";this.buf.b+=\"\\n\";for(n=0,i=this.exprValues;n<i.length;)this.buf.b+=tr.string(i[n++]),this.buf.b+=\"\\n\\n\";return null!=this.glES?this.decl(\"#version \"+(this.version<100?100:this.version)+(150<this.version?\" es\":\"\")):this.isCompute||430<=this.version?this.decl(\"#version 430\"):null!=this.version?this.decl(\"#version \"+(150<this.version?150:this.version)):this.decl(\"#version 130\"),this.decls.push(this.buf.b),this.buf=null,this.decls.join(\"\\n\")}",
+      "offset": 2181798,
+      "sha256": "a18ee0e85db8a97a5eb2c34b23adc9fd8c5ae8298705f6032cb26b03ad994c71"
+    },
+    "gl_select_material": {
+      "source": "function(e){var t=e.bits;if(null==this.curTarget==this.rightHanded)switch(e.culling._hx_index){case 1:t=-4&t|2;break;case 2:t=-4&t|1}if(this.selectMaterialBits(t),this.curColorMask!=e.colorMask){var n=e.colorMask;if(this.gl.colorMask(0!=(1&n),0!=(2&n),0!=(4&n),0!=(8&n)),0<n>>4)throw nr.thrown(\"GL ColorMaski support requires hlsdl 1.14+\");this.curColorMask=n}n=this.defStencil;null==e.stencil?this.curStEnabled&&(this.gl.disable(2960),this.curStEnabled=!1):(n=e.stencil,this.curStEnabled||(this.gl.enable(2960),this.curStEnabled=!0)),this.selectStencilBits(n.opBits,n.maskBits)}",
+      "offset": 424944,
+      "sha256": "98a6f93db0cc695f7ef751db0429ddf765bff0243235fa134d1b3b7acd67a422"
+    },
+    "gl_bits": {
+      "source": "function(e){var t,n,i,s,a=e^this.curMatBits;0!=(a=this.curMatBits<0?-1:a)&&(this.drawMode=0!=(536870912&e)?3:4,0!=(3&a)&&(0==(i=3&e)?this.gl.disable(2884):((this.curMatBits<0||0==(3&this.curMatBits))&&this.gl.enable(2884),this.gl.cullFace(Zl.FACES[i]))),0!=(8388480&a)&&(i=e>>11&15,t=e>>19&15,(n=e>>7&15)==(s=e>>15&15)&&i==t?0==n&&1==i?this.gl.disable(3042):((this.curMatBits<0||0==(this.curMatBits>>7&15)&&1==(this.curMatBits>>11&15))&&this.gl.enable(3042),this.gl.blendFunc(Zl.BLEND[n],Zl.BLEND[i])):((this.curMatBits<0||0==(this.curMatBits>>7&15)&&1==(this.curMatBits>>11&15))&&this.gl.enable(3042),this.gl.blendFuncSeparate(Zl.BLEND[n],Zl.BLEND[i],Zl.BLEND[s],Zl.BLEND[t]))),0!=(528482304&a)&&((n=e>>23&7)==(i=e>>26&7)?this.gl.blendEquation(Zl.OP[n]):this.gl.blendEquationSeparate(Zl.OP[n],Zl.OP[i])),0!=(4&a)&&this.gl.depthMask(0!=(e>>2&1)),0!=(112&a)&&(0==(s=e>>4&7)?this.gl.disable(2929):((this.curMatBits<0||0==(this.curMatBits>>4&7))&&this.gl.enable(2929),this.gl.depthFunc(Zl.COMPARE[s]))),this.curMatBits=e)}",
+      "offset": 425543,
+      "sha256": "de47666b253d64935fa2f18b73e53dc66d24eab4d624e64f162cda699aadb1d3"
+    }
+  },
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "face_names": [
+    "None",
+    "Back",
+    "Front",
+    "Both"
+  ],
+  "faces": [
+    0,
+    1028,
+    1029,
+    1032
+  ],
+  "compare": [
+    519,
+    512,
+    514,
+    517,
+    516,
+    518,
+    513,
+    515
+  ],
+  "blend": [
+    1,
+    0,
+    770,
+    768,
+    772,
+    774,
+    771,
+    769,
+    773,
+    775,
+    32769,
+    32771,
+    32770,
+    32772,
+    776
+  ],
+  "op": [
+    32774,
+    32778,
+    32779,
+    32775,
+    32776
+  ]
+}

@@ -41,8 +41,10 @@ RGB565 loss, binary alpha, projection pre-filtering and packed-image sampling
 remain explicit hardware conversions. Original GPU precision/filter/LOD and
 pixel identity are not established.
 
-Triangle coverage, perspective interpolation, stencil/depth/culling/blending,
-complete source scene/Game integration and physical 30 FPS remain unfinished.
+At this artwork checkpoint, triangle coverage and perspective interpolation
+were still unfinished. The subsequent [software raster checkpoint](TRIANGLE_RASTER.md)
+adds those stages and explicit RGB565 color storage. Full stencil/depth pass
+ownership, complete scene/Game integration and physical 30 FPS remain open.
 No new app SDK build, flash or GitHub push occurred. Last verified native build
 is normal v0.2.14; public preview remains v0.2.10.
 

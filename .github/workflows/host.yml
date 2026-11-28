@@ -92,6 +92,10 @@ jobs:
         run: |
           python3 tools/pack_static_extra.py
           python3 tests/fixtures/native_art/reference.py
+      - name: Compare original GL state and rational triangle coverage
+        run: |
+          node tests/fixtures/triangle_raster/driver.cjs
+          python3 tests/fixtures/triangle_raster/reference.py
       - name: Compare original renderer admission and generated registrations
         run: |
           node tests/fixtures/renderer_admission/replay.cjs

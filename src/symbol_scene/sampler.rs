@@ -161,6 +161,25 @@ fn js_round(x: f64) -> f64 {
     if x - low < 0.5 { low } else { low + 1. }
 }
 impl Camera {
+    /// Source homogeneous position, before the original GL emitter's Z remap.
+    /// W=0 is retained for clipping; project() separately rejects division by0.
+    pub fn clip(self, p: [f64; 3]) -> Result<[f64; 4], Error> {
+        if self
+            .rows
+            .iter()
+            .flatten()
+            .chain(p.iter())
+            .any(|v| !v.is_finite())
+        {
+            return Err(Error::Input);
+        }
+        let c = self.rows.map(|r| dot(r, p));
+        if c.into_iter().all(f64::is_finite) {
+            Ok(c)
+        } else {
+            Err(Error::Projection)
+        }
+    }
     /// Camera.project, including optional JS Math.round rather than Rust's
     /// different negative-half rounding. Coordinates are viewport-relative.
     pub fn project(self, p: [f64; 3], viewport: [f64; 2], rounded: bool) -> Result<Point, Error> {

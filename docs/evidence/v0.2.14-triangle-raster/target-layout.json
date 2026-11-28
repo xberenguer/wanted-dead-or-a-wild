@@ -1,0 +1,15 @@
+{
+  "scope": "no_std Xtensa ESP32-S3 codegen with warnings denied; wrapper entry frames are not whole-stack peaks, runtime allocation or FPS acceptance",
+  "target_bytes": {
+    "Vertex": 104,
+    "Fragment": 104,
+    "State": 28,
+    "Stats": 12,
+    "two_clip_vertex_arrays": 1872
+  },
+  "wrapper_entry_bytes": {
+    "wanted_raster_triangle": 3200,
+    "wanted_raster_packet": 3680
+  },
+  "assembly_sha256": "a54cd57b5fd8e45009486622431fd88c593c7927e29f80504bfe77d1be3a42c6"
+}

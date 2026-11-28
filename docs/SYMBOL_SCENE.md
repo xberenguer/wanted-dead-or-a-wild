@@ -16,7 +16,11 @@ catalog. These are explicit native texture keys, not original GPU object IDs.
 has no original static factory binding; catalog Name 16 denotes DEAD_1.
 
 Actual pass provenance matters: the original symbol pass is Alpha/Always,
-**depth-write enabled, Back culling**, layer 0 and no shadows. Its blend factors
+**depth-write mask enabled, Back culling**, layer 0 and no shadows. The original
+GL driver disables depth testing for Always; consequently that mask does not
+cause actual depth writes. See the [driver fixture](../tests/fixtures/triangle_raster/README.md)
+and [OpenGL depth-mask reference](https://github.com/KhronosGroup/OpenGL-Refpages/blob/main/gl4/glDepthMask.xml).
+Its blend factors
 come from the existing literal material probe. This owner records the initial
 profile; a complete graphics/material backend remains separate.
 

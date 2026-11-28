@@ -1,0 +1,504 @@
+//! Bounded software triangle pipeline, using source pre-GL clip Z in0..W.
+//! Coverage and RGB565 quantization are explicit native policies, not GPU identity.
+use super::{
+    sampler::{Camera, Packet, QUAD, TRIANGLES, UV},
+    shader::{Program, Varyings},
+};
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Error {
+    Input,
+    Projection,
+    Varyings,
+    Capacity,
+}
+#[derive(Debug, PartialEq, Eq)]
+pub enum DrawError<E> {
+    Geometry(Error),
+    Sink(E),
+}
+impl<E> From<Error> for DrawError<E> {
+    fn from(e: Error) -> Self {
+        Self::Geometry(e)
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Face {
+    None,
+    Back,
+    Front,
+    Both,
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Cull {
+    None,
+    Front,
+    Back,
+    Both,
+}
+#[derive(Clone, Copy, Debug)]
+pub struct Context {
+    pub right_handed: bool,
+    pub target_present: bool,
+}
+impl Context {
+    /// Literal GlDriver.selectMaterial plus original Face/FACES enums. This
+    /// resolves the GL face; it does not guess the caller's actual camera/target.
+    pub fn cull(self, face: Face) -> Cull {
+        let flip = (!self.target_present) == self.right_handed;
+        match (face, flip) {
+            (Face::None, _) => Cull::None,
+            (Face::Both, _) => Cull::Both,
+            (Face::Back, false) | (Face::Front, true) => Cull::Front,
+            _ => Cull::Back,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum EdgeRule {
+    TopLeft,
+    BottomLeft,
+}
+#[derive(Clone, Copy, Debug)]
+pub struct Rect {
+    pub left: i32,
+    pub top: i32,
+    pub right: i32,
+    pub bottom: i32,
+}
+#[derive(Clone, Copy, Debug)]
+pub struct State {
+    pub extent: [usize; 2],
+    pub scissor: Rect,
+    pub cull: Cull,
+    pub edge: EdgeRule,
+}
+#[derive(Clone, Copy, Debug)]
+pub struct Vertex {
+    pub clip: [f64; 4],
+    pub varying: Varyings,
+}
+impl Vertex {
+    const ZERO: Self = Self {
+        clip: [0.; 4],
+        varying: Varyings {
+            quad: [0.; 2],
+            calculated: [0.; 2],
+            domain: [0.; 2],
+            domain2: None,
+        },
+    };
+}
+#[derive(Clone, Copy, Debug)]
+pub struct Fragment {
+    pub x: usize,
+    pub y: usize,
+    pub depth: f64,
+    pub reciprocal_w: f64,
+    pub front: bool,
+    pub varying: Varyings,
+}
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Stats {
+    pub input_triangles: usize,
+    pub raster_triangles: usize,
+    pub fragments: usize,
+}
+const CAP: usize = 9;
+struct Polygon {
+    vertices: [Vertex; CAP],
+    len: usize,
+}
+impl Polygon {
+    fn empty() -> Self {
+        Self {
+            vertices: [Vertex::ZERO; CAP],
+            len: 0,
+        }
+    }
+    fn push(&mut self, v: Vertex) -> Result<(), Error> {
+        if self.len == CAP {
+            return Err(Error::Capacity);
+        }
+        self.vertices[self.len] = v;
+        self.len += 1;
+        Ok(())
+    }
+}
+fn distance(v: Vertex, p: usize) -> Result<f64, Error> {
+    let [x, y, z, w] = v.clip;
+    let d = match p {
+        0 => x + w,
+        1 => w - x,
+        2 => y + w,
+        3 => w - y,
+        4 => z,
+        _ => w - z,
+    };
+    if d.is_finite() {
+        Ok(d)
+    } else {
+        Err(Error::Projection)
+    }
+}
+fn blend2(a: [f64; 2], b: [f64; 2], t: f64) -> [f64; 2] {
+    core::array::from_fn(|i| a[i] + (b[i] - a[i]) * t)
+}
+fn between(a: Varyings, b: Varyings, t: f64) -> Result<Varyings, Error> {
+    Ok(Varyings {
+        quad: blend2(a.quad, b.quad, t),
+        calculated: blend2(a.calculated, b.calculated, t),
+        domain: blend2(a.domain, b.domain, t),
+        domain2: match (a.domain2, b.domain2) {
+            (Some(a), Some(b)) => Some(blend2(a, b, t)),
+            (None, None) => None,
+            _ => return Err(Error::Varyings),
+        },
+    })
+}
+fn intersect(mut a: Vertex, mut b: Vertex, p: usize) -> Result<Vertex, Error> {
+    // Evaluate a shared edge in the same endpoint order in both triangles.
+    let reversed = (0..4)
+        .find_map(|i| {
+            let c = a.clip[i].total_cmp(&b.clip[i]);
+            (!c.is_eq()).then_some(c.is_gt())
+        })
+        .unwrap_or(false);
+    if reversed {
+        core::mem::swap(&mut a, &mut b)
+    }
+    let da = distance(a, p)?;
+    let db = distance(b, p)?;
+    let denominator = da - db;
+    if denominator == 0. || !denominator.is_finite() {
+        return Err(Error::Projection);
+    }
+    let t = da / denominator;
+    if !t.is_finite() {
+        return Err(Error::Projection);
+    }
+    let mut v = Vertex {
+        clip: core::array::from_fn(|i| a.clip[i] + (b.clip[i] - a.clip[i]) * t),
+        varying: between(a.varying, b.varying, t)?,
+    };
+    // Keep the intersection exactly on its plane, avoiding numeric drift.
+    match p {
+        0 => v.clip[0] = -v.clip[3],
+        1 => v.clip[0] = v.clip[3],
+        2 => v.clip[1] = -v.clip[3],
+        3 => v.clip[1] = v.clip[3],
+        4 => v.clip[2] = 0.,
+        _ => v.clip[2] = v.clip[3],
+    }
+    if v.clip.into_iter().all(f64::is_finite) {
+        Ok(v)
+    } else {
+        Err(Error::Projection)
+    }
+}
+fn clip(input: &Polygon, output: &mut Polygon, p: usize) -> Result<(), Error> {
+    output.len = 0;
+    if input.len == 0 {
+        return Ok(());
+    }
+    let mut prev = input.vertices[input.len - 1];
+    let mut prev_inside = distance(prev, p)? >= 0.;
+    for &current in &input.vertices[..input.len] {
+        let inside = distance(current, p)? >= 0.;
+        if inside != prev_inside {
+            output.push(intersect(prev, current, p)?)?
+        }
+        if inside {
+            output.push(current)?
+        }
+        prev = current;
+        prev_inside = inside;
+    }
+    Ok(())
+}
+#[derive(Clone, Copy)]
+struct Screen {
+    p: [f64; 2],
+    inverse: f64,
+    z: f64,
+    varying: Varyings,
+}
+fn project(v: Vertex, extent: [usize; 2]) -> Result<Screen, Error> {
+    let [x, y, z, w] = v.clip;
+    if w <= 0. {
+        return Err(Error::Projection);
+    }
+    let inverse = 1. / w;
+    let p = [
+        0.5 * (x * inverse + 1.) * extent[0] as f64,
+        0.5 * (1. - y * inverse) * extent[1] as f64,
+    ];
+    let z = z * inverse;
+    if p.into_iter().chain([inverse, z]).any(|v| !v.is_finite()) {
+        return Err(Error::Projection);
+    }
+    Ok(Screen {
+        p,
+        inverse,
+        z,
+        varying: v.varying,
+    })
+}
+#[derive(Clone, Copy)]
+struct Edge {
+    a: f64,
+    b: f64,
+    c: f64,
+    inclusive: bool,
+}
+impl Edge {
+    fn new(a: [f64; 2], b: [f64; 2], rule: EdgeRule) -> Self {
+        let dx = b[0] - a[0];
+        let dy = b[1] - a[1];
+        Self {
+            a: a[1] - b[1],
+            b: dx,
+            c: a[0] * b[1] - a[1] * b[0],
+            inclusive: dy < 0.
+                || (dy == 0.
+                    && match rule {
+                        EdgeRule::TopLeft => dx > 0.,
+                        EdgeRule::BottomLeft => dx < 0.,
+                    }),
+        }
+    }
+    fn value(self, x: f64, y: f64) -> f64 {
+        self.a * x + self.b * y + self.c
+    }
+    fn inside(self, value: f64) -> bool {
+        value > 0. || (value == 0. && self.inclusive)
+    }
+}
+fn interpolate(v: [Varyings; 3], q: [f64; 3], sum: f64) -> Result<Varyings, Error> {
+    let pair = |a: [f64; 2], b: [f64; 2], c: [f64; 2]| {
+        core::array::from_fn(|i| (a[i] * q[0] + b[i] * q[1] + c[i] * q[2]) / sum)
+    };
+    Ok(Varyings {
+        quad: pair(v[0].quad, v[1].quad, v[2].quad),
+        calculated: pair(v[0].calculated, v[1].calculated, v[2].calculated),
+        domain: pair(v[0].domain, v[1].domain, v[2].domain),
+        domain2: match (v[0].domain2, v[1].domain2, v[2].domain2) {
+            (Some(a), Some(b), Some(c)) => Some(pair(a, b, c)),
+            (None, None, None) => None,
+            _ => return Err(Error::Varyings),
+        },
+    })
+}
+fn raster<E>(
+    vertices: [Vertex; 3],
+    state: State,
+    stats: &mut Stats,
+    sink: &mut impl FnMut(Fragment) -> Result<(), E>,
+) -> Result<(), DrawError<E>> {
+    let mut v = [
+        project(vertices[0], state.extent)?,
+        project(vertices[1], state.extent)?,
+        project(vertices[2], state.extent)?,
+    ];
+    let mut area = Edge::new(v[0].p, v[1].p, state.edge).value(v[2].p[0], v[2].p[1]);
+    if !area.is_finite() {
+        return Err(Error::Projection.into());
+    }
+    if area == 0. {
+        return Ok(());
+    }
+    let front = area < 0.;
+    if state.cull == Cull::Both
+        || (state.cull == Cull::Front && front)
+        || (state.cull == Cull::Back && !front)
+    {
+        return Ok(());
+    }
+    if area < 0. {
+        v.swap(1, 2);
+        area = -area;
+    }
+    let minx = v.iter().map(|v| v.p[0]).fold(f64::INFINITY, f64::min);
+    let maxx = v.iter().map(|v| v.p[0]).fold(f64::NEG_INFINITY, f64::max);
+    let miny = v.iter().map(|v| v.p[1]).fold(f64::INFINITY, f64::min);
+    let maxy = v.iter().map(|v| v.p[1]).fold(f64::NEG_INFINITY, f64::max);
+    let left = (libm::ceil(minx - 0.5) as i64)
+        .max(i64::from(state.scissor.left))
+        .max(0);
+    let right = (libm::floor(maxx - 0.5) as i64)
+        .min(i64::from(state.scissor.right) - 1)
+        .min(state.extent[0] as i64 - 1);
+    let top = (libm::ceil(miny - 0.5) as i64)
+        .max(i64::from(state.scissor.top))
+        .max(0);
+    let bottom = (libm::floor(maxy - 0.5) as i64)
+        .min(i64::from(state.scissor.bottom) - 1)
+        .min(state.extent[1] as i64 - 1);
+    if left > right || top > bottom {
+        return Ok(());
+    }
+    stats.raster_triangles += 1;
+    let edges = [
+        Edge::new(v[1].p, v[2].p, state.edge),
+        Edge::new(v[2].p, v[0].p, state.edge),
+        Edge::new(v[0].p, v[1].p, state.edge),
+    ];
+    for y in top..=bottom {
+        for x in left..=right {
+            let values = edges.map(|e| e.value(x as f64 + 0.5, y as f64 + 0.5));
+            if !(0..3).all(|i| edges[i].inside(values[i])) {
+                continue;
+            }
+            let b = values.map(|v| v / area);
+            let q = core::array::from_fn(|i| b[i] * v[i].inverse);
+            let sum = q[0] + q[1] + q[2];
+            if sum <= 0. || !sum.is_finite() {
+                return Err(Error::Projection.into());
+            }
+            let varying = interpolate(v.map(|v| v.varying), q, sum)?;
+            // Window Z is screen-linear; ordinary varyings are perspective-correct.
+            let depth = b[0] * v[0].z + b[1] * v[1].z + b[2] * v[2].z;
+            sink(Fragment {
+                x: x as usize,
+                y: y as usize,
+                depth,
+                reciprocal_w: sum,
+                front,
+                varying,
+            })
+            .map_err(DrawError::Sink)?;
+            stats.fragments += 1;
+        }
+    }
+    Ok(())
+}
+fn validate(state: State) -> Result<(), Error> {
+    if state
+        .extent
+        .into_iter()
+        .any(|v| v == 0 || v > i32::MAX as usize)
+        || state.scissor.right < state.scissor.left
+        || state.scissor.bottom < state.scissor.top
+    {
+        Err(Error::Input)
+    } else {
+        Ok(())
+    }
+}
+/// Six-plane homogeneous clipping, then point-center coverage. The caller owns
+/// shader execution and actual depth/stencil/discard/blending. No zero-alpha
+/// fragments are suppressed here, so their depth/stencil effects remain possible.
+pub fn triangle<E>(
+    vertices: [Vertex; 3],
+    state: State,
+    mut sink: impl FnMut(Fragment) -> Result<(), E>,
+) -> Result<Stats, DrawError<E>> {
+    validate(state)?;
+    let count = vertices[0].varying.domain2.is_some();
+    if vertices
+        .iter()
+        .any(|v| v.varying.domain2.is_some() != count)
+    {
+        return Err(Error::Varyings.into());
+    }
+    if vertices.iter().flat_map(|v| v.clip).any(|v| !v.is_finite()) {
+        return Err(Error::Input.into());
+    }
+    let mut a = Polygon::empty();
+    for v in vertices {
+        a.push(v)?
+    }
+    let mut b = Polygon::empty();
+    for p in 0..6 {
+        clip(&a, &mut b, p)?;
+        core::mem::swap(&mut a, &mut b);
+        if a.len < 3 {
+            return Ok(Stats {
+                input_triangles: 1,
+                ..Stats::default()
+            });
+        }
+    }
+    let mut stats = Stats {
+        input_triangles: 1,
+        ..Stats::default()
+    };
+    for i in 1..a.len - 1 {
+        raster(
+            [a.vertices[0], a.vertices[i], a.vertices[i + 1]],
+            state,
+            &mut stats,
+            &mut sink,
+        )?;
+    }
+    Ok(stats)
+}
+/// Draw the original quad/UV/index sequence using actual Packet world geometry
+/// and current Camera. Rebuild clip coordinates without a lossy screen inverse.
+pub fn packet<E>(
+    packet: &Packet,
+    camera: Camera,
+    program: &Program<'_>,
+    state: State,
+    mut sink: impl FnMut(Fragment) -> Result<(), E>,
+) -> Result<Stats, DrawError<E>> {
+    validate(state)?;
+    let mut vertices = [Vertex::ZERO; 4];
+    for i in 0..4 {
+        vertices[i] = Vertex {
+            clip: camera
+                .clip(packet.world.point(QUAD[i]))
+                .map_err(|_| DrawError::Geometry(Error::Projection))?,
+            varying: program.vertex(UV[i]),
+        };
+    }
+    let mut total = Stats::default();
+    for indices in TRIANGLES {
+        let stats = triangle(indices.map(|i| vertices[i]), state, &mut sink)?;
+        total.input_triangles += stats.input_triangles;
+        total.raster_triangles += stats.raster_triangles;
+        total.fragments += stats.fragments;
+    }
+    Ok(total)
+}
+/// Explicit opaque RGB565 color target. Depth/stencil ownership is deliberately
+/// separate; callers must apply their actual pass state before committing color.
+pub struct Rgb565<'a> {
+    pixels: &'a mut [u16],
+    extent: [usize; 2],
+}
+impl<'a> Rgb565<'a> {
+    pub fn new(pixels: &'a mut [u16], extent: [usize; 2]) -> Result<Self, Error> {
+        if extent.into_iter().any(|v| v == 0)
+            || extent[0]
+                .checked_mul(extent[1])
+                .is_none_or(|n| n > pixels.len())
+        {
+            return Err(Error::Input);
+        }
+        Ok(Self { pixels, extent })
+    }
+    /// Native normalized-channel source-alpha blend and nearest RGB565 store;
+    /// this quantization policy is not an original GPU color-buffer precision claim.
+    pub fn blend(&mut self, x: usize, y: usize, rgba: [f64; 4]) -> Result<(), Error> {
+        if x >= self.extent[0] || y >= self.extent[1] || rgba.into_iter().any(|v| !v.is_finite()) {
+            return Err(Error::Input);
+        }
+        let rgba = rgba.map(|v| v.clamp(0., 1.));
+        let alpha = rgba[3];
+        if alpha == 0. {
+            return Ok(());
+        }
+        let old = self.pixels[y * self.extent[0] + x];
+        let max = [31., 63., 31.];
+        let dst = [
+            f64::from(old >> 11) / 31.,
+            f64::from((old >> 5) & 63) / 63.,
+            f64::from(old & 31) / 31.,
+        ];
+        let rgb: [u16; 3] = core::array::from_fn(|i| {
+            libm::floor((rgba[i] * alpha + dst[i] * (1. - alpha)) * max[i] + 0.5) as u16
+        });
+        self.pixels[y * self.extent[0] + x] = (rgb[0] << 11) | (rgb[1] << 5) | rgb[2];
+        Ok(())
+    }
+}

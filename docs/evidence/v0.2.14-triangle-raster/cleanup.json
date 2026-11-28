@@ -1,0 +1,43 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/triangle-raster",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 6840320000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/triangle-raster/preview-build",
+      "logical_bytes": 133332006,
+      "last_modified": 1795891263.1827729
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/triangle-raster/xtensa-build",
+      "logical_bytes": 113244577,
+      "last_modified": 1795891652.1756296
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/triangle-raster/host-build",
+      "logical_bytes": 2171867682,
+      "last_modified": 1795891642.343648
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/triangle-raster/preview-build",
+      "logical_bytes": 133332006,
+      "last_modified": 1795891263.1827729
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/triangle-raster/xtensa-build",
+      "logical_bytes": 113244577,
+      "last_modified": 1795891652.1756296
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/triangle-raster/host-build",
+      "logical_bytes": 2171867682,
+      "last_modified": 1795891642.343648
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9256960000,
+  "reclaimed_bytes": 2416640000
+}

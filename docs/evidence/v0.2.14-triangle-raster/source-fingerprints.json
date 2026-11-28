@@ -1,0 +1,19 @@
+{
+  ".github/workflows/host.yml": "a0bf05a71740f2b6f7eae3c5f224a84c31861b031ab921cb5fc6bd9b63634490",
+  "examples/source_raster_frame.rs": "a67d37f7e876d676418b67828810bff826556b10f0df2513fb6baabfcb996988",
+  "src/symbol_scene.rs": "42b22ae1df2d8940bc4ed2ced0aa360326c1f647864d3817de2ae62efa6b2b08",
+  "src/symbol_scene/raster.rs": "193cc57ed5d3336b1e5ac3f07312322551361df8f27eaf9312f330d7aaa81d3d",
+  "src/symbol_scene/sampler.rs": "7bcd102568f118dafbaae30cbc58ab02bcfeb3588b9ee893788cd00446d70b9b",
+  "tests/fixtures/scene_order/draw/square-camera.json": "026e997f479ecb3ea2bc0c7de591b6bae81d33434ddf17e9d47f7e45bd62c82a",
+  "tests/fixtures/triangle_raster/README.md": "1aeabfe87654239e14336de17b999695d55862a432a26240f532e42ce408a35a",
+  "tests/fixtures/triangle_raster/cases.tsv": "5f52a397f915156cf10f4fe106707ddede33c1654780a7408e399a4edd48e944",
+  "tests/fixtures/triangle_raster/driver.cjs": "7e24049b481fa90ce885e5a112b4ff20094b1c1193db14184a934ccb1f627962",
+  "tests/fixtures/triangle_raster/driver.tsv": "b5adff690997427b16707f3f4d26092b7f1a6082a3298ca5f7cfd0c6d6384077",
+  "tests/fixtures/triangle_raster/fragments.tsv": "9ae10875a8419f3307aa88deab577fb8b579e5056b64586fcb8196b743da20c5",
+  "tests/fixtures/triangle_raster/reference.py": "326523cb150264ca788a6adb390e32c968e2ab92752ecbc97c72268a6523b6a2",
+  "tests/fixtures/triangle_raster/source.json": "181b27bf88b4636f49b82169019c3f43bb24f8327c7f73edf893c54271d2775b",
+  "tests/fixtures/triangle_raster/ties.tsv": "1e9ee54f269adf431c7b7d27d55dde3d0e270740a0a5a47c445196ac5cb4f950",
+  "tests/fixtures/triangle_raster/verify_client.py": "451b75d0fe1362d62b1023f8df2d4c5a9f5e94e1b0d12cc33bca9e19e467caa5",
+  "tests/support/raster_frame.rs": "353183b9b2ad5c1a690e3ac06e622d864b2acbfff2648403058cee205582f58d",
+  "tests/triangle_raster.rs": "020960a74b71d9b1f4be361b5476a1b96d9ffad1f99f61416f6ae68c375c74ae"
+}
