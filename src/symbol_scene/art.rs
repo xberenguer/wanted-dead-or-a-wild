@@ -8,6 +8,7 @@ use crate::{
     asset_view::RenderAssets, assets, symbol_animation::Name, symbol_catalog, tile_animation::Tile,
     win_assets::Frame,
 };
+pub mod bounded;
 pub const SIDE: usize = 96;
 pub const PIXELS: usize = SIDE * SIDE;
 const EXTRA: &[u8] = include_bytes!("../../assets/static-extra.bin");
@@ -154,27 +155,30 @@ impl<'a> Image<'a> {
         if p.into_iter().any(|v| v < 0. || v >= self.side as f64) {
             return Ok(Packed::TRANSPARENT);
         }
-        let i = p[1] as usize * self.side + p[0] as usize;
+        Ok(self.pixel([p[0] as usize, p[1] as usize]))
+    }
+    fn pixel(&self, p: [usize; 2]) -> Packed {
+        let i = p[1] * self.side + p[0];
         let (color, alpha) = match self.pixels {
             Pixels::Words(p) => {
                 let v = p[i];
                 if v == KEY {
-                    return Ok(Packed::TRANSPARENT);
+                    return Packed::TRANSPARENT;
                 }
                 (v, 255)
             }
             Pixels::Bytes(p) => {
                 let v = u16::from_le_bytes([p[i * 2], p[i * 2 + 1]]);
                 if v == KEY {
-                    return Ok(Packed::TRANSPARENT);
+                    return Packed::TRANSPARENT;
                 }
                 (v, 255)
             }
             Pixels::Alpha(p) => (u16::from_le_bytes([p[i * 3], p[i * 3 + 1]]), p[i * 3 + 2]),
         };
-        Ok(Packed {
+        Packed {
             rgb565: color,
             alpha,
-        })
+        }
     }
 }

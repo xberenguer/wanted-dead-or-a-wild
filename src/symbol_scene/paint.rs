@@ -69,6 +69,16 @@ pub fn packet<E>(
         inputs.get(1).map(|input| &input.mapping.uniforms),
         globals,
     );
+    let samplers = [
+        art::bounded::Sampler::new(inputs[0].image),
+        inputs
+            .get(1)
+            .and_then(|input| art::bounded::Sampler::new(input.image)),
+    ];
+    let read = |index: usize, uv| match &samplers[index] {
+        Some(sampler) => sampler.sample_packed(uv),
+        None => inputs[index].image.sample_packed(uv),
+    };
     raster::packet_spans(packet, camera, &program, state, |f| {
         let incoming = pixel(&f).map_err(Error::Pixel)?;
         let color = if inputs.len() == 1 && incoming == [1.; 4] {
@@ -76,13 +86,15 @@ pub fn packet<E>(
                 .single_texture_uv(f.varying)
                 .map_err(Error::Shader)?
             {
-                Some(uv) => inputs[0].image.sample_packed(uv).map_err(Error::Artwork)?,
+                Some(uv) => read(0, uv).map_err(Error::Artwork)?,
                 None => art::Packed::TRANSPARENT,
             };
             Color::Packed(sample)
         } else {
             let color = program
-                .shade(f.varying, incoming, |i, uv| inputs[i].image.sample(uv))
+                .shade(f.varying, incoming, |i, uv| {
+                    read(i, uv).map(art::Packed::rgba)
+                })
                 .map_err(|e| match e {
                     shader::DrawError::Program(e) => Error::Shader(e),
                     shader::DrawError::Sample(e) => Error::Artwork(e),

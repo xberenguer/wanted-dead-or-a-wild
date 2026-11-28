@@ -1,0 +1,15 @@
+{
+  "Cargo.toml": "4201f36031eaee97feaf42a366c976927312a3e778404e04ff2ae07630f25ed2",
+  "Cargo.lock": "dd7423bb78646109966135deb2bdd003fc0e13c68ade7a306b763992c95fb2a5",
+  "src/symbol_scene/art.rs": "fc841ae189fb680f5ff6b2214485edc106e64c5f9571c745de8e404c9a7dac16",
+  "src/symbol_scene/art/bounded.rs": "b761bef9a6e2189dd0c08f4eb0e11f06db1f22156e136b3f7b5c090f86cad88b",
+  "src/symbol_scene/paint.rs": "395b2cd756048d7c5ed1f2419563f866d81f9e959ceb6bf7ac84e112dd022cb5",
+  "tests/bounded_art.rs": "e0d3fd319a023b8f9dc281e368b74d3f9e64fcd34bda23efa2e9246bb5c43850",
+  "tests/native_art.rs": "70f366075d68f893ae05baa07d520ab4133741faa5ba53325c7c5fd5ff002fb1",
+  "tests/tile_paint.rs": "e4578cb80ddaf2454ddfde0e1565234267ba89b9171ffa5069fb0a50e86ce6f5",
+  "tests/triangle_raster.rs": "5278cb539bfb9df829719a1c10d3f1023dd406013bc2cb904bfd46f6b74082e0",
+  "tests/support/raster_frame.rs": "0e84869075ba32108f3f67ab526585c7dca3e09b375bd329c0f866e61ad1d7f4",
+  "examples/source_raster_frame.rs": "a67d37f7e876d676418b67828810bff826556b10f0df2513fb6baabfcb996988",
+  "tests/fixtures/native_art/samples.tsv": "0bb71a55e320503e3e3ffadd34054687a14d7547a592711898f8b8fd32a8ac03",
+  "tests/fixtures/native_art/partial.tsv": "dd27a12aeafc0e03cfc7cb92d4bf84bce50dcb3495bd6d57116c07c858ea34d9"
+}

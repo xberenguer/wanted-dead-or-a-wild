@@ -16,6 +16,7 @@ fn close(a: f64, b: f64) {
     assert!((a - b).abs() < 1e-10, "{a:.17}!={b:.17}")
 }
 fn check(image: &Image<'_>, cases: &[Vec<f64>]) {
+    let bounded = art::bounded::Sampler::new(image).unwrap();
     for row in cases {
         assert_eq!(image.tile(), Tile(row[0] as u32));
         let uv = [row[1], row[2]];
@@ -30,6 +31,7 @@ fn check(image: &Image<'_>, cases: &[Vec<f64>]) {
                 alpha: row[6] as u8,
             }
         );
+        assert_eq!(bounded.sample_packed(uv), image.sample_packed(uv));
         let rgba = image.sample(uv).unwrap();
         for (a, b) in rgba.into_iter().zip([
             f64::from(word >> 11) / 31.,

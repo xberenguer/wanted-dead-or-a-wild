@@ -1,0 +1,33 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/bounded-art",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 4587520000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/bounded-art/xtensa-build",
+      "logical_bytes": 150432881,
+      "last_modified": 1795894912.7870128
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/bounded-art/host-build",
+      "logical_bytes": 2402887169,
+      "last_modified": 1795894906.8856103
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/bounded-art/xtensa-build",
+      "logical_bytes": 150432881,
+      "last_modified": 1795894912.7870128
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/bounded-art/host-build",
+      "logical_bytes": 2402887169,
+      "last_modified": 1795894906.8856103
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 7086080000,
+  "reclaimed_bytes": 2498560000
+}

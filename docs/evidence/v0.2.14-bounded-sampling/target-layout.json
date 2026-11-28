@@ -1,0 +1,63 @@
+{
+  "wanted_bounded_classify": {
+    "entry_bytes": 64,
+    "floating_helpers": [],
+    "native_f32_ops": {
+      "add.s": 1,
+      "sub.s": 0,
+      "mul.s": 0
+    }
+  },
+  "wanted_bounded_sizes": {
+    "entry_bytes": 32,
+    "floating_helpers": [],
+    "native_f32_ops": {
+      "add.s": 0,
+      "sub.s": 0,
+      "mul.s": 0
+    }
+  },
+  "wanted_tile_painter": {
+    "entry_bytes": 4016,
+    "floating_helpers": [
+      "__adddf3",
+      "__divdf3",
+      "__eqdf2",
+      "__fixdfdi",
+      "__floatsidf",
+      "__gedf2",
+      "__gtdf2",
+      "__ledf2",
+      "__ltdf2",
+      "__muldf3",
+      "__nedf2",
+      "__subdf3",
+      "__unorddf2"
+    ],
+    "native_f32_ops": {
+      "add.s": 0,
+      "sub.s": 0,
+      "mul.s": 0
+    }
+  },
+  "scope": "Generated Xtensa instructions and wrapper entry frames; not device timing/full stack",
+  "assembly_sha256": "40d753c37bc18846fc6fb5ebd6cb72bcb27e36a24c064085d97a5b9ed184940e",
+  "coordinate_leaf": [
+    {
+      "symbol": "_RNCNvMs_NtNtNtCsfKlTuzTXmQx_12wanted_round12symbol_scene3art7boundedNtB6_7Sampler10coordinate0Bc_",
+      "entry_bytes": 32,
+      "floating_helpers": [
+        "__truncdfsf2"
+      ],
+      "native_f32_ops": {
+        "add.s": 4,
+        "sub.s": 4,
+        "mul.s": 5
+      }
+    }
+  ],
+  "sampler_bytes": 56,
+  "optional_sampler_bytes": 56,
+  "prior_painter_entry_bytes": 3888,
+  "entry_bytes_change": 128
+}
