@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "standalone_tests": 13,
+  "scope": "tools/test_build.py artifact/feature receipt boundaries",
+  "additional_local_guard_tests": 7,
+  "physical_entropy_certification": false
+}

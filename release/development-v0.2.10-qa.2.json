@@ -1,0 +1,63 @@
+{
+  "version": "0.2.10-qa.2",
+  "status": "Installed QA prerelease; credit-first-tap and bounded native cryptographic checks pass; final v0.2.10 release/cadence/complete fidelity pending",
+  "source_equivalent_commit": "871c908ac4f26479b27794121106cf85921861ad",
+  "source": {
+    "commit": "871c908ac4f26479b27794121106cf85921861ad",
+    "fingerprints": "release/wanted-waveshare-v0.2.10-qa.2.build.json"
+  },
+  "firmware": {
+    "filename": "wanted-waveshare-v0.2.10-qa.2.bin",
+    "sha256": "7f99ded2617323b0113957fbe7301561ccb6aec6477b5a4cb680b20dc22de1de",
+    "elf_sha256": "6288df8352d448ab95c9b240a11bcbaf733965064bea4983608d50122fe83d8d",
+    "bytes": 1234384,
+    "app_offset": "0x200000",
+    "app_slot": "ota0",
+    "app_limit_bytes": 5701632,
+    "requested_features": [
+      "diagnostics",
+      "rng-self-test"
+    ]
+  },
+  "installation": {
+    "installed": true,
+    "readback_verified": true,
+    "current_device_version": "0.2.10-qa.2",
+    "evidence": "docs/evidence/v0.2.10-credit-direct/install.json",
+    "host_journal_writes": false,
+    "partition_table_written": false,
+    "selector_sector1_written": false
+  },
+  "checks": {
+    "host_tests": 477,
+    "host_evidence": "docs/evidence/v0.2.10-credit-direct/host-checks.json",
+    "standalone_tests": 13,
+    "standalone_evidence": "docs/evidence/v0.2.10-credit-direct/standalone-checks.json",
+    "native_smoke_passed": true,
+    "native_evidence": "docs/evidence/v0.2.10-credit-direct/native-checks.json",
+    "full_suite_pending": false,
+    "full_host_tests": 477,
+    "full_host_executables": 70
+  },
+  "limits": [
+    "QA-only forced-outcome/simulated-failure controls are enabled; the final normal release will disable diagnostics",
+    "Native credit frames match host renderer, not an original casino cashier form",
+    "No new full gameplay FPS, optical/audio acceptance or independent physical min-entropy/certification claim",
+    "Original proprietary outcome weights and remaining cinematic/win presentation are unfinished"
+  ],
+  "evidence_sha256": {
+    "docs/evidence/v0.2.10-credit-direct/native-checks.json": "b17d615bc7281c6aa651eea2538a62149b085e117af49f785b625f0f99462732",
+    "docs/evidence/v0.2.10-credit-direct/standalone-checks.json": "47a031a953b3c6c7e4ba6e061702abcafe7856f74c083e0d9e0c364f9be87aec",
+    "docs/evidence/v0.2.10-credit-direct/host-startup-zero.png": "7526b955165f6df6d2807e8af8be69c552f2a2258d0f8e0b9a25e8fcb4fbf0a2",
+    "docs/evidence/v0.2.10-credit-direct/focused-tests.log": "86f6747994145b2b6ee9de10ea1918d8b9e001804f521e6bb79173bc87d36cb9",
+    "docs/evidence/v0.2.10-credit-direct/all-host-tests.log": "2059e0218359e7b4cad68d7bb558bde5c7ceb0d6b61a1520b30e6c379acc2d66",
+    "docs/evidence/v0.2.10-credit-direct/focused-checks.json": "d3ad22eff2bd9472e5641c5281845d7a288b5252e7cbff6d7e1a621b2e555a96",
+    "docs/evidence/v0.2.10-credit-direct/host-checks.json": "6d43c4a47599916a3c519a5cf39e1f55a0f0429259003698b308238209c138ac",
+    "docs/evidence/v0.2.10-credit-direct/host-frames.json": "7646b237894e2d817ce95d4b2a5df4bb5dad71b28b79c24a1cfa21ede67bef79",
+    "docs/evidence/v0.2.10-credit-direct/host-first-press.png": "e47b1dc130db41b7f63328058aa24be7943dc3e0fda05c23cbdd707c696b1e06",
+    "docs/evidence/v0.2.10-credit-direct/native-boot-zero.png": "7526b955165f6df6d2807e8af8be69c552f2a2258d0f8e0b9a25e8fcb4fbf0a2",
+    "docs/evidence/v0.2.10-credit-direct/install.json": "b9e2193901d5b668c1adbfee92088c97fa88fad9803486b1a168f3da9366b7e4",
+    "docs/evidence/v0.2.10-credit-direct/native-first-press.png": "e47b1dc130db41b7f63328058aa24be7943dc3e0fda05c23cbdd707c696b1e06",
+    "docs/evidence/v0.2.10-credit-direct/host-startup-funded.png": "c7db4a7bfdb77bf4c027f14535e0bb8e9f5d02d123ba0e277f7b3f926e6bfad8"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "tests": 477,
+  "failed": 0,
+  "ignored": 0,
+  "executables": 70,
+  "full_suite": true,
+  "source_commit": "871c908",
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--features",
+    "rng-self-test"
+  ],
+  "raw_log_sha256": "8dceea80fd4a3e2193e64af91a74881a2ae75ec21309df04b860836e76b22eed",
+  "public_log_normalization": "One trailing newline; all test output content preserved",
+  "native_credit_frames_pixels_each": 217156
+}

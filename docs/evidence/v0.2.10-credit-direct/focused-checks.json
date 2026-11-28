@@ -1,0 +1,9 @@
+{
+  "tests": 69,
+  "failed": 0,
+  "executables": 5,
+  "scope": "Focused crypto/controller/outcome-boundary/credit-app/full-credit/compact-credit checks; full-suite run remains pending",
+  "full_suite": false,
+  "source_commit": "871c908",
+  "native_credit_frames_pixels_each": 217156
+}

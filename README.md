@@ -8,6 +8,8 @@ The connected Waveshare was last verified on **0.2.10-qa.2**, a local QA prerele
 
 The1,234,384-byte QA2 image is installed in OTA0 with complete staged readback and fresh mapped-slot/ELF nonce proofs. No partition-table, selector or asset writes were requested. The earlier v0.2.8 recovery app is retained. AES/CTR-DRBG known-answer tests pass on the actual target in about429ms. Broader gameplay cadence, optical/audio acceptance, original probability mapping and remaining presentation fidelity are unfinished.
 
+All **477 host tests across70 executables** pass, including the updated first-press/funding flow and full/compact pixel regressions. [Checks](docs/evidence/v0.2.10-credit-direct/host-checks.json)
+
 Published firmware and gameplay GIFs remain **v0.2.5** until the final v0.2.10 checkpoint. The earlier v0.2.9 cadence sample remains historical:35.56FPS for steady partial transfers and27.58FPS in its VS subset, below target. It is not a QA2 timing measurement. [Historical device evidence](release/development-v0.2.9.json)
 
 ## Watch gameplay

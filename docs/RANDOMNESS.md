@@ -151,8 +151,8 @@ timing and physical entropy assessment remain open. The earlier compiler-only
 candidate retained its old manifest version; the installed QA2 is separately
 versioned and is not the final v0.2.10 release.
 
-The final host suite passes **476 tests across 70 executables** (plus an empty
-doc-test run), with no failures or ignored tests. Seventeen service/controller
+At service checkpoint `57af1d9`, the host suite passed **476 tests across 70 executables**
+(plus an empty doc-test run), with no failures or ignored tests. Seventeen service/controller
 tests include upstream primitive known-answer tests, 100 completed synthetic
 crypto-backed rounds across all four modes, fault atomicity, reseeding,
 bounded-buffer exhaustion, zeroization, moved handles and accessible quiet
@@ -188,3 +188,8 @@ and starts at zero credits with healthy RNG and retained quiet preferences.
 No entropy bytes, keys or generator state are exported. The app's diagnostic
 feature will be disabled for the final normal release.
 [Native source/fault/credit checks](evidence/v0.2.10-credit-direct/native-checks.json)
+
+The complete QA2 source suite passes477 tests across70 executables, with no
+failed/ignored tests. The first-press change updates the public funding sequences
+to five increments for$5,000; existing financial test baselines remain unchanged.
+[Full current host checks](evidence/v0.2.10-credit-direct/host-checks.json)

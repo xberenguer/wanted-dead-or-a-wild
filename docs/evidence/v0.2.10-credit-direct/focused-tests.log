@@ -1,0 +1,100 @@
+   Compiling wanted-round v0.2.10-qa.2 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.22s
+     Running unittests src/lib.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v010-host/debug/deps/wanted_round-a9de2750885a6745)
+
+running 21 tests
+test crypto_outcomes::controller::tests::primitive_preflight_failure_never_initializes_an_outcome_service ... ok
+test crypto_outcomes::tests::a_forgotten_action_latches_reentry_on_the_next_attempt ... ok
+test crypto_outcomes::controller::tests::fresh_entropy_failure_at_feature_confirmation_cannot_debit_the_buy ... ok
+test crypto_outcomes::controller::tests::seed_and_startup_draw_failures_boot_unfunded_and_preserve_quiet_preferences ... ok
+test crypto_outcomes::controller::tests::wager_failure_preserves_game_then_stops_auto_and_opens_reachable_volume ... ok
+test crypto_outcomes::controller::tests::a_real_feature_confirmation_and_first_spin_use_the_service ... ok
+test crypto_outcomes::controller::tests::healthy_navigation_never_reseeds_or_consumes_the_replay_state ... ok
+test crypto_outcomes::tests::callback_contract_and_capture_counter_refuse_bad_requests ... ok
+test crypto_outcomes::tests::actual_service_failure_keeps_the_entire_wager_and_autoplay_transaction ... ok
+test crypto_outcomes::tests::consumed_and_unused_reservoir_bytes_are_wiped_and_never_reused ... ok
+test crypto_outcomes::tests::reseed_failure_latches_and_wipes_partial_output_context_and_entropy_history ... ok
+test crypto_outcomes::tests::seed_source_failure_wipes_context_and_cannot_be_silently_reinitialized ... ok
+test crypto_outcomes::tests::reservoir_exhaustion_is_permanent_instead_of_refilling_the_same_action ... ok
+test crypto_outcomes::tests::movable_handle_keeps_borrowed_callback_and_context_addresses_stable ... ok
+test crypto_outcomes::tests::stuck_and_consecutive_replayed_blocks_fail_closed ... ok
+test crypto_outcomes::tests::each_drawing_action_reseeds_and_no_draw_actions_do_not ... ok
+test numeric_overlay::optimization_tests::rounded_255_matches_every_possible_blend_numerator ... ok
+test crypto_outcomes::tests::actual_upstream_known_answer_tests_through_the_rust_abi ... ok
+test numeric_overlay::optimization_tests::backward_rgba_expansion_preserves_every_rgb565_color_and_alpha ... ok
+test crypto_outcomes::tests::all_modes_complete_using_the_actual_crypto_service_without_replay_draws ... ok
+test numeric_overlay::optimization_tests::exact_blend_short_paths_and_randomized_inputs_match_old_integer_math ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+
+     Running tests/compact_credits.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v010-host/debug/deps/compact_credits-b5ca27d973ce8187)
+
+running 7 tests
+test cents_dollars_and_wider_amounts_have_correct_adapted_places ... ok
+test all_focus_rows_keep_four_integer_digits_and_the_first_increment_has_no_jump ... ok
+test display_helpers_do_not_mutate_the_draft_or_credit_backend ... ok
+test selected_actions_have_a_slim_dark_outline_green_fill_and_no_side_arrows ... ok
+test boot_editor_and_first_increment_keep_the_same_card_and_digit_geometry ... ok
+test every_source_digit_index_underlines_its_actual_displayed_place ... ok
+test funded_balances_keep_normal_currency_format_and_fit_the_circle ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.74s
+
+     Running tests/credits_app.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v010-host/debug/deps/credits_app-42ecb88ecbb59426)
+
+running 22 tests
+test buttons::tests::hold_during_release_debounce_retains_previous_firmware_timing ... ok
+test buttons::tests::hold_fires_at_700ms_once_and_suppresses_release_tap ... ok
+test buttons::tests::hold_and_reset_timers_work_across_clock_wrap ... ok
+test buttons::tests::chord_latch_survives_repressing_one_button ... ok
+test buttons::tests::joining_a_pending_single_press_consumes_both_buttons ... ok
+test buttons::tests::long_chord_suppresses_holds_until_both_buttons_are_up ... ok
+test buttons::tests::more_than_two_seconds_resets_only_when_either_button_releases ... ok
+test buttons::tests::exactly_two_seconds_does_not_reset ... ok
+test buttons::tests::short_bounces_do_not_become_a_tap ... ok
+test buttons::tests::raw_chord_shorter_than_debounce_still_consumes_release_bounces ... ok
+test buttons::tests::short_chord_consumes_both_taps_and_rearms_after_release ... ok
+test buttons::tests::tap_waits_for_both_debounce_edges_and_fires_once ... ok
+test fresh_startup_settings_preserve_the_users_quiet_volume_and_music_choice ... ok
+test genuine_saved_preferences_survive_fresh_boot_but_an_owed_feature_does_not ... ok
+test menu_can_add_to_funded_balance_and_keeps_all_other_saved_state_identical ... ok
+test physical_holds_move_back_or_cancel_and_consume_their_release ... ok
+test physical_startup_edit_insert_and_release_consume_one_event_each ... ok
+test save_format_stays_compatible_and_does_not_persist_draft_or_screen ... ok
+test startup_first_press_edits_and_cancellation_returns_to_the_unfunded_game ... ok
+test zero_overflow_capacity_and_bonus_admission_fail_without_a_partial_deposit ... ok
+test fresh_boot_resets_every_game_phase_while_retaining_only_preferences ... ok
+test credit_screens_stay_inside_round_canvas_and_poll_without_mutating_state ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/credits_display.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v010-host/debug/deps/credits_display-a3d7e99fe3a99ca8)
+
+running 7 tests
+test cents_dollars_and_wider_amounts_have_correct_adapted_places ... ok
+test all_focus_rows_keep_four_integer_digits_and_the_first_increment_has_no_jump ... ok
+test display_helpers_do_not_mutate_the_draft_or_credit_backend ... ok
+test selected_actions_have_a_slim_dark_outline_green_fill_and_no_side_arrows ... ok
+test boot_editor_and_first_increment_keep_the_same_card_and_digit_geometry ... ok
+test every_source_digit_index_underlines_its_actual_displayed_place ... ok
+test funded_balances_keep_normal_currency_format_and_fit_the_circle ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/outcome_random.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v010-host/debug/deps/outcome_random-0dc186a017f71bc6)
+
+running 12 tests
+test bounded_draw_rejects_low_tail_and_does_not_substitute_on_source_error ... ok
+test fresh_injected_constructor_resets_game_but_preserves_quiet_preferences ... ok
+test failed_service_readiness_cannot_confirm_or_debit_a_bonus_purchase ... ok
+test readiness_failure_prevents_mutation_and_never_requests_a_word ... ok
+test collection_multiplier_reveal_rolls_back_all_pickups_and_counter_changes ... ok
+test paid_spin_is_atomic_at_every_failed_random_word ... ok
+test free_spin_timer_cannot_consume_a_round_on_failed_randomness ... ok
+test showdown_filling_and_shuffle_are_one_atomic_selection ... ok
+test startup_has_no_partially_returned_game_and_uses_supplied_words ... ok
+test vs_multiplier_reveal_rolls_back_stops_cues_and_every_partial_multiplier ... ok
+test physical_spin_and_autoplay_failure_preserve_the_entire_app ... ok
+test injected_replay_matches_complete_legacy_rounds_in_every_mode ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
