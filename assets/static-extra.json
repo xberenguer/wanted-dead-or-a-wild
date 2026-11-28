@@ -1,0 +1,168 @@
+{
+  "source_client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "source_atlas_sha256": "ae80fdd65ab848cdaee54f7268758fb820bc1fec39790b5f31d32e07f62cd907",
+  "source_rgba_sha256": "c4cd138999a52ea6b1ca2b4f23cb16183a5d2d7f75d7d59359f0a79d19ad26a9",
+  "layout": {
+    "display_size": 466,
+    "cell_pitch": [
+      61,
+      55
+    ],
+    "grid_origin": [
+      81,
+      111
+    ],
+    "grid_size": [
+      305,
+      275
+    ],
+    "cabinet_center": [
+      233,
+      224
+    ],
+    "static_side": 64,
+    "static_origin_delta": [
+      -1,
+      -5
+    ],
+    "win_side": 96,
+    "win_origin_delta": [
+      -17,
+      -21
+    ],
+    "client_reference_size": 512,
+    "client_cell_world_units": [
+      0.55,
+      0.5
+    ],
+    "client_cabinet_scale": 1.6,
+    "client_cabinet_y": 0.15,
+    "fit_alpha_threshold": 90,
+    "fit_note": "Complete original cabinet outline, translated upward to use the upper corners; integer cell pitches preserve the reference aspect ratio within pixel rounding. Runtime grid includes the source Reel renderer translation(+.01,-.07), independent of cabinet(0,+.15,-.02); frozen asset coordinates remain80,103."
+  },
+  "conversion": "Same existing projector:4x bicubic then Lanczos; center64 crop; RGB565, alpha<90 magenta key. All four projected PNGs independently compare.",
+  "bytes": 32768,
+  "sha256": "798c76f3754fed1f6624fb177019783213d8075ecaf2558f6115f4983188acb5",
+  "images": [
+    {
+      "name": "dead_2",
+      "tile": 65553,
+      "offset": 0,
+      "bytes": 8192,
+      "source_atlas_region": {
+        "key": 65553,
+        "atlas": "symbols",
+        "index": -1,
+        "name": "dead_2",
+        "xy": [
+          1860,
+          248
+        ],
+        "size": [
+          162,
+          212
+        ],
+        "original": [
+          350,
+          350
+        ],
+        "offset": [
+          94,
+          69
+        ]
+      },
+      "projected_png_sha256": "87e8e8126328270597e6e7c3a948ea1e06d2ad07efc3a6b8789d01dab8724fce",
+      "rgb565_sha256": "ec33b0a1a1951c246951401026d18db3d507390a7479110b4a2998db61aa2c1a"
+    },
+    {
+      "name": "dead_3",
+      "tile": 65554,
+      "offset": 8192,
+      "bytes": 8192,
+      "source_atlas_region": {
+        "key": 65554,
+        "atlas": "symbols",
+        "index": -1,
+        "name": "dead_3",
+        "xy": [
+          1696,
+          462
+        ],
+        "size": [
+          162,
+          212
+        ],
+        "original": [
+          350,
+          350
+        ],
+        "offset": [
+          94,
+          69
+        ]
+      },
+      "projected_png_sha256": "d678d3cd7f66d6dd587e47352a24019bf850cbe48d593035759b3f6c5a2547b0",
+      "rgb565_sha256": "720ede346d2c4261dee48390d716112e3b526c43a0c768c5384388122bf69c48"
+    },
+    {
+      "name": "dead_4",
+      "tile": 65555,
+      "offset": 16384,
+      "bytes": 8192,
+      "source_atlas_region": {
+        "key": 65555,
+        "atlas": "symbols",
+        "index": -1,
+        "name": "dead_4",
+        "xy": [
+          1860,
+          462
+        ],
+        "size": [
+          162,
+          212
+        ],
+        "original": [
+          350,
+          350
+        ],
+        "offset": [
+          94,
+          69
+        ]
+      },
+      "projected_png_sha256": "90eb31bccf87de4a33c9d6eedb72797bc26424a2d715687aaeef7acce1615e27",
+      "rgb565_sha256": "23d058005842a893baf099bd1ab0f0835344b20add7cf93c5c52710a75b12578"
+    },
+    {
+      "name": "dead_5",
+      "tile": 65556,
+      "offset": 24576,
+      "bytes": 8192,
+      "source_atlas_region": {
+        "key": 65556,
+        "atlas": "symbols",
+        "index": -1,
+        "name": "dead_5",
+        "xy": [
+          1406,
+          486
+        ],
+        "size": [
+          162,
+          212
+        ],
+        "original": [
+          350,
+          350
+        ],
+        "offset": [
+          94,
+          69
+        ]
+      },
+      "projected_png_sha256": "8a898044d846ed8f13e75e08b8c9b8be1a26ffc8d3514855bc76b624a040a69a",
+      "rgb565_sha256": "b1b146cca28763b9e358b2ac053c737b7cd749d19bd830b1da6b110e2d4c2ff4"
+    }
+  ]
+}

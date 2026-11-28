@@ -1,0 +1,216 @@
+{
+  "scope": "Existing exact projector and frozen original atlas; threshold90 audit, not new GPU pixels",
+  "source_sha256": "c4cd138999a52ea6b1ca2b4f23cb16183a5d2d7f75d7d59359f0a79d19ad26a9",
+  "symbols": [
+    {
+      "name": "wild",
+      "bbox": [
+        21,
+        22,
+        75,
+        72
+      ],
+      "opaque_pixels_cut_by_static64": 0
+    },
+    {
+      "name": "low_1",
+      "bbox": [
+        31,
+        25,
+        66,
+        71
+      ],
+      "opaque_pixels_cut_by_static64": 0
+    },
+    {
+      "name": "low_2",
+      "bbox": [
+        31,
+        25,
+        66,
+        71
+      ],
+      "opaque_pixels_cut_by_static64": 0
+    },
+    {
+      "name": "low_3",
+      "bbox": [
+        31,
+        25,
+        66,
+        71
+      ],
+      "opaque_pixels_cut_by_static64": 0
+    },
+    {
+      "name": "low_4",
+      "bbox": [
+        31,
+        25,
+        66,
+        71
+      ],
+      "opaque_pixels_cut_by_static64": 0
+    },
+    {
+      "name": "low_5",
+      "bbox": [
+        31,
+        25,
+        66,
+        71
+      ],
+      "opaque_pixels_cut_by_static64": 0
+    },
+    {
+      "name": "high_1",
+      "bbox": [
+        19,
+        25,
+        77,
+        71
+      ],
+      "opaque_pixels_cut_by_static64": 0
+    },
+    {
+      "name": "high_2",
+      "bbox": [
+        18,
+        23,
+        73,
+        74
+      ],
+      "opaque_pixels_cut_by_static64": 0
+    },
+    {
+      "name": "high_3",
+      "bbox": [
+        23,
+        21,
+        73,
+        71
+      ],
+      "opaque_pixels_cut_by_static64": 0
+    },
+    {
+      "name": "high_4",
+      "bbox": [
+        23,
+        22,
+        73,
+        76
+      ],
+      "opaque_pixels_cut_by_static64": 0
+    },
+    {
+      "name": "high_5",
+      "bbox": [
+        23,
+        23,
+        73,
+        73
+      ],
+      "opaque_pixels_cut_by_static64": 0
+    },
+    {
+      "name": "duel",
+      "bbox": [
+        21,
+        23,
+        75,
+        72
+      ],
+      "opaque_pixels_cut_by_static64": 0
+    },
+    {
+      "name": "fs_train",
+      "bbox": [
+        23,
+        19,
+        73,
+        74
+      ],
+      "opaque_pixels_cut_by_static64": 0
+    },
+    {
+      "name": "fs_duel",
+      "bbox": [
+        23,
+        23,
+        73,
+        74
+      ],
+      "opaque_pixels_cut_by_static64": 0
+    },
+    {
+      "name": "fs_dead",
+      "bbox": [
+        22,
+        25,
+        74,
+        71
+      ],
+      "opaque_pixels_cut_by_static64": 0
+    },
+    {
+      "name": "multiplier",
+      "bbox": [
+        22,
+        23,
+        74,
+        74
+      ],
+      "opaque_pixels_cut_by_static64": 0
+    },
+    {
+      "name": "dead_1",
+      "bbox": [
+        31,
+        25,
+        65,
+        71
+      ],
+      "opaque_pixels_cut_by_static64": 0
+    },
+    {
+      "name": "dead_2",
+      "bbox": [
+        31,
+        25,
+        65,
+        71
+      ],
+      "opaque_pixels_cut_by_static64": 0
+    },
+    {
+      "name": "dead_3",
+      "bbox": [
+        31,
+        25,
+        65,
+        71
+      ],
+      "opaque_pixels_cut_by_static64": 0
+    },
+    {
+      "name": "dead_4",
+      "bbox": [
+        31,
+        25,
+        65,
+        71
+      ],
+      "opaque_pixels_cut_by_static64": 0
+    },
+    {
+      "name": "dead_5",
+      "bbox": [
+        31,
+        25,
+        65,
+        71
+      ],
+      "opaque_pixels_cut_by_static64": 0
+    }
+  ]
+}

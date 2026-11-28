@@ -164,6 +164,7 @@ impl<'a, R: ReadAt> Player<'a, R> {
             return Err(Error::Rle);
         }
         Ok(Frame {
+            index,
             data: &decoded[..n],
             width: self.width,
             height: self.height,
@@ -194,6 +195,7 @@ impl<'a, R: ReadAt> Player<'a, R> {
             return Err(Error::Rle);
         }
         Ok(Frame {
+            index,
             data: decoded,
             width: self.width,
             height: self.height,
@@ -445,12 +447,20 @@ pub fn runtime_sticky_origin(column: u8, row: u8) -> Option<[i32; 2]> {
     ])
 }
 pub struct Frame<'a> {
+    index: usize,
     data: &'a [u8],
     pub width: usize,
     pub height: usize,
     rle: bool,
 }
 impl Frame<'_> {
+    /// Logical pack frame ordinal, retained across checked cache restoration.
+    pub fn index(&self) -> usize {
+        self.index
+    }
+    pub fn is_sticky(&self) -> bool {
+        self.rle && self.width == SIDE && self.height == SIDE
+    }
     pub fn visit(&self, mut f: impl FnMut(usize, usize, &[u8])) {
         if !self.rle {
             for (y, row) in self.data.chunks_exact(self.width * 3).enumerate() {
@@ -583,19 +593,11 @@ fn smooth(a: f32, b: f32, x: f32) -> f32 {
 }
 fn floor(x: f32) -> i32 {
     let n = x as i32;
-    if x < n as f32 {
-        n.saturating_sub(1)
-    } else {
-        n
-    }
+    if x < n as f32 { n.saturating_sub(1) } else { n }
 }
 fn ceil(x: f32) -> i32 {
     let n = x as i32;
-    if x > n as f32 {
-        n.saturating_add(1)
-    } else {
-        n
-    }
+    if x > n as f32 { n.saturating_add(1) } else { n }
 }
 fn validate_rle(bytes: &[u8], width: usize, height: usize) -> Result<(), ()> {
     let mut at = 0;
@@ -617,11 +619,7 @@ fn validate_rle(bytes: &[u8], width: usize, height: usize) -> Result<(), ()> {
             }
         }
     }
-    if at == bytes.len() {
-        Ok(())
-    } else {
-        Err(())
-    }
+    if at == bytes.len() { Ok(()) } else { Err(()) }
 }
 /// Source Full mode spans all five column anchors (four textured segments),
 /// independent of a winning-count3/4/5. Caller retains actual presentation/depth

@@ -1,0 +1,14 @@
+   Compiling wanted-round v0.2.14 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [optimized] target(s) in 1.65s
+     Running tests/native_art.rs (work/art-backend/host-build/debug/deps/native_art-c7b19a8548ca2d7f)
+
+running 6 tests
+test bad_routes_missing_bytes_and_nonfinite_coordinates_fail_without_substitute_art ... ok
+test checked_frame_ordinals_survive_cache_restore_and_reject_other_sticky_art ... ok
+test actual_material_shader_fetches_real_static_and_animation_art_without_time_selection ... ok
+test all25_sticky_frames_keep_exact_partial_alpha_through_real_atlas_sampling ... ok
+test all629_real_packed_images_match10064_independent_coordinate_and_pixel_samples ... ok
+test actual_retained_animations_use_their_current_real_art_in_shader_fetches ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+

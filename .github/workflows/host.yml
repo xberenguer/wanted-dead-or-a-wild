@@ -88,6 +88,10 @@ jobs:
           node tests/fixtures/tile_shader/parser.cjs
           node tests/fixtures/tile_shader/glsl.cjs
           node tests/fixtures/tile_shader/cases.cjs
+      - name: Compare complete static art and native atlas-coordinate samples
+        run: |
+          python3 tools/pack_static_extra.py
+          python3 tests/fixtures/native_art/reference.py
       - name: Compare original renderer admission and generated registrations
         run: |
           node tests/fixtures/renderer_admission/replay.cjs

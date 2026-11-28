@@ -526,3 +526,5 @@ pub mod sampler;
 pub mod uv;
 
 pub mod shader;
+
+pub mod art;

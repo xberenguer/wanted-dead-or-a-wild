@@ -1,0 +1,22 @@
+{
+  "host_tests": 617,
+  "host_executables": 102,
+  "failed": 0,
+  "new_tests": 6,
+  "images": 629,
+  "static_images": 21,
+  "regular_frames": 583,
+  "sticky_frames": 25,
+  "independent_coordinate_pixel_samples": 10064,
+  "partial_alpha_samples": 75,
+  "original_dead_variants_added": 4,
+  "static_extra_bytes": 32768,
+  "actual_retained_animation_definitions": 22,
+  "controlled_updates": 1408,
+  "new_sdk_build": false,
+  "flashed": false,
+  "published": false,
+  "live_device_checked": false,
+  "last_verified_native_version": "0.2.14",
+  "scope": "Real packed art and source address/fragment integration; not raster coverage, original GPU pixels or physical performance"
+}

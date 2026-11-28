@@ -1,0 +1,33 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/art-backend",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 7045120000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/art-backend/xtensa-build",
+      "logical_bytes": 112947497,
+      "last_modified": 1795889840.9158485
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/art-backend/host-build",
+      "logical_bytes": 2128639069,
+      "last_modified": 1795889832.6763873
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/art-backend/xtensa-build",
+      "logical_bytes": 112947497,
+      "last_modified": 1795889840.9158485
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/art-backend/host-build",
+      "logical_bytes": 2128639069,
+      "last_modified": 1795889832.6763873
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9256960000,
+  "reclaimed_bytes": 2211840000
+}

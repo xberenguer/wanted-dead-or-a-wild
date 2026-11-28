@@ -12,7 +12,7 @@ clamps to the half-texel interior. Outside contributes zero RGBA without an
 invented atlas-edge sample or fragment discard. Two targets use the source
 RGBA Mix weighted by the second alpha; incoming pixelColor multiplies the result.
 
-Texture/filter/LOD behavior belongs to the sampler callback. One/two contiguous
+[Real native packed-art sampling](NATIVE_ART.md) now supplies the sampler callback. Original GPU texture/filter/LOD behavior remains separate. One/two contiguous
 diffuse slots and shared shader globals must come from the actual material;
 holes must not be silently packed into another slot. A mismatched varying set
 or failed native texture read returns an error rather than fabricated pixels.
@@ -34,7 +34,7 @@ Program56B. Wrapper entry frames: vertex160B, shade192B. These are not full stac
 peaks, runtime allocations or per-pixel timing measurements.
 
 The current implementation uses f64 equation arithmetic and target libm;
-original GPU float32 rounding, varying interpolation and real texture filtering
+original GPU shader precision/rounding, varying interpolation and real texture filtering
 are unverified. Packed 64/96 canvas conversion, triangle coverage, actual
 stencil/depth/culling/blending, linked scene shaders, full Game completion and
 native sustained 30 FPS remain open. [Captured original GL material selection](../tests/fixtures/scene_order/draw/source.json) also flips

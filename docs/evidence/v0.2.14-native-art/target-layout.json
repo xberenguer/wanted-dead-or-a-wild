@@ -1,0 +1,20 @@
+{
+  "target": "xtensa-esp32s3-none-elf",
+  "warnings_denied": true,
+  "sizes_bytes": {
+    "borrowed_image": 40,
+    "checked_frame": 24
+  },
+  "entry_frames_bytes": {
+    "extra_static_wrapper": 112,
+    "regular_wrapper": 112,
+    "sticky_wrapper": 112
+  },
+  "caller_scratch_bytes": {
+    "regular_rgb565": 18432,
+    "sticky_rgb565a8": 27648
+  },
+  "new_static_payload_bytes": 32768,
+  "assembly_sha256": "cadc1d63f7d61a95960b6e1d56660baab875dd68b705d879f140970d690098a3",
+  "scope": "Function entry frames and caller-owned buffers, not full stack peaks/SDK memory/FPS or measured linked app delta. No new persistent scene arena is allocated."
+}
