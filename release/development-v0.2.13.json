@@ -1,0 +1,75 @@
+{
+  "version": "0.2.13",
+  "status": "Installed menu-corner development image; next firmware publication checkpoint v0.2.20",
+  "source_equivalent_commit": "dd5c551362ba402b11d8b56f3d7a22cdefa7e828",
+  "source": {
+    "commit": "dd5c551362ba402b11d8b56f3d7a22cdefa7e828",
+    "fingerprints": "release/wanted-waveshare-v0.2.13.build.json"
+  },
+  "firmware": {
+    "filename": "wanted-waveshare-v0.2.13.bin",
+    "sha256": "9ee4848990c1478dda8bd788a2ae2fdbc82389f81cc768c1100cce8160efe2c5",
+    "elf_sha256": "3588d43429b693d7f65c4a2dadfd806aa4d8dd5c562c0076cdda656a6cec43f7",
+    "bytes": 1224432,
+    "app_offset": "0x200000",
+    "app_slot": "ota0",
+    "app_limit_bytes": 5701632,
+    "requested_features": [],
+    "declared_default_features": [
+      "rng-self-test"
+    ]
+  },
+  "installation": {
+    "installed": true,
+    "readback_verified": true,
+    "current_device_version": "0.2.13",
+    "evidence": "docs/evidence/v0.2.13-menu-corner/install.json",
+    "host_journal_writes": false,
+    "partition_table_written": false,
+    "selector_sector1_written": false
+  },
+  "checks": {
+    "host_tests": 541,
+    "host_evidence": "docs/evidence/v0.2.13-menu-corner/host-checks.json",
+    "standalone_tests": 40,
+    "standalone_evidence": "docs/evidence/v0.2.13-menu-corner/standalone-checks.json",
+    "native_smoke_passed": true,
+    "native_evidence": "docs/evidence/v0.2.13-menu-corner/native-checks.json",
+    "full_suite_pending": false,
+    "full_host_executables": 84,
+    "native_scope": "Fresh-zero boot; all three menu pages; original corner/footer framebuffer regions and unchanged saved audio; no new all-feature/FPS acceptance"
+  },
+  "math": {
+    "audit": "docs/math-balance-2026-11-28.json",
+    "verification": "docs/math-balance-verification-2026-11-28.json",
+    "paid_transactions": 115000000,
+    "original_model_recovered": false,
+    "device_long_run_measured": false,
+    "model_unchanged_from_installed": "0.2.12"
+  },
+  "limits": [
+    "Sub-100% returns are empirical local-model estimates with batch uncertainty, not exact original-game odds.",
+    "Native13 checks are menu/boot/framebuffer checks, not new all-feature or optical/FPS acceptance.",
+    "Original line/countup actors and broader cinematics remain unfinished."
+  ],
+  "evidence_sha256": {
+    "docs/evidence/v0.2.13-menu-corner/README.md": "6ce71e29258496fbc43a49a7e2f2eebb1888a8557ce7324ae3f890034d5fb66a",
+    "docs/evidence/v0.2.13-menu-corner/compiled-source.json": "1694923ff99594af6e99dc01f044a2ebc3de227b2a6607aeb6f7cc0faae0c92e",
+    "docs/evidence/v0.2.13-menu-corner/firmware-build.log": "ea2b18ffae24ae0189fd21a6ed5ec4b97901c4313baa242831b53a3508d52e39",
+    "docs/evidence/v0.2.13-menu-corner/firmware-cache-cleanup.json": "3d66a6784c6d8ce5c575dd6510edcdde8e53c6ed8b5f3e3b1f3cfaaf17e35910",
+    "docs/evidence/v0.2.13-menu-corner/host-checks.json": "3f6e38f5c7eccb295f4ee7d4e8b1f25a6e4b2b6668d0762baef4ca3cb655f979",
+    "docs/evidence/v0.2.13-menu-corner/host-menu-corner.png": "6a354c89917b4cd9b2a146c8b6006bd4a8038eb6740b031f1983fb620b96d988",
+    "docs/evidence/v0.2.13-menu-corner/host-tests.log": "89213a39c74d6fc8719380ebf626ef8ca74a734bde60e113fdcd3a44deef441c",
+    "docs/evidence/v0.2.13-menu-corner/install.json": "d38c57ea70a22bc5dd4e25d1b69cbfa4bf6316f9a15e2c293bc427e69bccf2c2",
+    "docs/evidence/v0.2.13-menu-corner/install.log": "77a02e98cd6103351c38cccc1c7c4fa91eee608f06103dc8a066fe7da911339b",
+    "docs/evidence/v0.2.13-menu-corner/math-model-unchanged.json": "93cb8533c76fedd1c706d224a216830fee3376723afe4ede1e4bbeec245bff37",
+    "docs/evidence/v0.2.13-menu-corner/menu-page-0.png": "839cc1452f49fb98e69db0ad991f3abf55ca015d4b9e94208c53cddca8cb5fe7",
+    "docs/evidence/v0.2.13-menu-corner/menu-page-14.png": "d5d50cc8de7011309ac7d351021273bb23bb31c132c53b68a2ea031cc00a0994",
+    "docs/evidence/v0.2.13-menu-corner/menu-page-7.png": "b4147d337a033cbfdbf35e1b86f534d7df3d5b0e14c583ec2b51307cb64e721b",
+    "docs/evidence/v0.2.13-menu-corner/native-checks.json": "4c2eb8f7e0feb5b8392c40f581ecf7e95576bf23a2f374fef84a82cc3eb7fffa",
+    "docs/evidence/v0.2.13-menu-corner/serial.log": "53800cc545af55780918f08c4e19d72a02f7338eaf2904180eb4805062a5fa45",
+    "docs/evidence/v0.2.13-menu-corner/source-cache-cleanup.json": "f86e053a26b9249bcfa10225ec96d1a2b8016fa86665ba4ef97ba778c1e78eb2",
+    "docs/evidence/v0.2.13-menu-corner/standalone-checks.json": "7ed533b31ccd5acada564c3c421b90f6991e23bdc27b368e7feef7dc1d8426c8",
+    "docs/evidence/v0.2.13-menu-corner/updater-tests.log": "5684d13977a1f6829bcd5f644c72b35ab6f8d42951d571a5f230c4cc35a359f3"
+  }
+}

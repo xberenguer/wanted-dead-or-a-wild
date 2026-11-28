@@ -1,0 +1,107 @@
+{
+  "installed": true,
+  "readback_verified": true,
+  "new_sha256": "9ee4848990c1478dda8bd788a2ae2fdbc82389f81cc768c1100cce8160efe2c5",
+  "elf_sha256": "3588d43429b693d7f65c4a2dadfd806aa4d8dd5c562c0076cdda656a6cec43f7",
+  "stage_readback_sha256": "69483f816e2ecc7fbe3613b119dba2be71ed9627ab2fe69fc5148713e1fa37f7",
+  "native_proofs": [
+    {
+      "contract": "mapped-partition+mapped-elf+nonce/v1",
+      "offset": 2097152,
+      "subtype": 16,
+      "elf_sha256": "3588d43429b693d7f65c4a2dadfd806aa4d8dd5c562c0076cdda656a6cec43f7",
+      "table_sha256": "01559cbfa7d900073bed5db41ed15543b878f2648f93eda3a347a10f53f85551",
+      "xip_psram": false,
+      "probe_error": null,
+      "nonce": "55e58e78c317548b58f1bce4aa846978"
+    },
+    {
+      "contract": "mapped-partition+mapped-elf+nonce/v1",
+      "offset": 2097152,
+      "subtype": 16,
+      "elf_sha256": "3588d43429b693d7f65c4a2dadfd806aa4d8dd5c562c0076cdda656a6cec43f7",
+      "table_sha256": "01559cbfa7d900073bed5db41ed15543b878f2648f93eda3a347a10f53f85551",
+      "xip_psram": false,
+      "probe_error": null,
+      "nonce": "4af2abf5ac3ecc53aa375c0e8f8d0990"
+    }
+  ],
+  "selector_writes": 0,
+  "asset_writes": 0,
+  "host_journal_writes": false,
+  "protected_after": {
+    "bootloader": {
+      "offset": 0,
+      "bytes": 32768,
+      "native_md5": "e92f95cea5a574a1e99450ab48c8e1ec",
+      "reference_sha256": "c71a8a3c8f8809dab8de5d85314fff179f53d70aa48292d84bea2571abec6296"
+    },
+    "table": {
+      "offset": 32768,
+      "bytes": 4096,
+      "native_md5": "25ac2ef4eee0a28e246952cfa690db4b",
+      "reference_sha256": "5f506bee79c7a83cb72e8478ea1f85b4148ce0bd933eb59636e9e10f2c62e828"
+    },
+    "opaque-nvs": {
+      "offset": 36864,
+      "bytes": 1064960,
+      "native_md5": "20e8cbc7b1947fe577be9ee7a5fcd6bf",
+      "reference_sha256": "852f7273c687ac100562b1a9e5e5a92abbc6d28de591497415e8df968d41441d"
+    },
+    "selector": {
+      "offset": 1101824,
+      "bytes": 8192,
+      "native_md5": "198ba551c0b7a4be39fe452b30c457ae",
+      "reference_sha256": "331d260675f2ec9462f4dc5eccc0702923a969d6eece339b37e8c9c240ca7780"
+    },
+    "opaque-calibration-model": {
+      "offset": 1110016,
+      "bytes": 987136,
+      "native_md5": "8d6dcc8e24431603255fae1cc7316406",
+      "reference_sha256": "6fb06044ca1f4babf02b94153b8fbc16898785b9b5a21f59c172cae1afe7bd87"
+    },
+    "target": {
+      "offset": 3342336,
+      "bytes": 4456448,
+      "native_md5": "8698d3cbb2df427cc651ac6850226066",
+      "reference_sha256": "effa1f8bf92dc3f03f770dd8416840176a3184f55f8c4ea9f8b8d925e174c588"
+    },
+    "opaque-resume-gap": {
+      "offset": 7798784,
+      "bytes": 589824,
+      "native_md5": "4fe934122e487580abc3d854adfedfbf",
+      "reference_sha256": "98113576ccec9e04834205fb03c548ca2aa8caca1f2bccd528179a8febb3a4b9"
+    },
+    "lower-assets": {
+      "offset": 8388608,
+      "bytes": 5636096,
+      "native_md5": "4a1db7a645f30094d3a4d58dc7680234",
+      "reference_sha256": "00f042d7088511c6c50039376646b3dccc03b68b021eee2a51fc485548747714"
+    },
+    "journal": {
+      "offset": 14024704,
+      "bytes": 65536,
+      "native_md5": "3615ba3cca5cbccbe7a689b89a745da7",
+      "reference_sha256": "46e205e51e51becf149d29a91212556bb8aed4495c86840ead5893f00eecf3f5"
+    },
+    "factory": {
+      "offset": 14090240,
+      "bytes": 1572864,
+      "native_md5": "ec9946d4a7e4917ba6ad04956ccd7f2c",
+      "reference_sha256": "2d125f11fa5f364e8cd03979b2ba02c531625022c4e2c6817cb3b8f24b7438e6"
+    },
+    "rollback": {
+      "offset": 15663104,
+      "bytes": 1114112,
+      "native_md5": "e0643c848416f9004526903bcb6caf93",
+      "reference_sha256": "df9b72cf2ab8d6f40ecdfe5f4deb323b745ce02d85d7050f1c2eaca97489d21d"
+    },
+    "upper-assets": {
+      "offset": 16777216,
+      "bytes": 16777216,
+      "native_md5": "722906e552a70284c224c06b30e9a87f",
+      "reference_sha256": "d7d4d7cf307fa0d4e562e738895d8db5da4e10c3f85529b018b2355f8c22ee19"
+    }
+  },
+  "scope": "Full1,245,184-byte app envelope readback; all protected spans native-MD5 checked against retained SHA256-verified bytes; not a fresh32MB SHA256 read"
+}

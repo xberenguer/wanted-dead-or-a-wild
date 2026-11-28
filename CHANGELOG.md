@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.2.13 — menu-corner development candidate
+## v0.2.13 — installed menu-corner development build
 
-- Move the version to a small, muted label in the menu’s upper-right corner, freeing its separate footer row. Preserve all menu actions and button hints.
+- Move the version to a small, muted label in the menu’s upper-right corner, freeing its separate footer row. Preserve all menu actions and button hints. Complete app readback, two fresh boot proofs and all three native menu-page checks pass. All 541 host tests and 40 firmware-helper tests pass. Saved audio remains unchanged. [Evidence](docs/evidence/v0.2.13-menu-corner/README.md)
 - Port repeated payline-end cancellation and multiple end joins, including empty summary geometry. Source traces and callback states match; full native win-scene integration remains unfinished.
 
 ## v0.2.12 — installed; further presentation work in progress

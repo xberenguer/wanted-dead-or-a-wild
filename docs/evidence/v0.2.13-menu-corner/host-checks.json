@@ -10,5 +10,6 @@
     "firmware/Cargo.toml": "54e5bcf44f65d7e94c17080cc255ee2a1612d541ff07822644bdf6deb47e820b",
     "Cargo.lock": "1ee69dee8b54c20ad41cfe92a4cdd2dd3425eb34edaf32bdc99263ecacbe6cfc",
     "firmware/Cargo.lock": "59b19abce9fcfb77e29a98db6322f426edfa43a47cf7ef95cc51616345ad0d96"
-  }
+  },
+  "failed": 0
 }

@@ -1,0 +1,23 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v013-menu",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 9297920000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v013-menu/firmware-build",
+      "logical_bytes": 583315294,
+      "last_modified": 1795864916.1291387
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v013-menu/firmware-build",
+      "logical_bytes": 583315294,
+      "last_modified": 1795864916.1291387
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9871360000,
+  "reclaimed_bytes": 573440000
+}

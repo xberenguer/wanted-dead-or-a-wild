@@ -1,0 +1,40 @@
+Connecting...
+Connecting...
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 921600
+Changed.
+{"protected": "bootloader", "phase": "before", "verified_bytes": 32768}
+{"protected": "table", "phase": "before", "verified_bytes": 4096}
+{"protected": "opaque-nvs", "phase": "before", "verified_bytes": 1064960}
+{"protected": "selector", "phase": "before", "verified_bytes": 8192}
+{"protected": "opaque-calibration-model", "phase": "before", "verified_bytes": 987136}
+{"protected": "target", "phase": "before", "verified_bytes": 4456448}
+{"protected": "opaque-resume-gap", "phase": "before", "verified_bytes": 589824}
+{"protected": "lower-assets", "phase": "before", "verified_bytes": 5636096}
+{"protected": "journal", "phase": "before", "verified_bytes": 65536}
+{"protected": "factory", "phase": "before", "verified_bytes": 1572864}
+{"protected": "rollback", "phase": "before", "verified_bytes": 1114112}
+{"protected": "upper-assets", "phase": "before", "verified_bytes": 16777216}
+Connecting...
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 921600
+Changed.
+{"protected": "bootloader", "phase": "after", "verified_bytes": 32768}
+{"protected": "table", "phase": "after", "verified_bytes": 4096}
+{"protected": "opaque-nvs", "phase": "after", "verified_bytes": 1064960}
+{"protected": "selector", "phase": "after", "verified_bytes": 8192}
+{"protected": "opaque-calibration-model", "phase": "after", "verified_bytes": 987136}
+{"protected": "target", "phase": "after", "verified_bytes": 4456448}
+{"protected": "opaque-resume-gap", "phase": "after", "verified_bytes": 589824}
+{"protected": "lower-assets", "phase": "after", "verified_bytes": 5636096}
+{"protected": "journal", "phase": "after", "verified_bytes": 65536}
+{"protected": "factory", "phase": "after", "verified_bytes": 1572864}
+{"protected": "rollback", "phase": "after", "verified_bytes": 1114112}
+{"protected": "upper-assets", "phase": "after", "verified_bytes": 16777216}
+Connecting...
+Connecting...
+{"installed": true, "version": "0.2.13", "app_sha256": "9ee4848990c1478dda8bd788a2ae2fdbc82389f81cc768c1100cce8160efe2c5", "selector_writes": 0, "asset_writes": 0}

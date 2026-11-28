@@ -68,7 +68,7 @@ Material snapshot and key leases must outlive early removal callbacks while
 later erases and captured material traversals still exist. The per-actor port
 does not itself provide that containing registration-owner contract.
 
-The verified device image remains v0.2.12. These new line/countup actors remain
+The verified device image is now v0.2.13 with the menu-corner update. These new line/countup actors remain
 unwired; existing Game
 Award timing and fallback visuals remain in use. See [the current device
 record](../release/current.json) for installation status.

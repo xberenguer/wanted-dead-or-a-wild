@@ -29,7 +29,7 @@ end. The genuine paid-summary test now uses this path instead of a key derived
 from a round counter. Other actor futures remain explicitly controlled in that
 test; it does not establish a complete native ordinary-win scene.
 
-All **538 host tests / 84 executables** pass. No_std Xtensa library compilation
+At the key checkpoint, all **538 host tests / 84 executables** passed. No_std Xtensa library compilation
 with warnings denied passes. `KeyedLayer<32,64,64,192>` is **298,256 bytes** on
 that target; the initialization wrapper uses a 32-byte stack frame. Observed
 native-key/start/next/end wrapper frames are 320/8,912/1,792/48 bytes. These are library
@@ -43,10 +43,9 @@ erases and the end of a captured material traversal. The containing line owner
 must retain keys, materials and timers through those actual lifetimes before
 native scene admission.
 
-The device remains on the verified v0.2.12 balanced-RTP image. These key/text
+The device now runs verified v0.2.13, with the same balanced-RTP model and a menu-corner update. These key/text
 changes are source integration only; original paylines/countups are not yet
-connected to the device's Game completion gate. No new flash or physical
-animation/FPS acceptance is claimed.
+connected to the device's Game completion gate. The key/text checkpoint itself claims no physical animation/FPS acceptance.
 
 [Key source fixture](../tests/fixtures/win_keys/README.md) ·
 [Line source fixture](../tests/fixtures/line_presentation/README.md) ·

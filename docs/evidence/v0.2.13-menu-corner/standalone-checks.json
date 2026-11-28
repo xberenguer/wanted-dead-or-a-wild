@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "standalone_tests": 40,
+  "modules": [
+    {
+      "module": "round_panel_layout",
+      "tests": 7,
+      "result": "running 7 tests\n.......\ntest result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s",
+      "source_sha256": "74051ed1fa4e1756f3cd7382e26e4e1460d877da06b02c5db8f64e9fbae0e9f0",
+      "binary_sha256": "5be60a19966f62947ff382e0d28cb717f8a513d60a59d2b6c810138f7a37a9ed"
+    },
+    {
+      "module": "panel_worker_host",
+      "tests": 14,
+      "result": "running 14 tests\n..............\ntest result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.23s",
+      "source_sha256": "df67f7d3f13359301b167ad9bd4c741a87715724cd1dcf74ad31c94e6b1a1a97",
+      "binary_sha256": "d7f419d2bbe80334b79e6297b2dbcefc539e7f7819cfb0075924e529b88a7131"
+    },
+    {
+      "module": "buttons",
+      "tests": 12,
+      "result": "running 12 tests\n............\ntest result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "source_sha256": "3c8835be2cde71aae1f3ac23997f94950cd0faedd5606ceff7a30b617eab0ba3",
+      "binary_sha256": "79873cd223e7adb89a0b0f21a450c960001b30ad342faf286e7270022b850f53"
+    },
+    {
+      "module": "te_probe",
+      "tests": 5,
+      "result": "running 5 tests\n.....\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "source_sha256": "8164b70046bf1c7ceff83b6035de82d408d12b039b7dae7e24a3d5160cffafd1",
+      "binary_sha256": "56fc12477299b69b0e49b4a8dbc02afbfd3aebc6185162ea7d879782688873f3"
+    },
+    {
+      "module": "frame_dump",
+      "tests": 2,
+      "result": "running 2 tests\n..\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "source_sha256": "326dd51ba79b2652b09b7f64c6ac175ec8237ddf9d513b4eab22fffe8b6ca9fe",
+      "binary_sha256": "7413207bed83e4fd3665647b51b4069682c02059c0669415b039fd6649ac9ac7"
+    }
+  ],
+  "scope": "Fresh host execution of firmware helpers, not native performance"
+}
