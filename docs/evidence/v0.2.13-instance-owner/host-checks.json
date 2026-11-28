@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "tests": 562,
+  "executables": 91,
+  "features": [
+    "rng-self-test"
+  ],
+  "profile": {
+    "opt-level": 1,
+    "debug": 0
+  },
+  "command": "CARGO_PROFILE_TEST_OPT_LEVEL=1 CARGO_PROFILE_TEST_DEBUG=0 cargo +stable test --locked --offline --all-targets --features rng-self-test --target-dir ../../work/instance-owner/host-build",
+  "scope": "Complete host suite; no new native acceptance or installation"
+}

@@ -102,6 +102,20 @@ impl<const N: usize, const BANKS: usize> TimerPool<N, BANKS> {
     pub fn live(&self) -> usize {
         self.live
     }
+    /// Source scheduled-array length, including an expired callback currently
+    /// suspended before its post-callback removal.
+    pub fn live_bank(&self, bank: u8) -> Result<usize, Error> {
+        if BANKS == 0 || BANKS > 256 || bank as usize >= BANKS {
+            return Err(Error::Bank);
+        }
+        let mut count = 0;
+        let mut id = self.head[bank as usize];
+        while id != NONE {
+            count += 1;
+            id = self.nodes[id as usize].next
+        }
+        Ok(count)
+    }
     pub fn schedule(&mut self, bank: u8, seconds: f64, tag: u32) -> Result<(), Error> {
         if BANKS == 0 || BANKS > 256 || bank as usize >= BANKS {
             return Err(Error::Bank);

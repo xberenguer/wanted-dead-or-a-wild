@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "literal_functions": 12,
+  "all_literals_found_in_cached_original": true,
+  "scope": "Literal Kc construction/replacement prefix, instance construction/lookup, end/clear/max-duration and source signals/timers. start executes until a controlled sentinel immediately after actual createInstance. Cell selection/body/join are outside this component probe."
+}

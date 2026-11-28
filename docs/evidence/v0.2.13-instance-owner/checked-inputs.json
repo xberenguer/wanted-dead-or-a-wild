@@ -1,0 +1,17 @@
+{
+  "scope": "Exact owning source/fixtures checked by this checkpoint, not a new installed firmware snapshot",
+  "sha256": {
+    "src/lib.rs": "777f693e92e3255247fd72df48892b208d51d0df03edbf1fce9b102787e932e0",
+    "src/presentation_instances.rs": "b46739cb731a2398e8f4e8410ddfbe0afc613ba4bd77351b8a02fe87a80c2ac9",
+    "src/presentation_timers.rs": "71d96e8654568c2d65bcc6d1595d8aeaed25ecca168a8e2dc57d24f41e1b3121",
+    "src/win_key.rs": "97b5973220a1b1f47e6abace90ddebce0faa5de5d98dd706d3bc3527efd138f7",
+    "tests/presentation_instances.rs": "009fa3c75f8dd06d4436d3aa1371b9713116602cb867e2d0955900d31aa31ca4",
+    "tests/fixtures/presentation_instances/source.json": "210f4f5090f69cdee30fc4ca7b8a72b66fa26461725d76cfcf6e68171d4d9eb1",
+    "tests/fixtures/presentation_instances/probe.cjs": "4278466c130b6800a283b2aa0c18b41f2a591b2502a124b2dca9c33e26cef9c7",
+    "tests/fixtures/presentation_instances/goldens.txt": "e2a800ec9f8fd1ccdaf64e9ee2efd74fe938d27d570ed31097d04316c33c4c19",
+    "tests/fixtures/presentation_instances/README.md": "8374ae29ca1c3945c793427eff2cc63934cb6db718d71d770d9f9b01995614be",
+    ".github/workflows/host.yml": "2f137ec2a9be0c388e573d47018f1cd4f1d6eac1ae3e8c9b546a7a5943e60520",
+    "Cargo.toml": "658fcee347a752409daa2402d5f5710ea19103f2dd7dc2767ca5b9b047da93da",
+    "Cargo.lock": "1ee69dee8b54c20ad41cfe92a4cdd2dd3425eb34edaf32bdc99263ecacbe6cfc"
+  }
+}

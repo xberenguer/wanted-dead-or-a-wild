@@ -55,6 +55,8 @@ jobs:
         run: |
           node tests/fixtures/presentation_grid/probe.cjs
           node tests/fixtures/presentation_timers/probe.cjs
+      - name: Compare original presentation instance lifetimes
+        run: node tests/fixtures/presentation_instances/probe.cjs
       - name: Compare original named symbol maps, queues and overlays
         run: node tests/fixtures/symbol_owner/probe.cjs
       - name: Compare retained original tile animator and shared materials

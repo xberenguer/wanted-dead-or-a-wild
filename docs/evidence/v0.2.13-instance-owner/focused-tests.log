@@ -1,0 +1,11 @@
+   Compiling wanted-round v0.2.13 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.22s
+     Running tests/presentation_instances.rs (../../work/instance-owner/host-build/debug/deps/presentation_instances-2a87d39f9ef61b05)
+
+running 3 tests
+test callback_leases_scopes_and_sparse_metrics_survive_clear_without_eviction ... ok
+test literal_instance_prefix_signals_end_clear_and_reentrant_dictionary_views_match ... ok
+test full_parallel_native_registration_projection_leases_keys_once_per_distinct_win ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+

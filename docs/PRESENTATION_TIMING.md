@@ -26,7 +26,8 @@ covers 12,379 operations and 709 callbacks. Both execute pinned original methods
 with declared controlled leaves. They do not establish complete native scene
 rendering, activity ownership, physical frame rate or original outcome odds.
 
-The next coordinator must connect the source's instance/active-list lifetimes,
+The [instance owner](PRESENTATION_INSTANCES.md) now covers the common construction,
+end/clear and signal lifecycle. The next coordinator must connect that owner to
 actual activation/deactivation, animation/timer races, joint text/line/action
 futures and the Game gate. Existing new-source components are still not driving
 the installed device's complete win scene.

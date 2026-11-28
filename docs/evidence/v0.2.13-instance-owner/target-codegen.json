@@ -1,0 +1,131 @@
+{
+  "configuration": {
+    "instances": 768,
+    "keys": 64,
+    "nonempty_metrics": 128,
+    "suspended_calls": 16,
+    "key_bytes": 192,
+    "registrations": 147,
+    "clear_keys": 32
+  },
+  "sizes": {
+    "wanted_current_lines_bytes": 360224,
+    "wanted_current_symbols_bytes": 65936,
+    "wanted_current_texts_bytes": 298784,
+    "wanted_current_timer_cursor_bytes": 32,
+    "wanted_current_timers_bytes": 12880,
+    "wanted_instances_bytes": 58488,
+    "wanted_instances_view_bytes": 96
+  },
+  "frames": [
+    {
+      "symbol": "_RNvMs0_NtCsjJ35ykBksse_12wanted_round22presentation_instancesINtB5_9InstancesKj300_Kj40_Kj80_Kj10_E10referencedCsegRPBNWAOX8_27wanted_instance_owner_check",
+      "frame_bytes": 48
+    },
+    {
+      "symbol": "_RNvMs0_NtCsjJ35ykBksse_12wanted_round22presentation_instancesINtB5_9InstancesKj300_Kj40_Kj80_Kj10_E12begin_signalCsegRPBNWAOX8_27wanted_instance_owner_check",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RNvMs0_NtCsjJ35ykBksse_12wanted_round22presentation_instancesINtB5_9InstancesKj300_Kj40_Kj80_Kj10_E12finish_entryCsegRPBNWAOX8_27wanted_instance_owner_check",
+      "frame_bytes": 48
+    },
+    {
+      "symbol": "_RNvMs0_NtCsjJ35ykBksse_12wanted_round22presentation_instancesINtB5_9InstancesKj300_Kj40_Kj80_Kj10_E12signal_childCsegRPBNWAOX8_27wanted_instance_owner_check",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RNvMs1_NtCsjJ35ykBksse_12wanted_round7win_keyINtB5_4KeysKj40_Kjc0_E7releaseCsegRPBNWAOX8_27wanted_instance_owner_check",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RNvXs1g_NtCsl0oeNk2RCTH_4core3fmtRNtNtCsjJ35ykBksse_12wanted_round7win_key5ErrorNtB6_5Debug3fmtCsegRPBNWAOX8_27wanted_instance_owner_check",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RNvXsR_NtCsjJ35ykBksse_12wanted_round22presentation_instancesNtB5_5ErrorNtNtCsl0oeNk2RCTH_4core3fmt5Debug3fmt",
+      "frame_bytes": 48
+    },
+    {
+      "symbol": "wanted_current_lines_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_current_symbols_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_current_texts_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_current_timer_cursor_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_current_timers_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_instances_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_instances_clear",
+      "frame_bytes": 48
+    },
+    {
+      "symbol": "wanted_instances_create",
+      "frame_bytes": 80
+    },
+    {
+      "symbol": "wanted_instances_end",
+      "frame_bytes": 64
+    },
+    {
+      "symbol": "wanted_instances_init",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_instances_max",
+      "frame_bytes": 80
+    },
+    {
+      "symbol": "wanted_instances_metrics",
+      "frame_bytes": 48
+    },
+    {
+      "symbol": "wanted_instances_next",
+      "frame_bytes": 688
+    },
+    {
+      "symbol": "wanted_instances_next_releasable",
+      "frame_bytes": 48
+    },
+    {
+      "symbol": "wanted_instances_register",
+      "frame_bytes": 48
+    },
+    {
+      "symbol": "wanted_instances_release",
+      "frame_bytes": 48
+    },
+    {
+      "symbol": "wanted_instances_retain",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_instances_signal",
+      "frame_bytes": 48
+    },
+    {
+      "symbol": "wanted_instances_unretain",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_instances_view_bytes",
+      "frame_bytes": 32
+    }
+  ],
+  "scope": "No_std Xtensa library code generation only; no firmware link, native stack high-water, simultaneous scene allocation or FPS acceptance"
+}
