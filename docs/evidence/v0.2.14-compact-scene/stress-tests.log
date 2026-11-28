@@ -1,0 +1,20 @@
+   Compiling wanted-round v0.2.14 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [optimized] target(s) in 2.33s
+     Running tests/symbol_scene_compact.rs (work/symbol-scene-compact/host-build/debug/deps/symbol_scene_compact-f29c952b124805d8)
+
+running 8 tests
+test failed_bind_releases_provisional_node_and_does_not_create_a_holder ... ok
+test compaction_never_merges_distinct_nan_payloads_or_signed_zero ... ok
+test group_live_reservation_reuses_equal_results_and_rolls_back_when_truly_full ... ok
+test full_value_pool_does_not_mutate_a_shared_owner_or_fail_an_identical_stencil_write ... ok
+compact host bytes=46360 nodes=2 surfaces=22 node_high=2 surface_high=22
+test all768_bindings_share_initial_values_then_mutate_independently ... ok
+reentrant_callback_order=[60, 10, 20, 30, 40, 50] usage=Usage { nodes: 2, surfaces: 3, node_high: 4, surface_high: 6, merges: 67 }
+test shared_values_preserve_reentrant_future_order_and_captured_overlay_materials ... ok
+controlled50k final usage=Usage { nodes: 32, surfaces: 32, node_high: 32, surface_high: 32, merges: 313 } historical_keys=477
+test fifty_thousand_mixed_operations_match_the_unshared_owner_including_orphans ... ok
+native_sized_controlled cycles=64 source_calls=75200 retired_overlay_keys=100 usage=Usage { nodes: 1, surfaces: 16, node_high: 28, surface_high: 41, merges: 44612 }
+test native_sized_controlled_animation_cycles_fit_without_eviction ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+

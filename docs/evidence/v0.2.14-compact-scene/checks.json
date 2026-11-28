@@ -1,0 +1,37 @@
+{
+  "scope": "Source-only value-sharing scene; not native SDK/runtime/FPS acceptance",
+  "host_tests": 593,
+  "test_executables": 98,
+  "new_compact_reference_tests": 6,
+  "new_compact_specific_tests": 9,
+  "original_oracle_unchanged": true,
+  "differential_structural_operations": 50000,
+  "differential_reentrant_callback_order": [
+    60,
+    10,
+    20,
+    30,
+    40,
+    50
+  ],
+  "controlled_native_size_stress": {
+    "cycles": 64,
+    "source_animation_calls": 75200,
+    "retired_overlay_keys": 100,
+    "node_peak": 28,
+    "surface_peak": 41,
+    "scope": "Actual retained animator/catalog with controlled starts/updates/cancels over native-sized scene. Not actual gameplay, complete actor/root lifetime proof or a worst-case bound."
+  },
+  "candidate_capacities": {
+    "elements": [
+      768,
+      64
+    ],
+    "node_values": 128,
+    "surface_values": 256
+  },
+  "installed_version": "0.2.14",
+  "new_native_allocation": false,
+  "github_pushed": false,
+  "math_changed": false
+}

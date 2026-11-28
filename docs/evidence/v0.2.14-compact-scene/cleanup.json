@@ -1,0 +1,33 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-scene-compact",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 6799360000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-scene-compact/xtensa-build",
+      "logical_bytes": 111787930,
+      "last_modified": 1795885411.1954918
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-scene-compact/host-build",
+      "logical_bytes": 2256459365,
+      "last_modified": 1795885206.6902726
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-scene-compact/xtensa-build",
+      "logical_bytes": 111787930,
+      "last_modified": 1795885411.1954918
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/symbol-scene-compact/host-build",
+      "logical_bytes": 2256459365,
+      "last_modified": 1795885206.6902726
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9134080000,
+  "reclaimed_bytes": 2334720000
+}

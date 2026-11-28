@@ -1,0 +1,21 @@
+{
+  "source_only": true,
+  "changed_files": {
+    "src/symbol_scene.rs": "4b46830810dbe11aeddaf48bf0282c4bb7b099525788619f83e4509e5ff58f81",
+    "src/symbol_scene/compact.rs": "956b62fcbedff936b9bdfa496ce71beda615d8c73e4ca629ac6f76ecc8409886",
+    "tests/symbol_scene.rs": "cbbd150dfe8969987a6add60b49b8eaa5044a59bb994cc684421720a5879a199",
+    "tests/support/symbol_scene_suite.rs": "f0eaabd60df44adebc2b4491ce7610ba92e580f7fcf1ba8f49e293b13799a52b",
+    "tests/symbol_scene_compact.rs": "d9c3a8f0c278427c5553378129a3a0a8076dcfd5b24ba0eee75e7147bba1a569",
+    "tests/symbol_scene_compact_reference.rs": "972c7b3fbba4e4ec6a855f11117c4059f8ab99e4cbb82a24fc8ad505ba966123"
+  },
+  "unchanged_reference_inputs": {
+    "tests/fixtures/symbol_scene/README.md": "66f08e5ab74662a65d9a3c2be76309f5978b1442e6807dc38b696a35f247ae76",
+    "tests/fixtures/symbol_scene/fields.tsv": "b25ef9eb52a497d12832613e7588d626a4f97bd5c5578c7b2661014636a16edc",
+    "tests/fixtures/symbol_scene/goldens.json": "4c77f5c1207128580b3a55db09ff0343c238efd9adfb65ffbab05468486ea63a",
+    "tests/fixtures/symbol_scene/life.tsv": "a5b1cf8ac05ac7ce716017447d6a59436225dfe548cfd160a2ba45bbc729c61d",
+    "tests/fixtures/symbol_scene/pass.tsv": "d5177c871fa7f08e1c3e6ea652abf38ab128bb2b0fa0667e236440694c5a4f31",
+    "tests/fixtures/symbol_scene/probe.cjs": "67444a665a3374aa78e566f2c64a683365c7f671891b7582d4d626a5db23aaef",
+    "tests/fixtures/symbol_scene/source.json": "76f2ee7be5cac2419192889204c32e6b9d4b22f0fd2b06c63b5003d3175ef20f",
+    "tests/fixtures/symbol_scene/surface.tsv": "109e78ca4939882194aba3a5be2aacbb311bd5071270f7d9f63b0836819ab602"
+  }
+}

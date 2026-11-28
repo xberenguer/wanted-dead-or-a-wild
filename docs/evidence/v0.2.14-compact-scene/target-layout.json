@@ -1,0 +1,28 @@
+{
+  "target": "xtensa-esp32s3-none-elf",
+  "warnings_denied": true,
+  "scope": "no_std instantiated compact Scene/retained-animator codegen, not SDK or runtime acceptance",
+  "sizes_bytes": {
+    "wanted_compact_scene_bytes": 46360,
+    "wanted_unshared_scene_bytes": 119040,
+    "wanted_scene_catalog_bytes": 1584
+  },
+  "saved_bytes": 72680,
+  "saved_percent": 61.05510752688172,
+  "planning": {
+    "other_pending_arenas_bytes": 831296,
+    "recorded_normal_v014_free_bytes": 891728,
+    "combined_bytes": 879240,
+    "margin_bytes": 12488,
+    "admitted_to_native": false,
+    "note": "Combined lifetime/capacity, stack, full SDK link and live rendering/FPS remain required"
+  },
+  "assembly_sha256": "f7e7c24176066a79ebea258df25e1077e08aa23318ae104f98b1d9258e9408bd",
+  "adopted_target_probe_reproduced": true,
+  "entry_frames_bytes": {
+    "wanted_compact_init": 32,
+    "wanted_compact_live": 1936,
+    "wanted_compact_pump": 848
+  },
+  "entry_frame_scope": "Function entry frames only; not complete call-stack peak"
+}

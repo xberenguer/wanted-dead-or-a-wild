@@ -42,33 +42,61 @@ lifecycle snapshots,259 original material mutations, a non-350 size, stale-key/
 capacity checks, all 768 native pooled-object slots and an actual catalog →
 retained Symbols → scene integration. The latter covers first-update texture
 application, DUEL's zero-scale overlay, cancel/detach, explicit release and
-independent replacement materials. All 578 host tests pass across 96 executables.
+independent replacement materials. The original checkpoint passed 578 host tests; the compact-owner checkpoint now passes 593 across 98 executables.
 
 The original-code oracle contains 34 literal functions. GPU/shader allocation,
 primitive storage, zero rotation and tween wrappers remain controlled leaves.
 These are local state/ownership checks, not rendered-pixel or complete graphics
 parity evidence. [Fixture and reproduction](../tests/fixtures/symbol_scene/README.md).
 
-Actual no_std ESP32-S3 codegen, with warnings denied, instantiates initialization,
-lookup and retained-animation calls using this scene. It reports:
+## Shared values with independent identities
+
+`symbol_scene::compact::Graph` preserves each element/material identity while
+sharing identical Node and Surface values. A mutable borrow receives private
+storage before any write. Equality compares every field and f64 bit pattern,
+including signed zero, NaN payloads and inactive dimension values. There is no
+quantization, pixel-based texture merging or live/detached-element eviction.
+Compaction moves only private value handles; captured Element keys stay stable.
+
+The owner reserves an entire live-flag traversal before committing any values.
+A failed reservation releases temporary references and preserves the visible
+scene. Node/material writes, bind rollback and pressure-triggered compaction are
+checked against the unshared owner. Released overlay keys cannot target a reused
+slot. External callback roots must still be supplied before explicit retirement;
+complete Game/actor lifetime coordination remains to be wired.
+
+The six original reference tests run unchanged against both owners. Nine further
+tests cover write isolation, failure rollback, exact float identity, moved value
+handles, reentrant callbacks and 50,000 mixed structural/material operations
+against the unshared owner. A controlled native-sized run executes 75,200 real
+retained-animation calls over 64 cycles, with 100 retired overlay keys. Its peak
+is 28 node values and 41 surfaces. The candidate pools hold 128 and 256 values.
+This is not actual gameplay, a full-lifetime worst-case bound, or a FPS test.
+
+Actual no_std ESP32-S3 codegen, with warnings denied, reports:
 
 | Target allocation/value | Bytes |
 | --- | ---: |
-| Graph, 768 base slots + 64 overlays |119,040|
-| Surface, two property slots |64|
-| Construction snapshot |112|
-| Original animation catalog |1,584|
+| Unshared Graph, 768 bases + 64 overlays | 119,040 |
+| Compact Graph, same element slots, 128 Node + 256 Surface values | 46,360 |
+| Original animation catalog | 1,584 |
+| Compact live-traversal function entry stack allocation | 1,936 |
+| Compact retained-animation wrapper entry stack allocation | 848 |
 
-Adding the graph and catalog to the previously planned 831,296 presentation bytes
-would require 951,920 bytes, **60,192 more** than the historical 891,728 free PSRAM
-measurement. That is a planning comparison, not a new live memory measurement.
-No native allocation or SDK installation has been admitted. State duplication
-must be reduced and combined capacities/lifetimes/peaks verified first. The
-current arena is a concrete correctness baseline for that work.
+The scene saves **72,680 bytes (61.06%)**. Adding the compact scene and catalog to
+the previously planned 831,296 presentation bytes gives **879,240**, leaving
+**12,488** against the last recorded 891,728 free PSRAM in a fresh normal v0.2.14
+boot. The previous unshared plan exceeded that figure by 60,192 bytes. These are
+planning comparisons and individual function entry frames, not full runtime
+allocation, complete call-stack peaks or native admission. Combined capacities,
+root lifetimes, rendering and frame rate still need live verification.
+
+[Compact validation and target probe](evidence/v0.2.14-compact-scene/README.md) ·
+[Earlier unshared checkpoint](evidence/v0.2.14-symbol-scene/README.md).
 
 Full prototype cloning/reset/blur, complete transforms and camera sampling,
 Spine, shader/text/line/tween/action scene composition, actual Game completion
 wiring and sustained 30 FPS remain unfinished. No math, RNG, volume policy,
 installed firmware or public release changed in this step.
 
-[Validation record and target layout](evidence/v0.2.14-symbol-scene/README.md).
+[Current validation record](evidence/v0.2.14-compact-scene/README.md).

@@ -1,0 +1,42 @@
+   Compiling wanted-round v0.2.14 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [optimized] target(s) in 1.75s
+     Running tests/symbol_scene.rs (work/symbol-scene-compact/host-build/debug/deps/symbol_scene-00061becf4b458d8)
+
+running 6 tests
+test capacity_errors_do_not_evict_or_retarget_live_or_detached_materials ... ok
+test actual_catalog_and_retained_animators_share_live_materials_and_detached_overlays ... ok
+host Graph768_64=119040 Surface=64 Construction=112 Node=48
+test original_direct_child_order_live_flags_and_tracked_reparent_snapshots_match ... ok
+test twenty_one_actual_static_constructions_match_literal_original_factory ... ok
+test scene_arena_initializes_all768_actual_native_object_slots_in_place ... ok
+test actual_material_null_texture_removes_dimensions_and_all259_source_steps_match ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/symbol_scene_compact.rs (work/symbol-scene-compact/host-build/debug/deps/symbol_scene_compact-f29c952b124805d8)
+
+running 6 tests
+test failed_bind_releases_provisional_node_and_does_not_create_a_holder ... ok
+test compaction_never_merges_distinct_nan_payloads_or_signed_zero ... ok
+test group_live_reservation_reuses_equal_results_and_rolls_back_when_truly_full ... ok
+test full_value_pool_does_not_mutate_a_shared_owner_or_fail_an_identical_stencil_write ... ok
+compact host bytes=46360 nodes=2 surfaces=22 node_high=2 surface_high=22
+test all768_bindings_share_initial_values_then_mutate_independently ... ok
+controlled50k final usage=Usage { nodes: 32, surfaces: 32, node_high: 32, surface_high: 32, merges: 313 } historical_keys=477
+test fifty_thousand_mixed_operations_match_the_unshared_owner_including_orphans ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/symbol_scene_compact_reference.rs (work/symbol-scene-compact/host-build/debug/deps/symbol_scene_compact_reference-47ae27b3300e2f7b)
+
+running 6 tests
+test capacity_errors_do_not_evict_or_retarget_live_or_detached_materials ... ok
+test actual_catalog_and_retained_animators_share_live_materials_and_detached_overlays ... ok
+test original_direct_child_order_live_flags_and_tracked_reparent_snapshots_match ... host Graph768_64=46360 Surface=64 Construction=112 Node=48
+ok
+test twenty_one_actual_static_constructions_match_literal_original_factory ... ok
+test scene_arena_initializes_all768_actual_native_object_slots_in_place ... ok
+test actual_material_null_texture_removes_dimensions_and_all259_source_steps_match ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

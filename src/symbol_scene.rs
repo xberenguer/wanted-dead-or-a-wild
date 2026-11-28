@@ -505,3 +505,5 @@ impl<const N: usize, const E: usize> Scene for Graph<N, E> {
         Ok(())
     }
 }
+
+pub mod compact;
