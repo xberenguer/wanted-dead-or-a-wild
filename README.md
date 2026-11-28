@@ -22,7 +22,9 @@ These are **silent recordings of the published v0.2.5 Rust simulator on the host
 
 ![Actual host recording of naturally appearing Train sticky Wilds](docs/media/host-train-sticky-wilds.gif)
 
-[Recording settings, seed and exact timings](docs/media/animations.json) · [Reproduce the recordings](docs/media/recorder/README.md)
+[GIF capture details](docs/media/animations.json) · [Developer reproduction guide](docs/media/recorder/README.md)
+
+The fixed seed belongs to these repeatable host recordings. The device initializes separately at boot, using a provisional noncryptographic RNG. [Current randomness, standards gaps and Phoenix comparison](docs/RANDOMNESS.md)
 
 ## Native display captures
 
