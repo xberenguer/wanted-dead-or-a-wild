@@ -2,21 +2,11 @@
 
 A Rust, offline, play-money recreation of **Wanted Dead or a Wild** for the **Waveshare ESP32-S3-Touch-AMOLED-1.75C**: 466×466 round display, physical buttons, sound and saved preferences.
 
-**v0.2.10 development preview.** [Firmware and release assets](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.10) · [Current build and verification](release/current.json) · [Full gameplay guide](docs/GAMEPLAY.md). The full-fidelity goal remains unfinished.
+**v0.2.10 development preview.** [Firmware and release assets](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.10) · [Current build and verification](release/current.json). The full-fidelity goal remains unfinished.
 
-## Watch gameplay
+Gameplay, controls, feature descriptions, recordings, device galleries and RTP results are collected below.
 
-These are **silent v0.2.10 host recordings** of actual simulator play, with a documented replay seed and continuous source clock. They use 352×352 output and 30 source frames/second; GIF palette/downscaling is explicit. They are not physical-device FPS measurements or original casino footage.
-
-| Normal paid spins — 12 s | Duel at Dawn — 22 s excerpt |
-|---|---|
-| ![Recorded normal paid spins](docs/media/host-paid-spins.gif) | ![Recorded purchased Duel with genuine VS action](docs/media/host-duel-at-dawn.gif) |
-
-| Train sticky Wilds — 20 s excerpt | Dead Man's Hand → Showdown — 21 s excerpt |
-|---|---|
-| ![Recorded naturally awarded sticky Wilds](docs/media/host-train-sticky-wilds.gif) | ![Recorded collection finale and complete Showdown](docs/media/host-dead-mans-hand.gif) |
-
-Each recording run starts from fresh boot and actual credit-entry actions; the GIFs show the documented continuous windows. Feature purchases charge the displayed stake. No grids, results, multipliers or outcome sequences are hand-set. [Exact capture settings and traces](docs/media/animations.json) · [Reproduce the recordings](docs/media/recorder/README.md).
+[Gameplay recordings](#animated-gameplay) · [Controls](#controls) · [Credits](#start-and-add-simulated-credits) · [Reels and VS](#reels-stakes-and-vs) · [Bonuses](#bonus-features) · [Autoplay and settings](#autoplay-menus-and-saves) · [RTP](#mathematics) · [Build](#build-and-installation)
 
 ## What works
 
@@ -27,53 +17,170 @@ Each recording run starts from fresh boot and actual credit-entry actions; the G
 - Fresh-zero startup, custom credit entry, Normal/Turbo play, finite/infinite autoplay, history, brightness, sound/music and saved preferences.
 - Native AES-256 CTR-DRBG outcome service, fresh per-action entropy, fault handling and default primitive self-test. [RNG evidence and limits](docs/RANDOMNESS.md).
 
-## Controls and current changes
+## Animated gameplay
+
+The device screenshots below are native framebuffers, not camera photographs.
+
+These **silent v0.2.10 host recordings** run the same Rust engine and native rendering adapters at 30 source frames/second. Each starts with fresh-zero boot and real credit-entry buttons; feature purchases deduct their full price. They are seeded, continuous excerpts of the current simulator, not recorded physical-device performance or original casino footage. GIF output uses 352×352 downscaling and a 255-color palette.
+
+| Normal paid spins — 12 s | Purchased Duel at Dawn — 22 s |
+|---|---|
+| ![Normal paid spins recorded from the running host port](docs/media/host-paid-spins.gif) | ![Real purchased Duel feature and VS recorded from the running host port](docs/media/host-duel-at-dawn.gif) |
+
+| Train sticky Wilds — 20 s | Dead Man's Hand → Showdown — 21 s |
+|---|---|
+| ![Naturally generated sticky Wilds during purchased Train play](docs/media/host-train-sticky-wilds.gif) | ![Collection finale, complete Showdown and automatic Base continuation](docs/media/host-dead-mans-hand.gif) |
+
+The Train clip is an unretimed 20-second window, 20–40 seconds after its 80× purchase. Three sticky cells appear naturally under the disclosed seed. The Duel clip includes its 200× debit, current static intro, reels and a genuine VS action. All use a $2 stake after actual $5,000 funding. The original Train carriage/rails and full bonus cinematics remain unfinished; these clips show what the port currently renders.
+
+The Dead clip is a continuous 25–46 second source window: the collection finale, complete Showdown, Summary and automatic return into the next paid Base spin. It does not compress the full feature into 21 seconds. GIF 30/40 ms delays preserve the exact 12/22/20/21 second durations. [Seed, full action/frame traces, hashes and conversion settings](docs/media/animations.json) · [Reproduction tool](docs/media/recorder/README.md). The local outcome model remains provisional.
+
+## Controls
 
 | Screen | Large left button | Small right button |
 |---|---|---|
-| Game | Tap: spin/advance; hold: toggle infinite autoplay | Open Menu and stop autoplay |
-| Menu | Select | Tap: next; hold: back |
-| Volume | Louder | Tap: quieter; hold: back |
-| Credit entry | Increment digit/select; hold: previous digit | Next digit/action; hold: cancel |
+| Boot credit editor | Tap: increase the highlighted digit immediately. Hold: previous digit. | Tap: next digit/action. Hold: settings. |
+| Credit entry | Tap: increase selected digit, or select INSERT/CANCEL. Hold: previous digit. | Tap: next digit/action. Hold: cancel. |
+| Game | Tap: spin/advance; during a duel, accelerate while preserving progress. Hold: toggle continuous autoplay. | Tap or hold: stop autoplay and open Menu on Volume. |
+| Menu | Select highlighted item. | Tap: next item. Hold: return to game. |
+| Volume | Raise volume. | Tap: lower volume. Hold: return to Menu. |
+| Bonus-buy card | Tap: select Buy/−/+; Buy arms confirmation, then a second tap confirms. Holds do not purchase. | Tap: next action, or cancel an armed purchase. Hold: back to Menu. |
 
-The full credit editor appears at boot; the **first large press changes 0→1 immediately**, without resizing or an extra opening press. Insert adds credits once and does not spin. A hold of the small button directly from boot opens settings.
+Hold both buttons for two seconds to restart. Every boot starts at zero credits and clears the current round/history. Preferences are saved; active autoplay stops after reboot. The default volume is 10%; a saved level, including mute, is retained without a startup cap. Quiet values below 10% remain available. A small version label appears at the bottom of the Menu and follows the built Cargo version.
 
-The Menu now shows its version. Volume defaults to **10%**, retains saved levels/mute without a startup cap, and uses 1% steps through 10%, then 10% steps. Every reboot clears credits, rounds/history and autoplay while keeping preferences. The checked device is left at 10%, sound on/music off.
+The installed volume grid uses 1% steps through 10%, then 10% steps above it. Native quiet checks cover 1% → mute → 1% with sound/music choices preserved.
 
-## Current device captures
+## Start and add simulated credits
 
-These are actual v0.2.10 native framebuffers, not camera photographs.
+The v0.2.10 development build opens the full **INSERT CREDITS** editor immediately,
+with **$0,000.00** and the first digit highlighted. The first left-button press
+changes that zero to 1; there is no extra opening press or card enlargement.
+Right moves the highlighted digit/action; left increments the selected digit.
+Hold left to move to the previous digit. Move to **INSERT** and press left to add
+the displayed amount once. Until then, the game balance stays at zero. Cancel or
+hold right while editing to discard the draft and enter the unfunded game;
+holding right directly from boot opens settings. The amount keeps at least four
+integer digits visible, including on INSERT/CANCEL. Selected actions retain the
+green fill, slim border, bold text and action hint. Wider balance/WIN fields
+retain 16 px values. On the verified **v0.2.10** installation, boot and first-tap captures each
+match all 217,156 checked host pixels. Actual balance stays zero until Insert;
+one insertion is not a wager. [Native check](docs/evidence/v0.2.10-menu-volume/native-checks.json)
 
-| Boot credit editor | First large-button press |
+| Boot — editor ready | After one large-button press |
 |---|---|
-| ![Actual zero-credit boot](docs/media/v0.2.10/boot-zero.png) | ![Actual immediate first increment](docs/media/v0.2.10/first-press.png) |
+| ![v0.2.10 native zero-credit boot](docs/media/v0.2.10/boot-zero.png) | ![v0.2.10 native first increment](docs/media/v0.2.10/first-press.png) |
 
-| Menu version and saved 10% | Large raises, small lowers |
+The following screenshots retain their published **v0.2.5** appearance; they
+do not show the new development boot layout.
+
+| Fresh-zero startup | Amount editor | Zero amount rejected |
+|---|---|---|
+| ![Historical v0.2.5 fresh-zero startup](docs/media/interface-startup.png) | ![Historical v0.2.5 four-digit credit editor](docs/media/interface-credit-entry.png) | ![Zero insertion rejected](docs/media/interface-zero-rejected.png) |
+
+Funding does not spin or spend a wager. The checked sequence inserted **$1,000**, then opened **Menu → INSERT CREDITS** and added **$4,000**, reaching **$5,000** exactly once. The first later spin deducted its separate $2 stake once. These are simulated credits.
+
+| $1,000 ready to insert | Additional $4,000 ready to insert | $5,000 funded Base game |
+|---|---|---|
+| ![Amount1000 ready to insert](docs/media/interface-credit-1000-confirm.png) | ![Additional amount 4000 ready to insert](docs/media/interface-credit-4000-confirm.png) | ![Funded game after both additions](docs/media/interface-funded-base.png) |
+
+These six pictures come from the selected **c4d5866b** build. All nine captures from that historical interface check have verified raw CRC/SHA and exact PNG-to-RGB565 round trips; five UI frames match all 217,156 host-reference pixels each. [Capture manifest](docs/media/manifest.json) · [Native interface checks](release/credit-start-v0.2.5/device-checks.json)
+
+| Insert selected at zero | Cancel selected at zero |
 |---|---|
-| ![Actual native Menu with version](docs/media/v0.2.10/menu-version-ten.png) | ![Actual native Volume controls](docs/media/v0.2.10/volume-ten.png) |
+| ![Calm selected Insert action with four integer zeros](docs/media/interface-insert-zero-focused.png) | ![Calm selected Cancel action with four integer zeros](docs/media/interface-cancel-focused.png) |
 
-[32 versioned native captures and checksums](docs/media/manifest.json) · [Earlier gameplay/card/intro gallery](docs/GAMEPLAY.md).
+Selection uses the requested green fill, slim border, bold text and action hint. Startup BALANCE, credit-header BALANCE and amount retain their four-integer-digit zero format while either action is focused.
 
-## Verification and remaining gaps
+This is a custom Phoenix-derived startup/funding interface. The original Wanted startup mascot and preloader remain unfinished; this screen is not presented as a reproduction of those original screens.
 
-The installed normal image is **1,220,016 bytes**, app SHA256 starts `f3279996e21a`. Full staged-envelope readback and two fresh mapped-slot/ELF nonce proofs pass. Forced-outcome/fault diagnostics are disabled. **478 host tests across 70 executables** pass, alongside 40 standalone firmware-module checks and separate tool/source checks. Both initial credit frames match 217,156 host pixels each; five menu/volume panels match 92,480 pixels each. Native checks cover a real cryptographic paid spin, volume directions, hold-back and fresh-zero reboot retaining 10%. [Exact build/native evidence](release/development-v0.2.10.json).
+## Reels, stakes and VS
 
-Earlier QA2 checks completed all three purchased features into the next paid Base spin without stopping infinite autoplay. That build's VS subset averaged **27.86 FPS**, below target, and Duel/Dead invalidated source-backed reel ownership with an unsupported fallback. Those timing/ownership observations retain their QA2 identity; they were not remeasured across all features in the final menu/volume image. [Bonus evidence and conditions](docs/evidence/v0.2.10-bonus-continuation/README.md).
+The game uses five reels and five rows with 15 implemented line routes. The simulator offers 17 stakes from $0.20 to $100, including $8 and $25; this is a local supported ladder, not a verified complete copy of the server-configured original ladder. Wilds substitute in ordinary line evaluation. The whole paid round is capped at 12,500× stake.
 
-Still unfinished: original ordinary-win green-line/countup orchestration, startup/bonus cinematics, Train carriage/rails/focus, lighting/background transitions, broader sound synchronization and consistent 30 FPS. Framebuffer checks do not establish optical tearing, original GPU pixels or physical audio acceptance. [Reference coverage](docs/REFERENCE_COVERAGE.md) · [Screen inventory](docs/screens/MATRIX.md) · [Roadmap](ROADMAP.md).
+VS symbols can produce an expanded multiplier-Wild reel. The port uses genuine original body frames and numeral art, sequential duel playback, held final poses and source-derived sound events. A tap accelerates the current animation without jumping to its end. Winning reel multipliers add in the implemented payout calculation. Original outcome weights and server action order remain unverified.
+
+| Real spin 1 | Real spin 2 | Real spin 3 |
+|---|---|---|
+| ![Real Base spin capture 0](docs/media/base-spin-0.png) | ![Real Base spin capture 1](docs/media/base-spin-1.png) | ![Real Base spin capture 2](docs/media/base-spin-2.png) |
+
+![Real paid spin in the selected interface build](docs/media/interface-paid-base-spin.png)
+
+The larger image is a real paid spin from **c4d5866b**, with the wider HUD and all 942 original green title pixels preserved. The three earlier images above retain their title/card checkpoint identities.
+
+The three earlier frames are separate captures from actual spinning at the v0.2.5 title/card checkpoint. They are not a stitched animation or a frame-rate minimum. [Native capture evidence](release/development-title-card-v0.2.5.json)
+
+## Bonus features
+
+| Feature | Implemented play | Presentation status |
+|---|---|---|
+| Train Robbery | 10 free spins with sticky Wilds retained during the feature. | Original sticky art/audio are active. The authentic separate carriage, rails and focus scenery are not yet installed. |
+| Duel at Dawn | 10 free spins with VS multiplier-reel play. | Original static introduction and VS effects are installed; mascot motion, entry fades and complete cinematic choreography remain unfinished. |
+| Dead Man's Hand | Collection respins reset to three, followed by three showdown spins using collected Wild/multiplier state. | Rules are implemented; original collection/showdown/entry/exit presentation remains incomplete. |
+
+The normal trigger uses three matching feature scatters. Buying a feature uses the displayed stake and the following cost multiples. These prices are verified against the user's original-game reference; they do not establish matching bonus RTP.
+
+| Train — 80× | Duel — 200× | Dead Man's Hand — 400× |
+|---|---|---|
+| ![Train bonus-buy card](docs/media/buy-train.png) | ![Duel bonus-buy card](docs/media/buy-duel.png) | ![Dead Man's Hand bonus-buy card](docs/media/buy-dead.png) |
+
+All three cards are real native menu captures. Open/arm/cancel checks preserve credits; confirmation is the charging action. These images retain the verified earlier title/card checkpoint identity; the startup/credit images above come from c4d5866b.
+
+![Verified native static Duel introduction](docs/media/duel-intro.png)
+
+The selected original CameraFit layout is installed, with 217,156 matching reference pixels. This is a **static** native capture. Its four-second mascot loop and source entry/exit fades are not yet active on the device. [Verification](release/development-duel-source-fit-v0.2.5.json)
+
+## Autoplay, menus and saves
+
+Hold the large left button to start or stop infinite autoplay. Finite run counts and stake-based loss/single-win limits are available in Menu. Starting a new infinite run clears those stop limits. Manual activation or opening Menu stops autoplay; insufficient balance also stops it. Turbo remains selectable.
+
+The earlier QA2 native check completed Train, Duel and Dead Man's Hand/Showdown into the next paid Base spin without stopping infinite autoplay. It used volume 1%, sound on/music off. Its 127-interval VS subset averaged 27.86 FPS and the worst partial interval observed by the end of that case was 70.201 ms. Duel/Dead invalidated source-backed ownership with an unsupported fallback. These are QA2 observations, not complete timing measurements of the final menu/volume image. [Exact bonus evidence](docs/evidence/v0.2.10-bonus-continuation/README.md) · [Historical v0.2.5 stop/restart coverage](release/development-continuous-auto-v0.2.5.json) · [Source timing and offline policy](assets/autoplay-policy.json).
+
+Menu also provides stakes, bonus purchases, history, information, brightness, INSERT CREDITS and sound/music/volume. The small version label follows the built version. Preference storage uses versioning/CRC. The final v0.2.10 native check verifies small-down, large-up, hold-back without a second step and a fresh-zero reboot retaining the requested 10%, sound on/music off. It is not brownout endurance or every interrupted-round flow. [Current menu/volume evidence](docs/evidence/v0.2.10-menu-volume/README.md).
+
+| v0.2.10 Menu | v0.2.10 Volume |
+|---|---|
+| ![v0.2.10 native menu version](docs/media/v0.2.10/menu-version-ten.png) | ![v0.2.10 native large-up small-down volume](docs/media/v0.2.10/volume-ten.png) |
+
+## Earlier diagnostic effects captures
+
+These show actual device effects, but their setups are diagnostic. They are **not evidence of naturally occurring outcomes or their frequency**, and their captured build/layout is older than the current development app.
+
+| Historical VS diagnostic — v0.2.4 | Forced 25-sticky stress state — v0.2.5 development |
+|---|---|
+| ![Historical native VS diagnostic](docs/media/vs-diagnostic-v0.2.4.png) | ![Forced native 25-sticky diagnostic](docs/media/train-25-wilds-diagnostic.png) |
+
+The historical forced 25-sticky Train case was below 30 FPS; heavy-effect timing has not been remeasured in the final image. Current captures cannot establish optical tearing, original GPU pixels or full animation/sound parity. Every gallery file records its source, conversion, version and checksum in [the capture manifest](docs/media/manifest.json).
+
+## Remaining fidelity work
+
+Original ordinary-win green lines/countups, big-win tiers, full bonus cinematics, Train scenery, background transitions/lighting and wider audio synchronization are still being connected. The [54-surface inventory](docs/screens/MATRIX.md) records known and unverified screens; it is a reference inventory, not a completion certificate. [Math differences](docs/MATH_AUDIT.md) remain substantial and separate from the graphics work.
+
+## Verification
+
+The published v0.2.10 normal image is **1,220,016 bytes**, app SHA256 starts `f3279996e21a`. Full staged-envelope readback and two fresh mapped-slot/ELF nonce proofs pass. Forced-outcome/fault diagnostics are disabled. **478 host tests across 70 executables** pass, alongside 40 standalone firmware-module checks and separate tool/source checks. Both initial credit frames match 217,156 host pixels each; five menu/volume panels match 92,480 pixels each. Native checks cover a real cryptographic paid spin, volume directions, hold-back and fresh-zero reboot retaining 10%. [Exact build/native evidence](release/development-v0.2.10.json).
+
+Framebuffer checks do not establish optical tearing, original GPU pixels or physical audio acceptance. [Reference coverage](docs/REFERENCE_COVERAGE.md) · [Roadmap](ROADMAP.md).
 
 ## Mathematics
 
-The original proprietary reel strips/probabilities are unavailable. This simulator uses **provisional local weights and does not reproduce the original odds or RTP**. A 23-million-transaction audit measured:
+**The simulator does not reproduce the original game's odds or RTP.** Original proprietary reel strips and probabilities are unavailable; local weights remain provisional and substantially unbalanced.
 
-| Simulator policy | Measured return |
-|---|---:|
-|Base|104.7073%|
-|Train buy|14.3139%|
-|Duel buy|56.5300%|
-|Dead buy|202.0446%|
+A host audit of **23 million complete paid transactions** produced the following estimates. Normal paid rounds include all naturally triggered free spins and features before returning to Base. Bonus-buy returns are divided by the **full purchase cost**, not just the base stake.
 
-These are simulator measurements, not original-game claims. Stronger randomness does not repair the probability model. [Reproducible math audit](docs/MATH_AUDIT.md).
+| Simulator policy | Complete paid transactions | Cost in base stakes | Estimated RTP | Approximate 95% batch interval |
+|---|---:|---:|---:|---:|
+| Normal paid rounds, including triggered features | 20,000,000 | 1× | **104.7073%** | 102.5012–106.9133% |
+| The Great Train Robbery buy | 1,000,000 | 80× | **14.3139%** | 14.2728–14.3550% |
+| Duel at Dawn buy | 1,000,000 | 200× | **56.5300%** | 56.1975–56.8625% |
+| Dead Man's Hand buy | 1,000,000 | 400× | **202.0446%** | 200.7181–203.3711% |
+
+RTP means total credits returned divided by total credits wagered. For example, 104.7073% is an estimated $104.71 returned per $100 wagered over the audited model's long run; individual sessions can differ greatly. The intervals estimate sampling uncertainty across 20 seeded batches per policy. They do not cover model error, prove an exact theoretical RTP or measure an on-device long run.
+
+Normal rounds paid something in **19.001105%** of cases, but **95.759125%** returned less than the wager. Features triggered in **0.211275%** of normal rounds, approximately **1 in 473.32**. These are simulator frequencies, not verified original-game odds. Every audited transaction checked one debit, balanced payouts/history and the 12,500× base-stake cap.
+
+The audit used the deterministic host RNG backend. Device play uses the separately documented AES-256 CTR-DRBG outcome service; stronger entropy does not fix the provisional payout probabilities or establish certification. The normal-round estimate above exceeds 100%, while the three buys have widely differing returns. Matching artwork, feature names and buy prices does not establish matching mathematics.
+
+[Full audit, probability policy and reproduction commands](docs/MATH_AUDIT.md) · [Raw results](docs/math-audit-2026-11-27.json) · [Independent accounting/statistical checks](docs/math-audit-verification-2026-11-27.json) · [Device randomness and limits](docs/RANDOMNESS.md)
 
 ## Build and installation
 
@@ -83,6 +190,6 @@ cargo +stable test --locked --all-targets --features rng-self-test
 
 Host checks use committed converted assets. Firmware builds still depend on a local ESP toolchain/linker/vendor setup; a clean-clone firmware build is not verified. The attached app requires the documented 32 MB layout, matching asset banks and the enlarged **OTA0 app at 0x200000**. It is **not a clean-device installer**, and does not fit the old OTA1 app slot. [Build/install details](docs/GITHUB.md) · [Release notes](release/notes-v0.2.10.md).
 
-GitHub checkpoints update source, firmware, README, guides, screenshots and actual animation previews at **v0.2.10, v0.2.20, v0.2.30 and every tenth patch**. Earlier captures keep their actual build identities; a release does not establish full fidelity.
+GitHub checkpoints update source, firmware, README release information, feature/control guides, screenshots, graphics and recorded gameplay GIFs at **v0.2.10, v0.2.20, v0.2.30 and every tenth patch**. Media matches the published version and demonstrated features. Earlier captures keep their actual build identities; a release does not establish full fidelity.
 
 Original art, animations, fonts, audio and reference excerpts come from the official game/demo version 1.75.1. [Attribution and asset scope](docs/ATTRIBUTION.md) · [Official game](https://www.hacksawgaming.com/games/wanted-dead-or-a-wild).
