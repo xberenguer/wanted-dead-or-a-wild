@@ -197,7 +197,9 @@ fn focused_card_preserves_the_original_white_green_palette_and_fits_the_circle()
             assert_eq!(pixels[76 * W + 233], rgb(255, 255, 255));
             assert_eq!(pixels[344 * W + 100], rgb(255, 255, 255));
             assert_eq!(pixels[399 * W + 233], rgb(67, 160, 71));
-            assert_eq!(pixels[361 * W + 102], rgb(67, 160, 71)); // No black inset.
+            assert_eq!(pixels[359 * W + 102], rgb(0, 0, 0)); // Clear button-only focus.
+            assert_eq!(pixels[360 * W + 103], rgb(0, 0, 0));
+            assert_eq!(pixels[361 * W + 102], rgb(67, 160, 71)); // Original inner fill.
             assert_eq!(pixels[89 * W + 117], rgb(66, 66, 66));
             assert!(
                 (370..391).any(|y| pixels[y * W + 190..y * W + 276].contains(&rgb(255, 255, 255)))
@@ -220,7 +222,8 @@ fn focused_card_preserves_the_original_white_green_palette_and_fits_the_circle()
         app.buy_action = BuyAction::IncreaseBet;
         let pixels = render(&app, false);
         assert_eq!(pixels[399 * W + 233], rgb(76, 175, 80));
-        assert_eq!(pixels[89 * W + 315], rgb(97, 97, 97));
+        assert_eq!(pixels[89 * W + 315], rgb(0, 0, 0));
+        assert_eq!(pixels[90 * W + 316], rgb(242, 233, 199));
     }
 }
 

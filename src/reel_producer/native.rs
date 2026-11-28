@@ -210,8 +210,9 @@ impl NativeSession {
             )?;
         }
         if g.phase == Phase::Award && self.award.is_none_or(|a| a.token != self.next_token) {
-            // Expanded VS mutates native Game.grid after the retained landed grid.
-            // It must use its own source object lifecycle, never grid-value retargeting.
+            // VS needs its own object/overlay lifecycle. Game keeps the landed
+            // visual grid and expands a separate copy only for evaluation;
+            // that grid alone cannot reconstruct the presentation history.
             if !matches!(self.spin_mode, Mode::Base | Mode::Train)
                 || g.vs_reels != 0
                 || g.grid != self.landed

@@ -220,11 +220,34 @@ macro_rules! vs {
 #[test]
 fn frozen54_diagnostics_full_api_and_compact_are_pixel_identical() {
     const EXPECTED: &str = include_str!("fixtures/compact/surfaces.tsv");
+    const FOCUS: &str = include_str!("fixtures/compact/focus-v0.2.8.tsv");
     let rows: Vec<_> = EXPECTED.lines().skip(1).collect();
     assert_eq!(rows.len(), 54);
+    // Preserve the old diagnostic manifest. Only the user-requested menu/buy
+    // focus changes have a separately recorded current CRC;37 cases stay frozen.
+    let focus: Vec<Vec<_>> = FOCUS
+        .lines()
+        .skip(1)
+        .map(|row| row.split('\t').collect())
+        .collect();
+    assert_eq!(focus.len(), 17);
+    let mut ids = std::collections::BTreeSet::new();
+    for fields in &focus {
+        let id = fields[0].parse::<usize>().unwrap();
+        assert!((13..=20).contains(&id) || (30..=38).contains(&id));
+        assert!(ids.insert(id));
+        let old: Vec<_> = rows[id].split('\t').collect();
+        assert_eq!(fields[..4], old[..4]);
+        assert_eq!(fields[5], old[5]);
+        assert_ne!(fields[4], old[4]);
+    }
     let data = support::resident();
     for (id, name) in NAMES.iter().enumerate() {
-        let fields: Vec<_> = rows[id].split('\t').collect();
+        let old: Vec<_> = rows[id].split('\t').collect();
+        let fields = focus
+            .iter()
+            .find(|row| row[0].parse::<usize>().unwrap() == id)
+            .unwrap_or(&old);
         assert_eq!(fields[0].parse::<usize>().unwrap(), id);
         assert_eq!(fields[1], *name);
         let app = fixture!(wanted_round, id);
@@ -254,7 +277,7 @@ fn frozen54_diagnostics_full_api_and_compact_are_pixel_identical() {
         assert_eq!(
             support::crc(&full[..]),
             u32::from_str_radix(fields[4], 16).unwrap(),
-            "frozen original snapshot{name}"
+            "frozen diagnostic snapshot{name}"
         );
         assert_eq!(
             wanted_round::save::encode(&app),

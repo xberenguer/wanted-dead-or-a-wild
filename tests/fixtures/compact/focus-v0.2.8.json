@@ -1,0 +1,114 @@
+{
+  "scope": "User requested stronger selected state on Duel at Dawn and related menus; controlled HOST UI diagnostic revision, not original/native captures",
+  "baseline_manifest": "surfaces.tsv",
+  "baseline_manifest_sha256": "e6b8b9ed867ae47c324b8d663ded3cf2c765d965cd8241dcd4f33bada1f8afa7",
+  "prior_source_commit": "c02f42285e75986135e8a39679712d5d1f989843",
+  "renderer_sha256": "63bae141c9e15782a6fbb2c4c3c088d1d4f4639c3747fe4a9ddab18fab1a559e",
+  "new_manifest_sha256": "0c72013df26ab15c1f198d2a9a8ace60e67bdbef07a8afbe727943abca23f146",
+  "updated_ui_cases": [
+    {
+      "id": 13,
+      "name": "menu0",
+      "old_crc32": "4804d822",
+      "new_crc32": "40b5c352"
+    },
+    {
+      "id": 14,
+      "name": "menu1",
+      "old_crc32": "5f891029",
+      "new_crc32": "5a5efbac"
+    },
+    {
+      "id": 15,
+      "name": "menu2",
+      "old_crc32": "6ae1bedd",
+      "new_crc32": "c50af428"
+    },
+    {
+      "id": 16,
+      "name": "menu3",
+      "old_crc32": "7318e92d",
+      "new_crc32": "470f6e63"
+    },
+    {
+      "id": 17,
+      "name": "menu4",
+      "old_crc32": "0b8ff91b",
+      "new_crc32": "fca7de1c"
+    },
+    {
+      "id": 18,
+      "name": "menu5",
+      "old_crc32": "21aff6ba",
+      "new_crc32": "dba79863"
+    },
+    {
+      "id": 19,
+      "name": "menu9",
+      "old_crc32": "67cacd9c",
+      "new_crc32": "3616ec86"
+    },
+    {
+      "id": 20,
+      "name": "menu12",
+      "old_crc32": "4672caf0",
+      "new_crc32": "364c56e7"
+    },
+    {
+      "id": 30,
+      "name": "buy-train-minus",
+      "old_crc32": "76238dca",
+      "new_crc32": "bb364ff4"
+    },
+    {
+      "id": 31,
+      "name": "buy-train-plus",
+      "old_crc32": "25e02db4",
+      "new_crc32": "c8e6fef1"
+    },
+    {
+      "id": 32,
+      "name": "buy-train-buy",
+      "old_crc32": "a7b66ccb",
+      "new_crc32": "ddfb12a4"
+    },
+    {
+      "id": 33,
+      "name": "buy-duel-minus",
+      "old_crc32": "43ffa02f",
+      "new_crc32": "8eea6211"
+    },
+    {
+      "id": 34,
+      "name": "buy-duel-plus",
+      "old_crc32": "103c0051",
+      "new_crc32": "fd3ad314"
+    },
+    {
+      "id": 35,
+      "name": "buy-duel-buy",
+      "old_crc32": "926a412e",
+      "new_crc32": "e8273f41"
+    },
+    {
+      "id": 36,
+      "name": "buy-dead-minus",
+      "old_crc32": "c5bf1a3b",
+      "new_crc32": "08aad805"
+    },
+    {
+      "id": 37,
+      "name": "buy-dead-plus",
+      "old_crc32": "967cba45",
+      "new_crc32": "7b7a6900"
+    },
+    {
+      "id": 38,
+      "name": "buy-dead-buy",
+      "old_crc32": "67c22d22",
+      "new_crc32": "948fc3b4"
+    }
+  ],
+  "unchanged_baseline_cases": 37,
+  "method": "Original54-case state inputs unchanged.17 UI-only CRC overrides generated from actual full-bank Rust Canvas; portable test also compares every current full/compact pixel. Old manifest/provenance remain byte-identical.33-state before/after visual review and unchangedStartup/Credits/Volume checks are separate."
+}

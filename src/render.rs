@@ -28,7 +28,9 @@ pub trait ReelEffects {
     }
     /// Optional complete retained backing pass. false selects the full legacy
     /// backing path; a partial/incomplete object view must never return true.
-    fn draw_backings(&mut self, _pixels: &mut [u16; PIXELS], _game: &game::Game) -> bool { false }
+    fn draw_backings(&mut self, _pixels: &mut [u16; PIXELS], _game: &game::Game) -> bool {
+        false
+    }
     fn before_symbols(&mut self, _pixels: &mut [u16; PIXELS], _game: &game::Game) {}
     fn after_symbols(&mut self, _pixels: &mut [u16; PIXELS], _game: &game::Game) {}
 }
@@ -915,7 +917,8 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
                         && g.duels.mask() & (1 << c) == 0;
                     // Draw win effects after every cell background. Their
                     // authored canvas extends past the individual cell.
-                    if !retained_backings && replaced & mask == 0
+                    if !retained_backings
+                        && replaced & mask == 0
                         && (!won || crate::animation::frame_count(symbol).is_none())
                     {
                         if occluded & mask == 0 {
@@ -967,7 +970,9 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
                 }
             }
         }
-        if !retained_backings { self.draw_rolling_reels(g, &travel); }
+        if !retained_backings {
+            self.draw_rolling_reels(g, &travel);
+        }
         if !external_wins && g.phase == Phase::Award {
             for r in (0..5).rev() {
                 for c in (0..5).rev() {
@@ -1075,24 +1080,24 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             ),
         ] {
             let focused = !app.buy_armed && app.buy_action == action;
-            self.rect(
-                x,
-                88,
-                36,
-                32,
-                if focused {
-                    rgb(97, 97, 97)
-                } else {
-                    rgb(66, 66, 66)
-                },
-            );
+            self.rect(x, 88, 36, 32, if focused { IVORY } else { rgb(66, 66, 66) });
+            // Button-only focus must remain obvious on the small display;
+            // a gray hover shade alone is not a visible selection cue.
+            if focused {
+                self.border(x, 88, 36, 32, ink);
+                self.border(x + 1, 89, 34, 30, ink);
+            }
             self.text(
                 label,
                 x + (36 - text_width(label, assets::HUD_VALUE)) / 2,
                 96,
                 assets::HUD_VALUE,
-                if enabled && app.buy_ready() {
+                if enabled && app.buy_ready() && focused {
+                    ink
+                } else if enabled && app.buy_ready() {
                     rgb(255, 255, 255)
+                } else if focused {
+                    muted
                 } else {
                     rgb(173, 181, 189)
                 },
@@ -1137,8 +1142,8 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             assets::HUD_VALUE,
             ink,
         );
-        // Supplied current reference: #4CAF50, #43A047 when focused/selected,
-        // and bold white labels. No invented inset border or gradient.
+        // Retain the reference's flat green fill and white label. The dark
+        // focus outline is the requested physical-button readability adaptation.
         let button_color = if app.buy_armed || app.buy_action == BuyAction::Buy {
             rgb(67, 160, 71)
         } else {
@@ -1151,6 +1156,10 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
                 _ => 0,
             };
             self.rect(97 + inset, 357 + row, 272 - 2 * inset, 1, button_color);
+        }
+        if app.buy_armed || app.buy_action == BuyAction::Buy {
+            self.border(99, 359, 268, 39, ink);
+            self.border(100, 360, 266, 37, ink);
         }
         self.center(
             if !app.buy_ready() {
@@ -1173,7 +1182,17 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
                 if app.buy_armed {
                     "LEFT: CONFIRM   RIGHT: CANCEL"
                 } else {
-                    "RIGHT: NEXT   LEFT: SELECT"
+                    match app.buy_action {
+                        BuyAction::DecreaseBet if app.game.bet_index == 0 => {
+                            "MIN BET   RIGHT: NEXT"
+                        }
+                        BuyAction::IncreaseBet if app.game.bet_index + 1 == game::BETS.len() => {
+                            "MAX BET   RIGHT: NEXT"
+                        }
+                        BuyAction::DecreaseBet => "LEFT: LOWER BET   RIGHT: NEXT",
+                        BuyAction::IncreaseBet => "LEFT: RAISE BET   RIGHT: NEXT",
+                        BuyAction::Buy => "LEFT: SELECT BUY   RIGHT: NEXT",
+                    }
                 },
                 408,
                 assets::HUD,
@@ -1377,14 +1396,19 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
                 for i in start..(start + 7).min(MENU.len()) {
                     let y = 156 + (i - start) as i32 * 26;
                     if i == app.selected {
-                        self.rect(72, y - 1, 322, 25, rgb(59, 48, 24));
+                        self.rect(72, y - 1, 322, 25, IVORY);
+                        self.border(72, y - 1, 322, 25, GOLD);
                     }
                     self.text(
                         MENU[i],
                         83,
                         y,
                         assets::UI,
-                        if i == app.selected { GOLD } else { IVORY },
+                        if i == app.selected {
+                            rgb(20, 18, 14)
+                        } else {
+                            IVORY
+                        },
                     );
                     let mut val = Text::new();
                     let _ = match i {
@@ -1418,7 +1442,17 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
                         12 => write!(val, "{}", app.brightness),
                         _ => Ok(()),
                     };
-                    self.text(val.str(), 328, y, assets::UI, GREEN);
+                    self.text(
+                        val.str(),
+                        328,
+                        y,
+                        assets::UI,
+                        if i == app.selected {
+                            rgb(20, 18, 14)
+                        } else {
+                            GREEN
+                        },
+                    );
                 }
                 self.center("RIGHT: NEXT   LEFT: SELECT", 355, assets::UI, GOLD);
             }
