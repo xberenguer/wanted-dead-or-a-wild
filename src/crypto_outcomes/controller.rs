@@ -161,6 +161,9 @@ mod tests {
         controller.large_button(&mut app, false, 10);
         assert_eq!(app.screen, Screen::Volume);
         controller.large_button(&mut app, false, 11);
+        assert_eq!(app.volume, 2);
+        app.small_button(false, 12);
+        app.small_button(false, 13);
         assert_eq!(app.volume, 0);
     }
     #[test]
@@ -189,7 +192,7 @@ mod tests {
             assert_eq!(app.selected, 11);
             controller.large_button(&mut app, false, 100);
             assert_eq!(app.screen, Screen::Volume);
-            controller.large_button(&mut app, false, 101);
+            app.small_button(false, 101);
             assert_eq!(app.volume, 0);
             app.small_button(true, 102);
             assert_eq!(app.screen, Screen::Menu);

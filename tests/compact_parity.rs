@@ -283,6 +283,42 @@ fn frozen54_diagnostics_full_api_and_compact_are_pixel_identical() {
         vs!(wanted_round, &app, &mut compact, at);
         assert!(status.good(), "{name}: {:?}", status.error());
         assert_eq!(full, compact, "compact{name}");
+        // User-approved utility text changes only. Verify their complete bands
+        // against the requested text, then restore the historical band for its
+        // frozen CRC. Every pixel outside these bands keeps the old contract;
+        // the version can follow Cargo without refreezing eight menu images.
+        if (13..=20).contains(&id) || (21..=25).contains(&id) {
+            use wanted_round::{assets, render::{W, rgb}};
+            let menu = (13..=20).contains(&id);
+            let (top, bottom, background) = if menu {
+                (373, 383, rgb(22, 15, 12))
+            } else {
+                (260, 333, rgb(13, 13, 13))
+            };
+            let mut band = support::frame();
+            band.fill(background);
+            {
+                let mut canvas = Canvas { pixels: &mut band, data: &data, sprites: None };
+                if menu {
+                    canvas.center(concat!("v", env!("CARGO_PKG_VERSION")), 373, assets::HUD, rgb(173, 181, 189));
+                } else {
+                    canvas.center("LARGE: LOUDER", 271, assets::UI, rgb(250, 250, 250));
+                    canvas.center("SMALL: QUIETER", 298, assets::UI, rgb(250, 250, 250));
+                }
+            }
+            for y in top..bottom {
+                assert_eq!(&full[y * W + 64..y * W + 402], &band[y * W + 64..y * W + 402], "approved text band {name}");
+            }
+            band.fill(background);
+            if !menu {
+                let mut canvas = Canvas { pixels: &mut band, data: &data, sprites: None };
+                canvas.center("LEFT: QUIETER", 271, assets::UI, rgb(250, 250, 250));
+                canvas.center("RIGHT: LOUDER", 298, assets::UI, rgb(250, 250, 250));
+            }
+            for y in top..bottom {
+                full[y * W + 64..y * W + 402].copy_from_slice(&band[y * W + 64..y * W + 402]);
+            }
+        }
         assert_eq!(
             support::crc(&full[..]),
             u32::from_str_radix(fields[4], 16).unwrap(),

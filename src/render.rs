@@ -1449,6 +1449,7 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
                     );
                 }
                 self.center("RIGHT: NEXT   LEFT: SELECT", 355, assets::UI, GOLD);
+                self.center(concat!("v", env!("CARGO_PKG_VERSION")), 373, assets::HUD, rgb(173, 181, 189));
             }
             Screen::Volume => {
                 let text = rgb(250, 250, 250);
@@ -1458,8 +1459,8 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
                 let mut value = Text::new();
                 let _ = write!(value, "{}%", app.volume);
                 self.center(value.str(), 185, assets::SETTING_VALUE, text);
-                self.center("LEFT: QUIETER", 271, assets::UI, text);
-                self.center("RIGHT: LOUDER", 298, assets::UI, text);
+                self.center("LARGE: LOUDER", 271, assets::UI, text);
+                self.center("SMALL: QUIETER", 298, assets::UI, text);
                 self.center("HOLD RIGHT: BACK", 348, assets::UI, rgb(173, 181, 189));
             }
             Screen::Confirm => unreachable!(),

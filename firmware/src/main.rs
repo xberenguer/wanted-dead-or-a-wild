@@ -339,7 +339,8 @@ fn main() -> ! {
         Ok(()) => Controller::boot(&mut outcome_context, &mut outcome_source, game_seed, saved.as_ref()),
         Err(error) => Controller::failed_boot(error, game_seed, saved.as_ref()),
     };
-    app.volume = app.volume.min(1);
+    // Fresh boots use App's 10% default; saved levels, including mute, survive.
+    // Apply that same preference before the speaker/amplifier are enabled.
     let audio =
         AudioAssets::compact(bank, extra_audio::EXTRA_CLIPS).expect("retained source audio spans");
     let audio_settings = AudioSettings {
@@ -478,7 +479,6 @@ fn main() -> ! {
         vs_assets::MEMORY_BYTES,
         len - used_psram
     );
-    app.volume = app.volume.min(10);
     let mut durable_preferences = DurablePreferences::new(&app, saved.as_ref())
         .expect("validated loaded/default preferences");
     let mut buttons = buttons::Buttons::new();

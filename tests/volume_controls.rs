@@ -7,6 +7,20 @@ use wanted_round::{
 };
 
 #[test]
+fn fresh_boot_defaults_to_ten_and_preserves_every_saved_percentage() {
+    assert_eq!(App::fresh_boot(51, None).volume, 10);
+    for level in 0..=100 {
+        let mut saved = App::new(52);
+        saved.volume = level;
+        saved.sound = false;
+        let boot = App::fresh_boot(53, Some(&saved));
+        assert_eq!(boot.volume, level);
+        assert!(!boot.sound);
+        assert_eq!(boot.game.credits, 0);
+    }
+}
+
+#[test]
 fn selecting_volume_never_changes_saved_level_or_starts_playback() {
     for level in [0, 1, 2, 3, 10, 15, 75, 100] {
         for hold in [false, true] {
@@ -27,19 +41,19 @@ fn selecting_volume_never_changes_saved_level_or_starts_playback() {
 }
 
 #[test]
-fn right_hold_only_returns_to_menu_and_left_hold_only_lowers() {
+fn small_hold_only_returns_to_menu_and_large_hold_only_raises() {
     let mut app = App::new(34);
     app.volume = 3;
     app.small_button(false, 0);
     app.large_button(false, 10);
     app.large_button(true, 710);
-    assert_eq!(app.volume, 2);
+    assert_eq!(app.volume, 4);
     assert_eq!(app.screen, Screen::Volume);
     assert_eq!(app.auto, 0);
     app.small_button(false, 800);
     assert_eq!(app.volume, 3);
     app.small_button(true, 1500);
-    assert_eq!(app.volume, 3, "back must not also raise the level");
+    assert_eq!(app.volume, 3, "back must not also lower the level");
     assert_eq!(app.screen, Screen::Menu);
     assert_eq!(app.selected, 11);
     assert_eq!(app.auto, 0);
@@ -55,9 +69,9 @@ fn volume_adjustments_pause_game_state_and_are_persisted_at_one_percent_resoluti
     app.small_button(true, 10);
     app.large_button(false, 20);
     app.volume = 3;
-    app.large_button(false, 30);
+    app.small_button(false, 30);
     assert_eq!(app.volume, 2);
-    app.small_button(false, 40);
+    app.large_button(false, 40);
     assert_eq!(app.volume, 3);
     assert!(!app.tick(100_000));
     assert_eq!(app.game.phase, before.phase);
@@ -117,16 +131,16 @@ fn canonical_volume_ladder_round_trips_in_nineteen_clicks_each_way() {
     app.screen = Screen::Volume;
     app.volume = 0;
     for &expected in &VOLUME_LEVELS[1..] {
-        app.small_button(false, 0);
-        assert_eq!(app.volume, expected);
-    }
-    app.small_button(false, 0);
-    assert_eq!(app.volume, 100);
-    for &expected in VOLUME_LEVELS[..19].iter().rev() {
         app.large_button(false, 0);
         assert_eq!(app.volume, expected);
     }
     app.large_button(false, 0);
+    assert_eq!(app.volume, 100);
+    for &expected in VOLUME_LEVELS[..19].iter().rev() {
+        app.small_button(false, 0);
+        assert_eq!(app.volume, expected);
+    }
+    app.small_button(false, 0);
     assert_eq!(app.volume, 0);
 }
 
@@ -158,9 +172,9 @@ fn all_percentages_step_to_the_next_or_previous_grid_without_enabling_audio() {
                         .unwrap_or(0)
                 };
                 if louder {
-                    app.small_button(false, 0);
-                } else {
                     app.large_button(false, 0);
+                } else {
+                    app.small_button(false, 0);
                 }
                 assert_eq!(app.volume, expected, "level={current} louder={louder}");
                 assert_eq!((app.sound, app.music), (sound, music));
@@ -207,10 +221,10 @@ fn every_saved_percentage_is_preserved_until_an_adjustment_and_round_trips() {
         let mut app = App::new(47);
         app.screen = Screen::Volume;
         app.volume = current;
-        app.large_button(false, 0);
+        app.small_button(false, 0);
         assert_eq!(app.volume, lower);
         app.volume = current;
-        app.small_button(false, 0);
+        app.large_button(false, 0);
         assert_eq!(app.volume, higher);
     }
     assert_eq!(App::new(48).volume, 10, "keep the quiet factory default");
@@ -249,7 +263,7 @@ fn physical_holds_consume_release_without_a_second_volume_step() {
         for now in [0, 24, 723, 724, 1500] {
             physical_update(&mut app, &mut buttons, down, now);
         }
-        let expected = if index == 0 { 70 } else { 75 };
+        let expected = if index == 0 { 80 } else { 75 };
         assert_eq!(app.volume, expected);
         assert_eq!(
             app.screen,
@@ -298,8 +312,8 @@ fn a_short_physical_chord_never_changes_volume_or_leaks_a_release_tap() {
         physical_update(&mut app, &mut buttons, down, now);
     }
     assert_eq!(
-        app.volume, 80,
-        "only the fresh independent right tap should raise volume"
+        app.volume, 70,
+        "only the fresh independent small tap should lower volume"
     );
     assert_eq!(app.game.spins, 0);
 }

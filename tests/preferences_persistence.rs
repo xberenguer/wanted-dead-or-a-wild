@@ -91,9 +91,7 @@ impl FlashStorage<'_> {
     }
 }
 fn fresh(seed: u64, loaded: Option<&App>) -> App {
-    let mut app = App::fresh_boot(seed, loaded);
-    app.volume = app.volume.min(10);
-    app
+    App::fresh_boot(seed, loaded)
 }
 fn commit(
     gate: &mut DurablePreferences,
@@ -156,21 +154,21 @@ fn no_record_defaults_and_repeated_quiet_boots_create_no_write() {
     assert_eq!(flash.programs, 0);
 }
 #[test]
-fn high_saved_volume_is_capped_and_committed_once_then_is_stable() {
+fn saved_volume_is_preserved_without_a_startup_rewrite() {
     let mut flash = FlashStorage::new();
     let mut old = App::new(41);
     old.volume = 75;
     old.music = false;
     flash.seed(2, 20, &save::encode(&old));
     let (mut store, app, mut gate) = reboot(&mut flash, 42);
-    assert_eq!(app.volume, 10);
+    assert_eq!(app.volume, 75);
     assert_eq!(
         commit(&mut gate, &mut store, &mut flash, &app, 0),
-        Update::Stored
+        Update::Unchanged
     );
-    assert_eq!(store.writes, 1);
+    assert_eq!(store.writes, 0);
     let (mut store, app, mut gate) = reboot(&mut flash, 43);
-    assert_eq!(app.volume, 10);
+    assert_eq!(app.volume, 75);
     assert!(!app.music);
     assert_eq!(
         commit(&mut gate, &mut store, &mut flash, &app, 0),

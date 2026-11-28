@@ -202,7 +202,7 @@ fn manual_stop_and_volume_menu_remain_available_during_a_feature_pause() {
             app.large_button(false, 101);
             assert_eq!(app.screen, Screen::Volume);
             assert_eq!(app.volume, 2);
-            app.large_button(false, 102);
+            app.small_button(false, 102);
             assert_eq!(app.volume, 1);
             app.small_button(true, 103);
             app.small_button(true, 104);

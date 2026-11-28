@@ -24,10 +24,10 @@ GIF 30/40ms frame delays preserve exact 12/22/20 second durations. [Seed, full a
 | Credit entry | Tap: increase selected digit, or select INSERT/CANCEL. Hold: previous digit. | Tap: next digit/action. Hold: cancel. |
 | Game | Tap: spin/advance; during a duel, accelerate while preserving progress. Hold: toggle continuous autoplay. | Tap or hold: stop autoplay and open Menu on Volume. |
 | Menu | Select highlighted item. | Tap: next item. Hold: return to game. |
-| Volume | Lower volume. | Tap: raise volume. Hold: return to Menu. |
+| Volume | Raise volume. | Tap: lower volume. Hold: return to Menu. |
 | Bonus-buy card | Tap: select Buy/−/+; Buy arms confirmation, then a second tap confirms. Holds do not purchase. | Tap: next action, or cancel an armed purchase. Hold: back to Menu. |
 
-Hold both buttons for two seconds to restart. Every boot starts at zero credits and clears the current round/history. Preferences are saved; active autoplay stops after reboot. Device startup is capped at 1%, preserving mute. Quiet values below 10% are available and saved.
+Hold both buttons for two seconds to restart. Every boot starts at zero credits and clears the current round/history. Preferences are saved; active autoplay stops after reboot. The default volume is10%; a saved level, including mute, is retained without a startup cap. Quiet values below10% remain available. A small version label appears at the bottom of the Menu and follows the built Cargo version.
 
 The installed volume grid uses 1% steps through 10%, then 10% steps above it. Native quiet checks cover 1% → mute → 1% with sound/music choices preserved.
 

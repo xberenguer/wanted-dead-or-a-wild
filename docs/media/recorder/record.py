@@ -5,7 +5,7 @@ Python standard library only. FFmpeg/ffprobe and stable Rust are prerequisites.
 from pathlib import Path
 import argparse,collections,hashlib,json,os,shutil,struct,subprocess,sys
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2];MEDIA=HERE.parent
-SCENARIOS={'normal':{'start':72,'frames':360,'simulate':432,'file':'host-paid-spins.gif','caption':'Normal paid spins, real deterministic port outcomes'},'duel':{'start':72,'frames':660,'simulate':1800,'file':'host-duel-at-dawn.gif','caption':'Purchased Duel at Dawn excerpt: intro, free spins and genuine VS'},'train':{'start':675,'frames':600,'simulate':1800,'file':'host-train-sticky-wilds.gif','caption':'Purchased Train excerpt with naturally generated sticky Wilds'},'dead':{'start':72,'frames':900,'simulate':3600,'file':'host-dead-mans-hand.gif','caption':"Purchased Dead Man's Hand continuous excerpt"}}
+SCENARIOS={'normal':{'start':72,'frames':360,'simulate':432,'file':'host-paid-spins.gif','caption':'Normal paid spins, real deterministic port outcomes'},'duel':{'start':72,'frames':660,'simulate':1800,'file':'host-duel-at-dawn.gif','caption':'Purchased Duel at Dawn excerpt: intro, free spins and genuine VS'},'train':{'start':675,'frames':600,'simulate':1800,'file':'host-train-sticky-wilds.gif','caption':'Purchased Train excerpt with naturally generated sticky Wilds'},'dead':{'start':750,'frames':630,'simulate':3600,'file':'host-dead-mans-hand.gif','caption':"Dead Man's Hand collection finale and complete Showdown"}}
 def sha(b):return hashlib.sha256(b).hexdigest()
 def check_production(record):
  files=record['source_files']

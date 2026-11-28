@@ -405,7 +405,7 @@ impl App {
                     self.screen = Screen::Menu;
                     self.selected = 11;
                 } else {
-                    self.adjust_volume(true);
+                    self.adjust_volume(false);
                 }
             }
         }
@@ -568,7 +568,7 @@ impl App {
                 }
             }
             Screen::Info | Screen::History => self.screen = Screen::Game,
-            Screen::Volume => self.adjust_volume(false),
+            Screen::Volume => self.adjust_volume(true),
         }
         Ok(())
     }

@@ -5,13 +5,13 @@
   "app_slot": "ota0",
   "app_offset": "0x200000",
   "maximum_app_bytes": 5701632,
-  "bytes": 1219696,
+  "bytes": 1220016,
   "requested_features": [],
   "declared_default_features": [
     "rng-self-test"
   ],
-  "app_sha256": "8454c375416156619660fd4282ba9e7c2e15d6b4d5714a9cf8131964257567b4",
-  "elf_sha256": "d052724900cfcaa6192aead7f8cdcb95fb6973b43a84fdb629d9192c4f611e27",
+  "app_sha256": "f3279996e21a3e4ce8970b0ea80168a9cc82272685d385f8901e3e070527877d",
+  "elf_sha256": "fc1d3b7340b88ad1e03e3154419b918b5f30f5d6d7b782bafdb37086d4fcc16a",
   "source_files": {
     "Cargo.lock": "dfe8a18697f6bc62a947b4ed809129fcbadb152c249590c9d8c8233680605a19",
     "Cargo.toml": "150509c07876c53eaec7b681c0756e9388bd8a3d1faa3146e7d122589d10f946",
@@ -420,7 +420,7 @@
     "firmware/src/countup_fonts.rs": "b9b0198e523270aba425411b744488e1edb4e24f539f06f70717a3f89dc0da71",
     "firmware/src/extra_audio.rs": "d23cbdbe68afc1f81ffb0c51243b53f77f3ad5682b17a29476a1d4e7bc1121d9",
     "firmware/src/frame_dump.rs": "326dd51ba79b2652b09b7f64c6ac175ec8237ddf9d513b4eab22fffe8b6ca9fe",
-    "firmware/src/main.rs": "0eefcbc8da1d6bee66b8f7ede9e7ed756b6fbfd897f46d98c2952969d40032f2",
+    "firmware/src/main.rs": "c80e5b0dcf8a7d7ca39190a0d7ba8858f60e91fc9057e08378a3c03343cc2c50",
     "firmware/src/outcome_entropy.rs": "523ec31e4043d1d684c833868f7f760c44d96618415599880fd4c658a93e0fd3",
     "firmware/src/pack_strip.rs": "b1e43a7ab8edf67b88e8dca77fbf15e11f33ee5d766cb0a32eb1c10d78892a89",
     "firmware/src/panel.rs": "ccf6bf2ea54043c05a54dc4c752b61919d2917501cf5e71b0862a68b3ab95267",
@@ -457,7 +457,7 @@
     "firmware/storage-patch/src/stub.rs": "c69efc612309cf78dfdb9220172a7d96033f75ef8dbe7677d5557056aa511f0f",
     "native/crypto_bridge.c": "96b21c3b8d0981f7080e9e88a3279c515d7333950d8f22c9c6ac4b2a133ef5c1",
     "src/animation.rs": "42e35702c7493cd7f9645070afb1ce17d2f05fcff82b3bcf38d61d517ed1ab0f",
-    "src/app.rs": "1cafd9a420981cd74e32eb5df53e63ad7da587e8924c426240be9f3d32861d28",
+    "src/app.rs": "efcc532e65c796375c67e99cbb272e2642750d493a000a526b277d0931b487d0",
     "src/asset_bank.rs": "47b3c787d31b38c48632404827e6c52e71967147a4f0e036e9417fd51b5e63e0",
     "src/asset_view.rs": "0bf70df8bb3ca3d50ee06b4e21368a70bb00f1ae110b0a0eea859df487c2c0c3",
     "src/assets.rs": "44a65086d09d0326c960faaf89e3b66f065fb3849e90d5c41d05611f1b0f7df3",
@@ -467,7 +467,7 @@
     "src/countup.rs": "b07f494b81b1fa39994ec3b2aba8ee3fcfe383d8510428666aaca4cd471cdb2f",
     "src/countup_assets.rs": "a948c4626491076c10345a750bf9742d5d92bc8497d8c44216aa10ca361aa464",
     "src/credits.rs": "f089937c1db9805c9f6e19442b8ef0a2766a7c005546166a87ae40d0a4c45f65",
-    "src/crypto_outcomes/controller.rs": "d16dde36312414ffe6d9422bb83a976d292d279fed040c621b37451cf1f5fc3a",
+    "src/crypto_outcomes/controller.rs": "58df1681885dece5233e3be4a816965784769071c6bd568d2f14885a53e5831f",
     "src/crypto_outcomes.rs": "e8e9aa1cc874f36a8c564b7ce34e7b8a137ce740600ea7164a269c97147fe562",
     "src/duel.rs": "6b49520a38510a5fe8beeb4b8f3a7e4bc705cf87307da24d78003cbfd333657b",
     "src/feature_art.rs": "61a2c6f57edc8a8caa007239d601c18c8d80c95108e18ca7f516bfadebb0043e",
@@ -489,7 +489,7 @@
     "src/reel_vs/native.rs": "91414b94c56bce735c3f802a30cc37ed3f634bb2a852467160fc66fc9e5cfb16",
     "src/reel_vs/quick_stop.rs": "c4ae796705ea1c5c50986e8c60bd6c02d2499b55c1ec77d7de29979c315c93f6",
     "src/reel_vs/render_bridge.rs": "338898ae23ed541442d870f69f1c85b07a6daee2fbd31fc8a1008ecf20c41596",
-    "src/render.rs": "488d6dda938bb2c274e50582b99676ef354b61fb9d2a4f5613c7a2868db44452",
+    "src/render.rs": "b2f975a5661da1a6ff9aaeaf74d0914dd8aec5fc713aa4b6a66687ff7c1ebb91",
     "src/save.rs": "81fd7637cc2ca33354fc459c7ef4f54489f6d8b1a706d49a380125fa7fa3da20",
     "src/sticky_cache.rs": "3fe6f45c18371bc585933c0c5ecf16e285160703a8475afc479289ef124b9d31",
     "src/sticky_presentation.rs": "11eeb0f94c567af166b2d9f7fe9ff6d0a432fe107d8b8cfa6c1c03918aae9244",
@@ -550,8 +550,8 @@
     "--elf-sha256-offset",
     "0xb0",
     "-o",
-    "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/release/.wanted-image-5d4ckns8/wanted-waveshare-v0.2.10.bin",
-    "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v010-release-native/xtensa-esp32s3-none-elf/release/wanted-waveshare"
+    "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/release/.wanted-image-44q6hiwv/wanted-waveshare-v0.2.10.bin",
+    "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/v010-menu-volume-native/xtensa-esp32s3-none-elf/release/wanted-waveshare"
   ],
   "rustc": "rustc 1.97.0-nightly (8ea53bcd7 2026-07-08) (1.97.0.0)\nbinary: rustc\ncommit-hash: 8ea53bcd7257011cbf96f6398551bdc650b04334\ncommit-date: 2026-07-08\nhost: aarch64-apple-darwin\nrelease: 1.97.0-nightly\nLLVM version: 21.1.3\n"
 }

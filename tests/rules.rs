@@ -218,7 +218,7 @@ fn volume_defaults_to_ten_percent_and_can_be_lowered() {
     a.large_button(false, 0);
     assert_eq!(a.screen, Screen::Volume);
     assert_eq!(a.volume, 10);
-    a.large_button(false, 1);
+    a.small_button(false, 1);
     assert_eq!(a.volume, 9);
 }
 
@@ -387,24 +387,24 @@ fn large_left_button_tap_spins_and_hold_toggles_autoplay_without_extra_spin() {
 }
 
 #[test]
-fn volume_screen_has_directional_hybrid_steps_without_hold_to_raise() {
+fn volume_screen_small_lowers_and_large_raises_with_hybrid_steps() {
     let mut a = App::new(1);
     a.volume = 2;
     a.small_button(true, 100);
     a.large_button(false, 200);
     assert_eq!(a.screen, Screen::Volume);
     assert_eq!(a.volume, 2);
-    a.large_button(false, 250);
+    a.small_button(false, 250);
     assert_eq!(a.volume, 1);
-    a.large_button(false, 300);
+    a.small_button(false, 300);
     assert_eq!(a.volume, 0);
-    a.large_button(false, 400);
+    a.small_button(false, 400);
     assert_eq!(a.volume, 0);
-    a.small_button(false, 1200);
+    a.large_button(false, 1200);
     assert_eq!(a.volume, 1);
     assert_eq!(a.auto, 0);
     a.volume = 100;
-    a.small_button(false, 1300);
+    a.large_button(false, 1300);
     assert_eq!(a.volume, 100);
     a.small_button(true, 2000);
     assert_eq!(a.screen, Screen::Menu);
@@ -414,6 +414,8 @@ fn volume_screen_has_directional_hybrid_steps_without_hold_to_raise() {
     assert_eq!(a.screen, Screen::Volume);
     assert_eq!(a.volume, 100);
     a.large_button(true, 2200);
+    assert_eq!(a.volume, 100);
+    a.small_button(false, 2300);
     assert_eq!(a.volume, 90);
 }
 

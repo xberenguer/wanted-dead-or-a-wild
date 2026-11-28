@@ -38,7 +38,7 @@ Every warmup frame is rendered through the unchanged native wrappers, retaining 
 |Normal paid spins|2.400–14.400s from fresh boot|360 /12s|
 |Purchased Duel at Dawn|2.400–24.400s from fresh boot|660 /22s|
 |Purchased Train sticky Wilds|22.500–42.500s from fresh boot,20–40s after purchase|600 /20s|
-|Purchased Dead Man's Hand|2.400–32.400s from fresh boot|900 /30s|
+|Dead Man's Hand collection finale and Showdown|25.000–46.000s from fresh boot|630 /21s|
 
 The Train window includes the first naturally awarded sticky Wilds. The Duel window includes the original static intro and a complete genuine VS action. These are continuous excerpts; they do not silently compress an entire bonus into20seconds.
 
