@@ -1,5 +1,17 @@
 # Original win text integration
 
+## v0.2.12 development: retained text owners
+
+`text_presentation::Actor` now owns the original text entity subtree: asynchronous measurement stages, first/second countup programs, authored outer vectors, separate start gate/show trigger, end request and natural disposal. It pauses at the real geometry callback rather than inventing a text width. Early end requests retain the full visible tail; a late override cannot revive a disposed owner.
+
+`text_presentation::owners::Owners` supplies the registration-owned Component.after queues and in-place storage for overlapping entities. Duplicate keys end the previous lookup while preserving its tail. Child birth order follows actual delay callbacks, not request order or array slot. The caller still drives registration components in actual scene order. Native handles protect callback targets; they are not claimed as original Haxe symbol UIDs.
+
+The portable replay now executes literal `gd.start` and `gd.end` along with the original entity systems, CountupController measurement/number methods and Nt/z vectors. All 42 cases / 2,319 pose frames and source signals match the independently frozen widget bytes. The separate source-fitting port matches 972 original fitToBounds/intersection cases; shared registration queues match 180 original component frames. Snapshots distinguish a visible Number object from not-yet-created glyphs, preserving the original pre-measurement state. New guards cover missing measurement, early end/tails, duplicate/stale handles, capacity admission and in-place arena bounds. [Exact scope and replay](../tests/fixtures/text_presentation/README.md).
+
+These checks use declared geometry/resource leaves and do not establish live glyph/world bounds, original GPU pixels or device frame rate. The source font player, formatting and float RGBA checks remain separate dependencies. The actual device remains on the verified v0.2.11 image. No v0.2.12 firmware has been flashed.
+
+## Earlier vector and font work
+
 Development for v0.2.10 now includes the original outer scale/color tween
 recipes for all eleven text variants. The vector queues preserve source axis
 cancellation, delayed activation with the full current delta, shifted-entry
@@ -28,7 +40,7 @@ The configured completion override is a separate gate; it does not end those
 visible actors. `gd.end` waits for showTrigger, starts the authored end tweens
 and disposes only when they complete.
 
-That complete actor owner still needs connecting to the actual ordinary win
+The new retained actor owner still needs connecting to the actual ordinary win
 coordinator and native draw pass. It must preserve per-line versus full-grid
 summary centers, actual resource fitting, number formatting/retained centering,
 multiplied sequencing, run-token isolation, real completion gates and surviving
@@ -38,4 +50,4 @@ performance require device/reference checks.
 
 The game currently still uses its earlier Award timing and ordinary fallback
 visuals. No new countup firmware has been flashed. The connected device remains
-on v0.2.9; source checks do not establish completion of the visible countup path.
+on v0.2.11; source checks do not establish completion of the visible countup path.

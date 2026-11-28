@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.12 — in development, not flashed
+
+- Add retained original grid-text entities and shared registration delay/override queues, keeping natural tails and the exact measurement/start/countup/end future boundaries. Keep callback-created child order, mapped-key behavior and stale native handles explicit.
+- Execute the original gd.start/end functions in the portable widget replay: 42 cases / 2,319 poses match the existing independent bytes. Add 972 literal original box-fit cases and 180 shared-registration component frames. This is source ownership/fitting evidence with controlled resource/world leaves; native win orchestration, glyph/world measurement, audio routing and rendering are still pending.
+
 ## v0.2.11 — installed development build
 
 - Keep the same reel registry across genuine Duel/Dead bonus entry, Dead collection to Showdown and return to Base. Apply the source matching-grid sort/reparent/position/blur-reset boundary without reseeding, allocating replacement holders or cancelling their animators. Dead empty-bank entry preserves the physical visible holders.

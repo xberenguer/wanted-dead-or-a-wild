@@ -4,6 +4,12 @@ The user requested **publication now**, under `xberenguer/wanted-dead-or-a-wild`
 
 Future GitHub checkpoints remain **v0.2.10, v0.2.20, v0.2.30, and every tenth patch thereafter**. Keep intermediate development versions local unless the user requests an additional upload. Version numbers do not establish validation, and publishing does not complete the full-fidelity goal.
 
+Every tenth-version push includes the README and showcase refresh in the same
+publication checkpoint: current release information, feature and control
+descriptions, screenshots, graphics and recorded gameplay GIFs. Match these to
+the version being published and its demonstrated behavior. Keep any older
+reference or historical media explicitly labelled with its actual version.
+
 ## Keep the front page current
 
 `release/current.json` records the latest **published** build. Its optional `latest_device` pointer identifies a later local installation through a separate development record. Update that pointer when installation or acceptance changes; preserve published build/media facts. The records must distinguish:
@@ -32,6 +38,7 @@ Before publication, also run `python3 tools/check_current_release.py --match-sou
 - [ ] Record native checks by phase, settings and sample count. Include worst panel interval and excluded transfers. State music on/off. Average FPS or zero software underruns does not establish a 30 FPS minimum, optical tearing or physical audio quality.
 - [ ] Exercise changed controls, autoplay/bonus continuation and save/resume. Distinguish a controlled restart from brownout endurance.
 - [ ] Refresh README/current evidence/gameplay captions. Use genuine captures; label forced diagnostics, historical builds and source-only prototypes. Do not manufacture an outcome sequence for a showcase.
+- [ ] At every tenth patch, include updated screenshots, graphics and recorded gameplay GIFs with the README refresh. Verify embedded media links, capture versions and manifests before pushing.
 - [ ] Review staged files and history for secrets, unrelated personal/device data, backups and build caches. Retain asset attribution and the bundled HAL/storage notices. Keep original-asset distribution scope separate from the Rust project license.
 - [ ] Preserve provisional-math disclosures. Original strips/probabilities/server order are unavailable; local model measurements are not original RTP.
 

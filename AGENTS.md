@@ -26,7 +26,7 @@ large development sessions rather than relying on the scheduled run alone.
 The user requested GitHub updates every tenth patch version: v0.2.10,
 v0.2.20, v0.2.30 and onward. The initial v0.2.5 preview is an explicitly
 authorized exception. At each checkpoint, update matching source and firmware,
-checksums, current release facts, changelog, feature/control guides, screenshots,
+checksums, current release facts, README, changelog, feature/control guides, screenshots,
 graphics and actual recorded animation previews for demonstrated features.
 
 Preserve capture provenance and identify host recordings, native framebuffer

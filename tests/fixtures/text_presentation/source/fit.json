@@ -1,0 +1,18 @@
+{
+  "source_url": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
+  "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "functions": {
+    "fit": {
+      "source": "function(e,t){var n,i,s,a,r,l,o,h,u,c,_,d,p;null==e||(n=((n=null!=(n=this._posContainer._compMap)?n.h[F.BASE_NAME]:null)instanceof F?n:null).object,(i=new Ul).xMin=t.xMin,i.xMax=t.xMax,i.yMin=t.yMin,i.yMax=t.yMax,i.zMin=t.zMin,i.zMax=t.zMax,t=i,null!=(c=this._config.getAddedBounds())&&(c.xMin<i.xMin&&(i.xMin=c.xMin),c.xMax>i.xMax&&(i.xMax=c.xMax),c.yMin<i.yMin&&(i.yMin=c.yMin),c.yMax>i.yMax&&(i.yMax=c.yMax),c.zMin<i.zMin&&(i.zMin=c.zMin),c.zMax>i.zMax)&&(i.zMax=c.zMax),e.xMin<=i.xMin&&e.yMin<=i.yMin&&e.zMin<=i.zMin&&e.xMax>=i.xMax&&e.yMax>=i.yMax&&e.zMax>=i.zMax)||(c=i.xMax-i.xMin,_=i.yMax-i.yMin,null==(d=i.zMax-i.zMin)&&(d=0),s=l=null==(l=c=null==c?0:c)?0:l,a=o=null==(o=_=null==_?0:_)?0:o,c=e.xMax-e.xMin,null==(d=e.zMax-e.zMin)&&(d=0),l=c=null==c?0:c,null==(o=_=null==(_=e.yMax-e.yMin)?0:_)&&(o=0),null==(d=.5*(e.zMin+e.zMax))&&(d=0),h=c=null==(c=.5*(e.xMin+e.xMax))?0:c,u=_=null==(_=.5*(e.yMin+e.yMax))?0:_,p=h=null==c?0:c,r=u=null==_?0:_,(l=null==l?0:l)<s&&(i.xMax=p+.5*s,i.xMin=p-.5*s),o<a&&(i.yMax=r+.5*a,i.yMin=r-.5*a),p=Math.max(e.xMin-i.xMin,0)+Math.min(e.xMax-i.xMax,0),s=Math.min(e.yMax-i.yMax,0)+Math.max(e.yMin-i.yMin,0),i.xMin+=p,i.xMax+=p,i.yMin+=s,i.yMax+=s,i.zMin+=0,i.zMax+=0,a=e.xMin<=i.xMin&&e.yMin<=i.yMin&&e.zMin<=i.zMin&&e.xMax>=i.xMax&&e.yMax>=i.yMax&&e.zMax>=i.zMax?1:((r=new Ul).intersection(i,e),c=r.xMax-r.xMin,_=r.yMax-r.yMin,null==(d=r.zMax-r.zMin)&&(d=0),null==(o=_=null==_?0:_)&&(o=0),null==(l=c=null==c?0:c)&&(l=0),c=i.xMax-i.xMin,_=i.yMax-i.yMin,null==(d=i.zMax-i.zMin)&&(d=0),null==(u=_=null==_?0:_)&&(u=0),null==(h=c=null==c?0:c)&&(h=0),t=r,Math.min(l/h,o/u)),c=.5*(t.xMin+t.xMax),_=.5*(t.yMin+t.yMax),d=.5*(t.zMin+t.zMax),p=n.object.parent.globalToLocal(new Ol(c=null==c?0:c,_=null==_?0:_,d=null==d?0:d)),n.setScale(a),n.set_x(p.x),n.set_y(p.y))}",
+      "codepoint_offset": 688234,
+      "utf8_byte_offset": 688234,
+      "sha256": "78e782b3501998407bfe6b08a2553f4b403a221c3ae840ecbdfe216c071181d8"
+    },
+    "intersection": {
+      "source": "function(e,t){var n=e.xMin,i=t.xMin,s=e.yMin,a=t.yMin,r=e.zMin,l=t.zMin,o=e.xMax,h=t.xMax,u=e.yMax,c=t.yMax,e=e.zMax,t=t.zMax;this.xMin=n<i?i:n,this.xMax=h<o?h:o,this.yMin=s<a?a:s,this.yMax=c<u?c:u,this.zMin=r<l?l:r,this.zMax=t<e?t:e}",
+      "codepoint_offset": 366433,
+      "utf8_byte_offset": 366433,
+      "sha256": "7667fb1551a15b5b5c90363f9cd3d59048cd79aed34467175a103092a3d5d3cf"
+    }
+  }
+}
