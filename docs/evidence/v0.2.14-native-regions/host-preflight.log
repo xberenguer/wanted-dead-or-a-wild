@@ -1,0 +1,6 @@
+     Locking 2 packages to latest Rust 1.93.0 compatible versions
+   Compiling wanted-round v0.2.14-region-profile (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/region-native/trial)
+   Compiling wanted-region-native-preflight v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/region-native/host)
+    Finished `dev` profile [optimized] target(s) in 5.43s
+     Running `work/region-native/host-build/debug/native-preflight`
+{"passed":true,"scope":"Host full-kernel/dataset correctness; simulated clock, not native timing","checksum":1612992183,"fragments":138140,"certified":138140,"fallback":0,"polls":1770}

@@ -1,0 +1,33 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/region-native",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 8110080000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/region-native/host-build",
+      "logical_bytes": 478857162,
+      "last_modified": 1795900568.1822383
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/region-native/native-build",
+      "logical_bytes": 595961202,
+      "last_modified": 1795899812.9958107
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/region-native/host-build",
+      "logical_bytes": 478857162,
+      "last_modified": 1795900568.1822383
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/region-native/native-build",
+      "logical_bytes": 595961202,
+      "last_modified": 1795899812.9958107
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9093120000,
+  "reclaimed_bytes": 983040000
+}

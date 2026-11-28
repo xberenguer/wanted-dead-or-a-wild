@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "scope": "One controlled native static symbol draw and exact normal14 restoration; not full game/performance/GPU acceptance",
+  "all_four_passes_pixel_exact": true,
+  "full_golden_bytes": 434312,
+  "source_export_byte_identical": true,
+  "same_ram_artwork": true,
+  "normal_restored": true,
+  "meets_30fps_symbol_draw_budget": false,
+  "complete_stack_peak_proved": false,
+  "complete_Game_renderer_integration": false,
+  "source_reference_f64_certificate_native_case": true,
+  "next_stage_host_preflight_only": true
+}

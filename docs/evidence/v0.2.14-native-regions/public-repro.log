@@ -1,0 +1,4 @@
+   Compiling wanted-region-native-preflight v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/docs/evidence/v0.2.14-native-regions/host)
+    Finished `dev` profile [optimized] target(s) in 0.71s
+     Running `work/region-native/host-build/debug/native-preflight`
+{"passed":true,"scope":"Host full-kernel/dataset correctness; simulated clock, not native timing","checksum":1612992183,"fragments":138140,"certified":138140,"fallback":0,"polls":1770}

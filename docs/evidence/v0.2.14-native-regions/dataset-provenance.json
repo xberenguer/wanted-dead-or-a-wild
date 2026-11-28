@@ -1,0 +1,13 @@
+{
+  "base_commit": "dd871de",
+  "scope": "Same real paid static symbol geometry; plain color target and native RAM artwork; no gameplay FPS claim",
+  "exporter_sha256": "c817b214a13859863de441c893367ac22d1f7a9228ed7e7fcd7b37ffd21a6a91",
+  "original_fixture_sha256": "2e22433a80d25d5c55efafd9dd0646fe1214cbb7a9283b9e60f9c03288a63db3",
+  "current_exposing_fixture_sha256": "d7a80cc92020b6968eb0ba7b9cd796e7175c4527ca82f59b20d915f21afb1e64",
+  "kernel_inputs": {
+    "cases.rs": "029f4121a22abb3ff90dddc170faa85887bbe57e56824026bc3d8d436cab6249",
+    "golden.bin": "5086aa4cb1c53b652472ebc94aadab65d5e45169ba389999a5dfd4a3002e9dec",
+    "sprites.bin": "3e7ab7c268046887f0abf22d1b6299dde021ff26ae785372d4e0db92db802e0f",
+    "kernel.rs": "de2f7214545ff0443213d46e1c6e6b63053a1728d8c7b490f2aed0b6f8999b35"
+  }
+}

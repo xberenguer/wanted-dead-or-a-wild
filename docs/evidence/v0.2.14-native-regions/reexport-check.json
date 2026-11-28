@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "scope": "Public exporter reproduces all bytes of the frozen native dataset",
+  "files": {
+    "cases.rs": "029f4121a22abb3ff90dddc170faa85887bbe57e56824026bc3d8d436cab6249",
+    "golden.bin": "5086aa4cb1c53b652472ebc94aadab65d5e45169ba389999a5dfd4a3002e9dec",
+    "sprites.bin": "3e7ab7c268046887f0abf22d1b6299dde021ff26ae785372d4e0db92db802e0f",
+    "dataset.json": "2a434b3c417fcf271a637f9bd9b857ff9a35ad60796a5464b65b6435403bd1f0"
+  }
+}

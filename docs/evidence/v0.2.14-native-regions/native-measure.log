@@ -1,0 +1,6 @@
+Connecting...
+WANTED REGION_BENCH pass=0 batch=false elapsed_us=4009094 fragments=138140 triangles=50 plans=0 certified=0 fallback=0 mismatches=0 checksum=1612992183 errors=0 equal=true
+WANTED REGION_BENCH pass=1 batch=true elapsed_us=346010 fragments=138140 triangles=50 plans=50 certified=138140 fallback=0 mismatches=0 checksum=1612992183 errors=0 equal=true
+WANTED REGION_BENCH pass=2 batch=true elapsed_us=346103 fragments=138140 triangles=50 plans=50 certified=138140 fallback=0 mismatches=0 checksum=1612992183 errors=0 equal=true
+WANTED REGION_BENCH pass=3 batch=false elapsed_us=4009067 fragments=138140 triangles=50 plans=0 certified=0 fallback=0 mismatches=0 checksum=1612992183 errors=0 equal=true
+{"passed": true, "scope": "Native full CPU symbol draw of one static paid snapshot, same native RAM artwork and isolated framebuffer; no HUD/panel timing or gameplay FPS", "comparison": {"reference_total_us": 8018161, "batch_total_us": 692113, "batch_over_reference": 0.08631817195987958, "reference_average_us": 4009080.5, "batch_average_us": 346056.5, "cases": 1, "samples_per_path": 2, "includes_fill_and_audio_pumping": true, "verification_outside_timing": true}}

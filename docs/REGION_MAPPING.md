@@ -83,9 +83,14 @@ peak. Target object sizes: Prepared440, borrowed Plan52, borrowed Image40 and
 RegionStats24 bytes. No persistent cache/arena is added. An earlier small-region
 cache design was removed before the final source build to avoid its extra stack.
 
+The subsequent [native complete-symbol trial](evidence/v0.2.14-native-regions/README.md)
+verified every pixel of this snapshot on the actual device. Mean CPU drawing
+time was 346.1 ms versus 4,009.1 ms for the reference, still above the 33.3 ms budget.
+Normal v0.2.14 was exactly restored and freshly verified.
+
 This does not prove physical frame rate, linked native stack/memory admission,
 all live scene/Game lifecycle integration, moving-edge optical quality or
-original GPU sampling/filter/precision identity. Native timing of this complete
-batch path is the next gate. Normal v0.2.14 was not replaced by this source work.
+original GPU sampling/filter/precision identity. Further profiling and optimization are needed before adopting this path in the
+playable Game loop. The native trial timed one static symbol scene, not full gameplay.
 
 [Logs, source fingerprints, frame and target probe](evidence/v0.2.14-region-mapping/README.md).

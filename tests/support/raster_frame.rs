@@ -23,6 +23,9 @@ pub struct Capture {
     pub fragments: usize,
     pub packet_count: usize,
     pub region_stats: paint::RegionStats,
+    pub packets: Vec<(sampler::Packet, Name, bool)>,
+    pub camera: sampler::Camera,
+    pub keys: Vec<sampler::Key>,
 }
 pub fn capture() -> Capture {
     let data = include_bytes!("../../assets/wanted-assets.bin").as_slice();
@@ -348,6 +351,9 @@ pub fn capture() -> Capture {
             fragments: count,
             packet_count: packets.len(),
             region_stats,
+            packets,
+            camera,
+            keys,
         };
     }
     panic!("No supported genuine paid snapshot");
