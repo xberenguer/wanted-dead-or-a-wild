@@ -1,0 +1,12 @@
+   Compiling wanted-round v0.2.13 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.32s
+     Running tests/animation_starts.rs (../../work/animation-starts/host-build/debug/deps/animation_starts-241d9d14d49759a0)
+
+running 4 tests
+test actual_retained_bindings_use_full_mask_delays_before_filtering_and_deduplication ... ok
+test parameterized_passed_types_keep_reference_identity_with_equal_group_ids ... ok
+test inline_gate_end_returns_null_and_column_timers_outlive_released_completed_groups ... ok
+test full_original_symbol_win_start_selection_markers_joins_and_reentrant_returns_match ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+

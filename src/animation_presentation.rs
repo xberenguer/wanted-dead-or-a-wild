@@ -43,7 +43,7 @@ impl Duration {
         }
     }
 }
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Config {
     pub duration: Duration,
     pub name: Name,

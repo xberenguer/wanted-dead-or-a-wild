@@ -1,0 +1,141 @@
+{
+  "configuration": {
+    "parent": "Starts<128,256,16>",
+    "markers": "Marks<768,32>",
+    "owner": "Instances<768,64,128,16,192,147,32>",
+    "cells": "Presentations<256,16>"
+  },
+  "sizes": {
+    "wanted_current_cells_bytes": 11408,
+    "wanted_current_instances_bytes": 58488,
+    "wanted_current_lines_bytes": 360224,
+    "wanted_current_symbols_bytes": 65936,
+    "wanted_current_texts_bytes": 298784,
+    "wanted_current_timers_bytes": 12880,
+    "wanted_parent_event_bytes": 48,
+    "wanted_parent_markers_bytes": 7048,
+    "wanted_parent_starts_bytes": 16528
+  },
+  "component_total_bytes": 831296,
+  "historical_installed_free_psram_bytes": 891728,
+  "planning_remainder_bytes": 60432,
+  "frames": [
+    {
+      "symbol": "_RINvMs3_NtCsjJ35ykBksse_12wanted_round16animation_startsINtB6_6StartsKj80_Kj100_E6finishKjc0_INtNtB8_22presentation_instances9InstancesKj300_Kj40_KB16_Kj10_EECsiYaEfNL9qCJ_29wanted_animation_starts_check",
+      "frame_bytes": 48
+    },
+    {
+      "symbol": "_RNvMs0_NtCsjJ35ykBksse_12wanted_round22presentation_instancesINtB5_9InstancesKj300_Kj40_Kj80_Kj10_E12begin_signalCsiYaEfNL9qCJ_29wanted_animation_starts_check",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RNvMs0_NtCsjJ35ykBksse_12wanted_round22presentation_instancesINtB5_9InstancesKj300_Kj40_Kj80_Kj10_E12finish_entryCsiYaEfNL9qCJ_29wanted_animation_starts_check",
+      "frame_bytes": 48
+    },
+    {
+      "symbol": "_RNvMs0_NtCsjJ35ykBksse_12wanted_round22presentation_instancesINtB5_9InstancesKj300_Kj40_Kj80_Kj10_E12signal_childCsiYaEfNL9qCJ_29wanted_animation_starts_check",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RNvMs1_NtCsjJ35ykBksse_12wanted_round7win_keyINtB5_4KeysKj40_Kjc0_E7releaseCsiYaEfNL9qCJ_29wanted_animation_starts_check",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RNvMs_NtCsjJ35ykBksse_12wanted_round18presentation_marksINtB4_5MarksKj300_E4pushCsiYaEfNL9qCJ_29wanted_animation_starts_check",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RNvXs1_NtCsjJ35ykBksse_12wanted_round22animation_presentationINtNtB7_22presentation_instances9InstancesKj300_Kj40_Kj80_Kj10_ENtB5_13InstanceStore11set_metricsCsiYaEfNL9qCJ_29wanted_animation_starts_check",
+      "frame_bytes": 48
+    },
+    {
+      "symbol": "_RNvXs1_NtCsjJ35ykBksse_12wanted_round22animation_presentationINtNtB7_22presentation_instances9InstancesKj300_Kj40_Kj80_Kj10_ENtB5_13InstanceStore4viewCsiYaEfNL9qCJ_29wanted_animation_starts_check",
+      "frame_bytes": 80
+    },
+    {
+      "symbol": "_RNvXs1_NtCsjJ35ykBksse_12wanted_round22animation_presentationINtNtB7_22presentation_instances9InstancesKj300_Kj40_Kj80_Kj10_ENtB5_13InstanceStore6retainCsiYaEfNL9qCJ_29wanted_animation_starts_check",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "_RNvXs2_NtCsjJ35ykBksse_12wanted_round16animation_startsINtNtB7_22presentation_instances9InstancesKj300_Kj40_Kj80_Kj10_EINtB5_5OwnerKjc0_E12max_durationCsiYaEfNL9qCJ_29wanted_animation_starts_check",
+      "frame_bytes": 80
+    },
+    {
+      "symbol": "wanted_current_cells_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_current_instances_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_current_lines_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_current_symbols_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_current_texts_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_current_timers_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_parent_begin",
+      "frame_bytes": 128
+    },
+    {
+      "symbol": "wanted_parent_done",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_parent_event_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_parent_init",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_parent_markers_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_parent_markers_init",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_parent_next",
+      "frame_bytes": 800
+    },
+    {
+      "symbol": "wanted_parent_presented",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_parent_release",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_parent_select",
+      "frame_bytes": 80
+    },
+    {
+      "symbol": "wanted_parent_select_bound",
+      "frame_bytes": 1312
+    },
+    {
+      "symbol": "wanted_parent_starts_bytes",
+      "frame_bytes": 32
+    },
+    {
+      "symbol": "wanted_parent_timer",
+      "frame_bytes": 32
+    }
+  ],
+  "scope": "No_std Xtensa library code generation; not native scene allocation, stack high-water, full-scene capacity or FPS acceptance"
+}

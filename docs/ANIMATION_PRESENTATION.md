@@ -61,7 +61,7 @@ symbol playback, activity references, instances and timers for both opposite
 requested/effective loop combinations. It does not establish complete native
 scene allocation, activation front-work, graphics, frame rate or Game-gate parity.
 
-The next coordinator must freeze Kc.start's selected assets/delays before
-callbacks, publish its symbol-win events, maintain source presented markers and
-cleanup timers, construct parent joins and gate/show signals, and connect the
-renderer and Game. Tween/action actors and the actual drawing scene also remain.
+The [parent start controller](ANIMATION_STARTS.md) now covers admitted native
+SymbolWin selection, publication, presented markers, cleanup and actual joins.
+Connecting these components to the renderer, actual drawing scene and Game
+remains pending, along with tween/action bodies and full-scene acceptance.

@@ -1,0 +1,12 @@
+[package]
+name="wanted-animation-starts-check"
+version="0.0.0"
+edition="2024"
+[lib]
+path="lib.rs"
+[dependencies]
+wanted-round={path="../../../outputs/wanted-round"}
+[profile.release]
+opt-level=3
+panic="abort"
+codegen-units=1

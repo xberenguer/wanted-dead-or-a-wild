@@ -1,0 +1,28 @@
+{
+  "scope": "Exact owning source/fixtures checked by this checkpoint, not an installed firmware snapshot",
+  "sha256": {
+    "src/lib.rs": "5cbda5dd8814b63df612b68c7d82b91ea9837e813f7a8345c6dbef458a76a278",
+    "src/animation_starts.rs": "0513224f8fba851308f238b5ff7dce26cea95f60fe0c040830ba1ac78dfd6997",
+    "src/presentation_marks.rs": "53450ae5666bd7f3e4aaabe0d987be966c0d819a0ec43776d4d8d2f462d15bb8",
+    "src/animation_presentation.rs": "2579bb944457d1bd6518b40f8da0020bde13d3dcdac498c469391a8cd5aae376",
+    "src/presentation_instances.rs": "b46739cb731a2398e8f4e8410ddfbe0afc613ba4bd77351b8a02fe87a80c2ac9",
+    "src/presentation_grid.rs": "c82294f9cd5c66ea2f4bf2bc99449efa5a18ddf41cb3d28cc2196f4123d70da7",
+    "src/presentation_timers.rs": "977f919c4194989e0a39dc55a1d2cc4b9829039ffba12b244541391ceb80b6ab",
+    "src/renderer_admission/mod.rs": "70cb1b79d8c51b4a101c5ccb8cd69ffb8474698db6ed7ef5eb4d79b29e96874a",
+    "src/renderer_admission/generated.rs": "0afbf5b61fbcc97bf8a844d2f55d68f7da7b7ad3064c37fd2b15815eaa3431e1",
+    "src/reel_objects/mod.rs": "7f03d20d757d0ec1773476c472ef58b2db71b7cdf4cf871dfed01eb41337df1b",
+    "src/reel_objects/identity.rs": "fc263525c670cecb081ba415fd4d582b2ef8f8703163792bd3a0617bc1473bbe",
+    "src/win_key.rs": "97b5973220a1b1f47e6abace90ddebce0faa5de5d98dd706d3bc3527efd138f7",
+    "tests/animation_starts.rs": "fa48095700149ea8f4d36c6939afa01de0c27677d86ba181ab7040498dec2ce1",
+    ".github/workflows/host.yml": "182f3f0cca3a8a8ea1bc81e43aac00dfa9c83c0dfd3993cd6f29b15f962fb4ba",
+    "Cargo.toml": "658fcee347a752409daa2402d5f5710ea19103f2dd7dc2767ca5b9b047da93da",
+    "Cargo.lock": "1ee69dee8b54c20ad41cfe92a4cdd2dd3425eb34edaf32bdc99263ecacbe6cfc",
+    "tests/fixtures/animation_starts/probe.cjs": "b48287513c701b01ceb0d879e203e7ffdbbab7a5f5aaefda8f0715c642f7aa85",
+    "tests/fixtures/animation_starts/source.json": "95c54ed35b38f857ce5659c4f081be21aec466e673702e71defaaddef2edd9b3",
+    "tests/fixtures/animation_starts/mark-consumers.json": "e972a84d8329f7a5d259930506f255ac1545d41dac9ff57bc6de2a73c3cde30d",
+    "tests/fixtures/animation_starts/README.md": "dad2bed72f92044ef424e8bad71942d3fb05a04f84b810659946e9f2b2798963",
+    "tests/fixtures/animation_starts/goldens.txt": "a1138ee7799e9b467d42eeabd9347dcbbdb3573bf104f438530621cf84a3e94b",
+    "tests/fixtures/animation_starts/mark-goldens.txt": "1cb0122a6aee364910d8bc478a201dd7902692cde04e68c6d1ca3f57e9bfdeba",
+    "tests/fixtures/animation_starts/mark_probe.cjs": "e67d862e3d6fa7c24573aac13b7593d3263e241ff1692ad5481dedcfbfd08958"
+  }
+}
