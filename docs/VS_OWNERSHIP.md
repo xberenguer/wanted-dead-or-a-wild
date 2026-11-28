@@ -22,11 +22,20 @@ for coherent retained VS scenes. One additional test drives the actual firmware
 owner through a genuine paid VS round and next spin, then verifies complete
 fallback on an unsupported scene.
 
-The SDK image compiles at1,192,016 bytes and exceeds the current app slot by
-77,904 bytes. It needs a guarded larger-slot installation with refreshed
-v0.2.8 baseline evidence. The device remains on the verified v0.2.8 UI build;
-slot installation, native frame timing and optical acceptance remain open.
-See [candidate evidence](../release/development-v0.2.9.json) for exact hashes. Quick-stop
+The1,192,016-byte SDK image is installed in existing OTA0 at0x200000; v0.2.8
+remains at0xef0000 as recovery. Full staged readback and two fresh mapped-slot/
+ELF nonce proofs pass. No partition table or host journal writes were made.
+Two genuine paid-spin runs cover29 spins; the extended17-spin run includes a
+natural VS duel and the next paid spin with owner usable and faults0 throughout.
+Both captured rolling frames preserve all942 checked green-title pixels.
+
+Extended-run steady partial panel transfers average35.56FPS over1982 intervals.
+The126-interval VS subset averages27.582FPS, below target, with77.649ms worst
+partial interval. Bulk frame capture is excluded before the counter window.
+These measurements omit scene-entry/full transfers and do not establish minimum
+FPS, optical tearing acceptance or original GPU parity. Volume stayed1%, sound
+on, music off, with no reported audio underruns or preference/store writes.
+See [device evidence](../release/development-v0.2.9.json) for exact hashes. Quick-stop
 future semantics are implemented; original stop motion/phase futures still
 need connecting. Duel-feature scene ownership, full ordinary actor peers,
 Train foreground identity and full GPU material/stencil sampling are unfinished.

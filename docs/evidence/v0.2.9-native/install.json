@@ -1,0 +1,59 @@
+{
+  "installed": true,
+  "readback_verified": true,
+  "new_sha256": "a86c33172ffa8c239ca2a8cc49bb2327510e1884566ad881ccbaa155e871bf25",
+  "app_bytes": 1192016,
+  "aligned_envelope_bytes": 1196032,
+  "aligned_envelope_sha256": "ec094abef6c54684227abe50ff68334c5357a3fc28397b9551854987a24bb515",
+  "app_offset": "0x200000",
+  "selector_readback_sha256": "331d260675f2ec9462f4dc5eccc0702923a969d6eece339b37e8c9c240ca7780",
+  "migration_result": {
+    "dry_run": false,
+    "installed": true,
+    "programming_attempted": true,
+    "stage_verified": true,
+    "selector_verified": true,
+    "active_proof_verified": true,
+    "rollback_bytes_verified": false,
+    "rollback_active_nonce_proof": false,
+    "recovery_manifest_sha256": "b890f92f41178f6a29cb04b12f416ce2921c41d733ec41dcc9d443233fe85d16",
+    "errors": [],
+    "selector_programming_attempted": true,
+    "rom_halted": false,
+    "security_unchanged_after_first_trial": true,
+    "bootloader_antirollback_configuration": "UNKNOWN",
+    "post_final_boot_note": "No post-final-boot journal/eFuse snapshot; normal IDF no-version-advance policy is preflighted, not proof of arbitrary bootloader behavior",
+    "baseline_version": "0.2.8",
+    "continuous_rom_halt_verified": false
+  },
+  "native_trials": [
+    {
+      "contract": "mapped-partition+mapped-elf+nonce/v1",
+      "offset": 2097152,
+      "subtype": 16,
+      "elf_sha256": "dceffeca0b2ebecc06fd65158e1129a0b8b06bd4ab95ba17a9a6d1e4e72ca7f2",
+      "table_sha256": "01559cbfa7d900073bed5db41ed15543b878f2648f93eda3a347a10f53f85551",
+      "xip_psram": false,
+      "probe_error": null,
+      "nonce": "98c3b6530f8944557a93d5559d5c3a8d"
+    },
+    {
+      "contract": "mapped-partition+mapped-elf+nonce/v1",
+      "offset": 2097152,
+      "subtype": 16,
+      "elf_sha256": "dceffeca0b2ebecc06fd65158e1129a0b8b06bd4ab95ba17a9a6d1e4e72ca7f2",
+      "table_sha256": "01559cbfa7d900073bed5db41ed15543b878f2648f93eda3a347a10f53f85551",
+      "xip_psram": false,
+      "probe_error": null,
+      "nonce": "b64312761902fbecc307623d1a4ce270"
+    }
+  ],
+  "host_writes": [
+    "aligned OTA0 app envelope",
+    "inactive OTA selector sector1"
+  ],
+  "partition_table_written": false,
+  "host_journal_writes": false,
+  "recovery_app": "v0.2.8 retained at0xef0000; not actively booted during this install",
+  "scope": "Full staged bytes compared with candidate; protected-region checks and two actual mapped-slot/ELF fresh nonce proofs. Raw full-flash/save backups retained privately under work."
+}

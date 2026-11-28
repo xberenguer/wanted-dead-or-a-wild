@@ -1,6 +1,6 @@
 {
   "version": "0.2.9",
-  "status": "Compiled with connected VS owner; not flashed",
+  "status": "Installed; full staged readback, mapped boot proofs and quiet genuine paid-spin check pass; optical/reference and complete feature acceptance remain open",
   "source_equivalent_commit": "75f2022ab855f6e2b38f3ed2e5de412910bceb3b",
   "source": {
     "commit": "75f2022ab855f6e2b38f3ed2e5de412910bceb3b",
@@ -17,9 +17,13 @@
     "current_ota1_overflow_bytes": 77904
   },
   "installation": {
-    "installed": false,
-    "readback_verified": false,
-    "current_device_version": "0.2.8"
+    "installed": true,
+    "readback_verified": true,
+    "current_device_version": "0.2.9",
+    "evidence": "docs/evidence/v0.2.9-native/install.json",
+    "host_journal_writes": false,
+    "partition_table_written": false,
+    "selector_sector1_written": true
   },
   "checks": {
     "source_files_verified": 481,
@@ -28,13 +32,20 @@
     "core_evidence": "docs/evidence/v0.2.9-core/checks.json",
     "native_build_log": "docs/evidence/v0.2.9-native/sdk.log",
     "owner_log": "docs/evidence/v0.2.9-native/owner-tests.log",
-    "native_gameplay_fps": null,
+    "native_gameplay_fps": 35.56,
     "full_host_tests": 444,
     "full_host_executables": 67,
     "full_host_evidence": "docs/evidence/v0.2.9-native/all-host-tests.json",
     "read_only_baseline_evidence": "docs/evidence/v0.2.9-native/read-only-baseline.json",
     "full_flash_backup_bytes": 33554432,
-    "physical_asset_payloads_matched": 11
+    "physical_asset_payloads_matched": 11,
+    "host_tests": 444,
+    "host_evidence": "docs/evidence/v0.2.9-native/all-host-tests.json",
+    "standalone_tests": 40,
+    "standalone_evidence": "docs/evidence/v0.2.9-native/standalone-checks.json",
+    "native_evidence": "docs/evidence/v0.2.9-native/playback-vs-checks.json",
+    "native_smoke_passed": true,
+    "native_gameplay_fps_scope": "Bulk capture excluded before initial counters; steady partial transfers only, scene-entry/full frames omitted"
   },
   "scope": [
     "Each actual input/tick observes the same session; one update per animation traversal",
@@ -43,10 +54,11 @@
     "Quiet startup1percent and freshzero session retained"
   ],
   "limits": [
-    "Larger-slot installation guard still needs currentv0.2.8 baseline and candidate refresh; olderv7 guard must refuse this state",
-    "No native boot/mapping/FPS/optical/audio acceptance yet",
+    "Native steady partial-transfer cadence is not minimum FPS; scene-entry/full frames, physical tearing and optical/audio acceptance are unmeasured",
+    "VS steady partial transfers average27.582FPS across126 intervals, below30FPS; worst recorded partial interval77.649ms",
     "Fast-stop movement, feature-scene ownership and full actor peers remain incomplete",
-    "Original outcome probabilities unchanged/unrecovered"
+    "Original outcome probabilities unchanged/unrecovered",
+    "The older OTA1-only updater targets the recovery image, not this active OTA0 app; future updates require the appropriate guarded target"
   ],
   "evidence_sha256": {
     "docs/evidence/v0.2.9-native/owner-tests.log": "a9719cf87cd13765319ca4726999e75a65f2c4fc0840ba6dfa1434eba6a88277",
@@ -54,12 +66,70 @@
     "docs/evidence/v0.2.9-native/all-host-tests.json": "eb53a4700843ddf9db6e6dae5f373181918cc31bd48d54a53788780bebb83ef2",
     "docs/evidence/v0.2.9-native/all-host-tests.log": "b17574633fd313e3bb09b2aa43fd0c0f252857a43c6a2ec1cfcf380de8443f4e",
     "docs/evidence/v0.2.9-native/stack-static.json": "72b91854e0d7eaef9eed2f3becedb704e41f4197bfd683347688a0ea9752300e",
-    "docs/evidence/v0.2.9-native/read-only-baseline.json": "cd157f82a6f3ffe19e570f978d76aab681bc82aba7590e4c71b5b0b2f5f5c264"
+    "docs/evidence/v0.2.9-native/read-only-baseline.json": "cd157f82a6f3ffe19e570f978d76aab681bc82aba7590e4c71b5b0b2f5f5c264",
+    "docs/evidence/v0.2.9-native/playback-serial.log": "fa9cc096a8aef3cc5c7612500c02f030980d150c4c0621440c49427e7907e0c9",
+    "docs/evidence/v0.2.9-native/standalone-round_panel_layout.log": "12fbb83aae95f86c607805db30690a938452572367bd56b7346e7106747d4168",
+    "docs/evidence/v0.2.9-native/standalone-checks.json": "c0a4531f5f919ab16a15f3c7ff868a73c84c469c7f8ef007277a6b6cc8b7e3ff",
+    "docs/evidence/v0.2.9-native/standalone-cleanup-safety.log": "86794120640779cb671ba5e0c86a20ba9e34a1c58d875f22e893ed52afef9026",
+    "docs/evidence/v0.2.9-native/standalone-panel_worker-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/v0.2.9-native/standalone-panel_worker.log": "5a81900ddbd0dc2e258084e2055502680fa62f6513d34c51fdfa9cbfd48a1e2a",
+    "docs/evidence/v0.2.9-native/standalone-buttons-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/v0.2.9-native/playback-checks.json": "75a206fa39a4d16643a389c9929c0d3977fc656bf4588e02bdcfd5c10ef30211",
+    "docs/evidence/v0.2.9-native/standalone-frame_dump-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/v0.2.9-native/playback-vs-real-spin.rgb565": "2de1dcabe3179772caefd45b9d42dd9f21ab0e66e17dcdf1b697328567ee28ab",
+    "docs/evidence/v0.2.9-native/playback-vs-checks.json": "78d984504003997ba0e44cd34dd06335ab89eb4ab4fa50c3d2bb74243eb6cf15",
+    "docs/evidence/v0.2.9-native/standalone-round_panel_layout-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/v0.2.9-native/standalone-source-scene.log": "a29bebd122525874642bec418590a0135bf795bb6642fbb04d84840111863ba7",
+    "docs/evidence/v0.2.9-native/standalone-te_probe.log": "40f01a76759772372365fa3511658380cfa7edf64d4582553f8257d6ff36c190",
+    "docs/evidence/v0.2.9-native/standalone-native-order.log": "179cc3b207c7f3dc0b286197e38693fd15d7640afbb3263a3dc5fe9595a5b448",
+    "docs/evidence/v0.2.9-native/standalone-win-groups.log": "b8495fb23b6a64ab17b83e20b2b37558673dbccc6e38b050fbde5b4f09a98c92",
+    "docs/evidence/v0.2.9-native/standalone-frame_dump.log": "b7ae2f64bfdcb29759520e15534f22f80ef83a79724c954e5d5def9803fa6927",
+    "docs/evidence/v0.2.9-native/standalone-te_probe-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/v0.2.9-native/standalone-buttons.log": "92987d9e1e0117bd052755c84549993af8f9e8117dd40370c19c5666ad9a0b30",
+    "docs/evidence/v0.2.9-native/digest-calibration.json": "b2659ae4bc9b122c112d5b2b428244445494ae677d0dff85d5c4a97cf26d964d",
+    "docs/evidence/v0.2.9-native/playback-real-spin.rgb565": "f0ba04c736f351e775bf18e28cc3baea6feaef3013aff081d3045659a1c3d626",
+    "docs/evidence/v0.2.9-native/playback-vs-serial.log": "f8f8df6434450bedd0586318c84190c3c1537d0804a1df2a0cfa2979598e1668",
+    "docs/evidence/v0.2.9-native/install.json": "64f7b084ccdefc80112f6a0c8a109152f612f889d9645d101402a8659c25ce07",
+    "docs/evidence/v0.2.9-native/real-spin.png": "f71175a83242b016f9b9bd06e4513c49e941ddb4da57394d593cbbae99f36c25"
   },
   "static_stack": {
     "linked_cpu0_region_bytes": 140444,
     "owner_initialize_frame_bytes": 3392,
     "native_high_water_measured": false,
     "evidence": "docs/evidence/v0.2.9-native/stack-static.json"
+  },
+  "native_playback": {
+    "paid_spins": 17,
+    "vs_seen": true,
+    "next_paid_spin_after_vs": true,
+    "steady_motion": {
+      "intervals": 1982,
+      "total_us": 55736383,
+      "average_fps": 35.56
+    },
+    "vs_motion": {
+      "intervals": 126,
+      "total_us": 4568189,
+      "average_fps": 27.582
+    },
+    "worst_partial_motion_us": 77649,
+    "rolling_title": {
+      "green_pixels_matching_source": 942,
+      "crc32": "696f4fa8",
+      "sha256": "2de1dcabe3179772caefd45b9d42dd9f21ab0e66e17dcdf1b697328567ee28ab"
+    },
+    "audio_settings": {
+      "volume": "1",
+      "sound": "true",
+      "music": "false",
+      "turbo": "false"
+    },
+    "scope": "Genuine paid Base spins and native steady partial-frame counters; no original-odds/minimum-FPS/optical claim",
+    "separate_initial_paid_spins": 12
+  },
+  "native_capture": {
+    "file": "docs/evidence/v0.2.9-native/real-spin.png",
+    "source": "playback-vs-real-spin.rgb565",
+    "conversion": "RGB565LE bit replication only; actual first paid-spin native framebuffer, no optical/animated claim"
   }
 }

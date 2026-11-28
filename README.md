@@ -4,11 +4,11 @@ A Rust, offline, play-money recreation of **Wanted Dead or a Wild**. The current
 
 **Published version: v0.2.5 development preview.** [Firmware and release assets](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.5) · [Current build and device verification](release/current.json) · [Gameplay and gallery](docs/GAMEPLAY.md). The full-fidelity goal is unfinished.
 
-The connected Waveshare runs **v0.2.8**: clearer feature-buy controls and main-menu selection, with startup volume capped at **1%** while preserving mute. Full app readback and quiet fresh reboot pass. **34 UI states were checked; eight actual device frames matched every host-rendered pixel.** The image uses the existing app slot and retains the v0.2.7 gameplay runtime. **23 focused tests and 33 host preview reviews pass.** [Current device evidence](release/development-v0.2.8.json)
+The connected Waveshare runs **v0.2.9**, with retained VS reel ownership and moving body/numeric layers. Full staged app readback, two mapped boot proofs and quiet fresh startup pass. **29 actual paid spins across two runs** included a natural VS duel and the following paid spin without an owner fault. The extended run averaged **35.56 FPS** for steady partial panel transfers; its VS subset averaged **27.58 FPS**, below target. Scene-entry/full frames and physical tearing are outside that measurement. [Current device evidence](release/development-v0.2.9.json)
 
-The retained-reel/larger-slot runtime remains an uninstalled study. Published firmware and the gameplay GIFs below remain v0.2.5 until the scheduled v0.2.10 checkpoint.
+Published firmware and the gameplay GIFs below remain v0.2.5 until the scheduled v0.2.10 checkpoint. The earlier v0.2.8 image remains in the recovery slot.
 
-Development **v0.2.9** now includes source-tested VS holder ownership and translated body/numeric rendering. The native owner is wired and compiles at1,192,016 bytes; guarded larger-slot installation and device acceptance remain pending. [Scope and checks](docs/VS_OWNERSHIP.md)
+The 1,192,016-byte v0.2.9 image uses the existing larger OTA0 slot. Startup volume remains capped at **1%**, preserving mute; credits reset to zero each boot. All **444 host tests and 40 standalone tests** pass. Fast-stop motion, feature-scene ownership and complete reference/optical/audio acceptance remain unfinished. [Scope and checks](docs/VS_OWNERSHIP.md)
 
 ## Watch gameplay
 
@@ -25,6 +25,10 @@ These are **silent recordings of the published v0.2.5 Rust simulator on the host
 [Recording settings, seed and exact timings](docs/media/animations.json) · [Reproduce the recordings](docs/media/recorder/README.md)
 
 ## Native display captures
+
+**v0.2.9 actual paid-spin framebuffer** — the captured rolling frame preserves all 942 checked original green-title pixels. This is a native framebuffer capture, not a camera photo or animation recording.
+
+![Actual v0.2.9 paid-spin framebuffer](docs/evidence/v0.2.9-native/real-spin.png)
 
 **v0.2.8 menu focus — actual native framebuffer captures**
 

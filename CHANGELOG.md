@@ -1,10 +1,13 @@
 # Changelog
 
-## v0.2.9 — source development, not installed
+## v0.2.9 — installed, native Base/VS continuation checked
 
 - Integrate source-backed VS activation, callbacks, reset/disposal and same-registry next-spin ownership. Reject fresh seeding when prior VS ownership history is missing.
 - Add coherent body/numeric translation and detached-child suppression, preserving default compositor pixels and cache boundaries.
-- Twelve focused tests pass, including17 literal VS snapshots,12 quick-stop cases/49 snapshots,1390 frozen compositor cases and360 coverage cases. The actual firmware owner integration test also passes; a1,192,016-byte SDK candidate compiles. Guarded larger-slot installation, native acceptance and original fast-stop motion remain pending. [Scope](docs/VS_OWNERSHIP.md)
+- Twelve focused tests pass, including17 literal VS snapshots,12 quick-stop cases/49 snapshots,1390 frozen compositor cases and360 coverage cases. The actual firmware owner integration test passes; the complete suite passes444 host tests and40 standalone tests. [Scope](docs/VS_OWNERSHIP.md)
+- Install the1,192,016-byte SDK image in existing OTA0 at0x200000, retaining v0.2.8 at0xef0000. Full staged readback and two fresh mapped-slot/ELF nonce proofs pass; no partition-table or host journal writes.
+- Check29 genuine paid spins across two quiet runs, including a natural VS duel and next paid spin without owner faults. Both captured rolling frames preserve all942 checked green-title pixels. No reported audio underruns or rendering/store errors; saved volume1%, sound on, music off retained.
+- The extended run averages35.56FPS for steady partial panel transfers; the126-interval VS subset averages27.58FPS, with77.649ms worst partial interval. VS remains below30FPS. Full-frame/scene-entry cadence, optical/audio acceptance, original fast-stop motion and feature-scene ownership remain open.
 
 ## v0.2.8 — installed and UI-tested
 

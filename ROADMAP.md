@@ -6,15 +6,20 @@ The next 25 versions below are the current work order, starting at v0.2.6. They 
 
 ## Current checkpoint
 
-The device runs **v0.2.8**, app SHA `72c2f5dab83698eb41a763314df3b54d5e89cb5bb830128e9c2c43d811606b2f`
-(1,111,040 bytes), with full-slot readback, quiet1% fresh reboot and menu focus
-verified. All34 UI states were checked; eight native frames matched every
-current host-rendered pixel. See [device evidence](release/development-v0.2.8.json).
+The device runs **v0.2.9**, app SHA `a86c33172ffa8c239ca2a8cc49bb2327510e1884566ad881ccbaa155e871bf25`
+(1,192,016 bytes) in existing OTA0, with full staged readback, two mapped boot
+proofs and quiet1% fresh startup verified. Two actual paid-spin runs cover29
+spins, including a natural VS duel and next paid spin without owner faults.
+Both rolling captures preserve all942 checked green-title pixels.
+See [device evidence](release/development-v0.2.9.json). The v0.2.8 recovery image
+and its historical menu-focus evidence remain intact.
 
 The published GitHub release remains **v0.2.5** until the scheduled v0.2.10
-checkpoint. Development v0.2.9 now integrates source-tested VS holder lifetime
-and translated body/numeric rendering in the library; the native owner is wired and the1,192,016-byte SDK candidate compiles.
-Guarded larger-slot installation and native acceptance remain pending. [VS ownership](docs/VS_OWNERSHIP.md)
+checkpoint. v0.2.9 connects retained VS holder lifetime and translated body/numeric
+rendering to the native owner. The extended run averages35.56FPS for steady
+partial transfers; its VS subset averages27.58FPS over126 intervals, below30FPS,
+with77.649ms worst partial interval. Scene-entry/full transfers, optical/audio
+acceptance and complete feature ownership remain open. [VS ownership](docs/VS_OWNERSHIP.md)
 
 The corrected static Duel image is installed; its original four-second mascot loop, flicker/fades and complete entry choreography are unfinished. The genuine Train blue overlay still lacks its separate carriage/rails/fog/focus scene. Full ordinary wins, green paylines/countups, moving-object lifecycle/depth, other feature cinematics, lighting, audio synchronization and optical acceptance remain open. The historical corrected 25-glow Train sample averaged about **16.6 FPS**, below target. The final normal-mode instrumented Duel VS subset averaged about **28.23 FPS** over 254 intervals, with a 78.605 ms worst interval. The earlier 396abab sample (28.10 FPS over 380 intervals) remains historical; neither run measures heavy Train performance or establishes a minimum rate.
 
@@ -31,7 +36,7 @@ Original VS body, numeral motion and cue-routing scopes once allocated to v0.2.6
 | v0.2.6 | Profile frame times and audit unnecessary gameplay/save writes under fresh-zero boot, preserving preference durability. |
 | v0.2.7 | Improve memory/cache layout and asset loading within the measured device budget. |
 | v0.2.8 | Delivered clearer menu/bonus-buy focus and1% quiet startup on the existing app slot. |
-| v0.2.9 | Connect retained reel/VS ownership, movement, clipping and draw order; source/native wiring is checked and compiled; larger-slot installation and device acceptance remain. |
+| v0.2.9 | Installed retained VS ownership and translated layers; actual natural VS→next paid spin passes. Full fast-stop motion/feature ownership and optical acceptance remain. |
 | **v0.2.10** | **Connect source countups and original fonts; regular GitHub checkpoint.** |
 | v0.2.11 | Implement the authentic original preloader and progress presentation. |
 | v0.2.12 | Match the original startup splash/cards and quick continuation, retaining the requested device funding flow. |

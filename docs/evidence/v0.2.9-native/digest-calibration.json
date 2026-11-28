@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "scope": "Read-only timing/correctness calibration against prior full physical raw readbacks; current installer unchanged",
+  "flash_programming_requested": false,
+  "spans": [
+    {
+      "name": "lower-prefix",
+      "offset": "0x800000",
+      "bytes": 65536,
+      "actual_md5": "73e5e344b6e874484a8b9495f5bc368d",
+      "reference_sha256": "f69ff774c983af0573b121d132f1804bfd854721946f066bcb171e9fc1652069",
+      "seconds": 0.2064
+    },
+    {
+      "name": "upper-prefix",
+      "offset": "0x1000000",
+      "bytes": 65536,
+      "actual_md5": "f900a766beb99b16f62990b8f354073c",
+      "reference_sha256": "99b0f4999628fc039782ac4b3e2ecb1cb4fdf71c7723e1e50de48207d32b2a9b",
+      "seconds": 0.2065
+    },
+    {
+      "name": "upper-last-page",
+      "offset": "0x1ff0000",
+      "bytes": 65536,
+      "actual_md5": "735d6f0912e6d0e61d5a4a403cc03c4f",
+      "reference_sha256": "a7d3486c52f82af76eefdedba31381e19ac6cad73fe70a00be92ae204c60c460",
+      "seconds": 0.2064
+    },
+    {
+      "name": "active-app",
+      "offset": "0x200000",
+      "bytes": 1192016,
+      "actual_md5": "9e24e8b580bc46083aa6b4f7e477c071",
+      "reference_sha256": "a86c33172ffa8c239ca2a8cc49bb2327510e1884566ad881ccbaa155e871bf25",
+      "seconds": 3.7122
+    },
+    {
+      "name": "lower-bank",
+      "offset": "0x800000",
+      "bytes": 5636096,
+      "actual_md5": "4a1db7a645f30094d3a4d58dc7680234",
+      "reference_sha256": "00f042d7088511c6c50039376646b3dccc03b68b021eee2a51fc485548747714",
+      "seconds": 17.5406
+    },
+    {
+      "name": "upper-bank",
+      "offset": "0x1000000",
+      "bytes": 16777216,
+      "actual_md5": "722906e552a70284c224c06b30e9a87f",
+      "reference_sha256": "d7d4d7cf307fa0d4e562e738895d8db5da4e10c3f85529b018b2355f8c22ee19",
+      "seconds": 52.2083
+    }
+  ]
+}

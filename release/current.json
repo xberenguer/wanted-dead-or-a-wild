@@ -202,10 +202,10 @@
   },
   "record_role": "Published v0.2.5 release evidence; latest_device identifies a later local device installation without relabelling old captures.",
   "latest_device": {
-    "version": "0.2.8",
-    "firmware_sha256": "72c2f5dab83698eb41a763314df3b54d5e89cb5bb830128e9c2c43d811606b2f",
+    "version": "0.2.9",
+    "firmware_sha256": "a86c33172ffa8c239ca2a8cc49bb2327510e1884566ad881ccbaa155e871bf25",
     "installed": true,
     "readback_verified": true,
-    "evidence": "release/development-v0.2.8.json"
+    "evidence": "release/development-v0.2.9.json"
   }
 }
