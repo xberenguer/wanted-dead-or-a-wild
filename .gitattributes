@@ -1,3 +1,6 @@
 # Keep raw verification transcripts byte-for-byte, including ROM CRLF lines.
 release/*.log -text -whitespace
 docs/evidence/**/*.log -text -whitespace
+
+# Raw pixel/golden fixtures must retain their exact byte representation.
+docs/evidence/**/*.bin binary
