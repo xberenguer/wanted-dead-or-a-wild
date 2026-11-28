@@ -4,6 +4,7 @@
 //! Measurement must be resolved from real resource/world bounds at the exposed
 //! subtree callback; no guessed width or fixed number of elapsed milliseconds.
 pub mod fit;
+pub mod layer;
 pub mod numbers;
 pub mod owners;
 pub mod placement;

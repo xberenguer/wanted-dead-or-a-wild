@@ -1,0 +1,104 @@
+{
+  "version": "0.2.12 in development, not flashed",
+  "source_base_commit": "5ed99d5fcdadab99f98ecd75e0e77b8d0efede94",
+  "host": {
+    "passed": true,
+    "tests": 524,
+    "executables": 81,
+    "failed": 0,
+    "ignored": 0,
+    "warning_clean": false,
+    "command": "CARGO_PROFILE_TEST_OPT_LEVEL=1 CARGO_PROFILE_TEST_DEBUG=0 cargo +stable test --locked --offline --all-targets --features rng-self-test --target-dir ../../work/v012-layer-host-build",
+    "final_inputs_unchanged": true
+  },
+  "reference": {
+    "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+    "connected_layer_resource_cases": 126,
+    "connected_layer_resource_frames": 6957,
+    "summary_currency_cases": 243,
+    "summary_fixture_manifest_sha256": "c4f6adcae7f35effde6e582c77d3bc618ff9ff776e988a006e3f671b87c0c2e8",
+    "summary_zero_base_from_literal_constructor": true,
+    "scope": "Original-code resource/summary behavior under declared harness leaves; no original GPU or server outcome claim"
+  },
+  "native_input_bridge": {
+    "actual_host_paid_or_train_purchased_round_captures": 64,
+    "context_combinations_per_capture": 4,
+    "vs_win_groups_included": true,
+    "all_requested_win_or_summary_inputs_checked": true,
+    "complete_game_rng_credits_unchanged": true,
+    "genuine_paid_summary_with_real_text_start_gate_and_tail": true,
+    "other_backend_and_timer_futures_in_bridge_test": "Controlled; not whole-native-game admission or timing"
+  },
+  "xtensa": {
+    "passed": true,
+    "warnings_denied": true,
+    "target": "xtensa-esp32s3-none-elf",
+    "command": "CARGO_TARGET_DIR=../../../work/v012-layer-xtensa-build RUSTFLAGS=-Dwarnings cargo +roulette-esp rustc --manifest-path Cargo.toml --release --offline --locked --lib -- --emit=asm",
+    "command_cwd": "work/v012-text-integration/layer-xtensa",
+    "bytes": {
+      "Layer<32,64>": 283640,
+      "Run": 2584,
+      "Award": 880
+    },
+    "layer_alignment": 8,
+    "wrapper_stack_bytes": {
+      "initialize": 32,
+      "registration": 16464,
+      "run_admit": 2624,
+      "run_next": 176
+    },
+    "scope": "no_std library codegen and emitted wrapper frames; not SDK-linked firmware, live allocation, total stack high water or device performance"
+  },
+  "device": {
+    "last_verified_installed_version": "0.2.11",
+    "live_checked_this_checkpoint": false,
+    "new_sdk_firmware_built": false,
+    "new_firmware_flashed": false
+  },
+  "publication": {
+    "last_recorded_checkpoint": "0.2.10",
+    "next_checkpoint": "0.2.20",
+    "pushed_this_checkpoint": false,
+    "readme_guides_screenshots_graphics_recorded_gifs_required_every_tenth_version": true
+  },
+  "remaining": [
+    "Full source-ordered tile/line/VS-overlay backend and actual native draw/model/camera adapter.",
+    "Real selected-future completion into Game Award/Ready; old Game Award timing remains unchanged.",
+    "Tier/publication/audio routing, other cinematic/capped handlers and fast-stop.",
+    "Native timing, optical/audio checks and remaining sub-30FPS paths.",
+    "Original proprietary server probabilities and reel strips unavailable."
+  ],
+  "cache_cleanup": {
+    "host": {
+      "reclaimed_bytes": 1843200000,
+      "free_after_bytes": 9461760000
+    },
+    "xtensa": {
+      "reclaimed_bytes": 81920000,
+      "free_after_bytes": 9543680000
+    },
+    "aged_scan": {
+      "eligible": 0,
+      "skipped": 4,
+      "free_bytes": 9543680000
+    }
+  },
+  "evidence_sha256": {
+    "aged-cache-plan.json": "cd87477a8f23ccbcc0465fe458e64017056fa89a347f3b7e183054fe330fd836",
+    "checked-inputs.json": "f8875697a05e8ddadd704f104189d037e4cfacf348bdbd82c4d699da81a84462",
+    "host-all-targets.log": "848b212502e173cb83a019614fd0216e63c1abc9752181e3d80cdbfd56949eb9",
+    "host-cache-cleanup.json": "1c2e796c0749b30c221b6e9992740c292642976297ae5257d062f917f3058579",
+    "host-connected.log": "df861f338e73135bf152660390a3022dcce774d75cbdf1c9cb7169b82917b098",
+    "host-executable-archive.json": "73a5051f6cb3bf6c138828a11444f79d3e18e37e75e9690142cd5d60036df328",
+    "recorded-release-check.log": "e9bc4f44d8e6236f6c5ed14025fa5bf3e65ab41b021eae163522065f538315a4",
+    "summary-source-replay.log": "13286c5ddd70b4426028aded184df0b02e50ae8f5a7a6faae3884c3c10617218",
+    "target-check-Cargo.lock": "afc86616916fe1501ec05ff3ca7551e5020c4974e44fd1725ccb034715c5bfac",
+    "target-check-Cargo.toml": "456354ae0185edc096f92bcd923aebacc989f7a5d1fdcb792196890dbc0bd4f4",
+    "target-check-config.toml": "1bd61981f4816fc84f2567f90a32c57c7982f8290ac76f9742358262a76b9821",
+    "target-check-lib.rs": "b18fdebc1c72be1fe38395e6697939b964e0c811082a7d84241445bf520c2792",
+    "unchanged-local-evaluator.log": "664091fc0f9faa6b607971b86e4476205927359f3e9d09eac1383b8c86251d86",
+    "xtensa-cache-cleanup.json": "ec60d0cbe45097d2c300df3f61598136946d2f760462b245993dc46fac13d62c",
+    "xtensa-check.log": "a0d8b95c3d4046c2d3e4d08cf2cbab20a92f08e7f181171841700fb4f826df88",
+    "xtensa-connected-text.s": "e4e01c914652d126ba0914a2ff0d4f92617cc8b87bd4a25ad4e74ec6874b798b"
+  }
+}

@@ -1,0 +1,21 @@
+   Compiling wanted-round v0.2.12 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [optimized] target(s) in 1.22s
+     Running tests/text_layer.rs (../../work/v012-layer-host-build/debug/deps/text_layer-add97f97f378a78a)
+
+running 3 tests
+test geometry_fault_latches_before_a_future_can_be_retried_as_complete ... ok
+test shared_layer_preserves_delayed_birth_order_duplicate_tails_and_stale_handle_isolation ... ok
+test retained_owner_resources_match_all_6957_original_frames_with_actual_registration_timers ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/win_run.rs (../../work/v012-layer-host-build/debug/deps/win_run-d6a2b58b030b47d2)
+
+running 4 tests
+test source_summaries_preserve_full_grid_zero_base_and_per_win_f64_addition ... ok
+test waiting_tokens_and_cancellation_cannot_resolve_another_captured_round ... ok
+test genuine_paid_summary_drives_real_retained_text_until_its_start_gate_and_natural_disposal ... ok
+test actual_paid_and_purchased_train_awards_bind_all_source_requests_without_financial_mutation ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+

@@ -1,0 +1,21 @@
+{
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "scope": "Literal original ordinary summarizeWins and Za constructor; literal sequenceWins currency/factor prefix stops before financial mutation. Grid, Int64, copy and tier lookup leaves explicit. No original probabilities or whole-game renderer claim.",
+  "functions": {
+    "summary": {
+      "source": "summarizeWins:function(e,t,n,i){null==n&&(n=!1),null==t&&(t=!1);for(var p=this,s=(_=this._model.get_width())*(d=this._model.get_height()),a=[],r=0;r<s;)++r,a.push(t);for(var l=\"\",n=(new el(_,d,a).forEach(function(e,t,n){return l+=e?\"1\":\"0\",e}),new Za(i,l,null,\"0\",\"0\",\"0\",0,null,null,null,null,null,null,!0,null)),o=new Array(e.length),a=0,r=e.length;a<r;){for(var h=a++,u=X.copy(e[h]),c=u.mask,_=p._model.get_width(),d=p._model.get_height(),m=c.split(\"\"),f=new Array(m.length),g=0,x=m.length;g<x;){var A=g++;f[A]=\"1\"==m[A]}o[h]={mask:new el(_,d,f),winAmount:Rg.parseString(u.winAmount),count:tr.parseInt(u.count),winFactor:u.winFactor}}return sr.reduce(o,function(t,e){for(var i=t.mask,n=p._model.get_width(),s=p._model.get_height(),a=i.split(\"\"),r=new Array(a.length),l=0,o=a.length;l<o;){var h=l++;r[h]=\"1\"==a[h]}var n=new el(n,s,r),u=e.mask,i=\"\",s=(n.mapToGrid(function(e,t){return!(null==e||!e)||null!=(e=u.mData[t.y*u.mW+t.x])&&e}).forEach(function(e,t,n){return i+=e?\"1\":\"0\",e}),t.mask=i,Rg.parseString(t.winAmount)),n=e.winAmount,c=n.high+s.high|0,_=n.low+s.low|0,d=(Eg.ucompare(_,n.low)<0&&(++c,c|=0),new Fg(c,_));return s=null==d?\"null\":(n=e.winAmount,c=n.high+s.high|0,Eg.ucompare(_=n.low+s.low|0,n.low)<0&&(++c,c|=0),d=new Fg(c,_),Dg.toString(d)),t.winAmount=s,t.count=tr.string(tr.parseInt(t.count)+e.count),t.winFactor+=e.winFactor,t.tier=Vn.findIndex(p._model.tiers,function(e){return e.val>=t.winFactor}),t.tier=-1==t.tier?p._model.tiers.length-1:t.tier,t},n)}",
+      "sha256": "9e227e2232fa2a48543ce36af1a5eabad93f16ff0840841104f75a6be635603d",
+      "utf8_offset": 1354388
+    },
+    "constructor": {
+      "source": "function Za(e,t,n,i,s,a,r,l,o,h,u,c,_,d,p){this.paylineIds=[],this.merged=null,this.ways=null,this.stacks=null,this.reel=null,this.pos=null,this.stick=null,this.tier=null,this.winFactor=null,this.baseWinAmount=null,this.winMultipliers=null,this.symbol=e,this.mask=t,null!=n&&(this.winMultipliers=n),null!=i&&(this.baseWinAmount=i),this.winAmount=s,this.count=a,null!=r&&(this.winFactor=r),null!=l&&(this.tier=l),null!=o&&(this.stick=o),null!=h&&(this.pos=h),null!=u&&(this.reel=u),null!=c&&(this.stacks=c),null!=_&&(this.ways=_),null!=d&&(this.merged=d),null!=p&&(this.paylineIds=p)}",
+      "sha256": "24b917b8ec270c12113f19338eedd373f6b2d5fbb23b851497900764e66fa9d7",
+      "utf8_offset": 235031
+    },
+    "currency_prefix": {
+      "source": "function(t){var e,n=Rg.parseString(null==t.winAmount?\"null\":\"\"+t.winAmount),i=Dg.divMod(n,new Fg(0,100)),s=(e=>{for(;e.length<2;)e=\"0\"+e;return e})(Dg.toString(i.modulus)),a=parseFloat((null==i.quotient?\"null\":Dg.toString(i.quotient))+\".\"+s),i=Dg.divMod(_._casinoModel.betAmount,new Fg(0,100)),s=(e=>{for(;e.length<2;)e=\"0\"+e;return e})(Dg.toString(i.modulus)),i=parseFloat((null==i.quotient?\"null\":Dg.toString(i.quotient))+\".\"+s);t.winFactor=a/i,t.tier=Vn.findIndex(_._model.tiers,function(e){return e.val>=t.winFactor}),t.tier=-1==t.tier?_._model.tiers.length-1:t.tier}",
+      "sha256": "acfd1c77d700e6815f953bdbad1f8fc83ba2bfd84495c6fab8c3d5f5722f9a2c",
+      "utf8_offset": 1349236
+    }
+  }
+}

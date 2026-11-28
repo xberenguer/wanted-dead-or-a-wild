@@ -93,6 +93,21 @@ including its pinned no_std libm dependency, typechecks for
 
 ## Remaining live integration
 
+`text_presentation::layer::Layer` now owns the shared registration queues and
+their actual retained resources together. It applies geometry callbacks before
+returning events, so a callback can safely enable a new source future during
+the same traversal. Birth order remains the actual callback order; duplicate
+keys retain the previous entity's tail, and stale native handles cannot target
+a reused slot. Removed resources retire with their actor. A resource/geometry
+failure latches the layer rather than retrying it as a completed future.
+
+The same 126 cases / 6,957 original resource frames now pass through this
+connected layer with the actual registration timers, not only standalone
+actors. Its arena initializes in place; emitted Xtensa code measures 283,640
+bytes at alignment 8 for 32 text owners, with a 32-byte initializer wrapper.
+These are ABI/codegen measurements, not live PSRAM allocation or whole-call-tree
+stack acceptance. One exercised registration wrapper uses 16,464 stack bytes.
+
 The connected native reel session now captures `Award.wins` once per admitted
 run, together with its actual frozen pooled bindings. The `win_events` adapter
 validates the local evaluation, expands actual VS columns as the evaluator did,
@@ -103,6 +118,25 @@ rounded payout to guess a base amount. Native line/multiplier order remains an
 explicit local policy, not recovered original server ordering. Duel/Dead/
 Showdown and capped presentation contracts remain separate; their unsupported
 ordinary conversion does not invent replacement events.
+
+`win_run::Run` binds the existing original sequencer to that captured Award,
+including its frozen mode, full u64 reveal token and actual pooled bindings.
+Its callback generation remains separate; no reveal identity is truncated to
+fit a sequencer token. Each Show carries its exact selected grouped win or
+ordinary summary. The summary has null symbol/multipliers, literal zero base
+amount, all 25 centering bits, summed counts/cents and the source's ordered sum
+of per-win floating-point factors. It does not divide the final total to guess
+that factor. [243 original-code summary cases](../tests/fixtures/win_run/README.md)
+cover those boundaries.
+
+Sixty-four genuine local paid/Train-purchase rounds pass adapter checks under
+all four independent turbo/super flag combinations, including actual VS wins.
+One genuine small paid win connects its selected summary text to the retained
+layer: the actual shared-queue text gate releases the matching sequencer token,
+while the visible tail remains until natural disposal. Other timer/renderer
+futures in these bridge checks are explicitly controlled. This is not a claim
+that the full native renderer or Game Award phase uses the new gate already.
+[Exact checkpoint evidence](evidence/v0.2.12-connected-text/README.md)
 
 The new placement helper executes the original mask bounding-area midpoint,
 grid position arithmetic and `gd.start` Z addition. All eleven registration
@@ -122,8 +156,8 @@ The configured completion override is a separate gate; it does not end those
 visible actors. `gd.end` waits for showTrigger, starts the authored end tweens
 and disposes only when they complete.
 
-The new retained actor owner still needs connecting to the actual ordinary win
-coordinator and native draw pass. It must preserve per-line versus full-grid
+The connected retained text layer and Award-bound sequencer still need the
+complete ordinary visual backend and native draw pass. They must preserve per-line versus full-grid
 summary centers, actual model/camera inputs to resource fitting, number formatting/retained centering,
 multiplied sequencing, run-token isolation, real completion gates and surviving
 tails across new spins. Zero scale/alpha is an invisible pose to skip drawing,

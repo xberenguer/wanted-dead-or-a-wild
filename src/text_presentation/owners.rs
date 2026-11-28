@@ -193,6 +193,11 @@ impl<const N: usize, const T: usize> Owners<N, T> {
     pub fn snapshot(&self, h: Handle) -> Option<Snapshot> {
         self.entry(h).ok()?.actor.as_ref().map(Actor::snapshot)
     }
+    /// Resource callbacks resume this same actor before the next source future
+    /// is drained. Only the retained resource layer uses this mutable access.
+    pub(crate) fn actor_mut(&mut self, h: Handle) -> Result<&mut Actor, Error> {
+        self.entry_mut(h)?.actor.as_mut().ok_or(Error::State)
+    }
     pub fn resolve_measurement(&mut self, h: Handle, b: countup::Bounds) -> Result<(), Error> {
         self.entry_mut(h)?
             .actor

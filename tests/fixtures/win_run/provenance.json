@@ -1,0 +1,7 @@
+{
+  "source_export_sha256": "3faef48aa354d0f460ef88470fedb7b984e083e1ce98006fcc36a2574e2b98fa",
+  "cases": 243,
+  "bytes": 49852,
+  "fixture_sha256": "5ed16ff09474de4f45ae54764269e328827a0ead410e17802af4d67f0fd746fe",
+  "baseline": "Frozen solely from original JavaScript before Rust assertions; no Rust output used"
+}

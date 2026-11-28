@@ -13,6 +13,7 @@ enum Pending {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Award {
     pub token: u64,
+    pub mode: Mode,
     pub bindings: Bindings,
     pub landed: producer::Grid,
     pub total: u64,
@@ -459,6 +460,7 @@ impl<const N: usize, const E: usize> Session<N, E> {
                 }
                 self.award = Some(Award {
                     token: self.run,
+                    mode: g.mode,
                     bindings,
                     landed: self.landed,
                     total: g.last_win,
