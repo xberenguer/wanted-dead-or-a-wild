@@ -1,0 +1,25 @@
+     Locking 11 packages to latest Rust 1.93.0 compatible versions
+   Compiling typenum v1.20.1
+   Compiling libc v0.2.191
+   Compiling libm v0.2.16
+   Compiling wanted-round v0.2.16 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+   Compiling cfg-if v1.0.5
+   Compiling hybrid-array v0.4.15
+   Compiling cpufeatures v0.3.1
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.1
+   Compiling wanted-row-adoption-check v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/row-output/adopted-scene)
+    Finished `dev` profile [optimized] target(s) in 7.14s
+     Running `work/row-output/adopted-build/debug/scene`
+{"mode":0,"passed":true,"compared":217156,"mismatches":0,"fragments":138140,"shaded":50733,"logical_taps":202932,"rows":466,"polls":1137,"sha256":"a5cb1a1e9daebea1ed102b132e94bd5649f029d13fb2b8f59a8ff89effa5404c"}
+{"mode":1,"passed":true,"compared":217156,"mismatches":0,"fragments":138140,"shaded":50733,"logical_taps":202932,"rows":466,"polls":1030,"sha256":"a5cb1a1e9daebea1ed102b132e94bd5649f029d13fb2b8f59a8ff89effa5404c"}
+{"rgba8_check":true,"compared":434312,"mismatches":0,"errors":0}
+   Compiling wanted-round v0.2.16 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+   Compiling wanted-row-adoption-check v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/row-output/adopted-scene)
+    Finished `dev` profile [optimized] target(s) in 5.98s
+     Running `work/row-output/adopted-build/debug/scene`
+{"mode":0,"passed":true,"compared":217156,"mismatches":0,"fragments":138140,"shaded":50733,"logical_taps":202932,"rows":466,"polls":1137,"sha256":"a5cb1a1e9daebea1ed102b132e94bd5649f029d13fb2b8f59a8ff89effa5404c"}
+{"mode":1,"passed":true,"compared":217156,"mismatches":0,"fragments":138140,"shaded":50733,"logical_taps":202932,"rows":466,"polls":1030,"sha256":"a5cb1a1e9daebea1ed102b132e94bd5649f029d13fb2b8f59a8ff89effa5404c"}
+{"rgba8_check":true,"compared":434312,"mismatches":0,"errors":0}

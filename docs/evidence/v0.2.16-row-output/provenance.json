@@ -1,0 +1,16 @@
+{
+  "scope": "Native kernel and private row core frozen; portable include/dependency paths only changed. Independent callback baseline is the preceding unchanged c33f1ce frozen profile.",
+  "baseline_source_commit": "c33f1ce",
+  "private_version": "0.2.16-output.1",
+  "production_change": "Single-row Primitive API only; compositor not live Game",
+  "frozen_source": {
+    "host/profile/Cargo.toml": "d3935a43af42173cd065e859d6365d975d511a1dce18d1207ba342899ff236ec",
+    "host/profile/LICENSE": "2bf4fe1a37e545c3b4f7bfaa2326c99f153af32ef8d112fbaa4bff7fb2a575bd",
+    "host/profile/src/lib.rs": "44bef9607404ca710892573c1fcfd35ddb9d03cdf3b7d9217c6580f49f3ef974",
+    "host/profile/src/symbol_scene/gpu_profile.rs": "b7168381d516ed3891e51f8c0e26b4325da0baf90911d68496b33f27a845ada8",
+    "host/profile/src/symbol_scene/gpu_profile/sampling.rs": "408da0b59c5b017adf1bbe2d6c50b5db5517e8f6482609560210dc5d9688b98b",
+    "host/profile/src/symbol_scene/gpu_profile/fma.rs": "feb173c75b69497ddf1b7d5ea96892613e525fdaefe8e0bf91e52daa83fd8e57",
+    "host/profile/src/symbol_scene/gpu_profile/clipping.rs": "519fa73dad412cda0c7b4d76de8724fdfbd6fbef323c7371f06f5e5ffb7addc1",
+    "host/profile/src/symbol_scene/gpu_profile/sampling/paged.rs": "7e0f72e5847675dc98b1777f71a6754c8ccb2fd9e20dff53f5d44efcd88e52af"
+  }
+}

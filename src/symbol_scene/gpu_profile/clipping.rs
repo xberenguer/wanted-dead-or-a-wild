@@ -165,6 +165,25 @@ impl Primitive {
             .draw_rows_in(|y| self.span(y), visit)
             .map(|work| work.fragments)
     }
+    /// Emit only the exact callbacks from one admitted scanline.
+    /// Call rows in order and retain per-pixel primitive order when composing.
+    /// Out-of-range rows are empty; retain FCR and discard partial output on error.
+    pub fn draw_row<E>(
+        &self,
+        y: usize,
+        visit: impl FnMut(usize, usize, [f32; 2]) -> Result<(), E>,
+    ) -> Result<usize, DrawError<E>> {
+        let Ok(y) = i32::try_from(y) else {
+            return Ok(0);
+        };
+        let b = self.interpolation.bounds;
+        if y < b[1] || y >= b[3] {
+            return Ok(0);
+        }
+        self.interpolation
+            .draw_rows_range(y, y + 1, |y| self.span(y), visit)
+            .map(|w| w.fragments)
+    }
     fn span(&self, y: i32) -> Option<(i32, i32)> {
         if self.edge_count < 3 {
             return None;

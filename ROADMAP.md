@@ -14,6 +14,10 @@ The experimental [artwork profile](docs/evidence/v0.2.16-artwork-profile/README.
 
 Original countup/native win orchestration remains unfinished. Its earlier tentative v0.2.10 allocation moved while RNG integration, source ownership, startup controls and requested UI fixes were completed. Version numbers do not establish that a planned feature shipped.
 
+The later [gather experiment](docs/evidence/v0.2.16-artwork-gather/README.md) stays diagnostic: grouping alone is slower; grouped reads with a last-page cache save only 0.57% against the same-image baseline. All six full frames and 21,715,600 separately checked native Float32 words match the original. The later row-output experiment is described below; full-game integration and 30 FPS are still open.
+
+The [row-output prototype](docs/evidence/v0.2.16-row-output/README.md) measures 487.73 → 451.10 ms including RGB565 output (7.51% less time in one image). All four full outputs and both separate RGBA8 frames match. The row primitive API is adopted after 38 focused checks in each configuration; the fixed-scene compositor is not live Game. Exact normal v0.2.16 and saved 10% volume are restored. Next, address shader/sample cost and general row/asset ownership without changing original output.
+
 ## Work order through v0.2.35
 
 This is a provisional work order, not a promise of completion in a specific patch. Source findings, dependencies and actual device results may split or move tasks. Performance work continues throughout. All evidenced screens/transitions remain in scope; unavailable server configuration stays explicit.

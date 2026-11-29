@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "unchanged_fixture_files": 287,
+  "checked_local_links": 168,
+  "default_checks": 38,
+  "s3_fma_checks": 38,
+  "full_suite_repeated": false,
+  "existing_math_audit_gate_passed": true
+}

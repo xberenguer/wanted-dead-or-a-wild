@@ -1,0 +1,270 @@
+     Locking 10 packages to latest Rust 1.93.0 compatible versions
+   Compiling typenum v1.20.1
+   Compiling libc v0.2.191
+   Compiling libm v0.2.16
+   Compiling cfg-if v1.0.5
+   Compiling hybrid-array v0.4.15
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling cpufeatures v0.3.1
+   Compiling wanted-gather-frozen-profile v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/docs/evidence/v0.2.16-artwork-gather/host/profile)
+warning: unexpected `cfg` condition value: `fp`
+ --> profile/src/symbol_scene/gpu_profile/fma.rs:7:5
+  |
+7 |     target_feature = "fp"
+  |     ^^^^^^^^^^^^^^^^^----
+  |                      |
+  |                      help: there is a expected value with a similar name: `"fp8"`
+  |
+  = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition value: `fp`
+  --> profile/src/symbol_scene/gpu_profile/fma.rs:25:5
+   |
+25 |     target_feature = "fp"
+   |     ^^^^^^^^^^^^^^^^^----
+   |                      |
+   |                      help: there is a expected value with a similar name: `"fp8"`
+   |
+   = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `fp`
+  --> profile/src/symbol_scene/gpu_profile/fma.rs:35:5
+   |
+35 |     target_feature = "fp"
+   |     ^^^^^^^^^^^^^^^^^----
+   |                      |
+   |                      help: there is a expected value with a similar name: `"fp8"`
+   |
+   = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `fp`
+  --> profile/src/symbol_scene/gpu_profile/fma.rs:51:5
+   |
+51 |     target_feature = "fp"
+   |     ^^^^^^^^^^^^^^^^^----
+   |                      |
+   |                      help: there is a expected value with a similar name: `"fp8"`
+   |
+   = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.1
+warning: `wanted-gather-frozen-profile` (lib) generated 4 warnings
+   Compiling wanted-gather-reproduction v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/docs/evidence/v0.2.16-artwork-gather/host)
+warning: method `extent` is never used
+  --> kernel/paged.rs:75:12
+   |
+32 | impl<'a> Paged<'a> {
+   | ------------------ method in this implementation
+...
+75 |     pub fn extent(&self) -> [usize; 2] {
+   |            ^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `wanted-gather-reproduction` (bin "properties") generated 1 warning
+    Finished `dev` profile [optimized] target(s) in 3.53s
+     Running `work/artwork-gather/public-build/debug/properties`
+{"passed":true,"scalar_and_grouped_and_cached_results_identical":true,"sample_comparisons":2012664,"source_lifetime_and_cache_revisit_checks":true}
+warning: unexpected `cfg` condition value: `fp`
+ --> profile/src/symbol_scene/gpu_profile/fma.rs:7:5
+  |
+7 |     target_feature = "fp"
+  |     ^^^^^^^^^^^^^^^^^----
+  |                      |
+  |                      help: there is a expected value with a similar name: `"fp8"`
+  |
+  = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition value: `fp`
+  --> profile/src/symbol_scene/gpu_profile/fma.rs:25:5
+   |
+25 |     target_feature = "fp"
+   |     ^^^^^^^^^^^^^^^^^----
+   |                      |
+   |                      help: there is a expected value with a similar name: `"fp8"`
+   |
+   = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `fp`
+  --> profile/src/symbol_scene/gpu_profile/fma.rs:35:5
+   |
+35 |     target_feature = "fp"
+   |     ^^^^^^^^^^^^^^^^^----
+   |                      |
+   |                      help: there is a expected value with a similar name: `"fp8"`
+   |
+   = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `fp`
+  --> profile/src/symbol_scene/gpu_profile/fma.rs:51:5
+   |
+51 |     target_feature = "fp"
+   |     ^^^^^^^^^^^^^^^^^----
+   |                      |
+   |                      help: there is a expected value with a similar name: `"fp8"`
+   |
+   = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: `wanted-gather-frozen-profile` (lib) generated 4 warnings
+   Compiling wanted-gather-reproduction v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/docs/evidence/v0.2.16-artwork-gather/host)
+warning: function `fetch` is never used
+  --> float_scene.rs:47:4
+   |
+47 | fn fetch(x: usize, y: usize) -> Result<[u8; 4], ()> {
+   |    ^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `sampler_rejects_unsupported_inputs_and_preserves_texel_errors` is never used
+   --> float_scene.rs:124:4
+    |
+124 | fn sampler_rejects_unsupported_inputs_and_preserves_texel_errors() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `extent` is never used
+  --> kernel/paged.rs:75:12
+   |
+32 | impl<'a> Paged<'a> {
+   | ------------------ method in this implementation
+...
+75 |     pub fn extent(&self) -> [usize; 2] {
+   |            ^^^^^^
+
+warning: `wanted-gather-reproduction` (bin "float-scene") generated 3 warnings
+    Finished `dev` profile [optimized] target(s) in 0.51s
+     Running `work/artwork-gather/public-build/debug/float-scene`
+{"passed":true,"original_preblend_float_words":21715600,"original_blended_pixels":217156,"grouped_and_cached_exact":true}
+warning: unexpected `cfg` condition value: `fp`
+ --> profile/src/symbol_scene/gpu_profile/fma.rs:7:5
+  |
+7 |     target_feature = "fp"
+  |     ^^^^^^^^^^^^^^^^^----
+  |                      |
+  |                      help: there is a expected value with a similar name: `"fp8"`
+  |
+  = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition value: `fp`
+  --> profile/src/symbol_scene/gpu_profile/fma.rs:25:5
+   |
+25 |     target_feature = "fp"
+   |     ^^^^^^^^^^^^^^^^^----
+   |                      |
+   |                      help: there is a expected value with a similar name: `"fp8"`
+   |
+   = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `fp`
+  --> profile/src/symbol_scene/gpu_profile/fma.rs:35:5
+   |
+35 |     target_feature = "fp"
+   |     ^^^^^^^^^^^^^^^^^----
+   |                      |
+   |                      help: there is a expected value with a similar name: `"fp8"`
+   |
+   = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `fp`
+  --> profile/src/symbol_scene/gpu_profile/fma.rs:51:5
+   |
+51 |     target_feature = "fp"
+   |     ^^^^^^^^^^^^^^^^^----
+   |                      |
+   |                      help: there is a expected value with a similar name: `"fp8"`
+   |
+   = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: `wanted-gather-frozen-profile` (lib) generated 4 warnings
+   Compiling wanted-gather-reproduction v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/docs/evidence/v0.2.16-artwork-gather/host)
+    Finished `dev` profile [optimized] target(s) in 0.67s
+     Running `work/artwork-gather/public-build/debug/scene`
+{"mode":0,"passed":true,"mismatches":0,"nonzero":42738,"fragments":138140,"shaded":50733,"triangles":50,"polls":671,"logical_taps":202932,"sha256":"3699edb849d5333dd38968f7d752c32c226f8bcf93c6b9806d4646628d86795c"}
+{"mode":1,"passed":true,"mismatches":0,"nonzero":42738,"fragments":138140,"shaded":50733,"triangles":50,"polls":671,"logical_taps":202932,"sha256":"3699edb849d5333dd38968f7d752c32c226f8bcf93c6b9806d4646628d86795c"}
+{"mode":2,"passed":true,"mismatches":0,"nonzero":42738,"fragments":138140,"shaded":50733,"triangles":50,"polls":671,"logical_taps":202932,"sha256":"3699edb849d5333dd38968f7d752c32c226f8bcf93c6b9806d4646628d86795c"}
+{"float_check":true,"words":21715600,"mismatches":0,"grouped_mismatches":0,"shaded":50733,"errors":0}
+warning: unexpected `cfg` condition value: `fp`
+ --> profile/src/symbol_scene/gpu_profile/fma.rs:7:5
+  |
+7 |     target_feature = "fp"
+  |     ^^^^^^^^^^^^^^^^^----
+  |                      |
+  |                      help: there is a expected value with a similar name: `"fp8"`
+  |
+  = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition value: `fp`
+  --> profile/src/symbol_scene/gpu_profile/fma.rs:25:5
+   |
+25 |     target_feature = "fp"
+   |     ^^^^^^^^^^^^^^^^^----
+   |                      |
+   |                      help: there is a expected value with a similar name: `"fp8"`
+   |
+   = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `fp`
+  --> profile/src/symbol_scene/gpu_profile/fma.rs:35:5
+   |
+35 |     target_feature = "fp"
+   |     ^^^^^^^^^^^^^^^^^----
+   |                      |
+   |                      help: there is a expected value with a similar name: `"fp8"`
+   |
+   = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `fp`
+  --> profile/src/symbol_scene/gpu_profile/fma.rs:51:5
+   |
+51 |     target_feature = "fp"
+   |     ^^^^^^^^^^^^^^^^^----
+   |                      |
+   |                      help: there is a expected value with a similar name: `"fp8"`
+   |
+   = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: `wanted-gather-frozen-profile` (lib) generated 4 warnings
+   Compiling wanted-gather-reproduction v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/docs/evidence/v0.2.16-artwork-gather/host)
+warning: function `sampler_rejects_unsupported_inputs_and_preserves_texel_errors` is never used
+   --> cache_trace.rs:128:4
+    |
+128 | fn sampler_rejects_unsupported_inputs_and_preserves_texel_errors() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `extent` is never used
+  --> kernel/paged.rs:75:12
+   |
+32 | impl<'a> Paged<'a> {
+   | ------------------ method in this implementation
+...
+75 |     pub fn extent(&self) -> [usize; 2] {
+   |            ^^^^^^
+
+warning: `wanted-gather-reproduction` (bin "cache-trace") generated 2 warnings
+    Finished `dev` profile [optimized] target(s) in 0.53s
+     Running `work/artwork-gather/public-build/debug/cache-trace`
+{"common_page_samples":45002,"last_page_hits":29921,"boundary_samples":5731,"scalar_directory_lookups":202932,"grouped_directory_lookups":67926,"cached_directory_lookups":38005}
+{"passed":true,"original_preblend_float_words":21715600,"original_blended_pixels":217156,"grouped_and_cached_exact":true}

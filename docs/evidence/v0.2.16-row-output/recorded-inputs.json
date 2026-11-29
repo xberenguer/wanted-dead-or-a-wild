@@ -1,0 +1,23 @@
+{
+  "frozen_writer_sha256": "d8174a94e253981f67aad1c5cc66cd2b314fb3e9c45a81399b59cc89a72f775e",
+  "files": {
+    "control.py": "f721d91c5e29217a692d882399912114006c18a84a953f8ae7728bf3066bf871",
+    "collect.py": "0a3072d3ea3c7e43b8f5826432c7aa91db56c00c9dcfc35121932ed20da221ac",
+    "run.py": "60ce37899d1922dde6e5cbfdd8369bc0ffdccc6b172e9e2f73195abf517f759e",
+    "verify_restored.py": "4950aed90668209489688e81491abc4f798fb2d7aaf0c73ab9e59e35a444f913",
+    "qa-pins.json": "78c9053e0ecdfcf63f3f81e96255fb8940cf9d28291d14b8bb9b81ef3beac77e",
+    "native-host-preflight.log": "47c4e230cb6b85701a841ab48b6726726c29d73c30c6c1609ba28f33766aaa37",
+    "row-tests.log": "36849843d889e5345a4a5d887eeb4a03470a2d01032e1fcfcaa8c741c45d107c",
+    "kernel.rs": "8191c3069c765032c088eb2762190683579b861489173a19f59f5254e8fb0d95",
+    "native-render.rs": "87bf3722d3646a1cff21b2bc418137ea8fbfea161432896e42ec973472230903",
+    "trial/firmware/src/main.rs": "83d49fbd96cf1cd135c9b77563ff58fd14a8506fcaca5193ab8a484b225b244f",
+    "trial/src/symbol_scene/gpu_profile.rs": "b7168381d516ed3891e51f8c0e26b4325da0baf90911d68496b33f27a845ada8",
+    "trial/src/symbol_scene/gpu_profile/clipping.rs": "519fa73dad412cda0c7b4d76de8724fdfbd6fbef323c7371f06f5e5ffb7addc1",
+    "trial/firmware/src/raster_probe/mod.rs": "8191c3069c765032c088eb2762190683579b861489173a19f59f5254e8fb0d95",
+    "trial/firmware/src/raster_probe/render.rs": "87bf3722d3646a1cff21b2bc418137ea8fbfea161432896e42ec973472230903",
+    "trial/firmware/src/raster_probe/oracle.rs": "65e943740543dcdc8b9a9ec040564fb5fc705ebb0d136f5e82c9dfeb4ad858b2",
+    "trial/firmware/src/raster_probe/cases.bin": "85fe0a5f342b05350978ff3f8cedeca24f6a6813d1cc0dbbbcbfb88d0bc96b4a",
+    "trial/firmware/src/raster_probe/pages.bin": "93912e6cd6b1ea421b285a44e8d98b934acb5cd0fcc8c80c02db85eda7e9934a",
+    "trial/firmware/src/raster_probe/paid.rle": "c3a4db317420928ae0542d93e458839fb6fe277893cbf3e2499353997eecfac2"
+  }
+}

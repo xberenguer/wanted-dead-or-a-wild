@@ -1,0 +1,24 @@
+{
+  "archive": "focused-executables.tar.gz",
+  "sha256": "be2167a2393f525656b0695e1aa6b0083741d73e704eb13f15c4899b2971c9fc",
+  "bytes": 13132624,
+  "files": {
+    "host-build/debug/properties": "225e77aa1177393e4507056a8a58b8a06b6536520f7912705c088f8e3f83d8c2",
+    "host-build/debug/float-scene": "a438da7accc3f62e8f955e528f9ef5c1ba9b387dab32bd0990776fd3f43b9ba5",
+    "host-build/debug/scene": "a69d959c4845ee88d6d99ee68d452de51a8e866996a72302e125c251ba99a8a2",
+    "host-build/debug/cache-trace": "8738669d36223313965299bb3bff589126396c2d622efca544d589d6d58e2f95",
+    "public-build/debug/properties": "47fe96496bc4fae74e7de6fd276a26c06c70e06f13e20b3927952220eb1eb0ec",
+    "public-build/debug/float-scene": "d52f4535f64abb3914d6a0d9553733047835f81b91f8342fd5f1f4df2b7fa390",
+    "public-build/debug/scene": "f01766f6fe0a0f33f6b1af10a67986f18d6d7b99aeb780710cb171be28c6be54",
+    "public-build/debug/cache-trace": "cce3e3168d5833b43801849437619a8de0f44795ea95da8be467fc440bc86be8"
+  },
+  "preserved_artifacts": {
+    "work/artwork-gather/artifacts/wanted-v0.2.16-gather.1.bin": "376313c6ceeb7ac1336d09a71a75b5b455109bb241f542480fec4325fc29f4ec",
+    "work/artwork-gather/artifacts/wanted-v0.2.16-gather.1.elf": "c55577996ba1d00fa2dba443a67c5022b50f1fc604b56bdd6dc570c67ded5d75",
+    "work/hud-row/artifacts/wanted-v0.2.16.bin": "70973fc220f9131158c8b7916b3e9a2b307ba17df0c5e1bbb32253b7dc45abed",
+    "work/hud-row/artifacts/wanted-v0.2.16.elf": "886776b0d39e1915ff61dd7cfe4a93383b1887b096cf1d32b3bf8126f6e97da7",
+    "work/boot-to-reels/artifacts/wanted-v0.2.15.bin": "95040e09f7aac1701b08d49037db3a58005231ed328706b89c01fc1e87b1ea52",
+    "work/boot-to-reels/artifacts/wanted-v0.2.15.elf": "c72353ccf61944b850a46ea1fdc24ed813abae770c541281f59587d3608f9833",
+    "work/boot-to-reels/host-executables.tar.gz": "abeaf984525b73af3dab9a5eb36d13f21501f7de8ae4ae47e6d5b4ef9c072d01"
+  }
+}

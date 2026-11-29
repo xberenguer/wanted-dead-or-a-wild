@@ -1,0 +1,26 @@
+{
+  "scope": "Same-image full RGBA8 framebuffer versus row-owned RGBA8 composition, both including final RGB565 output. Four unprofiled passes plus separate untimed complete RGBA8 checks. Poll counts differ with memory ownership. No complete-game/panel/FPS claim.",
+  "production_adoption": "Single-row Primitive API only; row-output compositor remains diagnostic",
+  "full_game_fps_claim": false,
+  "modes": {
+    "0": {
+      "label": "Full RGBA8 framebuffer, then RGB565",
+      "render_us": [
+        487717,
+        487743
+      ],
+      "mean_us": 487730,
+      "polls": 1137
+    },
+    "1": {
+      "label": "Row-owned RGBA8, then RGB565",
+      "render_us": [
+        451287,
+        450919
+      ],
+      "mean_us": 451103,
+      "polls": 1030
+    }
+  },
+  "row_less_time_percent": 7.5096877370676385
+}

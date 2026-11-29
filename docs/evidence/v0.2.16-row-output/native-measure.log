@@ -1,0 +1,9 @@
+Connecting...
+WANTED OUTPUT begin cases=25 frame_bytes=868624 fcr=0 fsr=0 scope=genuine_rgb565_cpu_core0
+WANTED OUTPUT pass=0 mode=0 render_us=487717 render_cycles=117050578 digest_us=256217 fragments=138140 shaded=50733 rows=466 polls=1137 logical_taps=202932 compared=217156 mismatches=0 errors=0 equal=true sha256=a5cb1a1e9daebea1ed102b132e94bd5649f029d13fb2b8f59a8ff89effa5404c
+WANTED OUTPUT pass=1 mode=1 render_us=451287 render_cycles=108307246 digest_us=251998 fragments=138140 shaded=50733 rows=466 polls=1030 logical_taps=202932 compared=217156 mismatches=0 errors=0 equal=true sha256=a5cb1a1e9daebea1ed102b132e94bd5649f029d13fb2b8f59a8ff89effa5404c
+WANTED OUTPUT pass=2 mode=1 render_us=450919 render_cycles=108219080 digest_us=252040 fragments=138140 shaded=50733 rows=466 polls=1030 logical_taps=202932 compared=217156 mismatches=0 errors=0 equal=true sha256=a5cb1a1e9daebea1ed102b132e94bd5649f029d13fb2b8f59a8ff89effa5404c
+WANTED OUTPUT pass=3 mode=0 render_us=487743 render_cycles=117056814 digest_us=256141 fragments=138140 shaded=50733 rows=466 polls=1137 logical_taps=202932 compared=217156 mismatches=0 errors=0 equal=true sha256=a5cb1a1e9daebea1ed102b132e94bd5649f029d13fb2b8f59a8ff89effa5404c
+WANTED OUTPUT validate rgba8_pixels=434312 mismatches=0 errors=0 scope=untimed_correctness
+WANTED OUTPUT result=true all_equal=true rgba8_equal=true fcr_before=0 fcr_after=0 fsr_before=0 fsr_restored=0 fps_claim=false
+{"comparison_completed": true, "native_frame_pixels_match_original_shader": 217156, "unprofiled_passes": 4, "profiled_passes": 0}

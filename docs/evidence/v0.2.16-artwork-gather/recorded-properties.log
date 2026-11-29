@@ -1,0 +1,28 @@
+     Locking 11 packages to latest Rust 1.93.0 compatible versions
+   Compiling typenum v1.20.1
+   Compiling libc v0.2.191
+   Compiling libm v0.2.16
+   Compiling wanted-round v0.2.16 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+   Compiling cfg-if v1.0.5
+   Compiling hybrid-array v0.4.15
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling cpufeatures v0.3.1
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.1
+   Compiling wanted-gather-check v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-gather/host)
+warning: method `extent` is never used
+  --> ../paged.rs:75:12
+   |
+32 | impl<'a> Paged<'a> {
+   | ------------------ method in this implementation
+...
+75 |     pub fn extent(&self) -> [usize; 2] {
+   |            ^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `wanted-gather-check` (bin "properties") generated 1 warning
+    Finished `dev` profile [optimized] target(s) in 8.07s
+     Running `work/artwork-gather/host-build/debug/properties`
+{"passed":true,"scalar_and_grouped_and_cached_results_identical":true,"sample_comparisons":2012664,"source_lifetime_and_cache_revisit_checks":true}

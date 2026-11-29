@@ -1,0 +1,65 @@
+{
+  "scope": "Selected static stack frames only; not complete call graph or runtime high-water proof",
+  "frames": [
+    {
+      "symbol": "_RINvNtNtCsluYNTm1tLNi_16wanted_waveshare12raster_probe6render4fullQNCINvB4_7measureKb0_NCNvB6_19___xtensa_lx_rt_mainsd_0NCB1p_se_0E0EB6_",
+      "inspected_frame_bytes": 46624,
+      "prologue": [
+        "4238eaf4:\t004136        \tentry\ta1, 32",
+        "4238eaf7:\tc6e681        \tl32r\ta8, 42380690 <sym_rtc_slow_persistent_start+0x64c>",
+        "4238eafa:\tc08180        \tsub\ta8, a1, a8",
+        "4238eafd:\t001810        \tmovsp\ta1, a8",
+        "4238eb00:\t176152        \ts32i\ta5, a1, 92",
+        "4238eb03:\t126132        \ts32i\ta3, a1, 72"
+      ]
+    },
+    {
+      "symbol": "_RINvNtNtCsluYNTm1tLNi_16wanted_waveshare12raster_probe6render4fullQNCNvB6_19___xtensa_lx_rt_mainsh_0EB6_",
+      "inspected_frame_bytes": 43456,
+      "prologue": [
+        "42391164:\t004136        \tentry\ta1, 32",
+        "42391167:\tbde881        \tl32r\ta8, 42380908 <sym_rtc_slow_persistent_start+0x8c4>",
+        "4239116a:\tc08180        \tsub\ta8, a1, a8",
+        "4239116d:\t001810        \tmovsp\ta1, a8",
+        "42391170:\t047d      \tmov.n\ta7, a4",
+        "42391172:\t2c6122        \ts32i\ta2, a1, 176"
+      ]
+    },
+    {
+      "symbol": "_RINvNtNtCsluYNTm1tLNi_16wanted_waveshare12raster_probe6render4rowsNCINvB4_7measureKb1_NCNvB6_19___xtensa_lx_rt_mainsf_0NCB1o_sg_0Es_0QNCB14_0EB6_",
+      "inspected_frame_bytes": 46640,
+      "prologue": [
+        "42391c64:\t004136        \tentry\ta1, 32",
+        "42391c67:\tbb3681        \tl32r\ta8, 42380940 <sym_rtc_slow_persistent_start+0x8fc>",
+        "42391c6a:\tc08180        \tsub\ta8, a1, a8",
+        "42391c6d:\t001810        \tmovsp\ta1, a8",
+        "42391c70:\t1e6152        \ts32i\ta5, a1, 120",
+        "42391c73:\t1d6142        \ts32i\ta4, a1, 116"
+      ]
+    },
+    {
+      "symbol": "_RINvNtNtCsluYNTm1tLNi_16wanted_waveshare12raster_probe6render4rowsNCINvB4_8validateNCNvB6_19___xtensa_lx_rt_mainsh_0E0QB1j_EB6_",
+      "inspected_frame_bytes": 43488,
+      "prologue": [
+        "423943a4:\t004136        \tentry\ta1, 32",
+        "423943a7:\tb19081        \tl32r\ta8, 423809e8 <sym_rtc_slow_persistent_start+0x9a4>",
+        "423943aa:\tc08180        \tsub\ta8, a1, a8",
+        "423943ad:\t001810        \tmovsp\ta1, a8",
+        "423943b0:\t05bd      \tmov.n\ta11, a5",
+        "423943b2:\t083c      \tmovi.n\ta8, 48"
+      ]
+    },
+    {
+      "symbol": "_RINvNtNtCsluYNTm1tLNi_16wanted_waveshare12raster_probe6render5sceneQNCNvB6_19___xtensa_lx_rt_mainsh_0EB6_",
+      "inspected_frame_bytes": 24944,
+      "prologue": [
+        "42395064:\tc2e136        \tentry\ta1, 0x6170",
+        "42395067:\t5139      \ts32i.n\ta3, a1, 20",
+        "42395069:\t2129      \ts32i.n\ta2, a1, 8",
+        "4239506b:\t7cc1a2        \taddi\ta10, a1, 124",
+        "4239506e:\t2b0c      \tmovi.n\ta11, 2",
+        "42395070:\tad6dc1        \tl32r\ta12, 42380624 <sym_rtc_slow_persistent_start+0x5e0>"
+      ]
+    }
+  ]
+}

@@ -339,11 +339,20 @@ impl Triangle {
     fn draw_rows_in<E>(
         &self,
         spans: impl Fn(i32) -> Option<(i32, i32)>,
+        visit: impl FnMut(usize, usize, [f32; 2]) -> Result<(), E>,
+    ) -> Result<RowWork, DrawError<E>> {
+        self.draw_rows_range(self.bounds[1], self.bounds[3], spans, visit)
+    }
+    fn draw_rows_range<E>(
+        &self,
+        first_y: i32,
+        end_y: i32,
+        spans: impl Fn(i32) -> Option<(i32, i32)>,
         mut visit: impl FnMut(usize, usize, [f32; 2]) -> Result<(), E>,
     ) -> Result<RowWork, DrawError<E>> {
         let mut work = RowWork::default();
         let mut last_reciprocal = None;
-        for y in self.bounds[1]..self.bounds[3] {
+        for y in first_y..end_y {
             let Some((left, right)) = spans(y) else {
                 continue;
             };

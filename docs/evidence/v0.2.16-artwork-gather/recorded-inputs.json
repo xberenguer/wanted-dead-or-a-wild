@@ -1,0 +1,22 @@
+{
+  "frozen_writer_sha256": "d8174a94e253981f67aad1c5cc66cd2b314fb3e9c45a81399b59cc89a72f775e",
+  "files": {
+    "control.py": "b847053ec9288483cce331f7ec6690953c27d86814fe1b1a8256331ebab756cd",
+    "collect.py": "8aac6c79e7dceffc96ec5b5371e592af766da5b77f24789c72bd94d999418fa6",
+    "run.py": "f5e34bdd0a8acea68ae946c9b5ba4321e81fdbd3177866b607075374732582a3",
+    "verify_restored.py": "324318d2e0d9dd48e5eb51c479829f787d81610bd0238ce7ae763fca3729b864",
+    "qa-pins.json": "822dd3ce8a72e16b976770747738d2a1336cab48da36b61dba94e975b27b47b7",
+    "properties.log": "20ee7d3b7a490921e6ee30c2f85b13d585bd6b04c329f1771dd157663b73c7b1",
+    "float-scene.log": "8b0917762cbf9f8b4301bd2fbc21602e589a222792025d7ee6a068765d2e6970",
+    "native-host-preflight.log": "b60e4b8daf5a7ad20ced627e376c26efcf48475744e2107d473d9d257da7acec",
+    "kernel.rs": "7739b44a0ceeec9250f0683602ec371e45e52666791e3dd102a8976b389a080c",
+    "paged.rs": "a74ab5cac476c0b880864de76c49ff219fa6afb26ad85fbbbd9a0865c94a917f",
+    "oracle.rs": "65e943740543dcdc8b9a9ec040564fb5fc705ebb0d136f5e82c9dfeb4ad858b2",
+    "float_check.rs": "2a848c61b8d6d97d8732239e19c7f152635cf9db8abd22789d5c01ec4524f78f",
+    "trial/firmware/src/main.rs": "26506be2522f0a6da84f03fcb800a60c4c765d9b5ff83aaba34b5265ce893d26",
+    "trial/firmware/src/raster_probe/mod.rs": "7739b44a0ceeec9250f0683602ec371e45e52666791e3dd102a8976b389a080c",
+    "trial/firmware/src/raster_probe/paged.rs": "a74ab5cac476c0b880864de76c49ff219fa6afb26ad85fbbbd9a0865c94a917f",
+    "trial/firmware/src/raster_probe/oracle.rs": "65e943740543dcdc8b9a9ec040564fb5fc705ebb0d136f5e82c9dfeb4ad858b2",
+    "trial/firmware/src/raster_probe/float_check.rs": "2a848c61b8d6d97d8732239e19c7f152635cf9db8abd22789d5c01ec4524f78f"
+  }
+}

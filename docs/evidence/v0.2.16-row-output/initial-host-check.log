@@ -1,0 +1,72 @@
+     Locking 10 packages to latest Rust 1.93.0 compatible versions
+   Compiling typenum v1.20.1
+   Compiling libc v0.2.191
+   Compiling libm v0.2.16
+   Compiling cfg-if v1.0.5
+   Compiling hybrid-array v0.4.15
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling cpufeatures v0.3.1
+   Compiling wanted-row-profile v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/row-output/profile)
+warning: unexpected `cfg` condition value: `fp`
+ --> profile/src/symbol_scene/gpu_profile/fma.rs:7:5
+  |
+7 |     target_feature = "fp"
+  |     ^^^^^^^^^^^^^^^^^----
+  |                      |
+  |                      help: there is a expected value with a similar name: `"fp8"`
+  |
+  = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition value: `fp`
+  --> profile/src/symbol_scene/gpu_profile/fma.rs:25:5
+   |
+25 |     target_feature = "fp"
+   |     ^^^^^^^^^^^^^^^^^----
+   |                      |
+   |                      help: there is a expected value with a similar name: `"fp8"`
+   |
+   = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `fp`
+  --> profile/src/symbol_scene/gpu_profile/fma.rs:35:5
+   |
+35 |     target_feature = "fp"
+   |     ^^^^^^^^^^^^^^^^^----
+   |                      |
+   |                      help: there is a expected value with a similar name: `"fp8"`
+   |
+   = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `fp`
+  --> profile/src/symbol_scene/gpu_profile/fma.rs:51:5
+   |
+51 |     target_feature = "fp"
+   |     ^^^^^^^^^^^^^^^^^----
+   |                      |
+   |                      help: there is a expected value with a similar name: `"fp8"`
+   |
+   = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: variable does not need to be mutable
+   --> profile/src/symbol_scene/gpu_profile.rs:342:9
+    |
+342 |         mut visit: impl FnMut(usize, usize, [f32; 2]) -> Result<(), E>,
+    |         ----^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.1
+warning: `wanted-row-profile` (lib) generated 5 warnings (run `cargo fix --lib -p wanted-row-profile` to apply 1 suggestion)
+   Compiling wanted-row-output v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/row-output)
+    Finished `dev` profile [optimized] target(s) in 3.40s
+     Running `work/row-output/host-build/debug/check`
+{"passed":true,"row_rgba8_pixels_match_original_shader":217156,"packed_rgb565_pixels_match_full_frame":217156,"row_rgba8_bytes":1864,"target_bytes":434312,"row_frame_sha256":"3699edb849d5333dd38968f7d752c32c226f8bcf93c6b9806d4646628d86795c","native_performance_validated":false}

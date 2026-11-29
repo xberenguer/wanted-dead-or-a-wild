@@ -1,0 +1,34 @@
+{
+  "scope": "Same-image native source-RGBA8 artwork: scalar four-callback sampler versus grouped source pages versus grouped pages with last-page cache. Same logical taps. Six unprofiled symmetric passes plus separate untimed full preblend Float32 row check; no complete-game/panel/FPS claim.",
+  "production_adoption": false,
+  "full_game_fps_claim": false,
+  "modes": {
+    "0": {
+      "label": "Original four-callback sampler",
+      "render_us": [
+        448530,
+        448797
+      ],
+      "mean_us": 448663.5,
+      "less_time_percent": 0.0
+    },
+    "1": {
+      "label": "Grouped source-page sampler",
+      "render_us": [
+        470457,
+        470438
+      ],
+      "mean_us": 470447.5,
+      "less_time_percent": -4.85530915708543
+    },
+    "2": {
+      "label": "Grouped sampler with last-page cache",
+      "render_us": [
+        446146,
+        446091
+      ],
+      "mean_us": 446118.5,
+      "less_time_percent": 0.5672402591251569
+    }
+  }
+}

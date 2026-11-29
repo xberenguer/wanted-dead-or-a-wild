@@ -1,0 +1,43 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-gather",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 9011200000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-gather/host-build",
+      "logical_bytes": 207198229,
+      "last_modified": 1795933310.4571073
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-gather/public-build",
+      "logical_bytes": 109169084,
+      "last_modified": 1795935154.86772
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-gather/sdk-build",
+      "logical_bytes": 610992349,
+      "last_modified": 1795933066.0445447
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-gather/host-build",
+      "logical_bytes": 207198229,
+      "last_modified": 1795933310.4571073
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-gather/public-build",
+      "logical_bytes": 109169084,
+      "last_modified": 1795935154.86772
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-gather/sdk-build",
+      "logical_bytes": 610992349,
+      "last_modified": 1795933066.0445447
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9871360000,
+  "reclaimed_bytes": 860160000
+}

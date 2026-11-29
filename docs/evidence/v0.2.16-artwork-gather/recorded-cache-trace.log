@@ -1,0 +1,23 @@
+   Compiling wanted-gather-check v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-gather/host)
+warning: function `sampler_rejects_unsupported_inputs_and_preserves_texel_errors` is never used
+   --> cache_trace.rs:128:4
+    |
+128 | fn sampler_rejects_unsupported_inputs_and_preserves_texel_errors() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `extent` is never used
+  --> ../paged.rs:75:12
+   |
+32 | impl<'a> Paged<'a> {
+   | ------------------ method in this implementation
+...
+75 |     pub fn extent(&self) -> [usize; 2] {
+   |            ^^^^^^
+
+warning: `wanted-gather-check` (bin "cache-trace") generated 2 warnings
+    Finished `dev` profile [optimized] target(s) in 1.34s
+     Running `work/artwork-gather/host-build/debug/cache-trace`
+{"common_page_samples":45002,"last_page_hits":29921,"boundary_samples":5731,"scalar_directory_lookups":202932,"grouped_directory_lookups":67926,"cached_directory_lookups":38005}
+{"passed":true,"original_preblend_float_words":21715600,"original_blended_pixels":217156,"grouped_and_cached_exact":true}

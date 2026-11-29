@@ -1,0 +1,53 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/row-output",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 8069120000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/row-output/adopted-build",
+      "logical_bytes": 832653682,
+      "last_modified": 1795936237.220229
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/row-output/host-build",
+      "logical_bytes": 345125337,
+      "last_modified": 1795935815.4769092
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/row-output/public-build",
+      "logical_bytes": 88751978,
+      "last_modified": 1795936189.344829
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/row-output/sdk-build",
+      "logical_bytes": 608178337,
+      "last_modified": 1795935358.4524815
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/row-output/adopted-build",
+      "logical_bytes": 832653682,
+      "last_modified": 1795936237.220229
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/row-output/host-build",
+      "logical_bytes": 345125337,
+      "last_modified": 1795935815.4769092
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/row-output/public-build",
+      "logical_bytes": 88751978,
+      "last_modified": 1795936189.344829
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/row-output/sdk-build",
+      "logical_bytes": 608178337,
+      "last_modified": 1795935358.4524815
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9789440000,
+  "reclaimed_bytes": 1720320000
+}

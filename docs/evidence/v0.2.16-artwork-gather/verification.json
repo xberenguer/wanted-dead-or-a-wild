@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "unchanged_c33f1ce_profile_sources": [
+    "src/symbol_scene/gpu_profile/clipping.rs",
+    "src/symbol_scene/gpu_profile/fma.rs",
+    "src/symbol_scene/gpu_profile/sampling/paged.rs",
+    "src/symbol_scene/gpu_profile/sampling.rs",
+    "src/symbol_scene/gpu_profile.rs"
+  ],
+  "checked_local_links": 150
+}
