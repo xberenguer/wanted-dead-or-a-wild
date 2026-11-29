@@ -42,7 +42,8 @@ The timed scope includes uniform decoding, program construction, vertex
 operations, 49,680 bytes of disjoint PSRAM output and audio polling. Word
 verification is outside timing. Two samples per path are not a timing guarantee. The diagnostic runs in the
 primary-core USB command handler with the render exchange idle; it does not
-measure the secondary-core renderer under full gameplay load.
+measure rendering while core1 transfers frames. The current app renders and
+services audio on core0; core1 owns panel SPI/DMA transfers.
 
 This measures vertex arithmetic, **not complete rasterization, original artwork
 filtering, Game updates, panel transfers, optical output or full gameplay FPS**.

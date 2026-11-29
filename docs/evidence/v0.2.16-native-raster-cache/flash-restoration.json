@@ -1,0 +1,32 @@
+{
+  "diagnostic": {
+    "version": "0.2.16-raster-cache.1",
+    "bytes": 3056256,
+    "app_sha256": "5fb50d7e728e1455c31a360c9e8eeea8784a087f39f1a17d0d744d8e93034598",
+    "elf_sha256": "9ec9610abc5f6dc808ded99fdf75ccb2d57bd3e668c38b53d52cdd3a6f100240"
+  },
+  "restored_normal": {
+    "version": "0.2.16",
+    "bytes": 1912432,
+    "app_sha256": "70973fc220f9131158c8b7916b3e9a2b307ba17df0c5e1bbb32253b7dc45abed",
+    "elf_sha256": "886776b0d39e1915ff61dd7cfe4a93383b1887b096cf1d32b3bf8126f6e97da7"
+  },
+  "whole_before_envelope_restored": true,
+  "envelope_bytes": 3080192,
+  "envelope_sha256": "4f397bf359dc8828cd60f8b7e480c307a4d03b28b3fb0249b1c2f7cd53fd0259",
+  "protected_region_count_before_after_each_operation": 12,
+  "fresh_mapped_proofs_per_operation": 2,
+  "selector_writes": 0,
+  "asset_writes": 0,
+  "host_journal_writes": 0,
+  "actual_preferences": {
+    "saved": true,
+    "sequence": 15455,
+    "volume_percent": 10,
+    "sound": true,
+    "music": false,
+    "quiet": false,
+    "fresh_credits": 0,
+    "active_auto": 0
+  }
+}

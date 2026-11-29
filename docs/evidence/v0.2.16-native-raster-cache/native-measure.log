@@ -1,0 +1,8 @@
+Connecting...
+WANTED RCACHE begin cases=25 frame_bytes=868624 fcr=0 fsr=0 scope=complete_encoded_frame_cpu_core0
+WANTED RCACHE pass=0 cached=false elapsed_us=451584 fragments=138140 triangles=50 shaded=50733 polls=671 reciprocal_hits=0 reciprocal_divides=138140 compared=217156 mismatches=0 coverage_mismatches=0 max_texel_delta=0 nonzero=50733 checksum=3401127062 errors=0 equal=true
+WANTED RCACHE pass=1 cached=true elapsed_us=407506 fragments=138140 triangles=50 shaded=50733 polls=671 reciprocal_hits=135386 reciprocal_divides=2754 compared=217156 mismatches=0 coverage_mismatches=0 max_texel_delta=0 nonzero=50733 checksum=3401127062 errors=0 equal=true
+WANTED RCACHE pass=2 cached=true elapsed_us=406834 fragments=138140 triangles=50 shaded=50733 polls=671 reciprocal_hits=
+WANTED RCACHE pass=3 cached=false elapsed_us=451578 fragments=138140 triangles=50 shaded=50733 polls=671 reciprocal_hits=0 reciprocal_divides=138140 compared=217156 mismatches=0 coverage_mismatches=0 max_texel_delta=0 nonzero=50733 checksum=3401127062 errors=0 equal=true
+WANTED RCACHE result=true pixels_equal=true fcr_before=0 fcr_after=0 fsr_before=0 fsr_restored=0 fps_claim=false
+{"comparison_completed": true, "pixels_equal": true, "expected_workload_counts_match": true, "timing": {"uncached_frame_mean_us": 451581.0, "cached_frame_mean_us": 407170.0, "cached_over_uncached": 0.901654409729373, "samples_per_path": 2, "full_game_fps_claim": false, "includes_full_rgba_clear_uniform_decode_vertex_raster_address_writes_audio_polling": true, "pixel_verification_outside_timing": true, "panel_worker_idle": true}}

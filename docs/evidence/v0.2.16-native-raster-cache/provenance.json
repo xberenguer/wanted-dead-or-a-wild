@@ -1,0 +1,33 @@
+{
+  "source_commit": "8f49228f774522fdb0403a34c1ab59d021f09ae5",
+  "scope": "Private complete encoded symbol pass only; not complete artwork/Game/panel performance",
+  "production_renderer_changed": false,
+  "artifacts": {
+    "README.md": "ac81f1f991faf99bf79142916bdfea524f37792297548c1a443f6b53f382c7d9",
+    "cache-study.log": "2ff56d84f9c1da581ff55d5b1271a957eb2e2d376b2a73db5614920da1f8f027",
+    "cached/fma.rs": "96becc2baf5eda77023fffdbac14a026b948b26e8b24bf09368c7a6ec48bec3d",
+    "cached/mod.rs": "7646bd4112777965272dec980f0a80e85180b059ca3d244349986c761ab72594",
+    "cases.bin": "85fe0a5f342b05350978ff3f8cedeca24f6a6813d1cc0dbbbcbfb88d0bc96b4a",
+    "cleanup-summary.json": "53fc25d22f280a22464345e43277d1cd2b54b4faae0c6952fec40e960f789fe9",
+    "control-preflight.log": "9c2b8d0b24e4cf0c5a93ac8e26116b6a6985e78bcd292eb42aae693166fd4356",
+    "diagnostic-receipt.json": "f8f4d3bb5ee21123edc3078f980cbcad572d3875188ca8dca3d29f95fab55ce4",
+    "driver-source-hashes.json": "fd34ad51707be59bc4644b64ccd133e3e30545e14a6e57eabab62dd701208293",
+    "firmware-build.log": "4759f3f7d4b72d37bcc4153ebf1f7308c2c8043b212ba28a041e568b6ed48037",
+    "flash-restoration.json": "f57472848f82194905018fa6e8a1411e1608bc8e192996a765b7eac9984ca011",
+    "golden.rgba": "be797a56b413f10ac072469f8928f45e4374ab15120923ca0284cc99b1b630be",
+    "host/Cargo.lock": "0901fbd1299e9f928a486fd747a7aa97bd1b3aa2389da7d970e6ffdb936cf0a9",
+    "host/Cargo.toml": "ba6778f2c8b596f23033912f8ee7f2d40aaf104e55688ab779e04dd4c3a8cd4a",
+    "host/main.rs": "b598d863808b6819ede49523311890621c23b6be24ec38dcd63223e29cc8c8cf",
+    "host-preflight.log": "ce8b66298df8afa0985cc8496450366b9ac59504721fbfe794ed5a20b3fbc7c4",
+    "install-preflight.json": "2e04f932da9852e7ef80026274771f7d058979c334129c85be46fff637f4a06e",
+    "kernel.rs": "1849427a42b433a3a3155c6e44ec6f7b3b603275df2dd334522a4d1819cfc308",
+    "native-checks.json": "d74419bd4be2ac867f8d2ada4ba9e69f58d2c208a537f11eb2bd8d54fed19231",
+    "native-measure.log": "6f5ade65ada5bd2e0b078a7658ee0a306b4c39d8bdd67210a1b656bed182c269",
+    "native-serial.log": "d8954eb9cb9d61e427dbdba8464666cada76c0b40b55b43e2a0d3866a363aeb5",
+    "public-repro.log": "74b5fb4c5ad5dc5da60ade723080529eca3a6e3adf298aa9c449209ff219ad23",
+    "restored-checks.json": "1ed0ef5aba0e0d88938f8b68f94815fe5b3aded6b2bb8fed9ea2bcd5b779fa64",
+    "restored-serial.log": "f2aa8c4732de3d3aa9ff384affd61c387b644036df6d52cdddc31725c337fa0d",
+    "run-result.json": "ded4fbeec9fdcccae48b6e7c7f64109dd0a6ce673a7479405a77b8141080d992",
+    "source-evidence.json": "70edc68d8a269ec4e0dfc50a002403bae1e54df647c901e3282d9447076712e2"
+  }
+}

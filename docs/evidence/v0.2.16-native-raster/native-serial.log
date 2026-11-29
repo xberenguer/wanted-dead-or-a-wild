@@ -1,0 +1,47 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400490cc
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10cc
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x30b0
+entry 0x403c88b8
+WANTED Rust boot 0.2.16-raster.1
+WANTED TE begin gpio=13 target_periods=32 warmup_cycles=2 timeout_us=1000000 amp_muted=true
+WANTED BUY ready=true bytes=71531
+WANTED INTRO ready=true bytes=267471
+WANTED LOADER source=1.75.1 complete_bytes=5689422 total_bytes=5689422 copy_ms=2075 amp_muted=true
+WANTED TE samples=32 timeout=false elapsed_us=587218 initial_high=false final_high=true rises=35 falls=34 warmup=2 rejected=0 max_poll_gap_us=19 period_min_us=16846 period_avg_us=16860 period_max_us=16875 high_min_us=625 high_avg_us=626 high_max_us=628 low_min_us=16220 low_avg_us=16233 low_max_us=16249 te_hz_milli=59311 amp_muted=true te_off_sent=true
+WANTED TE periods_us=[16867, 16865, 16858, 16859, 16862, 16868, 16868, 16864, 16865, 16863, 16856, 16861, 16862, 16865, 16853, 16849, 16852, 16857, 16850, 16858, 16862, 16857, 16865, 16865, 16875, 16867, 16862, 16856, 16858, 16846, 16850, 16857]
+WANTED TE highs_us=[627, 626, 626, 627, 626, 627, 627, 627, 626, 626, 626, 627, 626, 627, 627, 625, 626, 625, 626, 626, 628, 625, 626, 626, 626, 627, 626, 627, 626, 626, 626, 626]
+WANTED RNG primitive_self_test=Ok(()) elapsed_us=429394
+WANTED SESSION fresh=true preferences=true credits=0 history=0
+WANTED FX restored mask=0 active=0 pending=0 frame_center=65535 effect_dt_us=16666 compact=[00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00]
+WANTED COMPACT file=5350420 load=3613172 background=434312 spare_psram=23088
+WANTED FONTS ready bytes=2844714 scratch_sram=2720 atlas_psram=0
+WANTED FX ready arena=490300 spare_psram=23088 sticky_frames=25 line_rows=2 resident=true warm_decodes=25
+WANTED REELS ready=true arena=77544 objects=768 spare_psram=23088
+WANTED VS ready body_bytes=13138568 psram_arena=1673840 spare_psram=23088 source_frames=164 clips=10
+WANTED ready codec=true assets=5350420 Rust=bare-metal controls=right-menu,left-spin,hold-left-auto
+WANTED_BOOT_CAP {"contract":"mapped-partition+mapped-elf+nonce/v1","offset":2097152,"subtype":16,"elf_sha256":"c3815f4d55641bdb48ade2ebfab0c9960aa37400b767485e3183217a6d864a3d","table_sha256":"01559cbfa7d900073bed5db41ed15543b878f2648f93eda3a347a10f53f85551","xip_psram":false,"probe_error":null}
+WANTED slow render 200ms
+WANTED ms=4910 frames=1 mode=Base phase=Ready credits=0 bet=100 win=0 remaining=0 wilds=0 mult=1 audio_samples=12800 underruns=0 codec=true volume=10 sound=true music=false screen=Splash selected=0 auto=0 render_us=200788 push_us=0 motion_frames=0 motion_avg_us=0 motion_worst_us=0 panel_frames=0 panel_motion_count=0 panel_motion_avg_us=0 panel_motion_worst_us=0 vs_count=0 vs_completed=0 vs_source_us=0 vs_rate=1 vs_frames=0 vs_errors=0 store_writes=0 vs_panel_count=0 vs_panel_avg_us=0 vs_panel_worst_us=0 turbo=false vs_body_us=0 vs_numeric_us=0 vs_select_us=0 vs_numeric_pixels=0 fx_errors=0 fx_decodes=25 fx_draws=0 fx_rows=0 fx_mask=0 fx_frame=65535 fx_clock_errors=0 effect_dt_us=16666 qa_sticky_hold=false credit_focus=3 credit_amount=0 panel_last_seq=0 panel_stats_stale=0 panel_motion_total_us=0 vs_panel_total_us=0 store_errors=0 pref_checks=1 pref_attempts=0 pref_stored=0 pref_failed=0 pref_deferred=0 pref_invalid=0 pref_last_invalid=0 pref_gate_total_us=45 pref_gate_worst_us=45 pref_drain_total_us=0 pref_store_total_us=0 pref_pump_total_us=0 pref_accounting_errors=0 bg_loads=1 bg_load_errors=0 bg_load_total_us=117792 bg_load_worst_us=117792 compact_frame_errors=0 compact_last_error=None fx_resident=true fx_resident_lookups=0 pipeline=dual-core Rust
+WANTED REELS usable=true faults=0 last_error=None
+WANTED RNG algorithm=AES256-CTR-DRBG entropy_captures=2 fault=None diagnostics=true
+WANTED slow render 201ms
+WANTED_BOOT_PROOF {"contract":"mapped-partition+mapped-elf+nonce/v1","offset":2097152,"subtype":16,"elf_sha256":"c3815f4d55641bdb48ade2ebfab0c9960aa37400b767485e3183217a6d864a3d","table_sha256":"01559cbfa7d900073bed5db41ed15543b878f2648f93eda3a347a10f53f85551","xip_psram":false,"probe_error":null,"nonce":"f0451fc83288ea8da9c50426f4edbdd2"}
+WANTED ms=5398 frames=2 mode=Base phase=Ready credits=0 bet=100 win=0 remaining=0 wilds=0 mult=1 audio_samples=19200 underruns=0 codec=true volume=10 sound=true music=false screen=Splash selected=0 auto=0 render_us=201962 push_us=20372 motion_frames=0 motion_avg_us=0 motion_worst_us=0 panel_frames=2 panel_motion_count=0 panel_motion_avg_us=0 panel_motion_worst_us=0 vs_count=0 vs_completed=0 vs_source_us=0 vs_rate=1 vs_frames=0 vs_errors=0 store_writes=0 vs_panel_count=0 vs_panel_avg_us=0 vs_panel_worst_us=0 turbo=false vs_body_us=0 vs_numeric_us=0 vs_select_us=0 vs_numeric_pixels=0 fx_errors=0 fx_decodes=25 fx_draws=0 fx_rows=0 fx_mask=0 fx_frame=65535 fx_clock_errors=0 effect_dt_us=34651 qa_sticky_hold=false credit_focus=3 credit_amount=0 panel_last_seq=2 panel_stats_stale=0 panel_motion_total_us=0 vs_panel_total_us=0 store_errors=0 pref_checks=1 pref_attempts=0 pref_stored=0 pref_failed=0 pref_deferred=0 pref_invalid=0 pref_last_invalid=0 pref_gate_total_us=45 pref_gate_worst_us=45 pref_drain_total_us=0 pref_store_total_us=0 pref_pump_total_us=0 pref_accounting_errors=0 bg_loads=1 bg_load_errors=0 bg_load_total_us=117792 bg_load_worst_us=117792 compact_frame_errors=0 compact_last_error=None fx_resident=true fx_resident_lookups=0 pipeline=dual-core Rust
+WANTED REELS usable=true faults=0 last_error=None
+WANTED RNG algorithm=AES256-CTR-DRBG entropy_captures=2 fault=None diagnostics=true
+WANTED RASTER begin cases=25 frame_bytes=868624 fcr=0 fsr=0 scope=complete_encoded_frame_cpu_core0
+WANTED RASTER pass=0 hardware=false elapsed_us=934217 fragments=138140 triangles=50 shaded=50733 polls=671 compared=217156 mismatches=0 coverage_mismatches=0 max_texel_delta=0 nonzero=50733 checksum=3401127062 errors=0 equal=true
+WANTED RASTER pass=1 hardware=true elapsed_us=458413 fragments=138140 triangles=50 shaded=50733 polls=671 compared=217156 mismatches=0 coverage_mismatches=0 max_texel_delta=0 nonzero=50733 checksum=3401127062 errors=0 equal=true
+WANTED RASTER pass=2 hardware=true elapsed_us=457575 fragments=138140 triangles=50 shaded=50733 polls=671 compared=217156 mismatches=0 coverage_mismatches=0 max_texel_delta=0 nonzero=50733 checksum=3401127062 errors=0 equal=true
+WANTED RASTER pass=3 hardware=false elapsed_us=933891 fragments=138140 triangles=50 shaded=50733 polls=671 compared=217156 mismatches=0 coverage_mismatches=0 max_texel_delta=0 nonzero=50733 checksum=3401127062 errors=0 equal=true
+WANTED RASTER result=true pixels_equal=true fcr_before=0 fcr_after=0 fsr_before=0 fsr_restored=0 fps_claim=false
+WANTED slow render 199ms
+WANTED ms=8756 frames=3 mode=Base phase=Ready credits=0 bet=100 win=0 remaining=0 wilds=0 mult=1 audio_samples=93184 underruns=0 codec=true volume=10 sound=true music=false screen=Splash selected=0 auto=0 render_us=199959 push_us=20372 motion_frames=0 motion_avg_us=0 motion_worst_us=0 panel_frames=2 panel_motion_count=0 panel_motion_avg_us=0 panel_motion_worst_us=0 vs_count=0 vs_completed=0 vs_source_us=0 vs_rate=1 vs_frames=0 vs_errors=0 store_writes=0 vs_panel_count=0 vs_panel_avg_us=0 vs_panel_worst_us=0 turbo=false vs_body_us=0 vs_numeric_us=0 vs_select_us=0 vs_numeric_pixels=0 fx_errors=0 fx_decodes=25 fx_draws=0 fx_rows=0 fx_mask=0 fx_frame=65535 fx_clock_errors=0 effect_dt_us=33320 qa_sticky_hold=false credit_focus=3 credit_amount=0 panel_last_seq=2 panel_stats_stale=0 panel_motion_total_us=0 vs_panel_total_us=0 store_errors=0 pref_checks=2 pref_attempts=0 pref_stored=0 pref_failed=0 pref_deferred=0 pref_invalid=0 pref_last_invalid=0 pref_gate_total_us=93 pref_gate_worst_us=48 pref_drain_total_us=0 pref_store_total_us=0 pref_pump_total_us=0 pref_accounting_errors=0 bg_loads=1 bg_load_errors=0 bg_load_total_us=117792 bg_load_worst_us=117792 compact_frame_errors=0 compact_last_error=None fx_resident=true fx_resident_lookups=0 pipeline=dual-core Rust
+WANTED REELS usable=true faults=0 last_error=None
+WANTED RNG algorithm=AES256-CTR-DRBG entropy_captures=2 fault=None diagnostics=true

@@ -1,0 +1,28 @@
+{
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/native-raster/cache-build",
+      "logical_bytes": 32204550,
+      "last_modified": 1795917998.4707305
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/native-raster/firmware-build",
+      "logical_bytes": 638109544,
+      "last_modified": 1795918855.9134545
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/native-raster/host-build",
+      "logical_bytes": 143647656,
+      "last_modified": 1795919428.0178998
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/native-raster-cache/host-build",
+      "logical_bytes": 143678309,
+      "last_modified": 1795919591.6021173
+    }
+  ],
+  "free_before_bytes": 9011200000,
+  "free_after_bytes": 9912320000,
+  "needed_artifacts_preserved": true,
+  "production_source_assets_and_device_backups_removed": false
+}

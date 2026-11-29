@@ -1,0 +1,8 @@
+     Locking 2 packages to latest Rust 1.93.0 compatible versions
+   Compiling libm v0.2.16
+   Compiling wanted-round v0.2.16 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+   Compiling wanted-native-cache-preflight v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/native-raster-cache/host)
+    Finished `dev` profile [optimized] target(s) in 5.98s
+     Running `work/native-raster-cache/host-build/debug/preflight`
+{"passed":true,"scope":"Host complete encoded-frame/oracle preflight; native instruction substituted, no native timing or Game FPS","cached_branch":false,"fragments":138140,"triangles":50,"shaded":50733,"polls":671,"nonzero":50733,"compared":217156,"checksum":3401127062}
+{"passed":true,"scope":"Host complete encoded-frame/oracle preflight; native instruction substituted, no native timing or Game FPS","cached_branch":true,"fragments":138140,"triangles":50,"shaded":50733,"polls":671,"nonzero":50733,"compared":217156,"checksum":3401127062}
