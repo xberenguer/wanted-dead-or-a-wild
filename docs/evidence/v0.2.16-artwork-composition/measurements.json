@@ -1,0 +1,36 @@
+{
+  "scope": "Same-image native source-RGBA8 artwork with identical resident-page reads: baseline separate stages, optimized blend, combined sampling/blending. Six unprofiled symmetric passes. Exact full output pixels; no complete-game/panel/FPS claim.",
+  "all_six_full_frame_comparisons_exact": true,
+  "modes": {
+    "0": {
+      "label": "Separate original sampler and previous blend",
+      "render_us": [
+        511503,
+        511483
+      ],
+      "mean_us": 511493,
+      "less_time_percent": 0.0
+    },
+    "1": {
+      "label": "Separate original sampler and optimized blend",
+      "render_us": [
+        441850,
+        441847
+      ],
+      "mean_us": 441848.5,
+      "less_time_percent": 13.61592436260125
+    },
+    "2": {
+      "label": "Combined sampler and optimized blend",
+      "render_us": [
+        440015,
+        439886
+      ],
+      "mean_us": 439950.5,
+      "less_time_percent": 13.986994934437035
+    }
+  },
+  "production_adoption": "Optimized blend only; combined sampling remains a diagnostic candidate",
+  "full_game_fps_claim": false,
+  "combined_extra_less_time_percent": 0.4295590004266159
+}

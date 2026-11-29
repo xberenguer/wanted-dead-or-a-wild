@@ -1,0 +1,29 @@
+{
+  "archive_sha256": "8fcc4a81e37dc25be4bbc9482cb0624a0d530985ae135c0bc97c6c092912d089",
+  "archive_bytes": 22080610,
+  "files": {
+    "work/artwork-composition/host-build/debug/deps/gpu_paged-e279b47c1adf127e": "5e16ef7b41304c47d656f7e94d97ae7a7916fa8ed7d282db9dbda1d6c8a7c84f",
+    "work/artwork-composition/host-build/debug/deps/gpu_clipping-cac0238a8c00bd99": "c0fd900c3e0d21b4383213dbefc4a35dc47c07800a03e88d2575207b6d90847b",
+    "work/artwork-composition/host-build/debug/deps/gpu_profile-9542a0c1f940ba8d": "f3f5feece82dd76bc6dbc304e02e798390bcf1f93391b7c1946288d02a4ea90d",
+    "work/artwork-composition/host-build/debug/deps/gpu_blend-81d6d792f5ce0ad8": "494515cc4d42f1bfcfb2bb59bdef8a622d8af248e9872dd55b9d25ea1b433d79",
+    "work/artwork-composition/host-build/debug/deps/gpu_artwork-6ee5df9787c1d940": "26b023477afabdad099aa90c88a4e91a199a6d1693f44fcedf30e8fd93c87adc",
+    "work/artwork-composition/host-build/debug/deps/gpu_profile-59f00acd44502c7b": "82f129a168ab2e9ba309208262a0823a0c6b8d8d349ea2eafe8f110476bd4fa4",
+    "work/artwork-composition/host-build/debug/deps/preview-5f2cb1c3af9a464f": "fdf81f48df738d663f99edf2acb46b59b3188311548637a8ec049d83b9b9f6a7",
+    "work/artwork-composition/host-build/debug/deps/math_audit-30c77fe3f4e4b0f7": "636ec7955836ba8c3cf53580293af415ed5399ff5d149567ccac8067f102d3d9",
+    "work/artwork-composition/host-build/debug/deps/preview-66fbb8a126eb6d43": "e3ddfcc5514ecead57f8314e33b967f162602e019db6c0dd433b2510a41a10cf",
+    "work/artwork-composition/host-build/debug/deps/gpu_artwork-362567df53d2cb29": "8781818dbca9216ceb2c46214ad0ea2d641294356f1ca9b4b7d8b9b125d6bfd1",
+    "work/artwork-composition/host-build/debug/deps/scene-eb704443685f8d1d": "722cbf2bde2ecb5d82cdfeddadf71b6c95a0726afe045f71e14b4481176f90b5",
+    "work/artwork-composition/host-build/debug/deps/gpu_blend-17ab3fcb7ae68024": "72c756e554a34801cfef09cda88a59eb528369d1789912e46847ca531537a6ac",
+    "work/artwork-composition/host-build/debug/deps/scene-e849db3cf142ac01": "a30dbf278aefa17490ce703c149bf2786a0fb028d16a4836768998a7439048d6",
+    "work/artwork-composition/host-build/debug/deps/properties-02d7db577e1fcf61": "6a4f25ae7dfbba9e15a8c4cbad9e8458b854ea7ca4ccce7bce443a82887bb0a6",
+    "work/artwork-composition/host-build/debug/deps/wanted_round-fcbb5bde172be941": "f5c4cb895fad3daf8ae0b0bc71cfedddaea1746caf5dea38cc22a706e9b3f3f3",
+    "work/artwork-composition/host-build/debug/deps/gpu_profile_rows-a58a26f8af1a345a": "81805b4bd701c6dd4310436a20e14439a9ca30114035de858e1dc40652fe0380",
+    "work/artwork-composition/host-build/debug/deps/gpu_clipping-242e316fa03eeda2": "c607a51a46a9381fa78ab10733388518e8255afeb711fb9a4e0b00a33603533b",
+    "work/artwork-composition/host-build/debug/deps/math_audit-8d0449567fd4da1f": "c8d3c84bdb137c52d1cf54cf08dfbc6a241a3e6807c06d5970a43ac9f8f7d4ef",
+    "work/artwork-composition/host-build/debug/deps/gpu_profile_rows-a40f1ae230ddbdbd": "9f1773aff83d2d858f71a772679d8613bbf2d6cc8058c69f8f1da2541db85b81",
+    "work/artwork-composition/host-build/debug/deps/gpu_paged-a5bb73e14f663707": "56f7b51ccf67af5b59a98d31702bbf8f078166a49e9e8db60e8780a6d6d0379a",
+    "work/artwork-composition/host-build/debug/deps/properties-5fdb70958f30e098": "b5f702404651ae904cb5913a906dcd91c9f0956c78c9c394e0488075c5553461",
+    "work/artwork-composition/host-build/debug/deps/wanted_round-cb98277609716c4f": "55ee4fcd80e574d8ceae5d620fd1f0f7e7b1dc75aad3eb108d16d3907a223b58"
+  },
+  "current_private_rollback_pairs_and_latest_complete654_archive_verified": true
+}

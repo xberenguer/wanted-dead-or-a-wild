@@ -1,0 +1,134 @@
+{
+  "scope": "Original unmodified per-object preblend RGBA32F captures, alpha classification for the declared25-object scene. Transparent mapped callbacks derived from independently measured50733shaded callbacks minus summed per-draw positive alpha, not from cleared-frame pixels.",
+  "mapped_callbacks": 50733,
+  "transparent": 7962,
+  "opaque": 40095,
+  "partial": 2676,
+  "per_case": [
+    {
+      "case": 0,
+      "positive_alpha": 1367,
+      "opaque_alpha": 1279
+    },
+    {
+      "case": 1,
+      "positive_alpha": 1362,
+      "opaque_alpha": 1286
+    },
+    {
+      "case": 2,
+      "positive_alpha": 1366,
+      "opaque_alpha": 1281
+    },
+    {
+      "case": 3,
+      "positive_alpha": 2550,
+      "opaque_alpha": 2287
+    },
+    {
+      "case": 4,
+      "positive_alpha": 1367,
+      "opaque_alpha": 1278
+    },
+    {
+      "case": 5,
+      "positive_alpha": 2433,
+      "opaque_alpha": 2283
+    },
+    {
+      "case": 6,
+      "positive_alpha": 1362,
+      "opaque_alpha": 1286
+    },
+    {
+      "case": 7,
+      "positive_alpha": 2448,
+      "opaque_alpha": 2310
+    },
+    {
+      "case": 8,
+      "positive_alpha": 2398,
+      "opaque_alpha": 2265
+    },
+    {
+      "case": 9,
+      "positive_alpha": 2398,
+      "opaque_alpha": 2265
+    },
+    {
+      "case": 10,
+      "positive_alpha": 1366,
+      "opaque_alpha": 1281
+    },
+    {
+      "case": 11,
+      "positive_alpha": 1366,
+      "opaque_alpha": 1281
+    },
+    {
+      "case": 12,
+      "positive_alpha": 1365,
+      "opaque_alpha": 1283
+    },
+    {
+      "case": 13,
+      "positive_alpha": 1367,
+      "opaque_alpha": 1279
+    },
+    {
+      "case": 14,
+      "positive_alpha": 1365,
+      "opaque_alpha": 1283
+    },
+    {
+      "case": 15,
+      "positive_alpha": 1367,
+      "opaque_alpha": 1279
+    },
+    {
+      "case": 16,
+      "positive_alpha": 1367,
+      "opaque_alpha": 1278
+    },
+    {
+      "case": 17,
+      "positive_alpha": 1366,
+      "opaque_alpha": 1281
+    },
+    {
+      "case": 18,
+      "positive_alpha": 1365,
+      "opaque_alpha": 1283
+    },
+    {
+      "case": 19,
+      "positive_alpha": 2448,
+      "opaque_alpha": 2310
+    },
+    {
+      "case": 20,
+      "positive_alpha": 1367,
+      "opaque_alpha": 1278
+    },
+    {
+      "case": 21,
+      "positive_alpha": 2448,
+      "opaque_alpha": 2310
+    },
+    {
+      "case": 22,
+      "positive_alpha": 1365,
+      "opaque_alpha": 1283
+    },
+    {
+      "case": 23,
+      "positive_alpha": 1365,
+      "opaque_alpha": 1283
+    },
+    {
+      "case": 24,
+      "positive_alpha": 2433,
+      "opaque_alpha": 2283
+    }
+  ]
+}

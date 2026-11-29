@@ -1,0 +1,4 @@
+   Compiling wanted-artwork-composition-check v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-composition/host)
+    Finished `dev` profile [optimized] target(s) in 1.07s
+     Running `work/artwork-composition/host-build/debug/properties`
+{"passed":true,"quantizer_boundary_checks":65800,"random_finite_quantizers":996162,"blend_cases":1313280,"composition_cases":250000,"fetch_order_and_error_checks":true}

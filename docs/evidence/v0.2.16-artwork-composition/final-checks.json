@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "focused_tests_per_configuration": [
+    35,
+    35
+  ],
+  "native_and_adopted_and_frozen_host_scenes_equal": true,
+  "private_and_frozen_host_properties_equal": true,
+  "retained_current_private_rollback_pairs_verified": true,
+  "latest_complete654_archive_verified": true,
+  "preserved_host_executables": 22,
+  "combined_sampler_adopted": false,
+  "native_runner_terminal_exit": 0,
+  "native_flags": {
+    "installed": true,
+    "comparison_completed": true,
+    "restored": true,
+    "verified_normal": true
+  },
+  "goal_complete": false
+}

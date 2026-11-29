@@ -1,0 +1,10 @@
+   Compiling wanted-round v0.2.16 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.29s
+     Running tests/gpu_blend.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-composition/host-build/debug/deps/gpu_blend-17ab3fcb7ae68024)
+
+running 2 tests
+test rounding_boundaries_and_all_destination_bytes_match_the_frozen_conversion ... ok
+test finite_source_ranges_match_and_nonfinite_rgb_is_rejected_at_alpha_endpoints ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+

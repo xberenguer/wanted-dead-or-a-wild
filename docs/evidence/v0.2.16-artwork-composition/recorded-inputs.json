@@ -1,0 +1,17 @@
+{
+  "frozen_writer_sha256": "d8174a94e253981f67aad1c5cc66cd2b314fb3e9c45a81399b59cc89a72f775e",
+  "files": {
+    "control.py": "812729d53e6c463f912c30ab95393ff542aa38a209d5cae2e187c5cf51be2e27",
+    "collect.py": "eea1f4a377dcdd1e6716898818d162c23184f4c27f0c177284a2bce2c2b193a2",
+    "run.py": "ea67d9928dd1b330d122f5981fee40905d268816602d55b0841776483b621ab0",
+    "verify_restored.py": "8abd7445f85337fbec5dbd7bf5c464219e325ec13cf46373c4775bdb0c7b48a1",
+    "qa-pins.json": "7cf684535ea55b30172f9a69d79b6f77a39f7f0e714af847ebcfe4c6fbdc7e7d",
+    "properties.log": "07a2137d11c27e3e4042afdb60b5e21e9376e5cc7b2a9b3cc5fa1df2bdce88ee",
+    "native-host-preflight.log": "d71d41900ed5a4ac40485c1a266e2063c8a3a90f4c26b99e6582eb9ad8266df4",
+    "kernel.rs": "fc5add6008ddcc1abb6d7c47d0c2c614bafaa30f5ee388f245e196ce02ba6ff5",
+    "compose.rs": "ec61e157abf919017fa192d028db717fb11d367b6abcb3ce167e217a9eb1ac83",
+    "trial/firmware/src/main.rs": "1c30675dc8272cc1e4480c0c96e6026ab66705c81438fc372a506bb6e967deae",
+    "trial/firmware/src/raster_probe/mod.rs": "fc5add6008ddcc1abb6d7c47d0c2c614bafaa30f5ee388f245e196ce02ba6ff5",
+    "trial/firmware/src/raster_probe/compose.rs": "ec61e157abf919017fa192d028db717fb11d367b6abcb3ce167e217a9eb1ac83"
+  }
+}

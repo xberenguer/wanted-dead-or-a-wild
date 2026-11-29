@@ -1,0 +1,33 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-composition",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 9093120000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-composition/host-build",
+      "logical_bytes": 822037687,
+      "last_modified": 1795932014.271832
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-composition/sdk-build",
+      "logical_bytes": 650405542,
+      "last_modified": 1795931012.876365
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-composition/host-build",
+      "logical_bytes": 822037687,
+      "last_modified": 1795932014.271832
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-composition/sdk-build",
+      "logical_bytes": 650405542,
+      "last_modified": 1795931012.876365
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 10444800000,
+  "reclaimed_bytes": 1351680000
+}

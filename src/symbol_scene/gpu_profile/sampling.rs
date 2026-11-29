@@ -82,15 +82,35 @@ pub fn source_over_rgba8(destination: [u8; 4], source: [f32; 4]) -> Result<[u8; 
         return Err(Error::NonFinite);
     }
     let source = source.map(|v| v.clamp(0.0, 1.0));
+    // Validate every component before taking either alpha endpoint shortcut.
+    // Destination byte / 255, blended at alpha=0, round-trips to that byte.
+    if source[3] == 0.0 {
+        return Ok(destination);
+    }
+    if source[3] == 1.0 {
+        return Ok([unorm8(source[0]), unorm8(source[1]), unorm8(source[2]), 255]);
+    }
+    let inverse = 1.0 - source[3];
     Ok(core::array::from_fn(|i| {
         let input = if i == 3 {
             source[i]
         } else {
             source[i] * source[3]
         };
-        let output = input + NORMALIZE[usize::from(destination[i])] * (1.0 - source[3]);
-        libm::rintf(output.clamp(0.0, 1.0) * 255.0) as u8
+        let output = input + NORMALIZE[usize::from(destination[i])] * inverse;
+        unorm8(output)
     }))
+}
+
+/// Finite input under the admitted RNE profile. After the separately rounded
+/// multiply by 255, adding 2^23 rounds [0,255] to an integer with ties to even.
+/// The resulting mantissa increment is that integer. No reciprocal or FMA is
+/// substituted for either separately rounded operation.
+#[inline(always)]
+fn unorm8(value: f32) -> u8 {
+    (value.clamp(0.0, 1.0) * 255.0 + 8_388_608.0)
+        .to_bits()
+        .wrapping_sub(0x4b000000) as u8
 }
 
 #[cfg(test)]
