@@ -1,4 +1,5 @@
 #![no_std]
+#![cfg_attr(all(feature = "gpu-profile-s3-fma", target_arch = "xtensa", target_feature = "fp"), feature(asm_experimental_arch))]
 #![cfg_attr(target_arch = "xtensa", feature(optimize_attribute))]
 pub mod animation;
 pub mod app;

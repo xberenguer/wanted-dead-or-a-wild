@@ -6,6 +6,9 @@ fn run(command: &mut Command) {
 }
 
 fn main() {
+    // The esp Xtensa toolchain exposes fp; host rustc does not list it.
+    // Declare the valid target capability without enabling it or hiding others.
+    println!("cargo:rustc-check-cfg=cfg(target_feature, values(\"fp\"))");
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-env-changed=WANTED_RNG_CC");
     println!("cargo:rerun-if-env-changed=WANTED_RNG_AR");

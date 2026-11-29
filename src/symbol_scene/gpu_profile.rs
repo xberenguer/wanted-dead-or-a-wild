@@ -8,8 +8,11 @@
 //! implemented here. Callers must retain those stages and discard partial output
 //! after a draw error. The wider captured address oracle still has one mismatch.
 
+mod fma;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Error {
+    FloatingEnvironment,
     Extent,
     Scissor,
     NonFinite,
@@ -37,6 +40,9 @@ impl Program {
         vertex: [f32; 32],
         fragment: [f32; 36],
     ) -> Result<Self, Error> {
+        if !fma::environment_ready() {
+            return Err(Error::FloatingEnvironment);
+        }
         if !globals
             .iter()
             .chain(&vertex)
@@ -113,9 +119,9 @@ impl Program {
 }
 fn dot(a: [f32; 4], b: &[f32]) -> f32 {
     let x = a[0] * b[0];
-    let x = libm::fmaf(a[1], b[1], x);
-    let x = libm::fmaf(a[2], b[2], x);
-    libm::fmaf(a[3], b[3], x)
+    let x = fma::multiply_add(a[1], b[1], x);
+    let x = fma::multiply_add(a[2], b[2], x);
+    fma::multiply_add(a[3], b[3], x)
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -163,7 +169,7 @@ struct Plane {
 }
 impl Plane {
     fn value(self, x: f32, y: f32) -> f32 {
-        libm::fmaf(self.a, x, self.b * y + self.c)
+        fma::multiply_add(self.a, x, self.b * y + self.c)
     }
 }
 pub struct Triangle {
@@ -187,6 +193,9 @@ impl Triangle {
         extent: [usize; 2],
         scissor: [i32; 4],
     ) -> Result<Self, Error> {
+        if !fma::environment_ready() {
+            return Err(Error::FloatingEnvironment);
+        }
         // At 1024, integer edge intermediates are bounded by 3*(1024*16)^2,
         // below i32::MAX. Larger viewports require a different integer admission.
         if extent.into_iter().any(|v| v == 0 || v > 1024) {
@@ -221,8 +230,8 @@ impl Triangle {
             }
             let hx = extent[0] as f32 * 8.;
             let hy = extent[1] as f32 * 8.;
-            let px = libm::fmaf(x * rhw, hx, hx) / 16.;
-            let py = libm::fmaf(-y * rhw, hy, hy) / 16.;
+            let px = fma::multiply_add(x * rhw, hx, hx) / 16.;
+            let py = fma::multiply_add(-y * rhw, hy, hy) / 16.;
             v[i] = Screen {
                 p: [libm::rintf(px * 16.) as i32, libm::rintf(py * 16.) as i32],
                 clip_y: -y,

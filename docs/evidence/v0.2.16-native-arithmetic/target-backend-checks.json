@@ -1,0 +1,42 @@
+{
+  "scope": "Target code generation only; matching instruction semantics were measured in the separately preserved private diagnostic, not a full new Game renderer",
+  "gpu_profile_functions": [
+    {
+      "symbol": "_RINvMsg_NtNtNtCskO0yNLcHSFs_4core4iter8adapters7flattenINtB6_13FlattenCompatINtNtB8_3map3MapINtNtNtBc_5array4iter8IntoIterNtNtNtCsj8LnJxhLwKr_12wanted_round12symbol_scene11gpu_profile5PlaneKj3_ENCNvMs1_B1Y_NtB1Y_8Triangle3news4_0EIB1t_fKB32_EE13iter_try_folduNCINvNvXsi_B6_IBS_ppENtNtNtBa_6traits8iterator8Iterator8try_fold7flattenB3G_uINtNtNtBc_3ops12control_flow11ControlFlowuENCINvNvB4u_3all5checkfNvMNtBc_3f32f9is_finiteE0E0B5o_EB22_",
+      "madd_s": 0,
+      "fcr_reads": 0
+    },
+    {
+      "symbol": "_RINvNtCskO0yNLcHSFs_4core5array11try_from_fnINtNtNtB4_3ops9try_trait17NeverShortCircuitNtNtNtCsj8LnJxhLwKr_12wanted_round12symbol_scene11gpu_profile5PlaneEKj2_NCINvMBJ_BG_10wrap_mut_1jNCNvMs1_B1p_NtB1p_8Triangle3news3_0E0EB1t_",
+      "madd_s": 0,
+      "fcr_reads": 0
+    },
+    {
+      "symbol": "_RNvMNtNtCsj8LnJxhLwKr_12wanted_round12symbol_scene11gpu_profileNtB2_7Program10texture_uv",
+      "madd_s": 0,
+      "fcr_reads": 0
+    },
+    {
+      "symbol": "_RNvMNtNtCsj8LnJxhLwKr_12wanted_round12symbol_scene11gpu_profileNtB2_7Program12from_uploads",
+      "madd_s": 0,
+      "fcr_reads": 1
+    },
+    {
+      "symbol": "_RNvMNtNtCsj8LnJxhLwKr_12wanted_round12symbol_scene11gpu_profileNtB2_7Program6vertex",
+      "madd_s": 21,
+      "fcr_reads": 0
+    },
+    {
+      "symbol": "_RNvMs1_NtNtCsj8LnJxhLwKr_12wanted_round12symbol_scene11gpu_profileNtB5_8Triangle3new",
+      "madd_s": 2,
+      "fcr_reads": 1
+    }
+  ],
+  "source_files": {
+    "Cargo.toml": "2a44dd5c50e3511780d9dd357e9a8d063b0a58247f11765864ffbe9ef5b605df",
+    "build.rs": "c1c14f0bc570b27ea579b36047fcf5eaa9a3a0cd1d1b10efccbe461e4ac3e73d",
+    "src/lib.rs": "6fdf0f65ba811f9e1668ab4eb7d63ea77bb78aa3a0b49a07b4f9793ee7fc5ba9",
+    "src/symbol_scene/gpu_profile.rs": "fd1218bff53f20aa5700d7ffa9f67c3049d12bb925f9f13d42102806c9767a43",
+    "src/symbol_scene/gpu_profile/fma.rs": "feb173c75b69497ddf1b7d5ea96892613e525fdaefe8e0bf91e52daa83fd8e57"
+  }
+}

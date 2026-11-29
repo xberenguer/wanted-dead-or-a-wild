@@ -7,6 +7,8 @@ edition = "2024"
 path = "src/lib.rs"
 
 [features]
+# Experimental source renderer only; validated on the Waveshare ESP32-S3.
+gpu-profile-s3-fma = []
 crypto-outcomes = []
 rng-self-test = ["crypto-outcomes"]
 

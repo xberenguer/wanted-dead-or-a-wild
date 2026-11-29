@@ -8,7 +8,9 @@ The published checkpoint **v0.2.10** was installed:1,220,016 bytes, app SHA256`f
 
 The checkpoint includes four genuine host gameplay GIFs totaling75 seconds and32 versioned native captures. Earlier v0.2.9/QA2 performance results keep their own identities. QA2 continued all three purchased bonuses into the next paid Base spin; its VS subset averaged27.86FPS and Duel/Dead used the unsupported ownership fallback. The final normal menu/volume image has not repeated a complete gameplay-cadence run. [Published checkpoint native evidence](release/development-v0.2.10.json) · [QA2 bonus conditions](docs/evidence/v0.2.10-bonus-continuation/README.md).
 
-**Current device: v0.2.11**, 1,221,456 bytes, app SHA256 `33fffb99e00fe2f2561dc528950ab656592493209f07cc31c561e850d10fb6fd`. Same-registry reel/VS ownership now survives genuine Duel/Dead entry, collection-to-Showdown and feature exits. All three actual purchases complete into infinite paid-play continuation with owner faults 0. Full app readback, two mapped proofs, 484 distinct host tests and 40 fresh standalone checks pass. Partial-motion averages are 27.72/33.39/33.86 FPS; the sampled Duel VS subset is 26.25 FPS. Restore/fresh-zero boot retains 10%. [v0.2.11 evidence](docs/evidence/v0.2.11-feature-ownership/README.md). Intermediate versions stay local; the next GitHub/media checkpoint is v0.2.20.
+**Latest normal device build: v0.2.16**, 1,912,432 bytes, app SHA256 `70973fc220f9131158c8b7916b3e9a2b307ba17df0c5e1bbb32253b7dc45abed`. The original loader and three-card overview precede zero-credit reels; the original autoplay/stop icon sits beside WIN on the main HUD row. Saved preferences retain the 10% factory default. The v0.2.15 foundation passed 654 Rust tests/112 executables and 43 Python checks; v0.2.16 passed 73 focused Rust checks and native startup/HUD/real credit-entry/autoplay checks. These are not a sustained full-game 30 FPS or original-GPU fidelity proof. [Startup evidence](docs/evidence/v0.2.15-startup/README.md) · [Current normal HUD evidence](docs/evidence/v0.2.16-hud-row/README.md). Intermediate versions stay local; the next GitHub/media checkpoint is v0.2.20.
+
+The source-only [measured GPU profile](docs/evidence/v0.2.16-gpu-profile/README.md) matches all 12,420 captured vertex words and the complete 25-object encoded-atlas frame. Across 223 wider comparisons it retains one differing texel address. Its clipping cases, original-art filtering differences, complete scene ownership and native performance remain open. It is not the installed Game renderer.
 
 Original countup/native win orchestration remains unfinished. Its earlier tentative v0.2.10 allocation moved while RNG integration, source ownership, startup controls and requested UI fixes were completed. Version numbers do not establish that a planned feature shipped.
 
@@ -18,13 +20,13 @@ This is a provisional work order, not a promise of completion in a specific patc
 
 | Version | Planned work |
 |---|---|
-|v0.2.11 — installed|Source-backed reel/VS identity now survives the checked normal Duel/Dead/Showdown transitions. Original fast-stop and capped/max-win ownership remain open; exact evidence above.|
-|v0.2.12|Wire original ordinary-win green lines, countups, original fonts and the already source-replayed text actors into native play.|
-|v0.2.13|Complete source quick-stop/reel movement and next-spin ownership; preserve title clipping and continuous strips.|
-|v0.2.14|Implement the authentic original preloader/progress/startup presentation, retaining the requested quick custom-credit entry.|
-|v0.2.15|Animate the original Duel mascot and source entry/exit fades.|
-|v0.2.16|Complete Duel reveal/free-spin/result choreography and source audio timing.|
-|v0.2.17|Integrate Train carriage/rails/fog/focus around the genuine blue scene.|
+|v0.2.11 — shipped locally|Retained reel/VS ownership through the checked feature transitions. This is historical; v0.2.16 is the latest normal build.|
+|v0.2.12 — shipped locally|Balanced local probabilities with the 115M complete-paid-round audit. Original win-line/countup actor ports remain source-only integration.|
+|v0.2.13 — shipped locally|Move the menu version to its upper-right corner. Complete original win presentation and source quick-stop remain open.|
+|v0.2.14 — shipped locally|Add authentic WILD/free-spin tile sequences. Further world/camera/UV/shader/art/raster ports and performance trials remain experimental.|
+|v0.2.15 — shipped locally|Original loader/progress and bonus overview, one tap to zero-credit reels, then direct custom-credit entry. Source camera-fit animation remains incomplete.|
+|v0.2.16 — latest normal build|Original autoplay/stop icon beside WIN on the existing HUD row; retain readable money values and controls. Complete Duel choreography remains open.|
+|v0.2.17|Continue the measured source renderer and Train carriage/rails/fog/focus integration; split work when native limits require.|
 |v0.2.18|Complete Train introduction, scene entry and source animation/audio.|
 |v0.2.19|Complete Train sticky gameplay/exit choreography and profile heavy glow loads.|
 |**v0.2.20**|**Publish the regular checkpoint with matching README, firmware, guides, native captures and genuine animation previews; unfinished items remain labelled.**|
@@ -48,6 +50,6 @@ This is a provisional work order, not a promise of completion in a specific patc
 
 Keep original-reference material, host renders, native framebuffers and forced diagnostics distinct. A forced stress case does not establish natural frequency, ordinary-play performance or complete fidelity. GIF source clock is not native FPS. Preserve historical media labels.
 
-The provisional math remains materially different: Base104.7073%; Train/Duel/Dead buys14.3139%/56.5300%/202.0446%. Original weighted strips/server probabilities are unavailable. Stronger randomness and visual progress do not calibrate those probabilities. [Math audit](docs/MATH_AUDIT.md).
+The current local model's measured returns are **97.2698% Base, 96.3030% Train buy, 96.6962% Duel buy and 96.7241% Dead buy**, from the independent 115M complete-paid-transaction audit. All four 99% batch upper confidence limits are below 100%. These are estimates for the disclosed local model, not original server probabilities, certified returns or an exact bound. Original weighted strips and joint distributions remain unavailable. [Current model and confidence limits](docs/MATH_BALANCE.md) · [Historical unbalanced audit](docs/MATH_AUDIT.md).
 
 Source proofs and prototypes are starting points, not proof that a whole screen or transition is installed. Completion requires implemented behavior, relevant checks, device observations and reference comparison. Neither a tenth-version checkpoint nor v0.2.35 completes the full-fidelity goal by itself. Work continues for as many substantive updates as required, without a fixed completion version or date.

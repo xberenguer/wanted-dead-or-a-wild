@@ -1,0 +1,9 @@
+{
+  "scope": "Only owned, stopped, regenerable Cargo caches; current16/rollback15/diagnostic ELF+images and latest complete host archive verified and retained",
+  "removed_logical_bytes": 963635112,
+  "cache_directories": 4,
+  "free_after_bytes": 9666560000,
+  "focused_binary_archive": {
+    "sha256": "4eef62e375e68cf391c0c27826496eca451023e758a0ed2a65df4e5fb422d983"
+  }
+}

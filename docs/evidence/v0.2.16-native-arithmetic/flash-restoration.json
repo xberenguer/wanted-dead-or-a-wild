@@ -1,0 +1,33 @@
+{
+  "diagnostic": {
+    "version": "0.2.16-arithmetic.1",
+    "bytes": 2168912,
+    "app_sha256": "d1a983f8c2f05f866bc181faa8a3430dbf0e08789266acf7e53d13e8a6aff007",
+    "elf_sha256": "740d5ab1f790becfaf6e3032576280b9feb8fea6e1e000b75c4cb01db170570f"
+  },
+  "restored_normal": {
+    "version": "0.2.16",
+    "bytes": 1912432,
+    "app_sha256": "70973fc220f9131158c8b7916b3e9a2b307ba17df0c5e1bbb32253b7dc45abed",
+    "elf_sha256": "886776b0d39e1915ff61dd7cfe4a93383b1887b096cf1d32b3bf8126f6e97da7"
+  },
+  "exact_before_envelope_restored": true,
+  "envelope_bytes": 2228224,
+  "envelope_sha256": "b0d1aa15829f300aba7431973fef4f57b2f5218f09faed3ccf854a0c4882f303",
+  "protected_regions_before_and_after_each_operation": 12,
+  "selector_writes": 0,
+  "asset_writes": 0,
+  "host_journal_writes": 0,
+  "actual_preferences": {
+    "saved": true,
+    "sequence": 15455,
+    "volume_percent": 10,
+    "sound": true,
+    "music": false,
+    "quiet": false,
+    "fresh_credits": 0,
+    "active_auto": 0
+  },
+  "fresh_mapped_proofs_per_operation": 2,
+  "private_full_backups_retained": true
+}

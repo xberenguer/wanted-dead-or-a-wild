@@ -1,0 +1,20 @@
+{
+  "scope": "Primary architecture/compiler documentation informs the probe; actual configured device results remain required",
+  "sources": [
+    {
+      "url": "https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/silicon-solutions/compute-ip/isa-summary.pdf",
+      "title": "Xtensa ISA Summary for all Xtensa LX Processors, copyright2013/2022",
+      "section": "8.3.159 MADD.S, printedpage486",
+      "finding": "The documented instruction forms the product and sum with a single final rounding; a configurable floating-point coprocessor option is required. This alone does not establish the configured Waveshare behavior."
+    },
+    {
+      "url": "https://gcc.gnu.org/onlinedocs/gcc-13.3.0/gcc/Xtensa-Options.html",
+      "finding": "The Xtensa compiler documents fused multiply/add options; compiler flags alone are not native-result evidence."
+    },
+    {
+      "url": "https://docs.espressif.com/projects/esp-idf/en/v5.1.6/esp32s3/api-guides/performance/speed.html",
+      "finding": "ESP32-S3 provides single-precision hardware floating point. Native frame rate still requires measurement."
+    }
+  ],
+  "native_probe_scope": "Separate deterministic10,020 finite input triples against libm reference, then345 actual original linked shader vertex cases; no gameplay randomness changes, no all-artwork or full-game-FPS claim."
+}

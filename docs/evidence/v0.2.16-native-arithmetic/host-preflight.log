@@ -1,0 +1,4 @@
+   Compiling wanted-arithmetic-host-preflight v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/native-arithmetic/host)
+    Finished `dev` profile [optimized] target(s) in 0.32s
+     Running `work/native-arithmetic/host-build/debug/preflight`
+{"passed":true,"scope":"Host protocol/oracle preflight with software substitution, not device hardware math or timing","words":12420,"checksum":368074852,"direct_cases":10020}

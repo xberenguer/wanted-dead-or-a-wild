@@ -1,0 +1,9 @@
+Connecting...
+WANTED ARITH begin cases=345 words=12420 scratch_bytes=49680 fcr=0 fsr=0 scope=vertex_arithmetic_only
+WANTED ARITH direct tested=10020 mismatches=0 distinguisher_hw=a8800000 distinguisher_soft=a8800000 expected=a8800000
+WANTED ARITH pass=0 hardware=false elapsed_us=77529 words=12420 mismatches=0 errors=0 checksum=368074852 equal=true
+WANTED ARITH pass=1 hardware=true elapsed_us=15425 words=12420 mismatches=0 errors=0 checksum=368074852 equal=true
+WANTED ARITH pass=2 hardware=true elapsed_us=15047 words=12420 mismatches=0 errors=0 checksum=368074852 equal=true
+WANTED ARITH pass=3 hardware=false elapsed_us=77450 words=12420 mismatches=0 errors=0 checksum=368074852 equal=true
+WANTED ARITH result=true direct_equal=true vertices_equal=true fcr_before=0 fcr_after=0 fsr_before=0 fsr_restored=0 fps_claim=false
+{"comparison_completed": true, "timing": {"software_vertex_average_us": 77489.5, "hardware_vertex_average_us": 15236.0, "hardware_over_software": 0.19662018725117597, "samples_per_path": 2, "comparison_outside_timing": true, "includes_program_upload_decode_psram_stores_and_audio_polling": true, "full_game_fps_claim": false}, "full_range_fma_equal": true, "original_vertices_equal": true}
