@@ -1,0 +1,27 @@
+{
+  "frozen_writer_sha256": "d8174a94e253981f67aad1c5cc66cd2b314fb3e9c45a81399b59cc89a72f775e",
+  "files": {
+    "control.py": "8af4a42aec0fefc13a34952d68740fe3885b806b655450f0b295dd52de76aafb",
+    "collect.py": "2a3224cc7a3baffdb20efe658c815fa83f0e7fe9c6d3b915bf1d28d1d099b199",
+    "run.py": "cdb9e2022ef4c7eba6b2f7cf95e43a847a7df55d0b3b9a85aac83c8b45253a97",
+    "verify_restored.py": "3f07ed9601e0eb3e7d876b5cbd4ad8cc1162809e0fc26f0b26929afe72e88f02",
+    "qa-pins.json": "ca85fba5bc129792534b8b8193b4f110b5829d00638293cd05ab9774cd7264ab",
+    "properties.log": "6e35727b4c8504cc55bc68e2fadc9767c382ac6e331497a92481757c4b4891ca",
+    "native-host-preflight.log": "e3887d9394f15ef88a6a39d8bb3fa430998c7a44b6f1a775ac732aba0307eef7",
+    "proof.json": "90626599e882b224dd60e4161e17b3cc1fd17e23508c3700341bd546ed9f9e41",
+    "proof.py": "3ec37a833e97dec088a0e9f9b6a43e8e115e6284cf79c22880fb4ba4d19bdde8",
+    "certified.rs": "2c6fc4b8458f6fe219a2dcf2bc8957de809f49504043b61a0f88a3f30c328a68",
+    "selftest.rs": "82a1f969f0c47903cc6648b2324ffcfc38b5bfd7db3f3ed091986015d5388a7b",
+    "render.rs": "831c82ed8528b743a31c0a755c5617229b3a8f99a2fd5141f0dbe60b0ff2c0b9",
+    "kernel.rs": "37cf8158047769675f166f882373623993921b28e3cf51586c79a9b52e0118f0",
+    "trial/firmware/src/main.rs": "89f40e2de59612c2f17839f1572f209570c82b8ef90024019bd732dc65b27054",
+    "trial/firmware/src/raster_probe/mod.rs": "37cf8158047769675f166f882373623993921b28e3cf51586c79a9b52e0118f0",
+    "trial/firmware/src/raster_probe/render.rs": "831c82ed8528b743a31c0a755c5617229b3a8f99a2fd5141f0dbe60b0ff2c0b9",
+    "trial/firmware/src/raster_probe/certified.rs": "2c6fc4b8458f6fe219a2dcf2bc8957de809f49504043b61a0f88a3f30c328a68",
+    "trial/firmware/src/raster_probe/selftest.rs": "82a1f969f0c47903cc6648b2324ffcfc38b5bfd7db3f3ed091986015d5388a7b",
+    "trial/firmware/src/raster_probe/oracle.rs": "65e943740543dcdc8b9a9ec040564fb5fc705ebb0d136f5e82c9dfeb4ad858b2",
+    "trial/firmware/src/raster_probe/cases.bin": "85fe0a5f342b05350978ff3f8cedeca24f6a6813d1cc0dbbbcbfb88d0bc96b4a",
+    "trial/firmware/src/raster_probe/pages.bin": "93912e6cd6b1ea421b285a44e8d98b934acb5cd0fcc8c80c02db85eda7e9934a",
+    "trial/firmware/src/raster_probe/paid.rle": "c3a4db317420928ae0542d93e458839fb6fe277893cbf3e2499353997eecfac2"
+  }
+}

@@ -5,7 +5,9 @@
 //! straight-alpha source-over into RGBA8. No sRGB, compressed-format decode,
 //! mip selection or other blend modes. The recorded software profile is the oracle.
 
+mod composed;
 pub mod paged;
+pub use composed::linear_over_rgba8;
 
 // Keep the separately rounded division, rather than multiplying by a rounded
 // reciprocal. All 256 words were checked against runtime division on the S3.

@@ -1,0 +1,8 @@
+   Compiling wanted-certified-filter-check v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/certified-filter/host)
+    Finished `dev` profile [optimized] target(s) in 0.95s
+     Running `work/certified-filter/host-build/debug/scene`
+{"mode":0,"passed":true,"compared":217156,"mismatches":0,"fragments":138140,"shaded":50733,"logical_taps":202932,"rows":466,"polls":1030,"route_float":50733,"route_transparent":0,"route_opaque":0,"sha256":"a5cb1a1e9daebea1ed102b132e94bd5649f029d13fb2b8f59a8ff89effa5404c"}
+{"mode":1,"passed":true,"compared":217156,"mismatches":0,"fragments":138140,"shaded":50733,"logical_taps":202932,"rows":466,"polls":1030,"route_float":50733,"route_transparent":0,"route_opaque":0,"sha256":"a5cb1a1e9daebea1ed102b132e94bd5649f029d13fb2b8f59a8ff89effa5404c"}
+{"mode":2,"passed":true,"compared":217156,"mismatches":0,"fragments":138140,"shaded":50733,"logical_taps":202932,"rows":466,"polls":1030,"route_float":2737,"route_transparent":7962,"route_opaque":40034,"sha256":"a5cb1a1e9daebea1ed102b132e94bd5649f029d13fb2b8f59a8ff89effa5404c"}
+{"rgba8_check":true,"compared":651468,"mismatches":0,"errors":0}
+{"selftest":true,"checked":30455,"mismatches":0,"routes":[17088, 5000, 8367]}

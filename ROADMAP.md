@@ -18,6 +18,8 @@ The later [gather experiment](docs/evidence/v0.2.16-artwork-gather/README.md) st
 
 The [row-output prototype](docs/evidence/v0.2.16-row-output/README.md) measures 487.73 → 451.10 ms including RGB565 output (7.51% less time in one image). All four full outputs and both separate RGBA8 frames match. The row primitive API is adopted after 38 focused checks in each configuration; the fixed-scene compositor is not live Game. Exact normal v0.2.16 and saved 10% volume are restored. Next, address shader/sample cost and general row/asset ownership without changing original output.
 
+The latest [narrowed-weight texture-over API](docs/evidence/v0.2.16-certified-filter32/README.md) uses 4.93% less CPU time in its own native image (444.64 → 422.74 ms including RGB565), with all eight outputs and four separate RGBA8 frames exact. The optional API is adopted after 39 focused checks in each configuration and a no_std S3 compile check; the original Float32 sampler remains unchanged. Exact normal v0.2.16 is restored at saved 10% volume. Next, measure remaining raster/mapping/source-read costs and connect general scene/asset ownership; live Game and 30 FPS remain open.
+
 ## Work order through v0.2.35
 
 This is a provisional work order, not a promise of completion in a specific patch. Source findings, dependencies and actual device results may split or move tasks. Performance work continues throughout. All evidenced screens/transitions remain in scope; unavailable server configuration stays explicit.

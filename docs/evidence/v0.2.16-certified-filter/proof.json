@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scope": "Exact-rational binary32/RNE error bound under the stated finite opaque-sample assumptions; not arbitrary compiler or scene certification",
+  "raw_byte_error_bound": "21407859323/281474976710656",
+  "raw_byte_error_bound_decimal": 7.605599465065893e-05,
+  "exclusion_radius": "1/4096",
+  "normalization": "8421505/2147483648",
+  "opaque_alpha_rounds_to_one": true,
+  "u64_overflow_excluded": true,
+  "fraction_quantization_allowed": false
+}

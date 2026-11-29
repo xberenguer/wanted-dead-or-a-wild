@@ -1,0 +1,179 @@
+   Compiling libm v0.2.16
+   Compiling wanted-round v0.2.16 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.73s
+     Running unittests src/lib.rs (work/certified-filter32/adopted-build/debug/deps/wanted_round-fcbb5bde172be941)
+
+running 16 tests
+test symbol_scene::gpu_profile::sampling::tests::normalization_words_equal_separately_rounded_runtime_division ... ok
+test symbol_scene::art::row_tests::native_rows_keep_key_semantics_and_reject_bad_ranges_before_writing ... ok
+test numeric_overlay::optimization_tests::rounded_255_matches_every_possible_blend_numerator ... ok
+test symbol_scene::raster::mapping::tests::unbounded_arithmetic_is_rejected_instead_of_fabricating_a_certificate ... ok
+test numeric_overlay::optimization_tests::backward_rgba_expansion_preserves_every_rgb565_color_and_alpha ... ok
+test symbol_scene::raster::span_tests::proposed_cuts_require_original_neighbors_even_at_integer_limits ... ok
+test symbol_scene::raster::span_tests::row_search_is_bounded_and_finiteness_is_certified_before_bisection ... ok
+test symbol_scene::float_bits::tests::ordering_matches_reference_for_normal_subnormal_zero_infinite_and_nan_patterns ... ok
+test symbol_scene::art::bounded::tests::outward_bounds_enclose_f64_operations_and_flushed_underflow_without_subnormal_endpoints ... ok
+test symbol_scene::float_bits::tests::extrema_keep_outward_bounds_and_retain_intrinsic_nan_behavior ... ok
+test symbol_scene::raster::span_tests::hinted_rows_match_original_predicates_with_extreme_scales_and_cancellation ... ok
+test symbol_scene::raster::mapping::tests::ratio_residual_encloses_the_rounded_reference_division ... ok
+test symbol_scene::raster::mapping::tests::inclusive_shader_masks_are_checked_at_both_neighboring_integer_boundaries ... ok
+test numeric_overlay::optimization_tests::exact_blend_short_paths_and_randomized_inputs_match_old_integer_math ... ok
+test symbol_scene::raster::mapping::tests::rounded_affine_operations_enclose_cancellation_underflow_and_wide_scales ... ok
+test symbol_scene::gpu_profile::sampling::composed::tests::certificate_properties_and_callback_errors ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.27s
+
+     Running tests/gpu_artwork.rs (work/certified-filter32/adopted-build/debug/deps/gpu_artwork-362567df53d2cb29)
+
+running 2 tests
+test sampler_rejects_unsupported_inputs_and_preserves_texel_errors ... ok
+test original_preblend_float_words_and_complete_blended_artwork_match ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.19s
+
+     Running tests/gpu_blend.rs (work/certified-filter32/adopted-build/debug/deps/gpu_blend-17ab3fcb7ae68024)
+
+running 2 tests
+test rounding_boundaries_and_all_destination_bytes_match_the_frozen_conversion ... ok
+test finite_source_ranges_match_and_nonfinite_rgb_is_rejected_at_alpha_endpoints ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/gpu_clipping.rs (work/certified-filter32/adopted-build/debug/deps/gpu_clipping-cac0238a8c00bd99)
+
+running 4 tests
+test unsupported_eye_crossings_invalid_bounds_and_sink_failures_remain_explicit ... ok
+test controlled_six_plane_crossings_and_boundaries_match_every_original_shader_pixel ... ok
+test maximum_viewport_and_scissor_keep_every_covered_pixel_once_for_both_windings ... ok
+test every_captured_case_matches_original_shader_without_pixel_corrections ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.25s
+
+     Running tests/gpu_paged.rs (work/certified-filter32/adopted-build/debug/deps/gpu_paged-a5bb73e14f663707)
+
+running 3 tests
+test malformed_headers_lengths_and_any_bad_directory_entry_are_rejected ... ok
+test linear_filter_crosses_resident_pages_and_preserves_missing_source_errors ... ok
+test exact_source_coordinates_survive_permuted_pages_and_partial_edges ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/gpu_profile.rs (work/certified-filter32/adopted-build/debug/deps/gpu_profile-59f00acd44502c7b)
+
+running 6 tests
+test rejected_inputs_are_distinct_and_extreme_scissors_are_clamped_safely ... ok
+test unsupported_rotation_and_invalid_repeat_are_not_silently_approximated ... ok
+test bounds_are_inclusive_and_the_source_clamp_is_retained ... ok
+test actual_original_transform_feedback_matches_all_12420_words ... ok
+test complete_paid_encoded_atlas_frame_matches_actual_original_linked_shader ... ok
+test two_triangles_share_edges_once_for_both_windings_and_non_square_extent ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
+
+     Running tests/gpu_profile_rows.rs (work/certified-filter32/adopted-build/debug/deps/gpu_profile_rows-a58a26f8af1a345a)
+
+running 3 tests
+test replayable_geometry_and_extreme_uv_errors_match ... ok
+test every_admitted_captured_callback_and_sink_error_matches_frozen_profile ... ok
+test maximum_extent_extreme_scissors_and_empty_spans_match ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.83s
+
+     Running tests/gpu_scanline.rs (work/certified-filter32/adopted-build/debug/deps/gpu_scanline-b74016cf9707e847)
+
+running 3 tests
+test reference::symbol_scene::gpu_profile::sampling::tests::normalization_words_equal_separately_rounded_runtime_division ... ok
+test perspective_rows_match_the_frozen_full_callback_stream ... ok
+test captured_single_rows_match_the_unmodified_full_primitive_callback_stream ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.29s
+
+   Compiling wanted-round v0.2.16 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.54s
+     Running unittests src/lib.rs (work/certified-filter32/adopted-build/debug/deps/wanted_round-cb98277609716c4f)
+
+running 16 tests
+test symbol_scene::art::row_tests::native_rows_keep_key_semantics_and_reject_bad_ranges_before_writing ... ok
+test symbol_scene::gpu_profile::sampling::tests::normalization_words_equal_separately_rounded_runtime_division ... ok
+test numeric_overlay::optimization_tests::rounded_255_matches_every_possible_blend_numerator ... ok
+test symbol_scene::raster::mapping::tests::unbounded_arithmetic_is_rejected_instead_of_fabricating_a_certificate ... ok
+test numeric_overlay::optimization_tests::backward_rgba_expansion_preserves_every_rgb565_color_and_alpha ... ok
+test symbol_scene::raster::span_tests::proposed_cuts_require_original_neighbors_even_at_integer_limits ... ok
+test symbol_scene::raster::span_tests::row_search_is_bounded_and_finiteness_is_certified_before_bisection ... ok
+test symbol_scene::float_bits::tests::ordering_matches_reference_for_normal_subnormal_zero_infinite_and_nan_patterns ... ok
+test symbol_scene::float_bits::tests::extrema_keep_outward_bounds_and_retain_intrinsic_nan_behavior ... ok
+test symbol_scene::art::bounded::tests::outward_bounds_enclose_f64_operations_and_flushed_underflow_without_subnormal_endpoints ... ok
+test symbol_scene::raster::span_tests::hinted_rows_match_original_predicates_with_extreme_scales_and_cancellation ... ok
+test symbol_scene::raster::mapping::tests::ratio_residual_encloses_the_rounded_reference_division ... ok
+test symbol_scene::raster::mapping::tests::inclusive_shader_masks_are_checked_at_both_neighboring_integer_boundaries ... ok
+test numeric_overlay::optimization_tests::exact_blend_short_paths_and_randomized_inputs_match_old_integer_math ... ok
+test symbol_scene::raster::mapping::tests::rounded_affine_operations_enclose_cancellation_underflow_and_wide_scales ... ok
+test symbol_scene::gpu_profile::sampling::composed::tests::certificate_properties_and_callback_errors ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.27s
+
+     Running tests/gpu_artwork.rs (work/certified-filter32/adopted-build/debug/deps/gpu_artwork-6ee5df9787c1d940)
+
+running 2 tests
+test sampler_rejects_unsupported_inputs_and_preserves_texel_errors ... ok
+test original_preblend_float_words_and_complete_blended_artwork_match ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.00s
+
+     Running tests/gpu_blend.rs (work/certified-filter32/adopted-build/debug/deps/gpu_blend-81d6d792f5ce0ad8)
+
+running 2 tests
+test rounding_boundaries_and_all_destination_bytes_match_the_frozen_conversion ... ok
+test finite_source_ranges_match_and_nonfinite_rgb_is_rejected_at_alpha_endpoints ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/gpu_clipping.rs (work/certified-filter32/adopted-build/debug/deps/gpu_clipping-242e316fa03eeda2)
+
+running 4 tests
+test unsupported_eye_crossings_invalid_bounds_and_sink_failures_remain_explicit ... ok
+test controlled_six_plane_crossings_and_boundaries_match_every_original_shader_pixel ... ok
+test maximum_viewport_and_scissor_keep_every_covered_pixel_once_for_both_windings ... ok
+test every_captured_case_matches_original_shader_without_pixel_corrections ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.36s
+
+     Running tests/gpu_paged.rs (work/certified-filter32/adopted-build/debug/deps/gpu_paged-e279b47c1adf127e)
+
+running 3 tests
+test malformed_headers_lengths_and_any_bad_directory_entry_are_rejected ... ok
+test linear_filter_crosses_resident_pages_and_preserves_missing_source_errors ... ok
+test exact_source_coordinates_survive_permuted_pages_and_partial_edges ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/gpu_profile.rs (work/certified-filter32/adopted-build/debug/deps/gpu_profile-9542a0c1f940ba8d)
+
+running 6 tests
+test rejected_inputs_are_distinct_and_extreme_scissors_are_clamped_safely ... ok
+test bounds_are_inclusive_and_the_source_clamp_is_retained ... ok
+test unsupported_rotation_and_invalid_repeat_are_not_silently_approximated ... ok
+test actual_original_transform_feedback_matches_all_12420_words ... ok
+test complete_paid_encoded_atlas_frame_matches_actual_original_linked_shader ... ok
+test two_triangles_share_edges_once_for_both_windings_and_non_square_extent ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
+
+     Running tests/gpu_profile_rows.rs (work/certified-filter32/adopted-build/debug/deps/gpu_profile_rows-a40f1ae230ddbdbd)
+
+running 3 tests
+test replayable_geometry_and_extreme_uv_errors_match ... ok
+test every_admitted_captured_callback_and_sink_error_matches_frozen_profile ... ok
+test maximum_extent_extreme_scissors_and_empty_spans_match ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.82s
+
+     Running tests/gpu_scanline.rs (work/certified-filter32/adopted-build/debug/deps/gpu_scanline-aa764cb5192f6bc4)
+
+running 3 tests
+test reference::symbol_scene::gpu_profile::sampling::tests::normalization_words_equal_separately_rounded_runtime_division ... ok
+test perspective_rows_match_the_frozen_full_callback_stream ... ok
+test captured_single_rows_match_the_unmodified_full_primitive_callback_stream ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.29s
+

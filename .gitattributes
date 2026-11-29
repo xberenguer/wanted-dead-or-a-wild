@@ -4,3 +4,10 @@ docs/evidence/**/*.log -text -whitespace
 
 # Raw pixel/golden fixtures must retain their exact byte representation.
 docs/evidence/**/*.bin binary
+
+# Preserve exact frozen native-source hashes, including their terminal blank line.
+# Other whitespace checks remain enabled for these files.
+docs/evidence/v0.2.16-certified-filter/host/kernel/render.rs -text whitespace=-blank-at-eof
+docs/evidence/v0.2.16-certified-filter/recorded-render.rs -text whitespace=-blank-at-eof
+docs/evidence/v0.2.16-certified-filter32/host/kernel/render.rs -text whitespace=-blank-at-eof
+docs/evidence/v0.2.16-certified-filter32/recorded-render.rs -text whitespace=-blank-at-eof

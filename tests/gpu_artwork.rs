@@ -97,9 +97,12 @@ fn original_preblend_float_words_and_complete_blended_artwork_match() {
                         let index = y * 466 + x;
                         actual[index] = color.map(f32::to_bits);
                         let destination = blended[index * 4..index * 4 + 4].try_into().unwrap();
-                        blended[index * 4..index * 4 + 4].copy_from_slice(
-                            &sampling::source_over_rgba8(destination, color).unwrap(),
-                        );
+                        let separate = sampling::source_over_rgba8(destination, color).unwrap();
+                        let composed =
+                            sampling::linear_over_rgba8(destination, [2048, 2048], uv, fetch)
+                                .unwrap();
+                        assert_eq!(composed, separate, "case{case} pixel{index}");
+                        blended[index * 4..index * 4 + 4].copy_from_slice(&composed);
                     }
                     Ok::<_, ()>(())
                 })

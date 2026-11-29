@@ -1,0 +1,47 @@
+{
+  "scope": "Same-image row-owned RGB565 output with original separate Float32 sampler/blend, combined Float32 path, or bounded opaque integer certificate with wide/narrow exact weights and original Float32 fallback. Same work and polling. Eight unprofiled passes plus separate untimed RGBA8 and arithmetic/FP-environment checks. No complete-game/panel/FPS claim.",
+  "production_adoption": "Optional linear_over_rgba8 API with narrowed exact weights, reused parent normalization/quantizer and unmeasured-Xtensa Float32-only fallback; not live Game",
+  "full_game_fps_claim": false,
+  "modes": {
+    "0": {
+      "label": "Separate Float32 sampler and blend",
+      "render_us": [
+        444668,
+        444610
+      ],
+      "mean_us": 444639,
+      "less_time_percent_vs_separate": 0.0,
+      "less_time_percent_vs_combined": -3.3892708742672584
+    },
+    "1": {
+      "label": "Combined Float32 sampler and blend",
+      "render_us": [
+        430055,
+        430071
+      ],
+      "mean_us": 430063,
+      "less_time_percent_vs_separate": 3.2781649832785753,
+      "less_time_percent_vs_combined": 0.0
+    },
+    "2": {
+      "label": "Wide integer certificate with Float32 fallback",
+      "render_us": [
+        452883,
+        452894
+      ],
+      "mean_us": 452888.5,
+      "less_time_percent_vs_separate": -1.8553253313362106,
+      "less_time_percent_vs_combined": -5.3074782066813375
+    },
+    "3": {
+      "label": "Narrow integer weights with Float32 fallback",
+      "render_us": [
+        422900,
+        422571
+      ],
+      "mean_us": 422735.5,
+      "less_time_percent_vs_separate": 4.9261310861170475,
+      "less_time_percent_vs_combined": 1.7038201379797835
+    }
+  }
+}

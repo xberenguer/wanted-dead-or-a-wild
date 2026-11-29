@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "scope": "Adopted optional API monomorphized for no_std ESP32-S3 with measured fp feature; compiled, not this entry point executed on device",
+  "artifact": "wanted-composed-api.o",
+  "sha256": "20fdc2d1103daead20990086ca47e25b4ca4ae58deba786823ca9eda649049c7",
+  "bytes": 7776,
+  "source_sha256": {
+    "work/certified-filter32/s3-api-check/lib.rs": "588b0ff8276df736ebc28cff3c3f8431bd39e6fefbddced57192181f181fd487",
+    "outputs/wanted-round/src/symbol_scene/gpu_profile/sampling.rs": "e6f6caee64aa9fde30badcd60cc967ede7be3543570b8f94a9dad1c86f81f364",
+    "outputs/wanted-round/src/symbol_scene/gpu_profile/sampling/composed.rs": "0e05145a2df3901a71ae7461e512c284840c0582d78e6267ded5d33733a75a81",
+    "work/certified-filter32/s3-api-check/Cargo.toml": "c7f1ac62580ae904873965737983ca0bd99db55a81288a6daedfe66d0127d38c"
+  },
+  "requested_root_features": [
+    "gpu-profile-s3-fma"
+  ],
+  "build_command": [
+    "cargo",
+    "rustc",
+    "--offline",
+    "--manifest-path",
+    "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/certified-filter32/s3-api-check/Cargo.toml",
+    "--lib",
+    "--",
+    "-C",
+    "embed-bitcode=no",
+    "--emit=obj"
+  ]
+}

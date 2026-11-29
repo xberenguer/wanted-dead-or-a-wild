@@ -1,0 +1,37 @@
+{
+  "scope": "Same-image row-owned RGB565 output with original separate Float32 sampler/blend, combined Float32 path, or bounded opaque integer certificate with original Float32 fallback. Same work and polling. Six unprofiled passes plus separate untimed RGBA8 and arithmetic/FP-environment checks. No complete-game/panel/FPS claim.",
+  "production_adoption": false,
+  "full_game_fps_claim": false,
+  "modes": {
+    "0": {
+      "label": "Separate Float32 sampler and blend",
+      "render_us": [
+        460287,
+        460262
+      ],
+      "mean_us": 460274.5,
+      "less_time_percent_vs_separate": 0.0,
+      "less_time_percent_vs_combined": -3.019929182464831
+    },
+    "1": {
+      "label": "Combined Float32 sampler and blend",
+      "render_us": [
+        446799,
+        446765
+      ],
+      "mean_us": 446782,
+      "less_time_percent_vs_separate": 2.931402891100854,
+      "less_time_percent_vs_combined": 0.0
+    },
+    "2": {
+      "label": "Wide integer certificate with Float32 fallback",
+      "render_us": [
+        474653,
+        474582
+      ],
+      "mean_us": 474617.5,
+      "less_time_percent_vs_separate": -3.1161839293725846,
+      "less_time_percent_vs_combined": -6.230219659699809
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/certified-filter32",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 7946240000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/certified-filter32/adopted-build",
+      "logical_bytes": 839613096,
+      "last_modified": 1795938617.5647004
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/certified-filter32/host-build",
+      "logical_bytes": 148760869,
+      "last_modified": 1795937621.005669
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/certified-filter32/public-build",
+      "logical_bytes": 51481462,
+      "last_modified": 1795938734.6309776
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/certified-filter32/sdk-build",
+      "logical_bytes": 796235384,
+      "last_modified": 1795938720.1465802
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/certified-filter32/adopted-build",
+      "logical_bytes": 839613096,
+      "last_modified": 1795938617.5647004
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/certified-filter32/host-build",
+      "logical_bytes": 148760869,
+      "last_modified": 1795937621.005669
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/certified-filter32/public-build",
+      "logical_bytes": 51481462,
+      "last_modified": 1795938734.6309776
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/certified-filter32/sdk-build",
+      "logical_bytes": 796235384,
+      "last_modified": 1795938720.1465802
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 9584640000,
+  "reclaimed_bytes": 1638400000
+}

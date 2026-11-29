@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "original_fixture_files_unchanged": 287,
+  "local_links": 176,
+  "default_focused_checks": 39,
+  "s3_fma_focused_checks": 39,
+  "complete_654_suite_repeated": false,
+  "native_trials_completed": 2,
+  "existing_math_audit_gate_passed": true,
+  "adopted_api_no_std_s3_compiled": true
+}

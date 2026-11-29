@@ -1,0 +1,13 @@
+[package]
+name="wanted-certified-s3-api-check"
+version="0.0.0"
+edition="2024"
+[workspace]
+[lib]
+path="lib.rs"
+[dependencies]
+wanted-round={path="../../../outputs/wanted-round",features=["gpu-profile-s3-fma"]}
+[profile.dev]
+opt-level=3
+debug=0
+codegen-units=1

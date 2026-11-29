@@ -1,0 +1,16 @@
+{
+  "baseline_source_commit": "de7f9f8",
+  "scope": "Frozen native kernel/candidates/core. Portable include/dependency paths only changed. Host timings are not native timings.",
+  "private_version": "0.2.16-certified.2",
+  "production_adoption": "Optional linear_over_rgba8 API with narrowed exact weights, reused parent normalization/quantizer and unmeasured-Xtensa Float32-only fallback; not live Game",
+  "frozen_source": {
+    "host/profile/Cargo.toml": "1db99501817ddf1da815f57ddb41f7efcd71d264182198a4505608fd62e9bd3b",
+    "host/profile/LICENSE": "2bf4fe1a37e545c3b4f7bfaa2326c99f153af32ef8d112fbaa4bff7fb2a575bd",
+    "host/profile/src/lib.rs": "44bef9607404ca710892573c1fcfd35ddb9d03cdf3b7d9217c6580f49f3ef974",
+    "host/profile/src/symbol_scene/gpu_profile.rs": "35edbcae38d7da670039f6cd7b077339a40b9c69201cb35d097a41283244645a",
+    "host/profile/src/symbol_scene/gpu_profile/sampling.rs": "408da0b59c5b017adf1bbe2d6c50b5db5517e8f6482609560210dc5d9688b98b",
+    "host/profile/src/symbol_scene/gpu_profile/fma.rs": "feb173c75b69497ddf1b7d5ea96892613e525fdaefe8e0bf91e52daa83fd8e57",
+    "host/profile/src/symbol_scene/gpu_profile/clipping.rs": "dca4491dd5823b2fc8a0d9854b68ff9477b3fbb1524055d5a545ae2d5676dc6a",
+    "host/profile/src/symbol_scene/gpu_profile/sampling/paged.rs": "7e0f72e5847675dc98b1777f71a6754c8ccb2fd9e20dff53f5d44efcd88e52af"
+  }
+}

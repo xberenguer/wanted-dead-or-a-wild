@@ -1,0 +1,9 @@
+   Compiling wanted-certified-adoption-scene v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/certified-filter32/adopted-scene)
+    Finished `dev` profile [optimized] target(s) in 0.78s
+     Running `work/certified-filter32/adopted-build/debug/scene`
+{"passed":true,"adopted_api_rgba8_pixels":217156,"packed_rgb565_pixels":217156,"rgba8_sha256":"3699edb849d5333dd38968f7d752c32c226f8bcf93c6b9806d4646628d86795c","rgb565_sha256":"a5cb1a1e9daebea1ed102b132e94bd5649f029d13fb2b8f59a8ff89effa5404c"}
+   Compiling wanted-round v0.2.16 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+   Compiling wanted-certified-adoption-scene v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/certified-filter32/adopted-scene)
+    Finished `dev` profile [optimized] target(s) in 5.90s
+     Running `work/certified-filter32/adopted-build/debug/scene`
+{"passed":true,"adopted_api_rgba8_pixels":217156,"packed_rgb565_pixels":217156,"rgba8_sha256":"3699edb849d5333dd38968f7d752c32c226f8bcf93c6b9806d4646628d86795c","rgb565_sha256":"a5cb1a1e9daebea1ed102b132e94bd5649f029d13fb2b8f59a8ff89effa5404c"}

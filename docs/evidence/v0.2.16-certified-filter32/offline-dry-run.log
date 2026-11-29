@@ -1,0 +1,1 @@
+{"preflight_passed": true, "device_calls": 0, "version": "0.2.16-certified.2", "app_sha256": "91d20e3230d8a4bb2e7744d5693f283c7a3a3116a65155d74853b1aeee178cde", "write_offset": "0x200000", "write_bytes": 4259840, "selector_writes": 0, "asset_writes": 0}
