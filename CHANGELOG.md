@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased renderer source work
+## v0.2.17 — break checkpoint
+
+- Publish the accumulated v0.2.11–16 development work at the user’s requested checkpoint. Rebuild normal firmware from the current source; no new gameplay, payout or RNG changes.
+- Refresh the main gameplay guide, native framebuffer gallery and all four actual host recordings for this version. Preserve exact source/build/capture provenance and historical evidence.
+- Keep source-renderer research separate from the live Game; full animation fidelity and sustained 30 FPS remain unfinished. Resume priorities are recorded in docs/HANDOFF.md.
+
+### Renderer source work included in this checkpoint
 
 - Add optional exact RGBA8 texture-over composition with bounded opaque integer weights and original Float32 fallback near ties. Native same-image mean improves 444.64 → 422.74 ms including RGB565 (4.93% less CPU time). All eight packed outputs and four complete pre-conversion RGBA8 frames match; 30,455 native arithmetic cases and four FP admission checks pass. The wider-integer version was slower and remains diagnostic. All 39 focused checks pass in each configuration; adopted source compiles for no_std S3 and existing math fingerprints remain valid. Restore normal v0.2.16 at saved 10% volume. Live Game/full scene and 30 FPS remain unfinished. [Evidence](docs/evidence/v0.2.16-certified-filter32/README.md).
 

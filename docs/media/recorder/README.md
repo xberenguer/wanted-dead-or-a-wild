@@ -22,7 +22,9 @@ All examples use the documented deterministic replay seed `0x20261127`. The repl
 
 | Frame | Source time | Actual action |
 |---|---:|---|
-|0|0ms|Startup left Select opens Credits and immediately increments the thousands digit to$1,000, without funding.|
+|0|0ms|Left Select continues the original overview to unfunded reels.|
+|1|33ms|Left Select opens the four-leading-zero credit editor.|
+|2|66ms|Left Select increments the thousands digit to$1,000, without funding.|
 |5,10,15,20|166–666ms|Four more left taps bring the draft to$5,000.|
 |30,35,40,45,50,55|1,000–1,833ms|Six right taps move focus to INSERT.|
 |60|2,000ms|Left Select inserts$5,000; asserts zero wagers have occurred.|
