@@ -2,7 +2,17 @@
 
 This standalone Rust tool records the actual port through `App::fresh_boot`, physical-button APIs, `App.tick`, the source effect clock and the native Canvas/VS/sticky adapters. Root Cargo manifests and firmware/game code are not modified. No hardware is accessed.
 
-## Reproduce
+## Current v0.2.18 correction
+
+The original shared result layout now counts winnings for two seconds. The Dead excerpt therefore uses27.000–48.000seconds from fresh boot (21seconds), keeping natural Summary→Base continuation visible. The other windows and all public button/funding actions are unchanged.
+
+```sh
+python3 docs/media/recorder/checkpoint_v018.py --target-dir target/gameplay-recorder
+```
+
+This bounded streaming driver uses the same recorder, seed,352px/255-color encoding and exact source clock. It reserves2GiB before compiling and before each clip, writes no raw-frame bank, disables incremental build caches and stops if the reserve is unavailable. This permits recording on a low-space Mac;10GiB remains the preferred workspace target. The generic historical driver below retains its10GiB admission rule and earlier Dead window.
+
+## Reproduce the historical windows
 
 Prerequisites: stable Rust, Python3, FFmpeg/ffprobe on PATH, and the committed game asset packs. Python uses only its standard library. From the repository root:
 
