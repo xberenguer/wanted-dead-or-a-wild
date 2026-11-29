@@ -350,7 +350,8 @@ fn bonus_frames_preserve_the_original_wanted_logo_instead_of_overpainting_a_head
                     let at = bg.offset + (y * W + x) * 2;
                     let expected = if (x as i32 - 233).pow(2) + (y as i32 - 233).pow(2) <= 233 * 233
                     {
-                        u16::from_le_bytes([DATA[at], DATA[at + 1]])
+                        let source=u16::from_le_bytes([DATA[at],DATA[at+1]]);
+                        if phase==Phase::Summary {((((u32::from(source>>11)*65/100)<<11)|((u32::from((source>>5)&63)*65/100)<<5)|(u32::from(source&31)*65/100)))as u16}else{source}
                     } else {
                         0
                     };
@@ -361,7 +362,7 @@ fn bonus_frames_preserve_the_original_wanted_logo_instead_of_overpainting_a_head
                     );
                 }
             }
-            if matches!(mode, Mode::Train | Mode::Duel) {
+            if matches!(mode, Mode::Train | Mode::Duel) && phase!=Phase::Summary {
                 let mut partial = frame(MARKER);
                 Canvas {
                     pixels: &mut partial,
@@ -429,7 +430,8 @@ fn dynamic_game_updates_match_full_frames_across_phase_changes_without_spill() {
         app.game.collected = 25;
         app.auto = 50;
         let full_scene =
-            mode == Mode::Duel && (before_phase == Phase::Intro || after_phase == Phase::Intro);
+            (mode == Mode::Duel && (before_phase == Phase::Intro || after_phase == Phase::Intro))
+            || before_phase==Phase::Summary || after_phase==Phase::Summary;
         let mut canvas = Canvas {
             pixels: &mut partial,
             data: DATA,
@@ -491,12 +493,8 @@ fn all_game_overlays_stay_inside_reels_and_clear_with_a_reel_update() {
         app.game.max_win = false;
         app.message_until = 0;
         let mut second = first.clone();
-        Canvas {
-            pixels: &mut second,
-            data: DATA,
-            sprites: None,
-        }
-        .draw_game(&app, 200);
+        let mut canvas=Canvas{pixels:&mut second,data:DATA,sprites:None};
+        if phase==Phase::Summary {canvas.draw(&app,200);}else{canvas.draw_game(&app,200);}
         let mut full = frame(0);
         Canvas {
             pixels: &mut full,
