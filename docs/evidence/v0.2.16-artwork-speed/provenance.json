@@ -1,0 +1,17 @@
+{
+  "scope": "Frozen exact native core and private candidates, plus portable include paths. Hardware timing is not reproduced by a host run. Original-shader oracle unchanged.",
+  "source_commit": "bdc84ed",
+  "private_version": "0.2.16-art-speed.1",
+  "original_source_atlas_sha256": "c4cd138999a52ea6b1ca2b4f23cb16183a5d2d7f75d7d59359f0a79d19ad26a9",
+  "frozen_source": {
+    "host/profile/Cargo.toml": "81077afd23b6cf9dc0d0e585acae4be0e66ee6f4cf7bbbdf82bcf8b601d0a17b",
+    "host/profile/LICENSE": "2bf4fe1a37e545c3b4f7bfaa2326c99f153af32ef8d112fbaa4bff7fb2a575bd",
+    "host/profile/PROVENANCE.md": "9623c13809c0f0ab4e5add5b821b42a8a5fdc7331f83c1819bbefd78a8c081bd",
+    "host/profile/src/lib.rs": "44bef9607404ca710892573c1fcfd35ddb9d03cdf3b7d9217c6580f49f3ef974",
+    "host/profile/src/symbol_scene/gpu_profile.rs": "76250ca840346def22cadf32a486af39c93007430b3e05556505ec404a837ef1",
+    "host/profile/src/symbol_scene/gpu_profile/sampling.rs": "ed9d99b3a97bcd6d9d166927e5f6c193069d29603d55ee952f0e6e8cf4b05a1b",
+    "host/profile/src/symbol_scene/gpu_profile/fma.rs": "feb173c75b69497ddf1b7d5ea96892613e525fdaefe8e0bf91e52daa83fd8e57",
+    "host/profile/src/symbol_scene/gpu_profile/clipping.rs": "affd65f4d24e65f910b9953d00fe29d200b5e64805b14c17fb3e85a3bf9d941f"
+  },
+  "portable_changes": "Host manifest uses a minimal frozen profile dependency and relative input paths. Exact native kernel preserved separately; no shader, texel, framebuffer, math or timing selection changes."
+}

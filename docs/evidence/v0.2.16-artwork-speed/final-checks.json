@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "focused_tests_per_configuration": [
+    33,
+    33
+  ],
+  "native_and_adopted_and_frozen_host_scenes_equal": true,
+  "retained_current_rollback_private_pairs_verified": true,
+  "retained_complete_654_archive_verified": true,
+  "host_executables_preserved": 19,
+  "private_app_sha256": "683f227eb42e8a8df8acb1d85afcba374eab5eadc3e149ae758f9ae9d13db855",
+  "private_elf_sha256": "9ab0df242e5293c5ab28a0e9b5f45a5acdc4d51f9e7e02ab23e1727fd1331a48",
+  "native_run_terminal_exit": 0,
+  "all_native_runner_flags": {
+    "installed": true,
+    "comparison_completed": true,
+    "restored": true,
+    "verified_normal": true
+  },
+  "goal_complete": false
+}

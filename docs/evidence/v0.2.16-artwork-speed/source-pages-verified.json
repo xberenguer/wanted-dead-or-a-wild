@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "original_atlas_sha256": "c4cd138999a52ea6b1ca2b4f23cb16183a5d2d7f75d7d59359f0a79d19ad26a9",
+  "pages_sha256": "93912e6cd6b1ea421b285a44e8d98b934acb5cd0fcc8c80c02db85eda7e9934a",
+  "resident_pages": 1770,
+  "exact_complete_source_rows": 28320,
+  "exact_resident_source_texels": 453120,
+  "exact_resident_source_bytes": 1812480,
+  "missing_pages_are_errors": true
+}

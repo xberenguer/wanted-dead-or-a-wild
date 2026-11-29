@@ -1,0 +1,12 @@
+{
+  "scope": "Exact original RGBA8 source pages resident for the declared artwork workload; missing pages are errors, not transparent output",
+  "original_atlas_sha256": "c4cd138999a52ea6b1ca2b4f23cb16183a5d2d7f75d7d59359f0a79d19ad26a9",
+  "sparse_texel_sha256": "072100b5984aa03a9959e3a3caca783cd29d474c0a7a2f4567dd78bd9362635a",
+  "source_texels_checked": 79688,
+  "page_edge": 16,
+  "resident_pages": 1770,
+  "directory_bytes": 32768,
+  "full_source_page_payload_bytes": 1812480,
+  "bytes": 1845272,
+  "sha256": "93912e6cd6b1ea421b285a44e8d98b934acb5cd0fcc8c80c02db85eda7e9934a"
+}

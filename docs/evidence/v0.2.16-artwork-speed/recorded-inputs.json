@@ -1,0 +1,21 @@
+{
+  "frozen_writer_sha256": "d8174a94e253981f67aad1c5cc66cd2b314fb3e9c45a81399b59cc89a72f775e",
+  "files": {
+    "control.py": "144fc55256e9fc762710b491f94fe499bc96105cf8cf9288b2c7c2b2fe7b3c8e",
+    "run.py": "c54d4525ecdabb4411a12f1c6924c682e732fbe6f3757c773fdaca9c640cae4e",
+    "collect.py": "ac934c69eabb978ed5134f611bbfd9d1ab3c984805b46af1692d2a40d1277367",
+    "verify_restored.py": "2214dbc7f19dbf9c49a1dcb0feff7ed7a2e233d474f85663f888c3d5be07e245",
+    "qa-pins.json": "42c9ce860220cb73b88518f7173a35df40e057d501f5b31c43d8c55ad70606a4",
+    "native-host-preflight.log": "ffb9b8c23a6e39caec282909674edda12ebaad630733999658dfc9e9136f2f69",
+    "kernel.rs": "dace66e439e2eff4f7ffc8f91cae8fc81926e869cf54a61174976c26d752ab8d",
+    "paged.rs": "b6f40aa4e2f3ed4fe251c56fbb309ac05461cd919d26591846ad2f711c2a40b0",
+    "blend.rs": "cad04f8dc157cc95ae3cd2ca8b40ed8bf9a2596b14270ae0c847d15952de8c1b",
+    "pages.bin": "93912e6cd6b1ea421b285a44e8d98b934acb5cd0fcc8c80c02db85eda7e9934a",
+    "pages.json": "de6f5d753fa7fef2eff4be4f2c85bab99f37e104539e7354061d92a551794b30",
+    "trial/firmware/src/main.rs": "0c20fea545dd18de91d48050fed0f55b04e98d7eb33581efb8043bb977354c6a",
+    "trial/firmware/src/raster_probe/mod.rs": "dace66e439e2eff4f7ffc8f91cae8fc81926e869cf54a61174976c26d752ab8d",
+    "trial/firmware/src/raster_probe/blend.rs": "cad04f8dc157cc95ae3cd2ca8b40ed8bf9a2596b14270ae0c847d15952de8c1b",
+    "trial/firmware/src/raster_probe/paged.rs": "b6f40aa4e2f3ed4fe251c56fbb309ac05461cd919d26591846ad2f711c2a40b0",
+    "trial/firmware/src/raster_probe/pages.bin": "93912e6cd6b1ea421b285a44e8d98b934acb5cd0fcc8c80c02db85eda7e9934a"
+  }
+}

@@ -1,0 +1,11 @@
+   Compiling wanted-round v0.2.16 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+   Compiling wanted-artwork-speed-preflight v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-speed/host)
+    Finished `dev` profile [optimized] target(s) in 5.42s
+     Running `work/artwork-speed/host-build/debug/adopted`
+{"preflight":true,"normalization_words":256,"blend_cases":1181952,"source_texels":79688,"unresident_page_errors":14614}
+{"mode":0,"profile":false,"passed":true,"mismatches":0,"nonzero":42738,"fragments":138140,"shaded":50733,"triangles":50,"polls":671,"fetches":202932,"sha256":"3699edb849d5333dd38968f7d752c32c226f8bcf93c6b9806d4646628d86795c"}
+{"mode":1,"profile":false,"passed":true,"mismatches":0,"nonzero":42738,"fragments":138140,"shaded":50733,"triangles":50,"polls":671,"fetches":202932,"sha256":"3699edb849d5333dd38968f7d752c32c226f8bcf93c6b9806d4646628d86795c"}
+{"mode":2,"profile":false,"passed":true,"mismatches":0,"nonzero":42738,"fragments":138140,"shaded":50733,"triangles":50,"polls":671,"fetches":202932,"sha256":"3699edb849d5333dd38968f7d752c32c226f8bcf93c6b9806d4646628d86795c"}
+{"mode":3,"profile":false,"passed":true,"mismatches":0,"nonzero":42738,"fragments":138140,"shaded":50733,"triangles":50,"polls":671,"fetches":202932,"sha256":"3699edb849d5333dd38968f7d752c32c226f8bcf93c6b9806d4646628d86795c"}
+{"mode":0,"profile":true,"passed":true,"mismatches":0,"nonzero":42738,"fragments":138140,"shaded":50733,"triangles":50,"polls":671,"fetches":202932,"sha256":"3699edb849d5333dd38968f7d752c32c226f8bcf93c6b9806d4646628d86795c"}
+{"mode":3,"profile":true,"passed":true,"mismatches":0,"nonzero":42738,"fragments":138140,"shaded":50733,"triangles":50,"polls":671,"fetches":202932,"sha256":"3699edb849d5333dd38968f7d752c32c226f8bcf93c6b9806d4646628d86795c"}

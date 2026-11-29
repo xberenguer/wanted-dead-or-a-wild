@@ -1,0 +1,123 @@
+{
+  "scope": "Same-image native source-RGBA8 artwork, separate constant normalization and resident original 16x16-page lookup. Eight unprofiled symmetric passes and two instrumented passes. Instrumentation overhead reported, no complete-game/panel/FPS claim. Missing source pages return errors. Paged-file validation included equally in every render.",
+  "all_ten_full_frame_comparisons_exact": true,
+  "modes": {
+    "0": {
+      "label": "sparse lookup, destination division",
+      "render_us": [
+        1124734,
+        1124399
+      ],
+      "mean_us": 1124566.5,
+      "less_time_vs_mode0_percent": 0.0
+    },
+    "1": {
+      "label": "sparse lookup, exact normalization table",
+      "render_us": [
+        1068039,
+        1068031
+      ],
+      "mean_us": 1068035,
+      "less_time_vs_mode0_percent": 5.026959277197036
+    },
+    "2": {
+      "label": "original resident pages, destination division",
+      "render_us": [
+        555766,
+        556027
+      ],
+      "mean_us": 555896.5,
+      "less_time_vs_mode0_percent": 50.567929953453174
+    },
+    "3": {
+      "label": "original resident pages, exact normalization table",
+      "render_us": [
+        497721,
+        497681
+      ],
+      "mean_us": 497701,
+      "less_time_vs_mode0_percent": 55.742857358813374
+    }
+  },
+  "profiled_cycle_buckets": [
+    {
+      "pass": 8,
+      "mode": "0",
+      "render_us": 1171576,
+      "render_cycles": 281176908,
+      "extra_time_vs_same_mode_unprofiled_mean_percent": 4.18023300534028,
+      "raw_inclusive": {
+        "pass": 8,
+        "clear": 5740519,
+        "setup": 924212,
+        "draw": 273852804,
+        "callback": 249172698,
+        "map": 17493621,
+        "sample": 178520543,
+        "fetch": 150060546,
+        "blend": 36334742,
+        "poll": 7703147,
+        "callback_poll": 7524134
+      },
+      "derived_disjoint_cycles": {
+        "clear": 5740519,
+        "setup": 924212,
+        "raster_outside_callback": 24680106,
+        "uv_mapping": 17493621,
+        "sampling_outside_fetch": 28459997,
+        "source_lookup": 150060546,
+        "blend": 36334742,
+        "other_callback": 9299658,
+        "all_audio_poll": 7703147,
+        "outside_intervals": 480360
+      },
+      "limits": "Counter and bookkeeping overhead is included. Difference buckets are not unbiased counter-free stage timings. No minimum-counter-cost subtraction."
+    },
+    {
+      "pass": 9,
+      "mode": "3",
+      "render_us": 562295,
+      "render_cycles": 134949137,
+      "extra_time_vs_same_mode_unprofiled_mean_percent": 12.97847502817957,
+      "raw_inclusive": {
+        "pass": 9,
+        "clear": 5740706,
+        "setup": 920610,
+        "draw": 127604389,
+        "callback": 103022430,
+        "map": 17483783,
+        "sample": 50073098,
+        "fetch": 21588762,
+        "blend": 23052876,
+        "poll": 3742475,
+        "callback_poll": 3563716
+      },
+      "derived_disjoint_cycles": {
+        "clear": 5740706,
+        "setup": 920610,
+        "raster_outside_callback": 24581959,
+        "uv_mapping": 17483783,
+        "sampling_outside_fetch": 28484336,
+        "source_lookup": 21588762,
+        "blend": 23052876,
+        "other_callback": 8848957,
+        "all_audio_poll": 3742475,
+        "outside_intervals": 504673
+      },
+      "limits": "Counter and bookkeeping overhead is included. Difference buckets are not unbiased counter-free stage timings. No minimum-counter-cost subtraction."
+    }
+  ],
+  "timer": {
+    "cases": "25",
+    "frame_bytes": "868624",
+    "fcr": "0",
+    "fsr": "0",
+    "normalization_errors": "0",
+    "timer_pairs": "8192",
+    "timer_min": "1",
+    "timer_max": "25",
+    "timer_sum": "12297",
+    "scope": "genuine_rgba8_cpu_core0"
+  },
+  "full_game_fps_claim": false
+}

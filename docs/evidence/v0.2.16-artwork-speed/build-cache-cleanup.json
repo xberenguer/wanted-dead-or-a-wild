@@ -1,0 +1,33 @@
+{
+  "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-speed",
+  "execute": true,
+  "minimum_age_hours": 0.0,
+  "free_before_bytes": 9256960000,
+  "eligible": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-speed/host-build",
+      "logical_bytes": 867687675,
+      "last_modified": 1795929998.2753763
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-speed/sdk-build",
+      "logical_bytes": 613714671,
+      "last_modified": 1795929046.6577425
+    }
+  ],
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-speed/host-build",
+      "logical_bytes": 867687675,
+      "last_modified": 1795929998.2753763
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-speed/sdk-build",
+      "logical_bytes": 613714671,
+      "last_modified": 1795929046.6577425
+    }
+  ],
+  "skipped": [],
+  "free_after_bytes": 10567680000,
+  "reclaimed_bytes": 1310720000
+}

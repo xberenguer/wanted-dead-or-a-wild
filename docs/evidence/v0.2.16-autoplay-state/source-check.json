@@ -1,0 +1,17 @@
+{
+  "scope": "Recorded original 1.75.1-rc.0 desktop/ribbon source and Waveshare16. Not verification of the unspecified video moment or all other UI versions/layouts.",
+  "normal_autoplay": "Start updates to gameRoundEnterAutoplay; onGameRoundStarted uses autoplay for autoplayMode; normal round-end leaves autoplay/gameRoundEnterAutoplay unchanged. Ribbon CSS displays CircleButton--stop-autoplay in both states.",
+  "other_controls": "PlaceBetBtn has icon-spin; StopBtn is a separate round-stop square. AutoplayBtn is a separate small menu control with icon-autoplay2. These control roles must not be conflated.",
+  "waveshare": "draw_autoplay chooses stop for app.auto != 0 or auto_finishing_round; no timer blink or per-round arrow alternation. No UI change made without matching evidence.",
+  "source_sha256": {
+    "work/reference/index.html": "4694044dad47436a18b699e202d62b2bf094f95d28eb11d64de701954b58692d",
+    "work/reference/ui.min.css": "2d1cd737da9ce7e9544259eb978132f1dd0a25d41b773570e789c5f4e9d86b63",
+    "work/reference/hacksaw-ui.min.js": "e35cc850a61e76920d470c94ba56085e28768e5420b624ed382213e85a9e7837"
+  },
+  "source_offsets": {
+    "onGameRoundStarted:function": 218978,
+    "autoplayRoundStarted": 284467,
+    "autoplayEnded": 284557,
+    "gameRoundEnterAutoplay": 217857
+  }
+}

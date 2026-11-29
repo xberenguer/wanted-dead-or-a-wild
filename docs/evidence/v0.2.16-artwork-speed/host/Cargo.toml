@@ -1,0 +1,15 @@
+[package]
+name="wanted-artwork-speed-reproduction"
+version="0.0.0"
+edition="2024"
+[workspace]
+[[bin]]
+name="preflight"
+path="main.rs"
+[dependencies]
+libm="=0.2.16"
+sha2={version="=0.11.1",default-features=false}
+wanted-round={package="wanted-artwork-frozen-profile",path="profile"}
+[profile.dev]
+opt-level=2
+debug=0

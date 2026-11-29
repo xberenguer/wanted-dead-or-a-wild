@@ -5,6 +5,20 @@
 //! straight-alpha source-over into RGBA8. No sRGB, compressed-format decode,
 //! mip selection or other blend modes. The recorded software profile is the oracle.
 
+pub mod paged;
+
+// Keep the separately rounded division, rather than multiplying by a rounded
+// reciprocal. All 256 words were checked against runtime division on the S3.
+const NORMALIZE: [f32; 256] = {
+    let mut result = [0.0; 256];
+    let mut i = 0;
+    while i < 256 {
+        result[i] = i as f32 / 255.0;
+        i += 1;
+    }
+    result
+};
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Error {
     FloatingEnvironment,
@@ -74,7 +88,18 @@ pub fn source_over_rgba8(destination: [u8; 4], source: [f32; 4]) -> Result<[u8; 
         } else {
             source[i] * source[3]
         };
-        let output = input + (f32::from(destination[i]) / 255.0) * (1.0 - source[3]);
+        let output = input + NORMALIZE[usize::from(destination[i])] * (1.0 - source[3]);
         libm::rintf(output.clamp(0.0, 1.0) * 255.0) as u8
     }))
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn normalization_words_equal_separately_rounded_runtime_division() {
+        for (i, expected) in super::NORMALIZE.into_iter().enumerate() {
+            let actual = core::hint::black_box(i as f32) / core::hint::black_box(255.0);
+            assert_eq!(actual.to_bits(), expected.to_bits(), "destination byte {i}");
+        }
+    }
 }
