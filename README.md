@@ -4,13 +4,13 @@ A Rust, offline, play-money recreation of **Wanted Dead or a Wild** for the **Wa
 
 **v0.2.10 development preview.** [Firmware and release assets](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.10) · [Current build and verification](release/current.json). The full-fidelity goal remains unfinished.
 
-**Latest local device build: v0.2.14.** Adds 168 original wild/free-spin-symbol frames while preserving the existing 415 low/high frames. Awarded wilds can now use the original sequence. All three generated feature buys, Showdown and infinite-auto continuation pass on the device; saved 10% volume is restored. [Native checks and asset inspection](docs/evidence/v0.2.14-symbol-assets/README.md). The balanced local RTP model is unchanged from v0.2.12. Full source-timed renderer integration and the 30 FPS target remain open.
+**Latest local device build: v0.2.16.** Uses the genuine loading artwork and three-card bonus overview, then one tap opens zero-credit reels. The original autoplay/stop icon sits beside WIN on the balance/bet/WIN row, with no extra autoplay text or row. Common money values and all 17 bets retain their native 16px font. [Startup source and conversion limits](docs/evidence/v0.2.15-startup/README.md) · [Same-row HUD and native checks](docs/evidence/v0.2.16-hud-row/README.md). The v0.2.15 foundation passed 654 Rust tests/112 executables and 43 Python checks; the UI-only v0.2.16 change passed 73 targeted Rust checks. The balanced local RTP model is unchanged. Full source-timed renderer integration and sustained 30 FPS remain open.
 
 The latest accepted [native edge-search trial](docs/evidence/v0.2.14-verified-edges/README.md) matched every expected pixel and drew one static symbol scene in **235.4 ms versus 266.0 ms** for the original search in the same image (11.52% less time). Its [neighbor-verified proposals](docs/VERIFIED_EDGE_SEARCH.md) retain original pixel predicates and exact fallback. It still exceeds the 33.3 ms budget for 30 FPS, so this source renderer remains experimental. Exact normal v0.2.14 was restored and freshly verified at saved 10% volume. These CPU times exclude full-game updates/HUD and panel transfer. The earlier [bulk-row trial](docs/evidence/v0.2.14-row-compositor/README.md) measured 260.6 ms versus 339.2 ms in its own image. [Stage](docs/evidence/v0.2.14-native-stages/README.md), [renderer](docs/evidence/v0.2.14-native-regions/README.md), [sampler](docs/evidence/v0.2.14-native-sampler/README.md) and [row-staging](docs/evidence/v0.2.14-train-row-staging/README.md) experiments retain their historical scope and limitations.
 
 The subsequent [certificate-identity experiment](docs/evidence/v0.2.14-interval-identities/README.md) was **rejected**: it preserved all tested pixels but took **233.1 ms versus 229.2 ms** in its same-image comparison (1.74% slower). Its proposed 651-test source is retained only as evidence; production mapping remains unchanged at the 649-test checkpoint. A separate [original uniform-storage trace](tests/fixtures/gpu_uniforms/README.md) confirms Float32Array buffers/uploads, while actual tile shader/GPU precision remains unverified. Normal v0.2.14 was exactly restored at saved 10% volume.
 
-Further renderer source work includes the [compact tile scene](docs/SYMBOL_SCENE.md), [original transforms/camera](docs/SYMBOL_SAMPLER.md), [629 atlas regions and material UV mapping](docs/SYMBOL_UV.md), [decoded tile shader](docs/TILE_SHADER.md), [real packed artwork](docs/NATIVE_ART.md) and [triangle composition](docs/TILE_PAINTER.md). All **649 host tests** pass. The experimental [whole-region mapping path](docs/REGION_MAPPING.md) now replaces per-pixel floating lookups with 50 checked mappings for all 138,140 fragments in one static 25-symbol fixture; its frame stays byte-identical to the reference path. All 629 packed images are exercised. These source components are **not installed**; further native performance work, complete stack/memory admission, full live scene/Game/linked-shader integration, moving animation fidelity and sustained 30+FPS remain open.
+Further renderer source work includes the [compact tile scene](docs/SYMBOL_SCENE.md), [original transforms/camera](docs/SYMBOL_SAMPLER.md), [629 atlas regions and material UV mapping](docs/SYMBOL_UV.md), [decoded tile shader](docs/TILE_SHADER.md), [real packed artwork](docs/NATIVE_ART.md) and [triangle composition](docs/TILE_PAINTER.md). The v0.2.14 renderer checkpoint passed **649 host tests**. The experimental [whole-region mapping path](docs/REGION_MAPPING.md) now replaces per-pixel floating lookups with 50 checked mappings for all 138,140 fragments in one static 25-symbol fixture; its frame stays byte-identical to the reference path. All 629 packed images are exercised. These source components are **not installed**; further native performance work, complete stack/memory admission, full live scene/Game/linked-shader integration, moving animation fidelity and sustained 30+FPS remain open.
 
 Gameplay, controls, feature descriptions, recordings, device galleries and RTP results are collected below.
 
@@ -47,7 +47,8 @@ The Dead clip is a continuous 25–46 second source window: the collection final
 
 | Screen | Large left button | Small right button |
 |---|---|---|
-| Boot credit editor | Tap: increase the highlighted digit immediately. Hold: previous digit. | Tap: next digit/action. Hold: settings. |
+| Startup (local v0.2.15+) | Tap: continue to zero-credit reels. | Tap: continue. Hold: settings. |
+| Boot credit editor (published v0.2.10) | Tap: increase the highlighted digit immediately. Hold: previous digit. | Tap: next digit/action. Hold: settings. |
 | Credit entry | Tap: increase selected digit, or select INSERT/CANCEL. Hold: previous digit. | Tap: next digit/action. Hold: cancel. |
 | Game | Tap: spin/advance; during a duel, accelerate while preserving progress. Hold: toggle continuous autoplay. | Tap or hold: stop autoplay and open Menu on Volume. |
 | Menu | Select highlighted item. | Tap: next item. Hold: return to game. |
@@ -59,6 +60,18 @@ Hold both buttons for two seconds to restart. Every boot starts at zero credits 
 The installed volume grid uses 1% steps through 10%, then 10% steps above it. Native quiet checks cover 1% → mute → 1% with sound/music choices preserved.
 
 ## Start and add simulated credits
+
+Local **v0.2.15+** shows the original loading artwork during real asset copying,
+then the original bonus overview. Tap either button once to reach the reels at
+zero balance. A separate large-button tap opens **INSERT CREDITS**, already at
+**$0,000.00**; the next large tap increases the selected digit. Credit entry is
+also available through Menu. Continuing the overview does not fund or spin.
+The local editor is an offline simulator adaptation; casino deposits sit outside
+the Hacksaw game. On **v0.2.16**, the original autoplay/stop icon appears beside
+WIN; hold the large button to toggle continuous autoplay.
+
+The following paragraph and native images describe the published **v0.2.10**
+preview's older direct-credit boot:
 
 The v0.2.10 development build opens the full **INSERT CREDITS** editor immediately,
 with **$0,000.00** and the first digit highlighted. The first left-button press

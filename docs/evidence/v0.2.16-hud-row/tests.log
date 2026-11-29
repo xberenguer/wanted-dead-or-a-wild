@@ -1,0 +1,123 @@
+   Compiling wanted-round v0.2.16 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [unoptimized] target(s) in 5.03s
+     Running tests/autoplay_indicator.rs (../../work/hud-row/host-build/debug/deps/autoplay_indicator-9f6e376d89763695)
+
+running 2 tests
+test finite_remaining_count_keeps_the_same_icon_without_an_extra_counter ... ok
+test autoplay_stop_and_finishing_status_follow_the_real_app_without_moving_money_fields ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+
+     Running tests/compact_hud.rs (../../work/hud-row/host-build/debug/deps/compact_hud-45844c8d48a37972)
+
+running 8 tests
+test direct_partial_hud_updates_equal_full_frames_for_all_modes_and_stakes ... ok
+test returning_to_base_clears_the_complete_free_spins_badge_from_original_background ... ok
+test original_menu_icon_asset_is_not_sampled_and_its_old_area_now_contains_balance ... ok
+test base_fields_are_independent_and_feature_only_values_do_not_leak_into_base_win ... ok
+test all_features_show_accumulated_total_and_the_source_free_spin_counter ... ok
+test burger_free_footer_fits_the_round_panel_and_existing_partial_transfer ... ok
+test ordinary_money_and_every_selectable_bet_keep_native_16px_glyphs ... ok
+test every_stake_has_equal_wider_money_fields_and_max_values_stay_inside_them ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s
+
+     Running tests/compact_parity.rs (../../work/hud-row/host-build/debug/deps/compact_parity-0b2625c4ed01a311)
+
+running 1 test
+test frozen54_diagnostics_full_api_and_compact_are_pixel_identical ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.13s
+
+     Running tests/compact_routes.rs (../../work/hud-row/host-build/debug/deps/compact_routes-28229e8c87810d1e)
+
+running 6 tests
+test invalid_required_art_never_constructs_a_compact_view_and_reload_never_exposes_mixed_modes ... ok
+test first_background_audio_polls_use_explicit_quiet_preferences_never_speaker_defaults ... ok
+test synthetic_native_background_keeps_opaque_key_at_every_origin_and_scale_matches_legacy ... ok
+test all_four_backgrounds_match_shifted_scaled_scissored_and_odd_cache_paths ... ok
+test actual_screen_requests_choose_base_for_credit_utilities_and_reopen_bonus_menus ... ok
+test every_retained_raster_cache_fallback_rescale_and_clip_matches_frozen_full_renderer ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.88s
+
+     Running tests/credits_app.rs (../../work/hud-row/host-build/debug/deps/credits_app-2541f37ffd332afe)
+
+running 22 tests
+test buttons::tests::hold_during_release_debounce_retains_previous_firmware_timing ... ok
+test buttons::tests::hold_and_reset_timers_work_across_clock_wrap ... ok
+test buttons::tests::hold_fires_at_700ms_once_and_suppresses_release_tap ... ok
+test buttons::tests::exactly_two_seconds_does_not_reset ... ok
+test buttons::tests::chord_latch_survives_repressing_one_button ... ok
+test buttons::tests::joining_a_pending_single_press_consumes_both_buttons ... ok
+test buttons::tests::long_chord_suppresses_holds_until_both_buttons_are_up ... ok
+test buttons::tests::more_than_two_seconds_resets_only_when_either_button_releases ... ok
+test buttons::tests::raw_chord_shorter_than_debounce_still_consumes_release_bounces ... ok
+test buttons::tests::short_bounces_do_not_become_a_tap ... ok
+test buttons::tests::short_chord_consumes_both_taps_and_rearms_after_release ... ok
+test buttons::tests::tap_waits_for_both_debounce_edges_and_fires_once ... ok
+test fresh_startup_settings_preserve_the_users_quiet_volume_and_music_choice ... ok
+test credit_first_press_edits_and_cancellation_returns_to_the_unfunded_game ... ok
+test genuine_saved_preferences_survive_fresh_boot_but_an_owed_feature_does_not ... ok
+test physical_holds_move_back_or_cancel_and_consume_their_release ... ok
+test physical_startup_edit_insert_and_release_consume_one_event_each ... ok
+test menu_can_add_to_funded_balance_and_keeps_all_other_saved_state_identical ... ok
+test save_format_stays_compatible_and_does_not_persist_draft_or_screen ... ok
+test zero_overflow_capacity_and_bonus_admission_fail_without_a_partial_deposit ... ok
+test fresh_boot_resets_every_game_phase_while_retaining_only_preferences ... ok
+test credit_screens_stay_inside_round_canvas_and_poll_without_mutating_state ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/render_hud.rs (../../work/hud-row/host-build/debug/deps/render_hud-42a17d49696cd33b)
+
+running 8 tests
+test returning_to_base_clears_the_complete_free_spins_badge_from_original_background ... ok
+test base_fields_are_independent_and_feature_only_values_do_not_leak_into_base_win ... ok
+test all_features_show_accumulated_total_and_the_source_free_spin_counter ... ok
+test original_menu_icon_asset_is_not_sampled_and_its_old_area_now_contains_balance ... ok
+test burger_free_footer_fits_the_round_panel_and_existing_partial_transfer ... ok
+test ordinary_money_and_every_selectable_bet_keep_native_16px_glyphs ... ok
+test direct_partial_hud_updates_equal_full_frames_for_all_modes_and_stakes ... ok
+test every_stake_has_equal_wider_money_fields_and_max_values_stay_inside_them ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+     Running tests/startup.rs (../../work/hud-row/host-build/debug/deps/startup-dba235083648bf7b)
+
+running 4 tests
+test either_continue_tap_reaches_zero_balance_reels_without_any_other_action ... ok
+test progress_is_absolute_clamped_and_changes_only_the_source_bar_rectangle ... ok
+test overview_draw_needs_no_bank_and_never_mutates_the_game ... ok
+test original_converted_images_match_independent_python_frame_crcs ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+     Running tests/volume_controls.rs (../../work/hud-row/host-build/debug/deps/volume_controls-521e60c893c429ff)
+
+running 22 tests
+test physical_buttons::tests::hold_during_release_debounce_retains_previous_firmware_timing ... ok
+test physical_buttons::tests::hold_and_reset_timers_work_across_clock_wrap ... ok
+test physical_buttons::tests::hold_fires_at_700ms_once_and_suppresses_release_tap ... ok
+test canonical_volume_ladder_round_trips_in_nineteen_clicks_each_way ... ok
+test a_short_physical_chord_never_changes_volume_or_leaks_a_release_tap ... ok
+test physical_buttons::tests::exactly_two_seconds_does_not_reset ... ok
+test physical_buttons::tests::chord_latch_survives_repressing_one_button ... ok
+test physical_buttons::tests::joining_a_pending_single_press_consumes_both_buttons ... ok
+test physical_buttons::tests::long_chord_suppresses_holds_until_both_buttons_are_up ... ok
+test physical_buttons::tests::more_than_two_seconds_resets_only_when_either_button_releases ... ok
+test physical_buttons::tests::raw_chord_shorter_than_debounce_still_consumes_release_bounces ... ok
+test physical_buttons::tests::short_bounces_do_not_become_a_tap ... ok
+test physical_buttons::tests::short_chord_consumes_both_taps_and_rearms_after_release ... ok
+test physical_buttons::tests::tap_waits_for_both_debounce_edges_and_fires_once ... ok
+test physical_holds_consume_release_without_a_second_volume_step ... ok
+test small_hold_only_returns_to_menu_and_large_hold_only_raises ... ok
+test volume_adjustments_pause_game_state_and_are_persisted_at_one_percent_resolution ... ok
+test fresh_boot_defaults_to_ten_and_preserves_every_saved_percentage ... ok
+test selecting_volume_never_changes_saved_level_or_starts_playback ... ok
+test all_percentages_step_to_the_next_or_previous_grid_without_enabling_audio ... ok
+test every_saved_percentage_is_preserved_until_an_adjustment_and_round_trips ... ok
+test volume_percentage_uses_the_full_native_32px_bold_face ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+

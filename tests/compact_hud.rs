@@ -94,15 +94,15 @@ fn base_fields_are_independent_and_feature_only_values_do_not_leak_into_base_win
     let mut next = app;
     next.game.credits = 29087;
     let balance = hud(&next);
-    changed_only_in(&before[..], &balance[..], (110, 409, 96, 21));
+    changed_only_in(&before[..], &balance[..], (110, 409, 83, 21));
     let before = balance;
     next.game.bet_index = (next.game.bet_index + 1) % wanted_round::game::BETS.len();
     let bet = hud(&next);
-    changed_only_in(&before[..], &bet[..], (212, 409, 41, 21));
+    changed_only_in(&before[..], &bet[..], (199, 409, 41, 21));
     let before = bet;
     next.game.last_win = 1_131_746;
     let win = hud(&next);
-    changed_only_in(&before[..], &win[..], (259, 409, 96, 21));
+    changed_only_in(&before[..], &win[..], (246, 409, 83, 21));
     next.game.bonus_win = 99_999_999;
     next.game.remaining = 10;
     assert_eq!(&*hud(&next), &*win);
@@ -131,7 +131,7 @@ fn all_features_show_accumulated_total_and_the_source_free_spin_counter() {
     }
     app.game.bonus_win = 29087;
     let award = hud(&app);
-    changed_only_in(&feature[..], &award[..], (259, 409, 96, 21));
+    changed_only_in(&feature[..], &award[..], (246, 409, 83, 21));
     app.game.remaining = 3;
     let counter = hud(&app);
     changed_only_in(&award[..], &counter[..], (246, 433, 30, 20));
@@ -195,17 +195,17 @@ fn ordinary_money_and_every_selectable_bet_keep_native_16px_glyphs() {
     app.game.credits = 472_520;
     app.game.last_win = 1_131_746;
     let output = hud(&app);
-    assert_native_value(&output[..], "$4,725.20", 110, 409, 96, 20);
-    assert_native_value(&output[..], "$11,317.46", 259, 409, 96, 20);
+    assert_native_value(&output[..], "$4,725.20", 110, 409, 83, 20);
+    assert_native_value(&output[..], "$11,317.46", 246, 409, 83, 20);
     for (index, bet) in wanted_round::game::BETS.iter().copied().enumerate() {
         app.game.bet_index = index;
         let output = hud(&app);
         let (x, width) = if bet < 1_000 {
-            (212, 41)
+            (199, 41)
         } else if bet < 10_000 {
-            (207, 50)
+            (194, 50)
         } else {
-            (203, 59)
+            (190, 59)
         };
         let text = format!("${}.{:02}", bet / 100, bet % 100);
         assert_native_value(&output[..], &text, x, 409, width, 20);
@@ -269,13 +269,13 @@ fn original_menu_icon_asset_is_not_sampled_and_its_old_area_now_contains_balance
 
 fn field_budget(bet: u32) -> (usize, usize, usize, usize) {
     // Reviewed layout: equal balance/WIN budgets, 6px between each group and
-    // native16px bet widths. The last text column stays at354 or355.
+    // native16px bet widths. The last text column stays at328 or329, before the autoplay icon.
     if bet < 1000 {
-        (96, 212, 41, 259)
+        (83, 199, 41, 246)
     } else if bet < 10000 {
-        (91, 207, 50, 263)
+        (78, 194, 50, 250)
     } else {
-        (87, 203, 59, 268)
+        (74, 190, 59, 255)
     }
 }
 #[test]
@@ -286,10 +286,10 @@ fn every_stake_has_equal_wider_money_fields_and_max_values_stay_inside_them() {
         app.game.credits = 0;
         app.game.last_win = 0;
         let (before_width, bet_x, bet_width, win_x) = field_budget(bet);
-        assert!(before_width >= 87);
+        assert!(before_width >= 74);
         assert!(110 + before_width + 6 == bet_x);
         assert_eq!(bet_x + bet_width + 6, win_x);
-        assert!(win_x + before_width <= 355);
+        assert!(win_x + before_width <= 329);
         for value in [bet as u64 * 12500, u64::MAX] {
             let before = hud(&app);
             app.game.credits = value;

@@ -1,0 +1,32 @@
+{
+  "autoplay-stopped": {
+    "raw565_sha256": "e21f70cc5f4286742c1ecabe94db5bf952c682f1c1873d8d38e02d70ede1abe3",
+    "source": "Actual v0.2.16 native pinned framebuffer; not camera/optical/FPS evidence",
+    "roundtrip_png_exact_rgb565": true
+  },
+  "reels-zero": {
+    "raw565_sha256": "9de911686a1f00c084e9a1c209e6c916e425f07c5531d3cdbe66e6ed931670fd",
+    "source": "Actual v0.2.16 native pinned framebuffer; not camera/optical/FPS evidence",
+    "roundtrip_png_exact_rgb565": true
+  },
+  "autoplay-free-spins": {
+    "raw565_sha256": "1b444342aa3d0b98c1b2234331ee9d0373b9c24f75f5b4ec4bb73042cc8ba657",
+    "source": "Actual v0.2.16 native pinned framebuffer; not camera/optical/FPS evidence",
+    "roundtrip_png_exact_rgb565": true
+  },
+  "overview": {
+    "raw565_sha256": "6d7e2b686ced83406c6b95a2eda990e5b1e96e8c27793379d02bd3582ecd36b2",
+    "source": "Actual v0.2.16 native pinned framebuffer; not camera/optical/FPS evidence",
+    "roundtrip_png_exact_rgb565": true
+  },
+  "credits-zero": {
+    "raw565_sha256": "5fcd9a1254df74a02feed9b4ba752815efcbd2cd6c84ed26163b60c9a581a85e",
+    "source": "Actual v0.2.16 native pinned framebuffer; not camera/optical/FPS evidence",
+    "roundtrip_png_exact_rgb565": true
+  },
+  "autoplay-base": {
+    "raw565_sha256": "e7a1325b57744377a3deddf0bbe0656c1f550dbeba0072c9112702869de40121",
+    "source": "Actual v0.2.16 native pinned framebuffer; not camera/optical/FPS evidence",
+    "roundtrip_png_exact_rgb565": true
+  }
+}

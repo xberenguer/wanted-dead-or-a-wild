@@ -86,7 +86,7 @@ pub(crate) fn copy_rgb565_le(target: &mut [u16], bytes: &[u8]) {
     }
 }
 pub const HUD_RECT: (i32, i32, i32, i32) = (108, 399, 251, 31);
-pub const AUTOPLAY_RECT: (i32, i32, i32, i32) = (159, 432, 24, 22);
+pub const AUTOPLAY_RECT: (i32, i32, i32, i32) = (333, 400, 24, 28);
 pub const FREE_SPINS_RECT: (i32, i32, i32, i32) = (185, 433, 96, 21);
 pub const DEAD_COUNTER_RECT: (i32, i32, i32, i32) = (88, 70, 310, 33);
 pub use crate::layout::{
@@ -584,16 +584,16 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
         let text = rgb(250, 250, 250);
         let bet = hud_money(g.bet() as u64);
         // All selectable bets retain their full16px font. The other two
-        // amounts share the reclaimed menu-icon area equally; common values fit
+        // amounts share the space left of the source autoplay icon; common values fit
         // at full size, and long values shrink only within their own field.
         let bet_width = text_width(bet.str(), assets::HUD_VALUE).max(41);
-        let balance_width = (233 - bet_width) / 2;
+        let balance_width = (207 - bet_width) / 2;
         let bet_x = 110 + balance_width + 6;
         let win_x = bet_x + bet_width + 6;
         let win_width = balance_width;
         self.rect(HUD_RECT.0, HUD_RECT.1, HUD_RECT.2, HUD_RECT.3, primary);
         self.rect(109, 400, win_x - 114, 29, panel);
-        self.rect(win_x - 2, 400, 357 - (win_x - 2), 29, panel);
+        self.rect(win_x - 2, 400, 330 - (win_x - 2), 29, panel);
         self.text_clipped(
             "BALANCE",
             110,
@@ -689,20 +689,8 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             let color = ((mix(u32::from(background >> 11),31) << 11)
                 | (mix(u32::from((background >> 5) & 63),63) << 5)
                 | mix(u32::from(background & 31),31)) as u16;
-            self.pixel(x + column as i32, y + row as i32, color);
+            self.pixel(x + column as i32, y + 3 + row as i32, color);
         }}
-        if app.game.mode == Mode::Base && active {
-            self.rect(FREE_SPINS_RECT.0, FREE_SPINS_RECT.1, FREE_SPINS_RECT.2, FREE_SPINS_RECT.3, background);
-            self.text("AUTO", 190, 438, assets::HUD, rgb(250,250,250));
-            if app.auto == crate::app::AUTO_INFINITE {
-                self.text("FOREVER", 222, 438, assets::HUD, rgb(250,250,250));
-            } else if app.auto == 0 {
-                self.text("END", 246, 438, assets::HUD, rgb(250,250,250));
-            } else {
-                let mut count = Text::new(); let _ = write!(count,"{}",app.auto);
-                self.hud_value(count.str(),246,433,30,20);
-            }
-        }
     }
     /// Preserve the exact round-panel silhouette, clearing only outside pixels.
     pub fn mask_round_panel(&mut self) {

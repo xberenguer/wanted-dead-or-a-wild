@@ -3,7 +3,7 @@ use wanted_round::{
     app::{AUTO_INFINITE, App},
     asset_view::{Status, mode_background},
     game::Mode,
-    render::{AUTOPLAY_RECT, Canvas, FREE_SPINS_RECT, PIXELS, W},
+    render::{AUTOPLAY_RECT, Canvas, PIXELS, W},
     save,
 };
 fn draw(app: &App, compact: bool) -> Box<[u16; PIXELS]> {
@@ -53,7 +53,7 @@ fn autoplay_stop_and_finishing_status_follow_the_real_app_without_moving_money_f
                 let inside = |r: (i32, i32, i32, i32)| {
                     x >= r.0 && x < r.0 + r.2 && y >= r.1 && y < r.1 + r.3
                 };
-                assert!(inside(AUTOPLAY_RECT) || (mode == Mode::Base && inside(FREE_SPINS_RECT)));
+                assert!(inside(AUTOPLAY_RECT));
                 assert!((x - 233).pow(2) + (y - 233).pow(2) <= 233 * 233);
             }
         }
@@ -61,10 +61,10 @@ fn autoplay_stop_and_finishing_status_follow_the_real_app_without_moving_money_f
         app.auto = 0;
         app.auto_finishing_round = true;
         let finishing = draw(&app, false);
-        for y in 432..454 {
+        for y in 400..428 {
             assert_eq!(
-                &finishing[y * W + 159..y * W + 183],
-                &on[y * W + 159..y * W + 183]
+                &finishing[y * W + 333..y * W + 357],
+                &on[y * W + 333..y * W + 357]
             );
         }
         app.stop_autoplay();
@@ -72,14 +72,14 @@ fn autoplay_stop_and_finishing_status_follow_the_real_app_without_moving_money_f
     }
 }
 #[test]
-fn finite_remaining_count_changes_its_counter_without_looking_switched_off() {
+fn finite_remaining_count_keeps_the_same_icon_without_an_extra_counter() {
     let mut app = App::new(913);
     app.start_autoplay(25);
     let a = draw(&app, false);
     app.auto = 24;
     let b = draw(&app, false);
-    assert_ne!(a, b);
-    for y in 432..454 {
-        assert_eq!(&a[y * W + 159..y * W + 183], &b[y * W + 159..y * W + 183]);
+    assert_eq!(a, b);
+    for y in 400..428 {
+        assert_eq!(&a[y * W + 333..y * W + 357], &b[y * W + 333..y * W + 357]);
     }
 }

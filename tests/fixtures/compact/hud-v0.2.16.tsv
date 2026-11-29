@@ -1,0 +1,16 @@
+id	name	now_ms	background	frame_crc32	pixels
+39	base-ready	700	Base	77fab7c6	217156
+40	base-spin-early	75	Base	e67121e7	217156
+41	base-spin-brake	1300	Base	40c2f9af	217156
+42	base-spin-turbo	400	Base	705197d5	217156
+43	base-award	700	Base	f9a21639	217156
+44	train-ready	700	Train	34cfcb15	217156
+45	train-spin	700	Train	34cfcb15	217156
+46	train-intro	700	Train	259cecf0	217156
+47	train-summary	700	Train	552a3e4a	217156
+48	duel-ready	700	Duel	d24322ca	217156
+49	duel-intro	700	Duel	bcde8dc6	217156
+50	duel-activeVS	900	Duel	4bcc09e3	217156
+51	dead-ready	700	Dead	e9c4de91	217156
+52	dead-intro	700	Dead	b5068ab7	217156
+53	showdown-ready	700	Dead	e9c4de91	217156

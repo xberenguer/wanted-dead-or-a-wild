@@ -1,0 +1,23 @@
+{
+  "installed": true,
+  "stage_verified": true,
+  "active_proof_verified": true,
+  "stage_readback_sha256": "6d85d930d822898fc1ccf5cac39682e677225c81d0f15d22c48ac23d7bf4046d",
+  "selector_writes": 0,
+  "asset_writes": 0,
+  "actual_preferences": {
+    "saved": true,
+    "sequence": 15455,
+    "volume_percent": 10,
+    "sound": true,
+    "music": false,
+    "quiet": false,
+    "fresh_credits": 0,
+    "active_auto": 0
+  },
+  "version": "0.2.16",
+  "app_sha256": "70973fc220f9131158c8b7916b3e9a2b307ba17df0c5e1bbb32253b7dc45abed",
+  "elf_sha256": "886776b0d39e1915ff61dd7cfe4a93383b1887b096cf1d32b3bf8126f6e97da7",
+  "protected_regions_before": 12,
+  "protected_regions_after": 12
+}

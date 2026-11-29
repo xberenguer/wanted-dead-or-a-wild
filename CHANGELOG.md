@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.16 — same-row autoplay icon
+
+- Place only the original autoplay/stop symbol immediately beside WIN, on the balance/bet/WIN row. Remove the extra AUTO/FOREVER text and lower autoplay row. Keep common money values and all17 bet choices at native16px size.
+- Keep the existing HUD transfer bounds, reel geometry, controls, startup scenes and local mathematics. All 73 targeted Rust checks pass. Full app readback/protected regions and fresh mapped proofs pass; native startup, real credit entry and autoplay icon checks in Base/Duel pass at unchanged saved 10% volume. [Evidence](docs/evidence/v0.2.16-hud-row/README.md).
+
 ## v0.2.15 — startup and visible autoplay development update
 
 - Show the genuine original loading artwork during actual asset copying, followed by the original three-card bonus overview. One continue tap opens zero-credit reels; credit entry is available afterward. Preserve saved audio and the 10% factory default.

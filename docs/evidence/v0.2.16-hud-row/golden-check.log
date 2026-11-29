@@ -1,0 +1,9 @@
+   Compiling wanted-round v0.2.16 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [unoptimized] target(s) in 0.92s
+     Running tests/compact_parity.rs (../../work/hud-row/host-build/debug/deps/compact_parity-0b2625c4ed01a311)
+
+running 1 test
+test frozen54_diagnostics_full_api_and_compact_are_pixel_identical ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.12s
+

@@ -222,10 +222,14 @@ fn frozen54_diagnostics_full_api_and_compact_are_pixel_identical() {
     const EXPECTED: &str = include_str!("fixtures/compact/surfaces.tsv");
     const FOCUS: &str = include_str!("fixtures/compact/focus-v0.2.8.tsv");
     const STARTUP: &str = include_str!("fixtures/compact/startup-v0.2.10.tsv");
+    const HUD_ROW: &str = include_str!("fixtures/compact/hud-v0.2.16.tsv");
+    let hud_row: Vec<Vec<_>> = HUD_ROW.lines().skip(1).map(|row|row.split('\t').collect()).collect();
+    assert_eq!(hud_row.len(),15);
     let rows: Vec<_> = EXPECTED.lines().skip(1).collect();
     assert_eq!(rows.len(), 54);
-    // Preserve the old manifest. Separate overlays cover 17 menu/buy focus
-    // cases and the two approved boot-layout cases; 35 other CRCs stay frozen.
+    // Preserve the historical manifests. Separate overlays cover 17 focus,
+    // two credit-layout and 15 approved same-row HUD diagnostics. These are
+    // simulator regression fixtures, never alleged original-game screenshots.
     let focus: Vec<Vec<_>> = FOCUS
         .lines()
         .skip(1)
@@ -240,6 +244,12 @@ fn frozen54_diagnostics_full_api_and_compact_are_pixel_identical() {
         assert_eq!(fields[5], old[5]);
         assert_ne!(fields[4], old[4]);
     }
+    for fields in &hud_row {
+        let id=fields[0].parse::<usize>().unwrap();
+        assert!((39..54).contains(&id));
+        let old:Vec<_>=rows[id].split('\t').collect();
+        assert_eq!(fields[..4],old[..4]);assert_eq!(fields[5],old[5]);
+    }
     let mut ids = std::collections::BTreeSet::new();
     for fields in &focus {
         let id = fields[0].parse::<usize>().unwrap();
@@ -253,9 +263,9 @@ fn frozen54_diagnostics_full_api_and_compact_are_pixel_identical() {
     let data = support::resident();
     for (id, name) in NAMES.iter().enumerate() {
         let old: Vec<_> = rows[id].split('\t').collect();
-        let fields = startup.iter().find(|row| row[0].parse::<usize>().unwrap() == id).or_else(|| focus
+        let fields = hud_row.iter().find(|row|row[0].parse::<usize>().unwrap()==id).or_else(|| startup.iter().find(|row| row[0].parse::<usize>().unwrap() == id).or_else(|| focus
             .iter()
-            .find(|row| row[0].parse::<usize>().unwrap() == id))
+            .find(|row| row[0].parse::<usize>().unwrap() == id)))
             .unwrap_or(&old);
         assert_eq!(fields[0].parse::<usize>().unwrap(), id);
         assert_eq!(fields[1], *name);
@@ -323,16 +333,6 @@ fn frozen54_diagnostics_full_api_and_compact_are_pixel_identical() {
                     full[y * W + left..y * W + right].copy_from_slice(&band[y * W + left..y * W + right]);
                 }
             }
-        }
-        // The new original-icon status control has its own compact/full/state
-        // and round-visibility checks. Restore only its former background band
-        // for historical CRCs, preserving every other frozen pixel contract.
-        if app.screen == wanted_round::app::Screen::Game
-            && !(app.game.mode == wanted_round::game::Mode::Duel && app.game.phase == wanted_round::game::Phase::Intro)
-        {
-            let bg = match app.game.mode { wanted_round::game::Mode::Base => 0, wanted_round::game::Mode::Train => 1, wanted_round::game::Mode::Duel => 2, _ => 3 };
-            let (x,y,w,h) = wanted_round::render::AUTOPLAY_RECT;
-            Canvas { pixels: &mut full, data: &data, sprites: None }.image_clipped(bg,0,0,466,466,x,y,w,h);
         }
         assert_eq!(
             support::crc(&full[..]),
