@@ -19,9 +19,10 @@ by the literal RGBA8 nonzero run. Continue until217156 pixels are accounted for.
 Only all-zero RGBA pixels are skipped; no quantization or image conversion occurs.
 `metadata.json` preserves each original uncompressed GPU SHA256 and capture hashes.
 
-Coverage matches in all 345 captured cases. Three adjacent-texel discrepancies
-remain at cases 186/202/210; only202 belonged to the earlier fully visible subset.
-The14 controlled frames match every pixel. Passing the regression
-characterization does not mean the complete fidelity gate is true. Filtering,
+The [fragment precision correction](../../../docs/evidence/v0.2.16-fragment-precision/README.md)
+matches every pixel in all359 frames with this unchanged oracle. The earlier
+three adjacent-texel discrepancies at cases186/202/210 were closed by separately
+rounded fragment-plane evaluation. This captured encoded-atlas result does not
+establish complete game fidelity. Filtering,
 original artwork, alpha/tint/pass state, eye-plane crossings and native gameplay
 performance remain separate requirements. The normal installed game is unchanged.

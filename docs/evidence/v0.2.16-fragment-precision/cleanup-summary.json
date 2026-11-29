@@ -1,0 +1,8 @@
+{
+  "aged_cache_count": 24,
+  "own_finished_cache_count": 2,
+  "measured_reclaimed_bytes": 2088960000,
+  "free_after_bytes": 10690560000,
+  "normal_rollback_private_and_complete654_test_archive_preserved": true,
+  "focused_preservation_archive_sha256": "666eab6bc3f5697faeb78daebe67ecb56c3f9115e413862cb3ff25b7e0a7726b"
+}

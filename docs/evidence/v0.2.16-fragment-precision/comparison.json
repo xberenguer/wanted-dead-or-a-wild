@@ -1,0 +1,27 @@
+{
+  "comparison_completed": true,
+  "scope": "Measured software-ANGLE original linked shader, encoded NEAREST RGBA8 atlas; original-world uploaded words plus declared diagnostic matrices; no full artwork/Game/GPU-universal/FPS claim",
+  "frames": 359,
+  "pixels": 77959004,
+  "host_pixel_differences": 0,
+  "captured_encoded_shader_gate_passed": true,
+  "complete_game_fidelity_proven": false,
+  "original_gpu_rle_sha256": "3941dfdfe0867f189ac0c3e826116a4243be07d906bc327d0695f78d3366fec8",
+  "oracle_unchanged": true,
+  "previous_fused_baseline_cases": [
+    186,
+    202,
+    210
+  ],
+  "previous_fused_baseline_differing_pixels": 3,
+  "modified_fragment_diagnostic_fragments": 28660,
+  "modified_fragment_unfused_denominator_bit_differences": 0,
+  "modified_fragment_unfused_u_domain_bit_differences": 0,
+  "host_checks_default": 13,
+  "host_checks_feature": 13,
+  "native_complete_frame_hashes_matching_original_shader": 359,
+  "native_frozen_baseline_frame_hashes_reproduced": 3,
+  "artwork_with_old_frozen_sampler_differences": 20,
+  "artwork_with_old_frozen_sampler_max_channel_delta": 1,
+  "artwork_gate_passed": false
+}

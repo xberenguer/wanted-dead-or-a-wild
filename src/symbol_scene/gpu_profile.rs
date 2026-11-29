@@ -7,7 +7,7 @@
 //! The strict Triangle path does not clip; clipping::Primitive adds bounded
 //! positive-w polygon coverage. UV rotation, depth/stencil, filtering and pass
 //! ownership remain external. Discard partial output after a draw error. The
-//! broader clipping/address oracle retains three texel-address differences.
+//! captured encoded-atlas oracle now matches; artwork and live Game gates remain.
 
 pub mod clipping;
 mod fma;
@@ -168,7 +168,9 @@ struct Plane {
 }
 impl Plane {
     fn value(self, x: f32, y: f32) -> f32 {
-        fma::multiply_add(self.a, x, self.b * y + self.c)
+        // The measured legacy fragment interpolator rounds the multiply and
+        // add separately. Vertex/viewport FMAs remain intentionally fused.
+        self.a * x + (self.b * y + self.c)
     }
 }
 pub struct Triangle {
@@ -350,7 +352,7 @@ impl Triangle {
             let last_fx = (right - 1) as f32 + 0.5 - self.origin[0];
             let first_denominator = self.rhw.value(first_fx, fy);
             let last_denominator = self.rhw.value(last_fx, fy);
-            // Rounded FMA is monotone in x at fixed y. Equal positive endpoint
+            // Rounded plane evaluation is monotone in x. Equal positive endpoint
             // words certify this whole covered span has the same denominator.
             let row_rhw = if first_denominator.to_bits() == last_denominator.to_bits()
                 && first_denominator.is_finite()

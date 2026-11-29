@@ -1,0 +1,14 @@
+[package]
+name="wanted-interpolation-preflight"
+version="0.0.0"
+edition="2024"
+[workspace]
+[[bin]]
+name="preflight"
+path="main.rs"
+[dependencies]
+libm="=0.2.16"
+sha2={version="=0.11.1",default-features=false}
+wanted-round={path="../../../../",features=["gpu-profile-s3-fma"]}
+[profile.dev]
+opt-level=2

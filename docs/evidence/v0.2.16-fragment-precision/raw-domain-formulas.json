@@ -1,0 +1,42 @@
+{
+  "scope": "Supplemental modified-fragment raw-word diagnostic, never used to adjust output coefficients or pixels",
+  "raw_state_words": [
+    "origin_x",
+    "origin_y",
+    "rhw_a",
+    "rhw_b",
+    "rhw_c",
+    "u_a",
+    "u_b",
+    "u_c",
+    "v_a",
+    "v_b",
+    "v_c",
+    "fx",
+    "fy",
+    "outer_fma_denominator",
+    "reciprocal",
+    "outer_fma_u_numerator",
+    "outer_fma_v_numerator",
+    "u_domain",
+    "v_domain",
+    "direct_u_quotient",
+    "direct_v_quotient",
+    "inner_and_outer_fma_denominator",
+    "inner_and_outer_fma_u_numerator",
+    "inner_and_outer_fma_v_numerator"
+  ],
+  "variant_array_indices": {
+    "0": "inner_and_outer_fma_denominator vs GPU reciprocal-w",
+    "1": "outer-fma U numerator / inner-and-outer-fma denominator via reciprocal multiply",
+    "2": "inner-and-outer-fma U numerator / outer-fma denominator via reciprocal multiply",
+    "3": "inner-and-outer-fma U numerator / inner-and-outer-fma denominator via reciprocal multiply",
+    "4": "outer-fma U numerator / inner-and-outer-fma denominator via direct division",
+    "5": "inner-and-outer-fma U numerator / inner-and-outer-fma denominator via direct division",
+    "6": "separately rounded denominator: a*x + (b*y+c) vs GPU reciprocal-w",
+    "7": "separately rounded U numerator times reciprocal of separately rounded denominator vs GPU U domain",
+    "8": "separately rounded U numerator times reciprocal of outer-fma denominator",
+    "9": "outer-fma U numerator times reciprocal of separately rounded denominator"
+  },
+  "fitting_used_in_renderer": false
+}

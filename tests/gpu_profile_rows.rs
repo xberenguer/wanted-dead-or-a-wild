@@ -1,6 +1,6 @@
-//! Regression against the frozen pre-row profile, with genuine captured inputs.
+//! Regression against pre-row control flow with the measured unfused interpolation policy.
 //! Native timing and pixel evidence remain separate from this host check.
-#[path = "../docs/evidence/v0.2.16-native-raster/software/mod.rs"]
+#[path = "support/gpu_profile_unfused_reference/mod.rs"]
 #[allow(dead_code)]
 mod reference;
 use wanted_round::symbol_scene::gpu_profile::{Triangle, Vertex};

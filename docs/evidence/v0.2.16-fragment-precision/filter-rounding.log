@@ -1,0 +1,15 @@
+   Compiling wanted-artwork-precision-check v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/gpu-coordinate-precision/artwork-check)
+warning: function `blend` is never used
+ --> unfused_art.rs:8:8
+  |
+8 | pub fn blend(pixels:&mut[u8],x:usize,y:usize,source:[f32;4]){let at=(y*466+x)*4;for i in 0..4{let input=if i==3{source[i]}else{source[i]*...
+  |        ^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `wanted-artwork-precision-check` (bin "filter-rounding") generated 1 warning
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.85s
+     Running `work/gpu-coordinate-precision/host-build/debug/filter-rounding`
+{"mode":0,"fused_baseline":true,"differing_pixels":19,"coverage_differences":0,"max_channel_delta":1,"sha256":"e3819f78f1db10d65f162bf95dd5a04ea2bff3bd88d7adc1da0ccdb1ae55c485","scope":"Host original RGBA8 atlas LINEAR transcode with frozen existing sampler/blend; local paid board, not native/artwork-universal/Game parity"}
+{"mode":1,"fused_baseline":false,"differing_pixels":20,"coverage_differences":0,"max_channel_delta":1,"sha256":"e231de70b0805767a9f37d55963264b1c0496acd0e604ea72b6a3226dcaae4d9","scope":"Host original RGBA8 atlas LINEAR transcode with frozen existing sampler/blend; local paid board, not native/artwork-universal/Game parity"}
+{"mode":2,"fused_baseline":false,"differing_pixels":20,"coverage_differences":0,"max_channel_delta":1,"sha256":"e231de70b0805767a9f37d55963264b1c0496acd0e604ea72b6a3226dcaae4d9","scope":"Host original RGBA8 atlas LINEAR transcode with frozen existing sampler/blend; local paid board, not native/artwork-universal/Game parity"}

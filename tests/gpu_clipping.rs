@@ -57,7 +57,7 @@ fn render(p: &Program, v: [Vertex; 6], scissor: [i32; 4], atlas: [u32; 2]) -> Ve
     frame
 }
 #[test]
-fn every_captured_case_renders_with_zero_coverage_errors_and_three_declared_texel_differences() {
+fn every_captured_case_matches_original_shader_without_pixel_corrections() {
     let mut mismatches = Vec::new();
     let mut coverage = 0;
     for c in 0..345 {
@@ -87,33 +87,7 @@ fn every_captured_case_renders_with_zero_coverage_errors_and_three_declared_texe
         }
     }
     assert_eq!(coverage, 0);
-    // Characterize the open precision gate explicitly; do not call this pixel parity.
-    assert_eq!(
-        mismatches,
-        vec![
-            (
-                186,
-                432,
-                157,
-                vec![70, 102, 48, 255],
-                vec![71, 102, 48, 255]
-            ),
-            (
-                202,
-                290,
-                292,
-                vec![197, 84, 64, 255],
-                vec![198, 84, 64, 255]
-            ),
-            (
-                210,
-                325,
-                368,
-                vec![134, 71, 113, 255],
-                vec![135, 71, 113, 255]
-            )
-        ]
-    );
+    assert!(mismatches.is_empty(), "{mismatches:?}");
 }
 #[test]
 fn controlled_six_plane_crossings_and_boundaries_match_every_original_shader_pixel() {

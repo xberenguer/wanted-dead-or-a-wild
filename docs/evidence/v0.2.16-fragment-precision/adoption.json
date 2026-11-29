@@ -1,0 +1,8 @@
+{
+  "base_commit": "67a2ad3",
+  "source_before_sha256": "a672895ff43f134556b629150b4d1aaaca258546e2a763a9870b9ec6693dbee2",
+  "scope": "Fragment plane evaluation only: separately rounded multiply and add; preserve vertex/projection FMAs; unchanged original GPU RLE oracle; no pixel-specific correction",
+  "full_original_shader_frames_equal_host": 359,
+  "full_original_shader_pixels_equal_host": 77959004,
+  "historical_evidence_modified": false
+}

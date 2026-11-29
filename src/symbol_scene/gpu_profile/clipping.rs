@@ -3,7 +3,7 @@
 // See third_party/swiftshader-profile/{LICENSE,README.md}.
 //! Experimental six-plane polygon coverage with original-triangle interpolation.
 //! Positive finite clip w only; eye-plane crossings remain explicitly unsupported.
-//! The wider encoded-atlas comparison retains three one-texel discrepancies.
+//! The captured encoded-atlas comparison matches; other renderer gates remain.
 use super::{DrawError, Edge, Error, Plane, Screen, Triangle, Vertex, fma, setup_planes};
 
 const CAPACITY: usize = 9; // A triangle intersected by six half-spaces.

@@ -1,0 +1,46 @@
+{
+  "subpixel_bits": 4,
+  "logs": [
+    {
+      "program": "b909e20a2bbb9901ae393f68252dc49a",
+      "stage": "vertex",
+      "compiled": true,
+      "log": ""
+    },
+    {
+      "program": "b909e20a2bbb9901ae393f68252dc49a",
+      "stage": "fragment",
+      "compiled": true,
+      "log": ""
+    }
+  ],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "browser_version": "158.0.8127.88",
+  "scope": "DIAGNOSTIC MODIFIED fragment output: Float32 gl_FragCoord.w bits; unused varying/uniform uploads skipped after active-location checks, blending disabled; original vertex shader and original fragment UV equations; not original linked-shader pixel parity",
+  "fragment_output_modified": true,
+  "pipeline_sha256": "3197b145eee4b3d7c16f7be62b479cd939344ee729cd0713e122519d39f97b76",
+  "script_sha256": "c3eb570c208b0cf8f193d8085bb43c8db5b7a5f109c6646492b7810efc996e6e",
+  "original_client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "webgl2": true,
+  "cases": [
+    {
+      "index": 186,
+      "painted": 14846,
+      "bytes": 868624,
+      "gpu_sha256": "8993a2a85e45451148a074f92f49acea36ba2d05393340490010deb01cafdf08"
+    },
+    {
+      "index": 202,
+      "painted": 9376,
+      "bytes": 868624,
+      "gpu_sha256": "401c2aa8053c469ddc79c57f7f11da2aba1a00a0f81ae7e2be27bfed64404bcc"
+    },
+    {
+      "index": 210,
+      "painted": 4438,
+      "bytes": 868624,
+      "gpu_sha256": "15ba7a6d46a80d7a4adf26d568a9a92c88a91eaf3d44f38ad0e911f2ac847653"
+    }
+  ]
+}
