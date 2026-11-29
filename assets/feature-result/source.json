@@ -1,0 +1,533 @@
+{
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "roles": {
+    "title": {
+      "text": "TOTAL WIN",
+      "size": 150,
+      "color": "#DE9600",
+      "outline": "#100E06",
+      "width": 10,
+      "anchor": [
+        0,
+        0.6,
+        2.3
+      ]
+    },
+    "footer": {
+      "text": ":featureRoundsPlayed free spins played",
+      "size": 60,
+      "color": "#EBEFE7",
+      "outline": "#272726",
+      "width": 7.01,
+      "anchor": [
+        0,
+        -0.8,
+        2.3
+      ]
+    },
+    "continue": {
+      "text": "CLICK TO CONTINUE",
+      "size": 60,
+      "anchor": [
+        0,
+        -1.2,
+        2.3
+      ]
+    },
+    "amount": {
+      "atlas": "digits",
+      "spacing": -0.07,
+      "duration_seconds": 2,
+      "anchor": [
+        0,
+        0,
+        2.5
+      ]
+    }
+  },
+  "projection": {
+    "camera_matrix": {
+      "_11": 3.218951416495851,
+      "_12": 0,
+      "_13": -1.010101010100505e-06,
+      "_14": -9.999999999995e-07,
+      "_21": 0,
+      "_22": 3.2189514164974606,
+      "_23": 0,
+      "_24": 0,
+      "_31": -3.218951416495851e-06,
+      "_32": 0,
+      "_33": -1.010101010100505,
+      "_34": -0.9999999999995,
+      "_41": 3.218951416495851e-05,
+      "_42": 0,
+      "_43": 9.09090909090404,
+      "_44": 9.999999999995
+    },
+    "object_fit": {
+      "x": -7.499999999716067e-06,
+      "y": 0,
+      "scale": 1.4315220715607029
+    },
+    "title": [
+      233.0000194809268,
+      149.33787012995148
+    ],
+    "amount": [
+      233.00000000000006,
+      233
+    ],
+    "rounds": [
+      233.0000194809268,
+      344.54950649339804
+    ],
+    "continue": [
+      233.0000194809268,
+      400.32425974009703
+    ],
+    "text_pixels_per_source_pixel": 0.27233771296810577,
+    "number_pixels_per_source_pixel": 0.279600053366734,
+    "scope": "Literal original featureSplash camera and ObjectFit; source Wc result anchors/shared dialog, transparent1500 background and numeric z=.5 under dialog z=2. CPU font conversion remains approximate."
+  },
+  "glyphs": [
+    {
+      "font": 0,
+      "character": "0",
+      "offset": 0,
+      "width": 65,
+      "height": 117,
+      "advance": 55.125946521785266,
+      "bearing": [
+        0,
+        0
+      ]
+    },
+    {
+      "font": 0,
+      "character": "1",
+      "offset": 30420,
+      "width": 65,
+      "height": 117,
+      "advance": 55.125946521785266,
+      "bearing": [
+        0,
+        0
+      ]
+    },
+    {
+      "font": 0,
+      "character": "2",
+      "offset": 60840,
+      "width": 65,
+      "height": 117,
+      "advance": 55.125946521785266,
+      "bearing": [
+        0,
+        0
+      ]
+    },
+    {
+      "font": 0,
+      "character": "3",
+      "offset": 91260,
+      "width": 65,
+      "height": 117,
+      "advance": 55.125946521785266,
+      "bearing": [
+        0,
+        0
+      ]
+    },
+    {
+      "font": 0,
+      "character": "4",
+      "offset": 121680,
+      "width": 65,
+      "height": 117,
+      "advance": 55.125946521785266,
+      "bearing": [
+        0,
+        0
+      ]
+    },
+    {
+      "font": 0,
+      "character": "5",
+      "offset": 152100,
+      "width": 65,
+      "height": 117,
+      "advance": 55.125946521785266,
+      "bearing": [
+        0,
+        0
+      ]
+    },
+    {
+      "font": 0,
+      "character": "6",
+      "offset": 182520,
+      "width": 65,
+      "height": 117,
+      "advance": 55.125946521785266,
+      "bearing": [
+        0,
+        0
+      ]
+    },
+    {
+      "font": 0,
+      "character": "7",
+      "offset": 212940,
+      "width": 65,
+      "height": 117,
+      "advance": 55.125946521785266,
+      "bearing": [
+        0,
+        0
+      ]
+    },
+    {
+      "font": 0,
+      "character": "8",
+      "offset": 243360,
+      "width": 65,
+      "height": 117,
+      "advance": 55.125946521785266,
+      "bearing": [
+        0,
+        0
+      ]
+    },
+    {
+      "font": 0,
+      "character": "9",
+      "offset": 273780,
+      "width": 65,
+      "height": 117,
+      "advance": 55.125946521785266,
+      "bearing": [
+        0,
+        0
+      ]
+    },
+    {
+      "font": 0,
+      "character": ".",
+      "offset": 304200,
+      "width": 37,
+      "height": 117,
+      "advance": 26.606741078378402,
+      "bearing": [
+        0,
+        0
+      ]
+    },
+    {
+      "font": 0,
+      "character": ",",
+      "offset": 321516,
+      "width": 37,
+      "height": 117,
+      "advance": 26.606741078378402,
+      "bearing": [
+        0,
+        0
+      ]
+    },
+    {
+      "font": 1,
+      "character": " ",
+      "offset": 338832,
+      "width": 1,
+      "height": 1,
+      "advance": 3.744643553311454,
+      "bearing": [
+        0,
+        0
+      ]
+    },
+    {
+      "font": 1,
+      "character": "0",
+      "offset": 338836,
+      "width": 13,
+      "height": 17,
+      "advance": 10.212664236303965,
+      "bearing": [
+        -1.5,
+        4.75
+      ]
+    },
+    {
+      "font": 1,
+      "character": "1",
+      "offset": 339720,
+      "width": 9,
+      "height": 17,
+      "advance": 5.1063321181519825,
+      "bearing": [
+        -1.75,
+        5.0
+      ]
+    },
+    {
+      "font": 1,
+      "character": "2",
+      "offset": 340332,
+      "width": 13,
+      "height": 18,
+      "advance": 9.19139781267357,
+      "bearing": [
+        -1.75,
+        4.75
+      ]
+    },
+    {
+      "font": 1,
+      "character": "3",
+      "offset": 341268,
+      "width": 12,
+      "height": 18,
+      "advance": 9.19139781267357,
+      "bearing": [
+        -1.5,
+        4.75
+      ]
+    },
+    {
+      "font": 1,
+      "character": "4",
+      "offset": 342132,
+      "width": 14,
+      "height": 18,
+      "advance": 9.872242095093833,
+      "bearing": [
+        -1.75,
+        4.75
+      ]
+    },
+    {
+      "font": 1,
+      "character": "5",
+      "offset": 343140,
+      "width": 12,
+      "height": 17,
+      "advance": 8.850975671463436,
+      "bearing": [
+        -1.25,
+        5.0
+      ]
+    },
+    {
+      "font": 1,
+      "character": "6",
+      "offset": 343956,
+      "width": 12,
+      "height": 18,
+      "advance": 9.19139781267357,
+      "bearing": [
+        -1.5,
+        4.75
+      ]
+    },
+    {
+      "font": 1,
+      "character": "7",
+      "offset": 344820,
+      "width": 12,
+      "height": 17,
+      "advance": 8.850975671463436,
+      "bearing": [
+        -1.5,
+        5.0
+      ]
+    },
+    {
+      "font": 1,
+      "character": "8",
+      "offset": 345636,
+      "width": 12,
+      "height": 18,
+      "advance": 8.850975671463436,
+      "bearing": [
+        -1.5,
+        4.75
+      ]
+    },
+    {
+      "font": 1,
+      "character": "9",
+      "offset": 346500,
+      "width": 13,
+      "height": 18,
+      "advance": 9.19139781267357,
+      "bearing": [
+        -1.75,
+        4.75
+      ]
+    },
+    {
+      "font": 1,
+      "character": "a",
+      "offset": 347436,
+      "width": 12,
+      "height": 15,
+      "advance": 9.19139781267357,
+      "bearing": [
+        -1.5,
+        6.75
+      ]
+    },
+    {
+      "font": 1,
+      "character": "d",
+      "offset": 348156,
+      "width": 13,
+      "height": 18,
+      "advance": 9.531819953883701,
+      "bearing": [
+        -1.75,
+        4.0
+      ]
+    },
+    {
+      "font": 1,
+      "character": "e",
+      "offset": 349092,
+      "width": 12,
+      "height": 15,
+      "advance": 8.510553530253304,
+      "bearing": [
+        -1.75,
+        6.75
+      ]
+    },
+    {
+      "font": 1,
+      "character": "f",
+      "offset": 349812,
+      "width": 10,
+      "height": 18,
+      "advance": 6.12759854178238,
+      "bearing": [
+        -2.0,
+        3.5
+      ]
+    },
+    {
+      "font": 1,
+      "character": "i",
+      "offset": 350532,
+      "width": 8,
+      "height": 18,
+      "advance": 4.765909976941851,
+      "bearing": [
+        -1.5,
+        3.25
+      ]
+    },
+    {
+      "font": 1,
+      "character": "l",
+      "offset": 351108,
+      "width": 8,
+      "height": 18,
+      "advance": 4.765909976941851,
+      "bearing": [
+        -1.75,
+        4.0
+      ]
+    },
+    {
+      "font": 1,
+      "character": "n",
+      "offset": 351684,
+      "width": 14,
+      "height": 15,
+      "advance": 9.872242095093833,
+      "bearing": [
+        -1.75,
+        6.75
+      ]
+    },
+    {
+      "font": 1,
+      "character": "p",
+      "offset": 352524,
+      "width": 13,
+      "height": 18,
+      "advance": 9.19139781267357,
+      "bearing": [
+        -1.75,
+        6.75
+      ]
+    },
+    {
+      "font": 1,
+      "character": "r",
+      "offset": 353460,
+      "width": 11,
+      "height": 15,
+      "advance": 7.148864965412776,
+      "bearing": [
+        -1.75,
+        6.75
+      ]
+    },
+    {
+      "font": 1,
+      "character": "s",
+      "offset": 354120,
+      "width": 11,
+      "height": 15,
+      "advance": 7.829709247833041,
+      "bearing": [
+        -1.75,
+        6.75
+      ]
+    },
+    {
+      "font": 1,
+      "character": "y",
+      "offset": 354780,
+      "width": 14,
+      "height": 18,
+      "advance": 8.850975671463436,
+      "bearing": [
+        -2.5,
+        6.75
+      ]
+    },
+    {
+      "font": 2,
+      "character": 128,
+      "offset": 355788,
+      "width": 192,
+      "height": 39,
+      "advance": 192,
+      "bearing": [
+        0,
+        0
+      ]
+    },
+    {
+      "font": 2,
+      "character": 129,
+      "offset": 385740,
+      "width": 140,
+      "height": 18,
+      "advance": 140,
+      "bearing": [
+        0,
+        0
+      ]
+    }
+  ],
+  "payload_sha256": "b6092347635de44c6ef5e25660b090ea4f9fcecfd280be8abd2795ada031f6f4",
+  "payload_bytes": 395820,
+  "limits": [
+    "CPU MSDF outline and RGBA8/RGB565 conversion are approximate; not original linked-GPU pixels.",
+    "Original random opacity flicker and scene transition fades remain unfinished.",
+    "Full-screen result temporarily replaces the round-screen HUD to avoid its source continue text overlapping that adapted row."
+  ]
+}

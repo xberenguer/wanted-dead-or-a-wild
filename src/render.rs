@@ -1,6 +1,6 @@
 use crate::asset_view::RenderAssets;
 use crate::{
-    app::{App, BuyAction, MENU, Screen},
+    app::{App, BuyAction, Screen, MAIN_MENU, MENU, SETTINGS_ITEMS},
     assets::{self, Glyph},
     game::{self, Mode, Phase},
 };
@@ -679,18 +679,22 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
         let active = app.auto != 0 || app.auto_finishing_round;
         let mask: &[u8; 24 * 22] = if active {
             include_bytes!("../assets/ui-icons/stop.alpha")
-        } else { include_bytes!("../assets/ui-icons/autoplay.alpha") };
+        } else {
+            include_bytes!("../assets/ui-icons/autoplay.alpha")
+        };
         let (x, y, w, h) = AUTOPLAY_RECT;
         let background = rgb(38, 38, 38);
         self.rect(x, y, w, h, background);
-        for row in 0..22 { for column in 0..24 {
-            let a = u32::from(mask[row * 24 + column]);
-            let mix = |base: u32, top: u32| (base * (255 - a) + top * a + 127) / 255;
-            let color = ((mix(u32::from(background >> 11),31) << 11)
-                | (mix(u32::from((background >> 5) & 63),63) << 5)
-                | mix(u32::from(background & 31),31)) as u16;
-            self.pixel(x + column as i32, y + 3 + row as i32, color);
-        }}
+        for row in 0..22 {
+            for column in 0..24 {
+                let a = u32::from(mask[row * 24 + column]);
+                let mix = |base: u32, top: u32| (base * (255 - a) + top * a + 127) / 255;
+                let color = ((mix(u32::from(background >> 11), 31) << 11)
+                    | (mix(u32::from((background >> 5) & 63), 63) << 5)
+                    | mix(u32::from(background & 31), 31)) as u16;
+                self.pixel(x + column as i32, y + 3 + row as i32, color);
+            }
+        }
     }
     /// Preserve the exact round-panel silhouette, clearing only outside pixels.
     pub fn mask_round_panel(&mut self) {
@@ -705,7 +709,8 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
     pub fn draw_with_effects(&mut self, app: &App, now: u32, effects: &mut dyn ReelEffects) {
         if app.screen == Screen::Splash {
             self.pixels.fill(0);
-            crate::startup::draw_overview(self.pixels, || effects.poll()).expect("embedded original overview");
+            crate::startup::draw_overview(self.pixels, || effects.poll())
+                .expect("embedded original overview");
             self.mask_round_panel();
             return;
         }
@@ -752,6 +757,10 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             return;
         }
         let g = &app.game;
+        if g.phase == Phase::Summary {
+            self.draw_feature_result(app, now, false, || effects.poll());
+            return;
+        }
         if g.mode == Mode::Duel
             && g.phase == Phase::Intro
             && data.duel_intro(self.pixels, &mut || effects.poll())
@@ -797,6 +806,44 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             self.game_panel(217, 34);
             self.game_center(app.message, 223, assets::UI, IVORY)
         }
+    }
+    /// Result scenes prime both canvases fully; subsequent countup frames
+    /// restore and transfer only the bounded original number field.
+    pub fn draw_feature_result(
+        &mut self,
+        app: &App,
+        now: u32,
+        amount_only: bool,
+        mut poll: impl FnMut(),
+    ) {
+        let bg = match app.game.mode {
+            Mode::Train => 1,
+            Mode::Duel => 2,
+            _ => 3,
+        };
+        let rect = if amount_only {
+            crate::feature_result::AMOUNT_RECT
+        } else {
+            (0, 0, W as i32, W as i32)
+        };
+        self.image_clipped(bg, 0, 0, W, W, rect.0, rect.1, rect.2, rect.3);
+        for y in rect.1..rect.1 + rect.3 {
+            if y % 8 == 0 {
+                poll()
+            }
+            for x in rect.0..rect.0 + rect.2 {
+                let p = &mut self.pixels[y as usize * W as usize + x as usize];
+                *p = (((u32::from(*p >> 11) * 65 / 100) << 11)
+                    | ((u32::from((*p >> 5) & 63) * 65 / 100) << 5)
+                    | (u32::from(*p & 31) * 65 / 100)) as u16;
+            }
+        }
+        if amount_only {
+            crate::feature_result::amount(self.pixels, app, now, &mut poll)
+        } else {
+            crate::feature_result::draw(self.pixels, app, now, &mut poll)
+        }
+        self.mask_round_panel();
     }
     /// Moving backing symbols remain visible under the separate Train sticky
     /// object. Their own spin stencil is the grid window; a sticky is not a
@@ -1400,8 +1447,14 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             rgb(255, 255, 255),
         );
         self.center(
-            if app.screen == Screen::Startup { "HOLD RIGHT: SETTINGS" } else { "HOLD RIGHT: CANCEL" },
-            447, assets::HUD, rgb(255, 255, 255),
+            if app.screen == Screen::Startup {
+                "HOLD RIGHT: SETTINGS"
+            } else {
+                "HOLD RIGHT: CANCEL"
+            },
+            447,
+            assets::HUD,
+            rgb(255, 255, 255),
         );
     }
     fn overlay(&mut self, app: &App, now: u32) {
@@ -1411,13 +1464,49 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
         }
         self.panel(112, 272);
         match app.screen {
-            Screen::Menu => {
+            Screen::MainMenu => {
                 self.center("SALOON MENU", 120, assets::SANCREEK, GOLD);
                 let version = concat!("v", env!("CARGO_PKG_VERSION"));
-                self.text(version, 394 - text_width(version, assets::HUD), 118, assets::HUD, rgb(173, 181, 189));
-                let start = (app.selected / 7) * 7;
-                for i in start..(start + 7).min(MENU.len()) {
-                    let y = 156 + (i - start) as i32 * 26;
+                self.text(
+                    version,
+                    394 - text_width(version, assets::HUD),
+                    118,
+                    assets::HUD,
+                    rgb(173, 181, 189),
+                );
+                for (i, label) in MAIN_MENU.iter().enumerate() {
+                    let y = 167 + i as i32 * 43;
+                    let selected = app.selected == i;
+                    if selected {
+                        self.rect(72, y - 8, 322, 36, IVORY);
+                        self.border(72, y - 8, 322, 36, GOLD);
+                    }
+                    self.center(
+                        label,
+                        y,
+                        assets::HUD_VALUE,
+                        if selected { rgb(20, 18, 14) } else { IVORY },
+                    );
+                }
+                self.center("RIGHT: NEXT   LEFT: SELECT", 355, assets::UI, GOLD);
+            }
+            Screen::Menu => {
+                self.center("SETTINGS", 120, assets::SANCREEK, GOLD);
+                let version = concat!("v", env!("CARGO_PKG_VERSION"));
+                self.text(
+                    version,
+                    394 - text_width(version, assets::HUD),
+                    118,
+                    assets::HUD,
+                    rgb(173, 181, 189),
+                );
+                let selected_at = SETTINGS_ITEMS
+                    .iter()
+                    .position(|&i| i == app.selected)
+                    .unwrap_or(0);
+                let start = (selected_at / 7) * 7;
+                for (at, &i) in SETTINGS_ITEMS.iter().enumerate().skip(start).take(7) {
+                    let y = 156 + (at - start) as i32 * 26;
                     if i == app.selected {
                         self.rect(72, y - 1, 322, 25, IVORY);
                         self.border(72, y - 1, 322, 25, GOLD);

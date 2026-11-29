@@ -20,7 +20,7 @@ pub const fn autoplay_presentation_ms(mode: Mode, phase: Phase) -> Option<u32> {
             Mode::Base => return None,
         }),
         // Exit fade, result dialog, and the complete black/swap/restore fades.
-        Phase::Summary => Some(250 + AUTO_DIALOG_WAIT_MS + 500 + 500),
+        Phase::Summary => Some(250 + 2_000 + AUTO_DIALOG_WAIT_MS + 500 + 500),
         _ => None,
     }
 }
@@ -36,6 +36,8 @@ pub enum Screen {
     Info,
     History,
     Volume,
+    /// Four-entry button launcher; legacy Menu is the settings submenu.
+    MainMenu,
 }
 /// Physical-button focus for the reference feature-buy card's bet and buy controls.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -53,8 +55,16 @@ impl BuyAction {
         }
     }
 }
+pub const MAIN_MENU: [&str; 4] = [
+    "THE GREAT TRAIN ROBBERY",
+    "DUEL AT DAWN",
+    "DEAD MAN'S HAND",
+    "SETTINGS",
+];
+/// Legacy action indices retained for settings and saved preference compatibility.
+pub const SETTINGS_ITEMS: [usize; 13] = [11, 9, 10, 1, 5, 6, 7, 8, 12, 13, 14, 15, 0];
 pub const MENU: [&str; 16] = [
-    "RETURN TO GAME",
+    "BACK TO MENU",
     "BET",
     "THE GREAT TRAIN ROBBERY",
     "DUEL AT DAWN",
@@ -81,6 +91,8 @@ pub struct App {
     pub credit_editor: crate::credits::Editor,
     credit_cancel_screen: Screen,
     pub selected: usize,
+    /// Transient, display-only count of actual free-spin starts in this feature.
+    pub feature_rounds: u32,
     pub info_page: usize,
     pub confirm: Mode,
     pub buy_action: BuyAction,
@@ -129,6 +141,7 @@ impl App {
             credit_editor: crate::credits::Editor::new(),
             credit_cancel_screen: Screen::Game,
             selected: 0,
+            feature_rounds: 0,
             info_page: 0,
             confirm: Mode::Train,
             buy_action: BuyAction::Buy,
@@ -177,17 +190,24 @@ impl App {
     #[cfg(feature = "crypto-outcomes")]
     pub(crate) fn fault_settings_input(&mut self, hold: bool, now: u32) -> bool {
         if !matches!(self.screen, Screen::Volume | Screen::Info | Screen::History)
-            && !(self.screen == Screen::Menu && (self.selected == 0 || (8..=14).contains(&self.selected)))
+            && !(self.screen == Screen::Menu
+                && (self.selected == 0 || (8..=14).contains(&self.selected)))
+            && !(self.screen == Screen::MainMenu && self.selected == 3)
         {
             return false;
         }
         struct NoOutcomes;
         impl crate::outcome_random::Words for NoOutcomes {
             type Error = ();
-            fn prepare(&mut self) -> Result<(), ()> { Err(()) }
-            fn next_word(&mut self) -> Result<u32, ()> { Err(()) }
+            fn prepare(&mut self) -> Result<(), ()> {
+                Err(())
+            }
+            fn next_word(&mut self) -> Result<u32, ()> {
+                Err(())
+            }
         }
-        self.large_button_with_words(hold, now, &mut NoOutcomes).is_ok()
+        self.large_button_with_words(hold, now, &mut NoOutcomes)
+            .is_ok()
     }
     fn fresh_preferences(mut self, saved_preferences: Option<&App>) -> Self {
         let app = &mut self;
@@ -216,7 +236,9 @@ impl App {
         ) -> Result<T, core::convert::Infallible>,
     ) -> T {
         let mut words = crate::outcome_random::Replay::new(self.game.rng);
+        let before = (self.game.mode, self.game.phase);
         let result = action(self, &mut words);
+        self.note_feature_round(before);
         self.game.rng = words.state();
         crate::outcome_random::infallible(result)
     }
@@ -227,9 +249,22 @@ impl App {
     ) -> Result<T, W::Error> {
         words.check_ready()?;
         let mut draft = self.clone();
+        let before = (draft.game.mode, draft.game.phase);
         let result = action(&mut draft, words)?;
+        draft.note_feature_round(before);
         *self = draft;
         Ok(result)
+    }
+    fn note_feature_round(&mut self, before: (Mode, Phase)) {
+        if self.game.mode == Mode::Base || before.0 == Mode::Base {
+            self.feature_rounds = 0;
+        }
+        if self.game.mode != Mode::Base
+            && before.1 == Phase::Ready
+            && self.game.phase == Phase::Spin
+        {
+            self.feature_rounds = self.feature_rounds.saturating_add(1);
+        }
     }
     pub fn funding_ready(&self) -> bool {
         self.game.mode == Mode::Base
@@ -285,6 +320,21 @@ impl App {
         }
         // The dispatching match consumes this input even when insertion moves
         // back to Game. It cannot also call Game::activate/place a wager.
+    }
+    /// Every new opening from play/startup starts on the first visible entry.
+    pub fn open_main_menu(&mut self) {
+        self.stop_autoplay();
+        self.screen = Screen::MainMenu;
+        self.selected = 0;
+    }
+    fn open_buy(&mut self, mode: Mode) {
+        if self.game.mode == Mode::Base && self.game.phase == Phase::Ready {
+            self.confirm = mode;
+            self.stop_autoplay();
+            self.buy_action = BuyAction::Buy;
+            self.buy_armed = false;
+            self.screen = Screen::Confirm;
+        }
     }
     pub fn stop_autoplay(&mut self) {
         self.auto = 0;
@@ -359,8 +409,7 @@ impl App {
         match self.screen {
             Screen::Splash => {
                 if hold {
-                    self.screen = Screen::Menu;
-                    self.selected = 11;
+                    self.open_main_menu();
                 } else {
                     self.screen = Screen::Game;
                 }
@@ -368,8 +417,7 @@ impl App {
             Screen::Startup => {
                 if hold {
                     self.stop_autoplay();
-                    self.screen = Screen::Menu;
-                    self.selected = 11;
+                    self.open_main_menu();
                 } else if self.open_credits(now) {
                     self.credit_input(crate::credits::Input::Next);
                 }
@@ -380,22 +428,36 @@ impl App {
                 crate::credits::Input::Next
             }),
             Screen::Game => {
-                self.stop_autoplay();
-                self.screen = Screen::Menu;
-                // Sound is reachable immediately, including below 10% and mute.
-                self.selected = 11;
+                self.open_main_menu();
+            }
+            Screen::MainMenu => {
+                if hold {
+                    self.screen = Screen::Game;
+                } else {
+                    self.selected = (self.selected % MAIN_MENU.len() + 1) % MAIN_MENU.len();
+                }
             }
             Screen::Menu => {
                 if hold {
-                    self.screen = Screen::Game
+                    self.screen = Screen::MainMenu;
+                    self.selected = 3;
                 } else {
-                    self.selected = (self.selected + 1) % MENU.len()
+                    let at = SETTINGS_ITEMS
+                        .iter()
+                        .position(|&i| i == self.selected)
+                        .unwrap_or(0);
+                    self.selected = SETTINGS_ITEMS[(at + 1) % SETTINGS_ITEMS.len()];
                 }
             }
             Screen::Confirm => {
                 if hold {
                     self.buy_armed = false;
-                    self.screen = Screen::Menu;
+                    self.screen = Screen::MainMenu;
+                    self.selected = match self.confirm {
+                        Mode::Train => 0,
+                        Mode::Duel => 1,
+                        _ => 2,
+                    };
                 } else if self.buy_armed {
                     self.buy_armed = false;
                 } else {
@@ -480,8 +542,19 @@ impl App {
                     }
                 }
             }
+            Screen::MainMenu => match self.selected {
+                0..=2 => self.open_buy([Mode::Train, Mode::Duel, Mode::Collect][self.selected]),
+                3 => {
+                    self.screen = Screen::Menu;
+                    self.selected = SETTINGS_ITEMS[0];
+                }
+                _ => self.open_main_menu(),
+            },
             Screen::Menu => match self.selected {
-                0 => self.screen = Screen::Game,
+                0 => {
+                    self.screen = Screen::MainMenu;
+                    self.selected = 3;
+                }
                 1 => {
                     let before = self.game.bet_index;
                     self.game.change_bet(if hold { -1 } else { 1 });
@@ -490,13 +563,7 @@ impl App {
                     }
                 }
                 2..=4 => {
-                    if self.game.mode == Mode::Base && self.game.phase == Phase::Ready {
-                        self.confirm = [Mode::Train, Mode::Duel, Mode::Collect][self.selected - 2];
-                        self.stop_autoplay();
-                        self.buy_action = BuyAction::Buy;
-                        self.buy_armed = false;
-                        self.screen = Screen::Confirm
-                    }
+                    self.open_buy([Mode::Train, Mode::Duel, Mode::Collect][self.selected - 2]);
                 }
                 5 => {
                     if hold {

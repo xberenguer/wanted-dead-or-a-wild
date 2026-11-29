@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.2.18 — menu and bonus-result corrections
+
+- Replace the old flat utility menu with three feature entries plus Settings. Every new opening selects the first feature; Settings starts on Volume. Preserve selected context when backing out of a child screen.
+- Replace all three generic bonus-complete panels with the shared original1.75.1 result layout: original TOTAL WIN/footer typography, original colored digit atlas, two-second countup, actual free-spin count and CLICK TO CONTINUE. Use the complete settled round amount; do not change payouts.
+- Keep result animation on a bounded number-field update after both full canvases are primed. Preserve 10% saved/default volume and the prior control directions.
+- Add original-rule links, a source-verified15-payline diagram and clearly labeled local paytable to the main README.
+- CPU font/alpha/RGB565 conversion, random source flicker, transition fades and complete audio timing remain explicit limits.
+
 ## v0.2.17 — break checkpoint
 
 - Publish the accumulated v0.2.11–16 development work at the user’s requested checkpoint. Rebuild normal firmware from the current source; no new gameplay, payout or RNG changes.

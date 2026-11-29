@@ -49,6 +49,32 @@ The genuine loading artwork appears during asset copying, then the original thre
 
 These are actual native framebuffer captures, not camera photographs. The funding form is an offline adaptation; casino deposits occur outside the original game. Original startup art uses a uniform circular fit; CPU filtering/RGB565 conversion and missing source entry animation remain limitations. [Startup evidence](docs/evidence/v0.2.15-startup/README.md).
 
+## Original game, paylines and paytable
+
+Hacksaw’s [official game page](https://www.hacksawgaming.com/games/wanted-dead-or-a-wild) explains DuelReels and all three bonuses, and offers **Try it**. Open the original game’s information/paytable view there for its rules and payouts at the selected stake.
+
+The original is a five-reel, five-row game with **15 fixed paylines** and a **12,500×** maximum win. Matching symbols must start on the leftmost reel and continue on adjacent reels. Wild substitutes for ordinary symbols, excluding bonus and VS symbols. Expanded VS reels become Wild; multipliers on the same winning line add before multiplying that line’s payout. Hacksaw lists RTP configurations of **96.38%, 94.55%, 92.33% and 88.42%**; the operator/configuration determines which applies. These are not the simulator’s local RTP figures. [Official source](https://www.hacksawgaming.com/games/wanted-dead-or-a-wild).
+
+### The 15 paylines
+
+![All 15 original payline routes](docs/media/paylines.svg)
+
+These coordinates were extracted from the original 1.75.1 help page’s active row/column markers. All 15 match the implemented routes. Rows run from top to bottom; the diagrams show the path across the five reels. [Extracted coordinates and source hash](docs/reference/paylines-1.75.1.json).
+
+### Current simulator paytable
+
+Amounts below are **multiples of the whole spin stake**, before VS/feature multipliers. They are the current local engine values. The cached original help contains unfilled payout placeholders, so these numbers are **not presented as a verified original numeric paytable**. Use the original game’s live paytable for that comparison.
+
+| Symbol |3 matching|4 matching|5 matching|
+|---|---:|---:|---:|
+| ![Wild](assets/static-sprites/wild.png) |—|—|20×|
+| Card symbols: ![Low1](assets/static-sprites/low_1.png) ![Low2](assets/static-sprites/low_2.png) ![Low3](assets/static-sprites/low_3.png) ![Low4](assets/static-sprites/low_4.png) ![Low5](assets/static-sprites/low_5.png) |0.1×|0.5×|1×|
+| ![High1](assets/static-sprites/high_1.png) ![High2](assets/static-sprites/high_2.png) |0.5×|2.5×|5×|
+| ![High3](assets/static-sprites/high_3.png) ![High4](assets/static-sprites/high_4.png) |1×|5×|10×|
+| ![High5](assets/static-sprites/high_5.png) |2×|10×|20×|
+
+For example, a local 5× line at a $2 stake returns $10 before reel/feature multipliers. All 15 routes are included in each wager; the stake is not divided by 15 for this table. Bonus scatters trigger features rather than paying through these ordinary symbol rows. [Exact evaluator and PAY data](src/game.rs) · [Local RTP audit](#mathematics).
+
 ## Reels, stakes and VS
 
 Five reels/five rows, 15 implemented paylines and 17 stakes from $0.20 to $100, including $8 and$25. The stake ladder is locally supported; a complete server-configured original ladder is unverified. Wilds substitute on ordinary lines. The full paid round is capped at 12,500× stake.

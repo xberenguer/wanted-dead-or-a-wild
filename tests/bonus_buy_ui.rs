@@ -14,9 +14,9 @@ fn card(mode: Mode, stake: u32) -> App {
     app.volume = 1;
     app.small_button(false, 1);
     app.selected = match mode {
-        Mode::Train => 2,
-        Mode::Duel => 3,
-        Mode::Collect => 4,
+        Mode::Train => 0,
+        Mode::Duel => 1,
+        Mode::Collect => 2,
         _ => panic!("not a purchasable feature"),
     };
     app.large_button(false, 2);
@@ -79,9 +79,9 @@ fn physical_navigation_and_holds_cannot_purchase_or_start_autoplay() {
     }
     app.large_button(false, 60);
     app.small_button(true, 70); // Back exits the complete card.
-    assert_eq!(app.screen, Screen::Menu);
+    assert_eq!(app.screen, Screen::MainMenu);
     assert!(!app.buy_armed);
-    assert_eq!(app.selected, 3);
+    assert_eq!(app.selected, 1);
     assert_eq!(app.game.credits, before);
     assert_eq!(app.game.spins, 0);
     assert_eq!(app.auto, 0);

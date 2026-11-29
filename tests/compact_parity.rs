@@ -99,8 +99,8 @@ macro_rules! fixture {
                 }
             }
             13..=20 => {
-                app.screen = Screen::Menu;
-                app.selected = [0, 1, 2, 3, 4, 5, 9, 12][id - 13];
+                if id<=16 {app.screen=Screen::MainMenu;app.selected=id-13;}
+                else {app.screen=Screen::Menu;app.selected=[11,9,12,15][id-17];}
             }
             21..=25 => {
                 app.screen = Screen::Volume;
@@ -260,10 +260,13 @@ fn frozen54_diagnostics_full_api_and_compact_are_pixel_identical() {
         assert_eq!(fields[5], old[5]);
         assert_ne!(fields[4], old[4]);
     }
+    let ui18:Vec<Vec<_>>=include_str!("fixtures/compact/menu-results-v0.2.18.tsv").lines().skip(1).map(|r|r.split('\t').collect()).collect();
+    assert_eq!(ui18.len(),9);
     let data = support::resident();
     for (id, name) in NAMES.iter().enumerate() {
         let old: Vec<_> = rows[id].split('\t').collect();
-        let fields = hud_row.iter().find(|row|row[0].parse::<usize>().unwrap()==id).or_else(|| startup.iter().find(|row| row[0].parse::<usize>().unwrap() == id).or_else(|| focus
+        let current_ui=ui18.iter().find(|row|row[0].parse::<usize>().unwrap()==id);
+        let fields = current_ui.or_else(||hud_row.iter().find(|row|row[0].parse::<usize>().unwrap()==id)).or_else(|| startup.iter().find(|row| row[0].parse::<usize>().unwrap() == id).or_else(|| focus
             .iter()
             .find(|row| row[0].parse::<usize>().unwrap() == id)))
             .unwrap_or(&old);
@@ -297,7 +300,7 @@ fn frozen54_diagnostics_full_api_and_compact_are_pixel_identical() {
         // against the requested text, then restore the historical band for its
         // frozen CRC. Every pixel outside these bands keeps the old contract;
         // the version can follow Cargo without refreezing eight menu images.
-        if (13..=20).contains(&id) || (21..=25).contains(&id) {
+        if current_ui.is_none() && ((13..=20).contains(&id) || (21..=25).contains(&id)) {
             use wanted_round::{assets, render::{W, rgb}};
             let menu = (13..=20).contains(&id);
             let background = if menu { rgb(22, 15, 12) } else { rgb(13, 13, 13) };
@@ -333,6 +336,12 @@ fn frozen54_diagnostics_full_api_and_compact_are_pixel_identical() {
                     full[y * W + left..y * W + right].copy_from_slice(&band[y * W + left..y * W + right]);
                 }
             }
+        }
+        if current_ui.is_some() && (13..=20).contains(&id) {
+            use wanted_round::{assets,render::{W,rgb}};
+            for y in 117..132 {full[y*W+344..y*W+395].fill(rgb(22,15,12));}
+            let mut c=Canvas{pixels:&mut full,data:&data,sprites:None};
+            c.text("v0.2.18",394-Canvas::text_width("v0.2.18",assets::HUD),118,assets::HUD,rgb(173,181,189));
         }
         assert_eq!(
             support::crc(&full[..]),

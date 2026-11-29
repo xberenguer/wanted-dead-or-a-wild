@@ -70,3 +70,5 @@ pub mod animation_starts;
 pub mod symbol_catalog;
 
 pub mod symbol_scene;
+
+pub mod feature_result;

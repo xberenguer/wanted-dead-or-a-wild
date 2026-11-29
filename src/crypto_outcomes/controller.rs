@@ -241,6 +241,8 @@ mod tests {
         assert_eq!(controller.entropy_captures(), 2);
         let replay = app.game.rng;
         app.small_button(true, 10);
+        for _ in 0..3 { app.small_button(false,10); }
+        controller.large_button(&mut app,false,10);
         controller.large_button(&mut app, false, 11);
         assert_eq!(app.screen, Screen::Volume);
         for now in 12..100 {

@@ -348,19 +348,19 @@ fn turbo_after_a_long_pause_does_not_overflow_timing() {
 }
 
 #[test]
-fn small_grey_button_opens_volume_menu_on_tap_or_hold_without_spinning() {
+fn small_grey_button_opens_first_launcher_item_on_tap_or_hold_without_spinning() {
     for hold in [false, true] {
         let mut a = App::new(1);
         let before = a.game.credits;
         a.auto = 20;
         a.small_button(hold, 100);
-        assert_eq!(a.screen, Screen::Menu);
-        assert_eq!(a.selected, 11);
+        assert_eq!(a.screen, Screen::MainMenu);
+        assert_eq!(a.selected, 0);
         assert_eq!(a.auto, 0);
         assert_eq!(a.game.credits, before);
         assert_eq!(a.game.phase, Phase::Ready);
         a.small_button(false, 200);
-        assert_eq!(a.selected, 12);
+        assert_eq!(a.selected, 1);
         a.small_button(true, 1000);
         assert_eq!(a.screen, Screen::Game);
         assert_eq!(a.auto, 0);
@@ -391,6 +391,8 @@ fn volume_screen_small_lowers_and_large_raises_with_hybrid_steps() {
     let mut a = App::new(1);
     a.volume = 2;
     a.small_button(true, 100);
+    for _ in 0..3 { a.small_button(false,100); }
+    a.large_button(false,100);
     a.large_button(false, 200);
     assert_eq!(a.screen, Screen::Volume);
     assert_eq!(a.volume, 2);

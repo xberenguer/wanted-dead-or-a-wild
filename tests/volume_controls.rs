@@ -6,6 +6,17 @@ use wanted_round::{
     save,
 };
 
+// Open the public four-entry launcher, then focus the first Settings row.
+fn focus_volume(app: &mut App, now: u32) {
+    app.small_button(true, now);
+    assert_eq!(app.screen, Screen::MainMenu);
+    assert_eq!(app.selected, 0);
+    for _ in 0..3 { app.small_button(false, now); }
+    app.large_button(false, now);
+    assert_eq!(app.screen, Screen::Menu);
+    assert_eq!(app.selected, 11);
+}
+
 #[test]
 fn fresh_boot_defaults_to_ten_and_preserves_every_saved_percentage() {
     assert_eq!(App::fresh_boot(51, None).volume, 10);
@@ -26,7 +37,7 @@ fn selecting_volume_never_changes_saved_level_or_starts_playback() {
         for hold in [false, true] {
             let mut app = App::new(12);
             app.volume = level;
-            app.small_button(true, 0);
+            focus_volume(&mut app, 0);
             assert_eq!(app.selected, 11);
             app.large_button(hold, 100);
             assert_eq!(app.screen, Screen::Volume);
@@ -44,7 +55,7 @@ fn selecting_volume_never_changes_saved_level_or_starts_playback() {
 fn small_hold_only_returns_to_menu_and_large_hold_only_raises() {
     let mut app = App::new(34);
     app.volume = 3;
-    app.small_button(false, 0);
+    focus_volume(&mut app, 0);
     app.large_button(false, 10);
     app.large_button(true, 710);
     assert_eq!(app.volume, 4);
@@ -66,7 +77,7 @@ fn volume_adjustments_pause_game_state_and_are_persisted_at_one_percent_resoluti
     let mut app = App::new(33);
     app.game.spin(0);
     let before = app.game.clone();
-    app.small_button(true, 10);
+    focus_volume(&mut app, 10);
     app.large_button(false, 20);
     app.volume = 3;
     app.small_button(false, 30);
@@ -197,7 +208,7 @@ fn every_saved_percentage_is_preserved_until_an_adjustment_and_round_trips() {
         app.volume = current;
         app.sound = false;
         let mut restored = save::decode(&save::encode(&app), 1000).unwrap();
-        restored.small_button(false, 1001);
+        focus_volume(&mut restored, 1001);
         restored.large_button(false, 1002);
         assert_eq!(restored.screen, Screen::Volume);
         assert_eq!(restored.volume, current);

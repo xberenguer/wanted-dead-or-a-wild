@@ -110,7 +110,7 @@ fn autoplay_keeps_presentation_gates_without_the_25_second_idle_click_wait() {
     app.game.phase = Phase::Summary;
     app.start_autoplay(AUTO_INFINITE);
     let wait = autoplay_presentation_ms(Mode::Train, Phase::Summary).unwrap();
-    assert_eq!(wait, 1_250);
+    assert_eq!(wait, 3_250);
     app.tick(wait - 1);
     assert_eq!(app.game.phase, Phase::Summary);
     app.tick(wait);
@@ -197,14 +197,17 @@ fn manual_stop_and_volume_menu_remain_available_during_a_feature_pause() {
         app.large_button(true, 0);
         if use_menu {
             app.small_button(true, 100);
-            assert_eq!(app.screen, Screen::Menu);
-            assert_eq!(app.selected, 11);
+            assert_eq!(app.screen, Screen::MainMenu);
+            assert_eq!(app.selected, 0);
+            for _ in 0..3 { app.small_button(false, 100); }
+            app.large_button(false, 100);
             app.large_button(false, 101);
             assert_eq!(app.screen, Screen::Volume);
             assert_eq!(app.volume, 2);
             app.small_button(false, 102);
             assert_eq!(app.volume, 1);
             app.small_button(true, 103);
+            app.small_button(true, 104);
             app.small_button(true, 104);
             assert_eq!(app.screen, Screen::Game);
         } else {
@@ -320,7 +323,7 @@ fn natural_base_triggers_finish_all_ten_free_spins_then_continue_forever() {
                 }
                 if app.game.phase == Phase::Summary {
                     let entered = *summary_at.get_or_insert(app.game.since);
-                    assert!(now.wrapping_sub(entered) < 1_250);
+                    assert!(now.wrapping_sub(entered) < 3_250);
                 }
             }
             if before == (mode, Phase::Intro) && app.game.phase == Phase::Ready {
@@ -330,7 +333,7 @@ fn natural_base_triggers_finish_all_ten_free_spins_then_continue_forever() {
             }
             if summary_at.is_some() && app.game.mode == Mode::Base {
                 assert_eq!(app.game.phase, Phase::Ready);
-                assert!(now.wrapping_sub(summary_at.unwrap()) < 1_300);
+                assert!(now.wrapping_sub(summary_at.unwrap()) < 3_300);
                 returned = Some(now);
                 break;
             }
@@ -420,7 +423,7 @@ fn manual_hold_or_menu_stop_remains_effective_in_every_actual_phase() {
             let spins = app.game.spins;
             if use_menu {
                 app.small_button(false, now);
-                assert_eq!(app.screen, Screen::Menu);
+                assert_eq!(app.screen, Screen::MainMenu);
                 app.small_button(true, now + 1);
                 assert_eq!(app.screen, Screen::Game);
             } else {

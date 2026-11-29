@@ -163,6 +163,8 @@ fn menu_can_add_to_funded_balance_and_keeps_all_other_saved_state_identical() {
     app.music = false;
     app.start_autoplay(AUTO_INFINITE);
     app.small_button(false, 0);
+    for _ in 0..3 { app.small_button(false, 0); }
+    app.large_button(false, 0);
     app.selected = MENU.len() - 1;
     assert_eq!(MENU[app.selected], "INSERT CREDITS");
     let before = encoded_except_balance(&app);
@@ -374,13 +376,16 @@ fn fresh_startup_settings_preserve_the_users_quiet_volume_and_music_choice() {
     saved.music = false;
     let mut app = App::fresh_boot(13, Some(&saved));
     app.small_button(true, 0);
-    assert_eq!((app.screen, app.selected), (Screen::Menu, 11));
+    assert_eq!((app.screen, app.selected), (Screen::MainMenu, 0));
+    for _ in 0..3 { app.small_button(false, 0); }
+    app.large_button(false, 0);
     app.large_button(false, 1);
     assert_eq!(
         (app.screen, app.volume, app.music),
         (Screen::Volume, 1, false)
     );
     app.small_button(true, 800);
+    app.small_button(true, 801);
     app.small_button(true, 801);
     assert_eq!(app.screen, Screen::Game);
     app.large_button(false, 802);

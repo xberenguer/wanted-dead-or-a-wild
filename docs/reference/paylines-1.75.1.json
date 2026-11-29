@@ -1,0 +1,116 @@
+{
+  "reference": "Official1.75.1 help HTML captured from the game resources",
+  "official_game_page": "https://www.hacksawgaming.com/games/wanted-dead-or-a-wild",
+  "html_sha256": "b9f327c30aea2d22aa961fdc8585f67bf32fe1e9a83868bc89779ebb659ece68",
+  "source_selector": "data-part-id=winlines; active row/column spans",
+  "rows_top_to_bottom_zero_based": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    [
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    [
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    [
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      2,
+      1,
+      2,
+      1
+    ],
+    [
+      2,
+      1,
+      2,
+      1,
+      2
+    ],
+    [
+      2,
+      3,
+      2,
+      3,
+      2
+    ],
+    [
+      3,
+      2,
+      3,
+      2,
+      3
+    ],
+    [
+      3,
+      4,
+      3,
+      4,
+      3
+    ],
+    [
+      4,
+      3,
+      4,
+      3,
+      4
+    ]
+  ],
+  "matches_implemented_LINES": true,
+  "numerical_paytable_original_verified": false,
+  "note": "Payout/RTP placeholders in captured help are not filled; current numerical PAY remains a local simulator table."
+}

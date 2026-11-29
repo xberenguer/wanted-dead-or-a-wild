@@ -44,11 +44,11 @@ use esp_storage::FlashStorage;
 use wanted_round::{
     asset_bank::{self, ResidentBank, SourceOffset},
     asset_view::{
-        AudioAssets, AudioSettings, BuyAssets, CompactAssets, IntroAssets, Status, scene_background,
+        scene_background, AudioAssets, AudioSettings, BuyAssets, CompactAssets, IntroAssets, Status,
     },
     assets::ASSET_BYTES,
-    crypto_outcomes::{ContextStorage, EntropySlot, controller::Controller},
-    background::{ACTIVE_565_BYTES, Original565Cache},
+    background::{Original565Cache, ACTIVE_565_BYTES},
+    crypto_outcomes::{controller::Controller, ContextStorage, EntropySlot},
     preferences::{DurablePreferences, Error as PreferenceError, Update as PreferenceUpdate},
     render::{Canvas, PIXELS},
 };
@@ -170,15 +170,20 @@ fn main() -> ! {
     wanted_round::startup::draw_loader(loading_frame, || {}).expect("embedded original loader");
     panel.set_brightness(saved.as_ref().map_or(150, |a| a.brightness));
     let loader_wait = wanted_round::startup::SHOW_AFTER_MS.saturating_sub(ms());
-    if loader_wait != 0 { Delay::new().delay_millis(loader_wait); }
+    if loader_wait != 0 {
+        Delay::new().delay_millis(loader_wait);
+    }
     panel.present(loading_frame, false, || {});
     let loading_started = ms();
-    let loading_total = asset_bank::FILE_BYTES + wanted_round::feature_art::PACK_BYTES
+    let loading_total = asset_bank::FILE_BYTES
+        + wanted_round::feature_art::PACK_BYTES
         + wanted_round::feature_intro::PACK_BYTES;
     let mut loading_last = 0;
     let mut loading_progress = |complete: usize| {
         // At most 32 source-bar updates over the real bulk asset copy.
-        if complete < loading_total && complete.saturating_sub(loading_last) < loading_total / 32 { return; }
+        if complete < loading_total && complete.saturating_sub(loading_last) < loading_total / 32 {
+            return;
+        }
         wanted_round::startup::progress(loading_frame, complete, loading_total);
         let (x, y, w, h) = wanted_round::startup::PROGRESS_RECT;
         panel.present_logical_rect(loading_frame, false, x, y, w, h, || {});
@@ -194,7 +199,10 @@ fn main() -> ! {
         &mut asset_source::BootSource { flash: &mut flash },
         base_memory,
         &mut scratch.0,
-        || { base_complete = (base_complete + 4096).min(asset_bank::FILE_BYTES); loading_progress(base_complete); },
+        || {
+            base_complete = (base_complete + 4096).min(asset_bank::FILE_BYTES);
+            loading_progress(base_complete);
+        },
     )
     .expect("unchanged WANTED01 full-file/header/CRC");
     let (buy_data, intro_data) = art_memory.split_at_mut(wanted_round::feature_art::PACK_BYTES);
@@ -252,7 +260,9 @@ fn main() -> ! {
                 break;
             }
             chunk.copy_from_slice(&scratch.0[..n]);
-            loading_progress(asset_bank::FILE_BYTES + wanted_round::feature_art::PACK_BYTES + i * 4096 + n);
+            loading_progress(
+                asset_bank::FILE_BYTES + wanted_round::feature_art::PACK_BYTES + i * 4096 + n,
+            );
         }
         intro_ok &= wanted_round::feature_intro::Pack::open(intro_data).is_ok();
     }
@@ -262,7 +272,12 @@ fn main() -> ! {
     esp_println::println!("WANTED INTRO ready={} bytes={}", intro_ok, intro_data.len());
     loading_progress(loading_total);
     drop(loading_progress);
-    esp_println::println!("WANTED LOADER source=1.75.1 complete_bytes={} total_bytes={} copy_ms={} amp_muted=true", loading_last, loading_total, ms().wrapping_sub(loading_started));
+    esp_println::println!(
+        "WANTED LOADER source=1.75.1 complete_bytes={} total_bytes={} copy_ms={} amp_muted=true",
+        loading_last,
+        loading_total,
+        ms().wrapping_sub(loading_started)
+    );
     // Required source art is validated independently. Never expose a compact
     // byte slice to the old absolute-offset/host-length fallback wrappers.
     let buy_art: BuyAssets<'static> =
@@ -355,14 +370,25 @@ fn main() -> ! {
     let primitive_check = {
         let before = Instant::now().duration_since_epoch().as_micros();
         let result = wanted_round::crypto_outcomes::primitive_self_test();
-        esp_println::println!("WANTED RNG primitive_self_test={:?} elapsed_us={}",
-            result, Instant::now().duration_since_epoch().as_micros().saturating_sub(before));
+        esp_println::println!(
+            "WANTED RNG primitive_self_test={:?} elapsed_us={}",
+            result,
+            Instant::now()
+                .duration_since_epoch()
+                .as_micros()
+                .saturating_sub(before)
+        );
         result
     };
     #[cfg(not(feature = "rng-self-test"))]
     let primitive_check: Result<(), wanted_round::crypto_outcomes::Fault> = Ok(());
     let (mut outcomes, mut app) = match primitive_check {
-        Ok(()) => Controller::boot(&mut outcome_context, &mut outcome_source, game_seed, saved.as_ref()),
+        Ok(()) => Controller::boot(
+            &mut outcome_context,
+            &mut outcome_source,
+            game_seed,
+            saved.as_ref(),
+        ),
         Err(error) => Controller::failed_boot(error, game_seed, saved.as_ref()),
     };
     // Fresh boots use App's 10% default; saved levels, including mute, survive.
@@ -664,15 +690,21 @@ fn main() -> ! {
                         {
                             app.stop_autoplay();
                             let can_test = if app.game.mode == wanted_round::game::Mode::Base {
-                                outcomes.with_action(&mut app, now, |app, words| {
-                                    let mut draft = app.clone();
-                                    let bought = draft.game.buy_with_words(wanted_round::game::Mode::Train, now, words)?;
-                                    if bought {
-                                        draft.game.activate_with_words(now, words)?;
-                                        *app = draft;
-                                    }
-                                    Ok(bought)
-                                }).unwrap_or(false)
+                                outcomes
+                                    .with_action(&mut app, now, |app, words| {
+                                        let mut draft = app.clone();
+                                        let bought = draft.game.buy_with_words(
+                                            wanted_round::game::Mode::Train,
+                                            now,
+                                            words,
+                                        )?;
+                                        if bought {
+                                            draft.game.activate_with_words(now, words)?;
+                                            *app = draft;
+                                        }
+                                        Ok(bought)
+                                    })
+                                    .unwrap_or(false)
                             } else {
                                 qa_sticky_hold && app.game.mode == wanted_round::game::Mode::Train
                             };
@@ -709,7 +741,11 @@ fn main() -> ! {
                         app.stop_autoplay();
                         if app.game.phase == wanted_round::game::Phase::Ready
                             && app.screen == wanted_round::app::Screen::Game
-                            && outcomes.with_action(&mut app, now, |app, words| app.game.spin_with_words(now, words)).unwrap_or(false)
+                            && outcomes
+                                .with_action(&mut app, now, |app, words| {
+                                    app.game.spin_with_words(now, words)
+                                })
+                                .unwrap_or(false)
                         {
                             if let Some(owner) = reels.as_mut() {
                                 owner.invalidate();
@@ -819,6 +855,7 @@ fn main() -> ! {
                 wanted_round::game::Phase::Spin
                     | wanted_round::game::Phase::Duel
                     | wanted_round::game::Phase::Award
+                    | wanted_round::game::Phase::Summary
             ) || (app.game.mode == wanted_round::game::Mode::Train && app.game.sticky != 0));
         let scene = (app.screen, app.game.mode, app.game.phase, app.game.since);
         let visible = now < app.message_until;
@@ -860,6 +897,11 @@ fn main() -> ! {
                 let index = frame.index();
                 let start = Instant::now();
                 let frame_us = start.duration_since_epoch().as_micros();
+                let result_partial = app.screen == wanted_round::app::Screen::Game
+                    && app.game.phase == wanted_round::game::Phase::Summary
+                    && last_scene[index] == Some(scene)
+                    && !visible
+                    && !message_visible[index];
                 let partial = animated
                     && !matches!(
                         app.game.phase,
@@ -877,6 +919,8 @@ fn main() -> ! {
                         p.0 == scene.0 && p.1 == scene.1 && p.2 != wanted_round::game::Phase::Intro
                     })
                     && scene.2 != wanted_round::game::Phase::Intro
+                    && scene.2 != wanted_round::game::Phase::Summary
+                    && last_scene[index].is_some_and(|p| p.2 != wanted_round::game::Phase::Summary)
                     && !visible
                     && !message_visible[index];
                 let retained_vs = reels
@@ -903,7 +947,9 @@ fn main() -> ! {
                         sprites: Some(sprites),
                     };
                     let mut draw = |effects: &mut dyn wanted_round::render::ReelEffects| {
-                        if partial {
+                        if result_partial {
+                            canvas.draw_feature_result(&app, now, true, || effects.poll());
+                        } else if partial {
                             canvas.draw_reels_layers_with_effects(
                                 &app, now, occluded, uncovered, effects,
                             );
@@ -924,7 +970,9 @@ fn main() -> ! {
                 }
                 if asset_status.good() {
                     producer_cadence.record(frame_us, partial);
-                    if app.screen == wanted_round::app::Screen::Game {
+                    if app.screen == wanted_round::app::Screen::Game
+                        && app.game.phase != wanted_round::game::Phase::Summary
+                    {
                         if let Some(owner) = reels.as_ref() {
                             let mut placements = owner.bodies(&app.game);
                             let (sequence, outgoing) = owner.sequences(&app.game);
@@ -945,7 +993,9 @@ fn main() -> ! {
                     }
                     render_us = start.elapsed().as_micros();
                     sound.pump();
-                    let update = if partial {
+                    let update = if result_partial {
+                        panel_worker::Update::FeatureResultNumbers
+                    } else if partial {
                         if app.game.phase == wanted_round::game::Phase::Duel {
                             panel_worker::Update::ReelsVs
                         } else {

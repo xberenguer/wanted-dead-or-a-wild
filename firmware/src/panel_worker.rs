@@ -41,6 +41,7 @@ pub enum Update {
     Game { bonus_header: bool },
     Reels,
     ReelsVs,
+    FeatureResultNumbers,
 }
 #[derive(Clone, Copy)]
 struct Job {
@@ -117,11 +118,9 @@ impl FramePool {
         assert!(!first.is_null() && !second.is_null());
         assert!((first as usize).is_multiple_of(2) && (second as usize).is_multiple_of(2));
         assert!((first as usize).abs_diff(second as usize) >= PIXELS * 2);
-        assert!(
-            INITIALIZED
-                .compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire)
-                .is_ok()
-        );
+        assert!(INITIALIZED
+            .compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire)
+            .is_ok());
         SLOTS[0].address.store(first as usize, Ordering::Release);
         SLOTS[1].address.store(second as usize, Ordering::Release);
         Self {
@@ -369,6 +368,18 @@ pub fn run(mut panel: crate::panel::Panel) -> ! {
             let pixels = frame.pixels();
             match frame.job.update {
                 Update::Full => panel.present(pixels, false, || {}),
+                Update::FeatureResultNumbers => {
+                    let (x, y, w, h) = wanted_round::feature_result::AMOUNT_RECT;
+                    panel.present_logical_rect(
+                        pixels,
+                        false,
+                        x as usize,
+                        y as usize,
+                        w as usize,
+                        h as usize,
+                        || {},
+                    );
+                }
                 Update::Reels | Update::ReelsVs => panel.present_effects(pixels, false, || {}),
                 Update::Game { bonus_header } => {
                     panel.present_game(pixels, false, bonus_header, || {})
@@ -478,19 +489,17 @@ mod tests {
         let done = AtomicBool::new(false);
         let read_count = AtomicU32::new(0);
         std::thread::scope(|scope| {
-            scope.spawn(|| {
-                loop {
-                    if let Some(frame) = take_job() {
-                        let data = frame.pixels();
-                        let marker = data[0];
-                        assert_eq!(data[PIXELS - 1], marker ^ 0xffff);
-                        read_count.fetch_add(1, Ordering::Relaxed);
-                        drop(frame);
-                    } else if done.load(Ordering::Acquire) {
-                        break;
-                    } else {
-                        std::thread::yield_now();
-                    }
+            scope.spawn(|| loop {
+                if let Some(frame) = take_job() {
+                    let data = frame.pixels();
+                    let marker = data[0];
+                    assert_eq!(data[PIXELS - 1], marker ^ 0xffff);
+                    read_count.fetch_add(1, Ordering::Relaxed);
+                    drop(frame);
+                } else if done.load(Ordering::Acquire) {
+                    break;
+                } else {
+                    std::thread::yield_now();
                 }
             });
             for marker in 0..4096u16 {
