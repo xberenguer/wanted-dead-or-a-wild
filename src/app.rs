@@ -405,6 +405,8 @@ impl App {
         }
     }
     /// Physical small grey/right button: menu and navigation.
+    #[cfg_attr(target_arch = "xtensa", optimize(size))]
+    #[inline(never)]
     pub fn small_button(&mut self, hold: bool, now: u32) {
         match self.screen {
             Screen::Splash => {
@@ -497,6 +499,8 @@ impl App {
             app.large_button_words_inner(hold, now, words)
         })
     }
+    #[cfg_attr(target_arch = "xtensa", optimize(size))]
+    #[inline(never)]
     fn large_button_words_inner<W: crate::outcome_random::Words>(
         &mut self,
         hold: bool,

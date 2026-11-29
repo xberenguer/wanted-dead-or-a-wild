@@ -1442,6 +1442,8 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             rgb(255, 255, 255),
         );
     }
+    #[cfg_attr(target_arch = "xtensa", optimize(size))]
+    #[inline(never)]
     fn overlay(&mut self, app: &App, now: u32) {
         if app.screen == Screen::Confirm {
             self.draw_buy_confirm(app, now);
