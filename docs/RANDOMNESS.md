@@ -1,8 +1,8 @@
 # Randomness and reproducible recordings
 
-## Current installed v0.2.17
+## Current installed v0.2.18
 
-Normal device v0.2.17 uses the Mbed TLS AES-256 CTR-DRBG outcome service, not
+Normal device v0.2.18 uses the Mbed TLS AES-256 CTR-DRBG outcome service, not
 the deterministic host recording seed. The offline SAR ADC noise source is kept
 active and its configuration checked around rate-limited captures. The service
 collects 48 hardware bytes initially and requests fresh 48-byte captures before
@@ -13,8 +13,8 @@ there is no timer, fixed-seed or replay fallback.
 Current source fingerprints for the crypto bridge, imported primitive, HAL and
 entropy/controller code match the retained installed-image receipt. Its latest
 fresh native boot passed primitive self-tests with no RNG fault and diagnostics
-disabled. [Current build fingerprints](../release/wanted-waveshare-v0.2.17.build.json) ·
-[Current native checks](evidence/v0.2.17-checkpoint/native-checks.json) ·
+disabled. [Current build fingerprints](../release/wanted-waveshare-v0.2.18.build.json) ·
+[Current native attempt, incomplete](evidence/v0.2.18-menu-results/interrupted-native-attempt/checks.json) ·
 [Historical source/entropy audit](evidence/v0.2.14-rtp-entropy-status/checks.json).
 
 This follows the active-noise-source/DRBG design described by

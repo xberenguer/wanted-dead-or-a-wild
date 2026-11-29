@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "native_capture_count": 12,
+  "total_historical_and_current_native_captures": 57,
+  "host_preview_count": 5,
+  "animations": [
+    {
+      "file": "host-paid-spins.gif",
+      "sha256": "c7011c60d3727849c3fbda9752ce0617232ec4a3f1bf0a0d3f15faabf245d232",
+      "duration_ms": 12000,
+      "frames": 360
+    },
+    {
+      "file": "host-duel-at-dawn.gif",
+      "sha256": "d9191d79df78d0684a6eeaeaa34b9f4a1dbad4a79d7360ddfbae1d01cb165e56",
+      "duration_ms": 22000,
+      "frames": 660
+    },
+    {
+      "file": "host-train-sticky-wilds.gif",
+      "sha256": "0e2c4fb89fd08019454259531f08ab198cd47f94aa1783d2627162d81aaa4d71",
+      "duration_ms": 18000,
+      "frames": 540
+    },
+    {
+      "file": "host-dead-mans-hand.gif",
+      "sha256": "04cd1063a1588d08e120e10ef479a50ecaaff849d2c4ed46fe015a370dbcc4d0",
+      "duration_ms": 21000,
+      "frames": 630
+    }
+  ],
+  "scope": "Byte/hash/timing/provenance checks only; full native suite remains incomplete"
+}

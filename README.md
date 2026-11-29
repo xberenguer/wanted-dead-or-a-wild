@@ -2,15 +2,17 @@
 
 Offline Rust, play-money recreation for the **Waveshare ESP32-S3-Touch-AMOLED-1.75C**: 466×466 round display, two physical buttons, sound and saved preferences.
 
-**v0.2.17 development checkpoint.** [Firmware and release assets](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.17) · [Exact build and checks](release/current.json) · [Changelog](CHANGELOG.md) · [Resume handoff](docs/HANDOFF.md).
+**v0.2.18 corrective development checkpoint.** [Firmware and release assets](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.18) · [Exact build and checks](release/current.json) · [Changelog](CHANGELOG.md) · [Resume handoff](docs/HANDOFF.md).
 
-This checkpoint includes original loading artwork and bonus overview, fresh-zero reels, four-digit credit entry, readable money values, the original autoplay/stop icon beside WIN, clearer feature selection and a corner Menu version. Volume defaults to 10%, retains saved settings including mute, and supports 1% steps through 10%. All three bonuses and continuous autoplay are playable. Original-source renderer work is included as experimental source; it is **outside live Game**. Full visual/audio/animation parity and sustained 30 FPS remain unfinished.
+This checkpoint fixes the menu to show the three bonus games plus Settings, always starting on the first game. All three bonus results use the original source layout, fonts/digits and two-second countup with the complete round return and actual free-spin count. It also includes original loading artwork and bonus overview, fresh-zero reels, four-digit credit entry, readable money values, the original autoplay/stop icon beside WIN, clearer feature selection and a corner Menu version. Volume defaults to 10%, retains saved settings including mute, and supports 1% steps through 10%. All three bonuses and continuous autoplay are playable. Original-source renderer work is included as experimental source; it is **outside live Game**. Full visual/audio/animation parity and sustained 30 FPS remain unfinished.
+
+**Device checks:** menu and Train passed. Duel/Dead result checks remain pending after an unexpected autoplay stop and USB disconnection; the failed run is retained.
 
 [Recordings](#animated-gameplay) · [Controls](#controls) · [Credits](#start-and-add-simulated-credits) · [Reels](#reels-stakes-and-vs) · [Bonuses](#bonus-features) · [Settings](#autoplay-menus-and-saves) · [RTP](#mathematics) · [Build](#build-and-installation)
 
 ## Animated gameplay
 
-These four **silent v0.2.17 host recordings** use the actual Rust engine and native rendering adapters, with real button actions, a disclosed deterministic seed and full feature purchase debits. They are continuous excerpts at 30 source frames/second, downscaled to 352×352 with a 255-color GIF palette. They do not measure physical-device FPS or record original casino gameplay.
+These four **silent v0.2.18 host recordings** use the actual Rust engine and native rendering adapters, with real button actions, a disclosed deterministic seed and full feature purchase debits. They are continuous excerpts at 30 source frames/second, downscaled to 352×352 with a 255-color GIF palette. They do not measure physical-device FPS or record original casino gameplay.
 
 | Normal paid spins — 12 s | Purchased Duel at Dawn — 22 s |
 |---|---|
@@ -20,16 +22,17 @@ These four **silent v0.2.17 host recordings** use the actual Rust engine and nat
 |---|---|
 | ![Naturally generated Train sticky Wilds](docs/media/host-train-sticky-wilds.gif) | ![Dead collection finale, Showdown and Base continuation](docs/media/host-dead-mans-hand.gif) |
 
-Every recording starts with fresh-zero boot, continues to reels, opens credit entry and inserts $5,000 through the button APIs. Stake is $2. Train shows a continuous 20–38 second window after its 80× purchase; Duel includes its 200× debit, static intro and VS action. Dead shows the 25–46 second source window, including Showdown and automatic Base continuation. Nothing is sped up or assembled from separate outcomes. [Exact timings, seed, hashes and traces](docs/media/animations.json) · [Reproduce](docs/media/recorder/README.md).
+Every recording starts with fresh-zero boot, continues to reels, opens credit entry and inserts $5,000 through the button APIs. Stake is $2. Train shows a continuous 22.5–40.5 second window after its 80× purchase; Duel includes its 200× debit, static intro and VS action. Dead shows the 27–48 second source window, including Showdown and automatic Base continuation. Nothing is sped up or assembled from separate outcomes. [Exact timings, seed, hashes and traces](docs/media/animations.json) · [Reproduce](docs/media/recorder/README.md).
 
 ## Controls
 
 | Screen | Large left button | Small right button |
 |---|---|---|
-| Original bonus overview | Tap: continue to zero-credit reels. | Tap: continue. Hold: settings. |
-| Game | Tap: spin/advance, or open credits at zero. During a duel, accelerate without skipping progress. Hold: toggle infinite autoplay. | Tap or hold: stop autoplay and open Menu, initially on Volume. |
+| Original bonus overview | Tap: continue to zero-credit reels. | Tap: continue. Hold: Menu. |
+| Game | Tap: spin/advance, or open credits at zero. During a duel, accelerate without skipping progress. Hold: toggle infinite autoplay. | Tap or hold: stop autoplay and open Menu, initially on The Great Train Robbery. |
 | Credits | Tap: increment digit or select INSERT/CANCEL. Hold: previous digit. | Tap: next digit/action. Hold: cancel. |
-| Menu | Select highlighted item. | Tap: next item. Hold: return to game. |
+| Menu | Open highlighted bonus or Settings. | Tap: next of four entries. Hold: return to game. |
+| Settings | Select/toggle highlighted item; starts on Volume. | Tap: next setting. Hold: return to Menu. |
 | Volume | Raise volume. | Tap: lower. Hold: back without another step. |
 | Bonus-buy card | Select Buy/−/+. Buy arms confirmation; a second tap confirms. Holds do not purchase. | Tap: next action, or cancel an armed purchase. Hold: Menu. |
 
@@ -37,17 +40,17 @@ Hold both buttons for two seconds to restart. Every boot resets gameplay, balanc
 
 ## Start and add simulated credits
 
-The genuine loading artwork appears during asset copying, then the original three-card bonus overview. One tap reaches the unfunded reels. A separate large-button tap opens **INSERT CREDITS** at **$0,000.00**. The next tap increments the highlighted digit. Right moves between digits and INSERT/CANCEL; left edits or selects. Funding adds the amount once without spinning. Zero is rejected; cancel discards the draft. Menu also provides INSERT CREDITS.
+The genuine loading artwork appears during asset copying, then the original three-card bonus overview. One tap reaches the unfunded reels. A separate large-button tap opens **INSERT CREDITS** at **$0,000.00**. The next tap increments the highlighted digit. Right moves between digits and INSERT/CANCEL; left edits or selects. Funding adds the amount once without spinning. Zero is rejected; cancel discards the draft. Settings also provides INSERT CREDITS.
 
 | Original overview | Zero-credit reels |
 |---|---|
-| ![v0.2.17 native overview](docs/media/v0.2.17/overview.png) | ![v0.2.17 native unfunded reels](docs/media/v0.2.17/reels-zero.png) |
+| ![v0.2.18 native overview](docs/media/v0.2.18/overview.png) | ![v0.2.18 native unfunded reels](docs/media/v0.2.18/reels-zero.png) |
 
 | Four-digit editor | First increment |
 |---|---|
-| ![v0.2.17 native four leading zeros](docs/media/v0.2.17/credits-zero.png) | ![v0.2.17 native first digit increment](docs/media/v0.2.17/credits-first-increment.png) |
+| ![v0.2.18 native four leading zeros](docs/media/v0.2.18/credits-zero.png) | ![v0.2.18 native first digit increment](docs/media/v0.2.18/credits-first-increment.png) |
 
-These are actual native framebuffer captures, not camera photographs. The funding form is an offline adaptation; casino deposits occur outside the original game. Original startup art uses a uniform circular fit; CPU filtering/RGB565 conversion and missing source entry animation remain limitations. [Startup evidence](docs/evidence/v0.2.15-startup/README.md).
+These are actual v0.2.18 native framebuffer captures, not camera photographs. The funding form is an offline adaptation; casino deposits occur outside the original game. Original startup art uses a uniform circular fit; CPU filtering/RGB565 conversion and missing source entry animation remain limitations. [Startup evidence](docs/evidence/v0.2.15-startup/README.md).
 
 ## Original game, paylines and paytable
 
@@ -99,21 +102,33 @@ The normal trigger uses three matching feature scatters. Purchases use simulated
 
 | Train | Duel | Dead |
 |---|---|---|
-| ![v0.2.17 native Train card](docs/media/v0.2.17/buy-train.png) | ![v0.2.17 native Duel card](docs/media/v0.2.17/buy-duel.png) | ![v0.2.17 native Dead card](docs/media/v0.2.17/buy-dead.png) |
+| ![v0.2.18 native Train card](docs/media/v0.2.18/buy-train.png) | ![v0.2.18 native Duel card](docs/media/v0.2.18/buy-duel.png) | ![v0.2.17 native Dead card](docs/media/v0.2.17/buy-dead.png) |
 
 ![v0.2.17 native static Duel introduction](docs/media/v0.2.17/duel-intro.png)
 
-The selected original CameraFit introduction is static. Its original four-second mascot loop and entry/exit fades are not active. Backgrounds change by mode; complete animated lighting/transitions remain unfinished.
+The Dead buy-card and Duel introduction above are historical v0.2.17 captures; the other shown card captures are native v0.2.18. The selected original CameraFit introduction is static. Its original four-second mascot loop and entry/exit fades are not active. Backgrounds change by mode; complete animated lighting/transitions remain unfinished.
 
 ## Autoplay, menus and saves
 
-Large-button hold toggles infinite autoplay. It continues through bonus introductions, free spins, results and into paid Base play. Menu also offers finite counts and stake-based loss/single-win limits; starting a new infinite run clears those limits. Manual stop, opening Menu or insufficient balance stops autoplay. Normal/Turbo are selectable.
+Large-button hold toggles infinite autoplay. It continues through bonus introductions, free spins, results and into paid Base play. Settings also offers finite counts and stake-based loss/single-win limits; starting a new infinite run clears those limits. Manual stop, opening Menu or insufficient balance stops autoplay. Normal/Turbo are selectable.
 
-Menu includes stakes, the three buys, history, information, brightness, INSERT CREDITS, sound/music and volume. The version is in its upper-right corner. Default volume is 10%; saved levels, including mute, are retained without a startup cap. Steps are 1% from 0–10%, then 10% above that. Large raises, small lowers, small hold returns. Settings use versioned/CRC-protected storage; active rounds are reset at boot.
+The four-entry Menu contains The Great Train Robbery, Duel at Dawn, Dead Man’s Hand and Settings. Each new opening starts on the first game; child screens retain their return context. Settings starts on Volume and contains stakes, history, information, brightness, INSERT CREDITS, sound/music and autoplay options. The version sits in the upper-right corner.
 
-| Menu and corner version | Volume |
+Default volume is 10%; saved levels, including mute, remain without a startup cap. Steps are 1% from 0–10%, then 10% above that. Large raises, small lowers, small hold returns. Preferences use versioned/CRC-protected storage; active rounds reset at boot.
+
+| First menu selection | Settings, first row |
 |---|---|
-| ![v0.2.17 native Menu](docs/media/v0.2.17/menu-version.png) | ![v0.2.17 native Volume](docs/media/v0.2.17/volume-ten.png) |
+| ![v0.2.18 native four-entry Menu](docs/media/v0.2.18/main-menu-first.png) | ![v0.2.18 native Settings](docs/media/v0.2.18/settings-first.png) |
+
+## Bonus results
+
+All three modes share the source-derived result screen: original TOTAL WIN lettering and numeric artwork, complete round return counting up for two seconds, actual free-spin count and CLICK TO CONTINUE. Autoplay advances the result and returns to paid Base play. Random source flicker, full transition fades and complete audio timing remain unfinished.
+
+| Train — native device | Duel — host preview | Dead — host preview |
+|---|---|---|
+| ![v0.2.18 native Train result](docs/media/v0.2.18/result-train.png) | ![v0.2.18 host Duel result](docs/media/v0.2.18-host/result-duel.png) | ![v0.2.18 host Dead result](docs/media/v0.2.18-host/result-dead.png) |
+
+The Train image is an actual native framebuffer; Duel and Dead are deterministic host previews from real simulator purchases. Their v0.2.18 native result/continuation checks remain pending after an interrupted device run and USB disconnection. [Exact scope and raw evidence](docs/evidence/v0.2.18-menu-results/README.md).
 
 ## Mathematics
 
@@ -132,7 +147,7 @@ Device outcomes use **AES-256 CTR-DRBG**, fresh per-action entropy, fault handli
 
 ## Verification and remaining work
 
-[The release record](release/current.json) identifies the exact source, normal firmware, readback, native checks, host checks, asset hashes and media provenance. [Checkpoint evidence](docs/evidence/v0.2.17-checkpoint/README.md) distinguishes host replay, native framebuffer validation and physical acceptance.
+**v0.2.18 verification:** 686 host Rust tests/120 executables, 40 standalone firmware tests and 27 source/crypto/math/tool steps pass. Full app readback passed. Native menu navigation and Train results/continuation passed; the following Duel run stopped when autoplay unexpectedly became inactive. Its cause remains unresolved; Duel and Dead result checks are pending. [The release record](release/current.json) identifies the exact source, normal firmware, readback, native checks, host checks, asset hashes and media provenance. [Correction evidence](docs/evidence/v0.2.18-menu-results/README.md) distinguishes host replay, native framebuffer validation and physical acceptance.
 
 The original-source shader/scene components match extensive captured fixtures and selected complete render passes. They remain experimental and outside live Game; their CPU benchmark improvements are not gameplay-FPS measurements. [Latest accepted renderer evidence](docs/evidence/v0.2.16-certified-filter32/README.md) · [Shader profile](docs/evidence/v0.2.16-gpu-profile/README.md).
 
@@ -144,8 +159,8 @@ Remaining work includes full source-timed scene integration and memory ownership
 cargo +stable test --locked --all-targets --features rng-self-test
 ```
 
-Host checks use committed converted assets. Native firmware still depends on the local ESP toolchain/linker/vendor setup; a clean-clone firmware build is unverified. The attached **1,912,432-byte** normal app requires the documented 32 MB layout, matching asset banks and enlarged **OTA0 at 0x200000**. It is not a clean-device installer and does not fit the old OTA1 slot. Do not erase the chip. The generic local `wanted-waveshare.bin` remains historical recovery. [Build/install details](docs/GITHUB.md) · [Release notes](release/notes-v0.2.17.md).
+Host checks use committed converted assets. Native firmware still depends on the local ESP toolchain/linker/vendor setup; a clean-clone firmware build is unverified. The attached **2,368,144-byte** normal app requires the documented 32 MB layout, matching asset banks and enlarged **OTA0 at 0x200000**. It is not a clean-device installer and does not fit the old OTA1 slot. Do not erase the chip. The generic local `wanted-waveshare.bin` remains historical recovery. [Build/install details](docs/GITHUB.md) · [Release notes](release/notes-v0.2.18.md).
 
-The normal publication schedule is every tenth patch:0.2.20,0.2.30 and onward. This 0.2.17 checkpoint was explicitly requested before a break. Each publication updates source, firmware, README, controls, screenshots, GIFs and verification records. Older evidence retains its actual version.
+The normal publication schedule is every tenth patch: 0.2.20, 0.2.30 and onward. The 0.2.17 break checkpoint and 0.2.18 corrections were explicitly requested outside that cadence. Each publication updates source, firmware, README, controls, screenshots, GIFs and verification records. Older evidence retains its actual version.
 
 Original art, animations, fonts, audio and reference excerpts come from official game/demo version 1.75.1. [Attribution and asset scope](docs/ATTRIBUTION.md) · [Official game](https://www.hacksawgaming.com/games/wanted-dead-or-a-wild).

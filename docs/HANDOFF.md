@@ -1,30 +1,38 @@
-# Break checkpoint — v0.2.17
+# Break checkpoint — v0.2.18 corrections
 
-The user requested this checkpoint, publication and a pause for a few days. The full-fidelity goal is **incomplete**. Resume only when requested; do not automatically continue experiments or flash another app during the break.
+The user requested menu/result corrections and a polished wrap-up before a break. The broader full-fidelity goal remains **incomplete and paused**. Do not resume experiments or flash another app without the user resuming work.
 
-## Current state
+## Installed build
 
-Normal 0.2.17 for Waveshare ESP32-S3-Touch-AMOLED-1.75C,466×466,32 MB flash/8 MB PSRAM. App1,912,432 bytes at OTA0 `0x200000`, SHA256 `3acaab7c6521ef63967810d2be123cebd4e238863ead8918af404459d8870db0`, ELF SHA256 `a3f3c254a6fa6444206876a1f2f21c3220ce5a29eea5905afc6dd4cec35863f6`. Diagnostics off, primitive self-test on. Use [current.json](../release/current.json), [checkpoint evidence](evidence/v0.2.17-checkpoint/README.md) and the [release](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.17) for exact checks/media.
+Normal 0.2.18 for Waveshare ESP32-S3-Touch-AMOLED-1.75C, 466×466, 32 MB flash/8 MB PSRAM. App 2,368,144 bytes at OTA0 `0x200000`, SHA256 `3befa08da6faf8c4ddfa0186bba5959b1abf78beb17149e0869bcee7af7d4b8f`; ELF SHA256 `0389a92b347ddf9f51b40665574fb22f0659c921e2b615bad444d7268512d56a`. Exact production source `9f3b9ac70282c2d2b605a705cc7183d3c742d26e`. Diagnostics off; primitive self-test on. Complete programming-envelope readback and protected-region checks passed. [Current facts](../release/current.json) · [Correction evidence](evidence/v0.2.18-menu-results/README.md).
 
-Startup: genuine loader during asset copy, original bonus overview, one tap to unfunded reels. Separate input opens `$0,000.00` credit entry. Money values retain native 16 px where they fit; original autoplay/stop icon sits beside WIN. Menu version is in its corner. Large raises/small lowers volume, 1% steps through 10%, then 10%; default 10%, saved mute/levels retained. Infinite auto continues through features. Fresh-zero gameplay at every boot; preferences only retained. Native final QA restores 10%, sound on/music off and zero-credit reels.
+Menu has the three bonus games plus Settings, always opening on the first game. Settings starts on Volume; child screens retain return context. All three feature results use the shared source-derived typography/digits, complete settled round countup and actual free-spin count. Original random flicker, complete fades/audio timing and CPU font/filter conversion remain gaps.
 
-680 host Rust tests/119 executables,40 standalone firmware tests, source/crypto/math checks pass. Actual native UI/capture and three-feature continuation evidence is versioned. Thirteen fresh framebuffer captures and four fresh silent host GIFs (73 seconds) are published. Host source-clock FPS is not device performance.
+Startup remains genuine loader → original overview → zero-credit reels. Separate input opens `$0,000.00` credit entry. Version sits in the Menu corner. Large raises/small lowers volume, 1% steps through 10%, then 10%. Factory default 10%; saved mute/levels retained. Gameplay resets each boot; preferences remain.
+
+## Checks and unresolved device run
+
+686 host Rust tests/120 executables, 40 standalone firmware tests and 27 source/crypto/math/tool steps passed. The earlier unbounded host build ran out of disk; it is not counted as a pass. Final bounded retry completed, was archived and its cache removed.
+
+Native public-button Menu/Settings, startup/credits and Train result/continuation passed. All217,156 Train result pixels matched the parameterized host renderer, and infinite auto resumed a paid Base spin. **The full native suite did not pass.** During the next Duel Ready→Spin transition autoplay changed from 65535 to 0; cause unresolved. Duel/Dead result/continuation still need a clean native check. The device disappeared from USB before retry. Preserve the failed raw run, not only the successful prefix.
+
+The finally block restored saved 100% volume, sound on/music off, zero-credit Game and auto off. This was the observed saved preference, not a new default. A pending user question asks whether to leave10%, 1% or the saved level. If the user answers while disconnected, record it and apply it when hardware returns; do not claim an unapplied setting.
+
+Twelve fresh native framebuffer captures show the completed prefix. Duel/Dead result images are explicitly host previews. Four regenerated silent continuous host GIFs total 73 seconds; Dead uses27–48seconds, Train22.5–40.5seconds. Recorder snapshot `5873ef471a84bcd6049c118ec5ab2c7c801eda00`. Host source-clock FPS is not device performance.
 
 ## Resume priorities
 
-1. Integrate the retained original scene/material/animation owners into live Game with explicit lifetime, ordering and memory admission. The source GPU profile remains experimental; compiling it does not replace the running renderer.
-2. Profile complete native moving scenes, full/partial panel transfers, stack/PSRAM high-water and audio together. The scoped shader CPU comparisons remain above 30 FPS; do not add their percentages or report them as Game gains.
-3. Complete ordinary green win lines/countups, big-win tiers, feature entry/exit/mascot motion, Train carriage/rails/focus, collection/Showdown scenes, background transitions and audio timing against original footage/resources.
-4. Finish other compressed texture formats, eye-plane clipping and UV rotation; keep exact original-shader regression captures independent. Validate optical motion/tearing and sound on hardware.
-5. Keep the balanced local model and entropy unchanged unless deliberately revising them. Probability changes require fresh complete-paid-round calibration/validation audits; original server weights are unavailable. No certification or1:1math claim.
-6. Make native builds portable and provide a verified installer for new hardware before broad device expansion. Current release is app-only for the existing prepared layout.
+1. Reidentify the actual Waveshare and run the remaining clean native result/continuation checks. Keep physical buttons untouched during automated checks; investigate any reproduced autoplay stop before claiming all-mode native acceptance.
+2. Integrate original scene/material/animation owners into live Game with explicit lifetimes, ordering and memory admission. Experimental source-renderer comparisons remain outside live Game.
+3. Profile complete native motion, full/partial panel transfers, stack/PSRAM and audio together. Sustained 30 FPS and optical/audio acceptance remain unproved.
+4. Finish ordinary win lines/countups, big-win tiers, mascot/fades, Train carriage/rails/focus, collection/Showdown cinematics, background transitions and audio timing.
+5. Retain the balanced local weights and entropy unless deliberately revising them. Probability changes require new complete-paid-round calibration/validation audits. Original server odds remain unavailable; no certification claim.
+6. Make native builds portable and verify a clean-device installer before broader hardware support. This release is app-only for an already prepared layout.
 
-## Release and recovery discipline
+## Recovery and disk
 
-The usual upload cadence resumes at 0.2.20,0.2.30 and every tenth patch;0.2.17 was an explicit extra checkpoint. Update main README, controls, build records, native captures and genuine GIFs together. Preserve old evidence identities. Source push, CI, release assets, readback and physical acceptance are distinct.
+Keep the exact current18 binary/ELF/build receipt and normal17 rollback pair. Generic `wanted-waveshare.bin` remains historical4 recovery. Preserve flash/journal backups, original assets and the pinned journal inspector. An ordinary update must extend the verified normal v0.2.18 programming envelope; the18 installation adapter expects17 and must not be rerun blindly.
 
-The generic `wanted-waveshare.bin` remains historical recovery. Use the versioned17app and preserve the normal 16rollback pair and all flash/journal backups. Do not erase or change selectors/asset banks for an ordinary update. Reidentify the actual Waveshare before any future flash; historical install scripts admit historical images only.
+Private work is in `work/menu-fix/`: firmware pair, install/QA scripts, failed native raw attempt, bounded test logs, source replays, media logs and the latest complete host executable archive. Its archive SHA256 is `0806076da1a1c5c5c8c52f1d3499fd19513d16f35cc51dc5e46549003e4aa022`. SDK and full host build caches have been removed after preserving artifacts. Do not rebuild unnecessarily. Retain at least10GiB free when safe cache cleanup can achieve it; the last reading was approximately6.9GiB. Leave no task-scoped build or device trial running during the break.
 
-Private workspace handoff: `work/wrap-up/` holds final binary/ELF/receipt, latest complete host executable archive, flash adapter, raw QA and publication logs. The finite `work/shader-spans/` experiment completed install/measurement/exact-restoration checks and remains isolated, unadopted: only 3.96% less CPU in its own fixed image. Its source/proof/pins/artifacts remain; its caches were removed. Extend the verified normal 17 programming envelope before any future update; do not rerun the pre-17 adapter blindly.
-
-Remove only stopped, regenerable caches after preserving current/rollback firmware and the latest complete test archive. Keep the pinned journal-inspector executable and original/reference assets. Aim to retain 10 GiB free. No task-scoped build or device trial should be left running during the pause.
+Normal upload cadence remains 0.2.20, 0.2.30 and every tenth patch;17/18 are explicit extra checkpoints. Update source, firmware facts, README, controls, native captures and genuine GIFs together, with pending checks clearly recorded.

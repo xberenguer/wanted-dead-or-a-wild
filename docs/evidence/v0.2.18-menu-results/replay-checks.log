@@ -1,0 +1,10 @@
+Compare original scene order and Train lifecycle fixtures
+Compare original bonus reel-set ownership fixture
+Compare native backing and sticky draw order fixtures
+Compare original win grouping fixtures
+Compare original text ownership, fitting and registration fixtures
+Traceback (most recent call last):
+  File "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/menu-fix/replay-checks.py", line 18, in <module>
+    assert p.returncode==0,(name,p.stdout[-1500:])
+           ^^^^^^^^^^^^^^^
+AssertionError: ('Compare original text ownership, fitting and registration fixtures', 'Traceback (most recent call last):\n  File "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/tests/fixtures/text_presentation/replay.py", line 10, in <module>\n    assert not out.exists(),\'use a new output directory\'\n           ^^^^^^^^^^^^^^^^\nAssertionError: use a new output directory\n')

@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "scope": "Completed startup, public-button Menu/Settings navigation and genuine Train result/paid-Base continuation prefix ONLY; not full three-mode native acceptance",
+  "version": "0.2.18",
+  "app_sha256": "3befa08da6faf8c4ddfa0186bba5959b1abf78beb17149e0869bcee7af7d4b8f",
+  "full_native_suite_passed": false,
+  "full_native_suite_evidence": "interrupted-native-attempt/checks.json",
+  "unresolved_failure": "During following Duel Ready-to-Spin transition autoplay changed from65535 to0; cause unestablished. USB disappeared before retry.",
+  "pending": [
+    "Duel at Dawn result/continuation clean native check",
+    "Dead Man\u2019s Hand result/continuation native check",
+    "Optical/physical-audio acceptance"
+  ],
+  "frames": [
+    "overview",
+    "reels-zero",
+    "credits-zero",
+    "credits-first-increment",
+    "main-menu-first",
+    "main-menu-settings",
+    "settings-first",
+    "volume",
+    "main-menu-reopened",
+    "buy-train",
+    "result-train",
+    "buy-duel"
+  ],
+  "completed_cases": [
+    {
+      "mode": "Train",
+      "stake_minor": 100,
+      "buy_minor": 8000,
+      "observed_free_spin_starts": 10,
+      "complete_round_total_minor": 5080,
+      "all_217156_result_pixels_match_host": true,
+      "native_result_sha256": "e26392fda4b552e560fa09688ae63f0a4c787723d4c58d2d37e31473e4ea0529",
+      "infinite_auto_resumes_next_paid_base_spin": true
+    }
+  ],
+  "final": {
+    "screen": "Game",
+    "credits": "0",
+    "auto": "0",
+    "volume": "100",
+    "sound": "true",
+    "music": "false"
+  },
+  "audio_preferences_restored": true
+}

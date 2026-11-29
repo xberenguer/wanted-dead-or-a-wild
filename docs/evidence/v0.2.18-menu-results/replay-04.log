@@ -1,0 +1,5 @@
+Widget goldens: 42 cases, 2319 frames, 235326 bytes
+{"passed":true,"cases":972,"bytes":213564,"sha256":"198c82c126bae1ea977656f9489014fdb537f614382d5bf1372fd2e62c212f76"}
+{"passed":true,"cases":3,"component_frames":180,"sha256":"e877c45c2e9a22ce1929bfc1f784dfedd025e4107969635266907bcad41fb379"}
+{"passed": true, "cases": 42, "frames": 2319, "bytes": 235326, "sha256": "9ecee641001cf3979b0ce645b8dc1d81df4551f4d4f86907fbe32b2d06e27dde", "frozen_fixture_written": false}
+Original fit and registration replays match (compare only).

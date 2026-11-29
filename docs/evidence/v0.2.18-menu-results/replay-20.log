@@ -1,0 +1,5 @@
+PASS independent decode: 2290 bytes, 70 variables, 12 functions
+PASS readable shader: 12 functions
+PASS exact original JS parser and independent Python decoder: 2290 bytes, 70 variables, 12 functions
+PASS literal original GLSL emitter: p *= mat2(column0, column1)
+1536 AST cases 41 columns ef3f4c0be1c4eca59da49db2def4855e0c461d204edd2cf69d869d894b0cda0e
