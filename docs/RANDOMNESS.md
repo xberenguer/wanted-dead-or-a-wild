@@ -1,8 +1,8 @@
 # Randomness and reproducible recordings
 
-## Current installed v0.2.14
+## Current installed v0.2.17
 
-Normal device v0.2.14 uses the Mbed TLS AES-256 CTR-DRBG outcome service, not
+Normal device v0.2.17 uses the Mbed TLS AES-256 CTR-DRBG outcome service, not
 the deterministic host recording seed. The offline SAR ADC noise source is kept
 active and its configuration checked around rate-limited captures. The service
 collects 48 hardware bytes initially and requests fresh 48-byte captures before
@@ -13,8 +13,9 @@ there is no timer, fixed-seed or replay fallback.
 Current source fingerprints for the crypto bridge, imported primitive, HAL and
 entropy/controller code match the retained installed-image receipt. Its latest
 fresh native boot passed primitive self-tests with no RNG fault and diagnostics
-disabled. [Source binding and limits](evidence/v0.2.14-rtp-entropy-status/checks.json) ·
-[Latest native boot](evidence/v0.2.14-native-stages/restored-serial.log).
+disabled. [Current build fingerprints](../release/wanted-waveshare-v0.2.17.build.json) ·
+[Current native checks](evidence/v0.2.17-checkpoint/native-checks.json) ·
+[Historical source/entropy audit](evidence/v0.2.14-rtp-entropy-status/checks.json).
 
 This follows the active-noise-source/DRBG design described by
 [Espressif](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/random.html)
@@ -222,7 +223,7 @@ feature is disabled in the later normal build described below.
 The complete QA2 source suite passes477 tests across70 executables, with no
 failed/ignored tests. The first-press change updates the public funding sequences
 to five increments for$5,000; existing financial test baselines remain unchanged.
-[Full current host checks](evidence/v0.2.10-credit-direct/host-checks.json)
+[Historical v0.2.10 host checks](evidence/v0.2.10-credit-direct/host-checks.json)
 
 ## Historical normal v0.2.10 acceptance
 

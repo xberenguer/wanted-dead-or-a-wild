@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "current_native_captures": [
+    {
+      "file": "docs/media/v0.2.17/autoplay-base.png",
+      "round_trip_rgb565": true,
+      "png_sha256": "77a29120287b2c4bcbacac24efdc7ec2074c7c735a4eec9d85b0c46dd6198eb2"
+    },
+    {
+      "file": "docs/media/v0.2.17/autoplay-free-spins.png",
+      "round_trip_rgb565": true,
+      "png_sha256": "06676fa693e76c7972d0dcb619adfab87cf5af4631115e9e5ee93dc6da32f275"
+    },
+    {
+      "file": "docs/media/v0.2.17/autoplay-stopped.png",
+      "round_trip_rgb565": true,
+      "png_sha256": "4af88fd9a7d6f800c8aa39c91f0783abc9b0eda21a8cf99f7be125c1152943b4"
+    },
+    {
+      "file": "docs/media/v0.2.17/buy-dead.png",
+      "round_trip_rgb565": true,
+      "png_sha256": "2d9cd164ac6e77daed7be6678233846c95ee05e3fb98d6d452ad31c3426dddaf"
+    },
+    {
+      "file": "docs/media/v0.2.17/buy-duel.png",
+      "round_trip_rgb565": true,
+      "png_sha256": "fe1185c1f01b2e27ebe3353d95404c9be54912028cbb7a8ad32867ba4812fe48"
+    },
+    {
+      "file": "docs/media/v0.2.17/buy-train.png",
+      "round_trip_rgb565": true,
+      "png_sha256": "356d4d7b97a40552b5a82cf0833d6cea14a9ddd995f97a318632d9336ef1f064"
+    },
+    {
+      "file": "docs/media/v0.2.17/credits-first-increment.png",
+      "round_trip_rgb565": true,
+      "png_sha256": "03f25cd555a0e113d6af7c562998a696f7bfc0bf7766e826590db451250e7555"
+    },
+    {
+      "file": "docs/media/v0.2.17/credits-zero.png",
+      "round_trip_rgb565": true,
+      "png_sha256": "869b524adad8cba6eaab98a32c4f3a8266e74c53e160c0a140025139e0fd9e26"
+    },
+    {
+      "file": "docs/media/v0.2.17/duel-intro.png",
+      "round_trip_rgb565": true,
+      "png_sha256": "b7ed82ee9f441530a7ee6c7b823be1d4127e7b17c397c96378bed69d54b47026"
+    },
+    {
+      "file": "docs/media/v0.2.17/menu-version.png",
+      "round_trip_rgb565": true,
+      "png_sha256": "83fd1206398f4827ba7c376bb25a52f9072c2bb4a4fd0e697a342fcae155978b"
+    },
+    {
+      "file": "docs/media/v0.2.17/overview.png",
+      "round_trip_rgb565": true,
+      "png_sha256": "1fcc1712328aaa86258bf191478c1d07a480cc07c9dc2c10a6e3b92a91efc102"
+    },
+    {
+      "file": "docs/media/v0.2.17/reels-zero.png",
+      "round_trip_rgb565": true,
+      "png_sha256": "611159185b830ff5fc0e0acddb690035f562138b2864f1f5704074f23db6daaf"
+    },
+    {
+      "file": "docs/media/v0.2.17/volume-ten.png",
+      "round_trip_rgb565": true,
+      "png_sha256": "db06f7b31a934ec452bc525793eec8503e18ba2003f3c24f01a832c7a8a9b61f"
+    }
+  ],
+  "host_clips": 4,
+  "source_seconds": 73,
+  "scope": "Exact native PNG\u2194RGB565 round trips and fresh host recording metadata. Not optical footage, sound or physical FPS."
+}

@@ -1,0 +1,2 @@
+PASS original GL emitter/depth/culling: 256 driver states
+{"cases": 72, "reference_fragments": 389, "exact_outer_edge_ties": 125, "scope": "Exact rational polygon coverage/interpolation; target floating outer ties separately checked, not original GPU pixel precision"}

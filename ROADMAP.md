@@ -1,8 +1,12 @@
 # Roadmap
 
+## Break checkpoint — v0.2.17
+
+Published at the user’s explicit request before a pause, outside the usual tenth-patch schedule. Normal firmware and all showcase media are refreshed. See [current record](release/current.json), [changelog](CHANGELOG.md) and [resume handoff](docs/HANDOFF.md). The full-fidelity goal is incomplete. Resume with source-scene ownership/memory admission, measured native integration, remaining win/bonus/scenery/audio presentation, then optical/performance acceptance. Do not treat the scoped renderer benchmarks as live Game FPS.
+
 GitHub checkpoints are **v0.2.10, v0.2.20, v0.2.30 and every tenth patch thereafter**. The initial v0.2.5 preview was an authorized exception. Each checkpoint updates source/firmware, README, feature/control guides, screenshots, animation previews, hashes, checks and known gaps. Preserve the repository's existing visibility. [Current record](release/current.json) · [Release process](RELEASE_PROCESS.md).
 
-## Current checkpoint
+## Historical v0.2.10 checkpoint
 
 The published checkpoint **v0.2.10** was installed:1,220,016 bytes, app SHA256`f3279996e21a3e4ce8970b0ea80168a9cc82272685d385f8901e3e070527877d`, OTA0 at`0x200000`. Full staged readback, two mapped boot proofs,478 host tests and40 standalone module checks pass. Native checks cover immediate first-press credit editing, a cryptographic paid spin, disabled diagnostics, visible Menu version, large-up/small-down and a fresh-zero reboot retaining the requested10%.
 

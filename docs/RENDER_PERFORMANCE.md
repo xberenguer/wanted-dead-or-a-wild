@@ -1,6 +1,12 @@
 # Renderer performance
 
-The installed v0.2.9 extended paid-spin run measured 35.56 FPS for steady partial
+## Current v0.2.17 checkpoint
+
+[Native three-feature continuation](evidence/v0.2.17-checkpoint/bonus-checks.json) records current same-mode partial-transfer counters and zero reported ownership/audio faults. Full-frame transitions, sustained minimum FPS and optical tearing are outside those counters. The original-source GPU profile remains outside live Game and above the 30 FPS budget in scoped fixed-scene tests. [Current record](../release/current.json) · [Resume work](HANDOFF.md).
+
+## Historical v0.2.9 measurements
+
+The historically installed v0.2.9 extended paid-spin run measured 35.56 FPS for steady partial
 panel transfers and 27.582 FPS for its 126-interval VS subset. The worst partial
 interval was 77.649 ms. Full-frame transfers, scene entry and optical tearing are
 outside these counters. [Native evidence](evidence/v0.2.9-native/playback-vs-checks.json)
@@ -42,7 +48,7 @@ rolling-column loop. Previously every canvas draw calculated all five samples,
 even when retained backings owned the reels, outside Spin, or for stopped
 columns. Moving visible fallback columns still receive exactly the same
 elapsed time and column inputs. This changes no gameplay or animation clock.
-Native performance benefit is not measured; v0.2.9 remains installed.
+Native performance benefit is not measured; that historical v0.2.9 image was left installed at that stage.
 
 All 18 targeted motion/render/firmware-owner/compositor tests pass. Sixty full
 host diagnostic frames, spanning six modes/cases and ten timestamps each,

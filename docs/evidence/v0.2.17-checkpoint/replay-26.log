@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "scope": "Empirical local-model balance; not an exact theoretical bound or original-game identity",
+  "distinct_batch_seeds": 80,
+  "policies": [
+    {
+      "policy": "base",
+      "paid_rounds": 100000000,
+      "rtp_percent": 97.26981359999999,
+      "batch_95_percent_interval": [
+        96.01450175560304,
+        98.52512544439695
+      ],
+      "batch_99_percent_upper": 98.98568738085474
+    },
+    {
+      "policy": "buy_train",
+      "paid_rounds": 5000000,
+      "rtp_percent": 96.30302772499999,
+      "batch_95_percent_interval": [
+        96.21855045944007,
+        96.38750499055992
+      ],
+      "batch_99_percent_upper": 96.41849889314007
+    },
+    {
+      "policy": "buy_duel",
+      "paid_rounds": 5000000,
+      "rtp_percent": 96.69620013,
+      "batch_95_percent_interval": [
+        96.46360762782349,
+        96.9287926321765
+      ],
+      "batch_99_percent_upper": 97.01412860162992
+    },
+    {
+      "policy": "buy_dead",
+      "paid_rounds": 5000000,
+      "rtp_percent": 96.72409045,
+      "batch_95_percent_interval": [
+        96.34125894950489,
+        97.10692195049512
+      ],
+      "batch_99_percent_upper": 97.24737917472356
+    }
+  ],
+  "audit_sha256": "c567a7ea17bb2d962a870ea41b8fa4dae2d4208fbf5a499869f0f6a7c10452f7"
+}
+{
+  "scope": "Exact local Train model expectation; not original-game RTP",
+  "wild_per_10000": 602,
+  "rtp_percent": 96.35018904736701,
+  "rtp_percent_numerator": "5476874153337519683271232868637135590917607683872599422752089118077801836112152285486010142862662701029728757265481577044719719468786219966861249040390720839276443672446113046859068994673927511607",
+  "rtp_percent_denominator": "56843418860808014869689941406250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+}
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.103s
+
+OK

@@ -1,4 +1,6 @@
-# Balanced local mathematics — v0.2.12
+# Balanced local mathematics — v0.2.12 model
+
+Retained unchanged in the v0.2.17 checkpoint. Its source-fingerprint gate passes; see [current checks](evidence/v0.2.17-checkpoint/source-checks.json).
 
 Normal paid play and all three bonus buys now have measured returns below 100%.
 This is an explicitly **local simulator rebalance**, not recovered original

@@ -1,6 +1,6 @@
 # Local development
 
-The latest published release remains [v0.2.5](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.5). Its exact app, native checks and media are recorded in [current.json](../release/current.json). The Waveshare has since been connected and updated to v0.2.7. [Current device evidence](../release/development-v0.2.7.json).
+The current checkpoint is [v0.2.17](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.17). Exact source/build/install/media facts are in [current.json](../release/current.json). Development is paused at the user’s request after this checkpoint; [HANDOFF.md](HANDOFF.md) records resume priorities. All sections below are historical records, not current installed-status claims.
 
 ## v0.2.6 — compiled and locally checked, unflashed
 
@@ -31,7 +31,7 @@ The old device journal contained higher audio settings at installation. They wer
 
 The original probabilities and all documented missing presentation features remain open. The latest public/private GitHub release remains v0.2.5; publication checkpoints continue every tenth version.
 
-Release verification now checks the recorded Git source and recorder snapshots independently of later working code. The default check verifies the published v0.2.5 evidence and separate installed v0.2.7 record; `--match-source` still refuses publication with mismatched working versions or source. Fourteen provenance regression tests pass under normal and optimized Python. An independent read-only review found no blocker. These are tooling checks, separate from firmware/device tests; no additional firmware was flashed. [Checks and review](../release/provenance-v0.2.7/REPORT.md)
+Release verification now checks the recorded Git source and recorder snapshots independently of later working code. The default check verifies the published v0.2.5 evidence and separate installed v0.2.7 record; `--match-source ` still refuses publication with mismatched working versions or source. Fourteen provenance regression tests pass under normal and optimized Python. An independent read-only review found no blocker. These are tooling checks, separate from firmware/device tests; no additional firmware was flashed. [Checks and review](../release/provenance-v0.2.7/REPORT.md)
 
 ## v0.2.8 — compiled and host-checked, not installed
 

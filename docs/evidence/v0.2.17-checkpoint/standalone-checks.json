@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "standalone_tests": 40,
+  "checks": [
+    {
+      "module": "round_panel_layout",
+      "tests": 7
+    },
+    {
+      "module": "panel_worker_host",
+      "tests": 14
+    },
+    {
+      "module": "buttons",
+      "tests": 12
+    },
+    {
+      "module": "te_probe",
+      "tests": 5
+    },
+    {
+      "module": "frame_dump",
+      "tests": 2
+    }
+  ]
+}

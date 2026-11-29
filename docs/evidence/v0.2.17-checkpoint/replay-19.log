@@ -1,0 +1,5 @@
+{"static_symbols":21,"lifecycle_snapshots":7,"material_steps":259,"controlled_size":[193.5,517.25],"flags":[32770,557059,32771],"sha256":"4c77f5c1207128580b3a55db09ff0343c238efd9adfb65ffbab05468486ea63a"}
+3 actual-source material paths + 3 animation configs + stencil-copy assertions passed
+{"world_projection_cases":320,"round_cases":9,"sort_cases":2,"columns":127,"cases_sha256":"8f6b65bbe94e34a915e08ce74410ecacd241099ed9e8e7545eab45451c32b643"}
+{"atlas_regions":629,"cases":1013,"source_functions":8,"cases_sha256":"d3dbaeaa31983fd85f30e672c8c5b1a8e49b3d7f385cd46f54321e551316a63d"}
+{"atlases": 16, "regions": 629, "metadata_bytes": 12580}

@@ -1,0 +1,165 @@
+{
+  "version": "0.2.17",
+  "status": "Installed, complete app readback and native UI/all-three-feature checks passed; user-requested break publication",
+  "source_equivalent_commit": "44e33a923c807c9db5f929f2231293c443917958",
+  "source": {
+    "commit": "44e33a923c807c9db5f929f2231293c443917958",
+    "fingerprints": "release/wanted-waveshare-v0.2.17.build.json",
+    "scope": "Exact committed production compiler inputs; later test/recorder/publication commits are separate and preserve these production fingerprints"
+  },
+  "firmware": {
+    "filename": "wanted-waveshare-v0.2.17.bin",
+    "sha256": "3acaab7c6521ef63967810d2be123cebd4e238863ead8918af404459d8870db0",
+    "bytes": 1912432,
+    "elf_sha256": "a3f3c254a6fa6444206876a1f2f21c3220ce5a29eea5905afc6dd4cec35863f6",
+    "app_offset": "0x200000",
+    "app_slot": "ota0",
+    "app_limit_bytes": 5701632,
+    "requested_features": [],
+    "declared_default_features": [
+      "rng-self-test"
+    ]
+  },
+  "installation": {
+    "installed": true,
+    "readback_verified": true,
+    "evidence": "docs/evidence/v0.2.17-checkpoint/install.json",
+    "protected_assets": "Complete programmed-envelope literal readback; twelve protected spans before/after via calibrated native MD5 against retained raw/SHA256-verified snapshots. No selector, partition-table or asset writes. Two fresh mapped nonce proofs."
+  },
+  "checks": {
+    "host_tests": 680,
+    "host_executables": 119,
+    "host_evidence": "docs/evidence/v0.2.17-checkpoint/host-checks.json",
+    "standalone_tests": 40,
+    "standalone_evidence": "docs/evidence/v0.2.17-checkpoint/standalone-checks.json",
+    "native_smoke_passed": true,
+    "native_evidence": "docs/evidence/v0.2.17-checkpoint/native-checks.json",
+    "native_bonus_evidence": "docs/evidence/v0.2.17-checkpoint/bonus-checks.json",
+    "infinite_auto_all_features_to_paid_base": true,
+    "final_volume_percent": 10,
+    "final_credits": 0,
+    "final_auto": 0,
+    "final_screen": "Game"
+  },
+  "performance": {
+    "scope": "Normal final17 genuine buys; same-mode partial-motion/VS completion counter deltas only, full/scene transitions excluded. Not minimum FPS or optical acceptance. Source-renderer fixed-scene benchmarks remain outside live Game.",
+    "native_evidence": "docs/evidence/v0.2.17-checkpoint/bonus-checks.json",
+    "cases": [
+      {
+        "mode": "Train",
+        "partial_motion": {
+          "intervals": 1058,
+          "total_us": 42389758,
+          "fps": 24.958859165933433
+        },
+        "vs_partial": {
+          "intervals": 0,
+          "total_us": 0,
+          "fps": null
+        },
+        "worst_partial_us": 56787,
+        "owner_faults": 0,
+        "audio_underruns": 0
+      },
+      {
+        "mode": "Duel",
+        "partial_motion": {
+          "intervals": 1326,
+          "total_us": 39551500,
+          "fps": 33.52590925755028
+        },
+        "vs_partial": {
+          "intervals": 247,
+          "total_us": 9141205,
+          "fps": 27.0205076901787
+        },
+        "worst_partial_us": 70642,
+        "owner_faults": 0,
+        "audio_underruns": 0
+      },
+      {
+        "mode": "Collect",
+        "partial_motion": {
+          "intervals": 2156,
+          "total_us": 64682203,
+          "fps": 33.332198039080396
+        },
+        "vs_partial": {
+          "intervals": 0,
+          "total_us": 0,
+          "fps": null
+        },
+        "worst_partial_us": 56210,
+        "owner_faults": 0,
+        "audio_underruns": 0
+      }
+    ],
+    "sustained_30_fps_established": false
+  },
+  "limits": [
+    "Original server reel strips/probabilities unavailable; balanced local mathematics is not original RTP or gaming certification.",
+    "Original-source scene/shader renderer remains experimental and outside live Game; full animation/lifecycle/memory integration incomplete.",
+    "Ordinary green win lines/countups, big-win tiers, full feature cinematics, Train scenery, background lighting/transitions and wider sound synchronization incomplete.",
+    "Sustained30FPS, optical tearing, physical audio and complete original-reference acceptance unproved.",
+    "Other texture formats, eye-plane clipping and UV rotation incomplete in source renderer.",
+    "Firmware needs local toolchain/linker/vendor setup; clean-clone build/new-device installer unverified. Existing prepared32MB OTA0 layout and asset banks required."
+  ],
+  "evidence_sha256": {
+    "docs/evidence/v0.2.17-checkpoint/README.md": "2f165903528d79036e0eb932eccc11ddb4a0363a8e12bea45b52cd3ed0f37b76",
+    "docs/evidence/v0.2.17-checkpoint/autoplay-base.rgb565": "86fb9de05756a6194bb81091d10d609df981cf92656ff4be9604539115704e38",
+    "docs/evidence/v0.2.17-checkpoint/autoplay-free-spins.rgb565": "b0b1366f718ece03b7867b7ba890de1da3fc8d03b4c5f78017325770d468b8c9",
+    "docs/evidence/v0.2.17-checkpoint/autoplay-stopped.rgb565": "68d10574edee0f8d5cb6da8c6a42c6603fec79e21c4759f96a674caee9e6b2c6",
+    "docs/evidence/v0.2.17-checkpoint/bonus-checks.json": "69aa17585216cc1ec460553f810c4acab044467cbeaf7336c3ad03d4398231de",
+    "docs/evidence/v0.2.17-checkpoint/bonus-qa.py": "3a937189598362c1a11f5923f3b20312dec7f637ed2533323ac260517337e413",
+    "docs/evidence/v0.2.17-checkpoint/bonus-serial.log": "6129bfcf707fd784091134b6ccc5b7408e6b2aabbf17ead2db90b40dbce7d9ee",
+    "docs/evidence/v0.2.17-checkpoint/buy-dead.rgb565": "c00cefe0f74776625378eb7904ee1baffc1cc05d870b0425df804d5de7b79801",
+    "docs/evidence/v0.2.17-checkpoint/buy-duel.rgb565": "274643c33c46d07cc34df504dfec910a64ae994c03c7924368484c437317a31a",
+    "docs/evidence/v0.2.17-checkpoint/buy-train.rgb565": "b58772938c8944a6f9eb936fd14b823b52d50f1147c9346a67ca79ed7df9278a",
+    "docs/evidence/v0.2.17-checkpoint/credits-first-increment.rgb565": "3c46be1af4e91eabff890b0735c62a2eb4e48944c88db9db5ab832447a871f6a",
+    "docs/evidence/v0.2.17-checkpoint/credits-zero.rgb565": "5fcd9a1254df74a02feed9b4ba752815efcbd2cd6c84ed26163b60c9a581a85e",
+    "docs/evidence/v0.2.17-checkpoint/duel-intro.rgb565": "879e5994555e93a6141c5786a36691b1d122690cfbd2f10d3f1dc4c7aff9dec5",
+    "docs/evidence/v0.2.17-checkpoint/guarded-install-adapter.py": "eec6f97cfc8e48c828a0486cb16278d783a0b4484428cbe7035f54d7ff0913b8",
+    "docs/evidence/v0.2.17-checkpoint/host-checks.json": "d6d1e2bc049edc5e442c82dd95c7b48e73069f2e4532d89c0bee163151424ba1",
+    "docs/evidence/v0.2.17-checkpoint/host-tests.log": "62330d10db9e7bacaf03cc4ad05131bcba63b8640926a805281fb49ae268e1b4",
+    "docs/evidence/v0.2.17-checkpoint/install.json": "2aafc1da676a48045706586697898682586e23cf784d1766de6263894d994fd1",
+    "docs/evidence/v0.2.17-checkpoint/media-checks.json": "9761cef1ff0e7306b952a4a0f7c1d48a2937fb091c8d4031328a1975e16b285a",
+    "docs/evidence/v0.2.17-checkpoint/menu-version.rgb565": "1c79b03f8c6e78d36796597972e984a7eb2cb024397d053615a7d94dbbad964f",
+    "docs/evidence/v0.2.17-checkpoint/native-checks.json": "d0bbce09040bde49c69b2d9da193ab05ebac4cb0daca7bae8785724ac9a66b57",
+    "docs/evidence/v0.2.17-checkpoint/native-qa.py": "abd481ab13f9fbd27088d054efcb956d91a204b319e3221351f7a0242b4da8de",
+    "docs/evidence/v0.2.17-checkpoint/native-serial.log": "101036b4e94c68bf8412436cbed4174d939e9ece7e34de7392ac66319ca87aa5",
+    "docs/evidence/v0.2.17-checkpoint/overview.rgb565": "6d7e2b686ced83406c6b95a2eda990e5b1e96e8c27793379d02bd3582ecd36b2",
+    "docs/evidence/v0.2.17-checkpoint/reels-zero.rgb565": "df132390f06105c53715e5b669d430235919af275a766549fd3f08dcdd8286ea",
+    "docs/evidence/v0.2.17-checkpoint/replay-00.log": "a29bebd122525874642bec418590a0135bf795bb6642fbb04d84840111863ba7",
+    "docs/evidence/v0.2.17-checkpoint/replay-01.log": "6cac2147eb0fa23830176c89bac479d189756aeeda8b30946381d76e3c68f1a7",
+    "docs/evidence/v0.2.17-checkpoint/replay-02.log": "179cc3b207c7f3dc0b286197e38693fd15d7640afbb3263a3dc5fe9595a5b448",
+    "docs/evidence/v0.2.17-checkpoint/replay-03.log": "b8495fb23b6a64ab17b83e20b2b37558673dbccc6e38b050fbde5b4f09a98c92",
+    "docs/evidence/v0.2.17-checkpoint/replay-04.log": "40cdc0091f2767bfb20a538d200ac52bff954d12247ece95e662fd8c8c6cd463",
+    "docs/evidence/v0.2.17-checkpoint/replay-05.log": "b1aff62b975d584a978cfb89cafafa4520f5e5991e640f75389a257cdf37ad84",
+    "docs/evidence/v0.2.17-checkpoint/replay-06.log": "b47ec924cd2ac5aab2914385f7ff53706707be9ede437dda9d936de1b5077573",
+    "docs/evidence/v0.2.17-checkpoint/replay-07.log": "3b6263c69c5ed7d32ed26d326330a8d2db239d307d3f7eb6482e0d0170064d65",
+    "docs/evidence/v0.2.17-checkpoint/replay-08.log": "13286c5ddd70b4426028aded184df0b02e50ae8f5a7a6faae3884c3c10617218",
+    "docs/evidence/v0.2.17-checkpoint/replay-09.log": "c39f749ceed31f7e14a0d62bd210873f7b95f180546114f545da1cc3caff71d8",
+    "docs/evidence/v0.2.17-checkpoint/replay-10.log": "c7c0f5016bef60f9adf22a01add0c461eaeba100c1c52a58437ff35ade28c655",
+    "docs/evidence/v0.2.17-checkpoint/replay-11.log": "3933b33ea1e5ffaf8f36f1aeae3914467c0801d30e19ee5ae2b45a45c80d7bec",
+    "docs/evidence/v0.2.17-checkpoint/replay-12.log": "14334e21a193cbb100e717adc097b06214031c42bcea4b980c7b70421f996859",
+    "docs/evidence/v0.2.17-checkpoint/replay-13.log": "a44fe11405d73704e0856a16bdbe07e7084b2b4893e8614235120f7532789a34",
+    "docs/evidence/v0.2.17-checkpoint/replay-14.log": "f75ed34397069c87208b0855077a889a04faf207fb46c4693a4d8d239416785e",
+    "docs/evidence/v0.2.17-checkpoint/replay-15.log": "cac3c3f2bc1de6111c16390a267919207e3b789cbb36ab894936bf91f68df559",
+    "docs/evidence/v0.2.17-checkpoint/replay-16.log": "d1fe9971fda902c87ac9daa876bf52c7fc1598b9430890d886d6dda9683a7031",
+    "docs/evidence/v0.2.17-checkpoint/replay-17.log": "5765195ff7644c7a2b52346fec197382200577d545617dfdd329ef3bb920a091",
+    "docs/evidence/v0.2.17-checkpoint/replay-18.log": "a2a2ca1ff172b3fad550075bc2ae76d90aa6e6c63c9728e865c12c82daad8887",
+    "docs/evidence/v0.2.17-checkpoint/replay-19.log": "f81c13a821aecb846097eaa23dabd404d355ca66d0604f539c40aea69fa5e87b",
+    "docs/evidence/v0.2.17-checkpoint/replay-20.log": "534c0857ad655f252ea8d6f40f8611b613e93b5245dbfdf4f63c19d2717a2ea8",
+    "docs/evidence/v0.2.17-checkpoint/replay-21.log": "744b491dd214a96bc8082ea796155f126b4b2dfc2ff866f5b611ec44b0455563",
+    "docs/evidence/v0.2.17-checkpoint/replay-22.log": "e85d924b6ad8fd4238fe34698ba23745e4362914210893999fbaedba6f84ab37",
+    "docs/evidence/v0.2.17-checkpoint/replay-23.log": "62a15af046a60519415285b363a08df1d347e6a3637769c0824bef3c494aba54",
+    "docs/evidence/v0.2.17-checkpoint/replay-24.log": "505e3f4298d160060e4dde88195f537218602e842abd4d9a79fa1c294874f7cb",
+    "docs/evidence/v0.2.17-checkpoint/replay-25.log": "c008c3d60c6461cde2d9d97bfc3a16224739bf664fffc5cb20885b254281d9f3",
+    "docs/evidence/v0.2.17-checkpoint/replay-26.log": "779774885581845ce3baa15bb5be8b9f1f747d14d53ec68f7f7f5556d21c6966",
+    "docs/evidence/v0.2.17-checkpoint/replay-checks.log": "ceec737738b8b600ef0d487dee90878394d637210cb4555a86a83ebd6bf9e607",
+    "docs/evidence/v0.2.17-checkpoint/source-checks.json": "031a6dc72b8b3552ad10dbe0ed5f46994cb56680c034aa0fb316c8b707770c10",
+    "docs/evidence/v0.2.17-checkpoint/standalone-checks.json": "61bd83cc16964ca05b08428c34fe180ade04f49ea6b3e691e571366235afd29b",
+    "docs/evidence/v0.2.17-checkpoint/volume-ten.rgb565": "fa1c4ed5676114b3dcd26949edfb79173927223851855de4ed837c052c7b60eb",
+    "release/wanted-waveshare-v0.2.17.build.json": "5e6b683752e96fe1295d3c15d7326a42e7d0bd319e968309c554ed861135474f"
+  }
+}

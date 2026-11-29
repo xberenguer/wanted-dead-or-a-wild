@@ -2,13 +2,15 @@
 
 This records observed evidence and a read-only driver audit. It does not claim the whole game is tear-free or always runs above 30 FPS.
 
-## Current v0.2.4 transfer implementation
+Current v0.2.17 framebuffer/functional checks do not close the user’s optical top-edge/tearing report. [Checkpoint](evidence/v0.2.17-checkpoint/README.md) · [Resume priorities](HANDOFF.md).
+
+## Historical v0.2.4 transfer audit
 
 The CO5300 has a native 466 by 466 canvas. The driver applies a software 90-degree rotation and a six-column controller offset. The canonical reel rectangle is logical `(80, 103, 305, 275)`, mapping to native `(88, 80, 275, 305)` in the unflipped orientation. Cabinet geometry remains unchanged from the v0.2.3 readability update.
 
 The current driver sets one native CASET/RASET address window, starts RAMWR, and advances through whole native rows with repeated RAMWRC payloads. Two independent 4 KiB internal-SRAM DMA buffers alternate: the CPU packs the next strip while the previous buffer is owned by the active transfer. The final strip is drained before the framebuffer can be reused. A full window takes 117 strips; the reel window takes 44, including its final four-row strip. Both orientations, endian packing, clipping, continuous GRAM addressing, and short-buffer reuse have host coverage in `tests/panel_stream.rs` and its included pure packing tests.
 
-The panel worker measures actual completion intervals for consecutive reel-only transfers. It also retains a separate VS interval counter. Full/Game updates break these measurement sequences; stalls within measured sequences remain included. The current installed image hashes, functional checks, sample counts, average/worst intervals, and test settings are recorded in [release/verification.json](../release/verification.json). These measurements describe transfer completions rather than simultaneous optical scanout.
+The panel worker measures actual completion intervals for consecutive reel-only transfers. It also retains a separate VS interval counter. Full/Game updates break these measurement sequences; stalls within measured sequences remain included. Current v0.2.17 image hashes and checks are in [release/current.json](../release/current.json); [native bonus counters](evidence/v0.2.17-checkpoint/bonus-checks.json) keep their partial-transfer scope. [release/verification.json](../release/verification.json) is historical. These measurements describe transfer completions rather than simultaneous optical scanout.
 
 The current startup routine measures TE on a black frame with the amplifier muted, then explicitly disables TE before gameplay. No live-content TE wait or changed refresh/scan-direction setting is applied. USB captures show the owned framebuffer and can establish software rendering boundaries; they cannot establish optical tearing, color calibration, or the physical display's scan mapping. Physical normal/Turbo/VS acceptance remains a separate check.
 
