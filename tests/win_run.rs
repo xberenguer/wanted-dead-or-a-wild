@@ -81,7 +81,7 @@ fn source_summaries_preserve_full_grid_zero_base_and_per_win_f64_addition() {
     assert!(r.0.is_empty());
 }
 fn captured(seed: u64, mode: Mode) -> (App, Award) {
-    let mut app = App::fresh_boot(seed, None);
+    let mut app = App::fresh_boot(seed, None);assert!(app.open_credits(0));
     for _ in 0..5 {
         app.large_button(false, 0)
     }

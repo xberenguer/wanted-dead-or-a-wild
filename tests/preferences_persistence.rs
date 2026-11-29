@@ -111,6 +111,7 @@ fn reboot(flash: &mut FlashStorage<'_>, seed: u64) -> (store::Store, App, Durabl
 }
 fn funded(seed: u64) -> App {
     let mut app = fresh(seed, None);
+    assert!(app.open_credits(0));
     app.large_button(false, 0);
     app.large_button(false, 0);
     while app.credit_editor.focus() != INSERT {
@@ -144,7 +145,7 @@ fn no_record_defaults_and_repeated_quiet_boots_create_no_write() {
             (a.volume, a.music, a.game.credits, a.game.history_at, a.auto),
             (1, false, 0, 0, 0)
         );
-        assert_eq!(a.screen, Screen::Startup);
+        assert_eq!(a.screen, Screen::Splash);
         assert_eq!(
             commit(&mut g, &mut s, &mut flash, &a, seed as u32),
             Update::Unchanged
@@ -611,6 +612,6 @@ fn canonical_payload_is_fixed_game_zero_without_mutating_the_live_app() {
         (boot.game.credits, boot.game.history_at, boot.auto),
         (0, 0, 0)
     );
-    assert_eq!(boot.screen, Screen::Startup);
+    assert_eq!(boot.screen, Screen::Splash);
     assert_ne!(boot.game.rng, loaded.game.rng);
 }

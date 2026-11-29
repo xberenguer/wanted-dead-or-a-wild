@@ -1,0 +1,11 @@
+{
+  "font_url": "https://static-live.hacksawgaming.com/1067/1.75.1/ui/fonts/icons/icomoon.ttf?dbrolm",
+  "font_sha256": "39fb489cf2471c2be16b9a4a9d8084e7cceb6ccd9744388304b0b914b36020d0",
+  "source_html": "AutoplayBtn icon-autoplay2; StopAutoplayBtn icon-stop and AutoplayCounter",
+  "source_css": "icon-autoplay2 U+E90C; icon-stop U+E90E",
+  "conversion": "Original vector outlines rasterized with FreeType at4x, Lanczos22px; no redrawn symbol. Static grayscale coverage, original UI foreground/background colors. Native location adapted for round glass.",
+  "geometry": [
+    24,
+    22
+  ]
+}

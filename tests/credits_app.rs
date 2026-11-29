@@ -64,7 +64,7 @@ fn fresh_boot_resets_every_game_phase_while_retaining_only_preferences() {
             saved.win_choice = 3;
             saved.start_autoplay(AUTO_INFINITE); // explicit active state must not leak across boot.
             let fresh = App::fresh_boot(12345, Some(&saved));
-            assert_eq!(fresh.screen, Screen::Startup);
+            assert_eq!(fresh.screen, Screen::Splash);
             assert_eq!(
                 (fresh.game.mode, fresh.game.phase),
                 (Mode::Base, Phase::Ready)
@@ -126,11 +126,13 @@ fn genuine_saved_preferences_survive_fresh_boot_but_an_owed_feature_does_not() {
     assert_eq!(fresh.game.spins, 0);
     assert_eq!(fresh.game.history_at, 0);
     assert_eq!(fresh.game.history, [0; 12]);
-    assert_eq!(fresh.screen, Screen::Startup);
+    assert_eq!(fresh.screen, Screen::Splash);
 }
 #[test]
-fn startup_first_press_edits_and_cancellation_returns_to_the_unfunded_game() {
+fn credit_first_press_edits_and_cancellation_returns_to_the_unfunded_game() {
     let mut app = App::fresh_boot(1, None);
+    app.screen = Screen::Game;
+    assert!(app.open_credits(0));
     let before = save::encode(&app);
     app.large_button(false, 0);
     assert_eq!(app.screen, Screen::Credits);
@@ -194,7 +196,7 @@ fn zero_overflow_capacity_and_bonus_admission_fail_without_a_partial_deposit() {
     );
     assert_eq!(credits::added_balance(credits::MAX_BALANCE_MINOR, 1), None);
     let mut app = App::fresh_boot(3, None);
-    app.small_button(false, 0);
+    assert!(app.open_credits(0));
     focus_insert(&mut app);
     app.large_button(false, 1);
     assert_eq!(app.credit_editor.notice(), credits::Notice::AboveZero);
@@ -241,7 +243,7 @@ fn save_format_stays_compatible_and_does_not_persist_draft_or_screen() {
     assert_eq!(decoded.credit_editor.amount_minor(), 0);
     let again = App::fresh_boot(6, Some(&decoded));
     assert_eq!(again.game.credits, 0);
-    assert_eq!(again.screen, Screen::Startup);
+    assert_eq!(again.screen, Screen::Splash);
 }
 #[path = "../firmware/src/buttons.rs"]
 mod buttons;
@@ -269,6 +271,8 @@ fn tap(app: &mut App, buttons: &mut buttons::Buttons, index: usize, at: u32) {
 #[test]
 fn physical_startup_edit_insert_and_release_consume_one_event_each() {
     let mut app = App::fresh_boot(7, None);
+    app.screen = Screen::Game;
+    assert!(app.open_credits(0));
     let mut buttons = buttons::Buttons::new();
     tap(&mut app, &mut buttons, 0, 0);
     assert_eq!(app.screen, Screen::Credits);
@@ -306,10 +310,8 @@ fn credit_screens_stay_inside_round_canvas_and_poll_without_mutating_state() {
     let data = include_bytes!("../assets/wanted-assets.bin");
     for screen in [Screen::Startup, Screen::Credits] {
         let mut app = App::fresh_boot(8, None);
-        if screen == Screen::Credits {
-            app.large_button(false, 0);
-            app.large_button(false, 1);
-        }
+        app.screen = screen;
+        if screen == Screen::Credits { app.large_button(false, 1); }
         let before = save::encode(&app);
         let mut output: Box<[u16; PIXELS]> =
             vec![0xffff; PIXELS].into_boxed_slice().try_into().unwrap();
@@ -332,6 +334,8 @@ fn credit_screens_stay_inside_round_canvas_and_poll_without_mutating_state() {
 #[test]
 fn physical_holds_move_back_or_cancel_and_consume_their_release() {
     let mut app = App::fresh_boot(11, None);
+    app.screen = Screen::Game;
+    assert!(app.open_credits(0));
     app.large_button(false, 0);
     focus_insert(&mut app);
     let rng = app.game.rng;

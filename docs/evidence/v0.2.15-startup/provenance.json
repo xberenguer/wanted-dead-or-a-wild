@@ -1,0 +1,141 @@
+{
+  "source_version": "1.75.1",
+  "static_splash_atlas": "https://static-live.hacksawgaming.com/1067/1.75.1/assets/default/common/atlas/splash.ktx2",
+  "english": "https://static-live.hacksawgaming.com/1067/1.75.1/locale/en-us/en-us.json",
+  "loader": {
+    "viewport": [
+      466,
+      466
+    ],
+    "logo": {
+      "x": 0,
+      "y": 93.36166522116218,
+      "width": 465.99999999999994,
+      "height": 279.2766695576756,
+      "scale": 0.40416305290546395
+    },
+    "backplate": {
+      "x": 34.60830160850003,
+      "y": 0,
+      "width": 396.78339678299994,
+      "height": 466.0000559995899,
+      "scale": 0.44087044086999994
+    },
+    "progress": [
+      {
+        "percent": 0,
+        "color": "0xFFF79E00",
+        "bounds": {
+          "x": 99.01994796183867,
+          "y": 303.7285342584562,
+          "width": 0,
+          "height": 12.12489158716392
+        }
+      },
+      {
+        "percent": 25,
+        "color": "0xFFF79E00",
+        "bounds": {
+          "x": 99.01994796183867,
+          "y": 303.7285342584562,
+          "width": 65.77753686036426,
+          "height": 12.12489158716392
+        }
+      },
+      {
+        "percent": 50,
+        "color": "0xFFF79E00",
+        "bounds": {
+          "x": 99.01994796183867,
+          "y": 303.7285342584562,
+          "width": 131.55507372072853,
+          "height": 12.12489158716392
+        }
+      },
+      {
+        "percent": 100,
+        "color": "0xFFF79E00",
+        "bounds": {
+          "x": 99.01994796183867,
+          "y": 303.7285342584562,
+          "width": 263.11014744145706,
+          "height": 12.12489158716392
+        }
+      }
+    ],
+    "passes": [
+      {
+        "pass": 0,
+        "logo": {
+          "x": 2.842170943040401e-14,
+          "y": 93.36166522116221,
+          "sx": 0.4041634570685168,
+          "sy": 0.4041634570685168
+        },
+        "backplate": {
+          "x": 34.60830160850003,
+          "y": 0,
+          "sx": 0.44087044086999994,
+          "sy": 0.44087044086999994
+        },
+        "finished": false
+      },
+      {
+        "pass": 1,
+        "logo": {
+          "x": 0,
+          "y": 93.36166522116218,
+          "sx": 0.40416305290546395,
+          "sy": 0.40416305290546395
+        },
+        "backplate": {
+          "x": 34.60830160850003,
+          "y": 0,
+          "sx": 0.44087044086999994,
+          "sy": 0.44087044086999994
+        },
+        "finished": false
+      },
+      {
+        "pass": 2,
+        "logo": {
+          "x": 0,
+          "y": 93.36166522116218,
+          "sx": 0.40416305290546395,
+          "sy": 0.40416305290546395
+        },
+        "backplate": {
+          "x": 34.60830160850003,
+          "y": 0,
+          "sx": 0.44087044086999994,
+          "sy": 0.44087044086999994
+        },
+        "finished": true
+      }
+    ],
+    "sourceShowDelayMs": 300,
+    "alphaTweenEnabled": false
+  },
+  "conversion_limits": [
+    "Source artwork, text, typography metrics and settled source camera fit; CPU MSDF and image resampling approximate original GPU filters. RGB565 quantization is explicit.",
+    "Overview is a static settled three-card landscape scene; the source 250ms camera-fit approach is not yet animated. Square follows original landscape classification.",
+    "One global source-foreground scale0.9227947634556609 fits the round aperture; original backdrop stays unchanged.",
+    "Autoplay glyph uses original E90C outline; enabled state uses original E90E stop outline. The compact placement and AUTO FOREVER text are device adaptations. No touch hit target is added."
+  ],
+  "loader_frame_sha256": "a02aa637ad07328bd933f5f4da3b3975a57370a3fd72ef51e36232bdcd4d91c4",
+  "overview_frame_sha256": "01800aa1861c9ccfd707da9a9190086c972a310184963b61b8b7adeccd08f013",
+  "packed_files": {
+    "overview.bin": {
+      "bytes": 222443,
+      "sha256": "3f28a9d2af8e5d399d0ec60b564f9b7ad3e006f631cb67972bca6a9156900d67"
+    },
+    "loader.bin": {
+      "bytes": 117431,
+      "sha256": "0bdf4c86035ba1a38d0ae0aaa06ea964762f19754981fbfce2172659054b10e4"
+    },
+    "progress-background.rgb565": {
+      "bytes": 10880,
+      "sha256": "6d8b91f86497d6208ed22c2ca60e7e1bfac9a16526b4e27c5272c696db49879b"
+    }
+  }
+}

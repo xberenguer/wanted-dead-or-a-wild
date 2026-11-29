@@ -95,8 +95,11 @@ fn u32_at(bytes: &[u8], at: usize) -> u32 {
 /// Parse ONLY the fixed header. Firmware must also bound file_bytes against its
 /// reserved flash/allocation region before loading it, then call Pack::open.
 pub fn parse_header(bytes: &[u8]) -> Result<Header, Error> {
+    parse_header_kind(bytes, MAGIC, DUEL_MODE, Mode::Duel)
+}
+fn parse_header_kind(bytes: &[u8], magic: &[u8; 8], kind: u8, mode: Mode) -> Result<Header, Error> {
     let bytes = bytes.get(..HEADER_BYTES).ok_or(Error::Header)?;
-    if &bytes[..8] != MAGIC {
+    if &bytes[..8] != magic {
         return Err(Error::Magic);
     }
     let file_bytes = u32_at(bytes, 8);
@@ -111,7 +114,7 @@ pub fn parse_header(bytes: &[u8]) -> Result<Header, Error> {
     {
         return Err(Error::Geometry);
     }
-    if bytes[18] != DUEL_MODE {
+    if bytes[18] != kind {
         return Err(Error::Mode);
     }
     if bytes[32..HEADER_BYTES].iter().any(|&byte| byte != 0) {
@@ -122,7 +125,7 @@ pub fn parse_header(bytes: &[u8]) -> Result<Header, Error> {
         width: WIDTH as u16,
         height: HEIGHT as u16,
         block_count: BLOCK_COUNT as u16,
-        mode: Mode::Duel,
+        mode,
         max_rows: MAX_ROWS as u8,
         payload_offset: PAYLOAD_OFFSET as u32,
         frame_crc32: u32_at(bytes, 24),
@@ -232,7 +235,14 @@ impl<'a> Pack<'a> {
     /// Poll only outside decompression/CRC operations, with flash/PSRAM caches
     /// available. Poll never supplies or advances source presentation time.
     pub fn open_with_poll(bytes: &'a [u8], mut poll: impl FnMut()) -> Result<Self, Error> {
-        let header = parse_header(bytes)?;
+        Self::open_kind(bytes, MAGIC, DUEL_MODE, Mode::Duel, &mut poll)
+    }
+    /// Startup images share the checked codec, with separate image identities.
+    pub(crate) fn open_startup(bytes: &'a [u8], magic: &[u8; 8], poll: impl FnMut()) -> Result<Self, Error> {
+        Self::open_kind(bytes, magic, 0, Mode::Base, poll)
+    }
+    fn open_kind(bytes: &'a [u8], magic: &[u8; 8], kind: u8, mode: Mode, mut poll: impl FnMut()) -> Result<Self, Error> {
+        let header = parse_header_kind(bytes, magic, kind, mode)?;
         if header.file_bytes as usize != bytes.len() {
             return Err(Error::Length);
         }

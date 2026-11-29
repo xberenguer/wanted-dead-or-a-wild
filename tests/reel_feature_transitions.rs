@@ -7,7 +7,7 @@ use wanted_round::{
     reel_vs::{Error, native::Session},
 };
 fn funded(seed: u64) -> App {
-    let mut a = App::fresh_boot(seed, None);
+    let mut a = App::fresh_boot(seed, None);assert!(a.open_credits(0));
     for _ in 0..5 {
         a.large_button(false, 0);
     }

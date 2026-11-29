@@ -15,6 +15,9 @@ fn main() {
         .unwrap_or(700);
     if let Some(s) = args.get(1) {
         match s.as_str() {
+            "splash" => { app = App::fresh_boot(3747, None); }
+            "autoplay" => { app.start_autoplay(wanted_round::app::AUTO_INFINITE); }
+            "autoplay-duel" => { app.start_autoplay(wanted_round::app::AUTO_INFINITE); app.game.mode=Mode::Duel; app.game.remaining=10; }
             "duel" => {
                 app.game.mode = Mode::Duel;
                 app.game.phase = Phase::Duel;

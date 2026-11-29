@@ -214,7 +214,7 @@ fn fresh_injected_constructor_resets_game_but_preserves_quiet_preferences() {
     saved.game.credits = 999;
     let mut words = Source::new(55, usize::MAX);
     let app = App::fresh_boot_with_words(5, Some(&saved), &mut words).unwrap();
-    assert_eq!(app.screen, Screen::Startup);
+    assert_eq!(app.screen, Screen::Splash);
     assert_eq!(app.game.credits, 0);
     assert_eq!(app.auto, 0);
     assert_eq!(app.volume, 1);

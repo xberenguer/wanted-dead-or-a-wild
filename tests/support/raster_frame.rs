@@ -30,7 +30,7 @@ pub struct Capture {
 pub fn capture() -> Capture {
     let data = include_bytes!("../../assets/wanted-assets.bin").as_slice();
     for seed in 1..=40 {
-        let mut app = App::fresh_boot(seed, None);
+        let mut app = App::fresh_boot(seed, None);assert!(app.open_credits(0));
         for _ in 0..5 {
             app.large_button(false, 0)
         }

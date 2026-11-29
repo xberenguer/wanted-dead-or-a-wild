@@ -9,7 +9,7 @@ use wanted_round::{
 };
 #[test]
 fn firmware_owner_keeps_base_vs_live_through_next_spin_and_falls_back_on_unknown_scene() {
-    let mut app = App::fresh_boot(2, None);
+    let mut app = App::fresh_boot(2, None);assert!(app.open_credits(0));
     for _ in 0..5 {
         app.large_button(false, 0);
     }
@@ -85,7 +85,7 @@ fn firmware_owner_keeps_base_vs_live_through_next_spin_and_falls_back_on_unknown
 
 #[test]
 fn firmware_draw_input_retains_actor_sequence_after_bonus_model_reset() {
-    let mut app = App::fresh_boot(2, None);
+    let mut app = App::fresh_boot(2, None);assert!(app.open_credits(0));
     for _ in 0..5 {
         app.large_button(false, 0);
     }

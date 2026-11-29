@@ -1,0 +1,20 @@
+{
+  "installed": true,
+  "stage_verified": true,
+  "active_proof_verified": true,
+  "stage_readback_sha256": "fda0f53c0c8b64abb3d775cf03ba1a1640fba300c50bfb9e44b922ed66f48be8",
+  "selector_writes": 0,
+  "asset_writes": 0,
+  "actual_preferences": {
+    "saved": true,
+    "sequence": 15455,
+    "volume_percent": 10,
+    "sound": true,
+    "music": false,
+    "quiet": false,
+    "fresh_credits": 0,
+    "active_auto": 0
+  },
+  "version": "0.2.15",
+  "scope": "Guarded app-only installation and fresh mapped boot proofs. Host UI suite passed; native UI acceptance not yet collected."
+}

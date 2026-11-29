@@ -285,7 +285,7 @@ fn actual_paid_awards_resolve_real_pooled_bindings_before_effect_selection() {
     let mut selected_cells = 0;
     for mode in [Mode::Base, Mode::Train] {
         for seed in 1..=8 {
-            let mut app = App::fresh_boot(seed, None);
+            let mut app = App::fresh_boot(seed, None);assert!(app.open_credits(0));
             for _ in 0..5 {
                 app.large_button(false, 0)
             }

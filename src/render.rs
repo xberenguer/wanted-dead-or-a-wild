@@ -86,6 +86,7 @@ pub(crate) fn copy_rgb565_le(target: &mut [u16], bytes: &[u8]) {
     }
 }
 pub const HUD_RECT: (i32, i32, i32, i32) = (108, 399, 251, 31);
+pub const AUTOPLAY_RECT: (i32, i32, i32, i32) = (159, 432, 24, 22);
 pub const FREE_SPINS_RECT: (i32, i32, i32, i32) = (185, 433, 96, 21);
 pub const DEAD_COUNTER_RECT: (i32, i32, i32, i32) = (88, 70, 310, 33);
 pub use crate::layout::{
@@ -670,6 +671,38 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             let _ = write!(remaining, "{}", g.remaining);
             self.hud_value(remaining.str(), 246, 433, 30, 20);
         }
+        self.draw_autoplay(app);
+    }
+    /// Genuine icon-font outlines, with the original autoplay/stop state cue.
+    /// The physical large-button hold remains the button-only device control.
+    pub fn draw_autoplay(&mut self, app: &App) {
+        let active = app.auto != 0 || app.auto_finishing_round;
+        let mask: &[u8; 24 * 22] = if active {
+            include_bytes!("../assets/ui-icons/stop.alpha")
+        } else { include_bytes!("../assets/ui-icons/autoplay.alpha") };
+        let (x, y, w, h) = AUTOPLAY_RECT;
+        let background = rgb(38, 38, 38);
+        self.rect(x, y, w, h, background);
+        for row in 0..22 { for column in 0..24 {
+            let a = u32::from(mask[row * 24 + column]);
+            let mix = |base: u32, top: u32| (base * (255 - a) + top * a + 127) / 255;
+            let color = ((mix(u32::from(background >> 11),31) << 11)
+                | (mix(u32::from((background >> 5) & 63),63) << 5)
+                | mix(u32::from(background & 31),31)) as u16;
+            self.pixel(x + column as i32, y + row as i32, color);
+        }}
+        if app.game.mode == Mode::Base && active {
+            self.rect(FREE_SPINS_RECT.0, FREE_SPINS_RECT.1, FREE_SPINS_RECT.2, FREE_SPINS_RECT.3, background);
+            self.text("AUTO", 190, 438, assets::HUD, rgb(250,250,250));
+            if app.auto == crate::app::AUTO_INFINITE {
+                self.text("FOREVER", 222, 438, assets::HUD, rgb(250,250,250));
+            } else if app.auto == 0 {
+                self.text("END", 246, 438, assets::HUD, rgb(250,250,250));
+            } else {
+                let mut count = Text::new(); let _ = write!(count,"{}",app.auto);
+                self.hud_value(count.str(),246,433,30,20);
+            }
+        }
     }
     /// Preserve the exact round-panel silhouette, clearing only outside pixels.
     pub fn mask_round_panel(&mut self) {
@@ -682,6 +715,12 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
         self.draw_with_effects(app, now, &mut NoReelEffects);
     }
     pub fn draw_with_effects(&mut self, app: &App, now: u32, effects: &mut dyn ReelEffects) {
+        if app.screen == Screen::Splash {
+            self.pixels.fill(0);
+            crate::startup::draw_overview(self.pixels, || effects.poll()).expect("embedded original overview");
+            self.mask_round_panel();
+            return;
+        }
         if matches!(app.screen, Screen::Startup | Screen::Credits) {
             effects.poll();
             self.image(0, 0, 0, W, W);

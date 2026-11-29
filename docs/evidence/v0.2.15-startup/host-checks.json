@@ -1,0 +1,9 @@
+{
+  "version": "0.2.15",
+  "rust_tests": 654,
+  "executables": 112,
+  "failed": 0,
+  "ignored": 0,
+  "python_checks": 43,
+  "native_ui_acceptance": false
+}

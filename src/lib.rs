@@ -11,6 +11,7 @@ pub mod credits;
 pub mod duel;
 pub mod feature_art;
 pub mod feature_intro;
+pub mod startup;
 pub mod game;
 pub mod math_model;
 pub mod layout;

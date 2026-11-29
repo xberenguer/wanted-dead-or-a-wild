@@ -61,6 +61,8 @@ def fingerprints(root):
         paths += [path for path in base.rglob('*') if path.is_file()
                   and (path.suffix in ('.rs', '.x', '.ld', '.toml') or path.name == 'Cargo.lock')]
     paths += list(root.glob('assets/**/*.bin'))
+    paths += list(root.glob('assets/ui-icons/*.alpha'))
+    paths += list(root.glob('assets/startup/*.rgb565'))
     policy = root / 'assets/native-reel-policy.json'
     if policy.exists():
         paths.append(policy)

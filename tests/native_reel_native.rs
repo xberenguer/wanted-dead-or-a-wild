@@ -11,8 +11,8 @@ fn regs() -> [Registration; 17] {
     })
 }
 fn funded(seed: u64) -> App {
-    let mut a = App::fresh_boot(seed, None);
-    // The editor is ready at boot; every tap now increments the first digit.
+    let mut a = App::fresh_boot(seed, None);assert!(a.open_credits(0));
+    // Explicit credit editor setup; each tap increments the selected digit.
     for _ in 0..5 {
         a.large_button(false, 0)
     }

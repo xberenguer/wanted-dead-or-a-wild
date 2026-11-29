@@ -107,10 +107,12 @@ fn assert_source_text(
     }
 }
 #[test]
-fn boot_editor_and_first_increment_keep_the_same_card_and_digit_geometry() {
+fn credit_editor_and_first_increment_keep_the_same_card_and_digit_geometry() {
     let mut app = App::fresh_boot(734, None);
-    assert_eq!(app.screen, Screen::Startup);
+    assert!(app.open_credits(0));
+    assert_eq!(app.screen, Screen::Credits);
     let startup = widget(&app);
+    let full_startup = frame(&app);
     assert_source_text(&startup, "BALANCE", assets::HUD, 155, 1, rgb(73, 80, 87), 12);
     assert_source_text(&startup, "$0,000.00", assets::HUD_VALUE, 170, 1, 0, 20);
     assert_source_text(&startup, "$0,000.00", assets::HUD_VALUE, 217, 2, 0, 40);
@@ -123,7 +125,6 @@ fn boot_editor_and_first_increment_keep_the_same_card_and_digit_geometry() {
     let editor = widget(&app);
     assert_source_text(&editor, "$0,000.00", assets::HUD_VALUE, 170, 1, 0, 20);
     assert_source_text(&editor, "$1,000.00", assets::HUD_VALUE, 217, 2, 0, 40);
-    let full_startup = frame(&App::fresh_boot(734, None));
     let full_editor = frame(&app);
     // Only the editable amount, its words and the contextual footer may change.
     // Everything else includes the whole card edge, labels, buttons and focus.
@@ -144,6 +145,7 @@ fn funded_balances_keep_normal_currency_format_and_fit_the_circle() {
         (MAX_BALANCE_MINOR, "$10,000,000,000,000.00"),
     ] {
         let mut app = App::fresh_boot(735, None);
+        assert!(app.open_credits(0));
         app.game.credits = balance;
         assert_source_text(&widget(&app), text, assets::HUD_VALUE, 170, 1, 0, 20);
         app.large_button(false, 100);
@@ -217,10 +219,13 @@ fn cents_dollars_and_wider_amounts_have_correct_adapted_places() {
 fn every_source_digit_index_underlines_its_actual_displayed_place() {
     for target in 0..9 {
         let mut app = App::fresh_boot(31, None);
+        assert!(app.open_credits(0));
         app.large_button(false, 0);
-        while app.credit_editor.focus() != target {
+        for _ in 0..11 {
+            if app.credit_editor.focus() == target { break; }
             app.small_button(false, 0);
         }
+        assert_eq!(app.credit_editor.focus(), target);
         let amount = display(&app.credit_editor);
         let first = app.credit_editor.display_first_digit();
         let mut index = first;
@@ -257,12 +262,15 @@ fn every_source_digit_index_underlines_its_actual_displayed_place() {
 #[test]
 fn selected_actions_have_a_slim_dark_outline_green_fill_and_no_side_arrows() {
     let mut app = App::fresh_boot(32, None);
+        assert!(app.open_credits(0));
     app.small_button(false, 0);
     let none = frame(&app);
     for target in [INSERT, CANCEL] {
-        while app.credit_editor.focus() != target {
+        for _ in 0..11 {
+            if app.credit_editor.focus() == target { break; }
             app.small_button(false, 0);
         }
+        assert_eq!(app.credit_editor.focus(), target);
         assert_eq!(display(&app.credit_editor), "$0,000.00");
         let selected = frame(&app);
         let y = if target == INSERT { 323 } else { 363 };

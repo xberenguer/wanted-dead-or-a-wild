@@ -102,102 +102,7 @@ fn main() -> ! {
         + wanted_round::feature_art::PACK_BYTES
         + wanted_round::feature_intro::PACK_BYTES;
     assert!(len > resident_bytes + PIXELS * 4 + 63);
-    let mut scratch = Scratch([0; 4096]);
-    // Only owned, disjoint PSRAM ranges are exposed as slices. Flash reads use
-    // internal SRAM staging because ROM operations temporarily disable caches.
-    let resident = unsafe { core::slice::from_raw_parts_mut(ptr, resident_bytes) };
-    let (base_memory, art_memory) = resident.split_at_mut(asset_bank::LOAD_BYTES);
-    let bank: ResidentBank<'static> = ResidentBank::load(
-        &mut asset_source::BootSource { flash: &mut flash },
-        base_memory,
-        &mut scratch.0,
-        || {},
-    )
-    .expect("unchanged WANTED01 full-file/header/CRC");
-    let (buy_data, intro_data) = art_memory.split_at_mut(wanted_round::feature_art::PACK_BYTES);
-    let mut buy_ok = flash
-        .read_cached_4b_sram(
-            wanted_round::feature_art::FLASH_OFFSET,
-            &mut scratch.0[..80],
-        )
-        .is_ok()
-        && scratch.0[..80] == wanted_round::feature_art::EXPECTED_HEADER[..];
-    if buy_ok {
-        for (i, chunk) in buy_data.chunks_mut(4096).enumerate() {
-            let n = chunk.len();
-            if flash
-                .read_cached_4b_sram(
-                    wanted_round::feature_art::FLASH_OFFSET + (i * 4096) as u32,
-                    &mut scratch.0[..n],
-                )
-                .is_err()
-            {
-                buy_ok = false;
-                break;
-            }
-            chunk.copy_from_slice(&scratch.0[..n]);
-        }
-        buy_ok &= wanted_round::feature_art::Pack::open(buy_data).is_ok();
-    }
-    if !buy_ok {
-        buy_data.fill(0);
-    }
-    esp_println::println!("WANTED BUY ready={} bytes={}", buy_ok, buy_data.len());
-
-    let mut intro_ok = flash
-        .read_cached_4b_sram(
-            wanted_round::feature_intro::FLASH_OFFSET,
-            &mut scratch.0[..64],
-        )
-        .is_ok()
-        && scratch.0[..64] == wanted_round::feature_intro::EXPECTED_HEADER[..];
-    if intro_ok {
-        for (i, chunk) in intro_data.chunks_mut(4096).enumerate() {
-            let n = chunk.len();
-            // The final source block has an unaligned byte length. The
-            // reversible cache reader handles that tail without a ROM4-byte
-            // read-alignment error or reading into a different allocation.
-            if flash
-                .read_cached_4b_sram(
-                    wanted_round::feature_intro::FLASH_OFFSET + (i * 4096) as u32,
-                    &mut scratch.0[..n],
-                )
-                .is_err()
-            {
-                intro_ok = false;
-                break;
-            }
-            chunk.copy_from_slice(&scratch.0[..n]);
-        }
-        intro_ok &= wanted_round::feature_intro::Pack::open(intro_data).is_ok();
-    }
-    if !intro_ok {
-        intro_data.fill(0);
-    }
-    esp_println::println!("WANTED INTRO ready={} bytes={}", intro_ok, intro_data.len());
-    // Required source art is validated independently. Never expose a compact
-    // byte slice to the old absolute-offset/host-length fallback wrappers.
-    let buy_art: BuyAssets<'static> =
-        BuyAssets::validate(buy_data, &mut || {}).expect("required original buy art");
-    let intro_art: IntroAssets<'static> =
-        IntroAssets::validate(intro_data, &mut || {}).expect("required original Duel intro");
-    let asset_status = Status::new();
-    let mut compact_frame_errors = 0u32;
-    let mut compact_last_error = None;
-    // A single owner initializes this internal-SRAM cache before rendering.
-    // The cached reference is immutable for the rest of the program lifetime.
-    let sprites = unsafe { &mut (*core::ptr::addr_of_mut!(SPRITES)).0 };
-    let start = wanted_round::assets::IMAGES[5].offset;
-    assert_eq!(
-        wanted_round::assets::IMAGES[21].offset + 64 * 64 * 2 - start,
-        sprites.len()
-    );
-    let sprite_len = sprites.len();
-    sprites.copy_from_slice(
-        bank.bytes(SourceOffset(start), sprite_len)
-            .expect("retained source sprite span"),
-    );
-    let sprites: &'static [u8] = sprites;
+    let (mut store, saved) = store::Store::new(&mut flash, ms());
     let offset = (resident_bytes + 63) & !63;
     // Two disjoint zero-copy exchange slots. USB pins one completed immutable
     // slot while the other continues rendering; no third framebuffer is needed.
@@ -259,6 +164,128 @@ fn main() -> ! {
         panel.set_brightness(150);
         report
     };
+    // Early exclusive ownership: no pool, core1, I2S or amplifier exists yet.
+    // Both complete framebuffer transfers finish before the next ROM read.
+    let loading_frame = unsafe { &mut *first };
+    wanted_round::startup::draw_loader(loading_frame, || {}).expect("embedded original loader");
+    panel.set_brightness(saved.as_ref().map_or(150, |a| a.brightness));
+    let loader_wait = wanted_round::startup::SHOW_AFTER_MS.saturating_sub(ms());
+    if loader_wait != 0 { Delay::new().delay_millis(loader_wait); }
+    panel.present(loading_frame, false, || {});
+    let loading_started = ms();
+    let loading_total = asset_bank::FILE_BYTES + wanted_round::feature_art::PACK_BYTES
+        + wanted_round::feature_intro::PACK_BYTES;
+    let mut loading_last = 0;
+    let mut loading_progress = |complete: usize| {
+        // At most 32 source-bar updates over the real bulk asset copy.
+        if complete < loading_total && complete.saturating_sub(loading_last) < loading_total / 32 { return; }
+        wanted_round::startup::progress(loading_frame, complete, loading_total);
+        let (x, y, w, h) = wanted_round::startup::PROGRESS_RECT;
+        panel.present_logical_rect(loading_frame, false, x, y, w, h, || {});
+        loading_last = complete;
+    };
+    let mut scratch = Scratch([0; 4096]);
+    // Only owned, disjoint PSRAM ranges are exposed as slices. Flash reads use
+    // internal SRAM staging because ROM operations temporarily disable caches.
+    let resident = unsafe { core::slice::from_raw_parts_mut(ptr, resident_bytes) };
+    let (base_memory, art_memory) = resident.split_at_mut(asset_bank::LOAD_BYTES);
+    let mut base_complete = 0;
+    let bank: ResidentBank<'static> = ResidentBank::load(
+        &mut asset_source::BootSource { flash: &mut flash },
+        base_memory,
+        &mut scratch.0,
+        || { base_complete = (base_complete + 4096).min(asset_bank::FILE_BYTES); loading_progress(base_complete); },
+    )
+    .expect("unchanged WANTED01 full-file/header/CRC");
+    let (buy_data, intro_data) = art_memory.split_at_mut(wanted_round::feature_art::PACK_BYTES);
+    let mut buy_ok = flash
+        .read_cached_4b_sram(
+            wanted_round::feature_art::FLASH_OFFSET,
+            &mut scratch.0[..80],
+        )
+        .is_ok()
+        && scratch.0[..80] == wanted_round::feature_art::EXPECTED_HEADER[..];
+    if buy_ok {
+        for (i, chunk) in buy_data.chunks_mut(4096).enumerate() {
+            let n = chunk.len();
+            if flash
+                .read_cached_4b_sram(
+                    wanted_round::feature_art::FLASH_OFFSET + (i * 4096) as u32,
+                    &mut scratch.0[..n],
+                )
+                .is_err()
+            {
+                buy_ok = false;
+                break;
+            }
+            chunk.copy_from_slice(&scratch.0[..n]);
+            loading_progress(asset_bank::FILE_BYTES + i * 4096 + n);
+        }
+        buy_ok &= wanted_round::feature_art::Pack::open(buy_data).is_ok();
+    }
+    if !buy_ok {
+        buy_data.fill(0);
+    }
+    esp_println::println!("WANTED BUY ready={} bytes={}", buy_ok, buy_data.len());
+
+    let mut intro_ok = flash
+        .read_cached_4b_sram(
+            wanted_round::feature_intro::FLASH_OFFSET,
+            &mut scratch.0[..64],
+        )
+        .is_ok()
+        && scratch.0[..64] == wanted_round::feature_intro::EXPECTED_HEADER[..];
+    if intro_ok {
+        for (i, chunk) in intro_data.chunks_mut(4096).enumerate() {
+            let n = chunk.len();
+            // The final source block has an unaligned byte length. The
+            // reversible cache reader handles that tail without a ROM4-byte
+            // read-alignment error or reading into a different allocation.
+            if flash
+                .read_cached_4b_sram(
+                    wanted_round::feature_intro::FLASH_OFFSET + (i * 4096) as u32,
+                    &mut scratch.0[..n],
+                )
+                .is_err()
+            {
+                intro_ok = false;
+                break;
+            }
+            chunk.copy_from_slice(&scratch.0[..n]);
+            loading_progress(asset_bank::FILE_BYTES + wanted_round::feature_art::PACK_BYTES + i * 4096 + n);
+        }
+        intro_ok &= wanted_round::feature_intro::Pack::open(intro_data).is_ok();
+    }
+    if !intro_ok {
+        intro_data.fill(0);
+    }
+    esp_println::println!("WANTED INTRO ready={} bytes={}", intro_ok, intro_data.len());
+    loading_progress(loading_total);
+    drop(loading_progress);
+    esp_println::println!("WANTED LOADER source=1.75.1 complete_bytes={} total_bytes={} copy_ms={} amp_muted=true", loading_last, loading_total, ms().wrapping_sub(loading_started));
+    // Required source art is validated independently. Never expose a compact
+    // byte slice to the old absolute-offset/host-length fallback wrappers.
+    let buy_art: BuyAssets<'static> =
+        BuyAssets::validate(buy_data, &mut || {}).expect("required original buy art");
+    let intro_art: IntroAssets<'static> =
+        IntroAssets::validate(intro_data, &mut || {}).expect("required original Duel intro");
+    let asset_status = Status::new();
+    let mut compact_frame_errors = 0u32;
+    let mut compact_last_error = None;
+    // A single owner initializes this internal-SRAM cache before rendering.
+    // The cached reference is immutable for the rest of the program lifetime.
+    let sprites = unsafe { &mut (*core::ptr::addr_of_mut!(SPRITES)).0 };
+    let start = wanted_round::assets::IMAGES[5].offset;
+    assert_eq!(
+        wanted_round::assets::IMAGES[21].offset + 64 * 64 * 2 - start,
+        sprites.len()
+    );
+    let sprite_len = sprites.len();
+    sprites.copy_from_slice(
+        bank.bytes(SourceOffset(start), sprite_len)
+            .expect("retained source sprite span"),
+    );
+    let sprites: &'static [u8] = sprites;
     // All startup raw framebuffer references have expired. From this point on,
     // only pool draw/read/snapshot guards may access either allocation.
     let mut frames_pool = unsafe { panel_worker::FramePool::new(first, second) };
@@ -322,7 +349,6 @@ fn main() -> ! {
     let game_seed = (u64::from(ms()) << 32) ^ 0x7761_6e74_6564_0001;
     let mut outcome_context = ContextStorage::new();
     let mut outcome_source = EntropySlot::new(outcome_entropy::Source::new(p.RNG, p.ADC1, p.ADC2));
-    let (mut store, saved) = store::Store::new(&mut flash, ms());
     // User policy: each boot starts a new, unfunded game. The existing journal
     // supplies preferences only; credits, rounds, bonuses and history reset.
     #[cfg(feature = "rng-self-test")]

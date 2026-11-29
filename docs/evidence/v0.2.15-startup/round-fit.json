@@ -1,0 +1,10 @@
+{
+  "source_radius": 249.24285345822858,
+  "uniform_scale": 0.9227947634556609,
+  "center": [
+    233,
+    233
+  ],
+  "limit": 230,
+  "policy": "One uniform scale around viewport center, preserving all source relationships; background unchanged."
+}

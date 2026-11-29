@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.15 — startup and visible autoplay development update
+
+- Show the genuine original loading artwork during actual asset copying, followed by the original three-card bonus overview. One continue tap opens zero-credit reels; credit entry is available afterward. Preserve saved audio and the 10% factory default.
+- Add the original autoplay/stop glyphs below the reels, with infinite/finite status in Base. Preserve the money fields, button controls and existing HUD transfer bounds.
+- Keep source-derived layout/typography and one uniform circular overview fit. CPU filtering/RGB565 conversion and the unanimated 250ms camera-fit approach remain explicit limits. [Evidence and controls](docs/evidence/v0.2.15-startup/README.md).
+
 ## v0.2.14 — installed original-symbol-asset development build
 
 - Further source work: connect actual packed artwork to original atlas/UV/shader coordinates without time-based frame reselection. Add the four distinct original DEAD2–5 static variants; retain checked sticky-frame ordinals. All 617 host tests and no_std target codegen pass, including 10,064 real-art samples and 75 partial-alpha checks. Raster/native Game wiring and FPS remain open; no flash or push. [Evidence](docs/evidence/v0.2.14-native-art/README.md).

@@ -4,7 +4,7 @@ use wanted_round::{
     app::App,
     assets,
     game::Mode,
-    render::{Canvas, FREE_SPINS_RECT, HUD_RECT, PIXELS, W, rgb},
+    render::{Canvas, AUTOPLAY_RECT, FREE_SPINS_RECT, HUD_RECT, PIXELS, W, rgb},
 };
 
 const DATA: &[u8] = include_bytes!("../assets/wanted-assets.bin");
@@ -77,7 +77,7 @@ fn burger_free_footer_fits_the_round_panel_and_existing_partial_transfer() {
                     FREE_SPINS_RECT.2 as usize,
                     FREE_SPINS_RECT.3 as usize,
                 );
-                assert!(inside(x, y, main) || inside(x, y, badge));
+                assert!(inside(x, y, main) || inside(x, y, badge) || inside(x,y,(AUTOPLAY_RECT.0 as usize,AUTOPLAY_RECT.1 as usize,AUTOPLAY_RECT.2 as usize,AUTOPLAY_RECT.3 as usize)));
                 assert!(inside(x, y, (108, 398, 252, 68)));
                 assert!((x as i32 - 233).pow(2) + (y as i32 - 233).pow(2) <= 233 * 233);
             }

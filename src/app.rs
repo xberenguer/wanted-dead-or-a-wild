@@ -27,6 +27,8 @@ pub const fn autoplay_presentation_ms(mode: Mode, phase: Phase) -> Option<u32> {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Screen {
     Game,
+    /// Original bonus-feature overview; one click continues with zero funds.
+    Splash,
     Startup,
     Credits,
     Menu,
@@ -190,7 +192,7 @@ impl App {
     fn fresh_preferences(mut self, saved_preferences: Option<&App>) -> Self {
         let app = &mut self;
         app.game.credits = 0;
-        app.screen = Screen::Startup;
+        app.screen = Screen::Splash;
         if let Some(saved) = saved_preferences {
             app.sound = saved.sound;
             app.music = saved.music;
@@ -355,6 +357,14 @@ impl App {
     /// Physical small grey/right button: menu and navigation.
     pub fn small_button(&mut self, hold: bool, now: u32) {
         match self.screen {
+            Screen::Splash => {
+                if hold {
+                    self.screen = Screen::Menu;
+                    self.selected = 11;
+                } else {
+                    self.screen = Screen::Game;
+                }
+            }
             Screen::Startup => {
                 if hold {
                     self.stop_autoplay();
@@ -432,6 +442,11 @@ impl App {
         words: &mut W,
     ) -> Result<(), W::Error> {
         match self.screen {
+            Screen::Splash => {
+                // Consume this input once. Neither a spin, credit edit nor
+                // autoplay may inherit the continue press (including a hold).
+                self.screen = Screen::Game;
+            }
             Screen::Startup => {
                 if self.open_credits(now) {
                     self.credit_input(if hold {

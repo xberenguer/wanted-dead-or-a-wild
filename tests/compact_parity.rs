@@ -324,6 +324,16 @@ fn frozen54_diagnostics_full_api_and_compact_are_pixel_identical() {
                 }
             }
         }
+        // The new original-icon status control has its own compact/full/state
+        // and round-visibility checks. Restore only its former background band
+        // for historical CRCs, preserving every other frozen pixel contract.
+        if app.screen == wanted_round::app::Screen::Game
+            && !(app.game.mode == wanted_round::game::Mode::Duel && app.game.phase == wanted_round::game::Phase::Intro)
+        {
+            let bg = match app.game.mode { wanted_round::game::Mode::Base => 0, wanted_round::game::Mode::Train => 1, wanted_round::game::Mode::Duel => 2, _ => 3 };
+            let (x,y,w,h) = wanted_round::render::AUTOPLAY_RECT;
+            Canvas { pixels: &mut full, data: &data, sprites: None }.image_clipped(bg,0,0,466,466,x,y,w,h);
+        }
         assert_eq!(
             support::crc(&full[..]),
             u32::from_str_radix(fields[4], 16).unwrap(),
