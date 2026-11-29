@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "scope": "Adopted public draw monomorphization for xtensa-esp32s3-none-elf, no_std and hardware FMA; compilation only, no production timing claim",
+  "source_sha256": "16749fb3cdf17e9bee583911e864e62d0fd9b235970757281568342b34333494",
+  "assembly_sha256": "31f0aef5f0a224c3a0883aaf117f26f794bc1b0de4e753eec14d8cbe841de24f",
+  "madd_instruction_count": 9
+}

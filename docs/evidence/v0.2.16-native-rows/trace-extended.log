@@ -1,0 +1,5 @@
+   Compiling wanted-gpu-separable-study v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/gpu-separable/host)
+    Finished `dev` profile [optimized] target(s) in 1.20s
+     Running `work/gpu-separable/host-build/debug/study`
+maximum_extent_cases=18
+{"passed":true,"scope":"Exact coordinate, UV words, order and sink-error comparison; host only","captured_admitted":223,"captured_rejected":122,"fragments":802757,"rows":30428,"constant_denominator_rows":7089,"constant_uv_axes":10426,"paid_fragments":138140,"paid_rows":3654,"paid_constant_denominator_rows":2343,"paid_constant_uv_axes":2015,"generated_admitted":3998,"edge_cases":17}

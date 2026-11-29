@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased renderer source work
+
+- Adopt exact covered-row evaluation with endpoint-certified constant values and the existing exact-word reciprocal cache in the experimental GPU profile. The native same-image comparison averaged 287.3 ms versus 408.3 ms (29.64% less CPU time), matching all 217,156 captured pixels in four passes. These encoded-atlas CPU measurements exclude complete artwork/Game/panel work and remain above the 30 FPS budget.
+- Pass 18 focused default/opt-in checks, including frozen-profile callback/UV/error regression, generated geometry and maximum extents. Restore and freshly verify exact normal v0.2.16 at saved 10% volume. Live Game is unchanged; clipping and wider GPU/art discrepancies remain open. [Evidence](docs/evidence/v0.2.16-native-rows/README.md).
+
 ## v0.2.16 — same-row autoplay icon
 
 - Place only the original autoplay/stop symbol immediately beside WIN, on the balance/bet/WIN row. Remove the extra AUTO/FOREVER text and lower autoplay row. Keep common money values and all17 bet choices at native16px size.

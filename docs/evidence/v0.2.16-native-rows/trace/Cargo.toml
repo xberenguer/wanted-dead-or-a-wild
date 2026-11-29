@@ -1,0 +1,15 @@
+[package]
+name="wanted-gpu-separable-study"
+version="0.0.0"
+edition="2024"
+[workspace]
+[dependencies]
+libm="=0.2.16"
+[features]
+gpu-profile-s3-fma=[]
+[profile.dev]
+opt-level=2
+debug=0
+[[bin]]
+name="study"
+path="main.rs"

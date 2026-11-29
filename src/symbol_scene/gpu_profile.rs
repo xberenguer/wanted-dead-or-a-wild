@@ -157,9 +157,6 @@ impl Edge {
     fn value(self, x: i32, y: i32) -> i32 {
         self.a * x + self.b * y + self.c
     }
-    fn inside(self, v: i32) -> bool {
-        v > 0 || (v == 0 && self.inclusive)
-    }
 }
 #[derive(Clone, Copy)]
 struct Plane {
@@ -316,35 +313,130 @@ impl Triangle {
     }
     /// No culling is performed. Only finite, fully clipped-in vertices are admitted.
     /// Empty scissors draw zero fragments. On error, discard the partial frame.
+    /// Retain the admitted FCR state throughout the draw. FP status flags are
+    /// outside the callback contract; endpoint evaluation can change them.
     pub fn draw<E>(
         &self,
-        mut visit: impl FnMut(usize, usize, [f32; 2]) -> Result<(), E>,
+        visit: impl FnMut(usize, usize, [f32; 2]) -> Result<(), E>,
     ) -> Result<usize, DrawError<E>> {
-        let mut fragments = 0;
-        for y in self.bounds[1]..self.bounds[3] {
-            let cy = y * 16 + 8;
-            let mut e = self.edges.map(|e| e.value(self.bounds[0] * 16 + 8, cy));
-            for x in self.bounds[0]..self.bounds[2] {
-                if (0..3).all(|i| self.edges[i].inside(e[i])) {
-                    let fx = x as f32 + 0.5 - self.origin[0];
-                    let fy = y as f32 + 0.5 - self.origin[1];
-                    let denominator = self.rhw.value(fx, fy);
-                    if !denominator.is_finite() || denominator <= 0. {
-                        return Err(DrawError::Profile(Error::NonFinite));
-                    }
-                    let rhw = 1. / denominator;
-                    let uv = self.uv.map(|v| v.value(fx, fy) * rhw);
-                    if !uv.into_iter().all(f32::is_finite) {
-                        return Err(DrawError::Profile(Error::NonFinite));
-                    }
-                    visit(x as usize, y as usize, uv).map_err(DrawError::Sink)?;
-                    fragments += 1;
-                }
-                for i in 0..3 {
-                    e[i] += self.edges[i].a * 16;
-                }
+        self.draw_rows(visit).map(|work| work.fragments)
+    }
+}
+
+#[derive(Default, Debug)]
+struct RowWork {
+    pub fragments: usize,
+    pub rows: usize,
+    pub constant_denominator_rows: usize,
+    pub constant_uv_axes: usize,
+    pub reciprocal_divides: usize,
+    pub reciprocal_reuses: usize,
+}
+fn exact_reciprocal(value: f32, last: &mut Option<(u32, f32)>, work: &mut RowWork) -> f32 {
+    let bits = value.to_bits();
+    if let Some((old, result)) = *last {
+        if old == bits {
+            return result;
+        }
+    }
+    let result = 1. / value;
+    *last = Some((bits, result));
+    work.reciprocal_divides += 1;
+    result
+}
+impl Triangle {
+    fn covered_span(&self, y: i32) -> Option<(i32, i32)> {
+        let base = self.bounds[0];
+        let mut left = base;
+        let mut right = self.bounds[2];
+        if left >= right {
+            return None;
+        }
+        for edge in self.edges {
+            let value = edge.value(base * 16 + 8, y * 16 + 8);
+            let threshold = i32::from(!edge.inclusive);
+            let step = edge.a * 16;
+            if step > 0 {
+                let numerator = threshold - value;
+                let first = numerator.div_euclid(step) + i32::from(numerator.rem_euclid(step) != 0);
+                left = left.max(base + first);
+            } else if step < 0 {
+                let last = (value - threshold).div_euclid(-step);
+                right = right.min(base + last + 1);
+            } else if value < threshold {
+                return None;
             }
         }
-        Ok(fragments)
+        (left < right).then_some((left, right))
+    }
+    /// Exact row evaluation with original pixel-expression fallback.
+    fn draw_rows<E>(
+        &self,
+        mut visit: impl FnMut(usize, usize, [f32; 2]) -> Result<(), E>,
+    ) -> Result<RowWork, DrawError<E>> {
+        let mut work = RowWork::default();
+        let mut last_reciprocal = None;
+        for y in self.bounds[1]..self.bounds[3] {
+            let Some((left, right)) = self.covered_span(y) else {
+                continue;
+            };
+            work.rows += 1;
+            let fy = y as f32 + 0.5 - self.origin[1];
+            let first_fx = left as f32 + 0.5 - self.origin[0];
+            let last_fx = (right - 1) as f32 + 0.5 - self.origin[0];
+            let first_denominator = self.rhw.value(first_fx, fy);
+            let last_denominator = self.rhw.value(last_fx, fy);
+            // Rounded FMA is monotone in x at fixed y. Equal positive endpoint
+            // words certify this whole covered span has the same denominator.
+            let row_rhw = if first_denominator.to_bits() == last_denominator.to_bits()
+                && first_denominator.is_finite()
+                && first_denominator > 0.
+            {
+                work.constant_denominator_rows += 1;
+                Some(exact_reciprocal(
+                    first_denominator,
+                    &mut last_reciprocal,
+                    &mut work,
+                ))
+            } else {
+                None
+            };
+            let row_uv = self.uv.map(|p| {
+                row_rhw.and_then(|rhw| {
+                    let a = p.value(first_fx, fy) * rhw;
+                    let b = p.value(last_fx, fy) * rhw;
+                    // Exclude zero to retain every signed-zero distinction. The
+                    // fallback evaluates each original expression at its pixel.
+                    if a.is_finite() && a != 0. && a.to_bits() == b.to_bits() {
+                        Some(a)
+                    } else {
+                        None
+                    }
+                })
+            });
+            work.constant_uv_axes += row_uv.iter().filter(|x| x.is_some()).count();
+            for x in left..right {
+                let fx = x as f32 + 0.5 - self.origin[0];
+                let rhw = if let Some(value) = row_rhw {
+                    value
+                } else {
+                    let d = self.rhw.value(fx, fy);
+                    if !d.is_finite() || d <= 0. {
+                        return Err(DrawError::Profile(Error::NonFinite));
+                    }
+                    exact_reciprocal(d, &mut last_reciprocal, &mut work)
+                };
+                let uv = core::array::from_fn(|i| {
+                    row_uv[i].unwrap_or_else(|| self.uv[i].value(fx, fy) * rhw)
+                });
+                if !uv.into_iter().all(f32::is_finite) {
+                    return Err(DrawError::Profile(Error::NonFinite));
+                }
+                visit(x as usize, y as usize, uv).map_err(DrawError::Sink)?;
+                work.fragments += 1;
+            }
+        }
+        work.reciprocal_reuses = work.fragments - work.reciprocal_divides;
+        Ok(work)
     }
 }

@@ -1,0 +1,12 @@
+[package]
+name="wanted-row-codegen"
+version="0.0.0"
+edition="2024"
+[workspace]
+[lib]
+path="lib.rs"
+[dependencies]
+wanted-round={path="../../../../",features=["gpu-profile-s3-fma"]}
+[profile.release]
+opt-level=3
+panic="abort"

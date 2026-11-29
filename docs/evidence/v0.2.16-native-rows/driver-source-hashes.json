@@ -1,0 +1,9 @@
+{
+  "control.py": "14233ced2b9f85e11ce0cfc67aefbd8ba3e99addfdcc9b964738148c72231c5d",
+  "collect.py": "56bbd7777da8b5bcdc5bf53a68162756c7e451c5503a7e2f45f4896aa273ec91",
+  "run.py": "e00dbebcd1dd4a6d98d46374258ca6c0c0bd83f9f5e336eae8a69d75642fa5c0",
+  "verify_restored.py": "92409315597c72728f68b7f170d61312a49a111f8aabae397fb04128e8a30392",
+  "test_control.py": "274a5814f432d6544133c6a562226e59d5e92fb90d29afd3b94f59353c6089a8",
+  "qa-pins.json": "44dbbbb37685d205b4b5c5b4b5e0257f50f7aa9baad4f3f6eefb86e41bbda8f7",
+  "trial-source.json": "012151c1e392dd74673ebed6641dccd95255ee211ffe535c5e2bee15bbd9fe55"
+}

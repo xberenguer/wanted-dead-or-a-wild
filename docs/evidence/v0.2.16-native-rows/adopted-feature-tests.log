@@ -1,0 +1,23 @@
+   Compiling wanted-round v0.2.16 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.19s
+     Running tests/gpu_profile.rs (work/gpu-separable/host-build/debug/deps/gpu_profile-9542a0c1f940ba8d)
+
+running 6 tests
+test rejected_inputs_are_distinct_and_extreme_scissors_are_clamped_safely ... ok
+test bounds_are_inclusive_and_the_source_clamp_is_retained ... ok
+test unsupported_rotation_and_invalid_repeat_are_not_silently_approximated ... ok
+test actual_original_transform_feedback_matches_all_12420_words ... ok
+test complete_paid_encoded_atlas_frame_matches_actual_original_linked_shader ... ok
+test two_triangles_share_edges_once_for_both_windings_and_non_square_extent ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
+
+     Running tests/gpu_profile_rows.rs (work/gpu-separable/host-build/debug/deps/gpu_profile_rows-a40f1ae230ddbdbd)
+
+running 3 tests
+test replayable_geometry_and_extreme_uv_errors_match ... ok
+test every_admitted_captured_callback_and_sink_error_matches_frozen_profile ... ok
+test maximum_extent_extreme_scissors_and_empty_spans_match ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.87s
+

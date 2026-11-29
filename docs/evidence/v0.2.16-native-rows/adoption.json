@@ -1,0 +1,9 @@
+{
+  "row_native_scope": "Private candidate including work counters; production timing not inferred",
+  "source_before_sha256": "fd1218bff53f20aa5700d7ffa9f67c3049d12bb925f9f13d42102806c9767a43",
+  "source_after_sha256": "16749fb3cdf17e9bee583911e864e62d0fd9b235970757281568342b34333494",
+  "copied_row_body_sha256": "c1f084433de89e96d7e250601700915c196ecaf2c2de2bb296af1df7cd1c0d32",
+  "adopted_after_native_pixels_and_timing_and_restoration": true,
+  "unformatted_source_after_sha256": "efda4a38c92e40242d6515ae00318f30f3bb1ca60397b8d1f784366d98222210",
+  "regression_test_sha256": "2b4d9f04088507db1d650077acc408e8dc414a9e09572ffb755a1ce68d447bb0"
+}

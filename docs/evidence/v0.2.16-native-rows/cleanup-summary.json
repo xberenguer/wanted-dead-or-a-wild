@@ -1,0 +1,18 @@
+{
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/gpu-separable/firmware-build",
+      "logical_bytes": 719703788,
+      "last_modified": 1795921182.9908392
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/gpu-separable/host-build",
+      "logical_bytes": 544947624,
+      "last_modified": 1795921114.131186
+    }
+  ],
+  "reclaimed_bytes": 1146880000,
+  "free_after_bytes": 9912320000,
+  "needed_artifacts_preserved": true,
+  "production_source_assets_or_device_backups_removed": false
+}
