@@ -1,0 +1,15 @@
+{"index":0,"painted":1656,"bytes":868624,"gpu_sha256":"27c3749b95b842cbb919b035c0072823a8c6b45541606e15a67e42ab131ee565"}
+{"index":25,"painted":9123,"bytes":868624,"gpu_sha256":"e80e1753453c1cef076c243a81f59afad7f84588880073c0d9f933dc841fd2c4"}
+{"index":50,"painted":3866,"bytes":868624,"gpu_sha256":"4f015a4bf00853ab882d55f44ead9aa7adad250f1486171e6c3d5a61343971f9"}
+{"index":75,"painted":0,"bytes":868624,"gpu_sha256":"c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8"}
+{"index":100,"painted":0,"bytes":868624,"gpu_sha256":"c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8"}
+{"index":125,"painted":980,"bytes":868624,"gpu_sha256":"fc31b77dfd9e279755cc0f444361f3ae42ad0428895c8b783752ec4e70486371"}
+{"index":150,"painted":0,"bytes":868624,"gpu_sha256":"c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8"}
+{"index":175,"painted":61,"bytes":868624,"gpu_sha256":"2f8d85a39db564111b951cdb3f7c181c7b83b764d7d5c9ae9359ac97d4af0d1f"}
+{"index":200,"painted":0,"bytes":868624,"gpu_sha256":"c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8"}
+{"index":225,"painted":15,"bytes":868624,"gpu_sha256":"fb6fa415cdbeb0dc8b0d340b562a29002401609594cf0e5d40c868f1039753fd"}
+{"index":250,"painted":3,"bytes":868624,"gpu_sha256":"1657971927040ae5ab53e2130e5d6b1c7364775c3be39d83dc730a1975e22c79"}
+{"index":275,"painted":118,"bytes":868624,"gpu_sha256":"ca071e74e51599d343395a07b1660d3f5b96313621136cd8790f98031620d177"}
+{"index":300,"painted":0,"bytes":868624,"gpu_sha256":"c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8"}
+{"index":325,"painted":2507,"bytes":868624,"gpu_sha256":"d1126a20fa95ba6b3e67ca970546c8a7be7b2607eabda66265861dbd795027c7"}
+{"completed":true,"cases":345,"subpixel_bits":4,"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)","version":"WebGL 2.0 (OpenGL ES 3.0 Chromium)","browser":"158.0.8127.88"}

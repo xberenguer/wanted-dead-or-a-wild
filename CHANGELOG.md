@@ -2,6 +2,8 @@
 
 ## Unreleased renderer source work
 
+- Add a separate positive-w six-plane clipping API while retaining strict Triangle admission. All 345 recorded cases render with zero coverage differences; three adjacent-texel differences remain. Fourteen declared six-plane controls match every pixel. Pass 26 focused default/FMA checks and no_std S3 compilation; this remains source-only experimental work, with no new flash. [Evidence](docs/evidence/v0.2.16-gpu-clipping/README.md).
+
 - Adopt exact covered-row evaluation with endpoint-certified constant values and the existing exact-word reciprocal cache in the experimental GPU profile. The native same-image comparison averaged 287.3 ms versus 408.3 ms (29.64% less CPU time), matching all 217,156 captured pixels in four passes. These encoded-atlas CPU measurements exclude complete artwork/Game/panel work and remain above the 30 FPS budget.
 - Pass 18 focused default/opt-in checks, including frozen-profile callback/UV/error regression, generated geometry and maximum extents. Restore and freshly verify exact normal v0.2.16 at saved 10% volume. Live Game is unchanged; clipping and wider GPU/art discrepancies remain open. [Evidence](docs/evidence/v0.2.16-native-rows/README.md).
 

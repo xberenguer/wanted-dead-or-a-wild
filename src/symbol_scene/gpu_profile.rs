@@ -4,10 +4,12 @@
 // bounded Rust/no_std implementation, callbacks and explicit admission errors.
 //! Experimental measured software-ANGLE profile for one captured linked tile shader.
 //! This is NOT the live Game renderer or a universal original-GPU precision model.
-//! No rotation, clipping, depth/stencil, texture filtering or pass ownership is
-//! implemented here. Callers must retain those stages and discard partial output
-//! after a draw error. The wider captured address oracle still has one mismatch.
+//! The strict Triangle path does not clip; clipping::Primitive adds bounded
+//! positive-w polygon coverage. UV rotation, depth/stencil, filtering and pass
+//! ownership remain external. Discard partial output after a draw error. The
+//! broader clipping/address oracle retains three texel-address differences.
 
+pub mod clipping;
 mod fma;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -257,56 +259,11 @@ impl Triangle {
             ((max(0) + 8) / 16).min(scissor[2]).min(extent[0] as i32),
             ((max(1) + 8) / 16).min(scissor[3]).min(extent[1] as i32),
         ];
-        // Public SwiftShader setup math, under Apache2: SetupRoutine.cpp setupGradient.
-        // Match its rotation order: minimumY, then maximumW, retaining original order.
-        let mut sorted = original;
-        let miny = sorted
-            .iter()
-            .map(|v| v.clip_y)
-            .fold(f32::INFINITY, f32::min);
-        let low1 = sorted[1].clip_y == miny;
-        let low2 = sorted[2].clip_y == miny;
-        if low1 {
-            sorted.rotate_left(1);
-        }
-        if low2 {
-            sorted.rotate_right(1);
-        }
-        let maxw = sorted.iter().map(|v| v.w).fold(f32::NEG_INFINITY, f32::max);
-        let max1 = sorted[1].w == maxw;
-        let max2 = sorted[2].w == maxw;
-        if max1 {
-            sorted.rotate_left(1);
-        }
-        if max2 {
-            sorted.rotate_right(1);
-        }
-        let [a, b, c] = sorted;
-        let x1 = b.w * ((b.p[0] - a.p[0]) as f32 / 16.);
-        let y1 = b.w * ((b.p[1] - a.p[1]) as f32 / 16.);
-        let x2 = c.w * ((c.p[0] - a.p[0]) as f32 / 16.);
-        let y2 = c.w * ((c.p[1] - a.p[1]) as f32 / 16.);
-        let inv = 1. / (x1 * y2 - x2 * y1);
-        let r0 = 1. / a.w;
-        let d = inv * r0;
-        let m = [
-            [(y1 * c.w - y2 * b.w) * d, (x2 * b.w - x1 * c.w) * d, r0],
-            [y2 * inv, -x2 * inv, 0.],
-            [-y1 * inv, x1 * inv, 0.],
-        ];
-        let rhw = plane([1.; 3], m);
-        let uv = core::array::from_fn(|i| plane([a.uv[i], b.uv[i], c.uv[i]], m));
-        if ![rhw, uv[0], uv[1]]
-            .into_iter()
-            .flat_map(|v| [v.a, v.b, v.c])
-            .all(f32::is_finite)
-        {
-            return Err(Error::NonFinite);
-        }
+        let (origin, rhw, uv) = setup_planes(original)?;
         Ok(Self {
             edges,
             bounds,
-            origin: [a.p[0] as f32 / 16., a.p[1] as f32 / 16.],
+            origin,
             rhw,
             uv,
         })
@@ -372,12 +329,19 @@ impl Triangle {
     /// Exact row evaluation with original pixel-expression fallback.
     fn draw_rows<E>(
         &self,
+        visit: impl FnMut(usize, usize, [f32; 2]) -> Result<(), E>,
+    ) -> Result<RowWork, DrawError<E>> {
+        self.draw_rows_in(|y| self.covered_span(y), visit)
+    }
+    fn draw_rows_in<E>(
+        &self,
+        spans: impl Fn(i32) -> Option<(i32, i32)>,
         mut visit: impl FnMut(usize, usize, [f32; 2]) -> Result<(), E>,
     ) -> Result<RowWork, DrawError<E>> {
         let mut work = RowWork::default();
         let mut last_reciprocal = None;
         for y in self.bounds[1]..self.bounds[3] {
-            let Some((left, right)) = self.covered_span(y) else {
+            let Some((left, right)) = spans(y) else {
                 continue;
             };
             work.rows += 1;
@@ -439,4 +403,54 @@ impl Triangle {
         work.reciprocal_reuses = work.fragments - work.reciprocal_divides;
         Ok(work)
     }
+}
+
+fn setup_planes(original: [Screen; 3]) -> Result<([f32; 2], Plane, [Plane; 2]), Error> {
+    // Public SwiftShader setup math, under Apache2: SetupRoutine.cpp setupGradient.
+    // Match its rotation order: minimumY, then maximumW, retaining original order.
+    let mut sorted = original;
+    let miny = sorted
+        .iter()
+        .map(|v| v.clip_y)
+        .fold(f32::INFINITY, f32::min);
+    let low1 = sorted[1].clip_y == miny;
+    let low2 = sorted[2].clip_y == miny;
+    if low1 {
+        sorted.rotate_left(1);
+    }
+    if low2 {
+        sorted.rotate_right(1);
+    }
+    let maxw = sorted.iter().map(|v| v.w).fold(f32::NEG_INFINITY, f32::max);
+    let max1 = sorted[1].w == maxw;
+    let max2 = sorted[2].w == maxw;
+    if max1 {
+        sorted.rotate_left(1);
+    }
+    if max2 {
+        sorted.rotate_right(1);
+    }
+    let [a, b, c] = sorted;
+    let x1 = b.w * ((b.p[0] - a.p[0]) as f32 / 16.);
+    let y1 = b.w * ((b.p[1] - a.p[1]) as f32 / 16.);
+    let x2 = c.w * ((c.p[0] - a.p[0]) as f32 / 16.);
+    let y2 = c.w * ((c.p[1] - a.p[1]) as f32 / 16.);
+    let inv = 1. / (x1 * y2 - x2 * y1);
+    let r0 = 1. / a.w;
+    let d = inv * r0;
+    let m = [
+        [(y1 * c.w - y2 * b.w) * d, (x2 * b.w - x1 * c.w) * d, r0],
+        [y2 * inv, -x2 * inv, 0.],
+        [-y1 * inv, x1 * inv, 0.],
+    ];
+    let rhw = plane([1.; 3], m);
+    let uv = core::array::from_fn(|i| plane([a.uv[i], b.uv[i], c.uv[i]], m));
+    if ![rhw, uv[0], uv[1]]
+        .into_iter()
+        .flat_map(|v| [v.a, v.b, v.c])
+        .all(f32::is_finite)
+    {
+        return Err(Error::NonFinite);
+    }
+    Ok(([a.p[0] as f32 / 16., a.p[1] as f32 / 16.], rhw, uv))
 }

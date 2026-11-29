@@ -1,0 +1,2 @@
+{"index":0,"painted":138384,"bytes":868624,"gpu_sha256":"1f5b16fa3e7ae03d9a6b7bca6ca467248e8d6db799af75f36e7c07478ac89698"}
+{"completed":true,"cases":14,"subpixel_bits":4,"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)","version":"WebGL 2.0 (OpenGL ES 3.0 Chromium)","browser":"158.0.8127.88"}

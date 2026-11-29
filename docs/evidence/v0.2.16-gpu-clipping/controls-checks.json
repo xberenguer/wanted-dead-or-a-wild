@@ -1,0 +1,111 @@
+{
+  "subpixel_bits": 4,
+  "logs": [
+    {
+      "program": "b909e20a2bbb9901ae393f68252dc49a",
+      "stage": "vertex",
+      "compiled": true,
+      "log": ""
+    },
+    {
+      "program": "b909e20a2bbb9901ae393f68252dc49a",
+      "stage": "fragment",
+      "compiled": true,
+      "log": ""
+    }
+  ],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "browser_version": "158.0.8127.88",
+  "scope": "14 controlled six-plane cases rendered through the original linked shader; not original gameplay poses; encoded RGBA8 NEAREST atlas, no original artwork/Game/server/device FPS claim",
+  "pipeline_sha256": "3a47617cd7fa41059d96d5e1c5668436f05ad041ed9ca829e4d608f74a51cc03",
+  "script_sha256": "9870cb0c445fc0f279bb4451cbc500d4d1927abf1fa3d2f0fa2f9375a984bf2d",
+  "original_client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "webgl2": true,
+  "cases": [
+    {
+      "index": 0,
+      "painted": 138384,
+      "bytes": 868624,
+      "gpu_sha256": "1f5b16fa3e7ae03d9a6b7bca6ca467248e8d6db799af75f36e7c07478ac89698"
+    },
+    {
+      "index": 1,
+      "painted": 69192,
+      "bytes": 868624,
+      "gpu_sha256": "da818aece20c6f2aca32979c748d37369cb4ad156a97f083471960924d1e64e0"
+    },
+    {
+      "index": 2,
+      "painted": 69192,
+      "bytes": 868624,
+      "gpu_sha256": "13d386c57d710aa163d1dcd5da42d9a13530a396435536ea49a860db4d9de569"
+    },
+    {
+      "index": 3,
+      "painted": 69192,
+      "bytes": 868624,
+      "gpu_sha256": "0eb519b225ebb34b6e60d3ee2929edd0d81ec1077749f5a93314bae2e8c5fd32"
+    },
+    {
+      "index": 4,
+      "painted": 69192,
+      "bytes": 868624,
+      "gpu_sha256": "f3c2b522685179c539ed6e272d75fdbba500793d65f3ff96dcba2d99af1e2406"
+    },
+    {
+      "index": 5,
+      "painted": 54289,
+      "bytes": 868624,
+      "gpu_sha256": "01353b1b5cba067a7f234a7153d709dc94a8b5435148687676ed5606883c16ba"
+    },
+    {
+      "index": 6,
+      "painted": 103788,
+      "bytes": 868624,
+      "gpu_sha256": "4fcb00b919e3c1c81a91b78ff3c97ee01c7aa93cf2a813e51aa03d42c70aa352"
+    },
+    {
+      "index": 7,
+      "painted": 103788,
+      "bytes": 868624,
+      "gpu_sha256": "aee1e4da02c5d5d8b2b9e93b475de087b30c6b93b91b3fa080ab279f326e2bb6"
+    },
+    {
+      "index": 8,
+      "painted": 69192,
+      "bytes": 868624,
+      "gpu_sha256": "746b28ee5853534062087994324472f1d8fd89a310e86c890fb18e61467d89d5"
+    },
+    {
+      "index": 9,
+      "painted": 86676,
+      "bytes": 868624,
+      "gpu_sha256": "866f715c0bda5ac402799c4aece12fff3c04014b766cffb8cbd52d2fe3f88fa7"
+    },
+    {
+      "index": 10,
+      "painted": 0,
+      "bytes": 868624,
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8"
+    },
+    {
+      "index": 11,
+      "painted": 0,
+      "bytes": 868624,
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8"
+    },
+    {
+      "index": 12,
+      "painted": 138384,
+      "bytes": 868624,
+      "gpu_sha256": "1f5b16fa3e7ae03d9a6b7bca6ca467248e8d6db799af75f36e7c07478ac89698"
+    },
+    {
+      "index": 13,
+      "painted": 138384,
+      "bytes": 868624,
+      "gpu_sha256": "1f5b16fa3e7ae03d9a6b7bca6ca467248e8d6db799af75f36e7c07478ac89698"
+    }
+  ]
+}

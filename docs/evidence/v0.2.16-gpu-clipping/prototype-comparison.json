@@ -1,0 +1,3512 @@
+{
+  "scope": "Work-only full polygon coverage with original triangle interpolation, all345 cases including122 viewport crossings; no art/Game/native FPS claim",
+  "frames": 345,
+  "compared_pixels": 74918820,
+  "missing": 0,
+  "differing_pixels": 3,
+  "coverage_differences": 0,
+  "formerly_clipped_differences": 2,
+  "cases": [
+    {
+      "index": 0,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "27c3749b95b842cbb919b035c0072823a8c6b45541606e15a67e42ab131ee565",
+      "gpu_sha256": "27c3749b95b842cbb919b035c0072823a8c6b45541606e15a67e42ab131ee565",
+      "examples": []
+    },
+    {
+      "index": 1,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "1e885123c8066355b2c6d89ecec083fbc514b96e9c0c11e591fb5d97f1d2562c",
+      "gpu_sha256": "1e885123c8066355b2c6d89ecec083fbc514b96e9c0c11e591fb5d97f1d2562c",
+      "examples": []
+    },
+    {
+      "index": 2,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "b8858f37c51ba1a46f5473337a6bab8adf770b7c37ef5bcbc9901ec8ae4bb904",
+      "gpu_sha256": "b8858f37c51ba1a46f5473337a6bab8adf770b7c37ef5bcbc9901ec8ae4bb904",
+      "examples": []
+    },
+    {
+      "index": 3,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "d1d22c5560feba420f7172fd76c2b2c1ca0c2f8e54d50a0328c6172fbace372c",
+      "gpu_sha256": "d1d22c5560feba420f7172fd76c2b2c1ca0c2f8e54d50a0328c6172fbace372c",
+      "examples": []
+    },
+    {
+      "index": 4,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "f8378a46dd4e5a39a876f29ba1abd1415afaa8b6f26cd9a88b0eab8c58f2b6b6",
+      "gpu_sha256": "f8378a46dd4e5a39a876f29ba1abd1415afaa8b6f26cd9a88b0eab8c58f2b6b6",
+      "examples": []
+    },
+    {
+      "index": 5,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "0f9d1d5b4f9a246f76fc12b87874d0da19033adb07f42edc609b44b5e03e85c2",
+      "gpu_sha256": "0f9d1d5b4f9a246f76fc12b87874d0da19033adb07f42edc609b44b5e03e85c2",
+      "examples": []
+    },
+    {
+      "index": 6,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "79e404de5e70a25e2f7b78fc889dcc82ade10bed57d2c52f2e2008c7c437171f",
+      "gpu_sha256": "79e404de5e70a25e2f7b78fc889dcc82ade10bed57d2c52f2e2008c7c437171f",
+      "examples": []
+    },
+    {
+      "index": 7,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "3c24c4a37ec47c90bd97ccbbe3822b882336172c8bdb927d43fc2a784bb472dd",
+      "gpu_sha256": "3c24c4a37ec47c90bd97ccbbe3822b882336172c8bdb927d43fc2a784bb472dd",
+      "examples": []
+    },
+    {
+      "index": 8,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "010a4a326e26009145ff89b4d6d4f27d307cd4b3803733af4d284f5d79b845d2",
+      "gpu_sha256": "010a4a326e26009145ff89b4d6d4f27d307cd4b3803733af4d284f5d79b845d2",
+      "examples": []
+    },
+    {
+      "index": 9,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "612bbcd90ddd6698556b865bfa5690b04aa64d42cbc23dd47d17cead4ee45307",
+      "gpu_sha256": "612bbcd90ddd6698556b865bfa5690b04aa64d42cbc23dd47d17cead4ee45307",
+      "examples": []
+    },
+    {
+      "index": 10,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "6c13e3f0f7ffe2e23f1f7696a393a0cfe29d9ab666debd7fca5226265bc29419",
+      "gpu_sha256": "6c13e3f0f7ffe2e23f1f7696a393a0cfe29d9ab666debd7fca5226265bc29419",
+      "examples": []
+    },
+    {
+      "index": 11,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "7f2b2be364cb5b2d1fe857344c680f78139e5440dc593b6ff659d2cb000d3392",
+      "gpu_sha256": "7f2b2be364cb5b2d1fe857344c680f78139e5440dc593b6ff659d2cb000d3392",
+      "examples": []
+    },
+    {
+      "index": 12,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "d5972a125cdb25cc4f3ecdea3e13fb4f342012a66a171293995560e94156ac27",
+      "gpu_sha256": "d5972a125cdb25cc4f3ecdea3e13fb4f342012a66a171293995560e94156ac27",
+      "examples": []
+    },
+    {
+      "index": 13,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "a33e76b5573a76b91cdb456204f661b0c735a1c7dae073355d5bbdd6d514e278",
+      "gpu_sha256": "a33e76b5573a76b91cdb456204f661b0c735a1c7dae073355d5bbdd6d514e278",
+      "examples": []
+    },
+    {
+      "index": 14,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "d210f70fd9a619605d5d87920369bd25b8686e9fe4c51515276356a8c811ec36",
+      "gpu_sha256": "d210f70fd9a619605d5d87920369bd25b8686e9fe4c51515276356a8c811ec36",
+      "examples": []
+    },
+    {
+      "index": 15,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "9c75a38e3776704598006593dce0202157efaf41f754155021ec18b61f1fdc28",
+      "gpu_sha256": "9c75a38e3776704598006593dce0202157efaf41f754155021ec18b61f1fdc28",
+      "examples": []
+    },
+    {
+      "index": 16,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "0259fd3984f8a6dd25d5aa068a41c44dab85bab1e282f774a7f994026d575b1d",
+      "gpu_sha256": "0259fd3984f8a6dd25d5aa068a41c44dab85bab1e282f774a7f994026d575b1d",
+      "examples": []
+    },
+    {
+      "index": 17,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "3302aa4f4582d8521dd41ccaed61f2dfeed6b3ee9d2202606211397f76be8650",
+      "gpu_sha256": "3302aa4f4582d8521dd41ccaed61f2dfeed6b3ee9d2202606211397f76be8650",
+      "examples": []
+    },
+    {
+      "index": 18,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "e388ad48c9694c2f2392531179a4afc1a30b871acf2b489188fcc672c33e701e",
+      "gpu_sha256": "e388ad48c9694c2f2392531179a4afc1a30b871acf2b489188fcc672c33e701e",
+      "examples": []
+    },
+    {
+      "index": 19,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "e746970a60e26227bcec459f9228e66c4d4f633c91bb95a7ef51305af215f0d6",
+      "gpu_sha256": "e746970a60e26227bcec459f9228e66c4d4f633c91bb95a7ef51305af215f0d6",
+      "examples": []
+    },
+    {
+      "index": 20,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "d5a6e174c278eacd8f385d7be3998b8537a556fa37c5a05e256e8a1312317a06",
+      "gpu_sha256": "d5a6e174c278eacd8f385d7be3998b8537a556fa37c5a05e256e8a1312317a06",
+      "examples": []
+    },
+    {
+      "index": 21,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "df28092c2e2d156d06dd75c18f0a0ed63bd0bf5541974f325289902b6e4570da",
+      "gpu_sha256": "df28092c2e2d156d06dd75c18f0a0ed63bd0bf5541974f325289902b6e4570da",
+      "examples": []
+    },
+    {
+      "index": 22,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "acc241e8b99fe8db2d597d1f77f1d2db6a61376194ec65f8c1a17dfde70b040d",
+      "gpu_sha256": "acc241e8b99fe8db2d597d1f77f1d2db6a61376194ec65f8c1a17dfde70b040d",
+      "examples": []
+    },
+    {
+      "index": 23,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "eb3356580a72a4c1875dfb0e3f79c744df007cbdba294ac2cb6a5c45e2b5027b",
+      "gpu_sha256": "eb3356580a72a4c1875dfb0e3f79c744df007cbdba294ac2cb6a5c45e2b5027b",
+      "examples": []
+    },
+    {
+      "index": 24,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "26ee6a13fbfffe3de616bb2e88abd49e78fd236648375796619ea27516d38cae",
+      "gpu_sha256": "26ee6a13fbfffe3de616bb2e88abd49e78fd236648375796619ea27516d38cae",
+      "examples": []
+    },
+    {
+      "index": 25,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "e80e1753453c1cef076c243a81f59afad7f84588880073c0d9f933dc841fd2c4",
+      "gpu_sha256": "e80e1753453c1cef076c243a81f59afad7f84588880073c0d9f933dc841fd2c4",
+      "examples": []
+    },
+    {
+      "index": 26,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "3ca6470fb060258a4e1d0b09c61bf686946d7f725f3171f750b73625611678d9",
+      "gpu_sha256": "3ca6470fb060258a4e1d0b09c61bf686946d7f725f3171f750b73625611678d9",
+      "examples": []
+    },
+    {
+      "index": 27,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "67f0772ce5629df512fd12f3a584c3c3da380bb7ddf219e5ec6ca7a5b41b2a4d",
+      "gpu_sha256": "67f0772ce5629df512fd12f3a584c3c3da380bb7ddf219e5ec6ca7a5b41b2a4d",
+      "examples": []
+    },
+    {
+      "index": 28,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 29,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "684cac9f9bfcdff9c5ac82056549fbe5e868d1bc13d1f132b608cc8ec4dec3af",
+      "gpu_sha256": "684cac9f9bfcdff9c5ac82056549fbe5e868d1bc13d1f132b608cc8ec4dec3af",
+      "examples": []
+    },
+    {
+      "index": 30,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "3d2e330ba4b025732c335854813abdacbf3f4a5ec3161251c0ce237ff559bc14",
+      "gpu_sha256": "3d2e330ba4b025732c335854813abdacbf3f4a5ec3161251c0ce237ff559bc14",
+      "examples": []
+    },
+    {
+      "index": 31,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "38a2c4402ddb3b1eed499bed414c7b0c30b9c0390bdf09f093c4f073faf9d7af",
+      "gpu_sha256": "38a2c4402ddb3b1eed499bed414c7b0c30b9c0390bdf09f093c4f073faf9d7af",
+      "examples": []
+    },
+    {
+      "index": 32,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 33,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "e9e0f3ef2fb018a3dc5034fb2970d4334cea36a4bb95c61956ef7a6c3277708d",
+      "gpu_sha256": "e9e0f3ef2fb018a3dc5034fb2970d4334cea36a4bb95c61956ef7a6c3277708d",
+      "examples": []
+    },
+    {
+      "index": 34,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "4c3c389e7b27b6826a4abff61f58cc2fd4687563a87eed35030ca8ac45b18591",
+      "gpu_sha256": "4c3c389e7b27b6826a4abff61f58cc2fd4687563a87eed35030ca8ac45b18591",
+      "examples": []
+    },
+    {
+      "index": 35,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "b750cbf136c10cf462bd2fa37d74c8564555e4029a6cd0c3142f0c28688985d0",
+      "gpu_sha256": "b750cbf136c10cf462bd2fa37d74c8564555e4029a6cd0c3142f0c28688985d0",
+      "examples": []
+    },
+    {
+      "index": 36,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 37,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "52682707796acf0295ca6b9c388274d563a66e88ccb8fa846faeb0a59cd6f6d1",
+      "gpu_sha256": "52682707796acf0295ca6b9c388274d563a66e88ccb8fa846faeb0a59cd6f6d1",
+      "examples": []
+    },
+    {
+      "index": 38,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "9d9e96edc79fde69e0f764516e18bd6cb443a9b6ee2c2e32c7756b97c8ac1517",
+      "gpu_sha256": "9d9e96edc79fde69e0f764516e18bd6cb443a9b6ee2c2e32c7756b97c8ac1517",
+      "examples": []
+    },
+    {
+      "index": 39,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "f94cb768d862c8e26059ea7bb4ee07e904709b15a963fe333450f2d821d5648d",
+      "gpu_sha256": "f94cb768d862c8e26059ea7bb4ee07e904709b15a963fe333450f2d821d5648d",
+      "examples": []
+    },
+    {
+      "index": 40,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 41,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "00408b34edb4594ef5cf40c3f91ccb3210670eb46bfb4adac7d32670c7180bcd",
+      "gpu_sha256": "00408b34edb4594ef5cf40c3f91ccb3210670eb46bfb4adac7d32670c7180bcd",
+      "examples": []
+    },
+    {
+      "index": 42,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "8fc913c0b98aa1b39d2f92eb21be7e4fc389e67c7f46882cdb007f13d5cec8bb",
+      "gpu_sha256": "8fc913c0b98aa1b39d2f92eb21be7e4fc389e67c7f46882cdb007f13d5cec8bb",
+      "examples": []
+    },
+    {
+      "index": 43,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "1043f2bacb2a07b36c74f8455f964ef54af2eed6e932a1e02c4b3e88e9c90bb7",
+      "gpu_sha256": "1043f2bacb2a07b36c74f8455f964ef54af2eed6e932a1e02c4b3e88e9c90bb7",
+      "examples": []
+    },
+    {
+      "index": 44,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 45,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "51838937136ef85c6cbdb855b290a1e284547bf42b9b3ea29cd49a790071b7b7",
+      "gpu_sha256": "51838937136ef85c6cbdb855b290a1e284547bf42b9b3ea29cd49a790071b7b7",
+      "examples": []
+    },
+    {
+      "index": 46,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "5f06db63ea53b421ded67e6dc35dd063a94e50dff7f69b59bcbbf2b789a7bf78",
+      "gpu_sha256": "5f06db63ea53b421ded67e6dc35dd063a94e50dff7f69b59bcbbf2b789a7bf78",
+      "examples": []
+    },
+    {
+      "index": 47,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "33bc8ef641503f2b4b81b328e5b950aafe546a0f0065aa5faa4cd79725874ee3",
+      "gpu_sha256": "33bc8ef641503f2b4b81b328e5b950aafe546a0f0065aa5faa4cd79725874ee3",
+      "examples": []
+    },
+    {
+      "index": 48,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 49,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "7b77387ff73580af575503ff15075495a3175ea3852ed553aebeb0f7ad3c4b9e",
+      "gpu_sha256": "7b77387ff73580af575503ff15075495a3175ea3852ed553aebeb0f7ad3c4b9e",
+      "examples": []
+    },
+    {
+      "index": 50,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "4f015a4bf00853ab882d55f44ead9aa7adad250f1486171e6c3d5a61343971f9",
+      "gpu_sha256": "4f015a4bf00853ab882d55f44ead9aa7adad250f1486171e6c3d5a61343971f9",
+      "examples": []
+    },
+    {
+      "index": 51,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "56aa56029b27e5c8bad28134585e5938bc341e6c2d3500deb5e69acf5cfb729c",
+      "gpu_sha256": "56aa56029b27e5c8bad28134585e5938bc341e6c2d3500deb5e69acf5cfb729c",
+      "examples": []
+    },
+    {
+      "index": 52,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 53,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "d4c1b5ab53ed9c9aba62c5d6b927f6d16920ba6f007db8eb58f262cf98a9f41c",
+      "gpu_sha256": "d4c1b5ab53ed9c9aba62c5d6b927f6d16920ba6f007db8eb58f262cf98a9f41c",
+      "examples": []
+    },
+    {
+      "index": 54,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "99f5bd12fc39fb0cddfa606774a8fb22ab946d469bebf19f4d39cc3ab5c6b0d1",
+      "gpu_sha256": "99f5bd12fc39fb0cddfa606774a8fb22ab946d469bebf19f4d39cc3ab5c6b0d1",
+      "examples": []
+    },
+    {
+      "index": 55,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "2cfd998da5d1fc1cea9f2a8f176a18f6d8312a46effe4e25c1919a9548920ffb",
+      "gpu_sha256": "2cfd998da5d1fc1cea9f2a8f176a18f6d8312a46effe4e25c1919a9548920ffb",
+      "examples": []
+    },
+    {
+      "index": 56,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 57,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "dcaa1cfc9094fc88bf789b520a09f821c22f0ff0377fe5276786bd4e76e12eaa",
+      "gpu_sha256": "dcaa1cfc9094fc88bf789b520a09f821c22f0ff0377fe5276786bd4e76e12eaa",
+      "examples": []
+    },
+    {
+      "index": 58,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "17b5f0092454192ab14bdb0abdc5d31c1703fa1ec755daae9b10b94c3485fb76",
+      "gpu_sha256": "17b5f0092454192ab14bdb0abdc5d31c1703fa1ec755daae9b10b94c3485fb76",
+      "examples": []
+    },
+    {
+      "index": 59,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "6f4b085aa7ed0475bbc710ec39a85b180ff14de77e1d64e6d3c0c791d9080f5c",
+      "gpu_sha256": "6f4b085aa7ed0475bbc710ec39a85b180ff14de77e1d64e6d3c0c791d9080f5c",
+      "examples": []
+    },
+    {
+      "index": 60,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 61,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "56aae6c19bbab3f65ff5e567287db917ab963cd6f28ed1824e0b549134fba12f",
+      "gpu_sha256": "56aae6c19bbab3f65ff5e567287db917ab963cd6f28ed1824e0b549134fba12f",
+      "examples": []
+    },
+    {
+      "index": 62,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 63,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 64,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 65,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "09737847d01afb95ba93f633437bea750360b20058e851c137a317a5daea5d20",
+      "gpu_sha256": "09737847d01afb95ba93f633437bea750360b20058e851c137a317a5daea5d20",
+      "examples": []
+    },
+    {
+      "index": 66,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "2bd6c16492fa627d8759501bac2cac9ebdaafa0c88bcc77688e7ec435be36a95",
+      "gpu_sha256": "2bd6c16492fa627d8759501bac2cac9ebdaafa0c88bcc77688e7ec435be36a95",
+      "examples": []
+    },
+    {
+      "index": 67,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "ad6ef504e612f647830bf487d6738651b1632a818c361019d783290dc46535ac",
+      "gpu_sha256": "ad6ef504e612f647830bf487d6738651b1632a818c361019d783290dc46535ac",
+      "examples": []
+    },
+    {
+      "index": 68,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 69,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "19fdae160cbdeb5afa41ecbba69c0550edbe50d541ece6502eb8261d7bba0ca2",
+      "gpu_sha256": "19fdae160cbdeb5afa41ecbba69c0550edbe50d541ece6502eb8261d7bba0ca2",
+      "examples": []
+    },
+    {
+      "index": 70,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "5d4758c739e946a4b04b838b5f40220f1f70a7839ecaf9f0c4ae1333ea3de536",
+      "gpu_sha256": "5d4758c739e946a4b04b838b5f40220f1f70a7839ecaf9f0c4ae1333ea3de536",
+      "examples": []
+    },
+    {
+      "index": 71,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 72,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 73,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "4ca868c59a31039773e8f28ffba0a5e73c8f6fd4810e0fe044a05be8d0a6d6ac",
+      "gpu_sha256": "4ca868c59a31039773e8f28ffba0a5e73c8f6fd4810e0fe044a05be8d0a6d6ac",
+      "examples": []
+    },
+    {
+      "index": 74,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "b22321b6a23b2eaf98289b09012ff5c4e13a84797ca9863702180e1561e02731",
+      "gpu_sha256": "b22321b6a23b2eaf98289b09012ff5c4e13a84797ca9863702180e1561e02731",
+      "examples": []
+    },
+    {
+      "index": 75,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 76,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 77,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "87f2054fb559fa1755d3e7796c73bf1b7181222c3e738abb069015aa3a7ef13f",
+      "gpu_sha256": "87f2054fb559fa1755d3e7796c73bf1b7181222c3e738abb069015aa3a7ef13f",
+      "examples": []
+    },
+    {
+      "index": 78,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "9a6896dde8e5b3d40dfb6c4c869f25f3e7e8049f52163711c02d6eb2e39fa751",
+      "gpu_sha256": "9a6896dde8e5b3d40dfb6c4c869f25f3e7e8049f52163711c02d6eb2e39fa751",
+      "examples": []
+    },
+    {
+      "index": 79,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "2969c861e5c4dd9f4fc35ae235ba0e8d3085bcbb6e09c155a1fed86e0916fef5",
+      "gpu_sha256": "2969c861e5c4dd9f4fc35ae235ba0e8d3085bcbb6e09c155a1fed86e0916fef5",
+      "examples": []
+    },
+    {
+      "index": 80,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 81,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "9d3f0a53eebf71bc9119dfaa5f86888976a5324bf2a8104ec172ce8fb5c062d1",
+      "gpu_sha256": "9d3f0a53eebf71bc9119dfaa5f86888976a5324bf2a8104ec172ce8fb5c062d1",
+      "examples": []
+    },
+    {
+      "index": 82,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "f576ad9b5ca3a4bc9ca9bb1e457db45b317a86b63e70c856b33a330558abd3b7",
+      "gpu_sha256": "f576ad9b5ca3a4bc9ca9bb1e457db45b317a86b63e70c856b33a330558abd3b7",
+      "examples": []
+    },
+    {
+      "index": 83,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "34d0eb2b1570e4c531012f11664df22697d1c0dffb66ebc8cbc468598559c130",
+      "gpu_sha256": "34d0eb2b1570e4c531012f11664df22697d1c0dffb66ebc8cbc468598559c130",
+      "examples": []
+    },
+    {
+      "index": 84,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 85,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "af276852ed61fd586d557bda31aea85a8f51adf0f34d2f7b02200fb6fd7fa99a",
+      "gpu_sha256": "af276852ed61fd586d557bda31aea85a8f51adf0f34d2f7b02200fb6fd7fa99a",
+      "examples": []
+    },
+    {
+      "index": 86,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 87,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 88,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 89,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "88e6f938cf65d73ed081b65219a22e150d5f04e3b648170e243dead81111d8ef",
+      "gpu_sha256": "88e6f938cf65d73ed081b65219a22e150d5f04e3b648170e243dead81111d8ef",
+      "examples": []
+    },
+    {
+      "index": 90,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "648ab928e1d9ab1964a624f3fa7b9c47465edb488aeae2ae90b7ee57fc805efd",
+      "gpu_sha256": "648ab928e1d9ab1964a624f3fa7b9c47465edb488aeae2ae90b7ee57fc805efd",
+      "examples": []
+    },
+    {
+      "index": 91,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c8b1b8767c985a2b6621fd41b08ba3759877fe137048e0f78e32f8481be9cde6",
+      "gpu_sha256": "c8b1b8767c985a2b6621fd41b08ba3759877fe137048e0f78e32f8481be9cde6",
+      "examples": []
+    },
+    {
+      "index": 92,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 93,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "597db74936c6a25cb5712e468dbb36acf07376c1c84144999ead5230ae0083c1",
+      "gpu_sha256": "597db74936c6a25cb5712e468dbb36acf07376c1c84144999ead5230ae0083c1",
+      "examples": []
+    },
+    {
+      "index": 94,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "efeb973de61c79e4d62ce7bca07921ad9232d738c887d110f826299d79b049e9",
+      "gpu_sha256": "efeb973de61c79e4d62ce7bca07921ad9232d738c887d110f826299d79b049e9",
+      "examples": []
+    },
+    {
+      "index": 95,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "12dd3d859f997d0531473a5b844fe73dfe82a5c6de22f0e49a5100740e3d0378",
+      "gpu_sha256": "12dd3d859f997d0531473a5b844fe73dfe82a5c6de22f0e49a5100740e3d0378",
+      "examples": []
+    },
+    {
+      "index": 96,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 97,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "ebe1a5d3fd7fa8efb000baf274ed08e9dbae7a7f5efea0cc29d3a9f5aa968829",
+      "gpu_sha256": "ebe1a5d3fd7fa8efb000baf274ed08e9dbae7a7f5efea0cc29d3a9f5aa968829",
+      "examples": []
+    },
+    {
+      "index": 98,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "a78d576805817b34e5e65e664fd992d9b43dbda4b4353e7f06484b3720ade651",
+      "gpu_sha256": "a78d576805817b34e5e65e664fd992d9b43dbda4b4353e7f06484b3720ade651",
+      "examples": []
+    },
+    {
+      "index": 99,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "5f63c4a1cb8603957d4f52feec16dcbd553cee2eeaf0370e9fa5e6085d8275c8",
+      "gpu_sha256": "5f63c4a1cb8603957d4f52feec16dcbd553cee2eeaf0370e9fa5e6085d8275c8",
+      "examples": []
+    },
+    {
+      "index": 100,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 101,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "beb7fbbf05f89921ad789984a9ff34b8f115a76542cb5808d63621b53f3f7942",
+      "gpu_sha256": "beb7fbbf05f89921ad789984a9ff34b8f115a76542cb5808d63621b53f3f7942",
+      "examples": []
+    },
+    {
+      "index": 102,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "681a3c891f922895006cafef75334dcedcf69b3bc45153447ae9452598cf4bb0",
+      "gpu_sha256": "681a3c891f922895006cafef75334dcedcf69b3bc45153447ae9452598cf4bb0",
+      "examples": []
+    },
+    {
+      "index": 103,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "6402cb36e9b16d8d46c4959d824584ed52e274433bc6998378f48e3cf71a3341",
+      "gpu_sha256": "6402cb36e9b16d8d46c4959d824584ed52e274433bc6998378f48e3cf71a3341",
+      "examples": []
+    },
+    {
+      "index": 104,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 105,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "4ecaaf78f1db84f42cf08287f986bdd58e37561a2de71432b86e43d884742e12",
+      "gpu_sha256": "4ecaaf78f1db84f42cf08287f986bdd58e37561a2de71432b86e43d884742e12",
+      "examples": []
+    },
+    {
+      "index": 106,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "00a84092832cdbd00cda92cb351fdb39a2d319133f341624bc920098ed4d3cc8",
+      "gpu_sha256": "00a84092832cdbd00cda92cb351fdb39a2d319133f341624bc920098ed4d3cc8",
+      "examples": []
+    },
+    {
+      "index": 107,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "0f8d37c2c1f17916e8e93b9ded8057572604dc5739f5c5f22e0c09ba89b18158",
+      "gpu_sha256": "0f8d37c2c1f17916e8e93b9ded8057572604dc5739f5c5f22e0c09ba89b18158",
+      "examples": []
+    },
+    {
+      "index": 108,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 109,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "13b02d1a8166b011917ab88e0679b64e566b716aac5fb0497d36394b035e0f33",
+      "gpu_sha256": "13b02d1a8166b011917ab88e0679b64e566b716aac5fb0497d36394b035e0f33",
+      "examples": []
+    },
+    {
+      "index": 110,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 111,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 112,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 113,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "aeda911025770b394b15c1e525eb01b4264caf79ffe574642125a89ae6665b78",
+      "gpu_sha256": "aeda911025770b394b15c1e525eb01b4264caf79ffe574642125a89ae6665b78",
+      "examples": []
+    },
+    {
+      "index": 114,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 115,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "d28e37272ced1c775bc24e3b78a282fc20d5509292bfd8b0db9416d8d2df118b",
+      "gpu_sha256": "d28e37272ced1c775bc24e3b78a282fc20d5509292bfd8b0db9416d8d2df118b",
+      "examples": []
+    },
+    {
+      "index": 116,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 117,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "a5455b74c4819c20fcdb790101ef46fb6e3dd8be65f7525a56018d0367859fb1",
+      "gpu_sha256": "a5455b74c4819c20fcdb790101ef46fb6e3dd8be65f7525a56018d0367859fb1",
+      "examples": []
+    },
+    {
+      "index": 118,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "1edf0eec684f6306c4d12115de6026776b78d832d02ac59ef9ca63ea062a6882",
+      "gpu_sha256": "1edf0eec684f6306c4d12115de6026776b78d832d02ac59ef9ca63ea062a6882",
+      "examples": []
+    },
+    {
+      "index": 119,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "ace144a84e13bd90a8b34b444c92b2a4009fa2a29fff7e3b4acddab9b4f064c2",
+      "gpu_sha256": "ace144a84e13bd90a8b34b444c92b2a4009fa2a29fff7e3b4acddab9b4f064c2",
+      "examples": []
+    },
+    {
+      "index": 120,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 121,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "a25d91818b828a3c260e2f725bcf9070da0098ca87d9e857031a7e5199e208f1",
+      "gpu_sha256": "a25d91818b828a3c260e2f725bcf9070da0098ca87d9e857031a7e5199e208f1",
+      "examples": []
+    },
+    {
+      "index": 122,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "62e3e20121de36a0219da94fea95acc655bc2c403009aa3949be2ceaa27ced6d",
+      "gpu_sha256": "62e3e20121de36a0219da94fea95acc655bc2c403009aa3949be2ceaa27ced6d",
+      "examples": []
+    },
+    {
+      "index": 123,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "37c5d52dc214d30753388b951018a8377f57b405123a32cf3af64bdb645dae6a",
+      "gpu_sha256": "37c5d52dc214d30753388b951018a8377f57b405123a32cf3af64bdb645dae6a",
+      "examples": []
+    },
+    {
+      "index": 124,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 125,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "fc31b77dfd9e279755cc0f444361f3ae42ad0428895c8b783752ec4e70486371",
+      "gpu_sha256": "fc31b77dfd9e279755cc0f444361f3ae42ad0428895c8b783752ec4e70486371",
+      "examples": []
+    },
+    {
+      "index": 126,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "0ec6518b5f0fe3197cd4b4351f1057a06587dbe64d7090093bbed08c8a4a7f86",
+      "gpu_sha256": "0ec6518b5f0fe3197cd4b4351f1057a06587dbe64d7090093bbed08c8a4a7f86",
+      "examples": []
+    },
+    {
+      "index": 127,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "6c4c091413e33f5f7b445f03cd9998f5f88a40dd36f7fea374589bb1dbed7239",
+      "gpu_sha256": "6c4c091413e33f5f7b445f03cd9998f5f88a40dd36f7fea374589bb1dbed7239",
+      "examples": []
+    },
+    {
+      "index": 128,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 129,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "6208abaafd8f8414362ae382a56971c54a9cca327a5c685fb0613383c8405c3f",
+      "gpu_sha256": "6208abaafd8f8414362ae382a56971c54a9cca327a5c685fb0613383c8405c3f",
+      "examples": []
+    },
+    {
+      "index": 130,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "5a1823e634458214f4c2c2c380830078fb74e4323733d6438b37543a2fc0e9c1",
+      "gpu_sha256": "5a1823e634458214f4c2c2c380830078fb74e4323733d6438b37543a2fc0e9c1",
+      "examples": []
+    },
+    {
+      "index": 131,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 132,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 133,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "387d4656fc1ddf15cc39e1753e230bc9da99e9883d62434e80b3b74c8b62c43c",
+      "gpu_sha256": "387d4656fc1ddf15cc39e1753e230bc9da99e9883d62434e80b3b74c8b62c43c",
+      "examples": []
+    },
+    {
+      "index": 134,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "791712d613ac2634a97a1bcd2994aeba3887984dd39bec4dbbe27503c68f97a6",
+      "gpu_sha256": "791712d613ac2634a97a1bcd2994aeba3887984dd39bec4dbbe27503c68f97a6",
+      "examples": []
+    },
+    {
+      "index": 135,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "d197b23b0225883da04e8361d53177f27e589691db9b63665aa79b4d39e86dc5",
+      "gpu_sha256": "d197b23b0225883da04e8361d53177f27e589691db9b63665aa79b4d39e86dc5",
+      "examples": []
+    },
+    {
+      "index": 136,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 137,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "d5ac02f891873da9e7267f06abb59bc23a903ef5391ea261cb23c9fa44c3e522",
+      "gpu_sha256": "d5ac02f891873da9e7267f06abb59bc23a903ef5391ea261cb23c9fa44c3e522",
+      "examples": []
+    },
+    {
+      "index": 138,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "8dbe8f3f208dde3f88f9ee73d5969882bdf02180700a0848df94618d4fada89c",
+      "gpu_sha256": "8dbe8f3f208dde3f88f9ee73d5969882bdf02180700a0848df94618d4fada89c",
+      "examples": []
+    },
+    {
+      "index": 139,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "d3c7275c1b11541f89dfa79a7d17658162bd5af14745f3b4081b12f8c452b2ef",
+      "gpu_sha256": "d3c7275c1b11541f89dfa79a7d17658162bd5af14745f3b4081b12f8c452b2ef",
+      "examples": []
+    },
+    {
+      "index": 140,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 141,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "34beed80097d3d84e3a0ed7c977ee1dd1d3b4b7d5156abee21784e1ce891a868",
+      "gpu_sha256": "34beed80097d3d84e3a0ed7c977ee1dd1d3b4b7d5156abee21784e1ce891a868",
+      "examples": []
+    },
+    {
+      "index": 142,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "e45ba57add32f86a4b086902d3a7108744bb806a7186c226305de4d4bc3308e4",
+      "gpu_sha256": "e45ba57add32f86a4b086902d3a7108744bb806a7186c226305de4d4bc3308e4",
+      "examples": []
+    },
+    {
+      "index": 143,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "75a501c64fac3d69c837fef5d2ceed8069277db2f1c16a98b23081305ddd5f0c",
+      "gpu_sha256": "75a501c64fac3d69c837fef5d2ceed8069277db2f1c16a98b23081305ddd5f0c",
+      "examples": []
+    },
+    {
+      "index": 144,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 145,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "351cf004473586fd4323a020042cf00d6a06a628d374a8e3e18308c2095090f4",
+      "gpu_sha256": "351cf004473586fd4323a020042cf00d6a06a628d374a8e3e18308c2095090f4",
+      "examples": []
+    },
+    {
+      "index": 146,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "b8514e4805291581f25942365219c06eeed98a912460520455defe292ae798d5",
+      "gpu_sha256": "b8514e4805291581f25942365219c06eeed98a912460520455defe292ae798d5",
+      "examples": []
+    },
+    {
+      "index": 147,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 148,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 149,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "bff0807438ab097b244e3e9da04ef230efcc84bbbcd36e0f7fe2781cd6aad768",
+      "gpu_sha256": "bff0807438ab097b244e3e9da04ef230efcc84bbbcd36e0f7fe2781cd6aad768",
+      "examples": []
+    },
+    {
+      "index": 150,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 151,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "829df75be38d810526326ed99046a996d5f0a0a76f7024094be391b08f9a0228",
+      "gpu_sha256": "829df75be38d810526326ed99046a996d5f0a0a76f7024094be391b08f9a0228",
+      "examples": []
+    },
+    {
+      "index": 152,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 153,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 154,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "a59cda21e9224b99abfb94b927c228222829f155dae437cf140a92a001045e4b",
+      "gpu_sha256": "a59cda21e9224b99abfb94b927c228222829f155dae437cf140a92a001045e4b",
+      "examples": []
+    },
+    {
+      "index": 155,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 156,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 157,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "5b0abdcb0843d0c6b8b7ce2c3997d6537d1414d60c07977206ceecb3a1ab523d",
+      "gpu_sha256": "5b0abdcb0843d0c6b8b7ce2c3997d6537d1414d60c07977206ceecb3a1ab523d",
+      "examples": []
+    },
+    {
+      "index": 158,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "d33a24c9bbef11dc88744e92c6faf00594ebe854849d4261d83773c3c0b1ff6e",
+      "gpu_sha256": "d33a24c9bbef11dc88744e92c6faf00594ebe854849d4261d83773c3c0b1ff6e",
+      "examples": []
+    },
+    {
+      "index": 159,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "0d462ede2083e4570adb4643e39ead13ec1e5445cdc6bf0a47f7fdaf6a8514aa",
+      "gpu_sha256": "0d462ede2083e4570adb4643e39ead13ec1e5445cdc6bf0a47f7fdaf6a8514aa",
+      "examples": []
+    },
+    {
+      "index": 160,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 161,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "8c49722978a6b805535657da2826bea234dfb6e890e2da782b76539675d5600c",
+      "gpu_sha256": "8c49722978a6b805535657da2826bea234dfb6e890e2da782b76539675d5600c",
+      "examples": []
+    },
+    {
+      "index": 162,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "fe6f116dd35f36ed88623484ff2f107906cdffde09031ab41f31b582d96c7f6a",
+      "gpu_sha256": "fe6f116dd35f36ed88623484ff2f107906cdffde09031ab41f31b582d96c7f6a",
+      "examples": []
+    },
+    {
+      "index": 163,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "aafd57ca938bda1b3ca9043ccadc4147766ace6cf88c22346c68ae9db9c39ac5",
+      "gpu_sha256": "aafd57ca938bda1b3ca9043ccadc4147766ace6cf88c22346c68ae9db9c39ac5",
+      "examples": []
+    },
+    {
+      "index": 164,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 165,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "d4b6a80af91901444b38d73c068b5c85143330f6f89bdc5c8a8610feb1dd760f",
+      "gpu_sha256": "d4b6a80af91901444b38d73c068b5c85143330f6f89bdc5c8a8610feb1dd760f",
+      "examples": []
+    },
+    {
+      "index": 166,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "29d0215fe8995b0aaafe544b98fda22e48ee345d6498e3bdcc4170e63a92355d",
+      "gpu_sha256": "29d0215fe8995b0aaafe544b98fda22e48ee345d6498e3bdcc4170e63a92355d",
+      "examples": []
+    },
+    {
+      "index": 167,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 168,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 169,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "5f5d873b91de63304e8a5d9f8e5f2d187e880af68e00e065dc007109afd9af81",
+      "gpu_sha256": "5f5d873b91de63304e8a5d9f8e5f2d187e880af68e00e065dc007109afd9af81",
+      "examples": []
+    },
+    {
+      "index": 170,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 171,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "34d91890bd425e0469501d26253e9c3cc7f661aaa8ec37b9100968b0e0962b30",
+      "gpu_sha256": "34d91890bd425e0469501d26253e9c3cc7f661aaa8ec37b9100968b0e0962b30",
+      "examples": []
+    },
+    {
+      "index": 172,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 173,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 174,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "31c54b70154179858fab0d71170e50b5e9f973d20a9bf50c6ca2ca1d811eb553",
+      "gpu_sha256": "31c54b70154179858fab0d71170e50b5e9f973d20a9bf50c6ca2ca1d811eb553",
+      "examples": []
+    },
+    {
+      "index": 175,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "2f8d85a39db564111b951cdb3f7c181c7b83b764d7d5c9ae9359ac97d4af0d1f",
+      "gpu_sha256": "2f8d85a39db564111b951cdb3f7c181c7b83b764d7d5c9ae9359ac97d4af0d1f",
+      "examples": []
+    },
+    {
+      "index": 176,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 177,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "381e119991d76340b1c9ec571cce12facd79b5b45ee48279fbe9615d2f4cc542",
+      "gpu_sha256": "381e119991d76340b1c9ec571cce12facd79b5b45ee48279fbe9615d2f4cc542",
+      "examples": []
+    },
+    {
+      "index": 178,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "956bbd03c925545916e367db857c387d1e98d449fb37c69ee2b9780fdeac894c",
+      "gpu_sha256": "956bbd03c925545916e367db857c387d1e98d449fb37c69ee2b9780fdeac894c",
+      "examples": []
+    },
+    {
+      "index": 179,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "00864086ff0d539f6930f99a3492ef615bc1ca6de1e4131f82f03a23fcc4cebb",
+      "gpu_sha256": "00864086ff0d539f6930f99a3492ef615bc1ca6de1e4131f82f03a23fcc4cebb",
+      "examples": []
+    },
+    {
+      "index": 180,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 181,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "f85ef3f988d4479d1a14b722d26b2afe3857d5ee544c681862e607ed0b00d2ac",
+      "gpu_sha256": "f85ef3f988d4479d1a14b722d26b2afe3857d5ee544c681862e607ed0b00d2ac",
+      "examples": []
+    },
+    {
+      "index": 182,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "13fb0d189e323490de4854f4fdb150c35e834a23fb3e423b51d1b567e5781e9a",
+      "gpu_sha256": "13fb0d189e323490de4854f4fdb150c35e834a23fb3e423b51d1b567e5781e9a",
+      "examples": []
+    },
+    {
+      "index": 183,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "286c0a9498d6e33c471fc3c2d40e4cf96598638de204998a76dc95bfea3f31fe",
+      "gpu_sha256": "286c0a9498d6e33c471fc3c2d40e4cf96598638de204998a76dc95bfea3f31fe",
+      "examples": []
+    },
+    {
+      "index": 184,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 185,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "0dea481e9427410fdc0abe54e813c6bed77cda0a5b332ef85e5fa0b3f56f53b6",
+      "gpu_sha256": "0dea481e9427410fdc0abe54e813c6bed77cda0a5b332ef85e5fa0b3f56f53b6",
+      "examples": []
+    },
+    {
+      "index": 186,
+      "formerly_clipped": true,
+      "differing_pixels": 1,
+      "coverage_differences": 0,
+      "max_texel_delta": 1,
+      "cpu_sha256": "741ff4006837c29552a536246838518adbc9810d288351f8d0cb3a5989796969",
+      "gpu_sha256": "f8b2b934569cad78b00f1e6b5e876ab392f612fdba3b92100637aa20ad04b876",
+      "examples": [
+        {
+          "x": 432,
+          "y": 157,
+          "cpu": [
+            70,
+            102,
+            48,
+            255
+          ],
+          "gpu": [
+            71,
+            102,
+            48,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "index": 187,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "f71d85a2658af4bd87def26ad6a0ed830a4131303f51d7ac40b2f1ec33422fa0",
+      "gpu_sha256": "f71d85a2658af4bd87def26ad6a0ed830a4131303f51d7ac40b2f1ec33422fa0",
+      "examples": []
+    },
+    {
+      "index": 188,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 189,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 190,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "97a2605c618f39b881ae3909d71ffff372e097178ee50f2165d9cdc743d2ff40",
+      "gpu_sha256": "97a2605c618f39b881ae3909d71ffff372e097178ee50f2165d9cdc743d2ff40",
+      "examples": []
+    },
+    {
+      "index": 191,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "77ec03fd811a8966f2240fbf9a30d38ec3296237f59392f51edba0d3b6be161a",
+      "gpu_sha256": "77ec03fd811a8966f2240fbf9a30d38ec3296237f59392f51edba0d3b6be161a",
+      "examples": []
+    },
+    {
+      "index": 192,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 193,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "d474b1591e273130a062b3d2ed9dd17cc48b4007d874ad57b95e879e3d2d99ea",
+      "gpu_sha256": "d474b1591e273130a062b3d2ed9dd17cc48b4007d874ad57b95e879e3d2d99ea",
+      "examples": []
+    },
+    {
+      "index": 194,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "8e380881c973933329d9f9e1c6e371c1f6969c27e1d0be5a211fee8a31d9aaae",
+      "gpu_sha256": "8e380881c973933329d9f9e1c6e371c1f6969c27e1d0be5a211fee8a31d9aaae",
+      "examples": []
+    },
+    {
+      "index": 195,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "0a668bb0f4fe006769938a6aba746988508e74ed1212e7afe11e797210608887",
+      "gpu_sha256": "0a668bb0f4fe006769938a6aba746988508e74ed1212e7afe11e797210608887",
+      "examples": []
+    },
+    {
+      "index": 196,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 197,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "b92567dceb7266eaf5783eae220974bdfdbdab1d81cff8d09beb3f6b25e1cfb1",
+      "gpu_sha256": "b92567dceb7266eaf5783eae220974bdfdbdab1d81cff8d09beb3f6b25e1cfb1",
+      "examples": []
+    },
+    {
+      "index": 198,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 199,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "4572eed9e8379e18cc56da62495981dc08d0bcae0f6099ec032ef4dd5a97cbaf",
+      "gpu_sha256": "4572eed9e8379e18cc56da62495981dc08d0bcae0f6099ec032ef4dd5a97cbaf",
+      "examples": []
+    },
+    {
+      "index": 200,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 201,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "2a0ac5e8d23e823e68f11b1c3133108efcf7cb75378d3c6e3fcd77659705449e",
+      "gpu_sha256": "2a0ac5e8d23e823e68f11b1c3133108efcf7cb75378d3c6e3fcd77659705449e",
+      "examples": []
+    },
+    {
+      "index": 202,
+      "formerly_clipped": false,
+      "differing_pixels": 1,
+      "coverage_differences": 0,
+      "max_texel_delta": 1,
+      "cpu_sha256": "d339929b018fb133a5b483626e9ebd6c7dd42bd95d12a0b3a1c4bf858c24b030",
+      "gpu_sha256": "8dafce8df4ca850983a8f87fcb0bdec1acc1662891a4fac9502f26e79fd6e8c0",
+      "examples": [
+        {
+          "x": 290,
+          "y": 292,
+          "cpu": [
+            197,
+            84,
+            64,
+            255
+          ],
+          "gpu": [
+            198,
+            84,
+            64,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "index": 203,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "f8ffa493ffa619be8dc7381a31471cc8b4716ffbd57c57f6934c28f1bfeb35e8",
+      "gpu_sha256": "f8ffa493ffa619be8dc7381a31471cc8b4716ffbd57c57f6934c28f1bfeb35e8",
+      "examples": []
+    },
+    {
+      "index": 204,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 205,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "3af00f90627dc5509ae897937850688dffaaaf944cb58cbad229b15a1d464d20",
+      "gpu_sha256": "3af00f90627dc5509ae897937850688dffaaaf944cb58cbad229b15a1d464d20",
+      "examples": []
+    },
+    {
+      "index": 206,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "163ba32d2004e6602ec64c8186668f8ef9acda841ffc875b8e55e429738044e9",
+      "gpu_sha256": "163ba32d2004e6602ec64c8186668f8ef9acda841ffc875b8e55e429738044e9",
+      "examples": []
+    },
+    {
+      "index": 207,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "ef4b03d67a20f1fabd24733a7f6e3ba1039533d5d6fa55b2d7c6f066fe8f194f",
+      "gpu_sha256": "ef4b03d67a20f1fabd24733a7f6e3ba1039533d5d6fa55b2d7c6f066fe8f194f",
+      "examples": []
+    },
+    {
+      "index": 208,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 209,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "4f191e0a9e8c3bb21993363802b15e09017898469751e022c26139632c774fb0",
+      "gpu_sha256": "4f191e0a9e8c3bb21993363802b15e09017898469751e022c26139632c774fb0",
+      "examples": []
+    },
+    {
+      "index": 210,
+      "formerly_clipped": true,
+      "differing_pixels": 1,
+      "coverage_differences": 0,
+      "max_texel_delta": 1,
+      "cpu_sha256": "32e259857e0fb3bcf17e9705c011b5cf74a6f11817b3f0dbe5c5cf009a345e4a",
+      "gpu_sha256": "a5f915a0b84d979171b9654afc6ed8ef250de3fabc3e20056489bdd63bcdbbd3",
+      "examples": [
+        {
+          "x": 325,
+          "y": 368,
+          "cpu": [
+            134,
+            71,
+            113,
+            255
+          ],
+          "gpu": [
+            135,
+            71,
+            113,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "index": 211,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "dd2da3b66c828e2ce08b46d76eb109f0a481ee0404e719509a8c5e3cffd47524",
+      "gpu_sha256": "dd2da3b66c828e2ce08b46d76eb109f0a481ee0404e719509a8c5e3cffd47524",
+      "examples": []
+    },
+    {
+      "index": 212,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 213,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "4cb80c78f21c40ce75d7eb8941ea7880b5c10ea9f347f5c285afd0f7479d0596",
+      "gpu_sha256": "4cb80c78f21c40ce75d7eb8941ea7880b5c10ea9f347f5c285afd0f7479d0596",
+      "examples": []
+    },
+    {
+      "index": 214,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "7f62f72b4380905433f08c5e640f5a235d292de10f5f4353a5758d04ff264843",
+      "gpu_sha256": "7f62f72b4380905433f08c5e640f5a235d292de10f5f4353a5758d04ff264843",
+      "examples": []
+    },
+    {
+      "index": 215,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "ebfcc862b26b99a32f5b6a39fdb6e65f93f68c762aa699efad83769ff70196cd",
+      "gpu_sha256": "ebfcc862b26b99a32f5b6a39fdb6e65f93f68c762aa699efad83769ff70196cd",
+      "examples": []
+    },
+    {
+      "index": 216,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 217,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "d619b4dcb0c1294ccece3fd46b88468bf9ab6efd5826a9f844da84ff59e02b76",
+      "gpu_sha256": "d619b4dcb0c1294ccece3fd46b88468bf9ab6efd5826a9f844da84ff59e02b76",
+      "examples": []
+    },
+    {
+      "index": 218,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "0584f94ca4038f66a4dfcac0d954efe11482cc9992ecacb4eede4c29de4d3ddf",
+      "gpu_sha256": "0584f94ca4038f66a4dfcac0d954efe11482cc9992ecacb4eede4c29de4d3ddf",
+      "examples": []
+    },
+    {
+      "index": 219,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "42f48aceb1f385f7be9a426ef74dca925af19f1e655808e296cc16b4cb79deee",
+      "gpu_sha256": "42f48aceb1f385f7be9a426ef74dca925af19f1e655808e296cc16b4cb79deee",
+      "examples": []
+    },
+    {
+      "index": 220,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 221,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "6a05158b1d26fab51c88de7c5b93328fe30fd980b699d6db2ea6cfef37f2a4e1",
+      "gpu_sha256": "6a05158b1d26fab51c88de7c5b93328fe30fd980b699d6db2ea6cfef37f2a4e1",
+      "examples": []
+    },
+    {
+      "index": 222,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "a1ff57c59a11d59cffa905b1bb6d1b5e987dff24318d10e70ae1bec21b604128",
+      "gpu_sha256": "a1ff57c59a11d59cffa905b1bb6d1b5e987dff24318d10e70ae1bec21b604128",
+      "examples": []
+    },
+    {
+      "index": 223,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "0efc2cda4148bb94305576a584bbda04462e3b9eaf39a24e25ce9b23aa09e7fb",
+      "gpu_sha256": "0efc2cda4148bb94305576a584bbda04462e3b9eaf39a24e25ce9b23aa09e7fb",
+      "examples": []
+    },
+    {
+      "index": 224,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 225,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "fb6fa415cdbeb0dc8b0d340b562a29002401609594cf0e5d40c868f1039753fd",
+      "gpu_sha256": "fb6fa415cdbeb0dc8b0d340b562a29002401609594cf0e5d40c868f1039753fd",
+      "examples": []
+    },
+    {
+      "index": 226,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "97cc4f2c98d112ceebda300b510de43cb1e1e6082ac7137e778cd1b832023232",
+      "gpu_sha256": "97cc4f2c98d112ceebda300b510de43cb1e1e6082ac7137e778cd1b832023232",
+      "examples": []
+    },
+    {
+      "index": 227,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "056f3983a764f1eb5624ad2e4bf8d71bb5dc4d5d48f62583a3bbe45ceb2d1c1f",
+      "gpu_sha256": "056f3983a764f1eb5624ad2e4bf8d71bb5dc4d5d48f62583a3bbe45ceb2d1c1f",
+      "examples": []
+    },
+    {
+      "index": 228,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 229,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "8d7bfb72d8b41d9b4c6d94655797e29083f4ad566188edf1bd3ee83ada9e3266",
+      "gpu_sha256": "8d7bfb72d8b41d9b4c6d94655797e29083f4ad566188edf1bd3ee83ada9e3266",
+      "examples": []
+    },
+    {
+      "index": 230,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 231,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c1e8661b533250c404fae5aea57c0abd09b87a50aeb15539a90b2c77a1ed6fbe",
+      "gpu_sha256": "c1e8661b533250c404fae5aea57c0abd09b87a50aeb15539a90b2c77a1ed6fbe",
+      "examples": []
+    },
+    {
+      "index": 232,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 233,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "e78927a1200745b958f41c538fc69250dfc620ac68f5a2ee6c699f2f57cdec76",
+      "gpu_sha256": "e78927a1200745b958f41c538fc69250dfc620ac68f5a2ee6c699f2f57cdec76",
+      "examples": []
+    },
+    {
+      "index": 234,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "2b63a84645a492edf863abb5aa61bd78269dc7e3d3fc44c68e5deb795c7816cd",
+      "gpu_sha256": "2b63a84645a492edf863abb5aa61bd78269dc7e3d3fc44c68e5deb795c7816cd",
+      "examples": []
+    },
+    {
+      "index": 235,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "f73c5fa6e089587a85b92cacb697770732f223efec8a12e9d88864a928bffb17",
+      "gpu_sha256": "f73c5fa6e089587a85b92cacb697770732f223efec8a12e9d88864a928bffb17",
+      "examples": []
+    },
+    {
+      "index": 236,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 237,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "785284c023dbabfb07bd4fae3c2ecd9e3845adf2edf6a563b1c5bd28d9508e0b",
+      "gpu_sha256": "785284c023dbabfb07bd4fae3c2ecd9e3845adf2edf6a563b1c5bd28d9508e0b",
+      "examples": []
+    },
+    {
+      "index": 238,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "4793da0b142db943e31d27d4c35700c874f165bf037804800e1100ef372b8656",
+      "gpu_sha256": "4793da0b142db943e31d27d4c35700c874f165bf037804800e1100ef372b8656",
+      "examples": []
+    },
+    {
+      "index": 239,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "769881acd3d866824f0c291908a9cf375f80767106759fd7e57849b96273e854",
+      "gpu_sha256": "769881acd3d866824f0c291908a9cf375f80767106759fd7e57849b96273e854",
+      "examples": []
+    },
+    {
+      "index": 240,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 241,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "4137de9012a9aea7492c69e5b1268511928168eda1a6766298c8e1cb1fb8acce",
+      "gpu_sha256": "4137de9012a9aea7492c69e5b1268511928168eda1a6766298c8e1cb1fb8acce",
+      "examples": []
+    },
+    {
+      "index": 242,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "9c0e53bb9dba25894030a91829acacc0c76d62be3e195bbdafc8118b8e53c8be",
+      "gpu_sha256": "9c0e53bb9dba25894030a91829acacc0c76d62be3e195bbdafc8118b8e53c8be",
+      "examples": []
+    },
+    {
+      "index": 243,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "efdda1a1039e2087721724c765a49290543a7c22c0e9a0c36d0a65a4fb397129",
+      "gpu_sha256": "efdda1a1039e2087721724c765a49290543a7c22c0e9a0c36d0a65a4fb397129",
+      "examples": []
+    },
+    {
+      "index": 244,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 245,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "7759635b5e2124834c6cc61d5913f81651df379d5a9b060178aaebe0a3a07451",
+      "gpu_sha256": "7759635b5e2124834c6cc61d5913f81651df379d5a9b060178aaebe0a3a07451",
+      "examples": []
+    },
+    {
+      "index": 246,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 247,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "9a4e9b58c23f3dcea0e95bb9b7017964c3af67341b76901c2e32f27e2909bfb2",
+      "gpu_sha256": "9a4e9b58c23f3dcea0e95bb9b7017964c3af67341b76901c2e32f27e2909bfb2",
+      "examples": []
+    },
+    {
+      "index": 248,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 249,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "eac3dcc43e57ea887a056b7320034e19ef34615ff43cc790f39f6e2ebf3823c7",
+      "gpu_sha256": "eac3dcc43e57ea887a056b7320034e19ef34615ff43cc790f39f6e2ebf3823c7",
+      "examples": []
+    },
+    {
+      "index": 250,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "1657971927040ae5ab53e2130e5d6b1c7364775c3be39d83dc730a1975e22c79",
+      "gpu_sha256": "1657971927040ae5ab53e2130e5d6b1c7364775c3be39d83dc730a1975e22c79",
+      "examples": []
+    },
+    {
+      "index": 251,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 252,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 253,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "afc1ff304b313037f1d0c825d6333699b90dbe6ec736a52d5163b2c2e839da31",
+      "gpu_sha256": "afc1ff304b313037f1d0c825d6333699b90dbe6ec736a52d5163b2c2e839da31",
+      "examples": []
+    },
+    {
+      "index": 254,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "8a6f1876e3da698b9f4e474c1b606bb900b3aa2172967ea37988743ce7a3e9d5",
+      "gpu_sha256": "8a6f1876e3da698b9f4e474c1b606bb900b3aa2172967ea37988743ce7a3e9d5",
+      "examples": []
+    },
+    {
+      "index": 255,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "d20782f44d5483bd94e77ef21066894cea1136c9b8d4fb7baa18faa6456f446a",
+      "gpu_sha256": "d20782f44d5483bd94e77ef21066894cea1136c9b8d4fb7baa18faa6456f446a",
+      "examples": []
+    },
+    {
+      "index": 256,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 257,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 258,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "4123cbabd56deeee25a9744dae96fea778ea28fb9a237e60155b287589148974",
+      "gpu_sha256": "4123cbabd56deeee25a9744dae96fea778ea28fb9a237e60155b287589148974",
+      "examples": []
+    },
+    {
+      "index": 259,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "85eb6edf1232b6897229146d52f9bf23f726785fe597608c9f04ac36bab806d6",
+      "gpu_sha256": "85eb6edf1232b6897229146d52f9bf23f726785fe597608c9f04ac36bab806d6",
+      "examples": []
+    },
+    {
+      "index": 260,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 261,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 262,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 263,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "29b2c328bc2b90792bb25beb80e43413558ad4e3a7c1963738489241df647a7b",
+      "gpu_sha256": "29b2c328bc2b90792bb25beb80e43413558ad4e3a7c1963738489241df647a7b",
+      "examples": []
+    },
+    {
+      "index": 264,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 265,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "5498f277071fc822936ac45a568386b39b40c393e3dff0263d6dc12c864ea545",
+      "gpu_sha256": "5498f277071fc822936ac45a568386b39b40c393e3dff0263d6dc12c864ea545",
+      "examples": []
+    },
+    {
+      "index": 266,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "05a35d5fe22605ffece33e3c6b928c6c74bd98d30c5caca16b82305573613509",
+      "gpu_sha256": "05a35d5fe22605ffece33e3c6b928c6c74bd98d30c5caca16b82305573613509",
+      "examples": []
+    },
+    {
+      "index": 267,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "5a78306ec36103bf8ca23485d9803ecfdedc7ac215baa6e11135a2a97f9feafe",
+      "gpu_sha256": "5a78306ec36103bf8ca23485d9803ecfdedc7ac215baa6e11135a2a97f9feafe",
+      "examples": []
+    },
+    {
+      "index": 268,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 269,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "78065bc8099163371c9a0c4c599f662ac23fe89c47630a2ec971d4b83d349495",
+      "gpu_sha256": "78065bc8099163371c9a0c4c599f662ac23fe89c47630a2ec971d4b83d349495",
+      "examples": []
+    },
+    {
+      "index": 270,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "762547e780818541cac6620b513cbab06f784b0175921bae3303b3c8fd3a331c",
+      "gpu_sha256": "762547e780818541cac6620b513cbab06f784b0175921bae3303b3c8fd3a331c",
+      "examples": []
+    },
+    {
+      "index": 271,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "d24c9c44537ed3887a404b0284c63feea7059ec0e1db1ff01e8dcef6aa2151be",
+      "gpu_sha256": "d24c9c44537ed3887a404b0284c63feea7059ec0e1db1ff01e8dcef6aa2151be",
+      "examples": []
+    },
+    {
+      "index": 272,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 273,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "a88df89af96a20c4d6a24c30ac3ea0badd840edc5702778860ca7d5f976c5ecc",
+      "gpu_sha256": "a88df89af96a20c4d6a24c30ac3ea0badd840edc5702778860ca7d5f976c5ecc",
+      "examples": []
+    },
+    {
+      "index": 274,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "e825004e80115293d60880808e0e651ba437d6af5f619592fa9d48c8488cfe62",
+      "gpu_sha256": "e825004e80115293d60880808e0e651ba437d6af5f619592fa9d48c8488cfe62",
+      "examples": []
+    },
+    {
+      "index": 275,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "ca071e74e51599d343395a07b1660d3f5b96313621136cd8790f98031620d177",
+      "gpu_sha256": "ca071e74e51599d343395a07b1660d3f5b96313621136cd8790f98031620d177",
+      "examples": []
+    },
+    {
+      "index": 276,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 277,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "710c5b271c8cff415d69b40202e8e8b8a5bb566953dc832a5c38ff3c823222e0",
+      "gpu_sha256": "710c5b271c8cff415d69b40202e8e8b8a5bb566953dc832a5c38ff3c823222e0",
+      "examples": []
+    },
+    {
+      "index": 278,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "241b9d5b9b0074301e891ea5ee27fa67837eeeed7118ec7746752ed59627247b",
+      "gpu_sha256": "241b9d5b9b0074301e891ea5ee27fa67837eeeed7118ec7746752ed59627247b",
+      "examples": []
+    },
+    {
+      "index": 279,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "1bd1ac5fd4fa96ad5aeb7d525def33246bd29221d40b46bdc60fc695da0d7e29",
+      "gpu_sha256": "1bd1ac5fd4fa96ad5aeb7d525def33246bd29221d40b46bdc60fc695da0d7e29",
+      "examples": []
+    },
+    {
+      "index": 280,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 281,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "bfcfa0be641a7187eded5d3f1f869c3ee6cdb1533299aec709f0b17af6da9d16",
+      "gpu_sha256": "bfcfa0be641a7187eded5d3f1f869c3ee6cdb1533299aec709f0b17af6da9d16",
+      "examples": []
+    },
+    {
+      "index": 282,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "d440e87de359231a068995e5e3deebe74cc20e39740c11029552ea963cf1589f",
+      "gpu_sha256": "d440e87de359231a068995e5e3deebe74cc20e39740c11029552ea963cf1589f",
+      "examples": []
+    },
+    {
+      "index": 283,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "e000a58c6e47c9badeac9e9a03380e1bca3ae16e4ea62b4b98e6549fef0f9f2b",
+      "gpu_sha256": "e000a58c6e47c9badeac9e9a03380e1bca3ae16e4ea62b4b98e6549fef0f9f2b",
+      "examples": []
+    },
+    {
+      "index": 284,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 285,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "9f0f270a6d5842dd2b4ba07b90fffaaba1468d133b7d1b5f961b3b509e2f0741",
+      "gpu_sha256": "9f0f270a6d5842dd2b4ba07b90fffaaba1468d133b7d1b5f961b3b509e2f0741",
+      "examples": []
+    },
+    {
+      "index": 286,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "639bbec6d3f1de3b2606af7517827e4d8c241f6c8784c887a9768a155b8762fc",
+      "gpu_sha256": "639bbec6d3f1de3b2606af7517827e4d8c241f6c8784c887a9768a155b8762fc",
+      "examples": []
+    },
+    {
+      "index": 287,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "42fa0f63072fd804d2d4d5be0a185dbd536b1e0bff45993766dd7dbc19c81224",
+      "gpu_sha256": "42fa0f63072fd804d2d4d5be0a185dbd536b1e0bff45993766dd7dbc19c81224",
+      "examples": []
+    },
+    {
+      "index": 288,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 289,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "678c5ed274ec495db7dd2543d427ec53525e7ad23ad8c94b50120b5ed001d5b7",
+      "gpu_sha256": "678c5ed274ec495db7dd2543d427ec53525e7ad23ad8c94b50120b5ed001d5b7",
+      "examples": []
+    },
+    {
+      "index": 290,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "9e21c94b6d60bda46b5ca1f44cfc4025f0b6fc03485e6e38ce3074a341dd64ed",
+      "gpu_sha256": "9e21c94b6d60bda46b5ca1f44cfc4025f0b6fc03485e6e38ce3074a341dd64ed",
+      "examples": []
+    },
+    {
+      "index": 291,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "968e668760fbd914fdfb46bbdac41a428ca91d6145f8fb613b4772f1e7836ab4",
+      "gpu_sha256": "968e668760fbd914fdfb46bbdac41a428ca91d6145f8fb613b4772f1e7836ab4",
+      "examples": []
+    },
+    {
+      "index": 292,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 293,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 294,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "aed1add68a630a54d86e2b29f10d7336b516a996375abd39d5d628ec49e73cb4",
+      "gpu_sha256": "aed1add68a630a54d86e2b29f10d7336b516a996375abd39d5d628ec49e73cb4",
+      "examples": []
+    },
+    {
+      "index": 295,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "50fe431bb1a0c08f9bf3bcfccf13fba9a690fafb1416a05c61a6c118b72b05dc",
+      "gpu_sha256": "50fe431bb1a0c08f9bf3bcfccf13fba9a690fafb1416a05c61a6c118b72b05dc",
+      "examples": []
+    },
+    {
+      "index": 296,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 297,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "5abab16f47ac7cef88863fb0a0f670e0f5fed1056996e497acdd993b8df54385",
+      "gpu_sha256": "5abab16f47ac7cef88863fb0a0f670e0f5fed1056996e497acdd993b8df54385",
+      "examples": []
+    },
+    {
+      "index": 298,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "8ef0cfe16cdb59e0a74e25aad243a13edb60122bbc7ef7beaa3cce855c155fe5",
+      "gpu_sha256": "8ef0cfe16cdb59e0a74e25aad243a13edb60122bbc7ef7beaa3cce855c155fe5",
+      "examples": []
+    },
+    {
+      "index": 299,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "5471c461588b7088b19b5bbd05529c029a37827d7306d4d18aefc407c5d81525",
+      "gpu_sha256": "5471c461588b7088b19b5bbd05529c029a37827d7306d4d18aefc407c5d81525",
+      "examples": []
+    },
+    {
+      "index": 300,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 301,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "80d87ef64bd7114733e08bc89b5cf81a78ac5a98736286e18751f4e971caea48",
+      "gpu_sha256": "80d87ef64bd7114733e08bc89b5cf81a78ac5a98736286e18751f4e971caea48",
+      "examples": []
+    },
+    {
+      "index": 302,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c183b1dc5c188a5a0c66e6ef32b9f62650825610bf83b474ab45ed641d0f21dc",
+      "gpu_sha256": "c183b1dc5c188a5a0c66e6ef32b9f62650825610bf83b474ab45ed641d0f21dc",
+      "examples": []
+    },
+    {
+      "index": 303,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 304,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 305,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "ec240516f6379cc2497756bc14489393470a94ada9206574ed5586995117a61b",
+      "gpu_sha256": "ec240516f6379cc2497756bc14489393470a94ada9206574ed5586995117a61b",
+      "examples": []
+    },
+    {
+      "index": 306,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "9a8c89e30e1da8c58b2cf556ef3cc2ef51b0201f93cc65f316ae91e9cc29a0f9",
+      "gpu_sha256": "9a8c89e30e1da8c58b2cf556ef3cc2ef51b0201f93cc65f316ae91e9cc29a0f9",
+      "examples": []
+    },
+    {
+      "index": 307,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "e6b9fbb9e837d71a6e8d0b45657ad2491fbeeae0919eef849d9b030633e6c137",
+      "gpu_sha256": "e6b9fbb9e837d71a6e8d0b45657ad2491fbeeae0919eef849d9b030633e6c137",
+      "examples": []
+    },
+    {
+      "index": 308,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 309,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "535187d3bea281cfb45331d8075fe7a9a0f587786b1db4cc609bb6a31484b158",
+      "gpu_sha256": "535187d3bea281cfb45331d8075fe7a9a0f587786b1db4cc609bb6a31484b158",
+      "examples": []
+    },
+    {
+      "index": 310,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "57eaa23c0c6331fe4a7e6a85b87bffd3e6ff85f94d2fbb975856c2f9551b6fbe",
+      "gpu_sha256": "57eaa23c0c6331fe4a7e6a85b87bffd3e6ff85f94d2fbb975856c2f9551b6fbe",
+      "examples": []
+    },
+    {
+      "index": 311,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "b5ccff07ddf33144efe964af0e964282c36780817696fc39ee1d61aefdb56a41",
+      "gpu_sha256": "b5ccff07ddf33144efe964af0e964282c36780817696fc39ee1d61aefdb56a41",
+      "examples": []
+    },
+    {
+      "index": 312,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 313,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "b8c19d6cf106e063c3fd0bcc2b2d7ddd017f23519746feea5f431074fbd4728c",
+      "gpu_sha256": "b8c19d6cf106e063c3fd0bcc2b2d7ddd017f23519746feea5f431074fbd4728c",
+      "examples": []
+    },
+    {
+      "index": 314,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 315,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "6cd170a79ec7c5ead150be0154079c7f360aaf27c48d0c4eee6875c01840ef40",
+      "gpu_sha256": "6cd170a79ec7c5ead150be0154079c7f360aaf27c48d0c4eee6875c01840ef40",
+      "examples": []
+    },
+    {
+      "index": 316,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 317,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "e0f61ee557966ad66cf2a541f375a9c253ceff63f0c30f20bc0e35ef61eb46eb",
+      "gpu_sha256": "e0f61ee557966ad66cf2a541f375a9c253ceff63f0c30f20bc0e35ef61eb46eb",
+      "examples": []
+    },
+    {
+      "index": 318,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "bb91926e9d3220f14d37be20f878d6e10c8d29b7d53ed56fdfac5a319142a47a",
+      "gpu_sha256": "bb91926e9d3220f14d37be20f878d6e10c8d29b7d53ed56fdfac5a319142a47a",
+      "examples": []
+    },
+    {
+      "index": 319,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "0ddf530406336539023965924b53de4461e73aa82d5ba16e5b084f160064fb0e",
+      "gpu_sha256": "0ddf530406336539023965924b53de4461e73aa82d5ba16e5b084f160064fb0e",
+      "examples": []
+    },
+    {
+      "index": 320,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 321,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "efda2bc105a0b37c1027cd089b4d30f7162a97697171b4fb37e331beb99e2f7f",
+      "gpu_sha256": "efda2bc105a0b37c1027cd089b4d30f7162a97697171b4fb37e331beb99e2f7f",
+      "examples": []
+    },
+    {
+      "index": 322,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "f948671ea8d2fe8bf118329f313a7f189290d119f81db4b3ec267b04abf82242",
+      "gpu_sha256": "f948671ea8d2fe8bf118329f313a7f189290d119f81db4b3ec267b04abf82242",
+      "examples": []
+    },
+    {
+      "index": 323,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "0cd161557ae0b99e274ab83fa7afa33ba7966b6491d32cbc12a43dca7b571722",
+      "gpu_sha256": "0cd161557ae0b99e274ab83fa7afa33ba7966b6491d32cbc12a43dca7b571722",
+      "examples": []
+    },
+    {
+      "index": 324,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 325,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "d1126a20fa95ba6b3e67ca970546c8a7be7b2607eabda66265861dbd795027c7",
+      "gpu_sha256": "d1126a20fa95ba6b3e67ca970546c8a7be7b2607eabda66265861dbd795027c7",
+      "examples": []
+    },
+    {
+      "index": 326,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "0521241a9a232e605e7bfec58ea2090129eb86f6674c0bb2d79afb31038428ec",
+      "gpu_sha256": "0521241a9a232e605e7bfec58ea2090129eb86f6674c0bb2d79afb31038428ec",
+      "examples": []
+    },
+    {
+      "index": 327,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "9b45aeafe9f54685e1c13c2499981d969580d28880d994fc0d749464bdf4020a",
+      "gpu_sha256": "9b45aeafe9f54685e1c13c2499981d969580d28880d994fc0d749464bdf4020a",
+      "examples": []
+    },
+    {
+      "index": 328,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 329,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "7279082578055a3e77e6df31da7dd1e9849aa6526964cc416f200735b26e2b82",
+      "gpu_sha256": "7279082578055a3e77e6df31da7dd1e9849aa6526964cc416f200735b26e2b82",
+      "examples": []
+    },
+    {
+      "index": 330,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "1745a6618a72e057de6029d4345a77ada298c1d6f52693ab0c94410b92ffc50a",
+      "gpu_sha256": "1745a6618a72e057de6029d4345a77ada298c1d6f52693ab0c94410b92ffc50a",
+      "examples": []
+    },
+    {
+      "index": 331,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "2e07bdb9d25b1b8198911be1074b72c9118d49cddb755fa2eca555a268ff8c0e",
+      "gpu_sha256": "2e07bdb9d25b1b8198911be1074b72c9118d49cddb755fa2eca555a268ff8c0e",
+      "examples": []
+    },
+    {
+      "index": 332,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 333,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "d32f16b7633bcb18e8314e9bf7533b341810b0ec8b49cf1e11d51d07903b651f",
+      "gpu_sha256": "d32f16b7633bcb18e8314e9bf7533b341810b0ec8b49cf1e11d51d07903b651f",
+      "examples": []
+    },
+    {
+      "index": 334,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "cc3c96a31e824754961e44e1ab594a19fbd522faeeccb421d97028397356b423",
+      "gpu_sha256": "cc3c96a31e824754961e44e1ab594a19fbd522faeeccb421d97028397356b423",
+      "examples": []
+    },
+    {
+      "index": 335,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "e112e195b952a16d2e202489a23a67e47e3bd2b045569faa5d7263f59372cc3e",
+      "gpu_sha256": "e112e195b952a16d2e202489a23a67e47e3bd2b045569faa5d7263f59372cc3e",
+      "examples": []
+    },
+    {
+      "index": 336,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 337,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "5c70c3d5f976adc689eeee6d26b318820bfc33bb5c4fec97187c0f10522847e5",
+      "gpu_sha256": "5c70c3d5f976adc689eeee6d26b318820bfc33bb5c4fec97187c0f10522847e5",
+      "examples": []
+    },
+    {
+      "index": 338,
+      "formerly_clipped": true,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "3d83cf0a3b2c242993673efed12bcb0330c1876e7ea8b8cce41e4fbabcac101e",
+      "gpu_sha256": "3d83cf0a3b2c242993673efed12bcb0330c1876e7ea8b8cce41e4fbabcac101e",
+      "examples": []
+    },
+    {
+      "index": 339,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "2d6a9c05028b6917f69de4ea6c77b7ee2118bf20218445c340ba937828549720",
+      "gpu_sha256": "2d6a9c05028b6917f69de4ea6c77b7ee2118bf20218445c340ba937828549720",
+      "examples": []
+    },
+    {
+      "index": 340,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    },
+    {
+      "index": 341,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "eec3c7c4c30bdeb28e35b4562f5015e487f10d1a92af9ba858836db41d370165",
+      "gpu_sha256": "eec3c7c4c30bdeb28e35b4562f5015e487f10d1a92af9ba858836db41d370165",
+      "examples": []
+    },
+    {
+      "index": 342,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "ec09a05304915a93418567b5979043bdf242abd51c575f5678637c8493498a8f",
+      "gpu_sha256": "ec09a05304915a93418567b5979043bdf242abd51c575f5678637c8493498a8f",
+      "examples": []
+    },
+    {
+      "index": 343,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "9c62255efe8b6f937dd7831f994d0f79cffc03af5725345a55e2964b0a4010bd",
+      "gpu_sha256": "9c62255efe8b6f937dd7831f994d0f79cffc03af5725345a55e2964b0a4010bd",
+      "examples": []
+    },
+    {
+      "index": 344,
+      "formerly_clipped": false,
+      "differing_pixels": 0,
+      "coverage_differences": 0,
+      "max_texel_delta": 0,
+      "cpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "gpu_sha256": "c090b10db406a8d85b0e1e88d205c9544581a0aa834c93c65f6857e5a9e7f9f8",
+      "examples": []
+    }
+  ]
+}

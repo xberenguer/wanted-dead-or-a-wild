@@ -6,6 +6,7 @@ The plane setup, vertex sorting and plane evaluation in
 - https://github.com/google/swiftshader/blob/master/src/Pipeline/SetupRoutine.cpp
 - https://github.com/google/swiftshader/blob/master/src/Device/QuadRasterizer.cpp
 - https://github.com/google/swiftshader/blob/master/src/Pipeline/VertexRoutine.cpp
+- https://github.com/google/swiftshader/blob/master/src/Device/Clipper.cpp
 
 Copyright 2016 The SwiftShader Authors. All Rights Reserved. Apache-2.0;
 see LICENSE. The Rust implementation changes storage, bounded admission,
@@ -13,3 +14,9 @@ callbacks and error handling. This profile is experimental and unused by Game.
 The inspected upstream master is not asserted to be the exact commit bundled
 with the recorded Chrome. Actual local browser captures are the oracle.
 No SwiftShader runtime is shipped or required on the Waveshare.
+
+The positive-w six-plane coverage in `gpu_profile/clipping.rs` adapts the clip-edge
+coordinate arithmetic and retains interpolation from original triangle vertices.
+It uses bounded arrays, explicit errors and the existing Rust row evaluator.
+The inspected upstream is a reference for implementation; actual recorded
+shader readbacks determine the measured profile and its remaining mismatches.

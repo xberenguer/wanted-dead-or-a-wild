@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "scope": "no_std S3 compilation of public clipping constructor/draw; not a runtime, stack-peak or FPS measurement",
+  "primitive_state_bytes_target": 256,
+  "assembly_sha256": "7f03f98e56753ce48c6e17d98657e2bc9c6d9d7ce12d1e69df7c21f68d124120",
+  "madd_instructions": 9,
+  "public_reproduction_passed": true,
+  "source_sha256": {
+    "src/symbol_scene/gpu_profile.rs": "a672895ff43f134556b629150b4d1aaaca258546e2a763a9870b9ec6693dbee2",
+    "src/symbol_scene/gpu_profile/clipping.rs": "5d976252fadf499eb207a6cde7d9f07e53fd19b7662a58da59877130e39a19d5"
+  }
+}

@@ -1,0 +1,22 @@
+   Compiling wanted-clipping-study v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/gpu-clipping/host)
+warning: unused variable: `z`
+   --> profile.rs:218:24
+    |
+218 |             let [x, y, z, w] = p.clip;
+    |                        ^ help: if this is intentional, prefix it with an underscore: `_z`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `wanted-clipping-study` (bin "uv") generated 1 warning (run `cargo fix --bin "uv" -p wanted-clipping-study` to apply 1 suggestion)
+    Finished `dev` profile [optimized] target(s) in 0.73s
+     Running `work/gpu-clipping/host-build/debug/uv`
+DIAG case=186 (0.09348758, [0.0133504765, 0.009499045], [0.40966794, 0.050080635], [0.40966794, 0.05008063])
+UV case=186 x=432 y=157 words=[1053933567, 1028464986] values=[0.40966794, 0.050080635] scaled=[838.99994, 102.56514]
+accepted case=186 fragments=14846
+DIAG case=202 (0.08890128, [0.020545768, 0.0073055704], [0.76757807, 0.041191284], [0.76757807, 0.04119128])
+UV case=202 x=290 y=292 words=[1058586623, 1026078769] values=[0.5966796, 0.041191284] scaled=[1221.9999, 84.35975]
+accepted case=202 fragments=9376
+DIAG case=210 (0.103780106, [0.010363237, 0.009664733], [0.9409179, 0.160122], [0.9409179, 0.160122])
+UV case=210 x=325 y=368 words=[1064361983, 1042544390] values=[0.9409179, 0.160122] scaled=[1926.9999, 327.92987]
+accepted case=210 fragments=4438
+accepted=3 rejected=0

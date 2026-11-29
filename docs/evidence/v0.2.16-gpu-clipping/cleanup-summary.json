@@ -1,0 +1,19 @@
+{
+  "removed": [
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/gpu-clipping/codegen-build",
+      "logical_bytes": 117091137,
+      "last_modified": 1795922741.1650615
+    },
+    {
+      "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/gpu-clipping/host-build",
+      "logical_bytes": 582112131,
+      "last_modified": 1795922580.7057724
+    }
+  ],
+  "cache_reclaimed_bytes": 573440000,
+  "free_after_bytes": 9871360000,
+  "cpu_frames_archived_and_verified": 710,
+  "source_assets_or_GPU_oracles_removed": false,
+  "current_normal_and_rollback_pairs_preserved": true
+}
