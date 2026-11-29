@@ -1,0 +1,10 @@
+{
+  "inactive_cargo_caches_removed": 2,
+  "verified_temporary_frame_copies_removed": 50,
+  "free_after_bytes": 12451840000,
+  "original_captures_source_fixtures_reports_firmware_pairs_and_latest_complete_archive_preserved": true,
+  "focused_archive_sha256": "0e51b83b7050705b2de454811b11421b6f14d9ecfd2666ee98878a549ecb16cc",
+  "removed_logical_cache_bytes": 1511221986,
+  "removed_logical_temporary_copy_bytes": 173724800,
+  "free_delta_observation_note": "Cache and temporary-copy removal overlapped; their individual free-space deltas are not additive."
+}

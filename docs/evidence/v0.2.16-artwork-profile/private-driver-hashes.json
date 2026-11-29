@@ -1,0 +1,16 @@
+{
+  "frozen_writer_sha256": "d8174a94e253981f67aad1c5cc66cd2b314fb3e9c45a81399b59cc89a72f775e",
+  "files": {
+    "control.py": "4e4a70ce4e36b20db8782d3de5adcb4c41e09232d2a99e4faddaaf6ec4255d28",
+    "run.py": "4ae0edea9e967b95407b7e5698c7271d5f71a3c84560397c0e674214f1796884",
+    "collect.py": "ad1fa0d638471c4c44745046343319638614f6cff91b6343e3232a9bc4f9d952",
+    "verify_restored.py": "0d685238de36bafc72f05f36e21eff2ad5d00986150ec0a18edacb4a7f9ad27d",
+    "qa-pins.json": "4d252e44dc891e90735718950ac71412acd8219cc0ef0573c2fdab15f594e31a",
+    "native-host-preflight.log": "413a70fa9036c9b21855889755148433c1d1ebc2e6884060b3ff90b3188ccfc2",
+    "native_kernel.rs": "c22f1cca2710cbd51fd935b2ccb9b9c404154b4f7db2b979b6074d267bbd3813",
+    "trial/firmware/src/raster_probe/mod.rs": "c22f1cca2710cbd51fd935b2ccb9b9c404154b4f7db2b979b6074d267bbd3813",
+    "trial/firmware/src/raster_probe/reference/mod.rs": "24900d42c21b5e593964a1ce5000108f6226b85b69693a70f74e492a5283e4a3",
+    "trial/firmware/src/raster_probe/reference/fma.rs": "96becc2baf5eda77023fffdbac14a026b948b26e8b24bf09368c7a6ec48bec3d",
+    "trial/firmware/src/raster_probe/reference/clipping.rs": "2524bd6295e31ba564988e4e41b52978d1ec12cbc01fb9efc84e0e3effeb60ce"
+  }
+}

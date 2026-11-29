@@ -1,0 +1,837 @@
+   Compiling wanted-artwork-float-trace v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-float-pipeline/host)
+warning: unexpected `cfg` condition value: `gpu-profile-s3-fma`
+ --> measured_profile/fma.rs:5:5
+  |
+5 |     feature = "gpu-profile-s3-fma",
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: remove the condition
+  |
+  = note: no expected values for `feature`
+  = help: consider adding `gpu-profile-s3-fma` as a feature in `Cargo.toml`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition value: `fp`
+ --> measured_profile/fma.rs:7:5
+  |
+7 |     target_feature = "fp"
+  |     ^^^^^^^^^^^^^^^^^----
+  |                      |
+  |                      help: there is a expected value with a similar name: `"mp"`
+  |
+  = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `gpu-profile-s3-fma`
+  --> measured_profile/fma.rs:23:5
+   |
+23 |     feature = "gpu-profile-s3-fma",
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: remove the condition
+   |
+   = note: no expected values for `feature`
+   = help: consider adding `gpu-profile-s3-fma` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `fp`
+  --> measured_profile/fma.rs:25:5
+   |
+25 |     target_feature = "fp"
+   |     ^^^^^^^^^^^^^^^^^----
+   |                      |
+   |                      help: there is a expected value with a similar name: `"mp"`
+   |
+   = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `gpu-profile-s3-fma`
+  --> measured_profile/fma.rs:33:5
+   |
+33 |     feature = "gpu-profile-s3-fma",
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: remove the condition
+   |
+   = note: no expected values for `feature`
+   = help: consider adding `gpu-profile-s3-fma` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `fp`
+  --> measured_profile/fma.rs:35:5
+   |
+35 |     target_feature = "fp"
+   |     ^^^^^^^^^^^^^^^^^----
+   |                      |
+   |                      help: there is a expected value with a similar name: `"mp"`
+   |
+   = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `gpu-profile-s3-fma`
+  --> measured_profile/fma.rs:49:5
+   |
+49 |     feature = "gpu-profile-s3-fma",
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: remove the condition
+   |
+   = note: no expected values for `feature`
+   = help: consider adding `gpu-profile-s3-fma` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `fp`
+  --> measured_profile/fma.rs:51:5
+   |
+51 |     target_feature = "fp"
+   |     ^^^^^^^^^^^^^^^^^----
+   |                      |
+   |                      help: there is a expected value with a similar name: `"mp"`
+   |
+   = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: `wanted-artwork-float-trace` (bin "sorts") generated 8 warnings
+    Finished `dev` profile [optimized] target(s) in 0.50s
+     Running `work/artwork-float-pipeline/host-build/debug/sorts`
+{"ymode":0,"order":0,"case":0,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":0,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":1,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":1,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":2,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":2,"triangle":1,"x":232,"y":336,"state_words":[1132986368, 1134579712, 788529152, 0, 1036831990, 963403668, 0, 1015808028, 0, 963532437, 0, 3256745984, 1098776576, 1036831989, 1034396777, 1024707604],"gpu_words":[1034396776, 1024707603, 1036831990],"vertex_clip_words":[[3217696960, 3228606427, 1090709658, 1092616160], [1071011915, 3235878322, 1090709656, 1092616160], [1071011915, 3228606427, 1090709656, 1092616160]]}
+{"ymode":0,"order":0,"case":2,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[344, 332, 362],"max_word_deltas":[2, 3, 1]}
+{"ymode":0,"order":0,"case":3,"triangle":0,"fragments":1262,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":3,"triangle":1,"fragments":1288,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":4,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":4,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":5,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":5,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":6,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":6,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":7,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":7,"triangle":1,"x":229,"y":276,"state_words":[1132986368, 1132777472, 788529152, 2936012800, 1036832092, 963403789, 2919235584, 1015808098, 0, 963532557, 0, 3257532416, 1093533696, 1036832091, 1033489103, 1019903593],"gpu_words":[1033489103, 1019903580, 1036832091],"vertex_clip_words":[[3217696960, 3216185922, 1090709576, 1092616080], [1071011915, 3230927958, 1090709574, 1092616080], [1071011915, 3216185922, 1090709574, 1092616080]]}
+{"ymode":0,"order":0,"case":7,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[703, 1266, 627],"max_word_deltas":[4, 15, 1]}
+{"ymode":0,"order":0,"case":8,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":8,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":9,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":9,"triangle":1,"x":110,"y":278,"state_words":[1125515264, 1132777472, 0, 0, 1036832132, 963403833, 0, 1015808125, 0, 963532604, 0, 3256745984, 1095630848, 1036832132, 1034396775, 1022344168],"gpu_words":[1034396775, 1022344161, 1036832132],"vertex_clip_words":[[3235518443, 3216185914, 1090709545, 1092616049], [3227774801, 3230927956, 1090709543, 1092616049], [3227774801, 3216185914, 1090709543, 1092616049]]}
+{"ymode":0,"order":0,"case":9,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 1205, 0],"max_word_deltas":[0, 7, 0]}
+{"ymode":0,"order":0,"case":10,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":10,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":11,"triangle":0,"x":279,"y":233,"state_words":[1132500992, 1133438976, 796917760, 0, 1036832174, 963403883, 0, 0, 775946240, 963532652, 1015808154, 1102217216, 3260104704, 1036832175, 1028523174, 1028978612],"gpu_words":[1028523174, 1028978611, 1036832175],"vertex_clip_words":[[1065677495, 3222341109, 1090709510, 1092616016], [1082744048, 3222341108, 1090709509, 1092616015], [1065677495, 1064703572, 1090709510, 1092616016]]}
+{"ymode":0,"order":0,"case":11,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 506, 0],"max_word_deltas":[0, 3, 0]}
+{"ymode":0,"order":0,"case":11,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":12,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":12,"triangle":1,"x":232,"y":226,"state_words":[1132986368, 1129488384, 788529152, 2936012800, 1036832195, 963403905, 2910846976, 1015808168, 0, 963532675, 0, 3256745984, 1098776576, 1036832194, 1034396775, 1024707603],"gpu_words":[1034396776, 1024707603, 1036832194],"vertex_clip_words":[[3217696960, 1064703580, 1090709494, 1092616000], [1071011915, 3222341107, 1090709494, 1092616000], [1071011915, 1064703580, 1090709494, 1092616000]]}
+{"ymode":0,"order":0,"case":12,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[623, 359, 269],"max_word_deltas":[3, 2, 1]}
+{"ymode":0,"order":0,"case":13,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":13,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":14,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":14,"triangle":1,"x":110,"y":226,"state_words":[1125515264, 1129488384, 0, 0, 1036832234, 963403950, 0, 1015808195, 0, 963532721, 0, 3256745984, 1098776576, 1036832234, 1034396776, 1024707603],"gpu_words":[1034396776, 1024707605, 1036832234],"vertex_clip_words":[[3235518443, 1064703598, 1090709463, 1092615969], [3227774801, 3222341102, 1090709463, 1092615969], [3227774801, 1064703598, 1090709463, 1092615969]]}
+{"ymode":0,"order":0,"case":14,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 637, 0],"max_word_deltas":[0, 4, 0]}
+{"ymode":0,"order":0,"case":15,"triangle":0,"x":340,"y":178,"state_words":[1134499840, 1130811392, 788529152, 2936012800, 1036832257, 963403977, 0, 0, 763363328, 963532746, 1015808211, 1102217216, 3260104704, 1036832258, 1028523171, 1028978617],"gpu_words":[1028523173, 1028978611, 1036832257],"vertex_clip_words":[[1080690455, 1036097592, 1090709445, 1092615951], [1088234446, 1036097596, 1090709444, 1092615950], [1080690455, 1079285836, 1090709445, 1092615951]]}
+{"ymode":0,"order":0,"case":15,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[189, 676, 493],"max_word_deltas":[2, 7, 1]}
+{"ymode":0,"order":0,"case":15,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":16,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":16,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":17,"triangle":0,"x":218,"y":178,"state_words":[1128542208, 1125883904, 0, 2936012800, 1036832297, 963404023, 0, 0, 0, 963532795, 0, 1102217216, 1102512128, 1036832297, 1028523173, 1028978611],"gpu_words":[1028523174, 1028978607, 1036832296],"vertex_clip_words":[[3217696960, 1036097720, 1090709414, 1092615920], [1071011915, 1036097724, 1090709412, 1092615920], [3217696960, 1079285840, 1090709414, 1092615920]]}
+{"ymode":0,"order":0,"case":17,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[473, 675, 493],"max_word_deltas":[2, 4, 1]}
+{"ymode":0,"order":0,"case":17,"triangle":1,"x":241,"y":170,"state_words":[1132986368, 1125883904, 0, 2936012800, 1036832297, 963404023, 2919235584, 1015808238, 0, 963532795, 0, 3253993472, 1097728000, 1036832297, 1037119788, 1024097459],"gpu_words":[1037119787, 1024097456, 1036832296],"vertex_clip_words":[[3217696960, 1079285840, 1090709414, 1092615920], [1071011915, 1036097724, 1090709412, 1092615920], [1071011915, 1079285840, 1090709412, 1092615920]]}
+{"ymode":0,"order":0,"case":17,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[499, 691, 499],"max_word_deltas":[4, 5, 1]}
+{"ymode":0,"order":0,"case":18,"triangle":0,"x":157,"y":179,"state_words":[1124544512, 1130811392, 788529152, 0, 1036832316, 963404046, 0, 0, 771751936, 963532817, 1015808251, 1102217216, 3259842560, 1036832316, 1028523173, 1029588756],"gpu_words":[1028523173, 1029588757, 1036832316],"vertex_clip_words":[[3230028046, 1036097784, 1090709397, 1092615905], [3211888216, 1036097788, 1090709396, 1092615904], [3230028046, 1079285841, 1090709397, 1092615905]]}
+{"ymode":0,"order":0,"case":18,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 152, 0],"max_word_deltas":[0, 2, 0]}
+{"ymode":0,"order":0,"case":18,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":19,"triangle":0,"x":88,"y":170,"state_words":[1117020160, 1125883904, 0, 2936012800, 1036832337, 963404068, 0, 0, 0, 963532840, 0, 1097138176, 1097728000, 1036832337, 1023682261, 1024097459],"gpu_words":[1023682262, 1024097457, 1036832336],"vertex_clip_words":[[3235518443, 1036097848, 1090709381, 1092615889], [3227774801, 1036097852, 1090709381, 1092615889], [3235518443, 1079285843, 1090709381, 1092615889]]}
+{"ymode":0,"order":0,"case":19,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[878, 727, 904],"max_word_deltas":[2, 2, 1]}
+{"ymode":0,"order":0,"case":19,"triangle":1,"x":107,"y":166,"state_words":[1125515264, 1125883904, 0, 2936012800, 1036832337, 963404068, 2919235584, 1015808265, 0, 963532840, 0, 3257532416, 1093533696, 1036832337, 1033489105, 1019903590],"gpu_words":[1033489103, 1019903588, 1036832336],"vertex_clip_words":[[3235518443, 1079285843, 1090709381, 1092615889], [3227774801, 1036097852, 1090709381, 1092615889], [3227774801, 1079285843, 1090709381, 1092615889]]}
+{"ymode":0,"order":0,"case":19,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[723, 701, 983],"max_word_deltas":[4, 6, 1]}
+{"ymode":0,"order":0,"case":20,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":20,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":21,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":21,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":22,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":22,"triangle":1,"x":232,"y":116,"state_words":[1132986368, 1120485376, 0, 0, 1036832399, 963404142, 0, 1015808308, 0, 963532916, 0, 3256745984, 1098776576, 1036832399, 1034396775, 1024707605],"gpu_words":[1034396775, 1024707598, 1036832399],"vertex_clip_words":[[3217696960, 1085658501, 1090709332, 1092615840], [1071011915, 1075650430, 1090709330, 1092615840], [1071011915, 1085658501, 1090709330, 1092615840]]}
+{"ymode":0,"order":0,"case":22,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 689, 0],"max_word_deltas":[0, 7, 0]}
+{"ymode":0,"order":0,"case":23,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":23,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":0,"case":24,"triangle":0,"x":88,"y":115,"state_words":[1117020160, 1120485376, 0, 0, 1036832439, 963404188, 0, 0, 0, 963532961, 0, 1097138176, 1097728000, 1036832439, 1023682262, 1024097460],"gpu_words":[1023682262, 1024097457, 1036832439],"vertex_clip_words":[[3235518443, 1075650433, 1090709301, 1092615809], [3227774801, 1075650434, 1090709299, 1092615809], [3235518443, 1085658503, 1090709301, 1092615809]]}
+{"ymode":0,"order":0,"case":24,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[443, 1082, 443],"max_word_deltas":[2, 4, 1]}
+{"ymode":0,"order":0,"case":24,"triangle":1,"x":89,"y":115,"state_words":[1125515264, 1120485376, 2936012800, 0, 1036832439, 963404187, 0, 1015808335, 0, 963532961, 0, 3262251008, 1097728000, 1036832440, 1024287371, 1024097459],"gpu_words":[1024287372, 1024097456, 1036832439],"vertex_clip_words":[[3235518443, 1085658503, 1090709301, 1092615809], [3227774801, 1075650434, 1090709299, 1092615809], [3227774801, 1085658503, 1090709299, 1092615809]]}
+{"ymode":0,"order":0,"case":24,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[437, 1083, 435],"max_word_deltas":[2, 4, 1]}
+{"ymode":0,"order":1,"case":0,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":0,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":1,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":1,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":2,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":2,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":3,"triangle":0,"fragments":1262,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":3,"triangle":1,"fragments":1288,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":4,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":4,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":5,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":5,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":6,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":6,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":7,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":7,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":8,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":8,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":9,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":9,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":10,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":10,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":11,"triangle":0,"x":279,"y":233,"state_words":[1132500992, 1133438976, 796917760, 0, 1036832174, 963403883, 0, 0, 775946240, 963532652, 1015808154, 1102217216, 3260104704, 1036832175, 1028523174, 1028978612],"gpu_words":[1028523174, 1028978611, 1036832175],"vertex_clip_words":[[1065677495, 3222341109, 1090709510, 1092616016], [1082744048, 3222341108, 1090709509, 1092616015], [1065677495, 1064703572, 1090709510, 1092616016]]}
+{"ymode":0,"order":1,"case":11,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 506, 0],"max_word_deltas":[0, 3, 0]}
+{"ymode":0,"order":1,"case":11,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":12,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":12,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":13,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":13,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":14,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":14,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":15,"triangle":0,"x":340,"y":178,"state_words":[1134499840, 1130811392, 788529152, 2936012800, 1036832257, 963403977, 0, 0, 763363328, 963532746, 1015808211, 1102217216, 3260104704, 1036832258, 1028523171, 1028978617],"gpu_words":[1028523173, 1028978611, 1036832257],"vertex_clip_words":[[1080690455, 1036097592, 1090709445, 1092615951], [1088234446, 1036097596, 1090709444, 1092615950], [1080690455, 1079285836, 1090709445, 1092615951]]}
+{"ymode":0,"order":1,"case":15,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[189, 676, 493],"max_word_deltas":[2, 7, 1]}
+{"ymode":0,"order":1,"case":15,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":16,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":16,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":17,"triangle":0,"x":218,"y":178,"state_words":[1128542208, 1125883904, 0, 2936012800, 1036832297, 963404023, 0, 0, 0, 963532795, 0, 1102217216, 1102512128, 1036832297, 1028523173, 1028978611],"gpu_words":[1028523174, 1028978607, 1036832296],"vertex_clip_words":[[3217696960, 1036097720, 1090709414, 1092615920], [1071011915, 1036097724, 1090709412, 1092615920], [3217696960, 1079285840, 1090709414, 1092615920]]}
+{"ymode":0,"order":1,"case":17,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[473, 675, 493],"max_word_deltas":[2, 4, 1]}
+{"ymode":0,"order":1,"case":17,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":18,"triangle":0,"x":157,"y":179,"state_words":[1124544512, 1130811392, 788529152, 0, 1036832316, 963404046, 0, 0, 771751936, 963532817, 1015808251, 1102217216, 3259842560, 1036832316, 1028523173, 1029588756],"gpu_words":[1028523173, 1029588757, 1036832316],"vertex_clip_words":[[3230028046, 1036097784, 1090709397, 1092615905], [3211888216, 1036097788, 1090709396, 1092615904], [3230028046, 1079285841, 1090709397, 1092615905]]}
+{"ymode":0,"order":1,"case":18,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 152, 0],"max_word_deltas":[0, 2, 0]}
+{"ymode":0,"order":1,"case":18,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":19,"triangle":0,"x":88,"y":170,"state_words":[1117020160, 1125883904, 0, 2936012800, 1036832337, 963404068, 0, 0, 0, 963532840, 0, 1097138176, 1097728000, 1036832337, 1023682261, 1024097459],"gpu_words":[1023682262, 1024097457, 1036832336],"vertex_clip_words":[[3235518443, 1036097848, 1090709381, 1092615889], [3227774801, 1036097852, 1090709381, 1092615889], [3235518443, 1079285843, 1090709381, 1092615889]]}
+{"ymode":0,"order":1,"case":19,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[878, 727, 904],"max_word_deltas":[2, 2, 1]}
+{"ymode":0,"order":1,"case":19,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":20,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":20,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":21,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":21,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":22,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":22,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":23,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":23,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":1,"case":24,"triangle":0,"x":88,"y":115,"state_words":[1117020160, 1120485376, 0, 0, 1036832439, 963404188, 0, 0, 0, 963532961, 0, 1097138176, 1097728000, 1036832439, 1023682262, 1024097460],"gpu_words":[1023682262, 1024097457, 1036832439],"vertex_clip_words":[[3235518443, 1075650433, 1090709301, 1092615809], [3227774801, 1075650434, 1090709299, 1092615809], [3235518443, 1085658503, 1090709301, 1092615809]]}
+{"ymode":0,"order":1,"case":24,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[443, 1082, 443],"max_word_deltas":[2, 4, 1]}
+{"ymode":0,"order":1,"case":24,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":0,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":0,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":1,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":1,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":2,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":2,"triangle":1,"x":241,"y":335,"state_words":[1128542208, 1134579712, 2936012800, 0, 1036831990, 963403667, 0, 0, 0, 963532437, 0, 1110786048, 1097728000, 1036831989, 1037119789, 1024097461],"gpu_words":[1037119789, 1024097460, 1036831990],"vertex_clip_words":[[3217696960, 3228606427, 1090709658, 1092616160], [1071011915, 3235878322, 1090709656, 1092616160], [1071011915, 3228606427, 1090709656, 1092616160]]}
+{"ymode":0,"order":2,"case":2,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[283, 305, 595],"max_word_deltas":[4, 3, 1]}
+{"ymode":0,"order":2,"case":3,"triangle":0,"fragments":1262,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":3,"triangle":1,"fragments":1288,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":4,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":4,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":5,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":5,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":6,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":6,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":7,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":7,"triangle":1,"x":229,"y":276,"state_words":[1128542208, 1132777472, 2936012800, 0, 1036832092, 963403787, 0, 0, 0, 963532557, 0, 1107640320, 1093533696, 1036832091, 1033489106, 1019903593],"gpu_words":[1033489103, 1019903580, 1036832091],"vertex_clip_words":[[3217696960, 3216185922, 1090709576, 1092616080], [1071011915, 3230927958, 1090709574, 1092616080], [1071011915, 3216185922, 1090709574, 1092616080]]}
+{"ymode":0,"order":2,"case":7,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[1269, 1266, 361],"max_word_deltas":[8, 15, 1]}
+{"ymode":0,"order":2,"case":8,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":8,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":9,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":9,"triangle":1,"x":110,"y":278,"state_words":[1117020160, 1132777472, 0, 0, 1036832132, 963403833, 0, 0, 0, 963532604, 0, 1108426752, 1095630848, 1036832132, 1034396776, 1022344168],"gpu_words":[1034396775, 1022344161, 1036832132],"vertex_clip_words":[[3235518443, 3216185914, 1090709545, 1092616049], [3227774801, 3230927956, 1090709543, 1092616049], [3227774801, 3216185914, 1090709543, 1092616049]]}
+{"ymode":0,"order":2,"case":9,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[1179, 1205, 0],"max_word_deltas":[5, 7, 0]}
+{"ymode":0,"order":2,"case":10,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":10,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":11,"triangle":0,"x":279,"y":233,"state_words":[1132500992, 1133438976, 796917760, 0, 1036832174, 963403883, 0, 0, 775946240, 963532652, 1015808154, 1102217216, 3260104704, 1036832175, 1028523174, 1028978612],"gpu_words":[1028523174, 1028978611, 1036832175],"vertex_clip_words":[[1065677495, 3222341109, 1090709510, 1092616016], [1082744048, 3222341108, 1090709509, 1092616015], [1065677495, 1064703572, 1090709510, 1092616016]]}
+{"ymode":0,"order":2,"case":11,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 506, 0],"max_word_deltas":[0, 3, 0]}
+{"ymode":0,"order":2,"case":11,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":12,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":12,"triangle":1,"x":224,"y":227,"state_words":[1128542208, 1129488384, 2936012800, 0, 1036832195, 963403904, 0, 0, 0, 963532675, 0, 1105362944, 1099366400, 1036832195, 1031976320, 1025317747],"gpu_words":[1031976320, 1025317747, 1036832194],"vertex_clip_words":[[3217696960, 1064703580, 1090709494, 1092616000], [1071011915, 3222341107, 1090709494, 1092616000], [1071011915, 1064703580, 1090709494, 1092616000]]}
+{"ymode":0,"order":2,"case":12,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[41, 293, 148],"max_word_deltas":[1, 2, 1]}
+{"ymode":0,"order":2,"case":13,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":13,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":14,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":14,"triangle":1,"x":110,"y":226,"state_words":[1117020160, 1129488384, 0, 0, 1036832234, 963403950, 0, 0, 0, 963532721, 0, 1108426752, 1098776576, 1036832234, 1034396776, 1024707603],"gpu_words":[1034396776, 1024707605, 1036832234],"vertex_clip_words":[[3235518443, 1064703598, 1090709463, 1092615969], [3227774801, 3222341102, 1090709463, 1092615969], [3227774801, 1064703598, 1090709463, 1092615969]]}
+{"ymode":0,"order":2,"case":14,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[165, 637, 0],"max_word_deltas":[2, 4, 0]}
+{"ymode":0,"order":2,"case":15,"triangle":0,"x":340,"y":178,"state_words":[1134499840, 1130811392, 788529152, 2936012800, 1036832257, 963403977, 0, 0, 763363328, 963532746, 1015808211, 1102217216, 3260104704, 1036832258, 1028523171, 1028978617],"gpu_words":[1028523173, 1028978611, 1036832257],"vertex_clip_words":[[1080690455, 1036097592, 1090709445, 1092615951], [1088234446, 1036097596, 1090709444, 1092615950], [1080690455, 1079285836, 1090709445, 1092615951]]}
+{"ymode":0,"order":2,"case":15,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[189, 676, 493],"max_word_deltas":[2, 7, 1]}
+{"ymode":0,"order":2,"case":15,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":16,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":16,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":17,"triangle":0,"x":218,"y":178,"state_words":[1128542208, 1125883904, 0, 2936012800, 1036832297, 963404023, 0, 0, 0, 963532795, 0, 1102217216, 1102512128, 1036832297, 1028523173, 1028978611],"gpu_words":[1028523174, 1028978607, 1036832296],"vertex_clip_words":[[3217696960, 1036097720, 1090709414, 1092615920], [1071011915, 1036097724, 1090709412, 1092615920], [3217696960, 1079285840, 1090709414, 1092615920]]}
+{"ymode":0,"order":2,"case":17,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[473, 675, 493],"max_word_deltas":[2, 4, 1]}
+{"ymode":0,"order":2,"case":17,"triangle":1,"x":241,"y":170,"state_words":[1128542208, 1125883904, 0, 0, 1036832297, 963404023, 0, 0, 0, 963532795, 0, 1110786048, 1097728000, 1036832297, 1037119789, 1024097459],"gpu_words":[1037119787, 1024097456, 1036832296],"vertex_clip_words":[[3217696960, 1079285840, 1090709414, 1092615920], [1071011915, 1036097724, 1090709412, 1092615920], [1071011915, 1079285840, 1090709412, 1092615920]]}
+{"ymode":0,"order":2,"case":17,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[656, 547, 640],"max_word_deltas":[6, 5, 1]}
+{"ymode":0,"order":2,"case":18,"triangle":0,"x":157,"y":179,"state_words":[1124544512, 1130811392, 788529152, 0, 1036832316, 963404046, 0, 0, 771751936, 963532817, 1015808251, 1102217216, 3259842560, 1036832316, 1028523173, 1029588756],"gpu_words":[1028523173, 1029588757, 1036832316],"vertex_clip_words":[[3230028046, 1036097784, 1090709397, 1092615905], [3211888216, 1036097788, 1090709396, 1092615904], [3230028046, 1079285841, 1090709397, 1092615905]]}
+{"ymode":0,"order":2,"case":18,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 152, 0],"max_word_deltas":[0, 2, 0]}
+{"ymode":0,"order":2,"case":18,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":19,"triangle":0,"x":88,"y":170,"state_words":[1117020160, 1125883904, 0, 2936012800, 1036832337, 963404068, 0, 0, 0, 963532840, 0, 1097138176, 1097728000, 1036832337, 1023682261, 1024097459],"gpu_words":[1023682262, 1024097457, 1036832336],"vertex_clip_words":[[3235518443, 1036097848, 1090709381, 1092615889], [3227774801, 1036097852, 1090709381, 1092615889], [3235518443, 1079285843, 1090709381, 1092615889]]}
+{"ymode":0,"order":2,"case":19,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[878, 727, 904],"max_word_deltas":[2, 2, 1]}
+{"ymode":0,"order":2,"case":19,"triangle":1,"x":107,"y":166,"state_words":[1117020160, 1125883904, 0, 0, 1036832337, 963404068, 0, 0, 0, 963532840, 0, 1107640320, 1093533696, 1036832337, 1033489105, 1019903590],"gpu_words":[1033489103, 1019903588, 1036832336],"vertex_clip_words":[[3235518443, 1079285843, 1090709381, 1092615889], [3227774801, 1036097852, 1090709381, 1092615889], [3227774801, 1079285843, 1090709381, 1092615889]]}
+{"ymode":0,"order":2,"case":19,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[798, 859, 1076],"max_word_deltas":[5, 6, 1]}
+{"ymode":0,"order":2,"case":20,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":20,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":21,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":21,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":22,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":22,"triangle":1,"x":232,"y":116,"state_words":[1128542208, 1120485376, 0, 0, 1036832399, 963404142, 0, 0, 0, 963532916, 0, 1108426752, 1098776576, 1036832399, 1034396777, 1024707605],"gpu_words":[1034396775, 1024707598, 1036832399],"vertex_clip_words":[[3217696960, 1085658501, 1090709332, 1092615840], [1071011915, 1075650430, 1090709330, 1092615840], [1071011915, 1085658501, 1090709330, 1092615840]]}
+{"ymode":0,"order":2,"case":22,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[689, 689, 0],"max_word_deltas":[5, 7, 0]}
+{"ymode":0,"order":2,"case":23,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":23,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":2,"case":24,"triangle":0,"x":88,"y":115,"state_words":[1117020160, 1120485376, 0, 0, 1036832439, 963404188, 0, 0, 0, 963532961, 0, 1097138176, 1097728000, 1036832439, 1023682262, 1024097460],"gpu_words":[1023682262, 1024097457, 1036832439],"vertex_clip_words":[[3235518443, 1075650433, 1090709301, 1092615809], [3227774801, 1075650434, 1090709299, 1092615809], [3235518443, 1085658503, 1090709301, 1092615809]]}
+{"ymode":0,"order":2,"case":24,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[443, 1082, 443],"max_word_deltas":[2, 4, 1]}
+{"ymode":0,"order":2,"case":24,"triangle":1,"x":89,"y":115,"state_words":[1117020160, 1120485376, 788529152, 0, 1036832439, 963404188, 0, 0, 0, 963532961, 0, 1098186752, 1097728000, 1036832439, 1024287376, 1024097460],"gpu_words":[1024287372, 1024097456, 1036832439],"vertex_clip_words":[[3235518443, 1085658503, 1090709301, 1092615809], [3227774801, 1075650434, 1090709299, 1092615809], [3227774801, 1085658503, 1090709299, 1092615809]]}
+{"ymode":0,"order":2,"case":24,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[913, 743, 1072],"max_word_deltas":[6, 4, 1]}
+{"ymode":0,"order":3,"case":0,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":0,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":1,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":1,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":2,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":2,"triangle":1,"x":232,"y":336,"state_words":[1132986368, 1134579712, 788529152, 0, 1036831990, 963403668, 0, 1015808028, 0, 963532437, 0, 3256745984, 1098776576, 1036831989, 1034396777, 1024707604],"gpu_words":[1034396776, 1024707603, 1036831990],"vertex_clip_words":[[3217696960, 3228606427, 1090709658, 1092616160], [1071011915, 3235878322, 1090709656, 1092616160], [1071011915, 3228606427, 1090709656, 1092616160]]}
+{"ymode":0,"order":3,"case":2,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[344, 332, 362],"max_word_deltas":[2, 3, 1]}
+{"ymode":0,"order":3,"case":3,"triangle":0,"fragments":1262,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":3,"triangle":1,"fragments":1288,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":4,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":4,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":5,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":5,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":6,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":6,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":7,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":7,"triangle":1,"x":229,"y":276,"state_words":[1132986368, 1132777472, 788529152, 2936012800, 1036832092, 963403789, 2919235584, 1015808098, 0, 963532557, 0, 3257532416, 1093533696, 1036832091, 1033489103, 1019903593],"gpu_words":[1033489103, 1019903580, 1036832091],"vertex_clip_words":[[3217696960, 3216185922, 1090709576, 1092616080], [1071011915, 3230927958, 1090709574, 1092616080], [1071011915, 3216185922, 1090709574, 1092616080]]}
+{"ymode":0,"order":3,"case":7,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[703, 1266, 627],"max_word_deltas":[4, 15, 1]}
+{"ymode":0,"order":3,"case":8,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":8,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":9,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":9,"triangle":1,"x":110,"y":278,"state_words":[1125515264, 1132777472, 0, 0, 1036832132, 963403833, 0, 1015808125, 0, 963532604, 0, 3256745984, 1095630848, 1036832132, 1034396775, 1022344168],"gpu_words":[1034396775, 1022344161, 1036832132],"vertex_clip_words":[[3235518443, 3216185914, 1090709545, 1092616049], [3227774801, 3230927956, 1090709543, 1092616049], [3227774801, 3216185914, 1090709543, 1092616049]]}
+{"ymode":0,"order":3,"case":9,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 1205, 0],"max_word_deltas":[0, 7, 0]}
+{"ymode":0,"order":3,"case":10,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":10,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":11,"triangle":0,"x":279,"y":233,"state_words":[1132500992, 1133438976, 796917760, 0, 1036832174, 963403883, 0, 0, 775946240, 963532652, 1015808154, 1102217216, 3260104704, 1036832175, 1028523174, 1028978612],"gpu_words":[1028523174, 1028978611, 1036832175],"vertex_clip_words":[[1065677495, 3222341109, 1090709510, 1092616016], [1082744048, 3222341108, 1090709509, 1092616015], [1065677495, 1064703572, 1090709510, 1092616016]]}
+{"ymode":0,"order":3,"case":11,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 506, 0],"max_word_deltas":[0, 3, 0]}
+{"ymode":0,"order":3,"case":11,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":12,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":12,"triangle":1,"x":232,"y":226,"state_words":[1132986368, 1129488384, 788529152, 2936012800, 1036832195, 963403905, 2910846976, 1015808168, 0, 963532675, 0, 3256745984, 1098776576, 1036832194, 1034396775, 1024707603],"gpu_words":[1034396776, 1024707603, 1036832194],"vertex_clip_words":[[3217696960, 1064703580, 1090709494, 1092616000], [1071011915, 3222341107, 1090709494, 1092616000], [1071011915, 1064703580, 1090709494, 1092616000]]}
+{"ymode":0,"order":3,"case":12,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[623, 359, 269],"max_word_deltas":[3, 2, 1]}
+{"ymode":0,"order":3,"case":13,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":13,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":14,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":14,"triangle":1,"x":110,"y":226,"state_words":[1125515264, 1129488384, 0, 0, 1036832234, 963403950, 0, 1015808195, 0, 963532721, 0, 3256745984, 1098776576, 1036832234, 1034396776, 1024707603],"gpu_words":[1034396776, 1024707605, 1036832234],"vertex_clip_words":[[3235518443, 1064703598, 1090709463, 1092615969], [3227774801, 3222341102, 1090709463, 1092615969], [3227774801, 1064703598, 1090709463, 1092615969]]}
+{"ymode":0,"order":3,"case":14,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 637, 0],"max_word_deltas":[0, 4, 0]}
+{"ymode":0,"order":3,"case":15,"triangle":0,"x":340,"y":178,"state_words":[1134499840, 1130811392, 788529152, 2936012800, 1036832257, 963403977, 0, 0, 763363328, 963532746, 1015808211, 1102217216, 3260104704, 1036832258, 1028523171, 1028978617],"gpu_words":[1028523173, 1028978611, 1036832257],"vertex_clip_words":[[1080690455, 1036097592, 1090709445, 1092615951], [1088234446, 1036097596, 1090709444, 1092615950], [1080690455, 1079285836, 1090709445, 1092615951]]}
+{"ymode":0,"order":3,"case":15,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[189, 676, 493],"max_word_deltas":[2, 7, 1]}
+{"ymode":0,"order":3,"case":15,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":16,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":16,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":17,"triangle":0,"x":218,"y":178,"state_words":[1128542208, 1125883904, 0, 2936012800, 1036832297, 963404023, 0, 0, 0, 963532795, 0, 1102217216, 1102512128, 1036832297, 1028523173, 1028978611],"gpu_words":[1028523174, 1028978607, 1036832296],"vertex_clip_words":[[3217696960, 1036097720, 1090709414, 1092615920], [1071011915, 1036097724, 1090709412, 1092615920], [3217696960, 1079285840, 1090709414, 1092615920]]}
+{"ymode":0,"order":3,"case":17,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[473, 675, 493],"max_word_deltas":[2, 4, 1]}
+{"ymode":0,"order":3,"case":17,"triangle":1,"x":241,"y":170,"state_words":[1132986368, 1125883904, 0, 2936012800, 1036832297, 963404023, 2919235584, 1015808238, 0, 963532795, 0, 3253993472, 1097728000, 1036832297, 1037119788, 1024097459],"gpu_words":[1037119787, 1024097456, 1036832296],"vertex_clip_words":[[3217696960, 1079285840, 1090709414, 1092615920], [1071011915, 1036097724, 1090709412, 1092615920], [1071011915, 1079285840, 1090709412, 1092615920]]}
+{"ymode":0,"order":3,"case":17,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[499, 691, 499],"max_word_deltas":[4, 5, 1]}
+{"ymode":0,"order":3,"case":18,"triangle":0,"x":157,"y":179,"state_words":[1124544512, 1130811392, 788529152, 0, 1036832316, 963404046, 0, 0, 771751936, 963532817, 1015808251, 1102217216, 3259842560, 1036832316, 1028523173, 1029588756],"gpu_words":[1028523173, 1029588757, 1036832316],"vertex_clip_words":[[3230028046, 1036097784, 1090709397, 1092615905], [3211888216, 1036097788, 1090709396, 1092615904], [3230028046, 1079285841, 1090709397, 1092615905]]}
+{"ymode":0,"order":3,"case":18,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 152, 0],"max_word_deltas":[0, 2, 0]}
+{"ymode":0,"order":3,"case":18,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":19,"triangle":0,"x":88,"y":170,"state_words":[1117020160, 1125883904, 0, 2936012800, 1036832337, 963404068, 0, 0, 0, 963532840, 0, 1097138176, 1097728000, 1036832337, 1023682261, 1024097459],"gpu_words":[1023682262, 1024097457, 1036832336],"vertex_clip_words":[[3235518443, 1036097848, 1090709381, 1092615889], [3227774801, 1036097852, 1090709381, 1092615889], [3235518443, 1079285843, 1090709381, 1092615889]]}
+{"ymode":0,"order":3,"case":19,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[878, 727, 904],"max_word_deltas":[2, 2, 1]}
+{"ymode":0,"order":3,"case":19,"triangle":1,"x":107,"y":166,"state_words":[1125515264, 1125883904, 0, 2936012800, 1036832337, 963404068, 2919235584, 1015808265, 0, 963532840, 0, 3257532416, 1093533696, 1036832337, 1033489105, 1019903590],"gpu_words":[1033489103, 1019903588, 1036832336],"vertex_clip_words":[[3235518443, 1079285843, 1090709381, 1092615889], [3227774801, 1036097852, 1090709381, 1092615889], [3227774801, 1079285843, 1090709381, 1092615889]]}
+{"ymode":0,"order":3,"case":19,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[723, 701, 983],"max_word_deltas":[4, 6, 1]}
+{"ymode":0,"order":3,"case":20,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":20,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":21,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":21,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":22,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":22,"triangle":1,"x":232,"y":116,"state_words":[1132986368, 1120485376, 0, 0, 1036832399, 963404142, 0, 1015808308, 0, 963532916, 0, 3256745984, 1098776576, 1036832399, 1034396775, 1024707605],"gpu_words":[1034396775, 1024707598, 1036832399],"vertex_clip_words":[[3217696960, 1085658501, 1090709332, 1092615840], [1071011915, 1075650430, 1090709330, 1092615840], [1071011915, 1085658501, 1090709330, 1092615840]]}
+{"ymode":0,"order":3,"case":22,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 689, 0],"max_word_deltas":[0, 7, 0]}
+{"ymode":0,"order":3,"case":23,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":23,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":3,"case":24,"triangle":0,"x":88,"y":115,"state_words":[1117020160, 1120485376, 0, 0, 1036832439, 963404188, 0, 0, 0, 963532961, 0, 1097138176, 1097728000, 1036832439, 1023682262, 1024097460],"gpu_words":[1023682262, 1024097457, 1036832439],"vertex_clip_words":[[3235518443, 1075650433, 1090709301, 1092615809], [3227774801, 1075650434, 1090709299, 1092615809], [3235518443, 1085658503, 1090709301, 1092615809]]}
+{"ymode":0,"order":3,"case":24,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[443, 1082, 443],"max_word_deltas":[2, 4, 1]}
+{"ymode":0,"order":3,"case":24,"triangle":1,"x":89,"y":115,"state_words":[1125515264, 1120485376, 2936012800, 0, 1036832439, 963404187, 0, 1015808335, 0, 963532961, 0, 3262251008, 1097728000, 1036832440, 1024287371, 1024097459],"gpu_words":[1024287372, 1024097456, 1036832439],"vertex_clip_words":[[3235518443, 1085658503, 1090709301, 1092615809], [3227774801, 1075650434, 1090709299, 1092615809], [3227774801, 1085658503, 1090709299, 1092615809]]}
+{"ymode":0,"order":3,"case":24,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[437, 1083, 435],"max_word_deltas":[2, 4, 1]}
+{"ymode":0,"order":4,"case":0,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":0,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":1,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":1,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":2,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":2,"triangle":1,"x":241,"y":335,"state_words":[1128542208, 1134579712, 2936012800, 0, 1036831990, 963403667, 0, 0, 0, 963532437, 0, 1110786048, 1097728000, 1036831989, 1037119789, 1024097461],"gpu_words":[1037119789, 1024097460, 1036831990],"vertex_clip_words":[[3217696960, 3228606427, 1090709658, 1092616160], [1071011915, 3235878322, 1090709656, 1092616160], [1071011915, 3228606427, 1090709656, 1092616160]]}
+{"ymode":0,"order":4,"case":2,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[283, 305, 595],"max_word_deltas":[4, 3, 1]}
+{"ymode":0,"order":4,"case":3,"triangle":0,"fragments":1262,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":3,"triangle":1,"fragments":1288,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":4,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":4,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":5,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":5,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":6,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":6,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":7,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":7,"triangle":1,"x":229,"y":276,"state_words":[1128542208, 1132777472, 2936012800, 0, 1036832092, 963403787, 0, 0, 0, 963532557, 0, 1107640320, 1093533696, 1036832091, 1033489106, 1019903593],"gpu_words":[1033489103, 1019903580, 1036832091],"vertex_clip_words":[[3217696960, 3216185922, 1090709576, 1092616080], [1071011915, 3230927958, 1090709574, 1092616080], [1071011915, 3216185922, 1090709574, 1092616080]]}
+{"ymode":0,"order":4,"case":7,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[1269, 1266, 361],"max_word_deltas":[8, 15, 1]}
+{"ymode":0,"order":4,"case":8,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":8,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":9,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":9,"triangle":1,"x":110,"y":278,"state_words":[1117020160, 1132777472, 0, 0, 1036832132, 963403833, 0, 0, 0, 963532604, 0, 1108426752, 1095630848, 1036832132, 1034396776, 1022344168],"gpu_words":[1034396775, 1022344161, 1036832132],"vertex_clip_words":[[3235518443, 3216185914, 1090709545, 1092616049], [3227774801, 3230927956, 1090709543, 1092616049], [3227774801, 3216185914, 1090709543, 1092616049]]}
+{"ymode":0,"order":4,"case":9,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[1179, 1205, 0],"max_word_deltas":[5, 7, 0]}
+{"ymode":0,"order":4,"case":10,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":10,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":11,"triangle":0,"x":279,"y":233,"state_words":[1132500992, 1133438976, 796917760, 0, 1036832174, 963403883, 0, 0, 775946240, 963532652, 1015808154, 1102217216, 3260104704, 1036832175, 1028523174, 1028978612],"gpu_words":[1028523174, 1028978611, 1036832175],"vertex_clip_words":[[1065677495, 3222341109, 1090709510, 1092616016], [1082744048, 3222341108, 1090709509, 1092616015], [1065677495, 1064703572, 1090709510, 1092616016]]}
+{"ymode":0,"order":4,"case":11,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 506, 0],"max_word_deltas":[0, 3, 0]}
+{"ymode":0,"order":4,"case":11,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":12,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":12,"triangle":1,"x":224,"y":227,"state_words":[1128542208, 1129488384, 2936012800, 0, 1036832195, 963403904, 0, 0, 0, 963532675, 0, 1105362944, 1099366400, 1036832195, 1031976320, 1025317747],"gpu_words":[1031976320, 1025317747, 1036832194],"vertex_clip_words":[[3217696960, 1064703580, 1090709494, 1092616000], [1071011915, 3222341107, 1090709494, 1092616000], [1071011915, 1064703580, 1090709494, 1092616000]]}
+{"ymode":0,"order":4,"case":12,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[41, 293, 148],"max_word_deltas":[1, 2, 1]}
+{"ymode":0,"order":4,"case":13,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":13,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":14,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":14,"triangle":1,"x":110,"y":226,"state_words":[1117020160, 1129488384, 0, 0, 1036832234, 963403950, 0, 0, 0, 963532721, 0, 1108426752, 1098776576, 1036832234, 1034396776, 1024707603],"gpu_words":[1034396776, 1024707605, 1036832234],"vertex_clip_words":[[3235518443, 1064703598, 1090709463, 1092615969], [3227774801, 3222341102, 1090709463, 1092615969], [3227774801, 1064703598, 1090709463, 1092615969]]}
+{"ymode":0,"order":4,"case":14,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[165, 637, 0],"max_word_deltas":[2, 4, 0]}
+{"ymode":0,"order":4,"case":15,"triangle":0,"x":340,"y":178,"state_words":[1134499840, 1130811392, 788529152, 2936012800, 1036832257, 963403977, 0, 0, 763363328, 963532746, 1015808211, 1102217216, 3260104704, 1036832258, 1028523171, 1028978617],"gpu_words":[1028523173, 1028978611, 1036832257],"vertex_clip_words":[[1080690455, 1036097592, 1090709445, 1092615951], [1088234446, 1036097596, 1090709444, 1092615950], [1080690455, 1079285836, 1090709445, 1092615951]]}
+{"ymode":0,"order":4,"case":15,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[189, 676, 493],"max_word_deltas":[2, 7, 1]}
+{"ymode":0,"order":4,"case":15,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":16,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":16,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":17,"triangle":0,"x":218,"y":178,"state_words":[1128542208, 1125883904, 0, 2936012800, 1036832297, 963404023, 0, 0, 0, 963532795, 0, 1102217216, 1102512128, 1036832297, 1028523173, 1028978611],"gpu_words":[1028523174, 1028978607, 1036832296],"vertex_clip_words":[[3217696960, 1036097720, 1090709414, 1092615920], [1071011915, 1036097724, 1090709412, 1092615920], [3217696960, 1079285840, 1090709414, 1092615920]]}
+{"ymode":0,"order":4,"case":17,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[473, 675, 493],"max_word_deltas":[2, 4, 1]}
+{"ymode":0,"order":4,"case":17,"triangle":1,"x":241,"y":170,"state_words":[1128542208, 1125883904, 0, 0, 1036832297, 963404023, 0, 0, 0, 963532795, 0, 1110786048, 1097728000, 1036832297, 1037119789, 1024097459],"gpu_words":[1037119787, 1024097456, 1036832296],"vertex_clip_words":[[3217696960, 1079285840, 1090709414, 1092615920], [1071011915, 1036097724, 1090709412, 1092615920], [1071011915, 1079285840, 1090709412, 1092615920]]}
+{"ymode":0,"order":4,"case":17,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[656, 547, 640],"max_word_deltas":[6, 5, 1]}
+{"ymode":0,"order":4,"case":18,"triangle":0,"x":157,"y":179,"state_words":[1124544512, 1130811392, 788529152, 0, 1036832316, 963404046, 0, 0, 771751936, 963532817, 1015808251, 1102217216, 3259842560, 1036832316, 1028523173, 1029588756],"gpu_words":[1028523173, 1029588757, 1036832316],"vertex_clip_words":[[3230028046, 1036097784, 1090709397, 1092615905], [3211888216, 1036097788, 1090709396, 1092615904], [3230028046, 1079285841, 1090709397, 1092615905]]}
+{"ymode":0,"order":4,"case":18,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 152, 0],"max_word_deltas":[0, 2, 0]}
+{"ymode":0,"order":4,"case":18,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":19,"triangle":0,"x":88,"y":170,"state_words":[1117020160, 1125883904, 0, 2936012800, 1036832337, 963404068, 0, 0, 0, 963532840, 0, 1097138176, 1097728000, 1036832337, 1023682261, 1024097459],"gpu_words":[1023682262, 1024097457, 1036832336],"vertex_clip_words":[[3235518443, 1036097848, 1090709381, 1092615889], [3227774801, 1036097852, 1090709381, 1092615889], [3235518443, 1079285843, 1090709381, 1092615889]]}
+{"ymode":0,"order":4,"case":19,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[878, 727, 904],"max_word_deltas":[2, 2, 1]}
+{"ymode":0,"order":4,"case":19,"triangle":1,"x":107,"y":166,"state_words":[1117020160, 1125883904, 0, 0, 1036832337, 963404068, 0, 0, 0, 963532840, 0, 1107640320, 1093533696, 1036832337, 1033489105, 1019903590],"gpu_words":[1033489103, 1019903588, 1036832336],"vertex_clip_words":[[3235518443, 1079285843, 1090709381, 1092615889], [3227774801, 1036097852, 1090709381, 1092615889], [3227774801, 1079285843, 1090709381, 1092615889]]}
+{"ymode":0,"order":4,"case":19,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[798, 859, 1076],"max_word_deltas":[5, 6, 1]}
+{"ymode":0,"order":4,"case":20,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":20,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":21,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":21,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":22,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":22,"triangle":1,"x":232,"y":116,"state_words":[1128542208, 1120485376, 0, 0, 1036832399, 963404142, 0, 0, 0, 963532916, 0, 1108426752, 1098776576, 1036832399, 1034396777, 1024707605],"gpu_words":[1034396775, 1024707598, 1036832399],"vertex_clip_words":[[3217696960, 1085658501, 1090709332, 1092615840], [1071011915, 1075650430, 1090709330, 1092615840], [1071011915, 1085658501, 1090709330, 1092615840]]}
+{"ymode":0,"order":4,"case":22,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[689, 689, 0],"max_word_deltas":[5, 7, 0]}
+{"ymode":0,"order":4,"case":23,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":23,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":4,"case":24,"triangle":0,"x":88,"y":115,"state_words":[1117020160, 1120485376, 0, 0, 1036832439, 963404188, 0, 0, 0, 963532961, 0, 1097138176, 1097728000, 1036832439, 1023682262, 1024097460],"gpu_words":[1023682262, 1024097457, 1036832439],"vertex_clip_words":[[3235518443, 1075650433, 1090709301, 1092615809], [3227774801, 1075650434, 1090709299, 1092615809], [3235518443, 1085658503, 1090709301, 1092615809]]}
+{"ymode":0,"order":4,"case":24,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[443, 1082, 443],"max_word_deltas":[2, 4, 1]}
+{"ymode":0,"order":4,"case":24,"triangle":1,"x":89,"y":115,"state_words":[1117020160, 1120485376, 788529152, 0, 1036832439, 963404188, 0, 0, 0, 963532961, 0, 1098186752, 1097728000, 1036832439, 1024287376, 1024097460],"gpu_words":[1024287372, 1024097456, 1036832439],"vertex_clip_words":[[3235518443, 1085658503, 1090709301, 1092615809], [3227774801, 1075650434, 1090709299, 1092615809], [3227774801, 1085658503, 1090709299, 1092615809]]}
+{"ymode":0,"order":4,"case":24,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[913, 743, 1072],"max_word_deltas":[6, 4, 1]}
+{"ymode":0,"order":5,"case":0,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":0,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":1,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":1,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":2,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":2,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":3,"triangle":0,"fragments":1262,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":3,"triangle":1,"fragments":1288,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":4,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":4,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":5,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":5,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":6,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":6,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":7,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":7,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":8,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":8,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":9,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":9,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":10,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":10,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":11,"triangle":0,"x":279,"y":233,"state_words":[1132500992, 1133438976, 796917760, 0, 1036832174, 963403883, 0, 0, 775946240, 963532652, 1015808154, 1102217216, 3260104704, 1036832175, 1028523174, 1028978612],"gpu_words":[1028523174, 1028978611, 1036832175],"vertex_clip_words":[[1065677495, 3222341109, 1090709510, 1092616016], [1082744048, 3222341108, 1090709509, 1092616015], [1065677495, 1064703572, 1090709510, 1092616016]]}
+{"ymode":0,"order":5,"case":11,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 506, 0],"max_word_deltas":[0, 3, 0]}
+{"ymode":0,"order":5,"case":11,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":12,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":12,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":13,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":13,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":14,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":14,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":15,"triangle":0,"x":340,"y":178,"state_words":[1134499840, 1130811392, 788529152, 2936012800, 1036832257, 963403977, 0, 0, 763363328, 963532746, 1015808211, 1102217216, 3260104704, 1036832258, 1028523171, 1028978617],"gpu_words":[1028523173, 1028978611, 1036832257],"vertex_clip_words":[[1080690455, 1036097592, 1090709445, 1092615951], [1088234446, 1036097596, 1090709444, 1092615950], [1080690455, 1079285836, 1090709445, 1092615951]]}
+{"ymode":0,"order":5,"case":15,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[189, 676, 493],"max_word_deltas":[2, 7, 1]}
+{"ymode":0,"order":5,"case":15,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":16,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":16,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":17,"triangle":0,"x":218,"y":178,"state_words":[1128542208, 1125883904, 0, 2936012800, 1036832297, 963404023, 0, 0, 0, 963532795, 0, 1102217216, 1102512128, 1036832297, 1028523173, 1028978611],"gpu_words":[1028523174, 1028978607, 1036832296],"vertex_clip_words":[[3217696960, 1036097720, 1090709414, 1092615920], [1071011915, 1036097724, 1090709412, 1092615920], [3217696960, 1079285840, 1090709414, 1092615920]]}
+{"ymode":0,"order":5,"case":17,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[473, 675, 493],"max_word_deltas":[2, 4, 1]}
+{"ymode":0,"order":5,"case":17,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":18,"triangle":0,"x":157,"y":179,"state_words":[1124544512, 1130811392, 788529152, 0, 1036832316, 963404046, 0, 0, 771751936, 963532817, 1015808251, 1102217216, 3259842560, 1036832316, 1028523173, 1029588756],"gpu_words":[1028523173, 1029588757, 1036832316],"vertex_clip_words":[[3230028046, 1036097784, 1090709397, 1092615905], [3211888216, 1036097788, 1090709396, 1092615904], [3230028046, 1079285841, 1090709397, 1092615905]]}
+{"ymode":0,"order":5,"case":18,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 152, 0],"max_word_deltas":[0, 2, 0]}
+{"ymode":0,"order":5,"case":18,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":19,"triangle":0,"x":88,"y":170,"state_words":[1117020160, 1125883904, 0, 2936012800, 1036832337, 963404068, 0, 0, 0, 963532840, 0, 1097138176, 1097728000, 1036832337, 1023682261, 1024097459],"gpu_words":[1023682262, 1024097457, 1036832336],"vertex_clip_words":[[3235518443, 1036097848, 1090709381, 1092615889], [3227774801, 1036097852, 1090709381, 1092615889], [3235518443, 1079285843, 1090709381, 1092615889]]}
+{"ymode":0,"order":5,"case":19,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[878, 727, 904],"max_word_deltas":[2, 2, 1]}
+{"ymode":0,"order":5,"case":19,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":20,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":20,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":21,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":21,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":22,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":22,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":23,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":23,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":0,"order":5,"case":24,"triangle":0,"x":88,"y":115,"state_words":[1117020160, 1120485376, 0, 0, 1036832439, 963404188, 0, 0, 0, 963532961, 0, 1097138176, 1097728000, 1036832439, 1023682262, 1024097460],"gpu_words":[1023682262, 1024097457, 1036832439],"vertex_clip_words":[[3235518443, 1075650433, 1090709301, 1092615809], [3227774801, 1075650434, 1090709299, 1092615809], [3235518443, 1085658503, 1090709301, 1092615809]]}
+{"ymode":0,"order":5,"case":24,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[443, 1082, 443],"max_word_deltas":[2, 4, 1]}
+{"ymode":0,"order":5,"case":24,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":0,"triangle":0,"x":340,"y":343,"state_words":[1136984064, 1137043456, 0, 0, 1036831951, 963403623, 0, 1015808002, 0, 963532392, 1015808002, 3260416000, 3260104704, 1036831951, 1028523175, 1028978613],"gpu_words":[1028523173, 1028978613, 1036831950],"vertex_clip_words":[[1080690455, 3235878324, 1090709689, 1092616191], [1088234446, 3235878324, 1090709688, 1092616190], [1080690455, 3228606431, 1090709689, 1092616191]]}
+{"ymode":1,"order":0,"case":0,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[646, 362, 326],"max_word_deltas":[3, 2, 1]}
+{"ymode":1,"order":0,"case":0,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":1,"triangle":0,"x":279,"y":343,"state_words":[1134985216, 1137043456, 796917760, 0, 1036831971, 963403647, 0, 1015808015, 775946240, 963532414, 1015808015, 3260416000, 3260104704, 1036831969, 1028523172, 1028978610],"gpu_words":[1028523172, 1028978614, 1036831970],"vertex_clip_words":[[1065677495, 3235878323, 1090709674, 1092616176], [1082744048, 3235878323, 1090709673, 1092616175], [1065677495, 3228606429, 1090709674, 1092616176]]}
+{"ymode":1,"order":0,"case":1,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[290, 628, 254],"max_word_deltas":[2, 6, 1]}
+{"ymode":1,"order":0,"case":1,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":2,"triangle":0,"x":218,"y":343,"state_words":[1132986368, 1137043456, 788529152, 0, 1036831990, 963403668, 0, 1015808028, 763363328, 963532437, 1015808028, 3260416000, 3260104704, 1036831989, 1028523173, 1028978612],"gpu_words":[1028523172, 1028978612, 1036831990],"vertex_clip_words":[[3217696960, 3235878322, 1090709658, 1092616160], [1071011915, 3235878322, 1090709656, 1092616160], [3217696960, 3228606427, 1090709658, 1092616160]]}
+{"ymode":1,"order":0,"case":2,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[637, 395, 578],"max_word_deltas":[4, 2, 1]}
+{"ymode":1,"order":0,"case":2,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":3,"triangle":0,"x":149,"y":335,"state_words":[1129512960, 1137043456, 788529152, 0, 1036832010, 963403692, 0, 1015808042, 771751936, 963532459, 1015808042, 3262513152, 3262201856, 1036832009, 1023682262, 1024097460],"gpu_words":[1023682261, 1024097460, 1036832010],"vertex_clip_words":[[3230028046, 3235878321, 1090709641, 1092616145], [3211888216, 3235878321, 1090709642, 1092616144], [3230028046, 3228606425, 1090709641, 1092616145]]}
+{"ymode":1,"order":0,"case":3,"triangle":0,"fragments":1262,"domain_u_v_w_word_differences":[794, 720, 743],"max_word_deltas":[3, 3, 2]}
+{"ymode":1,"order":0,"case":3,"triangle":1,"fragments":1288,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":4,"triangle":0,"x":96,"y":343,"state_words":[1125515264, 1137043456, 0, 0, 1036832029, 963403712, 0, 1015808055, 0, 963532482, 1015808055, 3260416000, 3260104704, 1036832029, 1028523177, 1028978614],"gpu_words":[1028523173, 1028978613, 1036832029],"vertex_clip_words":[[3235518443, 3235878320, 1090709626, 1092616130], [3227774801, 3235878320, 1090709625, 1092616129], [3235518443, 3228606423, 1090709626, 1092616130]]}
+{"ymode":1,"order":0,"case":4,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[432, 259, 212],"max_word_deltas":[4, 2, 1]}
+{"ymode":1,"order":0,"case":4,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":5,"triangle":0,"x":332,"y":280,"state_words":[1136984064, 1135241216, 788529152, 0, 1036832054, 963403742, 0, 1015808072, 763363328, 963532511, 1015808072, 3262513152, 3262201856, 1036832053, 1023682264, 1024097460],"gpu_words":[1023682262, 1024097459, 1036832052],"vertex_clip_words":[[1080690455, 3230927960, 1090709607, 1092616111], [1088234446, 3230927960, 1090709608, 1092616110], [1080690455, 3216185930, 1090709607, 1092616111]]}
+{"ymode":1,"order":0,"case":5,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[670, 697, 926],"max_word_deltas":[3, 3, 1]}
+{"ymode":1,"order":0,"case":5,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":6,"triangle":0,"x":279,"y":288,"state_words":[1134985216, 1135241216, 788529152, 0, 1036832073, 963403766, 0, 1015808085, 771751936, 963532534, 1015808085, 3260416000, 3260104704, 1036832072, 1028523169, 1028978609],"gpu_words":[1028523176, 1028978610, 1036832071],"vertex_clip_words":[[1065677495, 3230927959, 1090709592, 1092616096], [1082744048, 3230927959, 1090709591, 1092616095], [1065677495, 3216185926, 1090709592, 1092616096]]}
+{"ymode":1,"order":0,"case":6,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[535, 376, 365],"max_word_deltas":[7, 2, 1]}
+{"ymode":1,"order":0,"case":6,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":7,"triangle":0,"x":210,"y":280,"state_words":[1132986368, 1135241216, 788529152, 0, 1036832092, 963403789, 0, 1015808098, 771751936, 963532557, 1015808098, 3262513152, 3262201856, 1036832091, 1023682256, 1024097454],"gpu_words":[1023682262, 1024097460, 1036832092],"vertex_clip_words":[[3217696960, 3230927958, 1090709576, 1092616080], [1071011915, 3230927958, 1090709574, 1092616080], [3217696960, 3216185922, 1090709576, 1092616080]]}
+{"ymode":1,"order":0,"case":7,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[1179, 1163, 349],"max_word_deltas":[17, 6, 1]}
+{"ymode":1,"order":0,"case":7,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":8,"triangle":0,"x":149,"y":280,"state_words":[1129512960, 1135241216, 788529152, 0, 1036832113, 963403809, 0, 1015808112, 763363328, 963532579, 1015808112, 3262513152, 3262201856, 1036832112, 1023682263, 1024097461],"gpu_words":[1023682262, 1024097462, 1036832111],"vertex_clip_words":[[3230028046, 3230927957, 1090709561, 1092616065], [3211888216, 3230927957, 1090709560, 1092616064], [3230028046, 3216185918, 1090709561, 1092616065]]}
+{"ymode":1,"order":0,"case":8,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[594, 783, 232],"max_word_deltas":[5, 3, 1]}
+{"ymode":1,"order":0,"case":8,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":9,"triangle":0,"x":88,"y":280,"state_words":[1125515264, 1135241216, 0, 0, 1036832132, 963403833, 0, 1015808125, 0, 963532604, 1015808125, 3262513152, 3262201856, 1036832132, 1023682257, 1024097457],"gpu_words":[1023682262, 1024097460, 1036832132],"vertex_clip_words":[[3235518443, 3230927956, 1090709545, 1092616049], [3227774801, 3230927956, 1090709543, 1092616049], [3235518443, 3216185914, 1090709545, 1092616049]]}
+{"ymode":1,"order":0,"case":9,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[1193, 1193, 0],"max_word_deltas":[10, 5, 0]}
+{"ymode":1,"order":0,"case":9,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":10,"triangle":0,"x":340,"y":233,"state_words":[1136984064, 1133438976, 0, 0, 1036832156, 963403858, 0, 1015808142, 0, 963532628, 1015808142, 3260416000, 3260104704, 1036832156, 1028523177, 1028978620],"gpu_words":[1028523174, 1028978611, 1036832155],"vertex_clip_words":[[1080690455, 3222341110, 1090709527, 1092616031], [1088234446, 3222341110, 1090709526, 1092616030], [1080690455, 1064703564, 1090709527, 1092616031]]}
+{"ymode":1,"order":0,"case":10,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[589, 615, 675],"max_word_deltas":[5, 9, 1]}
+{"ymode":1,"order":0,"case":10,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":11,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":11,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":12,"triangle":0,"x":218,"y":233,"state_words":[1132986368, 1133438976, 788529152, 0, 1036832195, 963403905, 0, 1015808168, 763363328, 963532675, 1015808168, 3260416000, 3260104704, 1036832194, 1028523171, 1028978610],"gpu_words":[1028523172, 1028978611, 1036832195],"vertex_clip_words":[[3217696960, 3222341107, 1090709494, 1092616000], [1071011915, 3222341107, 1090709494, 1092616000], [3217696960, 1064703580, 1090709494, 1092616000]]}
+{"ymode":1,"order":0,"case":12,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[676, 223, 159],"max_word_deltas":[2, 3, 1]}
+{"ymode":1,"order":0,"case":12,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":13,"triangle":0,"x":157,"y":233,"state_words":[1129512960, 1133438976, 788529152, 0, 1036832215, 963403927, 0, 1015808182, 771751936, 963532697, 1015808182, 3260416000, 3260104704, 1036832214, 1028523176, 1028978614],"gpu_words":[1028523174, 1028978611, 1036832214],"vertex_clip_words":[[3230028046, 3222341104, 1090709479, 1092615985], [3211888216, 3222341104, 1090709478, 1092615984], [3230028046, 1064703590, 1090709479, 1092615985]]}
+{"ymode":1,"order":0,"case":13,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[597, 499, 253],"max_word_deltas":[3, 3, 1]}
+{"ymode":1,"order":0,"case":13,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":14,"triangle":0,"x":96,"y":233,"state_words":[1125515264, 1133438976, 0, 0, 1036832234, 963403950, 0, 1015808195, 0, 963532721, 1015808195, 3260416000, 3260104704, 1036832234, 1028523173, 1028978614],"gpu_words":[1028523172, 1028978611, 1036832234],"vertex_clip_words":[[3235518443, 3222341102, 1090709463, 1092615969], [3227774801, 3222341102, 1090709463, 1092615969], [3235518443, 1064703598, 1090709463, 1092615969]]}
+{"ymode":1,"order":0,"case":14,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[243, 568, 0],"max_word_deltas":[2, 3, 0]}
+{"ymode":1,"order":0,"case":14,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":15,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":15,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":16,"triangle":0,"x":279,"y":178,"state_words":[1134985216, 1130811392, 788529152, 0, 1036832278, 963404001, 0, 1015808225, 771751936, 963532772, 1015808225, 3260416000, 3260104704, 1036832277, 1028523173, 1028978611],"gpu_words":[1028523172, 1028978613, 1036832277],"vertex_clip_words":[[1065677495, 1036097660, 1090709428, 1092615936], [1082744048, 1036097660, 1090709427, 1092615935], [1065677495, 1079285838, 1090709428, 1092615936]]}
+{"ymode":1,"order":0,"case":16,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[494, 445, 57],"max_word_deltas":[2, 4, 1]}
+{"ymode":1,"order":0,"case":16,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":17,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":17,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":18,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":18,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":19,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":19,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":20,"triangle":0,"x":340,"y":123,"state_words":[1136984064, 1127206912, 788529152, 0, 1036832361, 963404095, 0, 1015808282, 763363328, 963532866, 1015808282, 3260416000, 3260104704, 1036832360, 1028523177, 1028978618],"gpu_words":[1028523172, 1028978612, 1036832360],"vertex_clip_words":[[1080690455, 1075650426, 1090709363, 1092615871], [1088234446, 1075650426, 1090709362, 1092615870], [1080690455, 1085658499, 1090709363, 1092615871]]}
+{"ymode":1,"order":0,"case":20,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[678, 659, 254],"max_word_deltas":[5, 6, 1]}
+{"ymode":1,"order":0,"case":20,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":21,"triangle":0,"x":271,"y":115,"state_words":[1134985216, 1127206912, 788529152, 0, 1036832380, 963404118, 0, 1015808295, 763363328, 963532891, 1015808295, 3262513152, 3262201856, 1036832379, 1023682263, 1024097460],"gpu_words":[1023682264, 1024097457, 1036832378],"vertex_clip_words":[[1065677495, 1075650428, 1090709346, 1092615856], [1082744048, 1075650428, 1090709347, 1092615855], [1065677495, 1085658500, 1090709346, 1092615856]]}
+{"ymode":1,"order":0,"case":21,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[728, 711, 613],"max_word_deltas":[3, 3, 1]}
+{"ymode":1,"order":0,"case":21,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":22,"triangle":0,"x":218,"y":123,"state_words":[1132986368, 1127206912, 0, 0, 1036832399, 963404142, 0, 1015808308, 0, 963532916, 1015808308, 3260416000, 3260104704, 1036832399, 1028523170, 1028978607],"gpu_words":[1028523173, 1028978613, 1036832399],"vertex_clip_words":[[3217696960, 1075650430, 1090709332, 1092615840], [1071011915, 1075650430, 1090709330, 1092615840], [3217696960, 1085658501, 1090709332, 1092615840]]}
+{"ymode":1,"order":0,"case":22,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[676, 676, 0],"max_word_deltas":[5, 7, 0]}
+{"ymode":1,"order":0,"case":22,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":23,"triangle":0,"x":157,"y":123,"state_words":[1129512960, 1127206912, 0, 0, 1036832420, 963404165, 0, 1015808322, 0, 963532937, 1015808322, 3260416000, 3260104704, 1036832420, 1028523172, 1028978613],"gpu_words":[1028523174, 1028978613, 1036832419],"vertex_clip_words":[[3230028046, 1075650432, 1090709315, 1092615825], [3211888216, 1075650432, 1090709314, 1092615824], [3230028046, 1085658502, 1090709315, 1092615825]]}
+{"ymode":1,"order":0,"case":23,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[627, 396, 325],"max_word_deltas":[5, 2, 1]}
+{"ymode":1,"order":0,"case":23,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":24,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":0,"case":24,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":0,"triangle":0,"x":340,"y":344,"state_words":[1134499840, 1134579712, 788529152, 0, 1036831950, 963403623, 0, 0, 763363328, 963532391, 0, 1102217216, 1103036416, 1036831950, 1028523173, 1029588757],"gpu_words":[1028523173, 1029588758, 1036831950],"vertex_clip_words":[[1080690455, 3235878324, 1090709689, 1092616191], [1088234446, 3235878324, 1090709688, 1092616190], [1080690455, 3228606431, 1090709689, 1092616191]]}
+{"ymode":1,"order":1,"case":0,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 357, 0],"max_word_deltas":[0, 3, 0]}
+{"ymode":1,"order":1,"case":0,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":1,"triangle":0,"x":279,"y":343,"state_words":[1132500992, 1134579712, 796917760, 788529152, 1036831969, 963403645, 0, 0, 763363328, 963532414, 0, 1102217216, 1102512128, 1036831970, 1028523172, 1028978612],"gpu_words":[1028523172, 1028978614, 1036831970],"vertex_clip_words":[[1065677495, 3235878323, 1090709674, 1092616176], [1082744048, 3235878323, 1090709673, 1092616175], [1065677495, 3228606429, 1090709674, 1092616176]]}
+{"ymode":1,"order":1,"case":1,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[153, 482, 546],"max_word_deltas":[2, 3, 2]}
+{"ymode":1,"order":1,"case":1,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":2,"triangle":0,"x":218,"y":345,"state_words":[1128542208, 1137043456, 2936012800, 0, 1036831990, 963403667, 0, 0, 2910846976, 963532437, 1015808028, 1102217216, 3259580416, 1036831990, 1028523172, 1030198898],"gpu_words":[1028523172, 1030198899, 1036831990],"vertex_clip_words":[[3217696960, 3235878322, 1090709658, 1092616160], [1071011915, 3235878322, 1090709656, 1092616160], [3217696960, 3228606427, 1090709658, 1092616160]]}
+{"ymode":1,"order":1,"case":2,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[351, 374, 351],"max_word_deltas":[2, 2, 1]}
+{"ymode":1,"order":1,"case":2,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":3,"triangle":0,"x":149,"y":335,"state_words":[1124544512, 1134579712, 0, 788529152, 1036832009, 963403692, 0, 0, 0, 963532460, 0, 1097138176, 1097728000, 1036832009, 1023682262, 1024097460],"gpu_words":[1023682261, 1024097460, 1036832010],"vertex_clip_words":[[3230028046, 3235878321, 1090709641, 1092616145], [3211888216, 3235878321, 1090709642, 1092616144], [3230028046, 3228606425, 1090709641, 1092616145]]}
+{"ymode":1,"order":1,"case":3,"triangle":0,"fragments":1262,"domain_u_v_w_word_differences":[542, 890, 612],"max_word_deltas":[2, 3, 1]}
+{"ymode":1,"order":1,"case":3,"triangle":1,"fragments":1288,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":4,"triangle":0,"x":96,"y":343,"state_words":[1117020160, 1134579712, 788529152, 788529152, 1036832028, 963403714, 0, 0, 771751936, 963532482, 0, 1102217216, 1102512128, 1036832028, 1028523174, 1028978613],"gpu_words":[1028523173, 1028978613, 1036832029],"vertex_clip_words":[[3235518443, 3235878320, 1090709626, 1092616130], [3227774801, 3235878320, 1090709625, 1092616129], [3235518443, 3228606423, 1090709626, 1092616130]]}
+{"ymode":1,"order":1,"case":4,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[208, 197, 494],"max_word_deltas":[2, 2, 1]}
+{"ymode":1,"order":1,"case":4,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":5,"triangle":0,"x":332,"y":280,"state_words":[1134499840, 1132777472, 788529152, 0, 1036832052, 963403742, 0, 0, 763363328, 963532511, 0, 1097138176, 1097728000, 1036832052, 1023682262, 1024097460],"gpu_words":[1023682262, 1024097459, 1036832052],"vertex_clip_words":[[1080690455, 3230927960, 1090709607, 1092616111], [1088234446, 3230927960, 1090709608, 1092616110], [1080690455, 3216185930, 1090709607, 1092616111]]}
+{"ymode":1,"order":1,"case":5,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[0, 422, 0],"max_word_deltas":[0, 3, 0]}
+{"ymode":1,"order":1,"case":5,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":6,"triangle":0,"x":279,"y":288,"state_words":[1132500992, 1132777472, 796917760, 2936012800, 1036832072, 963403764, 0, 0, 763363328, 963532533, 0, 1102217216, 1102512128, 1036832073, 1028523173, 1028978611],"gpu_words":[1028523176, 1028978610, 1036832071],"vertex_clip_words":[[1065677495, 3230927959, 1090709592, 1092616096], [1082744048, 3230927959, 1090709591, 1092616095], [1065677495, 3216185926, 1090709592, 1092616096]]}
+{"ymode":1,"order":1,"case":6,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[422, 519, 422],"max_word_deltas":[3, 3, 2]}
+{"ymode":1,"order":1,"case":6,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":7,"triangle":0,"x":210,"y":280,"state_words":[1128542208, 1135241216, 2936012800, 788529152, 1036832092, 963403787, 0, 0, 2919235584, 963532559, 1015808098, 1097138176, 3262201856, 1036832091, 1023682263, 1024097453],"gpu_words":[1023682262, 1024097460, 1036832092],"vertex_clip_words":[[3217696960, 3230927958, 1090709576, 1092616080], [1071011915, 3230927958, 1090709574, 1092616080], [3217696960, 3216185922, 1090709576, 1092616080]]}
+{"ymode":1,"order":1,"case":7,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[572, 1160, 593],"max_word_deltas":[2, 8, 1]}
+{"ymode":1,"order":1,"case":7,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":8,"triangle":0,"x":149,"y":280,"state_words":[1124544512, 1132777472, 788529152, 0, 1036832111, 963403811, 0, 0, 771751936, 963532578, 0, 1097138176, 1097728000, 1036832111, 1023682262, 1024097461],"gpu_words":[1023682262, 1024097462, 1036832111],"vertex_clip_words":[[3230028046, 3230927957, 1090709561, 1092616065], [3211888216, 3230927957, 1090709560, 1092616064], [3230028046, 3216185918, 1090709561, 1092616065]]}
+{"ymode":1,"order":1,"case":8,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[82, 928, 672],"max_word_deltas":[2, 5, 1]}
+{"ymode":1,"order":1,"case":8,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":9,"triangle":0,"x":88,"y":280,"state_words":[1117020160, 1135241216, 0, 0, 1036832132, 963403833, 0, 0, 0, 963532604, 1015808125, 1097138176, 3262201856, 1036832132, 1023682262, 1024097457],"gpu_words":[1023682262, 1024097460, 1036832132],"vertex_clip_words":[[3235518443, 3230927956, 1090709545, 1092616049], [3227774801, 3230927956, 1090709543, 1092616049], [3235518443, 3216185914, 1090709545, 1092616049]]}
+{"ymode":1,"order":1,"case":9,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[0, 1193, 0],"max_word_deltas":[0, 5, 0]}
+{"ymode":1,"order":1,"case":9,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":10,"triangle":0,"x":340,"y":233,"state_words":[1134499840, 1129488384, 788529152, 0, 1036832155, 963403860, 0, 0, 771751936, 963532630, 0, 1102217216, 1102512128, 1036832155, 1028523174, 1028978612],"gpu_words":[1028523174, 1028978611, 1036832155],"vertex_clip_words":[[1080690455, 3222341110, 1090709527, 1092616031], [1088234446, 3222341110, 1090709526, 1092616030], [1080690455, 1064703564, 1090709527, 1092616031]]}
+{"ymode":1,"order":1,"case":10,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[351, 523, 351],"max_word_deltas":[2, 4, 1]}
+{"ymode":1,"order":1,"case":10,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":11,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":11,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":12,"triangle":0,"x":218,"y":233,"state_words":[1128542208, 1133438976, 2936012800, 788529152, 1036832195, 963403904, 0, 0, 2910846976, 963532676, 1015808168, 1102217216, 3260104704, 1036832194, 1028523172, 1028978609],"gpu_words":[1028523172, 1028978611, 1036832195],"vertex_clip_words":[[3217696960, 3222341107, 1090709494, 1092616000], [1071011915, 3222341107, 1090709494, 1092616000], [3217696960, 1064703580, 1090709494, 1092616000]]}
+{"ymode":1,"order":1,"case":12,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[66, 209, 275],"max_word_deltas":[1, 3, 1]}
+{"ymode":1,"order":1,"case":12,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":13,"triangle":0,"x":157,"y":233,"state_words":[1124544512, 1129488384, 788529152, 0, 1036832214, 963403928, 0, 0, 763363328, 963532698, 0, 1102217216, 1102512128, 1036832214, 1028523174, 1028978612],"gpu_words":[1028523174, 1028978611, 1036832214],"vertex_clip_words":[[3230028046, 3222341104, 1090709479, 1092615985], [3211888216, 3222341104, 1090709478, 1092615984], [3230028046, 1064703590, 1090709479, 1092615985]]}
+{"ymode":1,"order":1,"case":13,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 172, 0],"max_word_deltas":[0, 2, 0]}
+{"ymode":1,"order":1,"case":13,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":14,"triangle":0,"x":96,"y":233,"state_words":[1117020160, 1133438976, 0, 0, 1036832234, 963403950, 0, 0, 0, 963532721, 1015808195, 1102217216, 3260104704, 1036832234, 1028523172, 1028978614],"gpu_words":[1028523172, 1028978611, 1036832234],"vertex_clip_words":[[3235518443, 3222341102, 1090709463, 1092615969], [3227774801, 3222341102, 1090709463, 1092615969], [3235518443, 1064703598, 1090709463, 1092615969]]}
+{"ymode":1,"order":1,"case":14,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 568, 0],"max_word_deltas":[0, 3, 0]}
+{"ymode":1,"order":1,"case":14,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":15,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":15,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":16,"triangle":0,"x":279,"y":178,"state_words":[1132500992, 1125883904, 796917760, 0, 1036832276, 963403999, 0, 0, 763363328, 963532771, 0, 1102217216, 1102512128, 1036832277, 1028523172, 1028978612],"gpu_words":[1028523172, 1028978613, 1036832277],"vertex_clip_words":[[1065677495, 1036097660, 1090709428, 1092615936], [1082744048, 1036097660, 1090709427, 1092615935], [1065677495, 1079285838, 1090709428, 1092615936]]}
+{"ymode":1,"order":1,"case":16,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 378, 0],"max_word_deltas":[0, 3, 0]}
+{"ymode":1,"order":1,"case":16,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":17,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":17,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":18,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":18,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":19,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":19,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":20,"triangle":0,"x":340,"y":123,"state_words":[1134499840, 1120485376, 788529152, 0, 1036832360, 963404095, 0, 0, 763363328, 963532868, 0, 1102217216, 1102512128, 1036832360, 1028523172, 1028978613],"gpu_words":[1028523172, 1028978612, 1036832360],"vertex_clip_words":[[1080690455, 1075650426, 1090709363, 1092615871], [1088234446, 1075650426, 1090709362, 1092615870], [1080690455, 1085658499, 1090709363, 1092615871]]}
+{"ymode":1,"order":1,"case":20,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 166, 0],"max_word_deltas":[0, 1, 0]}
+{"ymode":1,"order":1,"case":20,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":21,"triangle":0,"x":271,"y":115,"state_words":[1132500992, 1120485376, 796917760, 2936012800, 1036832379, 963404120, 0, 0, 771751936, 963532891, 0, 1097138176, 1097728000, 1036832379, 1023682263, 1024097462],"gpu_words":[1023682264, 1024097457, 1036832378],"vertex_clip_words":[[1065677495, 1075650428, 1090709346, 1092615856], [1082744048, 1075650428, 1090709347, 1092615855], [1065677495, 1085658500, 1090709346, 1092615856]]}
+{"ymode":1,"order":1,"case":21,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[682, 1010, 693],"max_word_deltas":[3, 5, 2]}
+{"ymode":1,"order":1,"case":21,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":22,"triangle":0,"x":218,"y":123,"state_words":[1128542208, 1127206912, 0, 0, 1036832399, 963404142, 0, 0, 0, 963532916, 1015808308, 1102217216, 3260104704, 1036832399, 1028523173, 1028978607],"gpu_words":[1028523173, 1028978613, 1036832399],"vertex_clip_words":[[3217696960, 1075650430, 1090709332, 1092615840], [1071011915, 1075650430, 1090709330, 1092615840], [3217696960, 1085658501, 1090709332, 1092615840]]}
+{"ymode":1,"order":1,"case":22,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 676, 0],"max_word_deltas":[0, 7, 0]}
+{"ymode":1,"order":1,"case":22,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":23,"triangle":0,"x":157,"y":123,"state_words":[1124544512, 1120485376, 788529152, 0, 1036832419, 963404165, 0, 0, 771751936, 963532936, 0, 1102217216, 1102512128, 1036832419, 1028523174, 1028978612],"gpu_words":[1028523174, 1028978613, 1036832419],"vertex_clip_words":[[3230028046, 1075650432, 1090709315, 1092615825], [3211888216, 1075650432, 1090709314, 1092615824], [3230028046, 1085658502, 1090709315, 1092615825]]}
+{"ymode":1,"order":1,"case":23,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 154, 0],"max_word_deltas":[0, 2, 0]}
+{"ymode":1,"order":1,"case":23,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":24,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":1,"case":24,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":0,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":0,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":1,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":1,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":2,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":2,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":3,"triangle":0,"fragments":1262,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":3,"triangle":1,"fragments":1288,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":4,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":4,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":5,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":5,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":6,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":6,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":7,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":7,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":8,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":8,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":9,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":9,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":10,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":10,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":11,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":11,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":12,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":12,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":13,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":13,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":14,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":14,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":15,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":15,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":16,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":16,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":17,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":17,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":18,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":18,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":19,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":19,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":20,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":20,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":21,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":21,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":22,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":22,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":23,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":23,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":24,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":2,"case":24,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":0,"triangle":0,"x":340,"y":343,"state_words":[1136984064, 1137043456, 0, 0, 1036831951, 963403623, 0, 1015808002, 0, 963532392, 1015808002, 3260416000, 3260104704, 1036831951, 1028523175, 1028978613],"gpu_words":[1028523173, 1028978613, 1036831950],"vertex_clip_words":[[1080690455, 3235878324, 1090709689, 1092616191], [1088234446, 3235878324, 1090709688, 1092616190], [1080690455, 3228606431, 1090709689, 1092616191]]}
+{"ymode":1,"order":3,"case":0,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[646, 362, 326],"max_word_deltas":[3, 2, 1]}
+{"ymode":1,"order":3,"case":0,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":1,"triangle":0,"x":279,"y":343,"state_words":[1134985216, 1137043456, 796917760, 0, 1036831971, 963403647, 0, 1015808015, 775946240, 963532414, 1015808015, 3260416000, 3260104704, 1036831969, 1028523172, 1028978610],"gpu_words":[1028523172, 1028978614, 1036831970],"vertex_clip_words":[[1065677495, 3235878323, 1090709674, 1092616176], [1082744048, 3235878323, 1090709673, 1092616175], [1065677495, 3228606429, 1090709674, 1092616176]]}
+{"ymode":1,"order":3,"case":1,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[290, 628, 254],"max_word_deltas":[2, 6, 1]}
+{"ymode":1,"order":3,"case":1,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":2,"triangle":0,"x":218,"y":343,"state_words":[1132986368, 1137043456, 788529152, 0, 1036831990, 963403668, 0, 1015808028, 763363328, 963532437, 1015808028, 3260416000, 3260104704, 1036831989, 1028523173, 1028978612],"gpu_words":[1028523172, 1028978612, 1036831990],"vertex_clip_words":[[3217696960, 3235878322, 1090709658, 1092616160], [1071011915, 3235878322, 1090709656, 1092616160], [3217696960, 3228606427, 1090709658, 1092616160]]}
+{"ymode":1,"order":3,"case":2,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[637, 395, 578],"max_word_deltas":[4, 2, 1]}
+{"ymode":1,"order":3,"case":2,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":3,"triangle":0,"x":149,"y":335,"state_words":[1129512960, 1137043456, 788529152, 0, 1036832010, 963403692, 0, 1015808042, 771751936, 963532459, 1015808042, 3262513152, 3262201856, 1036832009, 1023682262, 1024097460],"gpu_words":[1023682261, 1024097460, 1036832010],"vertex_clip_words":[[3230028046, 3235878321, 1090709641, 1092616145], [3211888216, 3235878321, 1090709642, 1092616144], [3230028046, 3228606425, 1090709641, 1092616145]]}
+{"ymode":1,"order":3,"case":3,"triangle":0,"fragments":1262,"domain_u_v_w_word_differences":[794, 720, 743],"max_word_deltas":[3, 3, 2]}
+{"ymode":1,"order":3,"case":3,"triangle":1,"fragments":1288,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":4,"triangle":0,"x":96,"y":343,"state_words":[1125515264, 1137043456, 0, 0, 1036832029, 963403712, 0, 1015808055, 0, 963532482, 1015808055, 3260416000, 3260104704, 1036832029, 1028523177, 1028978614],"gpu_words":[1028523173, 1028978613, 1036832029],"vertex_clip_words":[[3235518443, 3235878320, 1090709626, 1092616130], [3227774801, 3235878320, 1090709625, 1092616129], [3235518443, 3228606423, 1090709626, 1092616130]]}
+{"ymode":1,"order":3,"case":4,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[432, 259, 212],"max_word_deltas":[4, 2, 1]}
+{"ymode":1,"order":3,"case":4,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":5,"triangle":0,"x":332,"y":280,"state_words":[1136984064, 1135241216, 788529152, 0, 1036832054, 963403742, 0, 1015808072, 763363328, 963532511, 1015808072, 3262513152, 3262201856, 1036832053, 1023682264, 1024097460],"gpu_words":[1023682262, 1024097459, 1036832052],"vertex_clip_words":[[1080690455, 3230927960, 1090709607, 1092616111], [1088234446, 3230927960, 1090709608, 1092616110], [1080690455, 3216185930, 1090709607, 1092616111]]}
+{"ymode":1,"order":3,"case":5,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[670, 697, 926],"max_word_deltas":[3, 3, 1]}
+{"ymode":1,"order":3,"case":5,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":6,"triangle":0,"x":279,"y":288,"state_words":[1134985216, 1135241216, 788529152, 0, 1036832073, 963403766, 0, 1015808085, 771751936, 963532534, 1015808085, 3260416000, 3260104704, 1036832072, 1028523169, 1028978609],"gpu_words":[1028523176, 1028978610, 1036832071],"vertex_clip_words":[[1065677495, 3230927959, 1090709592, 1092616096], [1082744048, 3230927959, 1090709591, 1092616095], [1065677495, 3216185926, 1090709592, 1092616096]]}
+{"ymode":1,"order":3,"case":6,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[535, 376, 365],"max_word_deltas":[7, 2, 1]}
+{"ymode":1,"order":3,"case":6,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":7,"triangle":0,"x":210,"y":280,"state_words":[1132986368, 1135241216, 788529152, 0, 1036832092, 963403789, 0, 1015808098, 771751936, 963532557, 1015808098, 3262513152, 3262201856, 1036832091, 1023682256, 1024097454],"gpu_words":[1023682262, 1024097460, 1036832092],"vertex_clip_words":[[3217696960, 3230927958, 1090709576, 1092616080], [1071011915, 3230927958, 1090709574, 1092616080], [3217696960, 3216185922, 1090709576, 1092616080]]}
+{"ymode":1,"order":3,"case":7,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[1179, 1163, 349],"max_word_deltas":[17, 6, 1]}
+{"ymode":1,"order":3,"case":7,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":8,"triangle":0,"x":149,"y":280,"state_words":[1129512960, 1135241216, 788529152, 0, 1036832113, 963403809, 0, 1015808112, 763363328, 963532579, 1015808112, 3262513152, 3262201856, 1036832112, 1023682263, 1024097461],"gpu_words":[1023682262, 1024097462, 1036832111],"vertex_clip_words":[[3230028046, 3230927957, 1090709561, 1092616065], [3211888216, 3230927957, 1090709560, 1092616064], [3230028046, 3216185918, 1090709561, 1092616065]]}
+{"ymode":1,"order":3,"case":8,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[594, 783, 232],"max_word_deltas":[5, 3, 1]}
+{"ymode":1,"order":3,"case":8,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":9,"triangle":0,"x":88,"y":280,"state_words":[1125515264, 1135241216, 0, 0, 1036832132, 963403833, 0, 1015808125, 0, 963532604, 1015808125, 3262513152, 3262201856, 1036832132, 1023682257, 1024097457],"gpu_words":[1023682262, 1024097460, 1036832132],"vertex_clip_words":[[3235518443, 3230927956, 1090709545, 1092616049], [3227774801, 3230927956, 1090709543, 1092616049], [3235518443, 3216185914, 1090709545, 1092616049]]}
+{"ymode":1,"order":3,"case":9,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[1193, 1193, 0],"max_word_deltas":[10, 5, 0]}
+{"ymode":1,"order":3,"case":9,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":10,"triangle":0,"x":340,"y":233,"state_words":[1136984064, 1133438976, 0, 0, 1036832156, 963403858, 0, 1015808142, 0, 963532628, 1015808142, 3260416000, 3260104704, 1036832156, 1028523177, 1028978620],"gpu_words":[1028523174, 1028978611, 1036832155],"vertex_clip_words":[[1080690455, 3222341110, 1090709527, 1092616031], [1088234446, 3222341110, 1090709526, 1092616030], [1080690455, 1064703564, 1090709527, 1092616031]]}
+{"ymode":1,"order":3,"case":10,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[589, 615, 675],"max_word_deltas":[5, 9, 1]}
+{"ymode":1,"order":3,"case":10,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":11,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":11,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":12,"triangle":0,"x":218,"y":233,"state_words":[1132986368, 1133438976, 788529152, 0, 1036832195, 963403905, 0, 1015808168, 763363328, 963532675, 1015808168, 3260416000, 3260104704, 1036832194, 1028523171, 1028978610],"gpu_words":[1028523172, 1028978611, 1036832195],"vertex_clip_words":[[3217696960, 3222341107, 1090709494, 1092616000], [1071011915, 3222341107, 1090709494, 1092616000], [3217696960, 1064703580, 1090709494, 1092616000]]}
+{"ymode":1,"order":3,"case":12,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[676, 223, 159],"max_word_deltas":[2, 3, 1]}
+{"ymode":1,"order":3,"case":12,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":13,"triangle":0,"x":157,"y":233,"state_words":[1129512960, 1133438976, 788529152, 0, 1036832215, 963403927, 0, 1015808182, 771751936, 963532697, 1015808182, 3260416000, 3260104704, 1036832214, 1028523176, 1028978614],"gpu_words":[1028523174, 1028978611, 1036832214],"vertex_clip_words":[[3230028046, 3222341104, 1090709479, 1092615985], [3211888216, 3222341104, 1090709478, 1092615984], [3230028046, 1064703590, 1090709479, 1092615985]]}
+{"ymode":1,"order":3,"case":13,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[597, 499, 253],"max_word_deltas":[3, 3, 1]}
+{"ymode":1,"order":3,"case":13,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":14,"triangle":0,"x":96,"y":233,"state_words":[1125515264, 1133438976, 0, 0, 1036832234, 963403950, 0, 1015808195, 0, 963532721, 1015808195, 3260416000, 3260104704, 1036832234, 1028523173, 1028978614],"gpu_words":[1028523172, 1028978611, 1036832234],"vertex_clip_words":[[3235518443, 3222341102, 1090709463, 1092615969], [3227774801, 3222341102, 1090709463, 1092615969], [3235518443, 1064703598, 1090709463, 1092615969]]}
+{"ymode":1,"order":3,"case":14,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[243, 568, 0],"max_word_deltas":[2, 3, 0]}
+{"ymode":1,"order":3,"case":14,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":15,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":15,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":16,"triangle":0,"x":279,"y":178,"state_words":[1134985216, 1130811392, 788529152, 0, 1036832278, 963404001, 0, 1015808225, 771751936, 963532772, 1015808225, 3260416000, 3260104704, 1036832277, 1028523173, 1028978611],"gpu_words":[1028523172, 1028978613, 1036832277],"vertex_clip_words":[[1065677495, 1036097660, 1090709428, 1092615936], [1082744048, 1036097660, 1090709427, 1092615935], [1065677495, 1079285838, 1090709428, 1092615936]]}
+{"ymode":1,"order":3,"case":16,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[494, 445, 57],"max_word_deltas":[2, 4, 1]}
+{"ymode":1,"order":3,"case":16,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":17,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":17,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":18,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":18,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":19,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":19,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":20,"triangle":0,"x":340,"y":123,"state_words":[1136984064, 1127206912, 788529152, 0, 1036832361, 963404095, 0, 1015808282, 763363328, 963532866, 1015808282, 3260416000, 3260104704, 1036832360, 1028523177, 1028978618],"gpu_words":[1028523172, 1028978612, 1036832360],"vertex_clip_words":[[1080690455, 1075650426, 1090709363, 1092615871], [1088234446, 1075650426, 1090709362, 1092615870], [1080690455, 1085658499, 1090709363, 1092615871]]}
+{"ymode":1,"order":3,"case":20,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[678, 659, 254],"max_word_deltas":[5, 6, 1]}
+{"ymode":1,"order":3,"case":20,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":21,"triangle":0,"x":271,"y":115,"state_words":[1134985216, 1127206912, 788529152, 0, 1036832380, 963404118, 0, 1015808295, 763363328, 963532891, 1015808295, 3262513152, 3262201856, 1036832379, 1023682263, 1024097460],"gpu_words":[1023682264, 1024097457, 1036832378],"vertex_clip_words":[[1065677495, 1075650428, 1090709346, 1092615856], [1082744048, 1075650428, 1090709347, 1092615855], [1065677495, 1085658500, 1090709346, 1092615856]]}
+{"ymode":1,"order":3,"case":21,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[728, 711, 613],"max_word_deltas":[3, 3, 1]}
+{"ymode":1,"order":3,"case":21,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":22,"triangle":0,"x":218,"y":123,"state_words":[1132986368, 1127206912, 0, 0, 1036832399, 963404142, 0, 1015808308, 0, 963532916, 1015808308, 3260416000, 3260104704, 1036832399, 1028523170, 1028978607],"gpu_words":[1028523173, 1028978613, 1036832399],"vertex_clip_words":[[3217696960, 1075650430, 1090709332, 1092615840], [1071011915, 1075650430, 1090709330, 1092615840], [3217696960, 1085658501, 1090709332, 1092615840]]}
+{"ymode":1,"order":3,"case":22,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[676, 676, 0],"max_word_deltas":[5, 7, 0]}
+{"ymode":1,"order":3,"case":22,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":23,"triangle":0,"x":157,"y":123,"state_words":[1129512960, 1127206912, 0, 0, 1036832420, 963404165, 0, 1015808322, 0, 963532937, 1015808322, 3260416000, 3260104704, 1036832420, 1028523172, 1028978613],"gpu_words":[1028523174, 1028978613, 1036832419],"vertex_clip_words":[[3230028046, 1075650432, 1090709315, 1092615825], [3211888216, 1075650432, 1090709314, 1092615824], [3230028046, 1085658502, 1090709315, 1092615825]]}
+{"ymode":1,"order":3,"case":23,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[627, 396, 325],"max_word_deltas":[5, 2, 1]}
+{"ymode":1,"order":3,"case":23,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":24,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":3,"case":24,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":0,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":0,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":1,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":1,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":2,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":2,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":3,"triangle":0,"fragments":1262,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":3,"triangle":1,"fragments":1288,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":4,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":4,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":5,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":5,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":6,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":6,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":7,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":7,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":8,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":8,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":9,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":9,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":10,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":10,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":11,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":11,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":12,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":12,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":13,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":13,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":14,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":14,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":15,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":15,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":16,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":16,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":17,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":17,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":18,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":18,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":19,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":19,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":20,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":20,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":21,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":21,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":22,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":22,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":23,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":23,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":24,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":4,"case":24,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":0,"triangle":0,"x":340,"y":344,"state_words":[1134499840, 1134579712, 788529152, 0, 1036831950, 963403623, 0, 0, 763363328, 963532391, 0, 1102217216, 1103036416, 1036831950, 1028523173, 1029588757],"gpu_words":[1028523173, 1029588758, 1036831950],"vertex_clip_words":[[1080690455, 3235878324, 1090709689, 1092616191], [1088234446, 3235878324, 1090709688, 1092616190], [1080690455, 3228606431, 1090709689, 1092616191]]}
+{"ymode":1,"order":5,"case":0,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 357, 0],"max_word_deltas":[0, 3, 0]}
+{"ymode":1,"order":5,"case":0,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":1,"triangle":0,"x":279,"y":343,"state_words":[1132500992, 1134579712, 796917760, 788529152, 1036831969, 963403645, 0, 0, 763363328, 963532414, 0, 1102217216, 1102512128, 1036831970, 1028523172, 1028978612],"gpu_words":[1028523172, 1028978614, 1036831970],"vertex_clip_words":[[1065677495, 3235878323, 1090709674, 1092616176], [1082744048, 3235878323, 1090709673, 1092616175], [1065677495, 3228606429, 1090709674, 1092616176]]}
+{"ymode":1,"order":5,"case":1,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[153, 482, 546],"max_word_deltas":[2, 3, 2]}
+{"ymode":1,"order":5,"case":1,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":2,"triangle":0,"x":218,"y":345,"state_words":[1128542208, 1137043456, 2936012800, 0, 1036831990, 963403667, 0, 0, 2910846976, 963532437, 1015808028, 1102217216, 3259580416, 1036831990, 1028523172, 1030198898],"gpu_words":[1028523172, 1030198899, 1036831990],"vertex_clip_words":[[3217696960, 3235878322, 1090709658, 1092616160], [1071011915, 3235878322, 1090709656, 1092616160], [3217696960, 3228606427, 1090709658, 1092616160]]}
+{"ymode":1,"order":5,"case":2,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[351, 374, 351],"max_word_deltas":[2, 2, 1]}
+{"ymode":1,"order":5,"case":2,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":3,"triangle":0,"x":149,"y":335,"state_words":[1124544512, 1134579712, 0, 788529152, 1036832009, 963403692, 0, 0, 0, 963532460, 0, 1097138176, 1097728000, 1036832009, 1023682262, 1024097460],"gpu_words":[1023682261, 1024097460, 1036832010],"vertex_clip_words":[[3230028046, 3235878321, 1090709641, 1092616145], [3211888216, 3235878321, 1090709642, 1092616144], [3230028046, 3228606425, 1090709641, 1092616145]]}
+{"ymode":1,"order":5,"case":3,"triangle":0,"fragments":1262,"domain_u_v_w_word_differences":[542, 890, 612],"max_word_deltas":[2, 3, 1]}
+{"ymode":1,"order":5,"case":3,"triangle":1,"fragments":1288,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":4,"triangle":0,"x":96,"y":343,"state_words":[1117020160, 1134579712, 788529152, 788529152, 1036832028, 963403714, 0, 0, 771751936, 963532482, 0, 1102217216, 1102512128, 1036832028, 1028523174, 1028978613],"gpu_words":[1028523173, 1028978613, 1036832029],"vertex_clip_words":[[3235518443, 3235878320, 1090709626, 1092616130], [3227774801, 3235878320, 1090709625, 1092616129], [3235518443, 3228606423, 1090709626, 1092616130]]}
+{"ymode":1,"order":5,"case":4,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[208, 197, 494],"max_word_deltas":[2, 2, 1]}
+{"ymode":1,"order":5,"case":4,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":5,"triangle":0,"x":332,"y":280,"state_words":[1134499840, 1132777472, 788529152, 0, 1036832052, 963403742, 0, 0, 763363328, 963532511, 0, 1097138176, 1097728000, 1036832052, 1023682262, 1024097460],"gpu_words":[1023682262, 1024097459, 1036832052],"vertex_clip_words":[[1080690455, 3230927960, 1090709607, 1092616111], [1088234446, 3230927960, 1090709608, 1092616110], [1080690455, 3216185930, 1090709607, 1092616111]]}
+{"ymode":1,"order":5,"case":5,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[0, 422, 0],"max_word_deltas":[0, 3, 0]}
+{"ymode":1,"order":5,"case":5,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":6,"triangle":0,"x":279,"y":288,"state_words":[1132500992, 1132777472, 796917760, 2936012800, 1036832072, 963403764, 0, 0, 763363328, 963532533, 0, 1102217216, 1102512128, 1036832073, 1028523173, 1028978611],"gpu_words":[1028523176, 1028978610, 1036832071],"vertex_clip_words":[[1065677495, 3230927959, 1090709592, 1092616096], [1082744048, 3230927959, 1090709591, 1092616095], [1065677495, 3216185926, 1090709592, 1092616096]]}
+{"ymode":1,"order":5,"case":6,"triangle":0,"fragments":673,"domain_u_v_w_word_differences":[422, 519, 422],"max_word_deltas":[3, 3, 2]}
+{"ymode":1,"order":5,"case":6,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":7,"triangle":0,"x":210,"y":280,"state_words":[1128542208, 1135241216, 2936012800, 788529152, 1036832092, 963403787, 0, 0, 2919235584, 963532559, 1015808098, 1097138176, 3262201856, 1036832091, 1023682263, 1024097453],"gpu_words":[1023682262, 1024097460, 1036832092],"vertex_clip_words":[[3217696960, 3230927958, 1090709576, 1092616080], [1071011915, 3230927958, 1090709574, 1092616080], [3217696960, 3216185922, 1090709576, 1092616080]]}
+{"ymode":1,"order":5,"case":7,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[572, 1160, 593],"max_word_deltas":[2, 8, 1]}
+{"ymode":1,"order":5,"case":7,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":8,"triangle":0,"x":149,"y":280,"state_words":[1124544512, 1132777472, 788529152, 0, 1036832111, 963403811, 0, 0, 771751936, 963532578, 0, 1097138176, 1097728000, 1036832111, 1023682262, 1024097461],"gpu_words":[1023682262, 1024097462, 1036832111],"vertex_clip_words":[[3230028046, 3230927957, 1090709561, 1092616065], [3211888216, 3230927957, 1090709560, 1092616064], [3230028046, 3216185918, 1090709561, 1092616065]]}
+{"ymode":1,"order":5,"case":8,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[82, 928, 672],"max_word_deltas":[2, 5, 1]}
+{"ymode":1,"order":5,"case":8,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":9,"triangle":0,"x":88,"y":280,"state_words":[1117020160, 1135241216, 0, 0, 1036832132, 963403833, 0, 0, 0, 963532604, 1015808125, 1097138176, 3262201856, 1036832132, 1023682262, 1024097457],"gpu_words":[1023682262, 1024097460, 1036832132],"vertex_clip_words":[[3235518443, 3230927956, 1090709545, 1092616049], [3227774801, 3230927956, 1090709543, 1092616049], [3235518443, 3216185914, 1090709545, 1092616049]]}
+{"ymode":1,"order":5,"case":9,"triangle":0,"fragments":1193,"domain_u_v_w_word_differences":[0, 1193, 0],"max_word_deltas":[0, 5, 0]}
+{"ymode":1,"order":5,"case":9,"triangle":1,"fragments":1205,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":10,"triangle":0,"x":340,"y":233,"state_words":[1134499840, 1129488384, 788529152, 0, 1036832155, 963403860, 0, 0, 771751936, 963532630, 0, 1102217216, 1102512128, 1036832155, 1028523174, 1028978612],"gpu_words":[1028523174, 1028978611, 1036832155],"vertex_clip_words":[[1080690455, 3222341110, 1090709527, 1092616031], [1088234446, 3222341110, 1090709526, 1092616030], [1080690455, 1064703564, 1090709527, 1092616031]]}
+{"ymode":1,"order":5,"case":10,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[351, 523, 351],"max_word_deltas":[2, 4, 1]}
+{"ymode":1,"order":5,"case":10,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":11,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":11,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":12,"triangle":0,"x":218,"y":233,"state_words":[1128542208, 1133438976, 2936012800, 788529152, 1036832195, 963403904, 0, 0, 2910846976, 963532676, 1015808168, 1102217216, 3260104704, 1036832194, 1028523172, 1028978609],"gpu_words":[1028523172, 1028978611, 1036832195],"vertex_clip_words":[[3217696960, 3222341107, 1090709494, 1092616000], [1071011915, 3222341107, 1090709494, 1092616000], [3217696960, 1064703580, 1090709494, 1092616000]]}
+{"ymode":1,"order":5,"case":12,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[66, 209, 275],"max_word_deltas":[1, 3, 1]}
+{"ymode":1,"order":5,"case":12,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":13,"triangle":0,"x":157,"y":233,"state_words":[1124544512, 1129488384, 788529152, 0, 1036832214, 963403928, 0, 0, 763363328, 963532698, 0, 1102217216, 1102512128, 1036832214, 1028523174, 1028978612],"gpu_words":[1028523174, 1028978611, 1036832214],"vertex_clip_words":[[3230028046, 3222341104, 1090709479, 1092615985], [3211888216, 3222341104, 1090709478, 1092615984], [3230028046, 1064703590, 1090709479, 1092615985]]}
+{"ymode":1,"order":5,"case":13,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 172, 0],"max_word_deltas":[0, 2, 0]}
+{"ymode":1,"order":5,"case":13,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":14,"triangle":0,"x":96,"y":233,"state_words":[1117020160, 1133438976, 0, 0, 1036832234, 963403950, 0, 0, 0, 963532721, 1015808195, 1102217216, 3260104704, 1036832234, 1028523172, 1028978614],"gpu_words":[1028523172, 1028978611, 1036832234],"vertex_clip_words":[[3235518443, 3222341102, 1090709463, 1092615969], [3227774801, 3222341102, 1090709463, 1092615969], [3235518443, 1064703598, 1090709463, 1092615969]]}
+{"ymode":1,"order":5,"case":14,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 568, 0],"max_word_deltas":[0, 3, 0]}
+{"ymode":1,"order":5,"case":14,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":15,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":15,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":16,"triangle":0,"x":279,"y":178,"state_words":[1132500992, 1125883904, 796917760, 0, 1036832276, 963403999, 0, 0, 763363328, 963532771, 0, 1102217216, 1102512128, 1036832277, 1028523172, 1028978612],"gpu_words":[1028523172, 1028978613, 1036832277],"vertex_clip_words":[[1065677495, 1036097660, 1090709428, 1092615936], [1082744048, 1036097660, 1090709427, 1092615935], [1065677495, 1079285838, 1090709428, 1092615936]]}
+{"ymode":1,"order":5,"case":16,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 378, 0],"max_word_deltas":[0, 3, 0]}
+{"ymode":1,"order":5,"case":16,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":17,"triangle":0,"fragments":675,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":17,"triangle":1,"fragments":691,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":18,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":18,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":19,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":19,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":20,"triangle":0,"x":340,"y":123,"state_words":[1134499840, 1120485376, 788529152, 0, 1036832360, 963404095, 0, 0, 763363328, 963532868, 0, 1102217216, 1102512128, 1036832360, 1028523172, 1028978613],"gpu_words":[1028523172, 1028978612, 1036832360],"vertex_clip_words":[[1080690455, 1075650426, 1090709363, 1092615871], [1088234446, 1075650426, 1090709362, 1092615870], [1080690455, 1085658499, 1090709363, 1092615871]]}
+{"ymode":1,"order":5,"case":20,"triangle":0,"fragments":678,"domain_u_v_w_word_differences":[0, 166, 0],"max_word_deltas":[0, 1, 0]}
+{"ymode":1,"order":5,"case":20,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":21,"triangle":0,"x":271,"y":115,"state_words":[1132500992, 1120485376, 796917760, 2936012800, 1036832379, 963404120, 0, 0, 771751936, 963532891, 0, 1097138176, 1097728000, 1036832379, 1023682263, 1024097462],"gpu_words":[1023682264, 1024097457, 1036832378],"vertex_clip_words":[[1065677495, 1075650428, 1090709346, 1092615856], [1082744048, 1075650428, 1090709347, 1092615855], [1065677495, 1085658500, 1090709346, 1092615856]]}
+{"ymode":1,"order":5,"case":21,"triangle":0,"fragments":1179,"domain_u_v_w_word_differences":[682, 1010, 693],"max_word_deltas":[3, 5, 2]}
+{"ymode":1,"order":5,"case":21,"triangle":1,"fragments":1269,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":22,"triangle":0,"x":218,"y":123,"state_words":[1128542208, 1127206912, 0, 0, 1036832399, 963404142, 0, 0, 0, 963532916, 1015808308, 1102217216, 3260104704, 1036832399, 1028523173, 1028978607],"gpu_words":[1028523173, 1028978613, 1036832399],"vertex_clip_words":[[3217696960, 1075650430, 1090709332, 1092615840], [1071011915, 1075650430, 1090709330, 1092615840], [3217696960, 1085658501, 1090709332, 1092615840]]}
+{"ymode":1,"order":5,"case":22,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 676, 0],"max_word_deltas":[0, 7, 0]}
+{"ymode":1,"order":5,"case":22,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":23,"triangle":0,"x":157,"y":123,"state_words":[1124544512, 1120485376, 788529152, 0, 1036832419, 963404165, 0, 0, 771751936, 963532936, 0, 1102217216, 1102512128, 1036832419, 1028523174, 1028978612],"gpu_words":[1028523174, 1028978613, 1036832419],"vertex_clip_words":[[3230028046, 1075650432, 1090709315, 1092615825], [3211888216, 1075650432, 1090709314, 1092615824], [3230028046, 1085658502, 1090709315, 1092615825]]}
+{"ymode":1,"order":5,"case":23,"triangle":0,"fragments":676,"domain_u_v_w_word_differences":[0, 154, 0],"max_word_deltas":[0, 2, 0]}
+{"ymode":1,"order":5,"case":23,"triangle":1,"fragments":689,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":24,"triangle":0,"fragments":1208,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}
+{"ymode":1,"order":5,"case":24,"triangle":1,"fragments":1225,"domain_u_v_w_word_differences":[0, 0, 0],"max_word_deltas":[0, 0, 0]}

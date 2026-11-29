@@ -1,0 +1,182 @@
+[
+  {
+    "clip_y_sign": "negative",
+    "input_order": [
+      0,
+      1,
+      2
+    ],
+    "triangles": 50,
+    "fragments": 42771,
+    "u_v_reciprocal_w_bit_differences": [
+      5312,
+      10781,
+      5508
+    ]
+  },
+  {
+    "clip_y_sign": "negative",
+    "input_order": [
+      1,
+      2,
+      0
+    ],
+    "triangles": 50,
+    "fragments": 42771,
+    "u_v_reciprocal_w_bit_differences": [
+      1983,
+      3818,
+      2333
+    ]
+  },
+  {
+    "clip_y_sign": "negative",
+    "input_order": [
+      2,
+      0,
+      1
+    ],
+    "triangles": 50,
+    "fragments": 42771,
+    "u_v_reciprocal_w_bit_differences": [
+      7976,
+      10362,
+      6225
+    ]
+  },
+  {
+    "clip_y_sign": "negative",
+    "input_order": [
+      0,
+      2,
+      1
+    ],
+    "triangles": 50,
+    "fragments": 42771,
+    "u_v_reciprocal_w_bit_differences": [
+      5312,
+      10781,
+      5508
+    ]
+  },
+  {
+    "clip_y_sign": "negative",
+    "input_order": [
+      2,
+      1,
+      0
+    ],
+    "triangles": 50,
+    "fragments": 42771,
+    "u_v_reciprocal_w_bit_differences": [
+      7976,
+      10362,
+      6225
+    ]
+  },
+  {
+    "clip_y_sign": "negative",
+    "input_order": [
+      1,
+      0,
+      2
+    ],
+    "triangles": 50,
+    "fragments": 42771,
+    "u_v_reciprocal_w_bit_differences": [
+      1983,
+      3818,
+      2333
+    ]
+  },
+  {
+    "clip_y_sign": "positive",
+    "input_order": [
+      0,
+      1,
+      2
+    ],
+    "triangles": 50,
+    "fragments": 42771,
+    "u_v_reciprocal_w_bit_differences": [
+      12278,
+      11368,
+      6321
+    ]
+  },
+  {
+    "clip_y_sign": "positive",
+    "input_order": [
+      1,
+      2,
+      0
+    ],
+    "triangles": 50,
+    "fragments": 42771,
+    "u_v_reciprocal_w_bit_differences": [
+      3429,
+      10378,
+      5009
+    ]
+  },
+  {
+    "clip_y_sign": "positive",
+    "input_order": [
+      2,
+      0,
+      1
+    ],
+    "triangles": 50,
+    "fragments": 42771,
+    "u_v_reciprocal_w_bit_differences": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "clip_y_sign": "positive",
+    "input_order": [
+      0,
+      2,
+      1
+    ],
+    "triangles": 50,
+    "fragments": 42771,
+    "u_v_reciprocal_w_bit_differences": [
+      12278,
+      11368,
+      6321
+    ]
+  },
+  {
+    "clip_y_sign": "positive",
+    "input_order": [
+      2,
+      1,
+      0
+    ],
+    "triangles": 50,
+    "fragments": 42771,
+    "u_v_reciprocal_w_bit_differences": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "clip_y_sign": "positive",
+    "input_order": [
+      1,
+      0,
+      2
+    ],
+    "triangles": 50,
+    "fragments": 42771,
+    "u_v_reciprocal_w_bit_differences": [
+      3429,
+      10378,
+      5009
+    ]
+  }
+]

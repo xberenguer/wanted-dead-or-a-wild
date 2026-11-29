@@ -1,0 +1,5 @@
+   Compiling wanted-round v0.2.16 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+   Compiling wanted-artwork-float-trace v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-float-pipeline/host)
+    Finished `dev` profile [optimized] target(s) in 4.23s
+     Running `work/artwork-float-pipeline/host-build/debug/gather`
+{"preblend_cases_bit_exact":25,"preblend_words_compared":21715600,"final_rgba8_pixels_equal":217156,"texels":79688,"sparse_texel_bytes":637524}

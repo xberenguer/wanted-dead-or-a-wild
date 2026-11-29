@@ -11,6 +11,7 @@
 
 pub mod clipping;
 mod fma;
+pub mod sampling;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Error {
@@ -235,7 +236,7 @@ impl Triangle {
             let py = fma::multiply_add(-y * rhw, hy, hy) / 16.;
             v[i] = Screen {
                 p: [libm::rintf(px * 16.) as i32, libm::rintf(py * 16.) as i32],
-                clip_y: -y,
+                clip_y: y,
                 w,
                 uv: p.uv,
             };
@@ -410,7 +411,9 @@ impl Triangle {
 fn setup_planes(original: [Screen; 3]) -> Result<([f32; 2], Plane, [Plane; 2]), Error> {
     // Public SwiftShader setup math, under Apache2: SetupRoutine.cpp setupGradient.
     // Match its rotation order: minimumY, then maximumW, retaining original order.
-    let mut sorted = original;
+    // Last-vertex convention: driver assembly places the provoking vertex first.
+    // Retain shader clip Y here; the viewport flip belongs only to projection.
+    let mut sorted = [original[2], original[0], original[1]];
     let miny = sorted
         .iter()
         .map(|v| v.clip_y)

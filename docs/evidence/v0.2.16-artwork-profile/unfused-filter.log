@@ -1,0 +1,143 @@
+   Compiling wanted-artwork-float-trace v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-float-pipeline/host)
+warning: unexpected `cfg` condition value: `gpu-profile-s3-fma`
+ --> measured_profile/fma.rs:5:5
+  |
+5 |     feature = "gpu-profile-s3-fma",
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: remove the condition
+  |
+  = note: no expected values for `feature`
+  = help: consider adding `gpu-profile-s3-fma` as a feature in `Cargo.toml`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition value: `fp`
+ --> measured_profile/fma.rs:7:5
+  |
+7 |     target_feature = "fp"
+  |     ^^^^^^^^^^^^^^^^^----
+  |                      |
+  |                      help: there is a expected value with a similar name: `"mp"`
+  |
+  = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `gpu-profile-s3-fma`
+  --> measured_profile/fma.rs:23:5
+   |
+23 |     feature = "gpu-profile-s3-fma",
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: remove the condition
+   |
+   = note: no expected values for `feature`
+   = help: consider adding `gpu-profile-s3-fma` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `fp`
+  --> measured_profile/fma.rs:25:5
+   |
+25 |     target_feature = "fp"
+   |     ^^^^^^^^^^^^^^^^^----
+   |                      |
+   |                      help: there is a expected value with a similar name: `"mp"`
+   |
+   = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `gpu-profile-s3-fma`
+  --> measured_profile/fma.rs:33:5
+   |
+33 |     feature = "gpu-profile-s3-fma",
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: remove the condition
+   |
+   = note: no expected values for `feature`
+   = help: consider adding `gpu-profile-s3-fma` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `fp`
+  --> measured_profile/fma.rs:35:5
+   |
+35 |     target_feature = "fp"
+   |     ^^^^^^^^^^^^^^^^^----
+   |                      |
+   |                      help: there is a expected value with a similar name: `"mp"`
+   |
+   = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `gpu-profile-s3-fma`
+  --> measured_profile/fma.rs:49:5
+   |
+49 |     feature = "gpu-profile-s3-fma",
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: remove the condition
+   |
+   = note: no expected values for `feature`
+   = help: consider adding `gpu-profile-s3-fma` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `fp`
+  --> measured_profile/fma.rs:51:5
+   |
+51 |     target_feature = "fp"
+   |     ^^^^^^^^^^^^^^^^^----
+   |                      |
+   |                      help: there is a expected value with a similar name: `"mp"`
+   |
+   = note: expected values for `target_feature` are: `10e60`, `2e3`, `32s`, `3e3r1`, `3e3r2`, `3e3r3`, `3e7`, `7e10`, `a`, `aclass`, `adx`, `aes`, `altivec`, `alu32`, `amx-avx512`, `amx-bf16`, `amx-complex`, `amx-fp16`, `amx-fp8`, `amx-int8`, `amx-movrs`, `amx-tf32`, `amx-tile`, `apxf`, `atomics`, `avx`, `avx10.1`, `avx10.2`, `avx2`, `avx512bf16`, `avx512bitalg`, `avx512bw`, `avx512cd`, `avx512dq`, and `avx512f` and 428 more
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: `wanted-artwork-float-trace` (bin "art-candidate-unfused") generated 8 warnings
+    Finished `dev` profile [optimized] target(s) in 0.56s
+     Running `work/artwork-float-pipeline/host-build/debug/art-candidate-unfused`
+{"case":0,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":0,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":1,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":1,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":2,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":2,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":3,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":3,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":4,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":4,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":5,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":5,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":6,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":6,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":7,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":7,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":8,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":8,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":9,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":9,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":10,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":10,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":11,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":11,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":12,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":12,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":13,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":13,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":14,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":14,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":15,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":15,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":16,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":16,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":17,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":17,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":18,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":18,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":19,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":19,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":20,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":20,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":21,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":21,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":22,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":22,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":23,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":23,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"case":24,"preblend_different_pixels":0,"preblend_different_words":0,"preblend_max_positive_word_delta":0,"preblend_nonzero_alpha_differences":0}
+{"case":24,"gpu_domain_cpu_sampler_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"historical_coordinate_diagnostic_different_words":[0, 0, 0, 0],"max_word_deltas":[0, 0, 0, 0]}
+{"path":"cpu_sample_cpu_blend","different_pixels":0,"max_channel_delta":0}
+{"path":"gpu_sample_cpu_blend","different_pixels":0,"max_channel_delta":0}
+{"path":"gpu_domain_cpu_sample_blend","different_pixels":0,"max_channel_delta":0}

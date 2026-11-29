@@ -1,0 +1,31 @@
+{
+  "scope": "Measured software-ANGLE linked tile shader; declared local25-object paid scene with genuine RGBA8 atlas; not complete art/game/native FPS or universalGPU identity",
+  "host_preblend_frames": 25,
+  "host_preblend_pixels": 5428900,
+  "host_preblend_words": 21715600,
+  "host_preblend_bit_differences": 0,
+  "host_final_rgba8_pixels": 217156,
+  "host_final_rgba8_differences": 0,
+  "original_artwork_rgba_sha256": "3699edb849d5333dd38968f7d752c32c226f8bcf93c6b9806d4646628d86795c",
+  "existing_encoded_atlas_frames_unchanged": 359,
+  "existing_encoded_atlas_pixel_differences": 0,
+  "sparse_source_texture_texels": 79688,
+  "baseline_byte_differences": 20,
+  "baseline_frame_sha256": "e231de70b0805767a9f37d55963264b1c0496acd0e604ea72b6a3226dcaae4d9",
+  "host_scope_checks_default": 15,
+  "host_scope_checks_opt_in": 15,
+  "complete_game_fidelity_proven": false,
+  "native_corrected_passes": 2,
+  "native_corrected_pixel_differences_each_pass": 0,
+  "native_pixels_compared_each_pass": 217156,
+  "native_frozen_baseline_passes": 2,
+  "native_frozen_baseline_pixel_differences_each_pass": 20,
+  "native_corrected_render_us": [
+    1242661,
+    1242644
+  ],
+  "native_baseline_render_us": [
+    1222836,
+    1223063
+  ]
+}

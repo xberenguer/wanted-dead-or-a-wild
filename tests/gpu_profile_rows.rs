@@ -1,4 +1,4 @@
-//! Regression against pre-row control flow with the measured unfused interpolation policy.
+//! Regression against pre-row control flow with measured arithmetic and assembly.
 //! Native timing and pixel evidence remain separate from this host check.
 #[path = "support/gpu_profile_unfused_reference/mod.rs"]
 #[allow(dead_code)]

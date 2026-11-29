@@ -71,7 +71,7 @@ impl Primitive {
             }
             original[i] = Screen {
                 p,
-                clip_y: -v.clip[1],
+                clip_y: v.clip[1],
                 w: v.clip[3],
                 uv: v.uv,
             };

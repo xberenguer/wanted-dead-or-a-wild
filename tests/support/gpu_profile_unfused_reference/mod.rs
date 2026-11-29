@@ -1,4 +1,4 @@
-//! Frozen pre-row control flow with the newly measured unfused fragment policy.
+//! Frozen pre-row control flow with measured fragment arithmetic and assembly policy.
 //! Historical evidence stays unchanged; this is the numeric-policy regression reference.
 // Copyright 2016 The SwiftShader Authors. All Rights Reserved.
 // Plane setup/evaluation adapted from SwiftShader under Apache-2.0.
@@ -8,7 +8,7 @@
 //! This is NOT the live Game renderer or a universal original-GPU precision model.
 //! No rotation, clipping, depth/stencil, texture filtering or pass ownership is
 //! implemented here. Callers must retain those stages and discard partial output
-//! after a draw error. The wider captured address oracle still has one mismatch.
+//! after a draw error. Original-shader parity is checked separately.
 
 mod fma;
 
@@ -236,7 +236,7 @@ impl Triangle {
             let py = fma::multiply_add(-y * rhw, hy, hy) / 16.;
             v[i] = Screen {
                 p: [libm::rintf(px * 16.) as i32, libm::rintf(py * 16.) as i32],
-                clip_y: -y,
+                clip_y: y,
                 w,
                 uv: p.uv,
             };
@@ -264,7 +264,7 @@ impl Triangle {
         ];
         // Public SwiftShader setup math, under Apache2: SetupRoutine.cpp setupGradient.
         // Match its rotation order: minimumY, then maximumW, retaining original order.
-        let mut sorted = original;
+        let mut sorted = [original[2], original[0], original[1]];
         let miny = sorted
             .iter()
             .map(|v| v.clip_y)

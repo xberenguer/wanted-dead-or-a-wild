@@ -1,0 +1,10 @@
+   Compiling wanted-round v0.2.16 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.31s
+     Running tests/gpu_artwork.rs (work/artwork-float-pipeline/host-build/debug/deps/gpu_artwork-362567df53d2cb29)
+
+running 2 tests
+test sampler_rejects_unsupported_inputs_and_preserves_texel_errors ... ok
+test original_preblend_float_words_and_complete_blended_artwork_match ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.82s
+

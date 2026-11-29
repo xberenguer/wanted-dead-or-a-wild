@@ -1,0 +1,24 @@
+     Locking 9 packages to latest Rust 1.93.0 compatible versions
+      Adding block-buffer v0.12.1
+      Adding cfg-if v1.0.5
+      Adding cpufeatures v0.3.1
+      Adding crypto-common v0.2.2
+      Adding digest v0.11.3
+      Adding hybrid-array v0.4.15
+      Adding libc v0.2.191
+      Adding sha2 v0.11.1
+      Adding typenum v1.20.1
+   Compiling typenum v1.20.1
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling hybrid-array v0.4.15
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling cpufeatures v0.3.1
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.1
+   Compiling wanted-artwork-float-trace v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/artwork-float-pipeline/host)
+    Finished `dev` profile [optimized] target(s) in 2.74s
+     Running `work/artwork-float-pipeline/host-build/debug/native-preflight`
+{"baseline":true,"passed":true,"mismatches":20,"nonzero":42738,"fragments":138140,"shaded":50733,"triangles":50,"polls":671,"sha256":"e231de70b0805767a9f37d55963264b1c0496acd0e604ea72b6a3226dcaae4d9"}
+{"baseline":false,"passed":true,"mismatches":0,"nonzero":42738,"fragments":138140,"shaded":50733,"triangles":50,"polls":671,"sha256":"3699edb849d5333dd38968f7d752c32c226f8bcf93c6b9806d4646628d86795c"}
