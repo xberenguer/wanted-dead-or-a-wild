@@ -40,7 +40,7 @@ fn sample(g: Glyph, x: i32, y: i32, c: usize) -> u32 {
         u32::from(DATA[g.offset + (y as usize * g.width + x as usize) * 4 + c])
     }
 }
-fn sprite(p: &mut [u16; PIXELS], g: Glyph, x: f64, y: f64, q: f64, poll: &mut impl FnMut()) {
+fn sprite(p: &mut [u16; PIXELS], g: Glyph, x: f64, y: f64, q: f64, poll: &mut dyn FnMut()) {
     let width = libm::ceil(g.width as f64 * q + 1.) as i32;
     let height = libm::ceil(g.height as f64 * q + 1.) as i32;
     let x0 = libm::floor(x) as i32;
@@ -91,7 +91,7 @@ fn sprite(p: &mut [u16; PIXELS], g: Glyph, x: f64, y: f64, q: f64, poll: &mut im
         }
     }
 }
-fn text(p: &mut [u16; PIXELS], s: &str, font: u8, y: f64, poll: &mut impl FnMut()) {
+fn text(p: &mut [u16; PIXELS], s: &str, font: u8, y: f64, poll: &mut dyn FnMut()) {
     let mut width = 0.;
     let mut lo = f64::INFINITY;
     let mut hi = f64::NEG_INFINITY;
@@ -134,12 +134,12 @@ fn text(p: &mut [u16; PIXELS], s: &str, font: u8, y: f64, poll: &mut impl FnMut(
         }
     }
 }
-pub fn amount(p: &mut [u16; PIXELS], app: &App, now: u32, mut poll: impl FnMut()) {
+pub fn amount(p: &mut [u16; PIXELS], app: &App, now: u32, poll: &mut dyn FnMut()) {
     let v = displayed_total(app.game.round_win, now.wrapping_sub(app.game.since));
     let s = crate::render::money(v);
-    text(p, s.str(), 0, AMOUNT_Y, &mut poll);
+    text(p, s.str(), 0, AMOUNT_Y, poll);
 }
-pub fn draw(p: &mut [u16; PIXELS], app: &App, now: u32, mut poll: impl FnMut()) {
+pub fn draw(p: &mut [u16; PIXELS], app: &App, now: u32, poll: &mut dyn FnMut()) {
     let title = glyph(2, 128).unwrap();
     sprite(
         p,
@@ -147,13 +147,13 @@ pub fn draw(p: &mut [u16; PIXELS], app: &App, now: u32, mut poll: impl FnMut()) 
         233. - title.width as f64 / 2.,
         TITLE_Y - title.height as f64 / 2.,
         1.,
-        &mut poll,
+        poll,
     );
-    amount(p, app, now, &mut poll);
+    amount(p, app, now, poll);
     use core::fmt::Write;
     let mut footer = crate::render::Text::new();
     let _ = write!(footer, "{} free spins played", app.feature_rounds);
-    text(p, footer.str(), 1, ROUNDS_Y, &mut poll);
+    text(p, footer.str(), 1, ROUNDS_Y, poll);
     let g = glyph(2, 129).unwrap();
     sprite(
         p,
@@ -161,6 +161,6 @@ pub fn draw(p: &mut [u16; PIXELS], app: &App, now: u32, mut poll: impl FnMut()) 
         233. - g.width as f64 / 2.,
         CONTINUE_Y - g.height as f64 / 2.,
         1.,
-        &mut poll,
+        poll,
     );
 }

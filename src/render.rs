@@ -770,36 +770,21 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
         }
         self.draw_reels_layers_with_effects(app, now, 0, None, effects);
         self.draw_hud(app);
-        if matches!(g.phase, Phase::Intro | Phase::Summary) {
+        if g.phase == Phase::Intro {
             self.game_panel(178, 126);
+            self.game_center(g.mode.title(), 187, assets::UI, GOLD);
             self.game_center(
-                if g.phase == Phase::Intro {
-                    g.mode.title()
-                } else if g.max_win {
-                    "MAX WIN"
+                if g.mode == Mode::Collect {
+                    "COLLECT WILDS & MULTIPLIERS"
+                } else if g.mode == Mode::Showdown {
+                    "3 SHOWDOWN SPINS"
                 } else {
-                    "BONUS COMPLETE"
+                    "10 FREE SPINS"
                 },
-                187,
+                223,
                 assets::UI,
-                GOLD,
+                IVORY,
             );
-            if g.phase == Phase::Summary {
-                self.game_center(money(g.bonus_win).str(), 220, assets::SANCREEK, IVORY);
-            } else {
-                self.game_center(
-                    if g.mode == Mode::Collect {
-                        "COLLECT WILDS & MULTIPLIERS"
-                    } else if g.mode == Mode::Showdown {
-                        "3 SHOWDOWN SPINS"
-                    } else {
-                        "10 FREE SPINS"
-                    },
-                    223,
-                    assets::UI,
-                    IVORY,
-                );
-            }
             self.game_center("LEFT BUTTON TO CONTINUE", 271, assets::UI, GREEN);
         }
         if now < app.message_until {

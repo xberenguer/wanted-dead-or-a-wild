@@ -67,11 +67,11 @@ Amounts below are **multiples of the whole spin stake**, before VS/feature multi
 
 | Symbol |3 matching|4 matching|5 matching|
 |---|---:|---:|---:|
-| ![Wild](assets/static-sprites/wild.png) |—|—|20×|
-| Card symbols: ![Low1](assets/static-sprites/low_1.png) ![Low2](assets/static-sprites/low_2.png) ![Low3](assets/static-sprites/low_3.png) ![Low4](assets/static-sprites/low_4.png) ![Low5](assets/static-sprites/low_5.png) |0.1×|0.5×|1×|
-| ![High1](assets/static-sprites/high_1.png) ![High2](assets/static-sprites/high_2.png) |0.5×|2.5×|5×|
-| ![High3](assets/static-sprites/high_3.png) ![High4](assets/static-sprites/high_4.png) |1×|5×|10×|
-| ![High5](assets/static-sprites/high_5.png) |2×|10×|20×|
+| <img alt="Wild" src="assets/static-sprites/wild.png" width="44" height="44"> |—|—|20×|
+| Card symbols: <img alt="Low1" src="assets/static-sprites/low_1.png" width="44" height="44"> <img alt="Low2" src="assets/static-sprites/low_2.png" width="44" height="44"> <img alt="Low3" src="assets/static-sprites/low_3.png" width="44" height="44"> <img alt="Low4" src="assets/static-sprites/low_4.png" width="44" height="44"> <img alt="Low5" src="assets/static-sprites/low_5.png" width="44" height="44"> |0.1×|0.5×|1×|
+| <img alt="High1" src="assets/static-sprites/high_1.png" width="44" height="44"> <img alt="High2" src="assets/static-sprites/high_2.png" width="44" height="44"> |0.5×|2.5×|5×|
+| <img alt="High3" src="assets/static-sprites/high_3.png" width="44" height="44"> <img alt="High4" src="assets/static-sprites/high_4.png" width="44" height="44"> |1×|5×|10×|
+| <img alt="High5" src="assets/static-sprites/high_5.png" width="44" height="44"> |2×|10×|20×|
 
 For example, a local 5× line at a $2 stake returns $10 before reel/feature multipliers. All 15 routes are included in each wager; the stake is not divided by 15 for this table. Bonus scatters trigger features rather than paying through these ordinary symbol rows. [Exact evaluator and PAY data](src/game.rs) · [Local RTP audit](#mathematics).
 
