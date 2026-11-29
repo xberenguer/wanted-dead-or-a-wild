@@ -1,0 +1,340 @@
+{
+  "b909e20a2bbb9901ae393f68252dc49a": {
+    "code": {
+      "vertex": "#version 100\nprecision highp float;\nstruct _mat3x4 { vec4 a; vec4 b; vec4 c; };\nvec3 m3x4mult( vec3 v, _mat3x4 m) { vec4 ve = vec4(v,1.0); return vec3(dot(m.a,ve),dot(m.b,ve),dot(m.c,ve)); }\nattribute vec3 position;\nattribute vec3 normal;\nvec4 position_2;\nattribute vec2 uv;\nvec2 quadUV;\nvarying vec2 domainUV_varying;\nvec3 relativePosition2;\nvec3 transformedPosition2;\nvec4 projectedPosition2;\nuniform vec4 vertexGlobals[5];\nuniform vec4 vertexParams[8];\n\nvec2 domainInterval;\nvec2 domainOffset;\nvec2 interval;\nvec4 mat;\nvec2 offset;\nvec2 originalUV;\nvec2 p;\nvec2 uv_2;\nvec2 uv2;\n\nmat2 _val1(void){\n\tmat = vertexParams[7];\n\treturn mat2(mat.xy, mat.zw);\n}\n\nvec2 _val0(void){\n\tuv_2 = originalUV;\n\tp = 2. * uv_2 - 1.;\n\tp *= _val1();\n\tp *= 1. - abs(sin(vertexParams[4].w * 2.)) * 0.5 * vertexParams[6].x;\n\treturn 0.5 * p + 0.5;\n}\n\nbool _val3(void){\n\treturn vertexParams[4].z != 0.;\n}\n\nvec2 _val2(void){\n\tuv2 = originalUV;\n\tinterval = domainInterval;\n\toffset = domainOffset;\n\tuv2 *= interval;\n\tif( _val3()) {\n\t\tuv2 *= vertexParams[4].xy;\n\t\tuv2 += offset;\n\t};\n\treturn uv2;\n}\n\nvoid main(void) {\n\trelativePosition2 = position;\n\ttransformedPosition2 = m3x4mult(relativePosition2,_mat3x4(vertexParams[0], vertexParams[1], vertexParams[2]));\n\tprojectedPosition2 = vec4(transformedPosition2, 1.) * mat4(vertexGlobals[1], vertexGlobals[2], vertexGlobals[3], vertexGlobals[4]);\n\tposition_2 = projectedPosition2 * vec4(1., vertexGlobals[0].x, 1., 1.);\n\tgl_Position = position_2;\n\tquadUV = uv;\n\toriginalUV = quadUV;\n\tif( vertexParams[4].w != 0.) originalUV = _val0();\n\tdomainInterval = vertexParams[5].xy;\n\tdomainOffset = vertexParams[5].zw;\n\tdomainUV_varying = _val2();\n\tgl_Position.z += gl_Position.z - gl_Position.w;\n}\n\n",
+      "fragment": "#version 100\nprecision mediump float;\nvec4 color3;\nvec4 pixelColor;\nvarying vec2 domainUV_varying;\nuniform vec4 fragmentParams[9];\nuniform sampler2D fragmentTextures[1];\n\nvec4 bounds;\nvec4 clampBounds;\nvec2 clampedUV;\nvec4 color2;\nvec2 _max;\nfloat max2;\nfloat max3;\nvec2 _min;\nfloat min2;\nfloat min3;\nvec4 textureColor;\nvec2 uv3;\nvec2 uv4;\nvec2 uv5;\nfloat value;\nfloat value2;\n\nbool _val3(void){\n\treturn fragmentParams[5].x != 0.;\n}\n\nbool _val5(void){\n\tvalue = uv5.x;\n\tmin2 = _min.x;\n\tmax2 = _max.x;\n\treturn value >= min2 && value <= max2;\n}\n\nbool _val6(void){\n\tvalue2 = uv5.y;\n\tmin3 = _min.y;\n\tmax3 = _max.y;\n\treturn value2 >= min3 && value2 <= max3;\n}\n\nbool _val4(void){\n\tuv5 = uv4;\n\t_min = bounds.xy;\n\t_max = bounds.zw;\n\treturn _val5() && _val6();\n}\n\nvec4 _val7(void){\n\tclampBounds = fragmentParams[8];\n\tclampedUV = clamp(uv4, clampBounds.xy, clampBounds.zw);\n\treturn texture2D(fragmentTextures[0], clampedUV);\n}\n\nvec4 _val2(void){\n\tuv4 = uv3;\n\tif( _val3()) uv4 = mod(uv4, fragmentParams[5].yz);\n\tuv4 += fragmentParams[6].xy;\n\tbounds = fragmentParams[7];\n\treturn ( _val4() ) ? _val7() : vec4(0.);\n}\n\nvec4 _val1(void){\n\tuv3 = domainUV_varying;\n\ttextureColor = _val2();\n\treturn textureColor;\n}\n\nvec4 _val0(void){\n\tcolor2 = _val1();\n\treturn color2;\n}\n\nvoid main(void) {\n\tpixelColor = fragmentParams[4];\n\tpixelColor *= _val0();\n\tcolor3 = pixelColor;\n\tgl_FragColor = color3;\n}\n\n"
+    },
+    "code3": {
+      "vertex": "#version 300 es\nprecision highp float;\nstruct _mat3x4 { vec4 a; vec4 b; vec4 c; };\nvec3 m3x4mult( vec3 v, _mat3x4 m) { vec4 ve = vec4(v,1.0); return vec3(dot(m.a,ve),dot(m.b,ve),dot(m.c,ve)); }\nin vec3 position;\nin vec3 normal;\nvec4 position_2;\nin vec2 uv;\nvec2 quadUV;\nout vec2 domainUV_varying;\nvec3 relativePosition2;\nvec3 transformedPosition2;\nvec4 projectedPosition2;\nuniform vec4 vertexGlobals[5];\nuniform vec4 vertexParams[8];\n\nvec2 domainInterval;\nvec2 domainOffset;\nvec2 interval;\nvec4 mat;\nvec2 offset;\nvec2 originalUV;\nvec2 p;\nvec2 uv_2;\nvec2 uv2;\n\nmat2 _val1(void){\n\tmat = vertexParams[7];\n\treturn mat2(mat.xy, mat.zw);\n}\n\nvec2 _val0(void){\n\tuv_2 = originalUV;\n\tp = 2. * uv_2 - 1.;\n\tp *= _val1();\n\tp *= 1. - abs(sin(vertexParams[4].w * 2.)) * 0.5 * vertexParams[6].x;\n\treturn 0.5 * p + 0.5;\n}\n\nbool _val3(void){\n\treturn vertexParams[4].z != 0.;\n}\n\nvec2 _val2(void){\n\tuv2 = originalUV;\n\tinterval = domainInterval;\n\toffset = domainOffset;\n\tuv2 *= interval;\n\tif( _val3()) {\n\t\tuv2 *= vertexParams[4].xy;\n\t\tuv2 += offset;\n\t};\n\treturn uv2;\n}\n\nvoid main(void) {\n\trelativePosition2 = position;\n\ttransformedPosition2 = m3x4mult(relativePosition2,_mat3x4(vertexParams[0], vertexParams[1], vertexParams[2]));\n\tprojectedPosition2 = vec4(transformedPosition2, 1.) * mat4(vertexGlobals[1], vertexGlobals[2], vertexGlobals[3], vertexGlobals[4]);\n\tposition_2 = projectedPosition2 * vec4(1., vertexGlobals[0].x, 1., 1.);\n\tgl_Position = position_2;\n\tquadUV = uv;\n\toriginalUV = quadUV;\n\tif( vertexParams[4].w != 0.) originalUV = _val0();\n\tdomainInterval = vertexParams[5].xy;\n\tdomainOffset = vertexParams[5].zw;\n\tdomainUV_varying = _val2();\n\tgl_Position.z += gl_Position.z - gl_Position.w;\n}\n\n",
+      "fragment": "#version 300 es\nprecision mediump float;\nvec4 color3;\nvec4 pixelColor;\nin vec2 domainUV_varying;\nlayout(location=0) out vec4 OUTPUT1;\nuniform vec4 fragmentParams[9];\nuniform sampler2D fragmentTextures[1];\n\nvec4 bounds;\nvec4 clampBounds;\nvec2 clampedUV;\nvec4 color2;\nvec2 _max;\nfloat max2;\nfloat max3;\nvec2 _min;\nfloat min2;\nfloat min3;\nvec4 textureColor;\nvec2 uv3;\nvec2 uv4;\nvec2 uv5;\nfloat value;\nfloat value2;\n\nbool _val3(void){\n\treturn fragmentParams[5].x != 0.;\n}\n\nbool _val5(void){\n\tvalue = uv5.x;\n\tmin2 = _min.x;\n\tmax2 = _max.x;\n\treturn value >= min2 && value <= max2;\n}\n\nbool _val6(void){\n\tvalue2 = uv5.y;\n\tmin3 = _min.y;\n\tmax3 = _max.y;\n\treturn value2 >= min3 && value2 <= max3;\n}\n\nbool _val4(void){\n\tuv5 = uv4;\n\t_min = bounds.xy;\n\t_max = bounds.zw;\n\treturn _val5() && _val6();\n}\n\nvec4 _val7(void){\n\tclampBounds = fragmentParams[8];\n\tclampedUV = clamp(uv4, clampBounds.xy, clampBounds.zw);\n\treturn texture(fragmentTextures[0], clampedUV);\n}\n\nvec4 _val2(void){\n\tuv4 = uv3;\n\tif( _val3()) uv4 = mod(uv4, fragmentParams[5].yz);\n\tuv4 += fragmentParams[6].xy;\n\tbounds = fragmentParams[7];\n\treturn ( _val4() ) ? _val7() : vec4(0.);\n}\n\nvec4 _val1(void){\n\tuv3 = domainUV_varying;\n\ttextureColor = _val2();\n\treturn textureColor;\n}\n\nvec4 _val0(void){\n\tcolor2 = _val1();\n\treturn color2;\n}\n\nvoid main(void) {\n\tpixelColor = fragmentParams[4];\n\tpixelColor *= _val0();\n\tcolor3 = pixelColor;\n\tOUTPUT1 = color3;\n}\n\n"
+    },
+    "stage": {
+      "vertex": {
+        "globalsSize": 5,
+        "paramsSize": 8,
+        "texturesCount": 0,
+        "globals": [
+          {
+            "path": "camera.projFlip",
+            "pos": 0,
+            "type": {
+              "_hx_name": "TFloat",
+              "_hx_index": 3,
+              "__enum__": "hxsl.Type"
+            }
+          },
+          {
+            "path": "camera.viewProj",
+            "pos": 4,
+            "type": {
+              "_hx_name": "TMat4",
+              "_hx_index": 7,
+              "__enum__": "hxsl.Type"
+            }
+          }
+        ],
+        "params": [
+          {
+            "name": "modelView",
+            "pos": 0,
+            "instance": -1,
+            "index": -1,
+            "type": {
+              "_hx_name": "TMat4",
+              "_hx_index": 7,
+              "__enum__": "hxsl.Type"
+            }
+          },
+          {
+            "name": "uvRepeat",
+            "pos": 16,
+            "instance": 1,
+            "index": 6,
+            "type": {
+              "_hx_index": 15,
+              "t": {
+                "_hx_index": 5,
+                "size": 2,
+                "t": {
+                  "_hx_name": "VFloat",
+                  "_hx_index": 1,
+                  "__enum__": "hxsl.VecType"
+                },
+                "__enum__": "hxsl.Type"
+              },
+              "size": {
+                "_hx_index": 0,
+                "v": 1,
+                "__enum__": "hxsl.SizeDecl"
+              },
+              "__enum__": "hxsl.Type"
+            }
+          },
+          {
+            "name": "uvRepeatEnable",
+            "pos": 18,
+            "instance": 1,
+            "index": 7,
+            "type": {
+              "_hx_index": 15,
+              "t": {
+                "_hx_name": "TFloat",
+                "_hx_index": 3,
+                "__enum__": "hxsl.Type"
+              },
+              "size": {
+                "_hx_index": 0,
+                "v": 1,
+                "__enum__": "hxsl.SizeDecl"
+              },
+              "__enum__": "hxsl.Type"
+            }
+          },
+          {
+            "name": "uvRotation",
+            "pos": 19,
+            "instance": 1,
+            "index": 15,
+            "type": {
+              "_hx_name": "TFloat",
+              "_hx_index": 3,
+              "__enum__": "hxsl.Type"
+            }
+          },
+          {
+            "name": "domainIntervals",
+            "pos": 20,
+            "instance": 1,
+            "index": 8,
+            "type": {
+              "_hx_index": 15,
+              "t": {
+                "_hx_index": 5,
+                "size": 2,
+                "t": {
+                  "_hx_name": "VFloat",
+                  "_hx_index": 1,
+                  "__enum__": "hxsl.VecType"
+                },
+                "__enum__": "hxsl.Type"
+              },
+              "size": {
+                "_hx_index": 0,
+                "v": 1,
+                "__enum__": "hxsl.SizeDecl"
+              },
+              "__enum__": "hxsl.Type"
+            }
+          },
+          {
+            "name": "domainOffsets",
+            "pos": 22,
+            "instance": 1,
+            "index": 9,
+            "type": {
+              "_hx_index": 15,
+              "t": {
+                "_hx_index": 5,
+                "size": 2,
+                "t": {
+                  "_hx_name": "VFloat",
+                  "_hx_index": 1,
+                  "__enum__": "hxsl.VecType"
+                },
+                "__enum__": "hxsl.Type"
+              },
+              "size": {
+                "_hx_index": 0,
+                "v": 1,
+                "__enum__": "hxsl.SizeDecl"
+              },
+              "__enum__": "hxsl.Type"
+            }
+          },
+          {
+            "name": "uvRotationFit",
+            "pos": 24,
+            "instance": 1,
+            "index": 16,
+            "type": {
+              "_hx_name": "TFloat",
+              "_hx_index": 3,
+              "__enum__": "hxsl.Type"
+            }
+          },
+          {
+            "name": "tileRotation",
+            "pos": 28,
+            "instance": 1,
+            "index": 17,
+            "type": {
+              "_hx_index": 5,
+              "size": 4,
+              "t": {
+                "_hx_name": "VFloat",
+                "_hx_index": 1,
+                "__enum__": "hxsl.VecType"
+              },
+              "__enum__": "hxsl.Type"
+            }
+          }
+        ]
+      },
+      "fragment": {
+        "globalsSize": 0,
+        "paramsSize": 9,
+        "texturesCount": 1,
+        "globals": [],
+        "params": [
+          {
+            "name": "modelView",
+            "pos": 0,
+            "instance": -1,
+            "index": -1,
+            "type": {
+              "_hx_name": "TMat4",
+              "_hx_index": 7,
+              "__enum__": "hxsl.Type"
+            }
+          },
+          {
+            "name": "color",
+            "pos": 16,
+            "instance": 2,
+            "index": 0,
+            "type": {
+              "_hx_index": 5,
+              "size": 4,
+              "t": {
+                "_hx_name": "VFloat",
+                "_hx_index": 1,
+                "__enum__": "hxsl.VecType"
+              },
+              "__enum__": "hxsl.Type"
+            }
+          },
+          {
+            "name": "uvRepeatEnable",
+            "pos": 20,
+            "instance": 1,
+            "index": 7,
+            "type": {
+              "_hx_index": 15,
+              "t": {
+                "_hx_name": "TFloat",
+                "_hx_index": 3,
+                "__enum__": "hxsl.Type"
+              },
+              "size": {
+                "_hx_index": 0,
+                "v": 1,
+                "__enum__": "hxsl.SizeDecl"
+              },
+              "__enum__": "hxsl.Type"
+            }
+          },
+          {
+            "name": "domainIntervals",
+            "pos": 21,
+            "instance": 1,
+            "index": 8,
+            "type": {
+              "_hx_index": 15,
+              "t": {
+                "_hx_index": 5,
+                "size": 2,
+                "t": {
+                  "_hx_name": "VFloat",
+                  "_hx_index": 1,
+                  "__enum__": "hxsl.VecType"
+                },
+                "__enum__": "hxsl.Type"
+              },
+              "size": {
+                "_hx_index": 0,
+                "v": 1,
+                "__enum__": "hxsl.SizeDecl"
+              },
+              "__enum__": "hxsl.Type"
+            }
+          },
+          {
+            "name": "tileOffsets",
+            "pos": 24,
+            "instance": 1,
+            "index": 11,
+            "type": {
+              "_hx_index": 15,
+              "t": {
+                "_hx_index": 5,
+                "size": 2,
+                "t": {
+                  "_hx_name": "VFloat",
+                  "_hx_index": 1,
+                  "__enum__": "hxsl.VecType"
+                },
+                "__enum__": "hxsl.Type"
+              },
+              "size": {
+                "_hx_index": 0,
+                "v": 1,
+                "__enum__": "hxsl.SizeDecl"
+              },
+              "__enum__": "hxsl.Type"
+            }
+          },
+          {
+            "name": "tileBounds",
+            "pos": 28,
+            "instance": 1,
+            "index": 12,
+            "type": {
+              "_hx_index": 15,
+              "t": {
+                "_hx_index": 5,
+                "size": 4,
+                "t": {
+                  "_hx_name": "VFloat",
+                  "_hx_index": 1,
+                  "__enum__": "hxsl.VecType"
+                },
+                "__enum__": "hxsl.Type"
+              },
+              "size": {
+                "_hx_index": 0,
+                "v": 1,
+                "__enum__": "hxsl.SizeDecl"
+              },
+              "__enum__": "hxsl.Type"
+            }
+          },
+          {
+            "name": "tileClampBounds",
+            "pos": 32,
+            "instance": 1,
+            "index": 13,
+            "type": {
+              "_hx_index": 15,
+              "t": {
+                "_hx_index": 5,
+                "size": 4,
+                "t": {
+                  "_hx_name": "VFloat",
+                  "_hx_index": 1,
+                  "__enum__": "hxsl.VecType"
+                },
+                "__enum__": "hxsl.Type"
+              },
+              "size": {
+                "_hx_index": 0,
+                "v": 1,
+                "__enum__": "hxsl.SizeDecl"
+              },
+              "__enum__": "hxsl.Type"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

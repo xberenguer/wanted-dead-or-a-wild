@@ -1,0 +1,68 @@
+{
+  "program": "b909e20a2bbb9901ae393f68252dc49a",
+  "scope": "Original compiled no-rotation single-tile program and Float32Array uploads; actual transform feedback, plus complete synthetic address-coded 25-object scene. Controlled declared round fit, software ANGLE, not original gameplay/artwork/native performance.",
+  "cases": 345,
+  "words_per_case": 128,
+  "sha256": "85fe0a5f342b05350978ff3f8cedeca24f6a6813d1cc0dbbbcbfb88d0bc96b4a",
+  "source_files": {
+    "pipeline.json": "3197b145eee4b3d7c16f7be62b479cd939344ee729cd0713e122519d39f97b76",
+    "feedback.json": "8188e14aa3c8acc787ff5a280275d2c8a5ddcf0a07217aa88796738b41435497"
+  },
+  "source_client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "oracle": {
+    "passed": true,
+    "scope": "Original linked tile shader with source-written uniforms and declared local paid scene; synthetic coordinate atlas, controlled GL states, software graphics reference, not original artwork/GPU identity/device FPS",
+    "painted_pixels": 50733,
+    "repeat_byte_mismatches": 0,
+    "uniform_words_checked": 4400,
+    "logs": [
+      {
+        "program": "b909e20a2bbb9901ae393f68252dc49a",
+        "stage": "vertex",
+        "compiled": true,
+        "log": ""
+      },
+      {
+        "program": "b909e20a2bbb9901ae393f68252dc49a",
+        "stage": "fragment",
+        "compiled": true,
+        "log": ""
+      }
+    ],
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+    "precision": [
+      {
+        "high": {
+          "precision": 23,
+          "rangeMin": 127,
+          "rangeMax": 127
+        },
+        "medium": {
+          "precision": 10,
+          "rangeMin": 15,
+          "rangeMax": 15
+        }
+      },
+      {
+        "high": {
+          "precision": 23,
+          "rangeMin": 127,
+          "rangeMax": 127
+        },
+        "medium": {
+          "precision": 10,
+          "rangeMin": 15,
+          "rangeMax": 15
+        }
+      }
+    ],
+    "rgba_sha256": "be797a56b413f10ac072469f8928f45e4374ab15120923ca0284cc99b1b630be",
+    "browser_version": "158.0.8127.88"
+  },
+  "files": {
+    "program.json": "249016b450092996fdfbdb4e818ba196d0d7f2a578e7e2e582b09267659b8e9a",
+    "cases.bin": "85fe0a5f342b05350978ff3f8cedeca24f6a6813d1cc0dbbbcbfb88d0bc96b4a",
+    "paid.rgba": "be797a56b413f10ac072469f8928f45e4374ab15120923ca0284cc99b1b630be"
+  }
+}

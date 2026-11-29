@@ -1,0 +1,6 @@
+   Compiling compiler_builtins v0.1.160 (/Users/xyz/.rustup/toolchains/roulette-esp/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling libm v0.2.16
+   Compiling core v0.0.0 (/Users/xyz/.rustup/toolchains/roulette-esp/lib/rustlib/src/rust/library/core)
+   Compiling wanted-round v0.2.16 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round)
+   Compiling wanted-gpu-profile-codegen v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/tile-gpu-precision/profile/xtensa)
+    Finished `release` profile [optimized] target(s) in 16.62s

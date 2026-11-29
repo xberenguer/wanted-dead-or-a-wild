@@ -1,0 +1,15 @@
+[package]
+name="wanted-measured-gpu-profile"
+version="0.0.0"
+edition="2024"
+[workspace]
+[dependencies]
+wanted-round={path="../../../../"}
+[profile.release]
+opt-level=3
+[[bin]]
+name="profile-frames"
+path="main.rs"
+[[bin]]
+name="raster-bench"
+path="performance.rs"

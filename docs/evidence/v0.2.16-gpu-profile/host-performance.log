@@ -1,0 +1,9 @@
+   Compiling wanted-measured-gpu-profile v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/docs/evidence/v0.2.16-gpu-profile/host)
+    Finished `release` profile [optimized] target(s) in 0.44s
+     Running `work/tile-gpu-precision/profile-build/release/raster-bench`
+scope=Host CPU raster/address-only comparison, same uploaded vertices and Float32 fragment UV program, synthetic NEAREST atlas; no artwork filtering, pass tests, Game updates, audio, panel or native FPS. F64 raster output differs from the measured GPU profile; not equivalence optimization.
+reference_f64_different_pixels=7630
+fast=false samples=20 total_ns=36602084 mean_ns=1830104
+fast=true samples=20 total_ns=32444500 mean_ns=1622225
+fast=true samples=20 total_ns=32107833 mean_ns=1605391
+fast=false samples=20 total_ns=36549042 mean_ns=1827452

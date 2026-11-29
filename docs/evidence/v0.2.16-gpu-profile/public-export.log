@@ -1,0 +1,349 @@
+   Compiling wanted-measured-gpu-profile v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/docs/evidence/v0.2.16-gpu-profile/host)
+    Finished `release` profile [optimized] target(s) in 0.32s
+     Running `work/tile-gpu-precision/profile-build/release/profile-frames work/tile-gpu-precision/profile/final-frames`
+accepted 0 fragments=4420
+accepted 1 fragments=5700
+accepted 2 fragments=5700
+accepted 3 fragments=5700
+accepted 4 fragments=5700
+accepted 5 fragments=5100
+accepted 6 fragments=5700
+accepted 7 fragments=5700
+accepted 8 fragments=5700
+accepted 9 fragments=5700
+accepted 10 fragments=5100
+accepted 11 fragments=5700
+accepted 12 fragments=5700
+accepted 13 fragments=5700
+accepted 14 fragments=5700
+accepted 15 fragments=5100
+accepted 16 fragments=5700
+accepted 17 fragments=5700
+accepted 18 fragments=5700
+accepted 19 fragments=5700
+accepted 20 fragments=4420
+accepted 21 fragments=5700
+accepted 22 fragments=5700
+accepted 23 fragments=5700
+accepted 24 fragments=5700
+accepted 25 fragments=18645
+accepted 26 fragments=5700
+accepted 27 fragments=5700
+accepted 28 fragments=6642
+accepted 29 fragments=5700
+accepted 30 fragments=6084
+accepted 31 fragments=4900
+accepted 32 fragments=5700
+accepted 33 fragments=5700
+accepted 34 fragments=6972
+accepted 35 fragments=5041
+accepted 36 fragments=5700
+accepted 37 fragments=4830
+accepted 38 fragments=282
+accepted 39 fragments=5700
+accepted 40 fragments=4970
+rejected 41
+accepted 42 fragments=7462
+accepted 43 fragments=597
+accepted 44 fragments=665
+accepted 45 fragments=68
+accepted 46 fragments=2924
+accepted 47 fragments=22014
+accepted 48 fragments=258
+rejected 49
+rejected 50
+rejected 51
+rejected 52
+rejected 53
+accepted 54 fragments=4345
+accepted 55 fragments=5347
+rejected 56
+rejected 57
+accepted 58 fragments=618
+accepted 59 fragments=3044
+accepted 60 fragments=13790
+accepted 61 fragments=8
+rejected 62
+accepted 63 fragments=53
+accepted 64 fragments=11727
+accepted 65 fragments=569
+rejected 66
+rejected 67
+accepted 68 fragments=58
+accepted 69 fragments=5855
+accepted 70 fragments=1124
+rejected 71
+rejected 72
+rejected 73
+rejected 74
+rejected 75
+rejected 76
+accepted 77 fragments=23
+rejected 78
+accepted 79 fragments=747
+accepted 80 fragments=10843
+accepted 81 fragments=2101
+rejected 82
+rejected 83
+rejected 84
+accepted 85 fragments=4147
+rejected 86
+rejected 87
+accepted 88 fragments=30
+accepted 89 fragments=783
+accepted 90 fragments=1077
+accepted 91 fragments=2368
+accepted 92 fragments=762
+accepted 93 fragments=92
+rejected 94
+accepted 95 fragments=43
+rejected 96
+accepted 97 fragments=848
+accepted 98 fragments=25
+accepted 99 fragments=770
+rejected 100
+accepted 101 fragments=10442
+accepted 102 fragments=4030
+rejected 103
+rejected 104
+rejected 105
+accepted 106 fragments=1671
+accepted 107 fragments=425
+rejected 108
+accepted 109 fragments=12264
+rejected 110
+rejected 111
+accepted 112 fragments=846
+accepted 113 fragments=1818
+rejected 114
+rejected 115
+rejected 116
+rejected 117
+accepted 118 fragments=86
+accepted 119 fragments=189
+accepted 120 fragments=5410
+accepted 121 fragments=39
+accepted 122 fragments=1802
+accepted 123 fragments=564
+accepted 124 fragments=367
+accepted 125 fragments=3520
+accepted 126 fragments=178
+accepted 127 fragments=15800
+accepted 128 fragments=7
+rejected 129
+accepted 130 fragments=3654
+rejected 131
+accepted 132 fragments=229
+rejected 133
+accepted 134 fragments=13649
+accepted 135 fragments=12155
+accepted 136 fragments=928
+rejected 137
+accepted 138 fragments=34
+accepted 139 fragments=3898
+accepted 140 fragments=18
+rejected 141
+accepted 142 fragments=114
+accepted 143 fragments=62
+rejected 144
+rejected 145
+accepted 146 fragments=2248
+rejected 147
+accepted 148 fragments=18521
+accepted 149 fragments=4
+rejected 150
+accepted 151 fragments=2248
+rejected 152
+rejected 153
+accepted 154 fragments=2550
+rejected 155
+accepted 156 fragments=39
+rejected 157
+accepted 158 fragments=320
+rejected 159
+accepted 160 fragments=246
+rejected 161
+accepted 162 fragments=4045
+accepted 163 fragments=5495
+accepted 164 fragments=2906
+rejected 165
+accepted 166 fragments=552
+rejected 167
+accepted 168 fragments=10632
+accepted 169 fragments=1203
+rejected 170
+rejected 171
+rejected 172
+accepted 173 fragments=0
+accepted 174 fragments=5373
+accepted 175 fragments=803
+rejected 176
+accepted 177 fragments=122
+accepted 178 fragments=65
+accepted 179 fragments=651
+rejected 180
+accepted 181 fragments=935
+rejected 182
+rejected 183
+accepted 184 fragments=0
+rejected 185
+rejected 186
+accepted 187 fragments=5560
+accepted 188 fragments=146
+rejected 189
+rejected 190
+accepted 191 fragments=43
+accepted 192 fragments=393
+accepted 193 fragments=591
+rejected 194
+accepted 195 fragments=2690
+accepted 196 fragments=143
+rejected 197
+rejected 198
+accepted 199 fragments=3183
+accepted 200 fragments=323
+accepted 201 fragments=268
+accepted 202 fragments=9376
+accepted 203 fragments=3056
+rejected 204
+accepted 205 fragments=315
+accepted 206 fragments=3843
+accepted 207 fragments=21661
+accepted 208 fragments=163
+rejected 209
+rejected 210
+rejected 211
+accepted 212 fragments=18
+accepted 213 fragments=2710
+accepted 214 fragments=45018
+accepted 215 fragments=142
+accepted 216 fragments=3014
+rejected 217
+accepted 218 fragments=160
+rejected 219
+rejected 220
+rejected 221
+rejected 222
+accepted 223 fragments=3519
+accepted 224 fragments=5259
+accepted 225 fragments=31
+accepted 226 fragments=1479
+accepted 227 fragments=176
+rejected 228
+accepted 229 fragments=190
+rejected 230
+accepted 231 fragments=3478
+rejected 232
+accepted 233 fragments=3550
+accepted 234 fragments=8947
+accepted 235 fragments=2762
+rejected 236
+rejected 237
+accepted 238 fragments=623
+rejected 239
+accepted 240 fragments=12612
+accepted 241 fragments=127
+accepted 242 fragments=65
+accepted 243 fragments=15380
+accepted 244 fragments=1309
+accepted 245 fragments=18459
+rejected 246
+accepted 247 fragments=3149
+rejected 248
+accepted 249 fragments=981
+accepted 250 fragments=7
+rejected 251
+accepted 252 fragments=2766
+accepted 253 fragments=1090
+accepted 254 fragments=532
+accepted 255 fragments=128
+accepted 256 fragments=132
+rejected 257
+accepted 258 fragments=14
+rejected 259
+rejected 260
+rejected 261
+accepted 262 fragments=0
+accepted 263 fragments=6022
+rejected 264
+accepted 265 fragments=36
+accepted 266 fragments=1790
+accepted 267 fragments=4346
+accepted 268 fragments=2835
+accepted 269 fragments=4941
+rejected 270
+accepted 271 fragments=530
+accepted 272 fragments=713
+accepted 273 fragments=4
+rejected 274
+rejected 275
+rejected 276
+accepted 277 fragments=317
+accepted 278 fragments=5004
+rejected 279
+rejected 280
+rejected 281
+rejected 282
+accepted 283 fragments=933
+accepted 284 fragments=3181
+accepted 285 fragments=512
+accepted 286 fragments=4103
+accepted 287 fragments=168
+rejected 288
+accepted 289 fragments=8105
+accepted 290 fragments=1925
+accepted 291 fragments=3071
+rejected 292
+rejected 293
+rejected 294
+rejected 295
+rejected 296
+rejected 297
+rejected 298
+accepted 299 fragments=176
+accepted 300 fragments=8798
+accepted 301 fragments=5889
+accepted 302 fragments=987
+rejected 303
+accepted 304 fragments=403
+accepted 305 fragments=11270
+accepted 306 fragments=229
+rejected 307
+accepted 308 fragments=5908
+rejected 309
+accepted 310 fragments=829
+accepted 311 fragments=5375
+rejected 312
+accepted 313 fragments=4149
+rejected 314
+accepted 315 fragments=776
+accepted 316 fragments=1044
+rejected 317
+rejected 318
+accepted 319 fragments=3012
+rejected 320
+rejected 321
+accepted 322 fragments=2557
+rejected 323
+rejected 324
+rejected 325
+rejected 326
+accepted 327 fragments=357
+accepted 328 fragments=912
+accepted 329 fragments=9
+accepted 330 fragments=100
+accepted 331 fragments=1359
+rejected 332
+rejected 333
+accepted 334 fragments=25
+accepted 335 fragments=1574
+accepted 336 fragments=226
+accepted 337 fragments=1168
+rejected 338
+accepted 339 fragments=2527
+accepted 340 fragments=1
+accepted 341 fragments=1329
+accepted 342 fragments=101
+accepted 343 fragments=24
+accepted 344 fragments=8778
+accepted=223 rejected=122

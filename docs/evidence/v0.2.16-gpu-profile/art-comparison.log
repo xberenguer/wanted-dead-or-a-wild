@@ -1,0 +1,12 @@
+   Compiling wanted-gpu-profile v0.0.0 (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/tile-gpu-precision/profile)
+    Finished `dev` profile [optimized] target(s) in 0.55s
+     Running `work/tile-gpu-precision/profile-build/debug/wanted-gpu-profile`
+cases=345 clip_word_mismatches=0 domain_word_mismatches=0
+mode0: differing_pixels=7630 coverage=0
+mode1: differing_pixels=7630 coverage=0
+mode2: differing_pixels=8117 coverage=0
+mode3: differing_pixels=0 coverage=0
+mode4: differing_pixels=0 coverage=0
+mode5: differing_pixels=0 coverage=0
+real_art normalized16=false differing_pixels=19 max_channel_delta=1 nonzero_mask_differences=0
+real_art normalized16=true differing_pixels=20322 max_channel_delta=6 nonzero_mask_differences=4

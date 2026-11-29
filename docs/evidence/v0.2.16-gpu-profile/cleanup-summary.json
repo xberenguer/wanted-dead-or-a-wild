@@ -1,0 +1,24 @@
+{
+  "scope": "Only this run's verified generated raw buffers and stopped regenerable Cargo caches; original assets, captures, firmware, recovery/journals and latest complete host archive retained",
+  "removed_raw_logical_bytes": 581109456,
+  "removed_cache_logical_bytes": 386410934,
+  "free_after_bytes": 9379840000,
+  "preserved_private_archives": [
+    {
+      "filename": "before-viewport-cpu.tar.gz",
+      "sha256": "2d653bda7fc2b48631c04b1e6db2ba460ea1839780529c994d632c211bdc7cb7",
+      "members": 223
+    },
+    {
+      "filename": "final-cpu.tar.gz",
+      "sha256": "651b9d712895621803e96f91c12c237ce7c594c0bc60722093a1e1087397e88e",
+      "members": 223
+    },
+    {
+      "filename": "measured-profile-binaries.tar.gz",
+      "sha256": "47a366499b4e93455cf081c1f4dd7a9d673c2c486cac1f609757208eed64b07a",
+      "members": 12
+    }
+  ],
+  "aged_48h_cleanup_candidates": 0
+}

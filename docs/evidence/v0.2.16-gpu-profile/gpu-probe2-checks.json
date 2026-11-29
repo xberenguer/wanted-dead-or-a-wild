@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "subpixel_bits": 4,
+  "scope": "Original linked tile shader with source-written uniforms and declared local paid scene; synthetic coordinate atlas, controlled GL states, software graphics reference, not original artwork/GPU identity/device FPS",
+  "painted_pixels": 50733,
+  "repeat_byte_mismatches": 0,
+  "uniform_words_checked": 4400,
+  "logs": [
+    {
+      "program": "b909e20a2bbb9901ae393f68252dc49a",
+      "stage": "vertex",
+      "compiled": true,
+      "log": ""
+    },
+    {
+      "program": "b909e20a2bbb9901ae393f68252dc49a",
+      "stage": "fragment",
+      "compiled": true,
+      "log": ""
+    }
+  ],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "precision": [
+    {
+      "high": {
+        "precision": 23,
+        "rangeMin": 127,
+        "rangeMax": 127
+      },
+      "medium": {
+        "precision": 10,
+        "rangeMin": 15,
+        "rangeMax": 15
+      }
+    },
+    {
+      "high": {
+        "precision": 23,
+        "rangeMin": 127,
+        "rangeMax": 127
+      },
+      "medium": {
+        "precision": 10,
+        "rangeMin": 15,
+        "rangeMax": 15
+      }
+    }
+  ],
+  "rgba_sha256": "be797a56b413f10ac072469f8928f45e4374ab15120923ca0284cc99b1b630be",
+  "browser_version": "158.0.8127.88"
+}

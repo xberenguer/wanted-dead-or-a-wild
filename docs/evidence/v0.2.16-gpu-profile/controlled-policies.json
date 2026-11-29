@@ -1,0 +1,201 @@
+[
+  {
+    "policy": 16,
+    "mismatches": [
+      "mismatch 202 pixels=1 coverage=0"
+    ],
+    "total": "accepted=223 rejected=122 differing_pixels=1 coverage=0"
+  },
+  {
+    "policy": 17,
+    "mismatches": [
+      "mismatch 202 pixels=1 coverage=0",
+      "mismatch 214 pixels=2 coverage=0"
+    ],
+    "total": "accepted=223 rejected=122 differing_pixels=3 coverage=0"
+  },
+  {
+    "policy": 18,
+    "mismatches": [
+      "mismatch 70 pixels=1 coverage=0",
+      "mismatch 127 pixels=1 coverage=1",
+      "mismatch 163 pixels=1 coverage=0",
+      "mismatch 202 pixels=1 coverage=0",
+      "mismatch 214 pixels=3 coverage=0",
+      "mismatch 245 pixels=1 coverage=0",
+      "mismatch 334 pixels=1 coverage=0"
+    ],
+    "total": "accepted=223 rejected=122 differing_pixels=9 coverage=1"
+  },
+  {
+    "policy": 19,
+    "mismatches": [
+      "mismatch 70 pixels=1 coverage=0",
+      "mismatch 202 pixels=1 coverage=0",
+      "mismatch 214 pixels=3 coverage=0",
+      "mismatch 245 pixels=1 coverage=0",
+      "mismatch 302 pixels=1 coverage=0",
+      "mismatch 334 pixels=1 coverage=0"
+    ],
+    "total": "accepted=223 rejected=122 differing_pixels=8 coverage=0"
+  },
+  {
+    "policy": 20,
+    "mismatches": [
+      "mismatch 70 pixels=1 coverage=0",
+      "mismatch 174 pixels=1 coverage=0",
+      "mismatch 202 pixels=1 coverage=0",
+      "mismatch 245 pixels=1 coverage=0"
+    ],
+    "total": "accepted=223 rejected=122 differing_pixels=4 coverage=0"
+  },
+  {
+    "policy": 21,
+    "mismatches": [
+      "mismatch 70 pixels=1 coverage=0",
+      "mismatch 174 pixels=1 coverage=0",
+      "mismatch 202 pixels=1 coverage=0",
+      "mismatch 214 pixels=2 coverage=0",
+      "mismatch 245 pixels=1 coverage=0"
+    ],
+    "total": "accepted=223 rejected=122 differing_pixels=6 coverage=0"
+  },
+  {
+    "policy": 22,
+    "mismatches": [
+      "mismatch 70 pixels=1 coverage=0",
+      "mismatch 127 pixels=1 coverage=1",
+      "mismatch 202 pixels=1 coverage=0",
+      "mismatch 214 pixels=3 coverage=0",
+      "mismatch 245 pixels=2 coverage=0"
+    ],
+    "total": "accepted=223 rejected=122 differing_pixels=8 coverage=1"
+  },
+  {
+    "policy": 23,
+    "mismatches": [
+      "mismatch 70 pixels=1 coverage=0",
+      "mismatch 202 pixels=1 coverage=0",
+      "mismatch 214 pixels=3 coverage=0",
+      "mismatch 245 pixels=2 coverage=0"
+    ],
+    "total": "accepted=223 rejected=122 differing_pixels=7 coverage=0"
+  },
+  {
+    "policy": 24,
+    "mismatches": [
+      "mismatch 109 pixels=1 coverage=0",
+      "mismatch 127 pixels=1 coverage=0",
+      "mismatch 163 pixels=1 coverage=0",
+      "mismatch 202 pixels=1 coverage=0",
+      "mismatch 227 pixels=1 coverage=0",
+      "mismatch 234 pixels=1 coverage=0"
+    ],
+    "total": "accepted=223 rejected=122 differing_pixels=6 coverage=0"
+  },
+  {
+    "policy": 25,
+    "mismatches": [
+      "mismatch 127 pixels=1 coverage=0",
+      "mismatch 163 pixels=1 coverage=0",
+      "mismatch 202 pixels=1 coverage=0",
+      "mismatch 214 pixels=2 coverage=0",
+      "mismatch 227 pixels=1 coverage=0",
+      "mismatch 234 pixels=1 coverage=0"
+    ],
+    "total": "accepted=223 rejected=122 differing_pixels=7 coverage=0"
+  },
+  {
+    "policy": 26,
+    "mismatches": [
+      "mismatch 70 pixels=1 coverage=0",
+      "mismatch 127 pixels=2 coverage=1",
+      "mismatch 163 pixels=1 coverage=0",
+      "mismatch 202 pixels=1 coverage=0",
+      "mismatch 214 pixels=3 coverage=0",
+      "mismatch 227 pixels=1 coverage=0",
+      "mismatch 245 pixels=1 coverage=0",
+      "mismatch 334 pixels=1 coverage=0"
+    ],
+    "total": "accepted=223 rejected=122 differing_pixels=11 coverage=1"
+  },
+  {
+    "policy": 27,
+    "mismatches": [
+      "mismatch 70 pixels=1 coverage=0",
+      "mismatch 127 pixels=2 coverage=1",
+      "mismatch 163 pixels=1 coverage=0",
+      "mismatch 202 pixels=1 coverage=0",
+      "mismatch 214 pixels=3 coverage=0",
+      "mismatch 227 pixels=1 coverage=0",
+      "mismatch 245 pixels=1 coverage=0",
+      "mismatch 334 pixels=1 coverage=0"
+    ],
+    "total": "accepted=223 rejected=122 differing_pixels=11 coverage=1"
+  },
+  {
+    "policy": 28,
+    "mismatches": [
+      "mismatch 70 pixels=1 coverage=0",
+      "mismatch 109 pixels=1 coverage=0",
+      "mismatch 118 pixels=1 coverage=0",
+      "mismatch 127 pixels=1 coverage=0",
+      "mismatch 143 pixels=1 coverage=0",
+      "mismatch 163 pixels=1 coverage=0",
+      "mismatch 174 pixels=1 coverage=0",
+      "mismatch 202 pixels=1 coverage=0",
+      "mismatch 227 pixels=1 coverage=0",
+      "mismatch 234 pixels=1 coverage=0",
+      "mismatch 245 pixels=1 coverage=0",
+      "mismatch 334 pixels=1 coverage=0"
+    ],
+    "total": "accepted=223 rejected=122 differing_pixels=12 coverage=0"
+  },
+  {
+    "policy": 29,
+    "mismatches": [
+      "mismatch 70 pixels=1 coverage=0",
+      "mismatch 118 pixels=1 coverage=0",
+      "mismatch 127 pixels=1 coverage=0",
+      "mismatch 143 pixels=1 coverage=0",
+      "mismatch 163 pixels=1 coverage=0",
+      "mismatch 174 pixels=1 coverage=0",
+      "mismatch 202 pixels=1 coverage=0",
+      "mismatch 214 pixels=2 coverage=0",
+      "mismatch 227 pixels=1 coverage=0",
+      "mismatch 234 pixels=1 coverage=0",
+      "mismatch 245 pixels=1 coverage=0",
+      "mismatch 334 pixels=1 coverage=0"
+    ],
+    "total": "accepted=223 rejected=122 differing_pixels=13 coverage=0"
+  },
+  {
+    "policy": 30,
+    "mismatches": [
+      "mismatch 70 pixels=1 coverage=0",
+      "mismatch 118 pixels=1 coverage=0",
+      "mismatch 127 pixels=2 coverage=1",
+      "mismatch 202 pixels=1 coverage=0",
+      "mismatch 214 pixels=3 coverage=0",
+      "mismatch 227 pixels=1 coverage=0",
+      "mismatch 245 pixels=2 coverage=0",
+      "mismatch 334 pixels=1 coverage=0"
+    ],
+    "total": "accepted=223 rejected=122 differing_pixels=12 coverage=1"
+  },
+  {
+    "policy": 31,
+    "mismatches": [
+      "mismatch 70 pixels=1 coverage=0",
+      "mismatch 118 pixels=1 coverage=0",
+      "mismatch 127 pixels=2 coverage=1",
+      "mismatch 163 pixels=1 coverage=0",
+      "mismatch 202 pixels=1 coverage=0",
+      "mismatch 214 pixels=3 coverage=0",
+      "mismatch 227 pixels=1 coverage=0",
+      "mismatch 245 pixels=2 coverage=0",
+      "mismatch 334 pixels=1 coverage=0"
+    ],
+    "total": "accepted=223 rejected=122 differing_pixels=13 coverage=1"
+  }
+]

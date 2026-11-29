@@ -532,3 +532,6 @@ pub mod art;
 
 pub mod raster;
 pub mod paint;
+
+/// Experimental captured software-GPU arithmetic; not live Game rendering.
+pub mod gpu_profile;
