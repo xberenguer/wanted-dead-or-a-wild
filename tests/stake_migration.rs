@@ -286,7 +286,8 @@ fn summary_aggregate_reaches_only_the_base_win_value_on_the_hud() {
     for (i, (&a, &b)) in actual.iter().zip(stale.iter()).enumerate() {
         if a != b {
             changed += 1;
-            assert!((259..355).contains(&(i % W)) && (409..430).contains(&(i / W)));
+            // v0.2.16 moved WIN left to leave room for the original autoplay icon.
+            assert!((246..329).contains(&(i % W)) && (409..430).contains(&(i / W)));
         }
     }
     assert!(changed > 0);
