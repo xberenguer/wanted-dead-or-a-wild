@@ -8,7 +8,7 @@ Offline Rust, play-money recreation for the **Waveshare ESP32-S3-Touch-AMOLED-1.
 
 ## Animated gameplay
 
-These four **silent v0.2.18 host recordings** use the actual Rust engine and native rendering adapters, with real button actions, a disclosed deterministic seed and full feature purchase debits. They are continuous excerpts at 30 source frames/second, downscaled to 352×352 with a 255-color GIF palette. They do not measure physical-device FPS or record original casino gameplay.
+Silent desktop-simulator recordings using the game's Rust engine. [Recording details](docs/media/animations.json).
 
 | Normal paid spins — 12 s | Purchased Duel at Dawn — 22 s |
 |---|---|
@@ -18,7 +18,7 @@ These four **silent v0.2.18 host recordings** use the actual Rust engine and nat
 |---|---|
 | ![Naturally generated Train sticky Wilds](docs/media/host-train-sticky-wilds.gif) | ![Dead collection finale, Showdown and Base continuation](docs/media/host-dead-mans-hand.gif) |
 
-Every recording starts with fresh-zero boot, continues to reels, opens credit entry and inserts $5,000 through the button APIs. Stake is $2. Train shows a continuous 22.5–40.5 second window after its 80× purchase; Duel includes its 200× debit, static intro and VS action. Dead shows the 27–48 second source window, including Showdown and automatic Base continuation. Nothing is sped up or assembled from separate outcomes. [Exact timings, seed, hashes and traces](docs/media/animations.json) · [Reproduce](docs/media/recorder/README.md).
+
 
 ## Controls
 
