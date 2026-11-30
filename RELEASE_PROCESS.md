@@ -47,9 +47,11 @@ The [host workflow](.github/workflows/host.yml) has read-only permissions. It te
 ## Publish and verify
 
 1. Prepare source, documentation, current metadata, capture manifest and release notes locally.
-2. Push the reviewed coherent checkpoint to the requested private repository and inspect host CI.
-3. If creating a release, mark unfinished v0.2.5 as development/prerelease. Tag only the reviewed commit; do not retag a published version to different content. Later tenth-version milestones use their actual versions.
-4. Attach only explicitly matched firmware/assets/checksums/instructions for the intended device layout. Keep recovery backups and unrelated applications out of attachments.
-5. Verify the remote commit/tag and uploaded attachment hashes. Record repository publication, binary publication, device installation and acceptance as separate facts.
+2. Push the reviewed coherent checkpoint to the requested repository and inspect host CI.
+3. If creating a release, keep unfinished game builds marked as development/prerelease. Tag only the reviewed commit; do not retag a published version to different content. Later tenth-version milestones use their actual versions.
+4. Run `python3 tools/package_flasher.py --tag-commit <full-reviewed-tag-commit>` with the exact release app. Attach all fourteen BIN payloads, `flasher-release.json`, `FLASHER-SHA256SUMS`, `current.json` and the matching `.build.json` receipt. Check every checksum. Keep recovery backups and unrelated applications out of attachments.
+5. Verify the remote commit/tag and uploaded attachment hashes. The website checks for the highest published numeric Wanted version approximately every fifteen minutes, including its development channel. It only promotes a complete validated package. Confirm the signed flasher offers the intended version. Record publication, device installation and physical acceptance separately.
 
 There is no automatic publish-on-every-commit workflow. The source goal and all known fidelity/performance/math gaps remain open after this first publication.
+
+The main README is the player guide. Keep release announcements, corrective-checkpoint narratives, test counts and build handoffs in release notes, the changelog and developer documentation. Do not prepend them to the README.
