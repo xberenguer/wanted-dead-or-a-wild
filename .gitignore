@@ -23,3 +23,6 @@ __pycache__/
 
 # Recovery images can contain unrelated applications and private device data.
 **/device-before-*.bin
+
+# Reproducible browser-installer payloads belong in GitHub Releases.
+/release/flasher-v*/

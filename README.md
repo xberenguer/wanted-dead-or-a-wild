@@ -2,13 +2,9 @@
 
 Offline Rust, play-money recreation for the **Waveshare ESP32-S3-Touch-AMOLED-1.75C**: 466×466 round display, two physical buttons, sound and saved preferences.
 
-**v0.2.18 corrective development checkpoint.** [Firmware and release assets](https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.18) · [Exact build and checks](release/current.json) · [Changelog](CHANGELOG.md) · [Resume handoff](docs/HANDOFF.md).
+[Install over USB](https://xn--sg8hhb.ws/flasher/?project=wanted-dead-or-a-wild&device=waveshare175c) · [Installation guide](docs/INSTALL.md)
 
-This checkpoint fixes the menu to show the three bonus games plus Settings, always starting on the first game. All three bonus results use the original source layout, fonts/digits and two-second countup with the complete round return and actual free-spin count. It also includes original loading artwork and bonus overview, fresh-zero reels, four-digit credit entry, readable money values, the original autoplay/stop icon beside WIN, clearer feature selection and a corner Menu version. Volume defaults to 10%, retains saved settings including mute, and supports 1% steps through 10%. All three bonuses and continuous autoplay are playable. Original-source renderer work is included as experimental source; it is **outside live Game**. Full visual/audio/animation parity and sustained 30 FPS remain unfinished.
-
-**Device checks:** menu and Train passed. Duel/Dead result checks remain pending after an unexpected autoplay stop and USB disconnection; the failed run is retained.
-
-[Recordings](#animated-gameplay) · [Controls](#controls) · [Credits](#start-and-add-simulated-credits) · [Reels](#reels-stakes-and-vs) · [Bonuses](#bonus-features) · [Settings](#autoplay-menus-and-saves) · [RTP](#mathematics) · [Build](#build-and-installation)
+[Recordings](#animated-gameplay) · [Controls](#controls) · [Credits](#start-and-add-simulated-credits) · [Reels](#reels-stakes-and-vs) · [Bonuses](#bonus-features) · [Settings](#autoplay-menus-and-saves) · [RTP](#mathematics) · [Build](#build-from-source)
 
 ## Animated gameplay
 
@@ -145,22 +141,16 @@ Every policy’s 99% batch-confidence upper bound is below 100%. Train’s separ
 
 Device outcomes use **AES-256 CTR-DRBG**, fresh per-action entropy, fault handling and the default native primitive self-test. Deterministic seeds are for host tests/recordings. Better entropy does not establish correct payout weights or casino certification. The simulator is not certified. [Randomness implementation, checks and limits](docs/RANDOMNESS.md).
 
-## Verification and remaining work
+## Current limitations
 
-**v0.2.18 verification:** 686 host Rust tests/120 executables, 40 standalone firmware tests and 27 source/crypto/math/tool steps pass. Full app readback passed. Native menu navigation and Train results/continuation passed; the following Duel run stopped when autoplay unexpectedly became inactive. Its cause remains unresolved; Duel and Dead result checks are pending. [The release record](release/current.json) identifies the exact source, normal firmware, readback, native checks, host checks, asset hashes and media provenance. [Correction evidence](docs/evidence/v0.2.18-menu-results/README.md) distinguishes host replay, native framebuffer validation and physical acceptance.
+Some win effects, bonus cinematics, scenery transitions and audio timing are still being refined. The simulator uses local payout weights and is not casino certified. [Reference coverage](docs/REFERENCE_COVERAGE.md) · [Roadmap](ROADMAP.md).
 
-The original-source shader/scene components match extensive captured fixtures and selected complete render passes. They remain experimental and outside live Game; their CPU benchmark improvements are not gameplay-FPS measurements. [Latest accepted renderer evidence](docs/evidence/v0.2.16-certified-filter32/README.md) · [Shader profile](docs/evidence/v0.2.16-gpu-profile/README.md).
-
-Remaining work includes full source-timed scene integration and memory ownership, ordinary green win lines/countups, big-win tiers, feature cinematics, Train scenery, background lighting/transitions and wider audio synchronization. Other texture formats, eye-plane crossings and UV rotation need work. Sustained30+ FPS, optical tearing and complete original-reference visual/audio acceptance are unproven. [54-surface inventory](docs/screens/MATRIX.md) · [Reference coverage](docs/REFERENCE_COVERAGE.md) · [Roadmap](ROADMAP.md) · [Pause/resume handoff](docs/HANDOFF.md).
-
-## Build and installation
+## Build from source
 
 ```sh
 cargo +stable test --locked --all-targets --features rng-self-test
 ```
 
-Host checks use committed converted assets. Native firmware still depends on the local ESP toolchain/linker/vendor setup; a clean-clone firmware build is unverified. The attached **2,368,144-byte** normal app requires the documented 32 MB layout, matching asset banks and enlarged **OTA0 at 0x200000**. It is not a clean-device installer and does not fit the old OTA1 slot. Do not erase the chip. The generic local `wanted-waveshare.bin` remains historical recovery. [Build/install details](docs/GITHUB.md) · [Release notes](release/notes-v0.2.18.md).
-
-The normal publication schedule is every tenth patch: 0.2.20, 0.2.30 and onward. The 0.2.17 break checkpoint and 0.2.18 corrections were explicitly requested outside that cadence. Each publication updates source, firmware, README, controls, screenshots, GIFs and verification records. Older evidence retains its actual version.
+Host checks use the converted assets included in the repository. For device installation, use the [browser flasher](https://xn--sg8hhb.ws/flasher/?project=wanted-dead-or-a-wild&device=waveshare175c) and [installation guide](docs/INSTALL.md). Native firmware builds require the documented ESP toolchain. [Build details](docs/GITHUB.md) · [Release history](CHANGELOG.md).
 
 Original art, animations, fonts, audio and reference excerpts come from official game/demo version 1.75.1. [Attribution and asset scope](docs/ATTRIBUTION.md) · [Official game](https://www.hacksawgaming.com/games/wanted-dead-or-a-wild).
