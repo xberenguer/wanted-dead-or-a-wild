@@ -712,9 +712,9 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             crate::startup::draw_overview(self.pixels, || effects.poll())
                 .expect("embedded original overview");
             if now < app.message_until && !app.message.is_empty() {
-                self.rect(143, 391, 180, 35, rgb(22, 15, 12));
-                self.border(143, 391, 180, 35, GOLD);
-                self.center(app.message, 400, assets::UI, IVORY);
+                let x = (W as i32 - text_width(app.message, assets::UI)) / 2;
+                self.text(app.message, x + 1, 401, assets::UI, rgb(22, 15, 12));
+                self.text(app.message, x, 400, assets::UI, IVORY);
             }
             self.mask_round_panel();
             return;

@@ -347,6 +347,7 @@ fn overview_holds_start_at_full_volume_on_every_boot() {
             }
             assert_eq!((app.screen, app.volume), (Screen::Splash, expected));
             assert!(!app.sound);
+            assert_eq!(app.game.take_cue(), None);
             assert_eq!((app.game.credits, app.game.spins), (0, 0));
         }
         let restored = save::decode(&save::encode(&app), 3000).unwrap();
@@ -354,6 +355,31 @@ fn overview_holds_start_at_full_volume_on_every_boot() {
         rebooted.small_button(true, 724);
         assert_eq!((rebooted.screen, rebooted.volume), (Screen::Splash, 100));
     }
+}
+
+#[test]
+fn overview_hold_auditions_the_existing_button_tick_at_the_selected_volume() {
+    use wanted_round::{audio::Mixer, game::Cue};
+
+    let data = include_bytes!("../assets/wanted-assets.bin");
+    let mut app = App::fresh_boot(61, None);
+    let mut peaks = [0; 2];
+    for (i, (at, expected)) in [(200, 100), (1000, 10)].into_iter().enumerate() {
+        app.small_button(true, at);
+        assert_eq!(app.volume, expected);
+        assert_eq!(app.game.take_cue(), Some(Cue::Button));
+        assert_eq!(app.game.take_cue(), None);
+        let mut mixer = Mixer::new(data, assets::AUDIO);
+        mixer.music_on = false;
+        mixer.volume = app.volume;
+        mixer.cue(Cue::Button);
+        peaks[i] = (0..assets::AUDIO[17].1)
+            .map(|_| mixer.next_sample().unsigned_abs())
+            .max()
+            .unwrap();
+    }
+    assert!(peaks[1] > 0);
+    assert_eq!(peaks[1], peaks[0] / 10);
 }
 
 #[test]
@@ -368,13 +394,16 @@ fn overview_volume_feedback_is_temporary_and_does_not_follow_either_continue_but
     for continue_left in [false, true] {
         let mut app = App::fresh_boot(61, None);
         canvas.draw(&app, 199);
-        let before = canvas.pixels[407 * W + 150];
+        let before = canvas.pixels.to_vec();
         app.small_button(true, 200);
         assert_eq!(app.message, "VOLUME 100%");
         canvas.draw(&app, 1399);
-        assert_ne!(canvas.pixels[407 * W + 150], before);
+        assert_eq!(canvas.pixels[391 * W + 143], before[391 * W + 143]);
+        assert!(canvas.pixels.iter().zip(&before).any(|(&pixel, &old)| {
+            pixel != old && pixel == rgb(242, 233, 199)
+        }));
         canvas.draw(&app, 1400);
-        assert_eq!(canvas.pixels[407 * W + 150], before);
+        assert_eq!(canvas.pixels.as_slice(), before.as_slice());
         app.small_button(true, 1500);
         assert_eq!(app.message, "VOLUME 10%");
         if continue_left {

@@ -110,7 +110,7 @@ Large-button hold toggles infinite autoplay. It continues through bonus introduc
 
 The four-entry Menu contains The Great Train Robbery, Duel at Dawn, Dead Man’s Hand and Settings. Each new opening starts on the first game; child screens retain their return context. Settings starts on Volume and contains stakes, history, information, brightness, INSERT CREDITS, sound/music and autoplay options. The version sits in the upper-right corner.
 
-Default volume is 10%. Saved levels and mute are restored at startup. On the bonus overview, the current source lets you hold the small button for 100%, then hold again for 10%. Each hold briefly shows the selected percentage. In the Volume screen, steps are 1% through 10% and 10% above that. Large raises, small lowers, and small hold returns. The published v0.2.18 uses the overview hold to open Menu.
+Default volume is 10%. Saved levels and mute are restored at startup. On the bonus overview, the current source lets you hold the small button for 100%, then hold again for 10%. Each hold briefly shows the selected percentage and plays a tick when sound is enabled. In the Volume screen, steps are 1% through 10% and 10% above that. Large raises, small lowers, and small hold returns. The published v0.2.18 uses the overview hold to open Menu.
 
 | First menu selection | Settings, first row |
 |---|---|

@@ -426,6 +426,9 @@ impl App {
                         "VOLUME 10%"
                     };
                     self.message_until = now.wrapping_add(1200);
+                    if self.sound {
+                        self.game.emit_cue(crate::game::Cue::Button);
+                    }
                 } else {
                     self.continue_from_splash();
                 }

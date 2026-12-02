@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Hold the small button on the bonus overview to set the volume to 100% on the first hold of each boot, then alternate between 10% and 100%. The overview briefly shows the new level and stays open.
+- Hold the small button on the bonus overview to set the volume to 100% on the first hold of each boot, then alternate between 10% and 100%. The overview stays open and briefly shows the new level, with a tick at the selected volume when sound is enabled.
 
 ## v0.2.18 — menu and bonus-result corrections
 
