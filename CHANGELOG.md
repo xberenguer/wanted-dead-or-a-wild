@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Hold the small button on the bonus overview to set the volume to 100% on the first hold of each boot, then alternate between 10% and 100%. The overview briefly shows the new level and stays open.
+
 ## v0.2.18 — menu and bonus-result corrections
 
 - Replace the old flat utility menu with three feature entries plus Settings. Every new opening selects the first feature; Settings starts on Volume. Preserve selected context when backing out of a child screen.

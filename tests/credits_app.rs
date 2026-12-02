@@ -375,6 +375,7 @@ fn fresh_startup_settings_preserve_the_users_quiet_volume_and_music_choice() {
     saved.volume = 1;
     saved.music = false;
     let mut app = App::fresh_boot(13, Some(&saved));
+    app.small_button(false, 0);
     app.small_button(true, 0);
     assert_eq!((app.screen, app.selected), (Screen::MainMenu, 0));
     for _ in 0..3 { app.small_button(false, 0); }
