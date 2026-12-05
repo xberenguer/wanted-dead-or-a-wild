@@ -1,11 +1,11 @@
 //! Actual original font resources and transform/fitting callbacks for a retained
 //! text Actor. No guessed string widths, animation clocks or game payments.
 pub mod matrix;
-use super::{fit, numbers::NumberText, Actor, Event, Measurement, Snapshot};
+use super::{Actor, Event, Snapshot, fit, numbers::NumberText};
 use crate::{
     body_player::ReadAt,
     countup::{self, NumberAction, NumberEvent, NumberPart, Pose},
-    countup_assets::{self, formatting, DrawParams, DrawStats, Font, Player},
+    countup_assets::{self, DrawParams, DrawStats, Font, Player, formatting},
     win_sequence::{Digits, TextBinding},
 };
 use matrix::Affine;
@@ -55,7 +55,8 @@ impl<'a> Money<'a> {
 }
 #[derive(Clone, Debug)]
 struct Clones {
-    measurement: Measurement,
+    step: countup::Step,
+    style: countup::Style,
     amount: NumberText,
     multiplier: NumberText,
     amount_pose: Pose,
@@ -283,7 +284,8 @@ impl Resources {
                     money,
                 )?;
                 self.clones = Some(Clones {
-                    measurement: m,
+                    step: m.step,
+                    style: m.style,
                     amount,
                     multiplier: NumberText::new(),
                     amount_pose: m.clone_transform.amount,
@@ -292,8 +294,8 @@ impl Resources {
             }
             Event::AmountCloneReady => {
                 let c = self.clones.as_mut().ok_or(Error::State)?;
-                if c.measurement.step.has_multipliers {
-                    let step = c.measurement.step;
+                if c.step.has_multipliers {
+                    let step = c.step;
                     let mut n = if step.multiplicative { 1. } else { 0. };
                     for v in &step.multipliers[..step.multiplier_count as usize] {
                         n = if step.multiplicative { n * v } else { n + v };
@@ -338,7 +340,7 @@ impl Resources {
                 c.multiplier_pose.x = multiplier_x;
                 c.multiplier_pose.y = 0.;
                 if matches!(
-                    c.measurement.style,
+                    c.style,
                     countup::Style::MultiplyAdd {
                         profile: countup::Profile::TrainNormal | countup::Profile::Authored,
                         ..

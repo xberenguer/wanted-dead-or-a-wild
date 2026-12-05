@@ -2,10 +2,10 @@
 
 These are continuous silent host recordings of the Rust simulator with its actual native sticky/VS adapters and original converted assets. They are not camera footage, original casino footage or device-FPS measurements. Deterministic seed `0x20261127` is a disclosed recording input, separate from native outcome entropy.
 
-For the v0.2.20 checkpoint, from the repository root:
+For the v0.2.30 checkpoint, from the repository root:
 
 ```sh
-python3 docs/media/recorder/checkpoint_v020.py --target-dir work/recording-build --release-record release/current.json
+python3 docs/media/recorder/checkpoint_v030.py --target-dir work/recording-build --release-record release/current.json
 ```
 
 FFmpeg, stable Rust and the locked dependencies are required. The driver streams frames to FFmpeg, retains no raw-frame bank, uses nonincremental compilation and checks a2GiB disk reserve before each clip. It records352×352 GIFs from466×466 RGB565 canvases, using explicit Lanczos downscaling and255 palette colors. GIF output is not lossless RGB565.

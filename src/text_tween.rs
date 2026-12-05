@@ -51,14 +51,6 @@ pub struct Tween {
     pub curve: Curve,
 }
 impl Tween {
-    const EMPTY: Self = Self {
-        channel: Channel::Scale,
-        to: [None; 4],
-        from: None,
-        delay: 0.,
-        duration: 0.,
-        curve: Curve::Linear,
-    };
     fn valid(self) -> bool {
         self.delay.is_finite()
             && self.delay >= 0.
@@ -88,40 +80,74 @@ pub struct State {
     pub scale: [f64; 4],
     pub color: [f64; 4],
 }
+// Packed private representation of the same public Tween. Presence masks
+// retain Some(0), signed zero and every explicitly supplied from-axis without
+// four Option discriminants per vector or a duplicated public recipe record.
 #[derive(Clone, Copy)]
 struct Entry {
-    spec: Tween,
+    to: [f64; 4],
     from: [f64; 4],
+    to_mask: u8,
+    from_mask: u8,
+    delay: f64,
+    duration: f64,
+    curve: Curve,
     time: f64,
     group: u32,
 }
 impl Entry {
     const EMPTY: Self = Self {
-        spec: Tween::EMPTY,
+        to: [0.; 4],
         from: [0.; 4],
+        to_mask: 0,
+        from_mask: 0,
+        delay: 0.,
+        duration: 0.,
+        curve: Curve::Linear,
         time: 0.,
         group: 0,
     };
+    fn new(spec: Tween, group: u32) -> Self {
+        let mut out = Self {
+            delay: spec.delay,
+            duration: spec.duration,
+            curve: spec.curve,
+            group,
+            ..Self::EMPTY
+        };
+        for i in 0..4 {
+            if let Some(v) = spec.to[i] {
+                out.to[i] = v;
+                out.to_mask |= 1 << i;
+            }
+            if let Some(v) = spec.from.and_then(|f| f[i]) {
+                out.from[i] = v;
+                out.from_mask |= 1 << i;
+            }
+        }
+        out
+    }
 }
+// Queue order stays independent of entry slots, including shifted-entry skips.
 #[derive(Clone, Copy)]
 struct Queue {
-    entries: [Entry; CAP],
+    slots: [u8; CAP],
     len: usize,
 }
 impl Queue {
     const NEW: Self = Self {
-        entries: [Entry::EMPTY; CAP],
+        slots: [0; CAP],
         len: 0,
     };
-    fn push(&mut self, e: Entry) {
-        self.entries[self.len] = e;
+    fn push(&mut self, slot: u8) {
+        self.slots[self.len] = slot;
         self.len += 1;
     }
-    fn remove(&mut self, i: usize) -> Entry {
-        let e = self.entries[i];
-        self.entries.copy_within(i + 1..self.len, i);
+    fn remove(&mut self, i: usize) -> u8 {
+        let slot = self.slots[i];
+        self.slots.copy_within(i + 1..self.len, i);
         self.len -= 1;
-        e
+        slot
     }
 }
 struct Results {
@@ -147,25 +173,44 @@ struct Vector {
     values: [f64; 4],
     active: Queue,
     scheduled: Queue,
+    entries: [Entry; CAP],
 }
 impl Vector {
     const NEW: Self = Self {
         values: [1.; 4],
         active: Queue::NEW,
         scheduled: Queue::NEW,
+        entries: [Entry::EMPTY; CAP],
     };
+    // Public admission already bounds active+scheduled+new <=CAP per channel.
+    // Preparations can only remove entries; scheduled activation releases its
+    // old slot before moving the value into the active queue. No callback runs
+    // inside this private traversal; Results retains group IDs, never slots.
+    fn allocate(&mut self, e: Entry) -> u8 {
+        let slot = self
+            .entries
+            .iter()
+            .position(|e| e.group == 0)
+            .expect("admitted tween entry");
+        self.entries[slot] = e;
+        slot as u8
+    }
+    fn take(&mut self, slot: u8) -> Entry {
+        core::mem::replace(&mut self.entries[slot as usize], Entry::EMPTY)
+    }
     fn prepare(&mut self, mut e: Entry, results: &mut Results) -> Entry {
-        e.from = core::array::from_fn(|i| e.spec.from.and_then(|f| f[i]).unwrap_or(self.values[i]));
+        for i in 0..4 {
+            if e.from_mask & (1 << i) == 0 {
+                e.from[i] = self.values[i];
+            }
+        }
         let mut i = 0;
         while i < self.active.len {
-            let old = &mut self.active.entries[i];
-            for axis in 0..4 {
-                if e.spec.to[axis].is_some() {
-                    old.spec.to[axis] = None;
-                }
-            }
-            if old.spec.to.iter().all(Option::is_none) {
-                let old = self.active.remove(i);
+            let old = &mut self.entries[self.active.slots[i] as usize];
+            old.to_mask &= !e.to_mask;
+            if old.to_mask == 0 {
+                let slot = self.active.remove(i);
+                let old = self.take(slot);
                 results.push(old.group, false);
             } else {
                 i += 1;
@@ -175,22 +220,26 @@ impl Vector {
         e
     }
     fn enqueue(&mut self, e: Entry, results: &mut Results) {
-        if e.spec.delay > 0. {
-            self.scheduled.push(e)
+        if e.delay > 0. {
+            let slot = self.allocate(e);
+            self.scheduled.push(slot)
         } else {
             let e = self.prepare(e, results);
-            self.active.push(e)
+            let slot = self.allocate(e);
+            self.active.push(slot)
         }
     }
     fn cancel(&mut self, finish: bool, results: &mut Results) {
         for queue in [&mut self.active, &mut self.scheduled] {
             if finish {
-                for e in &mut queue.entries[..queue.len] {
-                    e.time = e.spec.duration + e.spec.delay + 1.;
+                for &slot in &queue.slots[..queue.len] {
+                    let e = &mut self.entries[slot as usize];
+                    e.time = e.duration + e.delay + 1.;
                 }
             } else {
                 while queue.len > 0 {
-                    let e = queue.remove(0);
+                    let slot = queue.remove(0);
+                    let e = core::mem::replace(&mut self.entries[slot as usize], Entry::EMPTY);
                     results.push(e.group, false)
                 }
             }
@@ -201,40 +250,41 @@ impl Vector {
         while i < self.scheduled.len {
             let at = i;
             i += 1;
-            self.scheduled.entries[at].spec.delay -= dt;
-            if self.scheduled.entries[at].spec.delay <= 0. {
-                let mut e = self.scheduled.remove(at);
-                e.spec.delay = 0.;
+            let slot = self.scheduled.slots[at];
+            self.entries[slot as usize].delay -= dt;
+            if self.entries[slot as usize].delay <= 0. {
+                self.scheduled.remove(at);
+                let mut e = self.take(slot);
+                e.delay = 0.;
                 let e = self.prepare(e, results);
-                self.active.push(e);
+                let slot = self.allocate(e);
+                self.active.push(slot);
             }
         }
         let mut i = 0;
         while i < self.active.len {
             let at = i;
             i += 1;
-            let e = &mut self.active.entries[at];
+            let slot = self.active.slots[at];
+            let e = &mut self.entries[slot as usize];
             e.time += dt;
-            let mut p = if e.time > 0. {
-                e.time / e.spec.duration
-            } else {
-                0.
-            };
-            if p.is_nan() || e.spec.duration <= 0. {
+            let mut p = if e.time > 0. { e.time / e.duration } else { 0. };
+            if p.is_nan() || e.duration <= 0. {
                 p = 1.;
             }
             let done = p >= 1.;
             if done {
                 p = 1.;
             }
-            let progress = e.spec.curve.value(p);
+            let progress = e.curve.value(p);
             for axis in 0..4 {
-                if let Some(to) = e.spec.to[axis] {
-                    self.values[axis] = e.from[axis] * (1. - progress) + to * progress;
+                if e.to_mask & (1 << axis) != 0 {
+                    self.values[axis] = e.from[axis] * (1. - progress) + e.to[axis] * progress;
                 }
             }
             if done {
-                let e = self.active.remove(at);
+                self.active.remove(at);
+                let e = self.take(slot);
                 results.push(e.group, true);
             }
         }
@@ -461,15 +511,7 @@ impl Object {
                 Channel::Scale => &mut self.scale,
                 Channel::Color => &mut self.color,
             };
-            v.enqueue(
-                Entry {
-                    spec,
-                    from: [0.; 4],
-                    time: 0.,
-                    group: id,
-                },
-                &mut r,
-            );
+            v.enqueue(Entry::new(spec, id), &mut r);
             self.record(r)?;
         }
         self.vectors_bound(0., target)?;

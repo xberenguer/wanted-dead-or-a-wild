@@ -1,5 +1,5 @@
 //! Persistent per-wrapper caches with a bounded shared active-player arena.
-//! Inactive wrappers retain exact values without a full 3472-byte Object each.
+//! Inactive wrappers retain exact values without a full active Object each.
 use super::{Binding, Scene};
 use crate::{
     symbol_animation::{Error as SceneError, Symbol},

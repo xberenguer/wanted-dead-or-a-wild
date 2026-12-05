@@ -31,6 +31,8 @@ jobs:
         run: node tests/fixtures/scene_order/native-render.cjs
       - name: Compare original win grouping fixtures
         run: node tests/fixtures/win_groups/replay.cjs
+      - name: Validate frozen simulator baselines for compact text storage
+        run: python3 tests/fixtures/text_storage/check.py
       - name: Compare original text ownership, fitting and registration fixtures
         run: python3 tests/fixtures/text_presentation/replay.py target/text-presentation-source
       - name: Compare original retained NumberElement glyph fixtures

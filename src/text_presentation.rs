@@ -4,8 +4,8 @@
 //! Measurement must be resolved from real resource/world bounds at the exposed
 //! subtree callback; no guessed width or fixed number of elapsed milliseconds.
 pub mod fit;
-pub mod layer;
 pub mod keyed;
+pub mod layer;
 pub mod numbers;
 pub mod owners;
 pub mod placement;
@@ -68,6 +68,29 @@ pub enum Event {
     /// Hidden clone Number/F futures completed, before the quiet real program.
     Measure(Measurement),
     /// Quiet real program is installed; external fit runs before first outer tween.
+    ProgramStarted(Program),
+    GateReady,
+    Shown,
+    EndStarted,
+    Removed,
+}
+// Binding/input are immutable for an Actor lifetime. Queue those references by
+// program, retaining the exact transform captured at emission. No live target,
+// countup clock or geometry is queried to reconstruct the public callback.
+#[derive(Clone, Copy, Debug)]
+struct Capture {
+    program: Program,
+    clone_transform: CloneTransform,
+}
+#[derive(Clone, Copy, Debug)]
+enum Queued {
+    Countup(countup::Event),
+    ResetFit(Program),
+    ClonesCreated(Capture),
+    AmountCloneReady,
+    MultiplierCloneReady,
+    BeforeParent,
+    Measure(Capture),
     ProgramStarted(Program),
     GateReady,
     Shown,
@@ -138,7 +161,7 @@ pub struct Actor {
     removed: bool,
     glyphs_ready: bool,
     update: Option<Update>,
-    events: [Option<Event>; 8],
+    events: [Option<Queued>; 8],
     event_count: usize,
     fault: bool,
 }
@@ -224,7 +247,7 @@ impl Actor {
             removed: self.removed,
         }
     }
-    fn emit(&mut self, e: Event) -> Result<(), Error> {
+    fn emit(&mut self, e: Queued) -> Result<(), Error> {
         if self.event_count == self.events.len() {
             return Err(Error::Capacity);
         }
@@ -240,7 +263,28 @@ impl Actor {
         self.events.copy_within(1..self.event_count, 0);
         self.event_count -= 1;
         self.events[self.event_count] = None;
-        e
+        e.map(|e| match e {
+            Queued::Countup(e) => Event::Countup(e),
+            Queued::ResetFit(p) => Event::ResetFit(p),
+            Queued::ClonesCreated(c) => Event::ClonesCreated(self.captured_measurement(c)),
+            Queued::Measure(c) => Event::Measure(self.captured_measurement(c)),
+            Queued::AmountCloneReady => Event::AmountCloneReady,
+            Queued::MultiplierCloneReady => Event::MultiplierCloneReady,
+            Queued::BeforeParent => Event::BeforeParent,
+            Queued::ProgramStarted(p) => Event::ProgramStarted(p),
+            Queued::GateReady => Event::GateReady,
+            Queued::Shown => Event::Shown,
+            Queued::EndStarted => Event::EndStarted,
+            Queued::Removed => Event::Removed,
+        })
+    }
+    fn captured_measurement(&self, c: Capture) -> Measurement {
+        Measurement {
+            program: c.program,
+            clone_transform: c.clone_transform,
+            step: self.step(c.program == Program::Multiplied),
+            style: self.style(c.program == Program::Multiplied),
+        }
     }
     fn style(&self, second: bool) -> countup::Style {
         match if second {
@@ -296,7 +340,7 @@ impl Actor {
         }
         if !self.end_requested && !self.gate_ready {
             self.gate_ready = true;
-            self.emit(Event::GateReady)?;
+            self.emit(Queued::GateReady)?;
         }
         Ok(())
     }
@@ -320,7 +364,7 @@ impl Actor {
                     .begin(text_tween::end_recipe(self.binding.variant))
                     .map_err(|_| Error::Tween)?,
             );
-            self.emit(Event::EndStarted)?;
+            self.emit(Queued::EndStarted)?;
         }
         Ok(())
     }
@@ -355,12 +399,12 @@ impl Actor {
             let duration = match self.binding.countup {
                 CountupStyle::Instant(d) | CountupStyle::MultiplyAdd(d) => d,
             };
-            self.emit(Event::Countup(countup::Event::Show {
+            self.emit(Queued::Countup(countup::Event::Show {
                 duration,
                 value: self.step(false).value,
                 multiplied: self.input.multipliers.is_some(),
             }))?;
-            self.emit(Event::ResetFit(Program::First))?;
+            self.emit(Queued::ResetFit(Program::First))?;
         }
         self.controller
             .begin_update(delta)
@@ -397,10 +441,8 @@ impl Actor {
         self.measured = false;
         self.probe = Probe::None;
         self.continuation = Some(Continuation::Program);
-        self.emit(Event::Measure(Measurement {
+        self.emit(Queued::Measure(Capture {
             program,
-            step: self.step(program == Program::Multiplied),
-            style: self.style(program == Program::Multiplied),
             clone_transform: self.clone_transform.ok_or(Error::State)?,
         }))
     }
@@ -413,14 +455,14 @@ impl Actor {
             self.first_done = false;
             self.pending = Some(Program::Multiplied);
             self.probe = Probe::Scene;
-            self.emit(Event::ResetFit(Program::Multiplied))?;
+            self.emit(Queued::ResetFit(Program::Multiplied))?;
         } else {
             self.natural_pending = true;
             self.continuation = Some(Continuation::Shown);
             if self.binding.completion_override.is_none() && !self.end_requested && !self.gate_ready
             {
                 self.gate_ready = true;
-                self.emit(Event::GateReady)?;
+                self.emit(Queued::GateReady)?;
             }
         }
         Ok(())
@@ -461,7 +503,7 @@ impl Actor {
                 if program == Program::First {
                     self.continuation = Some(Continuation::Outer)
                 }
-                self.emit(Event::ProgramStarted(program))?;
+                self.emit(Queued::ProgramStarted(program))?;
             }
             Continuation::Outer => {
                 self.start_group = Some(
@@ -472,7 +514,7 @@ impl Actor {
             }
             Continuation::Shown => {
                 self.shown = true;
-                self.emit(Event::Shown)?;
+                self.emit(Queued::Shown)?;
                 if self.end_requested {
                     self.begin_end()?;
                 }
@@ -547,15 +589,13 @@ impl Actor {
                             container_x: state.container_x,
                         });
                         self.probe = Probe::AmountNumber;
-                        self.emit(Event::ClonesCreated(Measurement {
+                        self.emit(Queued::ClonesCreated(Capture {
                             program: self.pending.ok_or(Error::State)?,
-                            step: self.step(self.pending == Some(Program::Multiplied)),
-                            style: self.style(self.pending == Some(Program::Multiplied)),
                             clone_transform: self.clone_transform.ok_or(Error::State)?,
                         }))?;
                     }
                     self.update.as_mut().unwrap().part = Part::Parent;
-                    self.emit(Event::BeforeParent)?;
+                    self.emit(Queued::BeforeParent)?;
                 }
                 Part::Parent => {
                     self.outer.advance(u.dt).map_err(|_| Error::Tween)?;
@@ -568,7 +608,7 @@ impl Actor {
                             self.joined()?;
                         } else if Some(e.group) == self.end_group {
                             self.removed = true;
-                            self.emit(Event::Removed)?;
+                            self.emit(Queued::Removed)?;
                         } else {
                             return Err(Error::State);
                         }
@@ -602,7 +642,7 @@ impl Actor {
                             } else {
                                 Probe::PlainZero
                             };
-                            self.emit(Event::AmountCloneReady)?;
+                            self.emit(Queued::AmountCloneReady)?;
                         }
                         Probe::PlainZero => self.measure_ready()?,
                         Probe::MultipliedZero(_) => self.probe = Probe::MultipliedZero(true),
@@ -628,7 +668,7 @@ impl Actor {
                     match self.probe {
                         Probe::MultiplierNumber => {
                             self.probe = Probe::MultipliedZero(false);
-                            self.emit(Event::MultiplierCloneReady)?;
+                            self.emit(Queued::MultiplierCloneReady)?;
                         }
                         Probe::MultipliedZero(true) => self.measure_ready()?,
                         _ => {}

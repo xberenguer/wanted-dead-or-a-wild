@@ -1,0 +1,16 @@
+{
+  "scope": "Frozen simulator engine used only for representation-equivalence checks; not an original JavaScript oracle. Existing original-source tween, binding and lifecycle corpora remain authoritative for captured behavior.",
+  "git_commit": "3c782a5f5d55f67d4708b9ed0846cd16c7a4a260",
+  "path": "src/text_tween.rs",
+  "sha256": "8394811ee3937a13f3e677ad80d624100199ad5b6be345524a1051778c566f7a",
+  "recipes": {
+    "path": "src/text_tween/recipes.rs",
+    "sha256": "99760f06eef8751d1975cdab837c3e8bffacfa1f074815da6f4e121e673504cb"
+  },
+  "actor": {
+    "path": "src/text_presentation.rs",
+    "original_sha256": "51fc7789e2b9224915987ad6d5f5cdcc3772f919bc2a5b9efac564aabfe73800",
+    "frozen_sha256": "84e376c24da34365c2c305a7ab23755867000281f01f4056417a04206e0b16d1",
+    "adaptation": "Remove unused child module declarations only; use frozen text_tween and unchanged current countup through test crate imports. No actor algorithm edits."
+  }
+}
