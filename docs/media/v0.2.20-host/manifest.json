@@ -1,0 +1,61 @@
+{
+  "version": "0.2.20",
+  "kind": "HOST previews, not native framebuffer captures",
+  "source_commit": "565bf9863cf247da846713a44e2e1d83d499834e",
+  "native_compiled_reference_sha256": "8cbc34103a44a44b3929e82f2e498755292f2e44e23586616fbcaa164bf30054",
+  "seed": "0x20261127",
+  "constructor": "App::new; funded host constructor at$5000, public button feature purchases; not device boot/funding evidence",
+  "trace": "docs/evidence/v0.2.20-bonus-return/host-preview-trace.tsv",
+  "captures": [
+    {
+      "file": "main-menu.png",
+      "raw_sha256": "dabf6faffd5d65b668ec7a3838be5fdb4b06c5fbfd5e4a8887ccf87dbd7839f1",
+      "png_sha256": "db09cbf5053789da8095a942138bd4e2f9eec48635c1685a3556cb124910ce1c",
+      "dimensions": [
+        466,
+        466
+      ],
+      "conversion": "Exact RGB565LE bit replication; no resize, crop, overlays or compositing"
+    },
+    {
+      "file": "settings.png",
+      "raw_sha256": "e4e409d096ea5d50227428d976fdb4affe290bc3804ec04f2ad0eca6eb868020",
+      "png_sha256": "274de2184940eb6d00277cdb69e0cf17f612fc15b2a5680aa02d61a6a7573229",
+      "dimensions": [
+        466,
+        466
+      ],
+      "conversion": "Exact RGB565LE bit replication; no resize, crop, overlays or compositing"
+    },
+    {
+      "file": "result-train.png",
+      "raw_sha256": "e2256bedeb1614dcdf51a8ffd036922a665f7fe76b9e7fbc37067c3ad1041040",
+      "png_sha256": "c4fba1e1a9b045212429f0308cc1242d4710972450b9cfdb403274905cabcac1",
+      "dimensions": [
+        466,
+        466
+      ],
+      "conversion": "Exact RGB565LE bit replication; no resize, crop, overlays or compositing"
+    },
+    {
+      "file": "result-duel.png",
+      "raw_sha256": "a8e1d3ada15296e8b63b5ef020bda671c63ec53d027e0f5fb6b23851865f16e2",
+      "png_sha256": "7a6a7177273cecadefcdb3d952a57653f0641ce6377e5bd9b46768693e0006e8",
+      "dimensions": [
+        466,
+        466
+      ],
+      "conversion": "Exact RGB565LE bit replication; no resize, crop, overlays or compositing"
+    },
+    {
+      "file": "result-dead.png",
+      "raw_sha256": "cf8b167c89cc73715ae7284703bb80eb1a8596d8f3c311fef2d2441c1e2d2933",
+      "png_sha256": "d82f5f93423fd514c9b1259f58122e3182bf99bea60f7ce23eb50b49ec8240a3",
+      "dimensions": [
+        466,
+        466
+      ],
+      "conversion": "Exact RGB565LE bit replication; no resize, crop, overlays or compositing"
+    }
+  ]
+}

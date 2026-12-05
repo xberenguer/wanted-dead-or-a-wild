@@ -1,14 +1,14 @@
-# Active development — v0.2.19 result entry
+# Active development — v0.2.20 bonus return
 
-The user resumed the full-fidelity goal on December4 and explicitly requested continued work without a connected device, with bullet-point changelogs for each update. Do not wait for USB to make source, host-validation or build progress. The full goal remains incomplete.
+The user resumed the goal and explicitly requested continued progress without USB, plus bullet-point changelogs for every update. Do not wait for a device to implement source-backed behavior or run host/build checks. The full-fidelity goal is active and incomplete.
 
-## Latest local development
+## Latest checkpoint
 
-v0.2.19 implements original result text entrance/flicker, background dim timing, a shorter zero-result autoplay presentation and bounded entry/number redraws with per-canvas admission. It compiles as normal Waveshare firmware, without flashing. The source replay executes original1.75.1 function bodies and checks 113 observations. Original random sequences/GPU pixels, reel-actor fades, exit/scene transitions, physical sound and sustained30FPS remain unverified or unfinished.
+Normal20 compiles, with695 Rust tests/122 executables,40 standalone tests,27 source/crypto/math/tool workflow steps and18 release-verifier tests passing. Result entry/flicker comes from19;20 follows original Uc's result removal,500ms fade-out, Base swap and independent500ms restore. Repeated presses are consumed; accepted exit can finish after auto stop without a wager. Scene opacity is applied after VS, with full canvas primes through transition boundaries.
 
-689 host Rust tests across 121 executables, 14 changed-worker/metrics tests and 113 original-source observations pass. Native app 2,367,360 bytes, SHA256 `e95503c1940bc968b9980d373bf2a28d3a75c34a03587891a8eac6e36c99a652`. [v0.2.19 evidence](evidence/v0.2.19-result-entry/README.md).
+Production source `565bf9863cf247da846713a44e2e1d83d499834e`; app2,370,096bytes, SHA256 `8cbc34103a44a44b3929e82f2e498755292f2e44e23586616fbcaa164bf30054`; ELF `f9769a573894c5119fb092545b3161215482fbe1c4edd93dd504004c7913aca1`. [Checkpoint evidence](evidence/v0.2.20-bonus-return/README.md).
 
-The published version and last verified Wanted installation remain v0.2.18. Keep its release/media facts unchanged until the next requested publication checkpoint. The user says the device will be unplugged; do not operate an unrelated USB board.
+The20 record uses explicit compiled-preview acceptance: installed/readback false, native not_run/false. Never borrow the historical18 pass or failed run for20. Five genuine silent host GIFs total77.2seconds, with five current host previews. Recorder snapshot `2711401596ec74273553b30f88f7de5c27415656`. Hardware captures keep their own versions. The next publication remains30 after the20 checkpoint.
 
 ## Last verified Wanted installation — v0.2.18
 
@@ -41,7 +41,7 @@ Twelve fresh native framebuffer captures show the completed prefix. Duel/Dead re
 
 Keep the exact current18 binary/ELF/build receipt and normal17 rollback pair. Generic `wanted-waveshare.bin` remains historical4 recovery. Preserve flash/journal backups, original assets and the pinned journal inspector. An ordinary update must extend the verified normal v0.2.18 programming envelope; the18 installation adapter expects17 and must not be rerun blindly.
 
-Current private work is in `work/result-entry/`: matched19 firmware binary/ELF/receipt, the verified121-executable archive, native/host build logs, source replay, disk inventories and safe-cleanup records. Its archive SHA256 is `a2e242fbb24465f3c2690383044cf8cc7144cc783c13d812c394b58a00efd907`. SDK and host Cargo caches were removed after preserving and verifying artifacts. Historical18 raw device checks and reports remain in `work/menu-fix/`; its superseded host-only archive was removed after validating19. Current18 and rollback17 firmware pairs, all original assets and the pinned inspector remain preserved.
+Current private work is in `work/feature-exit/`: matched20 firmware binary/ELF/receipt, the verified122-executable archive, native/host build logs, source replay, disk inventories and safe-cleanup records. Its archive SHA256 is `94120a2c9f91a9fed8d2b38c4a235f9a1b1c8aa93514604a958b673b29f2150c`. SDK and host Cargo caches were removed after preserving and verifying artifacts. Historical18 raw device checks and reports remain in `work/menu-fix/`; its superseded host-only archive was removed after validating20. Current18 and rollback17 firmware pairs, all original assets and the pinned inspector remain preserved.
 
 Keep at least10GiB free when safe cleanup can achieve it; observed free space still fluctuates below that target. Do not rebuild completed checks merely for documentation edits. Build monitors stop their own process groups before the configured disk floor.
 

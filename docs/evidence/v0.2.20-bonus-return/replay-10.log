@@ -1,0 +1,2 @@
+{"cases":378,"frames":30240,"callbacks":3752,"bytes":10966050,"sha256":"16e7ecd0b129c5da449a12e6e789bc10fcfb738b28b6d01b7f83e72a04f82c1f","scope":"Literal ObjectMap, Type and TilePlane -> TileElement -> fresh TileMaterial creation. Graphics/component roots, matrix/grid leaves and shader storage are controlled; not full Heaps/GPU identity."}
+Original shared line registrations, real material factories/ObjectMap, durations and callback scopes replay unchanged.

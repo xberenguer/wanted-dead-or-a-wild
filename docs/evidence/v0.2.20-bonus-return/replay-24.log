@@ -1,0 +1,10 @@
+{
+  "local_import_hashes": 23,
+  "upstream_comparisons_this_run": 0,
+  "aes_known_answer_test": "passed",
+  "ctr_drbg_known_answer_test": "passed",
+  "opaque_bridge_seed_reseed_failure_and_wipe": "passed",
+  "sanitizers_enabled": true,
+  "hardware_entropy_tested": false,
+  "native_execution_tested": false
+}

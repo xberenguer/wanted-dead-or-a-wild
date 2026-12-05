@@ -1,0 +1,21 @@
+{
+  "version": "0.2.20",
+  "compiled": true,
+  "installed": false,
+  "readback_verified": false,
+  "native_status": "not_run",
+  "source_commit": "565bf9863cf247da846713a44e2e1d83d499834e",
+  "recorder_snapshot_commit": "2711401596ec74273553b30f88f7de5c27415656",
+  "app_sha256": "8cbc34103a44a44b3929e82f2e498755292f2e44e23586616fbcaa164bf30054",
+  "host_tests": 695,
+  "host_executables": 122,
+  "standalone_tests": 40,
+  "source_workflow_steps": 27,
+  "release_verifier_tests": 18,
+  "original_source_observations": 134,
+  "host_animations": 5,
+  "source_seconds": 77.2,
+  "host_previews": 5,
+  "last_verified_device_version": "0.2.18",
+  "hardware_fps_claim": false
+}

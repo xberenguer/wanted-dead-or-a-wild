@@ -1,10 +1,8 @@
 # Development roadmap
 
-Latest local build: **v0.2.19**, compiled without flashing. It adds original result-entry text/flicker and background timing, shorter zero-result continuation and bounded redraws. The published and last verified installed build remains **v0.2.18**, with complete app readback verified. The Menu now has the three games plus Settings and always opens on the first game. Shared original-source result screens replace the three generic bonus-complete panels. The main README contains original-game links, the15-payline diagram and a clearly identified local paytable.
+Current checkpoint: **v0.2.20 compiled preview**, with source-timed result entry and return, an independent Base restore fade, transactional continuation and bounded retained-buffer updates.695 Rust tests/122 executables,40 standalone checks,27 source workflow steps and18 verifier tests pass. It has not been installed or tested on hardware; the last verified Wanted device build is18. [Current facts](release/current.json) · [Checkpoint evidence](docs/evidence/v0.2.20-bonus-return/README.md).
 
-Current v0.2.19: 689 host tests/121 executables, 14 worker/metrics tests and 113 original-source observations pass; normal native compilation succeeds. Historical18 completed 40 standalone tests and 27 source/tool steps. Its native menu and Train result/continuation checks passed. The following Duel run stopped after autoplay became inactive; its cause is unresolved, and Duel/Dead results still need a clean native check. Full optical/audio acceptance and sustained 30 FPS remain open. [Correction evidence](docs/evidence/v0.2.18-menu-results/README.md) · [Break handoff](docs/HANDOFF.md).
-
-The user resumed the full-fidelity goal on December4 and requested progress without the device, plus bullet-point changelogs for each update. Version numbers do not establish feature completion; the remaining work can extend well beyond 0.2.35. The source renderer remains experimental and outside live Game. Retained historical comparisons are linked from the README and changelog, not current gameplay-FPS claims.
+The goal is active. Continue source scene/win integration while disconnected. Original pre-result actor fading, ordinary win lines/countups, big-win tiers, full bonus/scenery/audio presentation and sustained30FPS remain open. No fixed final version or date is imposed.
 
 ## Work order through v0.2.35
 
@@ -21,7 +19,7 @@ This is a provisional work order, not a promise of completion in a specific patc
 |v0.2.17 — published break checkpoint|Source/firmware/showcase checkpoint; source renderer remains experimental.|
 |v0.2.18 — corrections|Four-item Menu with first selection; shared source-derived bonus results; original-game/payline/paytable documentation.|
 |v0.2.19 — local development|Original result-entry text/flicker and background timing; shorter zero-result autoplay; bounded entry/number redraws. Native acceptance remains pending.|
-|**v0.2.20**|**Publish the regular checkpoint with matching README, firmware, guides, native captures and genuine animation previews; unfinished items remain labelled.**|
+|**v0.2.20 — checkpoint**|**Publish matching source/firmware, complete flasher package, player guide, five host recordings and current previews; physical acceptance explicitly pending.**|
 |v0.2.21|Implement the original Dead Man's Hand introduction and collection actors.|
 |v0.2.22|Complete collection/respins/cards/counters presentation from source.|
 |v0.2.23|Complete Showdown transition/gameplay/exit presentation.|

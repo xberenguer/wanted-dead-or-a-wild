@@ -1,0 +1,12 @@
+{
+  "passed": false,
+  "status": "not_run",
+  "app_sha256": "8cbc34103a44a44b3929e82f2e498755292f2e44e23586616fbcaa164bf30054",
+  "reason": "Device disconnected; user requested offline development and periodic publication. Host/build observations are not native acceptance.",
+  "pending": [
+    "Actual20 installation/readback and all-three-feature continuation",
+    "Optical motion/tearing and full-game30FPS target",
+    "Physical audio and saved-volume acceptance"
+  ],
+  "historical_device_evidence": "release/development-v0.2.18.json"
+}

@@ -114,17 +114,21 @@ Default volume is 10%; saved levels, including mute, remain without a startup ca
 
 | First menu selection | Settings, first row |
 |---|---|
-| ![v0.2.18 native four-entry Menu](docs/media/v0.2.18/main-menu-first.png) | ![v0.2.18 native Settings](docs/media/v0.2.18/settings-first.png) |
+| ![Current desktop four-entry Menu](docs/media/v0.2.20-host/main-menu.png) | ![Current desktop Settings](docs/media/v0.2.20-host/settings.png) |
 
 ## Bonus results
 
-All three modes share the source-derived result screen: original TOTAL WIN lettering and numeric artwork, complete round return counting up for two seconds, actual free-spin count and CLICK TO CONTINUE. Autoplay advances the result and returns to paid Base play. Random source flicker, full transition fades and complete audio timing remain unfinished.
+All three modes share the source-derived result screen: original TOTAL WIN lettering and numeric artwork, flickering text entrance, complete settled return, actual free-spin count and CLICK TO CONTINUE. Nonzero returns count up for two seconds; zero returns skip the number count. Continue fades the feature scene out, restores Base, and fades back in. Infinite autoplay continues into paid play. The exact browser cosmetic samples, original actor/cinematic layers and complete audio timing remain unfinished.
 
-| Train — native device | Duel — host preview | Dead — host preview |
+![Desktop recording of the complete result and return to Base](docs/media/host-bonus-return.gif)
+
+This silent desktop recording shows one continuous purchased-Duel result/return window. [Exact actions, timing and source bindings](docs/media/animations.json).
+
+| Train — desktop preview | Duel — desktop preview | Dead — desktop preview |
 |---|---|---|
-| ![v0.2.18 native Train result](docs/media/v0.2.18/result-train.png) | ![v0.2.18 host Duel result](docs/media/v0.2.18-host/result-duel.png) | ![v0.2.18 host Dead result](docs/media/v0.2.18-host/result-dead.png) |
+| ![Desktop Train result](docs/media/v0.2.20-host/result-train.png) | ![Desktop Duel result](docs/media/v0.2.20-host/result-duel.png) | ![Desktop Dead result](docs/media/v0.2.20-host/result-dead.png) |
 
-The Train image is an actual native framebuffer; Duel and Dead are deterministic host previews from real simulator purchases. Their v0.2.18 native result/continuation checks remain pending after an interrupted device run and USB disconnection. [Exact scope and raw evidence](docs/evidence/v0.2.18-menu-results/README.md).
+The menu, Settings and result images above are current desktop previews from the Rust engine; the purchases and settled results are recorded in their [provenance](docs/media/v0.2.20-host/manifest.json). Earlier native images keep their own version labels. Physical testing of the current development build is pending. [Build and acceptance details](release/current.json).
 
 ## Mathematics
 

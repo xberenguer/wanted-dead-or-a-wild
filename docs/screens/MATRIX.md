@@ -1,6 +1,6 @@
 # Historical full-screen fidelity matrix
 
-Current development note: v0.2.18 replaced the generic bonus-complete panel with the shared original-source result layout. Local v0.2.19 adds original text-entry/flicker and background timing, zero-result count duration and bounded redraws. It compiles without flashing; hardware acceptance is pending. The previous/installed hash columns below retain their historical snapshot identities. Their generic-result descriptions are historical, not the current implementation. [Changelog](../../CHANGELOG.md) · [Active handoff](../HANDOFF.md).
+Current development note: v0.2.18 replaced the generic bonus-complete panel with the shared original-source result layout. v0.2.19 adds original text-entry/flicker and background timing, zero-result count duration and bounded redraws. v0.2.20 adds the original return callback/fade order and independent Base restore. It compiles without flashing; hardware acceptance is pending. The previous/installed hash columns below retain their historical snapshot identities. Their generic-result descriptions are historical, not the current implementation. [Changelog](../../CHANGELOG.md) · [Active handoff](../HANDOFF.md).
 
 
 Reference inventory against original client 1.75.1. The scope is the entire game and its evidenced common UI, with no cap at 25 versions. No production code, device or original resource was modified by this audit.

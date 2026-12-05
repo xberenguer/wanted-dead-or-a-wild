@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "0.2.18",
+  "version": "0.2.20",
   "channel": "development preview",
   "repository": "https://github.com/xberenguer/wanted-dead-or-a-wild",
-  "tag": "v0.2.18",
+  "tag": "v0.2.20",
   "source": {
-    "commit": "9f3b9ac70282c2d2b605a705cc7183d3c742d26e",
-    "fingerprints": "release/wanted-waveshare-v0.2.18.build.json",
+    "commit": "565bf9863cf247da846713a44e2e1d83d499834e",
+    "fingerprints": "release/wanted-waveshare-v0.2.20.build.json",
     "scope": "Exact committed production compiler inputs; later test/recorder/publication commits are separate and preserve these production fingerprints"
   },
   "firmware": {
-    "filename": "wanted-waveshare-v0.2.18.bin",
-    "sha256": "3befa08da6faf8c4ddfa0186bba5959b1abf78beb17149e0869bcee7af7d4b8f",
-    "bytes": 2368144,
-    "elf_sha256": "0389a92b347ddf9f51b40665574fb22f0659c921e2b615bad444d7268512d56a",
+    "filename": "wanted-waveshare-v0.2.20.bin",
+    "sha256": "8cbc34103a44a44b3929e82f2e498755292f2e44e23586616fbcaa164bf30054",
+    "bytes": 2370096,
+    "elf_sha256": "f9769a573894c5119fb092545b3161215482fbe1c4edd93dd504004c7913aca1",
     "app_offset": "0x200000",
     "app_slot": "ota0",
     "app_limit_bytes": 5701632,
@@ -30,66 +30,50 @@
     ],
     "flash_bytes": 33554432,
     "psram_bytes": 8388608,
-    "installation_scope": "App-only update of an existing verified32MB layout with enlarged OTA0; not a clean-device or legacy-OTA1 installer",
+    "installation_scope": "Complete14-payload browser package for supported32MB Waveshare layouts with a recognized unencrypted ESP-IDF bootloader; backup/layout guards apply. No20 hardware installation performed.",
     "partition_table_hash_scope": "First3072 bytes of the mapped native partition table",
     "partition_table_sha256": "01559cbfa7d900073bed5db41ed15543b878f2648f93eda3a347a10f53f85551"
   },
   "installation": {
-    "installed": true,
-    "readback_verified": true,
-    "evidence": "docs/evidence/v0.2.18-menu-results/install.json",
-    "protected_assets": "Complete programmed-envelope literal readback; twelve protected spans before/after via calibrated native MD5 against retained raw/SHA256-verified snapshots. No selector, partition-table or asset writes. Two fresh mapped nonce proofs."
+    "installed": false,
+    "readback_verified": false,
+    "evidence": "docs/evidence/v0.2.20-bonus-return/installation.json",
+    "scope": "Compiled only; no device writes or readback. Complete browser installer packaged separately."
   },
   "checks": {
     "host": {
       "passed": true,
-      "tests": 686,
-      "test_executables": 120,
+      "tests": 695,
+      "test_executables": 122,
       "warning_clean": false,
-      "evidence": "docs/evidence/v0.2.18-menu-results/host-checks.json"
+      "evidence": "docs/evidence/v0.2.20-bonus-return/host-checks.json"
     },
     "standalone": {
       "passed": true,
       "tests": 40,
-      "additional_checks": [
-        "27 source/crypto/math/tool workflow steps",
-        "default primitive and bridge sanitizers",
-        "unchanged 115-million-round payout-source gate"
-      ],
-      "evidence": "docs/evidence/v0.2.18-menu-results/standalone-checks.json"
-    },
-    "native": {
-      "passed": true,
-      "scope": "Completed Menu/Settings/startup/credits and Train result/continuation PREFIX ONLY",
-      "full_native_suite_passed": false,
-      "evidence": "docs/evidence/v0.2.18-menu-results/completed-prefix-checks.json",
-      "full_native_suite_evidence": "docs/evidence/v0.2.18-menu-results/interrupted-native-attempt/checks.json",
-      "checks": [
-        "Actual normal18 public-button navigation: four-entry first-selected Menu, Settings first row, reopen reset",
-        "Actual genuine Train: ten free spins, complete result,217156 host-reference pixels, infinite auto into paid Base",
-        "Finally restored prior saved preferences and fresh-zero Game"
-      ],
-      "pending": [
-        "Duel result and continuation native acceptance",
-        "Dead result and continuation native acceptance"
-      ],
-      "unresolved_failure": "Following Duel Ready-to-Spin transition changed autoplay65535 to0; assertion stopped run; cause unresolved; USB absent before clean retry.",
-      "reference_scope": "Same implementation native/parameterized-host consistency; not original GPU, optical or physical audio acceptance"
+      "evidence": "docs/evidence/v0.2.20-bonus-return/standalone-checks.json"
     },
     "source_replays": {
       "passed": true,
       "steps": 27,
-      "evidence": "docs/evidence/v0.2.18-menu-results/source-checks.json"
+      "evidence": "docs/evidence/v0.2.20-bonus-return/source-checks.json"
+    },
+    "release_verifier": {
+      "passed": true,
+      "tests": 18,
+      "evidence": "docs/evidence/v0.2.20-bonus-return/release-verifier-tests.log"
+    },
+    "native": {
+      "passed": false,
+      "status": "not_run",
+      "evidence": "docs/evidence/v0.2.20-bonus-return/native-checks.json",
+      "reason": "Device disconnected; user requested offline development and periodic publication. Host/build observations are not native acceptance."
     }
   },
   "quiet_test_settings": {
-    "saved_volume_percent": 100,
-    "temporary_sound": false,
-    "temporary_music": false,
-    "restored_final_volume_percent": 100,
-    "sound": true,
-    "music": false,
-    "physical_audio_acceptance": "Not established; prior saved level restored without modifying10% factory default"
+    "factory_default_volume_percent": 10,
+    "device_settings_touched": false,
+    "scope": "No20 device test or volume change. Retain saved preferences, including mute; last18 record is historical."
   },
   "boot_policy": "Genuine loader during asset copy, original overview, one tap to zero-credit reels; separate input opens credits. Reset gameplay, balance/history/auto each boot; retain preferences. Default10%, no saved-volume cap.",
   "credit_ui": {
@@ -99,10 +83,10 @@
     "presentation": "Offline funding adaptation at$0,000.00; separate opening and first increment; calm green selected actions, no side arrows. Original Wanted background/fonts."
   },
   "performance": {
-    "scope": "No new complete native cadence measurement for18; historical17 result is separately retained, not relabelled",
+    "scope": "No20 hardware performance measurement. Fixed host source clock is not deviceFPS.",
+    "sustained_30_fps_established": false,
     "historical_version": "0.2.17",
-    "historical_evidence": "docs/evidence/v0.2.17-checkpoint/bonus-checks.json",
-    "sustained_30_fps_established": false
+    "historical_evidence": "docs/evidence/v0.2.17-checkpoint/bonus-checks.json"
   },
   "required_assets": {
     "assets/wanted-assets.bin": {
@@ -162,27 +146,26 @@
     }
   },
   "known_gaps": [
-    "Native18 suite incomplete: following completed Menu/Train checks, Duel autoplay became inactive during Ready-to-Spin; cause unresolved, Duel/Dead result acceptance pending after USB disconnection.",
-    "Original server reel strips/probabilities unavailable; balanced local mathematics is not original RTP or gaming certification.",
-    "New shared bonus result uses original source layout/assets, but CPU font/filter/RGB565 conversion, random flicker, full fades and complete result audio timing remain incomplete.",
-    "Original-source scene/shader renderer remains experimental and outside live Game; full animation/lifecycle/memory integration incomplete.",
-    "Ordinary green win lines/countups, big-win tiers, full feature cinematics, Train scenery, background lighting/transitions and wider sound synchronization incomplete.",
-    "Sustained30FPS, optical tearing, physical audio and complete original-reference acceptance unproved.",
-    "Other texture formats, eye-plane clipping and UV rotation incomplete in source renderer.",
-    "Firmware needs local toolchain/linker/vendor setup; clean-clone build/new-device installer unverified. Existing prepared32MB OTA0 layout and asset banks required."
+    "No20 native install/readback or hardware acceptance; historical18 Duel interruption remains unresolved.",
+    "Original pre-result reel-actor fades, ordinary win lines/countups, big-win tiers and complete feature cinematics/scenery/audio remain unfinished.",
+    "Source renderer remains experimental outside live Game; complete scene integration, other texture/UV/clipping cases and sustained30FPS/optical/audio acceptance remain open.",
+    "CPU RGB565/filtering and deterministic cosmetic clock samples differ from original GPU/browser output.",
+    "Original server reel weights/probabilities are unavailable; disclosed local math/entropy are not original RTP or certification.",
+    "Browser first-install support requires recognized32MB unencrypted Waveshare bootloader/layout and installer backup guards; no20 first-install test performed."
   ],
   "showcase_media": {
     "native_capture_manifest": "docs/media/manifest.json",
     "native_captures": 57,
-    "current_version_native_captures": 12,
+    "current_version_native_captures": 0,
     "host_animation_manifest": "docs/media/animations.json",
-    "host_animations": 4,
-    "source_seconds": 73,
-    "verification": "docs/evidence/v0.2.18-menu-results/media-checks.json",
-    "recorder_snapshot_commit": "5873ef471a84bcd6049c118ec5ab2c7c801eda00",
-    "scope": "Four regenerated silent352x352 continuous deterministic host recordings,30FPS source clock,total73s;12 native frames from completed Menu/Train prefix; Duel/Dead result stills are separate host previews. Not physical footage/performance/original odds."
+    "host_animations": 5,
+    "source_seconds": 77.2,
+    "verification": "docs/evidence/v0.2.20-bonus-return/media-checks.json",
+    "recorder_snapshot_commit": "2711401596ec74273553b30f88f7de5c27415656",
+    "scope": "Five fresh silent continuous352x352 HOST recordings,77.2seconds at30 sourceFPS; five466x466 HOST previews. Native captures are historical. No physical footage/audio/FPS or original odds claim.",
+    "host_previews": 5
   },
-  "record_role": "User-requested corrective preview; incomplete native three-mode suite retained explicitly; production, publication, readback and physical acceptance are distinct",
+  "record_role": "Tenth-version offline development preview; no20 device installation or native pass. Last verified18 device record remains separate.",
   "latest_device": {
     "version": "0.2.18",
     "installed": true,
@@ -191,74 +174,63 @@
     "evidence": "release/development-v0.2.18.json"
   },
   "evidence_sha256": {
-    "docs/evidence/v0.2.18-menu-results/README.md": "2337b21cf577c416dd73d7f1cac4a80c6de618318f0ad7c2e7bfc1f9cb885a8f",
-    "docs/evidence/v0.2.18-menu-results/bake-results.py": "140efe9d0e28e0c4376e45e201d4f18dff3569a035f9681a71310e4ddc921dcb",
-    "docs/evidence/v0.2.18-menu-results/check-completed-native-prefix.py": "497c00cefc85b5e52d741593b940e25364cdbda3b490d0a317fbd7169359ee5f",
-    "docs/evidence/v0.2.18-menu-results/completed-prefix-checks.json": "3d69a8fa2a37190433f32e2a963054ea3ee72071b02cf5196f5ed9843c2b09aa",
-    "docs/evidence/v0.2.18-menu-results/disk-bounded-checks.json": "c09f74e05f9bc1b8a07df2d1b84394ea9c8db4f57d943ef03a65a48ee872b581",
-    "docs/evidence/v0.2.18-menu-results/guarded-install-adapter.py": "90c3771e47f3adabd79cb048bd955cb992e810cc273470fe90b2970d58dff533",
-    "docs/evidence/v0.2.18-menu-results/host-checks.json": "ef04878a29133a31933bd32bf7b16a71bdb91dd1bff7bc3bf214735094c309d6",
-    "docs/evidence/v0.2.18-menu-results/host-preview-source/Cargo.lock": "cace93d7770c7781472f451a0eb84be80ecafdbaf068bf4893b1c755723ed203",
-    "docs/evidence/v0.2.18-menu-results/host-preview-source/Cargo.toml": "a2077828d386d038dd8b607089af76b73773d1aae046f921d92af772916ef1b4",
-    "docs/evidence/v0.2.18-menu-results/host-preview-source/README.md": "ed927c0ceae3ff022523600efa801798d715b93f31cb8deaf5231992c6bd4de6",
-    "docs/evidence/v0.2.18-menu-results/host-preview-source/src/main.rs": "8fe9ca6bc8b70e7cc093807f33ad5fef86e4733a93f0fac46b4bc692a68387dd",
-    "docs/evidence/v0.2.18-menu-results/host-preview-trace.tsv": "ecb1f1ad0a3e9b6da5f68f36ebea0105a421d0e1d6671ecf5b1e201f75315dc8",
-    "docs/evidence/v0.2.18-menu-results/host-tests.log": "f706f3c38e24d1ebf5116050b4d7399e7ecbc528a316c57c2c985b88de9e2551",
-    "docs/evidence/v0.2.18-menu-results/install.json": "7a16c371bec61ca678573668cf42f6a3b0e3596c5ae6947dac4fa9c15d386e43",
-    "docs/evidence/v0.2.18-menu-results/interrupted-native-attempt/buy-duel.rgb565": "274643c33c46d07cc34df504dfec910a64ae994c03c7924368484c437317a31a",
-    "docs/evidence/v0.2.18-menu-results/interrupted-native-attempt/buy-train.rgb565": "b58772938c8944a6f9eb936fd14b823b52d50f1147c9346a67ca79ed7df9278a",
-    "docs/evidence/v0.2.18-menu-results/interrupted-native-attempt/checks.json": "3dcf92d41a7051b5052b91a5da8a53dd900aaf6a6fcc2f59b4c9d8d6d477f1c0",
-    "docs/evidence/v0.2.18-menu-results/interrupted-native-attempt/credits-first-increment.rgb565": "3c46be1af4e91eabff890b0735c62a2eb4e48944c88db9db5ab832447a871f6a",
-    "docs/evidence/v0.2.18-menu-results/interrupted-native-attempt/credits-zero.rgb565": "5fcd9a1254df74a02feed9b4ba752815efcbd2cd6c84ed26163b60c9a581a85e",
-    "docs/evidence/v0.2.18-menu-results/interrupted-native-attempt/expected-train.rgb565": "e26392fda4b552e560fa09688ae63f0a4c787723d4c58d2d37e31473e4ea0529",
-    "docs/evidence/v0.2.18-menu-results/interrupted-native-attempt/main-menu-first.rgb565": "20b899e35d83fa4a6a538b31a7de4e0e218c5cb7c7c307312adab93ab5e7271d",
-    "docs/evidence/v0.2.18-menu-results/interrupted-native-attempt/main-menu-reopened.rgb565": "20b899e35d83fa4a6a538b31a7de4e0e218c5cb7c7c307312adab93ab5e7271d",
-    "docs/evidence/v0.2.18-menu-results/interrupted-native-attempt/main-menu-settings.rgb565": "de2065701792baabcf69fae0917533f865ac0c7f993570fd6d701990d9842ce8",
-    "docs/evidence/v0.2.18-menu-results/interrupted-native-attempt/overview.rgb565": "6d7e2b686ced83406c6b95a2eda990e5b1e96e8c27793379d02bd3582ecd36b2",
-    "docs/evidence/v0.2.18-menu-results/interrupted-native-attempt/reels-zero.rgb565": "4e907d78317f2d1386606837be11d1d8408afb596af4c610c44ceed5099f184d",
-    "docs/evidence/v0.2.18-menu-results/interrupted-native-attempt/result-train.rgb565": "e26392fda4b552e560fa09688ae63f0a4c787723d4c58d2d37e31473e4ea0529",
-    "docs/evidence/v0.2.18-menu-results/interrupted-native-attempt/serial.log": "ee45feed3c2eb12533a6d98da5da504361ba2832bc8dd602a828fc72750f25c8",
-    "docs/evidence/v0.2.18-menu-results/interrupted-native-attempt/settings-first.rgb565": "b9af9ed80e22c0474170245d25d94ad0c9d8c659e9f009ebe26ef99a2e75caf4",
-    "docs/evidence/v0.2.18-menu-results/interrupted-native-attempt/volume.rgb565": "9fb1ba1d08ca49c1a1a40293c8e41ee4eacd8c7763ae06ba980cf7558fefa7ee",
-    "docs/evidence/v0.2.18-menu-results/media-checks.json": "6a9df6c9885464ffd5ae5e182cc665dd8f3de0178d9e76299ab7e156decc70a3",
-    "docs/evidence/v0.2.18-menu-results/native-qa.py": "185d607f8d6a16ae3780b1b5c9063f2f310569693a132826897f142cd2658ef4",
-    "docs/evidence/v0.2.18-menu-results/release-unit-tests.log": "c8aa39d0d124c346089c1354b00215e662d2bad4de478b8450a7dff74a6c2dd1",
-    "docs/evidence/v0.2.18-menu-results/replay-00.log": "a29bebd122525874642bec418590a0135bf795bb6642fbb04d84840111863ba7",
-    "docs/evidence/v0.2.18-menu-results/replay-01.log": "6cac2147eb0fa23830176c89bac479d189756aeeda8b30946381d76e3c68f1a7",
-    "docs/evidence/v0.2.18-menu-results/replay-02.log": "179cc3b207c7f3dc0b286197e38693fd15d7640afbb3263a3dc5fe9595a5b448",
-    "docs/evidence/v0.2.18-menu-results/replay-03.log": "b8495fb23b6a64ab17b83e20b2b37558673dbccc6e38b050fbde5b4f09a98c92",
-    "docs/evidence/v0.2.18-menu-results/replay-04.log": "40cdc0091f2767bfb20a538d200ac52bff954d12247ece95e662fd8c8c6cd463",
-    "docs/evidence/v0.2.18-menu-results/replay-05.log": "b1aff62b975d584a978cfb89cafafa4520f5e5991e640f75389a257cdf37ad84",
-    "docs/evidence/v0.2.18-menu-results/replay-06.log": "b47ec924cd2ac5aab2914385f7ff53706707be9ede437dda9d936de1b5077573",
-    "docs/evidence/v0.2.18-menu-results/replay-07.log": "3b6263c69c5ed7d32ed26d326330a8d2db239d307d3f7eb6482e0d0170064d65",
-    "docs/evidence/v0.2.18-menu-results/replay-08.log": "13286c5ddd70b4426028aded184df0b02e50ae8f5a7a6faae3884c3c10617218",
-    "docs/evidence/v0.2.18-menu-results/replay-09.log": "c39f749ceed31f7e14a0d62bd210873f7b95f180546114f545da1cc3caff71d8",
-    "docs/evidence/v0.2.18-menu-results/replay-10.log": "c7c0f5016bef60f9adf22a01add0c461eaeba100c1c52a58437ff35ade28c655",
-    "docs/evidence/v0.2.18-menu-results/replay-11.log": "3933b33ea1e5ffaf8f36f1aeae3914467c0801d30e19ee5ae2b45a45c80d7bec",
-    "docs/evidence/v0.2.18-menu-results/replay-12.log": "14334e21a193cbb100e717adc097b06214031c42bcea4b980c7b70421f996859",
-    "docs/evidence/v0.2.18-menu-results/replay-13.log": "a44fe11405d73704e0856a16bdbe07e7084b2b4893e8614235120f7532789a34",
-    "docs/evidence/v0.2.18-menu-results/replay-14.log": "f75ed34397069c87208b0855077a889a04faf207fb46c4693a4d8d239416785e",
-    "docs/evidence/v0.2.18-menu-results/replay-15.log": "cac3c3f2bc1de6111c16390a267919207e3b789cbb36ab894936bf91f68df559",
-    "docs/evidence/v0.2.18-menu-results/replay-16.log": "d1fe9971fda902c87ac9daa876bf52c7fc1598b9430890d886d6dda9683a7031",
-    "docs/evidence/v0.2.18-menu-results/replay-17.log": "5765195ff7644c7a2b52346fec197382200577d545617dfdd329ef3bb920a091",
-    "docs/evidence/v0.2.18-menu-results/replay-18.log": "a2a2ca1ff172b3fad550075bc2ae76d90aa6e6c63c9728e865c12c82daad8887",
-    "docs/evidence/v0.2.18-menu-results/replay-19.log": "f81c13a821aecb846097eaa23dabd404d355ca66d0604f539c40aea69fa5e87b",
-    "docs/evidence/v0.2.18-menu-results/replay-20.log": "534c0857ad655f252ea8d6f40f8611b613e93b5245dbfdf4f63c19d2717a2ea8",
-    "docs/evidence/v0.2.18-menu-results/replay-21.log": "744b491dd214a96bc8082ea796155f126b4b2dfc2ff866f5b611ec44b0455563",
-    "docs/evidence/v0.2.18-menu-results/replay-22.log": "e85d924b6ad8fd4238fe34698ba23745e4362914210893999fbaedba6f84ab37",
-    "docs/evidence/v0.2.18-menu-results/replay-23.log": "62a15af046a60519415285b363a08df1d347e6a3637769c0824bef3c494aba54",
-    "docs/evidence/v0.2.18-menu-results/replay-24.log": "505e3f4298d160060e4dde88195f537218602e842abd4d9a79fa1c294874f7cb",
-    "docs/evidence/v0.2.18-menu-results/replay-25.log": "7d731523c981c723515906d5b5157040837b08254351d1190c4243d0e7b8c8a9",
-    "docs/evidence/v0.2.18-menu-results/replay-26.log": "779774885581845ce3baa15bb5be8b9f1f747d14d53ec68f7f7f5556d21c6966",
-    "docs/evidence/v0.2.18-menu-results/replay-checks.log": "54eab1a1f5e57f87f8f66caa6c32f4c51dc046fae6294159baea016b97b0a42b",
-    "docs/evidence/v0.2.18-menu-results/replay-final.log": "ceec737738b8b600ef0d487dee90878394d637210cb4555a86a83ebd6bf9e607",
-    "docs/evidence/v0.2.18-menu-results/result-projection.cjs": "ff94e90854bb638139fc0490c039add8324fff1917443c437ec68e25b01c0ec9",
-    "docs/evidence/v0.2.18-menu-results/result-projection.json": "2c8c28191e1561de0574d0d872b58f1a53de2a510bee3323ad8fc00555ba56d0",
-    "docs/evidence/v0.2.18-menu-results/source-checks.json": "6861894e0135c5e69444b8be610f932ca0dfb72ced40b6728818e1b7cf2c9a6a",
-    "docs/evidence/v0.2.18-menu-results/standalone-checks.json": "61bd83cc16964ca05b08428c34fe180ade04f49ea6b3e691e571366235afd29b",
-    "release/wanted-waveshare-v0.2.18.build.json": "eac5b090bf9d60469f4c46054718adb82731481fbbf84dad5ca60a08642f5fa2",
-    "release/development-v0.2.18.json": "63c95c46ad7f4efbae816b58bee5e10867c213f36335d2989cbc8fcc776c9493",
+    "docs/evidence/v0.2.20-bonus-return/README.md": "f6fdbfbdaf0355c2d31ec0880a97c29dcef36dcde5f5aacf02070d01f9bb0868",
+    "docs/evidence/v0.2.20-bonus-return/checks.json": "201394e2bb89ace6e7a9d2f6b9e118341e6fc88334406c03b692b0be66ab93c9",
+    "docs/evidence/v0.2.20-bonus-return/disk-bounded-checks.json": "c985736d466a577a6e26b8d3b552949a91bc8955f1f30f3481e46d4074478b16",
+    "docs/evidence/v0.2.20-bonus-return/host-checks.json": "d767915471b853c2af1bb38a58a6c2445e2e5e797e9a01fd9c9fac8b9c3c7b43",
+    "docs/evidence/v0.2.20-bonus-return/host-main-menu.rgb565": "dabf6faffd5d65b668ec7a3838be5fdb4b06c5fbfd5e4a8887ccf87dbd7839f1",
+    "docs/evidence/v0.2.20-bonus-return/host-preview-trace.tsv": "ecb1f1ad0a3e9b6da5f68f36ebea0105a421d0e1d6671ecf5b1e201f75315dc8",
+    "docs/evidence/v0.2.20-bonus-return/host-result-dead.rgb565": "cf8b167c89cc73715ae7284703bb80eb1a8596d8f3c311fef2d2441c1e2d2933",
+    "docs/evidence/v0.2.20-bonus-return/host-result-duel.rgb565": "a8e1d3ada15296e8b63b5ef020bda671c63ec53d027e0f5fb6b23851865f16e2",
+    "docs/evidence/v0.2.20-bonus-return/host-result-train.rgb565": "e2256bedeb1614dcdf51a8ffd036922a665f7fe76b9e7fbc37067c3ad1041040",
+    "docs/evidence/v0.2.20-bonus-return/host-settings.rgb565": "e4e409d096ea5d50227428d976fdb4affe290bc3804ec04f2ad0eca6eb868020",
+    "docs/evidence/v0.2.20-bonus-return/host-tests.log": "437160d61a688d6b1de451022c469501ed5a8ee25ded6e9e071f023c568afbd8",
+    "docs/evidence/v0.2.20-bonus-return/installation.json": "cd41d401a28e14e5369e87e9adeb8746bd6a12a6fe7ad4b80ff04b7aaf1e6ed8",
+    "docs/evidence/v0.2.20-bonus-return/media-checks.json": "32b13c8a88c86b8043da31464351ff2c2e7f9a46ce51e53d5cc93d3bc5bb06b0",
+    "docs/evidence/v0.2.20-bonus-return/native-build-checks.json": "afb5f9a547fcbea60f58ad0357347c7e9957d110742e0b330ef218bc01856814",
+    "docs/evidence/v0.2.20-bonus-return/native-build.log": "2380243e06104449b3c735e8315e25dad5324bf14ecd51a36245c3bcc3de728b",
+    "docs/evidence/v0.2.20-bonus-return/native-checks.json": "da848f29732e1644a3c015eaf2972075ebe8a8e757ebbaad8813a17d0d707a2e",
+    "docs/evidence/v0.2.20-bonus-return/release-verifier-tests.log": "2f9fa1c8d8577d38297cdc4ff0694460037274d41528295c08955b254aa53884",
+    "docs/evidence/v0.2.20-bonus-return/replay-00.log": "a29bebd122525874642bec418590a0135bf795bb6642fbb04d84840111863ba7",
+    "docs/evidence/v0.2.20-bonus-return/replay-01.log": "6cac2147eb0fa23830176c89bac479d189756aeeda8b30946381d76e3c68f1a7",
+    "docs/evidence/v0.2.20-bonus-return/replay-02.log": "179cc3b207c7f3dc0b286197e38693fd15d7640afbb3263a3dc5fe9595a5b448",
+    "docs/evidence/v0.2.20-bonus-return/replay-03.log": "b8495fb23b6a64ab17b83e20b2b37558673dbccc6e38b050fbde5b4f09a98c92",
+    "docs/evidence/v0.2.20-bonus-return/replay-04.log": "40cdc0091f2767bfb20a538d200ac52bff954d12247ece95e662fd8c8c6cd463",
+    "docs/evidence/v0.2.20-bonus-return/replay-05.log": "b1aff62b975d584a978cfb89cafafa4520f5e5991e640f75389a257cdf37ad84",
+    "docs/evidence/v0.2.20-bonus-return/replay-06.log": "b47ec924cd2ac5aab2914385f7ff53706707be9ede437dda9d936de1b5077573",
+    "docs/evidence/v0.2.20-bonus-return/replay-07.log": "3b6263c69c5ed7d32ed26d326330a8d2db239d307d3f7eb6482e0d0170064d65",
+    "docs/evidence/v0.2.20-bonus-return/replay-08.log": "4c734783220ad4c3cd3d44e663c00db8aefd4a9c7fd79a653b36666bf0a49318",
+    "docs/evidence/v0.2.20-bonus-return/replay-09.log": "c39f749ceed31f7e14a0d62bd210873f7b95f180546114f545da1cc3caff71d8",
+    "docs/evidence/v0.2.20-bonus-return/replay-10.log": "c7c0f5016bef60f9adf22a01add0c461eaeba100c1c52a58437ff35ade28c655",
+    "docs/evidence/v0.2.20-bonus-return/replay-11.log": "3933b33ea1e5ffaf8f36f1aeae3914467c0801d30e19ee5ae2b45a45c80d7bec",
+    "docs/evidence/v0.2.20-bonus-return/replay-12.log": "14334e21a193cbb100e717adc097b06214031c42bcea4b980c7b70421f996859",
+    "docs/evidence/v0.2.20-bonus-return/replay-13.log": "a44fe11405d73704e0856a16bdbe07e7084b2b4893e8614235120f7532789a34",
+    "docs/evidence/v0.2.20-bonus-return/replay-14.log": "f75ed34397069c87208b0855077a889a04faf207fb46c4693a4d8d239416785e",
+    "docs/evidence/v0.2.20-bonus-return/replay-15.log": "cac3c3f2bc1de6111c16390a267919207e3b789cbb36ab894936bf91f68df559",
+    "docs/evidence/v0.2.20-bonus-return/replay-16.log": "d1fe9971fda902c87ac9daa876bf52c7fc1598b9430890d886d6dda9683a7031",
+    "docs/evidence/v0.2.20-bonus-return/replay-17.log": "5765195ff7644c7a2b52346fec197382200577d545617dfdd329ef3bb920a091",
+    "docs/evidence/v0.2.20-bonus-return/replay-18.log": "a2a2ca1ff172b3fad550075bc2ae76d90aa6e6c63c9728e865c12c82daad8887",
+    "docs/evidence/v0.2.20-bonus-return/replay-19.log": "f81c13a821aecb846097eaa23dabd404d355ca66d0604f539c40aea69fa5e87b",
+    "docs/evidence/v0.2.20-bonus-return/replay-20.log": "534c0857ad655f252ea8d6f40f8611b613e93b5245dbfdf4f63c19d2717a2ea8",
+    "docs/evidence/v0.2.20-bonus-return/replay-21.log": "744b491dd214a96bc8082ea796155f126b4b2dfc2ff866f5b611ec44b0455563",
+    "docs/evidence/v0.2.20-bonus-return/replay-22.log": "e85d924b6ad8fd4238fe34698ba23745e4362914210893999fbaedba6f84ab37",
+    "docs/evidence/v0.2.20-bonus-return/replay-23.log": "62a15af046a60519415285b363a08df1d347e6a3637769c0824bef3c494aba54",
+    "docs/evidence/v0.2.20-bonus-return/replay-24.log": "505e3f4298d160060e4dde88195f537218602e842abd4d9a79fa1c294874f7cb",
+    "docs/evidence/v0.2.20-bonus-return/replay-25.log": "f329a948b7924473a4eb84504cbb6b3e67e9e19c1c74970aae956f0366c96525",
+    "docs/evidence/v0.2.20-bonus-return/replay-26.log": "8e47103e0e772dbdbab97b77f2cbd7762528cb172eb39a9be7dda9ef348c3ae8",
+    "docs/evidence/v0.2.20-bonus-return/replay-checks.log": "ceec737738b8b600ef0d487dee90878394d637210cb4555a86a83ebd6bf9e607",
+    "docs/evidence/v0.2.20-bonus-return/source-checks.json": "7e01b24e1b84b1e4c10e48675e17cc404a0e39e4d47355c634d9cd7109cc62ca",
+    "docs/evidence/v0.2.20-bonus-return/source-checks.log": "ceec737738b8b600ef0d487dee90878394d637210cb4555a86a83ebd6bf9e607",
+    "docs/evidence/v0.2.20-bonus-return/standalone-checks.json": "61bd83cc16964ca05b08428c34fe180ade04f49ea6b3e691e571366235afd29b",
+    "release/wanted-waveshare-v0.2.20.build.json": "385f6080b24e87f1646f4ed1384063c997c1c794b28fa57ad7854aeb0f35a296",
     "docs/media/manifest.json": "b1475ce6cadeb8ed614587030b3fbce5d972aa45f00914191134f16d94f005c2",
-    "docs/media/animations.json": "102f1e2fce02d32a3d3760c51015d804bd466bd218e305cc18d04b10d985e424"
-  }
+    "docs/media/animations.json": "4320f42a448e177fc5442f44368f4609f4dc939f5445268d03b12f14b4ba5fee",
+    "docs/media/v0.2.20-host/main-menu.png": "db09cbf5053789da8095a942138bd4e2f9eec48635c1685a3556cb124910ce1c",
+    "docs/media/v0.2.20-host/settings.png": "274de2184940eb6d00277cdb69e0cf17f612fc15b2a5680aa02d61a6a7573229",
+    "docs/media/v0.2.20-host/result-dead.png": "d82f5f93423fd514c9b1259f58122e3182bf99bea60f7ce23eb50b49ec8240a3",
+    "docs/media/v0.2.20-host/result-duel.png": "7a6a7177273cecadefcdb3d952a57653f0641ce6377e5bd9b46768693e0006e8",
+    "docs/media/v0.2.20-host/result-train.png": "c4fba1e1a9b045212429f0308cc1242d4710972450b9cfdb403274905cabcac1",
+    "docs/media/v0.2.20-host/manifest.json": "a20ea0c3c5c70c7e277425d52010e59400c0ac18862b2e1952dd957b5a9a1410"
+  },
+  "acceptance_profile": "compiled-preview-v1"
 }

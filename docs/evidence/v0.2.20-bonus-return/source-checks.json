@@ -1,0 +1,167 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "Compare original scene order and Train lifecycle fixtures",
+      "command": "node tests/fixtures/scene_order/check.cjs",
+      "exit_code": 0,
+      "log": "replay-00.log"
+    },
+    {
+      "name": "Compare original bonus reel-set ownership fixture",
+      "command": "node tests/fixtures/feature_reelset/probe.cjs",
+      "exit_code": 0,
+      "log": "replay-01.log"
+    },
+    {
+      "name": "Compare native backing and sticky draw order fixtures",
+      "command": "node tests/fixtures/scene_order/native-render.cjs",
+      "exit_code": 0,
+      "log": "replay-02.log"
+    },
+    {
+      "name": "Compare original win grouping fixtures",
+      "command": "node tests/fixtures/win_groups/replay.cjs",
+      "exit_code": 0,
+      "log": "replay-03.log"
+    },
+    {
+      "name": "Compare original text ownership, fitting and registration fixtures",
+      "command": "python3 tests/fixtures/text_presentation/replay.py /Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/source-replays/text-presentation-source",
+      "exit_code": 0,
+      "log": "replay-04.log"
+    },
+    {
+      "name": "Compare original retained NumberElement glyph fixtures",
+      "command": "python3 tests/fixtures/number_text/replay.py /Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/source-replays/number-resource-source",
+      "exit_code": 0,
+      "log": "replay-05.log"
+    },
+    {
+      "name": "Compare original text geometry, live fitting and independent PNG pixels",
+      "command": "python3 tests/fixtures/text_resources/replay.py /Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/source-replays/text-resource-source",
+      "exit_code": 0,
+      "log": "replay-06.log"
+    },
+    {
+      "name": "Compare original win text placement and unchanged local evaluator",
+      "command": "python3 tests/fixtures/text_placement/replay.py /Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/source-replays/text-placement-source\npython3 tests/fixtures/win_events/check.py",
+      "exit_code": 0,
+      "log": "replay-07.log"
+    },
+    {
+      "name": "Compare original ordinary summary and currency inputs",
+      "command": "python3 tests/fixtures/win_run/replay.py /Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/source-replays/win-run-source\nnode tests/fixtures/feature_result/probe.cjs\nnode tests/fixtures/feature_exit/probe.cjs",
+      "exit_code": 0,
+      "log": "replay-08.log"
+    },
+    {
+      "name": "Compare original per-material payline callbacks and shader values",
+      "command": "python3 tests/fixtures/line_presentation/replay.py /Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/source-replays/line-presentation-source",
+      "exit_code": 0,
+      "log": "replay-09.log"
+    },
+    {
+      "name": "Compare original shared payline ownership and material snapshots",
+      "command": "python3 tests/fixtures/line_owners/replay.py /Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/source-replays/line-owner-source",
+      "exit_code": 0,
+      "log": "replay-10.log"
+    },
+    {
+      "name": "Compare original semantic presentation keys",
+      "command": "python3 tests/fixtures/win_keys/replay.py /Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/source-replays/win-key-source",
+      "exit_code": 0,
+      "log": "replay-11.log"
+    },
+    {
+      "name": "Compare original grid delays and reentrant presentation timers",
+      "command": "node tests/fixtures/presentation_grid/probe.cjs\nnode tests/fixtures/presentation_timers/probe.cjs",
+      "exit_code": 0,
+      "log": "replay-12.log"
+    },
+    {
+      "name": "Compare original presentation instance lifetimes",
+      "command": "node tests/fixtures/presentation_instances/probe.cjs",
+      "exit_code": 0,
+      "log": "replay-13.log"
+    },
+    {
+      "name": "Compare original per-symbol presentation races",
+      "command": "node tests/fixtures/animation_presentation/probe.cjs\nnode tests/fixtures/animation_presentation/timer_edges.cjs",
+      "exit_code": 0,
+      "log": "replay-14.log"
+    },
+    {
+      "name": "Compare original parent SymbolWin start and joins",
+      "command": "node tests/fixtures/animation_starts/probe.cjs\nnode tests/fixtures/animation_starts/mark_probe.cjs",
+      "exit_code": 0,
+      "log": "replay-15.log"
+    },
+    {
+      "name": "Compare original named symbol catalog and generated bindings",
+      "command": "node tests/fixtures/symbol_catalog/probe.cjs\npython3 tools/generate_symbol_catalog.py",
+      "exit_code": 0,
+      "log": "replay-16.log"
+    },
+    {
+      "name": "Compare original named symbol maps, queues and overlays",
+      "command": "node tests/fixtures/symbol_owner/probe.cjs",
+      "exit_code": 0,
+      "log": "replay-17.log"
+    },
+    {
+      "name": "Compare retained original tile animator and shared materials",
+      "command": "node tests/fixtures/symbol_animation/probe.cjs\nnode tests/fixtures/symbol_animation/shared.cjs",
+      "exit_code": 0,
+      "log": "replay-18.log"
+    },
+    {
+      "name": "Compare original tile construction, transforms and texture mapping",
+      "command": "node tests/fixtures/symbol_scene/probe.cjs\nnode tests/fixtures/symbol_sampler/probe.cjs\nnode tests/fixtures/symbol_uv/probe.cjs\npython3 tools/generate_symbol_uv.py",
+      "exit_code": 0,
+      "log": "replay-19.log"
+    },
+    {
+      "name": "Compare original tile shader binary, parser, GLSL emission and equations",
+      "command": "python3 tests/fixtures/tile_shader/decode.py\npython3 tests/fixtures/tile_shader/pretty.py\nnode tests/fixtures/tile_shader/parser.cjs\nnode tests/fixtures/tile_shader/glsl.cjs\nnode tests/fixtures/tile_shader/cases.cjs",
+      "exit_code": 0,
+      "log": "replay-20.log"
+    },
+    {
+      "name": "Compare complete static art and native atlas-coordinate samples",
+      "command": "python3 tools/pack_static_extra.py\npython3 tests/fixtures/native_art/reference.py",
+      "exit_code": 0,
+      "log": "replay-21.log"
+    },
+    {
+      "name": "Compare original GL state and rational triangle coverage",
+      "command": "node tests/fixtures/triangle_raster/driver.cjs\npython3 tests/fixtures/triangle_raster/reference.py",
+      "exit_code": 0,
+      "log": "replay-22.log"
+    },
+    {
+      "name": "Compare original renderer admission and generated registrations",
+      "command": "node tests/fixtures/renderer_admission/replay.cjs\npython3 tests/fixtures/renderer_admission/generate.py",
+      "exit_code": 0,
+      "log": "replay-23.log"
+    },
+    {
+      "name": "Verify private crypto import and primitive/bridge sanitizers",
+      "command": "python3 tools/check_rng_primitives.py --sanitize",
+      "exit_code": 0,
+      "log": "replay-24.log"
+    },
+    {
+      "name": "Verify safe build-cache cleanup",
+      "command": "python3 tools/test_cleanup_builds.py\npython3 tools/test_build.py",
+      "exit_code": 0,
+      "log": "replay-25.log"
+    },
+    {
+      "name": "Check balanced local model evidence and admission failures",
+      "command": "python3 tools/check_math_balance.py docs/math-balance-2026-11-28.json\npython3 tools/train_expectation.py\npython3 tools/test_check_math_balance.py",
+      "exit_code": 0,
+      "log": "replay-26.log"
+    }
+  ]
+}

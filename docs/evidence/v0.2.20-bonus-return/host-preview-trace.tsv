@@ -1,0 +1,4 @@
+mode	seed	stake_minor	buy_minor	actual_free_spins	round_win_minor	summary_ms
+Train	0x20261127	200	16000	10	2660	50450
+Duel	0x20261127	200	40000	10	10280	48250
+Collect	0x20261127	200	80000	10	20	40900

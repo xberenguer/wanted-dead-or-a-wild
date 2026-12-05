@@ -1,0 +1,28 @@
+Compare original scene order and Train lifecycle fixtures
+Compare original bonus reel-set ownership fixture
+Compare native backing and sticky draw order fixtures
+Compare original win grouping fixtures
+Compare original text ownership, fitting and registration fixtures
+Compare original retained NumberElement glyph fixtures
+Compare original text geometry, live fitting and independent PNG pixels
+Compare original win text placement and unchanged local evaluator
+Compare original ordinary summary and currency inputs
+Compare original per-material payline callbacks and shader values
+Compare original shared payline ownership and material snapshots
+Compare original semantic presentation keys
+Compare original grid delays and reentrant presentation timers
+Compare original presentation instance lifetimes
+Compare original per-symbol presentation races
+Compare original parent SymbolWin start and joins
+Compare original named symbol catalog and generated bindings
+Compare original named symbol maps, queues and overlays
+Compare retained original tile animator and shared materials
+Compare original tile construction, transforms and texture mapping
+Compare original tile shader binary, parser, GLSL emission and equations
+Compare complete static art and native atlas-coordinate samples
+Compare original GL state and rational triangle coverage
+Compare original renderer admission and generated registrations
+Verify private crypto import and primitive/bridge sanitizers
+Verify safe build-cache cleanup
+Check balanced local model evidence and admission failures
+all source/crypto/math/standalone checks passed

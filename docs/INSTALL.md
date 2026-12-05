@@ -23,12 +23,12 @@ The 64 KiB `wantedstore` partition at `0xd60000` is outside all installer write 
 
 The release has a `flasher-release.json` manifest and `FLASHER-SHA256SUMS` alongside its original application download. The manifest identifies the release-record commit, the production compiler-input commit, the build receipt, and all 14 payload sizes, offsets, and hashes.
 
-To recreate the existing v0.2.18 installer bundle, use the project checkout with full history and its exact release application binary. Put `wanted-waveshare-v0.2.18.bin` in `release/`, or pass its path with `--app`.
+To recreate the v0.2.20 installer bundle, use the project checkout with full history and its exact release application binary. Put `wanted-waveshare-v0.2.20.bin` in `release/`, or pass its path with `--app`.
 
 ```sh
-python3 tools/package_flasher.py --tag-commit 22b10c97e6d3128c5826f593df32449cf1ddf64b
-cd release/flasher-v0.2.18
+python3 tools/package_flasher.py --tag-commit "$(git rev-parse 'v0.2.20^{commit}')"
+cd release/flasher-v0.2.20
 shasum -a 256 -c FLASHER-SHA256SUMS
 ```
 
-Packaging checks the committed source fingerprints and all assets, builds the ESP-IDF partition sector from the recorded CSV, and generates an OTA selector for slot zero. It builds files locally without connecting to USB. The production application’s existing [readback record](../docs/evidence/v0.2.18-menu-results/install.json) covers an app-only update on a prepared layout. It is separate from a first-install test of this browser bundle.
+Packaging checks the committed source fingerprints and all assets, builds the ESP-IDF partition sector from the recorded CSV, and generates an OTA selector for slot zero. It builds files locally without connecting to USB. The current development build is compiled and host-validated but has not been installed or tested on hardware. The historical [v0.2.18 readback](evidence/v0.2.18-menu-results/install.json) covers that earlier app-only installation; it is not v0.2.20 or first-install acceptance.
