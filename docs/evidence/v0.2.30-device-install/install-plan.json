@@ -1,0 +1,12 @@
+{
+  "version": "0.2.30",
+  "candidate_sha256": "b37aafd5854ef7b5eb1ae8f340e54cbfebdbe2d7fd99f4a3d866c09805815638",
+  "app_offset": "0x200000",
+  "envelope_bytes": 5177344,
+  "envelope_sha256": "fb43b0ca7bcb86dae05115f6876fa5e276f39e928e54a4f21b85d94386f0094b",
+  "old_envelope_sha256": "98c5a0c90b2d6983ac0c08f0e1780a9744ac08ef5e99191ac4354dc508a95e9d",
+  "selector_change": false,
+  "backup_sha256": "b632b92c54cfed5a37ea24065eb06f682ebd6c193894a9349dae381f310b2891",
+  "asset_preflight_verified": true,
+  "write_scope": "OTA0 app envelope; selector sector1 only if OTA0 was not selected. No asset/journal/NVS/factory/rollback writes."
+}

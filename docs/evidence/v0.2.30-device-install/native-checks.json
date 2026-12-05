@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "app_sha256": "b37aafd5854ef7b5eb1ae8f340e54cbfebdbe2d7fd99f4a3d866c09805815638",
+  "version": "0.2.30",
+  "scope": "ROM hash readback of exact app envelope and two fresh mapped-ELF/table/nonce boots with native crypto known-answer self-test and healthy startup counters. Gameplay/menu/feature/FPS/optical/audio acceptance not performed.",
+  "boot_count": 2,
+  "fresh_credits": 0,
+  "fresh_history": 0,
+  "fresh_autoplay": 0,
+  "fresh_remaining": 0,
+  "final_screen": "Splash",
+  "native_crypto_self_test_passed": true,
+  "preferences": {
+    "volume": "100",
+    "sound": "true",
+    "music": "false",
+    "bet": "100"
+  },
+  "full_native_suite_passed": false,
+  "sustained_30_fps_established": false
+}

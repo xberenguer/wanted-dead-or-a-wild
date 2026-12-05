@@ -1,0 +1,173 @@
+{
+  "time_utc": "2026-12-05T19:09:48.266429+00:00",
+  "version": "0.2.30",
+  "candidate": {
+    "elf_sha256": "ad590956ddaad43a1eef152ca134266b6efa152a8c8abefda6b528eece55d800",
+    "image_validation_sha256": "65a1a002a1eaf2806c3e160a1c0b36fc7e3bb845b2aaa24d2aa3181e114ab79b",
+    "file_sha256": "b37aafd5854ef7b5eb1ae8f340e54cbfebdbe2d7fd99f4a3d866c09805815638",
+    "bytes": 5140096,
+    "secure_version": 0
+  },
+  "preflight_passed": true,
+  "programming_attempted": false,
+  "regions": {
+    "bootloader": {
+      "offset": "0x0",
+      "bytes": 32768,
+      "sha256": "c71a8a3c8f8809dab8de5d85314fff179f53d70aa48292d84bea2571abec6296"
+    },
+    "table": {
+      "offset": "0x8000",
+      "bytes": 4096,
+      "sha256": "5f506bee79c7a83cb72e8478ea1f85b4148ce0bd933eb59636e9e10f2c62e828"
+    },
+    "opaque-nvs": {
+      "offset": "0x9000",
+      "bytes": 1064960,
+      "sha256": "852f7273c687ac100562b1a9e5e5a92abbc6d28de591497415e8df968d41441d"
+    },
+    "selector": {
+      "offset": "0x10d000",
+      "bytes": 8192,
+      "sha256": "8ba3b110139f45443d4f268d1a3373ef99a1718b71d51664531b83ee2d4b91a3"
+    },
+    "opaque-calibration-model": {
+      "offset": "0x10f000",
+      "bytes": 987136,
+      "sha256": "6fb06044ca1f4babf02b94153b8fbc16898785b9b5a21f59c172cae1afe7bd87"
+    },
+    "target": {
+      "offset": "0x200000",
+      "bytes": 5701632,
+      "sha256": "3cae88a0bb5f1ca88709bfb9dab5827b926bcb15461267e24895245035cf1630"
+    },
+    "opaque-resume-gap": {
+      "offset": "0x770000",
+      "bytes": 589824,
+      "sha256": "98113576ccec9e04834205fb03c548ca2aa8caca1f2bccd528179a8febb3a4b9"
+    },
+    "lower-assets": {
+      "offset": "0x800000",
+      "bytes": 5636096,
+      "sha256": "00f042d7088511c6c50039376646b3dccc03b68b021eee2a51fc485548747714"
+    },
+    "journal": {
+      "offset": "0xd60000",
+      "bytes": 65536,
+      "sha256": "b1e75718c62aa0b0fbba28af3238bcddbe9534f0402762470e4d490738e697e9"
+    },
+    "factory": {
+      "offset": "0xd70000",
+      "bytes": 1572864,
+      "sha256": "f7f363f25f58325dc3107740a9e64894135fa5311dfa86485ce9c509e1747281"
+    },
+    "rollback": {
+      "offset": "0xef0000",
+      "bytes": 1114112,
+      "sha256": "df9b72cf2ab8d6f40ecdfe5f4deb323b745ce02d85d7050f1c2eaca97489d21d"
+    },
+    "upper-assets": {
+      "offset": "0x1000000",
+      "bytes": 16777216,
+      "sha256": "d7d4d7cf307fa0d4e562e738895d8db5da4e10c3f85529b018b2355f8c22ee19"
+    }
+  },
+  "assets": {
+    "assets/wanted-assets.bin": {
+      "offset": "0x800000",
+      "bytes": 5350420,
+      "sha256": "a3dd60838765722213cba5f6717df751e51b3ecb2ceaee9de2d8b89e8d3c4cf7",
+      "matches_release": true
+    },
+    "assets/feature-intro/duel.bin": {
+      "offset": "0xd1b000",
+      "bytes": 267471,
+      "sha256": "87adc352034c51aa0d9e1c5b3abbea785b48c213e7ab7d866ef27dda91207ee8",
+      "matches_release": true
+    },
+    "assets/vs/header.bin": {
+      "offset": "0x1000000",
+      "bytes": 4096,
+      "sha256": "b0503682946326139d781d3862263dc18d44763dbbd17d11b6c936515ee8d4ae",
+      "matches_release": true
+    },
+    "assets/vs/body.bin": {
+      "offset": "0x1001000",
+      "bytes": 13138568,
+      "sha256": "f7807fd8085debace9b2b00a8fdc3c5b535aceb0d740a6672432986269ac9474",
+      "matches_release": true
+    },
+    "assets/vs/metadata.bin": {
+      "offset": "0x1c89000",
+      "bytes": 72932,
+      "sha256": "9b467a34bf3ee79791a1ac18380c6c0231fb13c90f283a923404938a89703b73",
+      "matches_release": true
+    },
+    "assets/vs/glyphs.bin": {
+      "offset": "0x1c9b000",
+      "bytes": 196916,
+      "sha256": "d4d12805a1240eb6fd93fd304b203367cde6b6a870b6db2ec51963c3feac8584",
+      "matches_release": true
+    },
+    "assets/winfx/header.bin": {
+      "offset": "0x1ccc000",
+      "bytes": 4096,
+      "sha256": "de1eb12495c6f91222cbd56bb7775e361e17c2101c9d9cfbd0ea719bdfcbce1b",
+      "matches_release": true
+    },
+    "assets/winfx/sticky.bin": {
+      "offset": "0x1ccd000",
+      "bytes": 245864,
+      "sha256": "c6371264986a8da584b61dfb5da14664b3f1cbad1dfe02afb3347f7bf7fc06d5",
+      "matches_release": true
+    },
+    "assets/winfx/winline.bin": {
+      "offset": "0x1d0a000",
+      "bytes": 28896,
+      "sha256": "a11539b04b6063200a9d99b53b37e8f405e61a4fac3544698b00a4b9d0e264d5",
+      "matches_release": true
+    },
+    "assets/countup/fonts.bin": {
+      "offset": "0x1d12000",
+      "bytes": 2844714,
+      "sha256": "debecb6f7846a7042fe1a6de7a1818cad9c691d1a277d169d12651831a2d6700",
+      "matches_release": true
+    },
+    "assets/feature-buy/art.bin": {
+      "offset": "0x1fc9000",
+      "bytes": 71531,
+      "sha256": "09fef2fd8912be91aabc96821fdf2dbbfbd4e05e75def3146c0b1aef21c7de03",
+      "matches_release": true
+    }
+  },
+  "device": {
+    "device_identity_sha256": "ce36cc267484fa850660a37e3d6c216719b6def73bf5109f8af5693719329d85",
+    "flash_bytes": 33554432,
+    "native_halted": true,
+    "after": "no_reset"
+  },
+  "security": {
+    "contract": "esp32s3-block0-security/v1",
+    "source_id": "c69ac903da3374dcd7c078f959d164f11dc8d1d1d46d989c8718f2416ff80fab",
+    "secure_boot_enabled": false,
+    "flash_crypt_count_raw": 0,
+    "flash_encryption_enabled": false,
+    "secure_version_raw": 0,
+    "secure_version": 0
+  },
+  "backup": {
+    "file": "device-before-v030.bin",
+    "bytes": 33554432,
+    "sha256": "b632b92c54cfed5a37ea24065eb06f682ebd6c193894a9349dae381f310b2891"
+  },
+  "selected_before": 0,
+  "old_app": {
+    "elf_sha256": "0389a92b347ddf9f51b40665574fb22f0659c921e2b615bad444d7268512d56a",
+    "image_validation_sha256": "246e88b08a2f0025af11f74b8e9533402d114e0deffbde41d6f732bdf7fe7503",
+    "file_sha256": "3befa08da6faf8c4ddfa0186bba5959b1abf78beb17149e0869bcee7af7d4b8f",
+    "bytes": 2368144,
+    "secure_version": 0,
+    "version": "0.2.18"
+  },
+  "offline_validation_note": "Full32MiB physical backup and all region hashes preserved. Corrected parse_table input from3072-byte content to complete4096-byte sector; no second backup or device writes were performed."
+}

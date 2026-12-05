@@ -1,0 +1,63 @@
+{
+  "version": "0.2.30",
+  "status": "Installed/readback verified; two fresh boot checks passed; full native gameplay and performance acceptance pending",
+  "source_equivalent_commit": "7e1ee297dee3ab599dc2b0d1dc90a236bdbfb0e1",
+  "source": {
+    "commit": "7e1ee297dee3ab599dc2b0d1dc90a236bdbfb0e1",
+    "fingerprints": "release/wanted-waveshare-v0.2.30.build.json",
+    "scope": "Exact committed production compiler inputs; later test/recorder/publication commits are separate and preserve these production fingerprints"
+  },
+  "firmware": {
+    "filename": "wanted-waveshare-v0.2.30.bin",
+    "sha256": "b37aafd5854ef7b5eb1ae8f340e54cbfebdbe2d7fd99f4a3d866c09805815638",
+    "bytes": 5140096,
+    "elf_sha256": "ad590956ddaad43a1eef152ca134266b6efa152a8c8abefda6b528eece55d800",
+    "app_offset": "0x200000",
+    "app_slot": "ota0",
+    "app_limit_bytes": 5701632,
+    "requested_features": [],
+    "declared_default_features": [
+      "rng-self-test"
+    ]
+  },
+  "installation": {
+    "installed": true,
+    "readback_verified": true,
+    "evidence": "docs/evidence/v0.2.30-device-install/install.json",
+    "protected_assets": "All11 actual payload hashes verified in full physical backup; app-only writes; journal/table verified unchanged before boot. Existing selector already selected OTA0."
+  },
+  "checks": {
+    "host_tests": 753,
+    "host_executables": 138,
+    "host_evidence": "docs/evidence/v0.2.30-shared-runtime/host-checks.json",
+    "standalone_tests": 40,
+    "standalone_evidence": "docs/evidence/v0.2.30-shared-runtime/standalone-checks.json",
+    "native_smoke_passed": true,
+    "native_smoke_scope": "ROM hash readback of exact app envelope and two fresh mapped-ELF/table/nonce boots with native crypto known-answer self-test and healthy startup counters. Gameplay/menu/feature/FPS/optical/audio acceptance not performed.",
+    "native_evidence": "docs/evidence/v0.2.30-device-install/native-checks.json",
+    "full_native_suite_passed": false,
+    "final_volume_percent": 100,
+    "final_credits": 0,
+    "final_auto": 0,
+    "final_screen": "Splash"
+  },
+  "performance": {
+    "sustained_30_fps_established": false,
+    "scope": "No motion/FPS/audio/optical acceptance performed in this installation/boot check."
+  },
+  "limits": [
+    "Complete original ordinary-win renderer/continuation takeover, feature cinematics, lighting and audio timing remain unfinished.",
+    "Original server probability/reel configuration and full numeric paytable parity remain unverified.",
+    "Host renders and boot counters do not prove full native performance or original GPU/optical identity."
+  ],
+  "evidence_sha256": {
+    "docs/evidence/v0.2.30-device-install/README.md": "0264d8ad52b8ca3b378133e5d328ea1a74c96657c8bd6490e84adfcb6cf2b79b",
+    "docs/evidence/v0.2.30-device-install/install-adapter.py": "79b4d92dc5997b306df6eea9010e3844cd296941d4f5c703b8a7fc3d6d6b86f1",
+    "docs/evidence/v0.2.30-device-install/install-plan.json": "025d9799a77f18fd82ed6dff2b6af271746b11531562e2de549b68cfbb04b0fe",
+    "docs/evidence/v0.2.30-device-install/install.json": "958398490a1cb69be14713f28ae413028ab8e79de8edebd325c2f4aac33a85cd",
+    "docs/evidence/v0.2.30-device-install/install.log": "f83d4c501c64d5a5c2e424167cfef57ff530bc61afb0b34cd647c3d1623ab8fc",
+    "docs/evidence/v0.2.30-device-install/native-boot.log": "36859517414c920f3b180f6bff7df9b2b4141b902f45c2450cbabceb6b4d38e9",
+    "docs/evidence/v0.2.30-device-install/native-checks.json": "958f292fdd00680127557c410ca9070a81818e159205b72f99b588a316e6386d",
+    "docs/evidence/v0.2.30-device-install/preflight.json": "5a2a844f823ebbaadf3b9372151e21b8667b1696aa3f06fb05d1eec4d645fed9"
+  }
+}

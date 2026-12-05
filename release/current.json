@@ -168,11 +168,11 @@
   },
   "record_role": "Tenth-version offline development preview; no20 device installation or native pass. Last verified18 device record remains separate.",
   "latest_device": {
-    "version": "0.2.18",
+    "version": "0.2.30",
     "installed": true,
     "readback_verified": true,
-    "firmware_sha256": "3befa08da6faf8c4ddfa0186bba5959b1abf78beb17149e0869bcee7af7d4b8f",
-    "evidence": "release/development-v0.2.18.json"
+    "firmware_sha256": "b37aafd5854ef7b5eb1ae8f340e54cbfebdbe2d7fd99f4a3d866c09805815638",
+    "evidence": "release/development-v0.2.30.json"
   },
   "evidence_sha256": {
     "docs/evidence/v0.2.30-shared-runtime/README.md": "950bb26bec1891ff6d18b55426e649e75495468dd6eea793512ad17cac149fb7",

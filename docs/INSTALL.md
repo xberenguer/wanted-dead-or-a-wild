@@ -31,4 +31,4 @@ cd release/flasher-v0.2.20
 shasum -a 256 -c FLASHER-SHA256SUMS
 ```
 
-Packaging checks the committed source fingerprints and all assets, builds the ESP-IDF partition sector from the recorded CSV, and generates an OTA selector for slot zero. It builds files locally without connecting to USB. The current development build is compiled and host-validated but has not been installed or tested on hardware. The historical [v0.2.18 readback](evidence/v0.2.18-menu-results/install.json) covers that earlier app-only installation; it is not v0.2.20 or first-install acceptance.
+Packaging checks the committed source fingerprints and all assets, builds the ESP-IDF partition sector from the recorded CSV, and generates an OTA selector for slot zero. It builds files locally without connecting to USB. The current v0.2.30 app is installed/readback verified on the existing Waveshare, with two fresh-start checks. All11 installed asset payloads already matched the release; only the app was rewritten. [Current device evidence](evidence/v0.2.30-device-install/README.md). Full native gameplay/performance/audio acceptance and a physical first-install test remain pending.

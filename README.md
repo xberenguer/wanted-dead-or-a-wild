@@ -6,9 +6,11 @@ Offline Rust, play-money recreation for the **Waveshare ESP32-S3-Touch-AMOLED-1.
 
 [Recordings](#animated-gameplay) · [Controls](#controls) · [Credits](#start-and-add-simulated-credits) · [Reels](#reels-stakes-and-vs) · [Bonuses](#bonus-features) · [Settings](#autoplay-menus-and-saves) · [RTP](#mathematics) · [Build](#build-from-source)
 
+**Device status:** v0.2.30 installed and readback verified on 2026-12-05. Both restart checks began with zero credits/history, no active free spins and autoplay off. Saved preferences are retained. [Device evidence](docs/evidence/v0.2.30-device-install/README.md).
+
 ## Animated gameplay
 
-Fresh v0.2.30 silent desktop recordings using the game's Rust engine. These are host renders; physical testing of this build is pending. [Recording details](docs/media/animations.json).
+Fresh v0.2.30 silent desktop recordings using the game's Rust engine. These are host renders. The matching build is now installed/readback verified on the Waveshare, with two fresh-start checks; full gameplay, audio and performance acceptance remain pending. [Recording details](docs/media/animations.json).
 
 | Normal paid spins — 12 s | Purchased Duel at Dawn — 22 s |
 |---|---|
@@ -128,7 +130,7 @@ This silent desktop recording shows one continuous purchased-Duel result/return 
 |---|---|---|
 | ![Desktop Train result](docs/media/v0.2.30-host/result-train.png) | ![Desktop Duel result](docs/media/v0.2.30-host/result-duel.png) | ![Desktop Dead result](docs/media/v0.2.30-host/result-dead.png) |
 
-The menu, Settings and result images above are current desktop previews from the Rust engine; the purchases and settled results are recorded in their [provenance](docs/media/v0.2.30-host/manifest.json). Earlier native images keep their own version labels. Physical testing of the current development build is pending. [Build and acceptance details](release/current.json).
+The menu, Settings and result images above are current desktop previews from the Rust engine; the purchases and settled results are recorded in their [provenance](docs/media/v0.2.30-host/manifest.json). Earlier native images keep their own version labels. Installation and fresh-boot checks pass; full physical gameplay, audio and performance acceptance remain pending. [Build and acceptance details](release/current.json).
 
 ## Mathematics
 
