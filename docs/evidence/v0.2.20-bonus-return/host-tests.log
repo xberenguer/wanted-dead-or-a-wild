@@ -8,6 +8,56 @@ warning: unused import: `self`
   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
 warning: `wanted-round` (test "numeric_alignment") generated 1 warning (run `cargo fix --test "numeric_alignment" -p wanted-round` to apply 1 suggestion)
+warning: constant `ALIGNMENT` is never used
+  --> tests/../firmware/src/reel_owner.rs:17:11
+   |
+17 | pub const ALIGNMENT: usize = core::mem::align_of::<Arena>();
+   |           ^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `MEMORY_BYTES` is never used
+  --> tests/../firmware/src/reel_owner.rs:18:11
+   |
+18 | pub const MEMORY_BYTES: usize = core::mem::size_of::<Arena>();
+   |           ^^^^^^^^^^^^
+
+warning: fields `draws` and `scope` are never read
+  --> tests/../firmware/src/reel_owner.rs:27:5
+   |
+25 | pub struct Owner<'a> {
+   |            ----- fields in this struct
+26 |     model: &'a mut Retained<OBJECTS, 17>,
+27 |     draws: &'a mut [depth::Draw; 35],
+   |     ^^^^^
+28 |     scope: &'a mut [Handle; OBJECTS],
+   |     ^^^^^
+
+warning: methods `invalidate` and `frame` are never used
+   --> tests/../firmware/src/reel_owner.rs:120:12
+    |
+ 34 | impl<'a> Owner<'a> {
+    | ------------------ methods in this implementation
+...
+120 |     pub fn invalidate(&mut self) {
+    |            ^^^^^^^^^^
+...
+154 |     pub fn frame<'s, D: RenderAssets + Copy>(
+    |            ^^^^^
+
+warning: function `camera` is never used
+   --> tests/../firmware/src/reel_owner.rs:174:4
+    |
+174 | fn camera() -> depth::Camera {
+    |    ^^^^^^
+
+warning: function `parent` is never used
+   --> tests/../firmware/src/reel_owner.rs:186:4
+    |
+186 | fn parent() -> depth::Parent {
+    |    ^^^^^^
+
+warning: `wanted-round` (test "reel_vs_firmware_owner") generated 6 warnings
 warning: methods `run`, `generation`, and `id` are never used
   --> tests/../src/win_sequence.rs:54:12
    |
@@ -66,62 +116,12 @@ warning: value assigned to `g` is never read
     = help: maybe it is overwritten before being read?
 
 warning: `wanted-round` (test "win_events") generated 2 warnings
-warning: constant `ALIGNMENT` is never used
-  --> tests/../firmware/src/reel_owner.rs:17:11
-   |
-17 | pub const ALIGNMENT: usize = core::mem::align_of::<Arena>();
-   |           ^^^^^^^^^
-   |
-   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-warning: constant `MEMORY_BYTES` is never used
-  --> tests/../firmware/src/reel_owner.rs:18:11
-   |
-18 | pub const MEMORY_BYTES: usize = core::mem::size_of::<Arena>();
-   |           ^^^^^^^^^^^^
-
-warning: fields `draws` and `scope` are never read
-  --> tests/../firmware/src/reel_owner.rs:27:5
-   |
-25 | pub struct Owner<'a> {
-   |            ----- fields in this struct
-26 |     model: &'a mut Retained<OBJECTS, 17>,
-27 |     draws: &'a mut [depth::Draw; 35],
-   |     ^^^^^
-28 |     scope: &'a mut [Handle; OBJECTS],
-   |     ^^^^^
-
-warning: methods `invalidate` and `frame` are never used
-   --> tests/../firmware/src/reel_owner.rs:120:12
-    |
- 34 | impl<'a> Owner<'a> {
-    | ------------------ methods in this implementation
-...
-120 |     pub fn invalidate(&mut self) {
-    |            ^^^^^^^^^^
-...
-154 |     pub fn frame<'s, D: RenderAssets + Copy>(
-    |            ^^^^^
-
-warning: function `camera` is never used
-   --> tests/../firmware/src/reel_owner.rs:174:4
-    |
-174 | fn camera() -> depth::Camera {
-    |    ^^^^^^
-
-warning: function `parent` is never used
-   --> tests/../firmware/src/reel_owner.rs:186:4
-    |
-186 | fn parent() -> depth::Parent {
-    |    ^^^^^^
-
-warning: `wanted-round` (test "reel_vs_firmware_owner") generated 6 warnings
-    Finished `test` profile [optimized] target(s) in 1m 40s
+    Finished `test` profile [optimized] target(s) in 1m 29s
      Running unittests src/lib.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/wanted_round-08b99e3b7e9f88ab)
 
 running 34 tests
-test crypto_outcomes::controller::tests::a_real_feature_confirmation_and_first_spin_use_the_service ... ok
 test crypto_outcomes::controller::tests::fresh_entropy_failure_at_feature_confirmation_cannot_debit_the_buy ... ok
+test crypto_outcomes::controller::tests::a_real_feature_confirmation_and_first_spin_use_the_service ... ok
 test crypto_outcomes::controller::tests::healthy_navigation_never_reseeds_or_consumes_the_replay_state ... ok
 test crypto_outcomes::controller::tests::primitive_preflight_failure_never_initializes_an_outcome_service ... ok
 test crypto_outcomes::controller::tests::seed_and_startup_draw_failures_boot_unfunded_and_preserve_quiet_preferences ... ok
@@ -179,8 +179,8 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
      Running tests/animation_decode.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/animation_decode-7d2cb97cfc9ea5ca)
 
 running 7 tests
-test every_frame_draw_preserves_transparency_and_canvas_sentinels ... ok
 test every_original_timeline_frame_matches_independent_python_decode ... ok
+test every_frame_draw_preserves_transparency_and_canvas_sentinels ... ok
 test negative_and_outside_image_coordinates_are_clipped_without_other_writes ... ok
 test oversized_win_effects_respect_the_reel_stencil_and_leave_hud_untouched ... ok
 test thirty_five_fps_timeline_includes_repeated_indices_and_holds_the_end ... ok
@@ -202,7 +202,7 @@ test literal_component_after_nonfinite_and_negative_delays_match ... ok
 test timers_survive_early_symbol_resolution_and_stale_tokens_cannot_complete_a_new_cell ... ok
 test original_present_symbol_metrics_activity_races_and_reentrant_callbacks_match ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
      Running tests/animation_starts.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/animation_starts-1052635558d21b75)
 
@@ -221,13 +221,13 @@ test actual_appended_clips_mix_without_exceeding_user_two_percent_peak ... ok
 test delayed_flute_requires_explicit_cancel_not_a_phase_change ... ok
 test g711_mulaw_matches_published_reference_extrema_and_zero_codes ... ok
 test invalid_clips_are_rejected_and_voice_pressure_preserves_looping_rumble ... ok
-test appended_reference_fx_are_byte_exact_in_bounds_and_match_asset_header ... ok
+test mode_intro_uses_reference_half_second_delay_and_is_not_duplicated ... ok
 test overlapping_effects_are_preserved_instead_of_restarting_one_voice ... ok
 test polyphony_cannot_raise_the_prior_output_ceiling_or_resume_muted_old_effects ... ok
-test mode_intro_uses_reference_half_second_delay_and_is_not_duplicated ... ok
 test reference_cue_gains_scale_source_amplitude_before_global_volume ... ok
 test rumble_loops_during_spin_then_stops_on_reels_end ... ok
 test win_count_loop_stops_when_award_is_skipped_or_completed ... ok
+test appended_reference_fx_are_byte_exact_in_bounds_and_match_asset_header ... ok
 
 test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
@@ -256,13 +256,13 @@ running 2 tests
 test finite_remaining_count_keeps_the_same_icon_without_an_extra_counter ... ok
 test autoplay_stop_and_finishing_status_follow_the_real_app_without_moving_money_fields ... ok
 
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
 
      Running tests/bonus_buy_ui.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/bonus_buy_ui-2292e9f269b57d60)
 
 running 9 tests
-test a_changed_quote_requires_new_confirmation_and_never_buys_a_different_stake ... ok
 test balance_and_round_gates_are_rechecked_at_final_confirmation ... ok
+test a_changed_quote_requires_new_confirmation_and_never_buys_a_different_stake ... ok
 test bet_controls_reprice_the_card_without_wrapping_at_either_endpoint ... ok
 test feature_cards_quote_the_live_stake_and_only_confirmed_purchases_debit_once ... ok
 test changed_bet_updates_both_displayed_stake_and_feature_price ... ok
@@ -277,8 +277,8 @@ test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 running 10 tests
 test every_single_bit_change_refuses_proof_and_never_forwards_control ... ok
-test every_truncated_prefix_is_inert_and_timeout_recovers ... ok
 test failed_probe_is_explicit_and_cannot_look_like_an_active_proof ... ok
+test every_truncated_prefix_is_inert_and_timeout_recovers ... ok
 test idle_binary_bytes_are_always_inert_and_other_controls_are_unchanged ... ok
 test mapped_elf_reader_observes_runtime_bytes_instead_of_initializer ... ok
 test record_has_actual_facts_and_exact_fresh_nonce_without_user_text_echo ... ok
@@ -287,7 +287,7 @@ test unknown_header_with_valid_crc_refuses_and_quarantines_printables ... ok
 test wrapping_timeout_and_late_byte_without_expire_are_fail_closed ... ok
 test thousand_independent_planner_frames_decode_exact_nonce_once ... ok
 
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
      Running tests/bounded_art.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/bounded_art-b7e95f32d6e3dfb5)
 
@@ -295,7 +295,7 @@ running 2 tests
 test nonfinite_huge_underflow_and_signed_zero_coordinates_keep_original_results ... ok
 test certified_texels_and_transparency_match_reference_near_every_static_pixel_boundary ... ok
 
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 
      Running tests/compact_credits.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/compact_credits-2fb33e74a691b15d)
 
@@ -326,17 +326,17 @@ running 2 tests
 test source_fixture_coordinates_and_live_reel_translation_are_separate ... ok
 test genuine_logo_and_overlapped_footer_survive_all_rolling_stages_on_both_buffers ... ok
 
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
 
      Running tests/compact_hud.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/compact_hud-97f2fd701f38fdd0)
 
 running 8 tests
-test base_fields_are_independent_and_feature_only_values_do_not_leak_into_base_win ... ok
 test all_features_show_accumulated_total_and_the_source_free_spin_counter ... ok
+test base_fields_are_independent_and_feature_only_values_do_not_leak_into_base_win ... ok
 test burger_free_footer_fits_the_round_panel_and_existing_partial_transfer ... ok
 test direct_partial_hud_updates_equal_full_frames_for_all_modes_and_stakes ... ok
-test every_stake_has_equal_wider_money_fields_and_max_values_stay_inside_them ... ok
 test ordinary_money_and_every_selectable_bet_keep_native_16px_glyphs ... ok
+test every_stake_has_equal_wider_money_fields_and_max_values_stay_inside_them ... ok
 test returning_to_base_clears_the_complete_free_spins_badge_from_original_background ... ok
 test original_menu_icon_asset_is_not_sampled_and_its_old_area_now_contains_balance ... ok
 
@@ -375,7 +375,7 @@ test invalid_required_art_never_constructs_a_compact_view_and_reload_never_expos
 test synthetic_native_background_keeps_opaque_key_at_every_origin_and_scale_matches_legacy ... ok
 test every_retained_raster_cache_fallback_rescale_and_clip_matches_frozen_full_renderer ... ok
 
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.93s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.92s
 
      Running tests/compact_vs_spans.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/compact_vs_spans-c65c8f7008889b70)
 
@@ -383,7 +383,7 @@ running 2 tests
 test skipping_only_provably_covered_static_ink_preserves_the_complete_reel_composition ... ok
 test full_compositor_pixels_match_frozen_preoptimization_baseline ... ok
 
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.34s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.35s
 
      Running tests/countup.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/countup-37923af5e3320e03)
 
@@ -457,15 +457,15 @@ test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
      Running tests/credits_display.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/credits_display-491ffdf671a0b813)
 
 running 7 tests
-test all_focus_rows_keep_four_integer_digits_and_the_first_increment_has_no_jump ... ok
 test cents_dollars_and_wider_amounts_have_correct_adapted_places ... ok
+test all_focus_rows_keep_four_integer_digits_and_the_first_increment_has_no_jump ... ok
 test display_helpers_do_not_mutate_the_draft_or_credit_backend ... ok
 test credit_editor_and_first_increment_keep_the_same_card_and_digit_geometry ... ok
 test every_source_digit_index_underlines_its_actual_displayed_place ... ok
 test selected_actions_have_a_slim_dark_outline_green_fill_and_no_side_arrows ... ok
 test funded_balances_keep_normal_currency_format_and_fit_the_circle ... ok
 
-test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
      Running tests/credits_editor.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/credits_editor-9f11ada4faae65f9)
 
@@ -552,7 +552,7 @@ running 2 tests
 test resident_source_art_matches_independent_plate_and_keeps_base_offsets ... ok
 test corrupt_or_truncated_native_appendices_fail_before_any_drawing ... ok
 
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 
      Running tests/gpu_artwork.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/gpu_artwork-1f8b87ec5fe58b7c)
 
@@ -560,7 +560,7 @@ running 2 tests
 test sampler_rejects_unsupported_inputs_and_preserves_texel_errors ... ok
 test original_preblend_float_words_and_complete_blended_artwork_match ... ok
 
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 
      Running tests/gpu_blend.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/gpu_blend-4381187d16b38144)
 
@@ -604,8 +604,8 @@ test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
      Running tests/gpu_profile_rows.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/gpu_profile_rows-f854b97fb0fa1bda)
 
 running 3 tests
-test every_admitted_captured_callback_and_sink_error_matches_frozen_profile ... ok
 test maximum_extent_extreme_scissors_and_empty_spans_match ... ok
+test every_admitted_captured_callback_and_sink_error_matches_frozen_profile ... ok
 test replayable_geometry_and_extreme_uv_errors_match ... ok
 
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
@@ -633,9 +633,9 @@ running 6 tests
 test engine_waits_for_authored_bounces_before_reveal_and_latches_spin_speed ... ok
 test explicit_quick_stop_preserves_the_chosen_result_and_debits_only_once ... ok
 test first_start_frame_keeps_the_previous_display_and_lands_all_five_result_rows ... ok
-test bonus_modes_keep_the_same_authored_motion_and_capped_results ... ok
 test motion_extension_preserves_previous_grid_latched_speed_and_two_percent_volume ... ok
 test pre_motion_v1_saves_load_without_losing_credits_or_low_volume ... ok
+test bonus_modes_keep_the_same_authored_motion_and_capped_results ... ok
 
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
@@ -673,7 +673,7 @@ test natural_gate_pauses_before_show_and_committed_shader_fields_then_resumes_sa
 test repeated_ends_match_original_cancellation_callbacks_and_captured_material_updates ... ok
 test actual_line_actor_draws_match_all_140_independent_original_png_rasters_without_clock_changes ... ok
 
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.96s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.95s
 
      Running tests/menu_result.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/menu_result-2098306521495332)
 
@@ -697,7 +697,7 @@ test bad_routes_missing_bytes_and_nonfinite_coordinates_fail_without_substitute_
 test checked_frame_ordinals_survive_cache_restore_and_reject_other_sticky_art ... ok
 test actual_retained_animations_use_their_current_real_art_in_shader_fetches ... ok
 
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
      Running tests/native_reel_capacity.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/native_reel_capacity-50994e2841e1b79e)
 
@@ -754,7 +754,7 @@ running 2 tests
 test every_rgb565_value_preserves_key_and_color_on_aligned_and_odd_sources ... ok
 test all_17_native_sprites_both_backings_cache_and_clipping_are_identical ... ok
 
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
 
      Running tests/number_text.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/number_text-6a25c037e8ff13d1)
 
@@ -772,7 +772,7 @@ running 2 tests
 test actual_firmware_prefix_and_all_glyph_slots_have_the_required_word_alignment ... ok
 test unaligned_byte_fallback_matches_word_reads_at_authentic_live_and_final_poses ... ok
 
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
 
      Running tests/outcome_random.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/outcome_random-ff4072d6f53a4a4c)
 
@@ -829,8 +829,8 @@ test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
      Running tests/preferences_persistence.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/preferences_persistence-8b4a53610cea9b84)
 
 running 17 tests
-test changing_game_session_and_transient_controls_never_changes_the_projection ... ok
 test canonical_payload_is_fixed_game_zero_without_mutating_the_live_app ... ok
+test changing_game_session_and_transient_controls_never_changes_the_projection ... ok
 test error_at_or_after_outer_crc_boundary_then_revert_repairs_actual_durable_settings ... ok
 test each_of_the_nine_durable_choices_triggers_one_compatible_write ... ok
 test every_legacy_stake_migrates_by_amount_and_all_current_stakes_roundtrip ... ok
@@ -893,8 +893,8 @@ test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
      Running tests/reel_vs_contracts.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/reel_vs_contracts-c3dbd191438008f5)
 
 running 4 tests
-test old_attention_resolver_after_closed_cycle_cannot_resolve_new_stop_future ... ok
 test actual_holder_lifetime_group_disposal_and_no_wild_replacement ... ok
+test old_attention_resolver_after_closed_cycle_cannot_resolve_new_stop_future ... ok
 test quick_stop_protocol_keeps_delayed_actions_and_no_teleport ... ok
 test real_callback_raw_current_view_mask_and_no_reset_completion ... ok
 
@@ -958,7 +958,7 @@ test direct_compositor_rejects_unowned_pass_stencil_and_target_before_writing ..
 test wrong_bindings_depth_and_sink_errors_are_explicit ... ok
 test source_static_regular_and_partial_alpha_art_keep_exact_samples_and_order ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.76s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.80s
 
      Running tests/render_copy_mask.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/render_copy_mask-007450e4948cc1c0)
 
@@ -969,13 +969,13 @@ test native_copy_preserves_every_rgb565_bit_pattern_including_the_transparency_k
 test round_mask_matches_the_original_squared_distance_for_every_framebuffer_pixel ... ok
 test complete_frames_match_an_independent_byte_decode_and_original_circle_predicate ... ok
 
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 
      Running tests/render_hud.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/render_hud-7e3af89be3bd87cf)
 
 running 8 tests
-test base_fields_are_independent_and_feature_only_values_do_not_leak_into_base_win ... ok
 test all_features_show_accumulated_total_and_the_source_free_spin_counter ... ok
+test base_fields_are_independent_and_feature_only_values_do_not_leak_into_base_win ... ok
 test burger_free_footer_fits_the_round_panel_and_existing_partial_transfer ... ok
 test every_stake_has_equal_wider_money_fields_and_max_values_stay_inside_them ... ok
 test direct_partial_hud_updates_equal_full_frames_for_all_modes_and_stakes ... ok
@@ -998,8 +998,8 @@ test reference_sprite_does_not_write_outside_its_cell_or_transparent_background 
 test rolling_reels_do_not_slice_opaque_pixels_at_fixed_row_boundaries ... ok
 test scaled_sprite_scissor_contains_every_write_including_negative_origins ... ok
 test source_train_backing_has_no_sticky_position_holes ... ok
-test dynamic_game_updates_match_full_frames_across_phase_changes_without_spill ... ok
 test sticky_foreground_is_stationary_but_its_transparent_area_keeps_the_moving_backing ... ok
+test dynamic_game_updates_match_full_frames_across_phase_changes_without_spill ... ok
 
 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 
@@ -1019,7 +1019,7 @@ test dialog_curve_and_durations_match_executed_original_source ... ok
 test zero_and_positive_results_leave_at_their_own_presentation_deadline ... ok
 test both_retained_canvases_are_fully_primed_after_the_fade_before_partial_updates ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s
 
      Running tests/rules.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/rules-ae470cb1009701f0)
 
@@ -1197,7 +1197,7 @@ test source_alpha_depth_and_layer_order_matches_both_camera_directions ... ok
 test visibility_static_and_absolute_follow_guards_do_not_invent_a_default_pose ... ok
 test all320_original_world_and_camera_cases_match_the_draw_only_scene_bridge ... ok
 
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
      Running tests/symbol_scene.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/symbol_scene-a64aa7525957bb46)
 
@@ -1206,8 +1206,8 @@ test actual_catalog_and_retained_animators_share_live_materials_and_detached_ove
 test capacity_errors_do_not_evict_or_retarget_live_or_detached_materials ... ok
 test actual_material_null_texture_removes_dimensions_and_all259_source_steps_match ... ok
 test original_direct_child_order_live_flags_and_tracked_reparent_snapshots_match ... ok
-test twenty_one_actual_static_constructions_match_literal_original_factory ... ok
 test scene_arena_initializes_all768_actual_native_object_slots_in_place ... ok
+test twenty_one_actual_static_constructions_match_literal_original_factory ... ok
 
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
@@ -1231,8 +1231,8 @@ test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 running 6 tests
 test actual_catalog_and_retained_animators_share_live_materials_and_detached_overlays ... ok
 test capacity_errors_do_not_evict_or_retarget_live_or_detached_materials ... ok
-test actual_material_null_texture_removes_dimensions_and_all259_source_steps_match ... ok
 test original_direct_child_order_live_flags_and_tracked_reparent_snapshots_match ... ok
+test actual_material_null_texture_removes_dimensions_and_all259_source_steps_match ... ok
 test twenty_one_actual_static_constructions_match_literal_original_factory ... ok
 test scene_arena_initializes_all768_actual_native_object_slots_in_place ... ok
 
@@ -1246,7 +1246,7 @@ test all629_literal_atlas_loader_regions_match_native_texture_keys ... ok
 test retained_animators_project_their_current_material_through_original_atlas_uniforms ... ok
 test all1013_literal_uv_property_and_shader_uniform_cases_match ... ok
 
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
      Running tests/text_fit.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/text_fit-a76787f30d252ece)
 
@@ -1302,7 +1302,7 @@ test actual_resource_draws_match_every_pixel_of_independent_original_png_composi
 test projection_rejects_unrenderable_geometry_and_suppresses_hidden_resources ... ok
 test original_font_hierarchy_measurement_and_live_fit_match_without_placeholder_widths ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 
      Running tests/text_tween.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/text_tween-c1e8cb25c3b00ced)
 
@@ -1324,8 +1324,8 @@ test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
      Running tests/tile_paint.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/tile_paint-8549b7bf996c38d2)
 
 running 3 tests
-test missing_swapped_extra_and_holey_bindings_fail_before_any_fragment ... ok
 test geometry_pixel_and_sink_failures_propagate_without_silent_fallback ... ok
+test missing_swapped_extra_and_holey_bindings_fail_before_any_fragment ... ok
 test real_static_and_partial_alpha_art_keep_all_fragments_tints_and_two_texture_mix ... ok
 
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
@@ -1359,11 +1359,14 @@ test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
      Running tests/volume_controls.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/volume_controls-aee86b24358a2e6e)
 
-running 22 tests
+running 25 tests
 test a_short_physical_chord_never_changes_volume_or_leaks_a_release_tap ... ok
 test canonical_volume_ladder_round_trips_in_nineteen_clicks_each_way ... ok
 test all_percentages_step_to_the_next_or_previous_grid_without_enabling_audio ... ok
 test fresh_boot_defaults_to_ten_and_preserves_every_saved_percentage ... ok
+test overview_hold_auditions_the_existing_button_tick_at_the_selected_volume ... ok
+test every_saved_percentage_is_preserved_until_an_adjustment_and_round_trips ... ok
+test overview_holds_start_at_full_volume_on_every_boot ... ok
 test physical_buttons::tests::chord_latch_survives_repressing_one_button ... ok
 test physical_buttons::tests::exactly_two_seconds_does_not_reset ... ok
 test physical_buttons::tests::hold_and_reset_timers_work_across_clock_wrap ... ok
@@ -1377,13 +1380,13 @@ test physical_buttons::tests::short_bounces_do_not_become_a_tap ... ok
 test physical_buttons::tests::short_chord_consumes_both_taps_and_rearms_after_release ... ok
 test physical_buttons::tests::tap_waits_for_both_debounce_edges_and_fires_once ... ok
 test physical_holds_consume_release_without_a_second_volume_step ... ok
-test every_saved_percentage_is_preserved_until_an_adjustment_and_round_trips ... ok
 test selecting_volume_never_changes_saved_level_or_starts_playback ... ok
 test small_hold_only_returns_to_menu_and_large_hold_only_raises ... ok
 test volume_adjustments_pause_game_state_and_are_persisted_at_one_percent_resolution ... ok
 test volume_percentage_uses_the_full_native_32px_bold_face ... ok
+test overview_volume_feedback_is_temporary_and_does_not_follow_either_continue_button ... ok
 
-test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 
      Running tests/vs_assets.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/vs_assets-2b47f34c4ac21210)
 
@@ -1421,7 +1424,7 @@ running 2 tests
 test skipping_only_provably_covered_static_ink_preserves_the_complete_reel_composition ... ok
 test full_compositor_pixels_match_frozen_preoptimization_baseline ... ok
 
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.36s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.35s
 
      Running tests/win_assets.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/win_assets-68c98f2b2fd354ba)
 
@@ -1435,7 +1438,7 @@ test source_loop_and_start_delay_boundaries_and_clipped_underlay_are_preserved .
 test source_shader_and_world_perpendicular_geometry_are_not_guessed_screen_lines ... ok
 test authentic_sticky_projection_matches_1286_independent_png_rasters ... ok
 
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.37s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.78s
 
      Running tests/win_events.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/win_events-8e8fa0bb0a37ae6e)
 
@@ -1467,7 +1470,7 @@ test sticky_draws_match_the_player_and_reuse_only_the_encountered_decoded_frame 
 test train_composition_keeps_backings_uses_literal_depth_order_and_never_double_ticks ... ok
 test checked_header_rejects_every_changed_identity_byte_even_with_valid_new_crc ... ok
 
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
 
      Running tests/win_groups.rs (/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/host-target/debug/deps/win_groups-b86582d3809aecea)
 

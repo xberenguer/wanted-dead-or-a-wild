@@ -24,7 +24,7 @@ Silent desktop-simulator recordings using the game's Rust engine. [Recording det
 
 | Screen | Large left button | Small right button |
 |---|---|---|
-| Original bonus overview | Tap to continue to zero-credit reels. | Tap to continue. Hold to switch volume in the current source. |
+| Original bonus overview | Tap to continue to zero-credit reels. | Tap to continue. Hold to switch volume between 100% and 10%. |
 | Game | Tap: spin/advance, or open credits at zero. During a duel, accelerate without skipping progress. Hold: toggle infinite autoplay. | Tap or hold: stop autoplay and open Menu, initially on The Great Train Robbery. |
 | Credits | Tap: increment digit or select INSERT/CANCEL. Hold: previous digit. | Tap: next digit/action. Hold: cancel. |
 | Menu | Open highlighted bonus or Settings. | Tap: next of four entries. Hold: return to game. |
@@ -110,7 +110,7 @@ Large-button hold toggles infinite autoplay. It continues through bonus introduc
 
 The four-entry Menu contains The Great Train Robbery, Duel at Dawn, Dead Man’s Hand and Settings. Each new opening starts on the first game; child screens retain their return context. Settings starts on Volume and contains stakes, history, information, brightness, INSERT CREDITS, sound/music and autoplay options. The version sits in the upper-right corner.
 
-Default volume is 10%. Saved levels and mute are restored at startup. On the bonus overview, the current source lets you hold the small button for 100%, then hold again for 10%. Each hold briefly shows the selected percentage and plays a tick when sound is enabled. In the Volume screen, steps are 1% through 10% and 10% above that. Large raises, small lowers, and small hold returns. The published v0.2.18 uses the overview hold to open Menu.
+Default volume is 10%. Saved levels and mute are restored at startup. On the bonus overview, hold the small button for 100%, then hold again for 10%. Each hold briefly shows the selected percentage and plays a tick when sound is enabled. In the Volume screen, steps are 1% through 10% and 10% above that. Large raises, small lowers, and small hold returns.
 
 | First menu selection | Settings, first row |
 |---|---|

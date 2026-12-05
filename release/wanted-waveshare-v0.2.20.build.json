@@ -5,13 +5,13 @@
   "app_slot": "ota0",
   "app_offset": "0x200000",
   "maximum_app_bytes": 5701632,
-  "bytes": 2370096,
+  "bytes": 2371008,
   "requested_features": [],
   "declared_default_features": [
     "rng-self-test"
   ],
-  "app_sha256": "8cbc34103a44a44b3929e82f2e498755292f2e44e23586616fbcaa164bf30054",
-  "elf_sha256": "f9769a573894c5119fb092545b3161215482fbe1c4edd93dd504004c7913aca1",
+  "app_sha256": "5ee063fbda301c067af78888b580f0a2c635152e9df526c9e2de7564624c97ac",
+  "elf_sha256": "7f7daa3b0eab9806cfbfc3c0c5bd41198a7e871905a13b0925f41ff5df100256",
   "source_files": {
     "Cargo.lock": "e6a4a7d3ccb17bc815d8260e9ccf5d437becae656a1de0b2eaa3afc215ac725e",
     "Cargo.toml": "0b6e7d9e20ad0ed87f60197227c502ed3286ba8d332f236ad19eefb9c1c543e6",
@@ -466,7 +466,7 @@
     "src/animation.rs": "4ad722c5110c354c218f670d734f854915149646a7efeeb253551ec60b6c1667",
     "src/animation_presentation.rs": "2579bb944457d1bd6518b40f8da0020bde13d3dcdac498c469391a8cd5aae376",
     "src/animation_starts.rs": "0513224f8fba851308f238b5ff7dce26cea95f60fe0c040830ba1ac78dfd6997",
-    "src/app.rs": "2c5bd81957f6d091f0c688616cdda9a155fce16446851aeace5bdca5dce740e7",
+    "src/app.rs": "1eb13dd1d6958e0a7504d04c4bc5a5f75ea22594c15dd131b4ca0738559f492b",
     "src/asset_bank.rs": "47b3c787d31b38c48632404827e6c52e71967147a4f0e036e9417fd51b5e63e0",
     "src/asset_view.rs": "0bf70df8bb3ca3d50ee06b4e21368a70bb00f1ae110b0a0eea859df487c2c0c3",
     "src/assets.rs": "44a65086d09d0326c960faaf89e3b66f065fb3849e90d5c41d05611f1b0f7df3",
@@ -476,7 +476,7 @@
     "src/countup.rs": "9e12cad31aabe91a93d885db30719bf1d9c70d79784c859e44635a52cece968e",
     "src/countup_assets.rs": "abdb77a60600e9616e1d914243fadc84969a44b2c99d2edb65d7d9f144039483",
     "src/credits.rs": "f089937c1db9805c9f6e19442b8ef0a2766a7c005546166a87ae40d0a4c45f65",
-    "src/crypto_outcomes/controller.rs": "cb1d1eabd14c8b565c954e7c764c34b4649a81fcd8c6dbc673dc4b2ec1f8389f",
+    "src/crypto_outcomes/controller.rs": "cb0e871db826e821e7f62bcf8fe4f080d1a2a61e540ad4ef03a4241c98365c17",
     "src/crypto_outcomes.rs": "e8e9aa1cc874f36a8c564b7ce34e7b8a137ce740600ea7164a269c97147fe562",
     "src/duel.rs": "6b49520a38510a5fe8beeb4b8f3a7e4bc705cf87307da24d78003cbfd333657b",
     "src/feature_art.rs": "61a2c6f57edc8a8caa007239d601c18c8d80c95108e18ca7f516bfadebb0043e",
@@ -508,7 +508,7 @@
     "src/reel_vs/native.rs": "b3078122d64fa997c964d65638994d2c0c7316c5c46c4695212b90c388d75e15",
     "src/reel_vs/quick_stop.rs": "c4ae796705ea1c5c50986e8c60bd6c02d2499b55c1ec77d7de29979c315c93f6",
     "src/reel_vs/render_bridge.rs": "5189c70fd47829241e21e02f8f3227fa4fc0417df3471593fed0d833479e6b3f",
-    "src/render.rs": "339dce3a9f63747bb9115d290c74d892cefebca757e7fd2c315a349049e293de",
+    "src/render.rs": "1e11a96263cbfb4426125b5e43463a3b394eaaf103c60e90408b4e65b231146b",
     "src/renderer_admission/generated.rs": "0afbf5b61fbcc97bf8a844d2f55d68f7da7b7ad3064c37fd2b15815eaa3431e1",
     "src/renderer_admission/mod.rs": "70cb1b79d8c51b4a101c5ccb8cd69ffb8474698db6ed7ef5eb4d79b29e96874a",
     "src/save.rs": "81fd7637cc2ca33354fc459c7ef4f54489f6d8b1a706d49a380125fa7fa3da20",
@@ -608,7 +608,7 @@
     "--elf-sha256-offset",
     "0xb0",
     "-o",
-    "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/release/.wanted-image-2yznvoad/wanted-waveshare-v0.2.20.bin",
+    "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/outputs/wanted-round/release/.wanted-image-wii8yn8l/wanted-waveshare-v0.2.20.bin",
     "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/feature-exit/sdk-target/xtensa-esp32s3-none-elf/release/wanted-waveshare"
   ],
   "rustc": "rustc 1.97.0-nightly (8ea53bcd7 2026-07-08) (1.97.0.0)\nbinary: rustc\ncommit-hash: 8ea53bcd7257011cbf96f6398551bdc650b04334\ncommit-date: 2026-07-08\nhost: aarch64-apple-darwin\nrelease: 1.97.0-nightly\nLLVM version: 21.1.3\n"

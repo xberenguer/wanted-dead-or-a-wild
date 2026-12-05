@@ -1,7 +1,7 @@
 {
   "passed": false,
   "status": "not_run",
-  "app_sha256": "8cbc34103a44a44b3929e82f2e498755292f2e44e23586616fbcaa164bf30054",
+  "app_sha256": "5ee063fbda301c067af78888b580f0a2c635152e9df526c9e2de7564624c97ac",
   "reason": "Device disconnected; user requested offline development and periodic publication. Host/build observations are not native acceptance.",
   "pending": [
     "Actual20 installation/readback and all-three-feature continuation",

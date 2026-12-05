@@ -4,11 +4,11 @@ The user resumed the goal and explicitly requested continued progress without US
 
 ## Latest checkpoint
 
-Normal20 compiles, with695 Rust tests/122 executables,40 standalone tests,27 source/crypto/math/tool workflow steps and18 release-verifier tests passing. Result entry/flicker comes from19;20 follows original Uc's result removal,500ms fade-out, Base swap and independent500ms restore. Repeated presses are consumed; accepted exit can finish after auto stop without a wager. Scene opacity is applied after VS, with full canvas primes through transition boundaries.
+Normal20 compiles, with698 Rust tests/122 executables,40 standalone tests,27 source/crypto/math/tool workflow steps and18 release-verifier tests passing. Result entry/flicker comes from19;20 follows original Uc's result removal,500ms fade-out, Base swap and independent500ms restore. Repeated presses are consumed; accepted exit can finish after auto stop without a wager. Scene opacity is applied after VS, with full canvas primes through transition boundaries.
 
-Production source `565bf9863cf247da846713a44e2e1d83d499834e`; app2,370,096bytes, SHA256 `8cbc34103a44a44b3929e82f2e498755292f2e44e23586616fbcaa164bf30054`; ELF `f9769a573894c5119fb092545b3161215482fbe1c4edd93dd504004c7913aca1`. [Checkpoint evidence](evidence/v0.2.20-bonus-return/README.md).
+Production source `916a681b4cd2e8c3377ffaf1d6be02b444d930c1`; app2,371,008bytes, SHA256 `5ee063fbda301c067af78888b580f0a2c635152e9df526c9e2de7564624c97ac`; ELF `7f7daa3b0eab9806cfbfc3c0c5bd41198a7e871905a13b0925f41ff5df100256`. [Checkpoint evidence](evidence/v0.2.20-bonus-return/README.md).
 
-The20 record uses explicit compiled-preview acceptance: installed/readback false, native not_run/false. Never borrow the historical18 pass or failed run for20. Five genuine silent host GIFs total77.2seconds, with five current host previews. Recorder snapshot `2711401596ec74273553b30f88f7de5c27415656`. Hardware captures keep their own versions. The next publication remains30 after the20 checkpoint.
+The20 record uses explicit compiled-preview acceptance: installed/readback false, native not_run/false. Never borrow the historical18 pass or failed run for20. Five genuine silent host GIFs total77.2seconds, with five current host previews. Recorder snapshot `916a681b4cd2e8c3377ffaf1d6be02b444d930c1`. Hardware captures keep their own versions. The next publication remains30 after the20 checkpoint.
 
 ## Last verified Wanted installation — v0.2.18
 
@@ -35,13 +35,13 @@ Twelve fresh native framebuffer captures show the completed prefix. Duel/Dead re
 3. Profile complete native motion, full/partial panel transfers, stack/PSRAM and audio together. Sustained 30 FPS and optical/audio acceptance remain unproved.
 4. Finish ordinary win lines/countups, big-win tiers, mascot/fades, Train carriage/rails/focus, collection/Showdown cinematics, background transitions and audio timing.
 5. Retain the balanced local weights and entropy unless deliberately revising them. Probability changes require new complete-paid-round calibration/validation audits. Original server odds remain unavailable; no certification claim.
-6. Make native builds portable and verify a clean-device installer before broader hardware support. This release is app-only for an already prepared layout.
+6. Make native builds portable and verify a clean-device installer before broader hardware support. The published installer carries the full14-payload package for supported, recognized32MB bootloader/layouts; actual20 clean-device acceptance remains pending.
 
 ## Recovery and disk
 
-Keep the exact current18 binary/ELF/build receipt and normal17 rollback pair. Generic `wanted-waveshare.bin` remains historical4 recovery. Preserve flash/journal backups, original assets and the pinned journal inspector. An ordinary update must extend the verified normal v0.2.18 programming envelope; the18 installation adapter expects17 and must not be rerun blindly.
+Keep the compiled20, historical19/18 and normal17 rollback binary/ELF/build-receipt pairs. Generic `wanted-waveshare.bin` remains historical4 recovery. Preserve flash/journal backups, original assets and the pinned journal inspector. An ordinary update must extend the verified normal v0.2.18 programming envelope; the18 installation adapter expects17 and must not be rerun blindly.
 
-Current private work is in `work/feature-exit/`: matched20 firmware binary/ELF/receipt, the verified122-executable archive, native/host build logs, source replay, disk inventories and safe-cleanup records. Its archive SHA256 is `94120a2c9f91a9fed8d2b38c4a235f9a1b1c8aa93514604a958b673b29f2150c`. SDK and host Cargo caches were removed after preserving and verifying artifacts. Historical18 raw device checks and reports remain in `work/menu-fix/`; its superseded host-only archive was removed after validating20. Current18 and rollback17 firmware pairs, all original assets and the pinned inspector remain preserved.
+Current private work is in `work/feature-exit/`: matched20 firmware binary/ELF/receipt, the verified122-executable archive, native/host build logs, source replay, disk inventories and safe-cleanup records. Its archive SHA256 is `fc4da279ed0a69312bfcd7ed47aaf21d57978a7c4552efb5e4c4c349e5b1f03a`. SDK and host Cargo caches were removed after preserving and verifying artifacts. Historical18 raw device checks and reports remain in `work/menu-fix/`; its superseded host-only archive was already removed after an earlier validated replacement. The19 and first-pass20 host-only archives were removed by exact hash after the final698-test archive was verified. Historical18 and rollback17 firmware pairs, all original assets and the pinned inspector remain preserved.
 
 Keep at least10GiB free when safe cleanup can achieve it; observed free space still fluctuates below that target. Do not rebuild completed checks merely for documentation edits. Build monitors stop their own process groups before the configured disk floor.
 

@@ -1,8 +1,8 @@
 {
   "version": "0.2.20",
   "kind": "HOST previews, not native framebuffer captures",
-  "source_commit": "565bf9863cf247da846713a44e2e1d83d499834e",
-  "native_compiled_reference_sha256": "8cbc34103a44a44b3929e82f2e498755292f2e44e23586616fbcaa164bf30054",
+  "source_commit": "916a681b4cd2e8c3377ffaf1d6be02b444d930c1",
+  "native_compiled_reference_sha256": "5ee063fbda301c067af78888b580f0a2c635152e9df526c9e2de7564624c97ac",
   "seed": "0x20261127",
   "constructor": "App::new; funded host constructor at$5000, public button feature purchases; not device boot/funding evidence",
   "trace": "docs/evidence/v0.2.20-bonus-return/host-preview-trace.tsv",

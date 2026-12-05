@@ -8,6 +8,7 @@
 - Apply the scene fade after native VS composition; preserve the adapted money/free-spin HUD. Both retained canvases require full redraws during transitions and a fresh prime before partial updates resume.
 - Keep the v0.2.19 original result entry/flicker. Under the requested immediate-auto policy, zero/nonzero results reach Base readiness at1,250/2,750ms; their independent restore finishes at1,750/3,250ms.
 - Add an unchanged original Uc replay with12 callback events and9 opacity observations. Cover manual/automatic continuation, repeated presses, clock wrap, fault atomicity, untouched outcome words and full/compact composition.
+- Refresh five continuous host GIFs and five full-size host previews for this build. Notify the browser flasher when the release is published.
 - Support explicitly compiled-only development publications without inventing flash/readback/native passes. Retain the separately verified last-device record; package the complete matching browser-flasher payload set at this checkpoint.
 - Native/optical/audio acceptance remains pending while disconnected. Complete ordinary-win presentation, original actor fades/cinematics and sustained30FPS remain unfinished.
 

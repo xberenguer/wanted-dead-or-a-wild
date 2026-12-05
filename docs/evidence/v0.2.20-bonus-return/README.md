@@ -2,7 +2,7 @@
 
 **Not installed or device-tested.** The user requested continued work without USB and publication at every tenth version. Source/build, host validation, publication and native acceptance remain distinct.
 
-Production source: `565bf9863cf247da846713a44e2e1d83d499834e`. Normal application2,370,096bytes, SHA256 `8cbc34103a44a44b3929e82f2e498755292f2e44e23586616fbcaa164bf30054`; matching ELF SHA256 `f9769a573894c5119fb092545b3161215482fbe1c4edd93dd504004c7913aca1`. Default primitive self-test on, diagnostics off,128KiB main-stack reservation unchanged. [Compiler-input receipt](../../../release/wanted-waveshare-v0.2.20.build.json).
+Production source: `916a681b4cd2e8c3377ffaf1d6be02b444d930c1`. Normal application2,371,008bytes, SHA256 `5ee063fbda301c067af78888b580f0a2c635152e9df526c9e2de7564624c97ac`; matching ELF SHA256 `7f7daa3b0eab9806cfbfc3c0c5bd41198a7e871905a13b0925f41ff5df100256`. Default primitive self-test on, diagnostics off,128KiB main-stack reservation unchanged. [Compiler-input receipt](../../../release/wanted-waveshare-v0.2.20.build.json).
 
 ## Changed behavior
 
@@ -11,9 +11,11 @@ Production source: `565bf9863cf247da846713a44e2e1d83d499834e`. Normal applicatio
 - Whole-scene opacity is applied after external native VS composition. The adapted money HUD remains readable. Both retained canvases use full updates during the transition and must be freshly primed before normal partial updates.
 - The19 result entry/flicker remains. Zero/nonzero automatic results reach Base readiness at1,250/2,750ms and finish the independent restore at1,750/3,250ms. The original idle click timeout stays omitted at the user's request.
 
+- Preserve the startup overview volume shortcut: small hold toggles100%/10%, with transient percentage and optional tick; continuing clears the feedback. The regular factory default remains10%.
+
 ## Evidence
 
-695 Rust tests across122 executables,40 standalone firmware tests,27 source/crypto/math/tool workflow steps and18 release-verifier tests passed. The original-source replays include113 result-entry observations plus12 return callback events and9 opacity samples. Tests cover repeated/manual/automatic input, clock wrap, outcome-word isolation, fault atomicity, no-debit boundaries and full/compact frame composition. Existing warnings remain.
+698 Rust tests across122 executables,40 standalone firmware tests,27 source/crypto/math/tool workflow steps and18 release-verifier tests passed. The original-source replays include113 result-entry observations plus12 return callback events and9 opacity samples. Tests cover repeated/manual/automatic input, clock wrap, outcome-word isolation, fault atomicity, no-debit boundaries and full/compact frame composition. Existing warnings remain.
 
 [Original return fixture](../../../tests/fixtures/feature_exit/README.md) · [Original entry fixture](../../../tests/fixtures/feature_result/README.md). These verify source behavior and simulator composition, not original GPU pixels or optical motion. Source payout/entropy/save-format files and all external asset fingerprints remain unchanged. The existing115M-transaction local-model evidence gate remains valid; no new calibration or original server-math identity is claimed.
 
