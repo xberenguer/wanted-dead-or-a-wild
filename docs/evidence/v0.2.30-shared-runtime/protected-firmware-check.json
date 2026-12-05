@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "pairs": [
+    {
+      "version": "0.2.30",
+      "bin": {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/text-storage/artifacts/wanted-waveshare-v0.2.30.bin",
+        "bytes": 5140096,
+        "sha256": "b37aafd5854ef7b5eb1ae8f340e54cbfebdbe2d7fd99f4a3d866c09805815638"
+      },
+      "elf": {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/text-storage/artifacts/wanted-waveshare-v0.2.30.elf",
+        "bytes": 13063760,
+        "sha256": "ad590956ddaad43a1eef152ca134266b6efa152a8c8abefda6b528eece55d800"
+      }
+    },
+    {
+      "version": "0.2.29",
+      "bin": {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/win-actors/artifacts/wanted-waveshare-v0.2.29.bin",
+        "bytes": 5140576,
+        "sha256": "3c91dcea9b6c9a76ec4f8645ec797aa0b8b8aefff570db02738505c18c6e30b9"
+      },
+      "elf": {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/win-actors/artifacts/wanted-waveshare-v0.2.29.elf",
+        "bytes": 13068120,
+        "sha256": "3b574231641228b8e832ea49590394cea0ba24b37cadc30567064ed2677e8bec"
+      }
+    },
+    {
+      "version": "0.2.17",
+      "bin": {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/wrap-up/artifacts/wanted-v0.2.17.bin",
+        "bytes": 1912432,
+        "sha256": "3acaab7c6521ef63967810d2be123cebd4e238863ead8918af404459d8870db0"
+      },
+      "elf": {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/wrap-up/artifacts/wanted-v0.2.17.elf",
+        "bytes": 6189400,
+        "sha256": "a3f3c254a6fa6444206876a1f2f21c3220ce5a29eea5905afc6dd4cec35863f6"
+      }
+    }
+  ],
+  "media_executables": [
+    {
+      "file": "wanted-v030-gameplay-recorder",
+      "sha256": "99808af00d71de865aa96c129c2f1ebbcd1746d026e39e5309b4da10dc4d9f95",
+      "bytes": 5375376
+    },
+    {
+      "file": "wanted-v030-menu-result-preview",
+      "sha256": "f31ffed721cccb438dec8727ac6d54ccb393f81aebeb7a3e0c76a18c60bfad25",
+      "bytes": 10635984
+    }
+  ],
+  "codegen_and_latest_archive_verified": true
+}

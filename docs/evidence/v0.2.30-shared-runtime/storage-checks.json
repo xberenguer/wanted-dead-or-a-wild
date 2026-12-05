@@ -1,0 +1,76 @@
+{
+  "free_after_bytes": 11935662080,
+  "cache_cleanup": {
+    "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/text-storage",
+    "execute": true,
+    "minimum_age_hours": 0.0,
+    "free_before_bytes": 8806313984,
+    "eligible": [
+      {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/text-storage/host-target",
+        "logical_bytes": 1773006246,
+        "last_modified": 1796486913.9580135
+      },
+      {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/text-storage/recorder-target",
+        "logical_bytes": 74705152,
+        "last_modified": 1796486980.1021938
+      },
+      {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/text-storage/codegen-target",
+        "logical_bytes": 209568330,
+        "last_modified": 1796486802.6863937
+      },
+      {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/text-storage/preview-target",
+        "logical_bytes": 85279904,
+        "last_modified": 1796487020.1091409
+      },
+      {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/text-storage/sdk-target",
+        "logical_bytes": 644325909,
+        "last_modified": 1796486878.0862663
+      }
+    ],
+    "removed": [
+      {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/text-storage/host-target",
+        "logical_bytes": 1773006246,
+        "last_modified": 1796486913.9580135
+      },
+      {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/text-storage/recorder-target",
+        "logical_bytes": 74705152,
+        "last_modified": 1796486980.1021938
+      },
+      {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/text-storage/codegen-target",
+        "logical_bytes": 209568330,
+        "last_modified": 1796486802.6863937
+      },
+      {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/text-storage/preview-target",
+        "logical_bytes": 85279904,
+        "last_modified": 1796487020.1091409
+      },
+      {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/text-storage/sdk-target",
+        "logical_bytes": 644325909,
+        "last_modified": 1796486878.0862663
+      }
+    ],
+    "skipped": [],
+    "free_after_bytes": 11540881408,
+    "reclaimed_bytes": 2734567424
+  },
+  "superseded_host_archive": {
+    "removed": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/line-storage/host-executables.tar.gz",
+    "sha256": "16e2ab7714fb46726d2b1e7d6f7b36888baa353d5db2ee58ed74ea4ceb69eb0b",
+    "bytes": 394574862,
+    "replacement": "7c96cd976f37cec603d3e8dd8020cc92355f774931c5cc0e2dc318b8c91c748c",
+    "replacement_tests": 753,
+    "firmware_current_and_rollback_verified": true
+  },
+  "scope": "Only own stopped regenerable caches and exact superseded host-only archive. All firmware/ELF/source/assets/goldens/backups/journals retained. Source exports and current complete753-test archive retained.",
+  "free_after_gib": 11.12
+}

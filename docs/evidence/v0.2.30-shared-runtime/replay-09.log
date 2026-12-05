@@ -1,0 +1,7 @@
+{"passed":true,"cases":243,"bytes":49852,"sha256":"5ed16ff09474de4f45ae54764269e328827a0ead410e17802af4d67f0fd746fe"}
+Original summary/currency replay matches; frozen source fixture unchanged.
+113 original result timing/curve observations matched
+12 original return events and9 opacity observations matched
+126 original actor-entry events/opacity observations across6 normal/turbo cases matched
+{"lossless_source_layers": 6, "independent_full_frames": 24, "pixel_comparisons": 5211744, "pack_bytes": 2724196}
+Source-PNG result header validated; no historical logo goldens rewritten

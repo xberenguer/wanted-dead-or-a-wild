@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "source_commit": "7e1ee297dee3ab599dc2b0d1dc90a236bdbfb0e1",
+  "target": "xtensa-esp32s3-none-elf",
+  "warnings_denied": true,
+  "sizes": {
+    "wanted_bodies_bytes": 11776,
+    "wanted_common_owner_bytes": 36472,
+    "wanted_ends_bytes": 5872,
+    "wanted_legacy_arena_bytes": 77544,
+    "wanted_line_owners_bytes": 240800,
+    "wanted_marks_bytes": 6376,
+    "wanted_mixed_starts_bytes": 17040,
+    "wanted_named_bytes": 113032,
+    "wanted_native_arena_alignment": 8,
+    "wanted_native_arena_bytes": 358432,
+    "wanted_native_resources_bytes": 167856,
+    "wanted_object_bytes": 1040,
+    "wanted_shared_line256_bytes": 152736,
+    "wanted_text_actor_bytes": 4352,
+    "wanted_text_layer_bytes": 189728,
+    "wanted_text_resources_bytes": 872,
+    "wanted_timer_bytes": 25168
+  },
+  "individual_entry_frames_bytes": {
+    "wanted_bodies_bytes": 32,
+    "wanted_bodies_initialize": 32,
+    "wanted_body_begin": 224,
+    "wanted_body_next": 1456,
+    "wanted_common_owner_bytes": 32,
+    "wanted_eager_target": 48,
+    "wanted_ends_bytes": 32,
+    "wanted_legacy_arena_bytes": 32,
+    "wanted_line_owners_bytes": 32,
+    "wanted_marks_bytes": 32,
+    "wanted_mixed_duration": 32,
+    "wanted_mixed_starts_bytes": 32,
+    "wanted_named_bytes": 32,
+    "wanted_native_arena_alignment": 32,
+    "wanted_native_arena_bytes": 32,
+    "wanted_native_initialize": 48,
+    "wanted_native_observe": 32,
+    "wanted_native_resources_bytes": 32,
+    "wanted_native_update": 32,
+    "wanted_object_bytes": 32,
+    "wanted_shared_line256_bytes": 32,
+    "wanted_target_reset": 48,
+    "wanted_text_actor_bytes": 32,
+    "wanted_text_layer_bytes": 32,
+    "wanted_text_resources_bytes": 32,
+    "wanted_timer_bytes": 32
+  },
+  "artifacts": {
+    "wanted_text_storage_codegen-fed2ac484dd085f1.s": {
+      "bytes": 1043487,
+      "sha256": "c8bc2e73a7ed37b45373dd6886f090eec596e8bbb6cc0c4497caa7dfc9846f2f"
+    },
+    "libwanted_text_storage_codegen-fed2ac484dd085f1.rlib": {
+      "bytes": 320332,
+      "sha256": "6905adf3e0dddf480e2e19bde82acf0a66dbb4e1bd1ef9a1e4c1a89a30409f21"
+    },
+    "libwanted_round-44bafaa098bc16dc.rlib": {
+      "bytes": 30520502,
+      "sha256": "cdc88f1b736ee47a8fb77ccd19da7588d3149d2b3d4208401314d837351b756c"
+    }
+  },
+  "proposed_additional_runtime_bytes_512": 533232,
+  "historical_planning_remainder_bytes": 610840,
+  "planning_slack_before_remaining_glue_bytes": 77608,
+  "scope": "Actual native owner compiled, common controllers explicit planning capacities. Not full WinArena/parent/material/renderer/stack admission, physical memory measurement or FPS."
+}

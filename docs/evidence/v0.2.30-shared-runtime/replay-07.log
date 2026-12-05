@@ -1,0 +1,3 @@
+Actual font/hierarchy/fitting source: 126 cases, 6957 frames, 2390467 bytes
+Independent original-PNG CPU composites: 17 frames, 217156 pixels each
+{"passed": true, "cases": 126, "resource_frames": 6957, "pixel_frames": 17, "pixels_per_frame": 217156, "resource_sha256": "c25064852fe853ce607b5f697f79273c1eacd915b1bd9af086a3d32d44497ed3", "frozen_fixture_written": false}

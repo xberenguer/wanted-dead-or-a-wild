@@ -1,12 +1,16 @@
 # Changelog
 
-## Unreleased — preparing v0.2.30
+## v0.2.30 — shared source-animation storage and fade rendering
 
-- Add a shared payline-material arena while keeping the same actor/tween state machine, source callbacks, queues, eight simultaneous end joins and actual update snapshots. Reserve selected materials only; retain detached and removed tails until explicit release.
-- Reject capacity exhaustion before replacing the old mapping. Roll back only a new reservation if an old actor cannot accept another removal join. Preserve timer/snapshot leases and reject stale release handles.
-- Match the unchanged378-case original ownership corpus in both dense and shared storage. Add21 independently exported original-JavaScript full-grid stress cases with1680 frames and1253 callback snapshots, covering all60 materials per actor and240 retained material leases. The15-path table is a declared native input, not proof of original server gameInfo identity.
-- Reduce the target32-actor line arena from721312bytes to240800bytes with512 shared materials, or152736bytes with256. Both keep32 actor slots; full game lifetime/capacity admission remains open. No normal firmware renderer takeover is claimed.
-- Pass750 tests across137 executables, original-source replay and warnings-denied no_std code generation. [Source checkpoint and limits](docs/evidence/v0.2.30-line-storage/README.md). Text storage, full runtime memory/stack admission, live win consumers,30 firmware/media/documentation packaging and GitHub publication remain in progress. No new flash or physical FPS evidence.
+- Publish the21–30 source checkpoint with the original cabinet/reel result fades and exact RGB565 fade optimization. Retain real feature scenery behind result countups and return transitions. Host CPU evidence is separate from device FPS.
+- Include source win-parent/phase traversal, named and tween bodies, original per-cell/global recipes, property binding and original callback/lifetime tests. Normal starts, parent consumers, attachment/Spine materials, renderer takeover and Game continuation remain unfinished; ordinary awards still use the existing timeout/highlight cycle.
+- Connect normal retained scene/target lifetimes and named animator update/cancel. Preserve pool-reuse identities, blank holders, independent per-symbol descriptor speeds, reset/cache order and reentrant eager completion boundaries. Missing actor receivers fail closed.
+- Share line materials without reducing32 actor slots or8 simultaneous end joins. Match378 earlier original ownership cases plus21 full-grid cases with all60 materials per actor and240 retained material leases. Capacity failures preserve older actors, timers and captured updates.
+- Pack optional tween axes into exact value/mask records and share four slots across each channel's ordered active/scheduled queues. Preserve the existing admission limit, float bits, delays, cached starts, cancellation/finish, shifted-entry skips and raw future order. Compact queued text callbacks using immutable registration/input metadata and captured transforms; keep all8 queue entries and original fitting/number behavior.
+- On S3, reduce each property Object3472→1040bytes, the actual normal reel arena436256→358432bytes, and the proposed32-text layer300320→189728bytes. A512-material line arena uses240800bytes. Preliminary controller arithmetic leaves77608bytes before remaining integration glue; complete runtime/lifetime/stack admission and native performance remain open.
+- Pass753 Rust tests/138 executables,40 standalone firmware checks,34 source/crypto/math/tool workflow steps and18 release-verifier tests. Compile normal5,140,096-byte firmware with561,536bytes of app-slot space left. Payout, entropy, save format and external assets remain unchanged.
+- Refresh five genuine continuous silent host GIFs totaling77.2seconds, five full-size Menu/Settings/result previews, the README, feature/control/build guidance and complete14-payload browser package. Capture provenance distinguishes source clock, compiled-reference hash and historical native captures.
+- Compiled-only development preview: no30 installation, readback, physical controls/audio/optical/FPS acceptance. The historical18 device record remains separate. Full win/feature cinematics, lighting/audio and sustained30FPS remain unfinished. [Evidence and limits](docs/evidence/v0.2.30-shared-runtime/README.md).
 
 ## v0.2.29 — shared named-animation and tween bodies (local development)
 

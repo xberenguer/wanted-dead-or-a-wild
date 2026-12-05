@@ -2,13 +2,13 @@
 
 Offline Rust, play-money recreation for the **Waveshare ESP32-S3-Touch-AMOLED-1.75C**: 466×466 round display, two physical buttons, sound and saved preferences.
 
-[Install over USB](https://xn--sg8hhb.ws/flasher/?project=wanted-dead-or-a-wild&device=waveshare175c) · [Installation guide](docs/INSTALL.md)
+[Install over USB](https://xn--sg8hhb.ws/flasher/?project=wanted-dead-or-a-wild&device=waveshare175c) · [Installation guide](docs/INSTALL.md) · [Latest build and status](docs/GITHUB.md)
 
 [Recordings](#animated-gameplay) · [Controls](#controls) · [Credits](#start-and-add-simulated-credits) · [Reels](#reels-stakes-and-vs) · [Bonuses](#bonus-features) · [Settings](#autoplay-menus-and-saves) · [RTP](#mathematics) · [Build](#build-from-source)
 
 ## Animated gameplay
 
-Silent desktop-simulator recordings using the game's Rust engine. [Recording details](docs/media/animations.json).
+Fresh v0.2.30 silent desktop recordings using the game's Rust engine. These are host renders; physical testing of this build is pending. [Recording details](docs/media/animations.json).
 
 | Normal paid spins — 12 s | Purchased Duel at Dawn — 22 s |
 |---|---|
@@ -114,11 +114,11 @@ Default volume is 10%. Saved levels and mute are restored at startup. On the bon
 
 | First menu selection | Settings, first row |
 |---|---|
-| ![Current desktop four-entry Menu](docs/media/v0.2.20-host/main-menu.png) | ![Current desktop Settings](docs/media/v0.2.20-host/settings.png) |
+| ![Current desktop four-entry Menu](docs/media/v0.2.30-host/main-menu.png) | ![Current desktop Settings](docs/media/v0.2.30-host/settings.png) |
 
 ## Bonus results
 
-All three modes share the source-derived result screen: original TOTAL WIN lettering and numeric artwork, flickering text entrance, complete settled return, actual free-spin count and CLICK TO CONTINUE. Nonzero returns count up for two seconds; zero returns skip the number count. Continue fades the feature scene out, restores Base, and fades back in. Infinite autoplay continues into paid play. The exact browser cosmetic samples, original actor/cinematic layers and complete audio timing remain unfinished.
+All three modes share the source-derived result screen: original TOTAL WIN lettering and numeric artwork, flickering text entrance, complete settled return, actual free-spin count and CLICK TO CONTINUE. Cabinet and reel actors fade out before the dialog, while the feature scenery stays behind the text. Nonzero returns count up for two seconds; zero returns skip the number count. Continue fades the feature scene out, restores Base, and fades back in. Infinite autoplay continues into paid play. The exact browser cosmetic samples, original actor/cinematic layers and complete audio timing remain unfinished.
 
 ![Desktop recording of the complete result and return to Base](docs/media/host-bonus-return.gif)
 
@@ -126,9 +126,9 @@ This silent desktop recording shows one continuous purchased-Duel result/return 
 
 | Train — desktop preview | Duel — desktop preview | Dead — desktop preview |
 |---|---|---|
-| ![Desktop Train result](docs/media/v0.2.20-host/result-train.png) | ![Desktop Duel result](docs/media/v0.2.20-host/result-duel.png) | ![Desktop Dead result](docs/media/v0.2.20-host/result-dead.png) |
+| ![Desktop Train result](docs/media/v0.2.30-host/result-train.png) | ![Desktop Duel result](docs/media/v0.2.30-host/result-duel.png) | ![Desktop Dead result](docs/media/v0.2.30-host/result-dead.png) |
 
-The menu, Settings and result images above are current desktop previews from the Rust engine; the purchases and settled results are recorded in their [provenance](docs/media/v0.2.20-host/manifest.json). Earlier native images keep their own version labels. Physical testing of the current development build is pending. [Build and acceptance details](release/current.json).
+The menu, Settings and result images above are current desktop previews from the Rust engine; the purchases and settled results are recorded in their [provenance](docs/media/v0.2.30-host/manifest.json). Earlier native images keep their own version labels. Physical testing of the current development build is pending. [Build and acceptance details](release/current.json).
 
 ## Mathematics
 

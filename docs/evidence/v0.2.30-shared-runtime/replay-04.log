@@ -1,0 +1,1 @@
+{"passed": true, "commit": "3c782a5f5d55f67d4708b9ed0846cd16c7a4a260", "scope": "Frozen simulator engine used only for representation-equivalence checks; not an original JavaScript oracle. Existing original-source tween, binding and lifecycle corpora remain authoritative for captured behavior."}

@@ -1,0 +1,13 @@
+{
+  "compiled": true,
+  "installed": false,
+  "readback_verified": false,
+  "status": "compiled_only",
+  "new_sha256": "b37aafd5854ef7b5eb1ae8f340e54cbfebdbe2d7fd99f4a3d866c09805815638",
+  "bytes": 5140096,
+  "app_slot": "ota0",
+  "app_offset": "0x200000",
+  "reason": "User requested continued work while device is disconnected. No serial device was opened or flashed for20.",
+  "source_commit": "7e1ee297dee3ab599dc2b0d1dc90a236bdbfb0e1",
+  "build_receipt": "release/wanted-waveshare-v0.2.30.build.json"
+}

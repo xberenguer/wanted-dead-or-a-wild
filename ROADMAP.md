@@ -1,10 +1,8 @@
 # Development roadmap
 
-Published checkpoint: **v0.2.20 compiled preview**, with source-timed result entry and return, an independent Base restore fade, transactional continuation and bounded retained-buffer updates.698 Rust tests/122 executables,40 standalone checks,27 source workflow steps and18 verifier tests pass. It has not been installed or tested on hardware; the last verified Wanted device build is18. [Current facts](release/current.json) · [Checkpoint evidence](docs/evidence/v0.2.20-bonus-return/README.md).
+Published checkpoint: **v0.2.30 compiled preview**, with separated original result actor fades, exact fade optimization, retained native target/named update paths, shared line storage and compact text/property records.753 Rust tests/138 executables,40 standalone checks,34 source workflow steps and18 verifier tests pass. Five fresh host GIFs and five previews accompany the build. It has not been installed or tested on hardware; the last verified Wanted device build is18. [Current facts](release/current.json) · [Checkpoint evidence](docs/evidence/v0.2.30-shared-runtime/README.md).
 
-The goal is active. Continue source scene/win integration while disconnected. Local v0.2.29 adds shared typed named-animation/tween bodies, independent per-symbol mutable descriptors and the real normal-firmware named update/cancel path. Full win starts, parent/phase consumers, attachments/Spine material binding, renderer takeover and ordinary sequence continuation remain pending. The legacy award timeout/highlight cycle remains active. The proposed remaining line/text arenas exceed the current memory plan; shared storage must be compacted without dropping source actors or callbacks. Physical acceptance and sustained30FPS remain unproven. No fixed final version or date is imposed. [Latest local integration evidence](docs/evidence/v0.2.29-mixed-actors/README.md).
-
-Preparing30: shared line-material storage now passes the original ownership replay plus a new full-grid extension. The512-material target arena uses240800bytes instead of721312bytes. Text storage and complete lifetime/memory/stack admission remain next; normal win dispatch/renderer takeover and the30 publication checkpoint are still unfinished. [Source checkpoint](docs/evidence/v0.2.30-line-storage/README.md).
+The goal is active. Complete the actual shared WinArena and parent/phase/material/renderer binding while disconnected. The proposed512-material controller plan now fits preliminary arithmetic with77608bytes before remaining glue, but full runtime lifetime/capacity/stack admission remains open. Normal win starts and continuation are still unconnected; the legacy timeout/highlight cycle remains. Attachment/Spine materials, cinematics/lighting/audio, physical acceptance and sustained30FPS remain unfinished. No fixed final version/date is imposed.
 
 ## Work order through v0.2.35
 
@@ -31,8 +29,8 @@ This is a provisional work order, not a promise of completion in a specific patc
 |v0.2.27 — local source integration|Shared target transforms/materials and bounded active players; original binding corpus and labelled rendered host diagnostic. Full native win playback remains pending.|
 |v0.2.28 — local development|Normal firmware target allocation/lifetimes, live parent mirrors, zero-time/engine update boundaries, source cancellation/home-cache reset and reentrant eager callback order. Win-actor consumers/renderer takeover remain pending.|
 |v0.2.29 — local development|Shared named-animation/tween bodies,68 original registrations, independent per-symbol descriptor/speed storage, actual native named update/cancel. Complete line/text memory admission and full win consumers/renderer remain pending.|
-|**v0.2.30**|**Continue shared line/text storage and live win integration; publish the next regular source/firmware/documentation/media checkpoint and its actual evidence.**|
-|v0.2.31|Run extended autoplay/control/fresh-reset/audio checks over complete feature loads.|
+|**v0.2.30 — compiled preview**|**Publish matching source/firmware, original result fades, shared animation storage, fresh recordings/previews, complete flasher package and actual acceptance limits.**|
+|v0.2.31|Bind the complete shared WinArena, real source parent/phase dispatch and renderer output; retain extended autoplay/control/fresh-reset/audio checks over complete feature loads. This work may span further versions.|
 |v0.2.32|Optimize the measured slow phases toward30FPS+ while retaining worst-interval and audio evidence.|
 |v0.2.33|Audit the full54-surface inventory against the reference, including transitions and visible gaps.|
 |v0.2.34|Correct audit findings and verify reference listening/optical behavior on hardware.|

@@ -1,0 +1,15 @@
+{
+  "version": "0.2.30",
+  "source": {
+    "commit": "7e1ee297dee3ab599dc2b0d1dc90a236bdbfb0e1",
+    "fingerprints": "release/wanted-waveshare-v0.2.30.build.json"
+  },
+  "recorder_snapshot": "7e1ee297dee3ab599dc2b0d1dc90a236bdbfb0e1",
+  "firmware": {
+    "sha256": "b37aafd5854ef7b5eb1ae8f340e54cbfebdbe2d7fd99f4a3d866c09805815638",
+    "elf_sha256": "ad590956ddaad43a1eef152ca134266b6efa152a8c8abefda6b528eece55d800",
+    "bytes": 5140096,
+    "maximum_app_bytes": 5701632,
+    "spare_app_bytes": 561536
+  }
+}

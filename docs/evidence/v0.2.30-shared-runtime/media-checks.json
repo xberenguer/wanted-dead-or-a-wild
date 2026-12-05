@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "scope": "Source/hash/timing provenance only; no20 native or optical/audio acceptance",
+  "host_animations": 5,
+  "source_duration_ms": 77200,
+  "host_previews": 5,
+  "preview_manifest": "docs/media/v0.2.30-host/manifest.json",
+  "native_gallery": "docs/media/manifest.json",
+  "native_current_version_captures": 0,
+  "recording_checks": [
+    {
+      "file": "host-paid-spins.gif",
+      "sha256": "c7011c60d3727849c3fbda9752ce0617232ec4a3f1bf0a0d3f15faabf245d232",
+      "gif_duration_ms": 12000,
+      "phase_frame_counts": {
+        "Base/Ready": 18,
+        "Base/Spin": 276,
+        "Base/Award": 66
+      }
+    },
+    {
+      "file": "host-duel-at-dawn.gif",
+      "sha256": "d9191d79df78d0684a6eeaeaa34b9f4a1dbad4a79d7360ddfbae1d01cb165e56",
+      "gif_duration_ms": 22000,
+      "phase_frame_counts": {
+        "Base/Ready": 3,
+        "Duel/Intro": 45,
+        "Duel/Ready": 76,
+        "Duel/Spin": 276,
+        "Duel/Award": 120,
+        "Duel/Duel": 140
+      }
+    },
+    {
+      "file": "host-train-sticky-wilds.gif",
+      "sha256": "0e2c4fb89fd08019454259531f08ab198cd47f94aa1783d2627162d81aaa4d71",
+      "gif_duration_ms": 18000,
+      "phase_frame_counts": {
+        "Train/Spin": 276,
+        "Train/Award": 200,
+        "Train/Ready": 64
+      }
+    },
+    {
+      "file": "host-dead-mans-hand.gif",
+      "sha256": "402830b0d4ca0b104bb96894f156bd8795b7a275b50c243431b67122874ac83b",
+      "gif_duration_ms": 21000,
+      "phase_frame_counts": {
+        "Collect/Spin": 25,
+        "Collect/Award": 20,
+        "Showdown/Intro": 99,
+        "Showdown/Ready": 48,
+        "Showdown/Spin": 207,
+        "Showdown/Award": 100,
+        "Showdown/Summary": 83,
+        "Base/Ready": 4,
+        "Base/Spin": 44
+      }
+    },
+    {
+      "file": "host-bonus-return.gif",
+      "sha256": "490ebaf4404a0f41787d9314308a09178dd1ec2f71a39f908e63a95b2f512753",
+      "gif_duration_ms": 4200,
+      "phase_frame_counts": {
+        "Duel/Award": 3,
+        "Duel/Summary": 83,
+        "Base/Ready": 4,
+        "Base/Spin": 36
+      }
+    }
+  ]
+}
