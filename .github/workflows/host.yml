@@ -48,6 +48,8 @@ jobs:
           node tests/fixtures/feature_exit/probe.cjs
           node tests/fixtures/result_actors/probe.cjs
           python3 tests/fixtures/result_actors/verify.py
+      - name: Compare original showWin parent futures and return boundaries
+        run: node tests/fixtures/show_win/probe.cjs
       - name: Compare original per-material payline callbacks and shader values
         run: python3 tests/fixtures/line_presentation/replay.py target/line-presentation-source
       - name: Compare original shared payline ownership and material snapshots

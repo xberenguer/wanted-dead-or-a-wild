@@ -1,0 +1,51 @@
+{
+  "source_url": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
+  "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "functions": {
+    "in_parallel": {
+      "source": "function(e,t){return G.many(e,t)}",
+      "sha256": "19fcf4fe74e93fabf22d5390d3ab9c3c1ab83e60b01c919ddf94dd3a042af749"
+    },
+    "many": {
+      "source": "function(e,t){return G.processMany(e,t,F1.Success,function(e){return R1.orNull(e)})}",
+      "sha256": "60ffb7b0f62c80eb8e6b3e59b0837674d7f5cba98b6a6e31d2ecb3f321003504"
+    },
+    "process_many": {
+      "source": "function(c,_,d,p){return 0==c.length?new S1(new k1(p(F1.Success([])))):new I1(function(a){for(var r=[],e=[],t=0;t<c.length;)++t,e.push(null);for(var n,l=e,i=0,s=0,o=!1,h=(n=null==_?c.length:_<1?1:_>c.length?c.length:_,function(){var e;return i==l.length&&0==s&&(e=p(F1.Success(l)),o=!0,a(e),!0)}),u=function(){if(!o&&!h())for(;i<l.length;){var e=[(i+=1)-1],t=c[e[0]],e=[(s=>function(e){switch((n=d(e))._hx_index){case 0:l[s[0]]=n.data,h();break;case 1:for(var t=n.failure,n=0;n<r.length;){var i=r[n];++n,null!=i&&i.cancel()}t=p(F1.Failure(t));o=!0,a(t)}})(e)],n=t.getStatus();if(3==n._hx_index){n=T1.get(n.result);if(e[0](n),!o)continue}else s+=1,r.push(t.handle((t=>function(e){--s,t[0](e),o||u()})(e)));break}},e=0,t=n;e<t;)++e,u();return v1.fromMany(r)})}",
+      "sha256": "18168ed16d33f6ccd47625cafc8012239e6a25b30b2edb8c49111c4e9320ac8a"
+    },
+    "noise": {
+      "source": "function(e){return 4==e.getStatus()._hx_index?G.never():G.map(e,function(e){return null})}",
+      "sha256": "c147521644a821a30b90ebc273665c6ce43d2eb59b59b5ccb5a00bf64d0ab48b"
+    },
+    "map": {
+      "source": "function(e,n,t){var i=e.getStatus();switch(i._hx_index){case 3:var s=i.result,a=n;return new S1(new E1(function(){return a(s.get())},s));case 4:return G.never();default:return new I1(function(t){return e.handle(function(e){t(n(e))})})}}",
+      "sha256": "0b8e4634060be1ef1d9a04a959961cb39dcf012b43800e0f01e21952e314ebe6"
+    },
+    "show_win": {
+      "source": "function(o,h,e,a){null==a&&(a=!1),null==e&&(e=Kg.None);for(var u=this,r=new B1,t=o.mask,n=this._reelModel.get_width(),i=this._reelModel.get_height(),s=t.split(\"\"),l=new Array(s.length),c=0,_=s.length;c<_;){var d=c++;l[d]=\"1\"==s[d]}var p,m=new el(n,i,l),i=(o.stick&&((f=null!=(n=this.owner._compMap)?n.h[j_.BASE_NAME]:null)instanceof j_?f:null).showStickies(new X_(o.mask,null,null)),sr.find(this._reelModel.get_symbols(),function(e){return e.id==tr.parseInt(o.symbol)}));switch(h._hx_index){case 0:case 1:g=[];break;case 2:g=this._gridInitLines;break;case 3:g=this._winInitLines;break;case 4:g=this._winLines;break;case 5:g=this._winExitLines;break;case 6:g=this._gridExitLines;break;case 7:var f,g=null==(f=this._idleGridInitLines)?this._gridInitLines:f;break;case 8:g=null==(f=this._idleWinInitLines)?this._winInitLines:f;break;case 9:g=this._idleLines;break;case 10:g=null==(f=this._idleWinExitLines)?this._winExitLines:f;break;case 11:g=null==(f=this._idleGridExitLines)?this._gridExitLines:f;break;case 12:g=this._specialLines.h[h.id];break;case 13:g=this._lockPresentations}if(null==g||0==g.length)r.trigger([]);else{switch(h._hx_index){case 2:case 6:case 7:case 11:p=!0;break;default:p=!1}if(Lg.sort(g,function(e,t){return 1==e.instance.type._hx_index?-1:1}),p){o=X.copy(o);for(var t=\"\",x=this._reelModel.get_width()*this._reelModel.get_height(),c=0;c<x;)++c,t+=\"1\";o.mask=t,o.symbol=null}var A,w=m.getValArea(!0);switch(h._hx_index){case 4:A=!0;break;case 0:case 1:case 9:case 13:case 12:A=!0;break;default:A=!1}if(A&&4==h._hx_index)switch(e._hx_index){case 0:e.v&&(c=o.winFactor,y=new Zf(w.x,w.y,w.x+w.w,w.y+w.h,tr.parseInt(o.count),this._reelActor.get_turboMode(),c),this._gameChannel.publish(\"presentWinSummary\",y));break;case 1:var c=o.symbol,_=o.winFactor,y=new Hf(w.x,w.y,w.x+w.w,w.y+w.h,tr.parseInt(o.count),this._reelActor.get_turboMode(),c,_);this._gameChannel.publish(\"presentWin\",y)}for(var b=[],v=A?function(e){var t,n,i;switch(e._hx_index){case 0:t=og.SymbolCell(e.cell);break;case 1:t=og.SymbolArea(e.area);break;case 2:case 3:case 4:t=null}switch(e._hx_index){case 0:case 1:n=e.id;break;case 2:case 3:case 4:n=null}switch(t._hx_index){case 0:var s=t.area,a=o.symbol,r=o.winFactor,l=new Hf(s.x,s.y,s.x+s.w,s.y+s.h,tr.parseInt(o.count),u._reelActor.get_turboMode(),a,r);break;case 1:s=t.cell,a=o.winFactor;l=new Yf(s.x,s.y,o.symbol,u._reelActor.get_turboMode(),a)}if(u._gameChannel.publish(9==h._hx_index?n+\"_idle\":n,l),null!=l&&A){switch(t._hx_index){case 0:i=null;break;case 1:i=t.cell}null!=i&&-1==b.indexOf(i)&&(b.push(i),u._gameChannel.publish(9==h._hx_index?\"presentWinSymbol_idle\":\"presentWinSymbol\",l))}}:null,c=[],_=0;_<g.length;){var C=[g[_]],k=(++_,C[0].instance.start(o,null,h,null,e,v));c.push(null!=k?G.map(k,(t=>function(e){return t[0].instance})(C)):null)}var S,n=sr.filterNull(c);switch(e._hx_index){case 0:S=!e.v;break;case 1:S=!0}null==n||0==n.length?r.trigger([]):(this.hideSymbols(m),4==h._hx_index&&S&&hacksawCasino.PubSub.getChannel(\"game\").publish(this._reelModel.messagePrefix+\"showLine\",{tier:o.tier,symbol:o.symbol,isScatter:i.isScatter,name:i.name,x:w.x,y:w.y,width:w.w,height:w.h,mask:m,lineLength:o.count}),G.inParallel(n).handle(function(e){if(a)s=G.NOISE;else{for(var t=[],n=0;n<e.length;)t.push(e[n++].end(o));var i=sr.filterNull(t),s=9==h._hx_index?G.noise(G.inParallel(i)):G.NOISE}s.handle(function(){r.trigger(e)}),u.showSymbols(m)}))}return r}",
+      "utf8_offset": 1406649,
+      "sha256": "1c64b1d990a4ad9106db3c4bc26f15b6053849be12b71290ed71bb13ba7255b7"
+    },
+    "lazy_compute": {
+      "source": "function(){var e=this.f;if(null!=e){if((this.f=null)!=(i=this.from)){for(var t=i,n=(this.from=null,[]);null!=t&&!t.isComputed();)n.push(t),t=t.underlying();n.reverse();for(var i=0;i<n.length;)n[i++].compute()}this.result=e()}}",
+      "utf8_offset": 2389991,
+      "sha256": "fe208038f3e50abd9f2b0aad1f3060250d3b411ff09c774eb071a79ee561d41f"
+    },
+    "lazy_get": {
+      "source": "function(){return this.result}",
+      "utf8_offset": 2389952,
+      "sha256": "98e24d8ba2c3451672c567ccbf772f3a1dae5189921e04284932857e65052dba"
+    },
+    "lazy_underlying": {
+      "source": "function(){return this.from}",
+      "utf8_offset": 2389876,
+      "sha256": "242918ac99f1d0d0b775c7593699b80be33bc92d70ff8b1e54aee7f3c13003a5"
+    },
+    "lazy_is_computed": {
+      "source": "function(){return null==this.f}",
+      "utf8_offset": 2389916,
+      "sha256": "8c5e05a543345549705dfa738a99d11e93eae72f15b62f9146319ae26dcb6e8e"
+    }
+  }
+}

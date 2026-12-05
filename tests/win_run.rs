@@ -81,7 +81,8 @@ fn source_summaries_preserve_full_grid_zero_base_and_per_win_f64_addition() {
     assert!(r.0.is_empty());
 }
 fn captured(seed: u64, mode: Mode) -> (App, Award) {
-    let mut app = App::fresh_boot(seed, None);assert!(app.open_credits(0));
+    let mut app = App::fresh_boot(seed, None);
+    assert!(app.open_credits(0));
     for _ in 0..5 {
         app.large_button(false, 0)
     }
@@ -286,16 +287,15 @@ fn genuine_paid_summary_drives_real_retained_text_until_its_start_gate_and_natur
     let before = app.game.clone();
     let ctx = context(Mode::Base, false, false);
     let mut run = Run::ordinary(42, award, ctx).unwrap();
-    let (token, win, summary) = loop {
+    let (step, win, summary) = loop {
         let step = run.next_step().unwrap().unwrap();
         match step.command {
             Command::Show {
-                token,
                 phase: WinPhase::Wins,
                 selection: Selection::Summary,
                 summary,
                 ..
-            } => break (token, step.win.unwrap(), summary),
+            } => break (step, step.win.unwrap(), summary),
             Command::Show { token, .. } | Command::After { token, .. } => {
                 run.resolve(token).unwrap()
             }
@@ -322,9 +322,52 @@ fn genuine_paid_summary_drives_real_retained_text_until_its_start_gate_and_natur
     // Explicit local event metadata: no source server position or payline IDs
     // are invented. Identity comes from the actual semantic win, not run 42.
     let key = win.presentation_key::<192>(None, Some(&[])).unwrap();
+    // The parent begins before subscribing to the actual delayed text future.
+    // Prefix drawing/publications are separate from this owner/continuation test.
+    use wanted_round::show_win::{Actor as Registration, Event as ParentEvent, Future};
+    let mut show = step.show::<1>(101, false, &[Registration(7)]).unwrap();
+    assert_eq!(show.win(), win);
+    assert_eq!(show.start_win(), win);
+    assert!(show.resolve(&mut run).is_err());
+    assert_eq!(
+        show.parent.next_event(),
+        Some(ParentEvent::PresentWin { summary: true })
+    );
+    let Some(ParentEvent::Start { callback, .. }) = show.parent.next_event() else {
+        panic!()
+    };
     let handle = layer
         .start(binding.variant, &key, win.text, position.position)
         .unwrap();
+    show.parent.start_return(callback, Future::Pending).unwrap();
+    assert_eq!(show.parent.next_event(), Some(ParentEvent::HideSymbols));
+    assert_eq!(show.parent.next_event(), Some(ParentEvent::Returned));
+    show.parent.begin_observe().unwrap();
+    let mut parent_gate = |layer: &mut KeyedLayer<4, 8, 8, 192>, run: &mut Run| {
+        show.parent.start_ready(callback).unwrap();
+        let mut order = Vec::new();
+        while let Some(event) = show.parent.next_event() {
+            match event {
+                ParentEvent::End { callback, .. } => {
+                    assert_eq!(layer.end_key(binding.variant, &key).unwrap(), Some(handle));
+                    show.parent.end_return(callback, Future::Pending).unwrap();
+                    order.push("end");
+                }
+                ParentEvent::Signal => {
+                    assert!(show.resolve(run).is_err());
+                    order.push("signal");
+                }
+                ParentEvent::Complete => {
+                    show.resolve(run).unwrap();
+                    assert!(show.resolve(run).is_err());
+                    order.push("complete");
+                }
+                ParentEvent::ShowSymbols => order.push("show"),
+                other => panic!("unexpected parent event {other:?}"),
+            }
+        }
+        assert_eq!(order, ["end", "signal", "complete", "show"]);
+    };
     let money = Money {
         decimal_digits: 2,
         decimal_separator: Some("."),
@@ -355,8 +398,7 @@ fn genuine_paid_summary_drives_real_retained_text_until_its_start_gate_and_natur
                 // This test's other renderer/timer futures are controlled.
                 // The text gate itself comes only from the real shared source
                 // registration queue, not Game's existing Award age.
-                layer.end_key(binding.variant, &key).unwrap();
-                run.resolve(token).unwrap();
+                parent_gate(layer, &mut run);
             }
         }
         if layer.view(handle).is_some() {
@@ -372,8 +414,7 @@ fn genuine_paid_summary_drives_real_retained_text_until_its_start_gate_and_natur
                     } => {
                         assert!(!gate);
                         gate = true;
-                        layer.end_key(binding.variant, &key).unwrap();
-                        run.resolve(token).unwrap()
+                        parent_gate(layer, &mut run)
                     }
                     OwnerEvent::Actor {
                         event: Event::Removed,
@@ -456,4 +497,345 @@ fn native_semantic_keys_use_cents_and_reject_unrepresentable_multiplier_metadata
     }
     win.text.multipliers.as_mut().unwrap().len = 6;
     assert!(win.presentation_key::<192>(None, Some(&[])).is_err());
+}
+
+#[test]
+fn actual_idle_line_and_text_futures_join_the_parent_and_keep_both_natural_tails() {
+    use wanted_round::{
+        line_presentation::{Actor as Line, Event as LineEvent},
+        show_win::{
+            Actor as Registration, Callback, Event as ParentEvent, Future, Invocation,
+            Phase as ParentPhase, Summary,
+        },
+        text_presentation::{
+            Event as TextEvent,
+            fit::Bounds,
+            keyed::KeyedLayer,
+            owners::{Handle, OwnerEvent},
+            placement,
+            resources::{Money, matrix::Affine},
+        },
+        win_key::Key,
+        win_presentation::LineVariant,
+        win_sequence::TextVariant,
+    };
+    type Layer = KeyedLayer<4, 8, 8, 192>;
+    struct Rig<'a> {
+        parent: Invocation<2>,
+        line: Option<Line>,
+        layer: &'a mut Layer,
+        win: Win,
+        key: Key<192>,
+        text: Option<Handle>,
+        starts: [Option<Callback>; 2],
+        ends: [Option<Callback>; 2],
+        line_removed: bool,
+        text_removed: bool,
+        held: bool,
+        events: Vec<&'static str>,
+    }
+    impl Rig<'_> {
+        fn parent_events(&mut self) {
+            while let Some(e) = self.parent.next_event() {
+                match e {
+                    ParentEvent::Start {
+                        actor, callback, ..
+                    } => {
+                        if actor == Registration(7) {
+                            let rows = wanted_round::game::LINES.map(|row| row.map(|v| v as u8));
+                            let line = Line::new(
+                                LineVariant::ManualIdle,
+                                self.win.mask,
+                                self.win.count,
+                                rows,
+                            )
+                            .unwrap();
+                            assert!(line.paths() != 0);
+                            self.line = Some(line);
+                        } else {
+                            assert_eq!(actor, Registration(8));
+                            let p = placement::from_mask(
+                                self.win.mask,
+                                [0.55, 0.5],
+                                TextVariant::IdleNormal.binding().offset,
+                            )
+                            .unwrap();
+                            self.text = Some(
+                                self.layer
+                                    .start(
+                                        TextVariant::IdleNormal,
+                                        &self.key,
+                                        self.win.text,
+                                        p.position,
+                                    )
+                                    .unwrap(),
+                            );
+                        }
+                        self.parent.start_return(callback, Future::Pending).unwrap();
+                        self.starts[callback.index()] = Some(callback);
+                    }
+                    ParentEvent::End { actor, callback } => {
+                        if actor == Registration(7) {
+                            self.events.push("end-line");
+                            let line = self.line.as_mut().unwrap();
+                            line.request_end().unwrap();
+                            assert_eq!(line.next_command_event().unwrap(), None);
+                            assert!(!line.state().removed);
+                        } else {
+                            self.events.push("end-text");
+                            assert_eq!(
+                                self.layer
+                                    .end_key(TextVariant::IdleNormal, &self.key)
+                                    .unwrap(),
+                                self.text
+                            );
+                        }
+                        self.ends[callback.index()] = Some(callback);
+                        self.parent.end_return(callback, Future::Pending).unwrap();
+                    }
+                    ParentEvent::Returned => self.parent.begin_observe().unwrap(),
+                    ParentEvent::HideSymbols => self.events.push("hide"),
+                    ParentEvent::ShowSymbols => self.events.push("show"),
+                    ParentEvent::Signal => {
+                        assert!(self.line_removed && self.text_removed);
+                        self.events.push("signal");
+                    }
+                    ParentEvent::Complete => self.events.push("complete"),
+                    other => panic!("unexpected idle event {other:?}"),
+                }
+            }
+        }
+        fn line_events(&mut self) {
+            while let Some(e) = self.line.as_mut().unwrap().next_event().unwrap() {
+                match e {
+                    LineEvent::GateReady => {
+                        self.events.push("line-ready");
+                        self.parent.start_ready(self.starts[0].unwrap()).unwrap();
+                    }
+                    LineEvent::Removed => {
+                        self.line_removed = true;
+                        self.events.push("line-removed");
+                        self.parent.end_ready(self.ends[0].unwrap()).unwrap();
+                    }
+                }
+                self.parent_events();
+            }
+        }
+        fn text_event(&mut self, e: OwnerEvent) {
+            match e {
+                OwnerEvent::Actor {
+                    event: TextEvent::GateReady,
+                    handle,
+                } => {
+                    assert_eq!(Some(handle), self.text);
+                    self.events.push("text-ready");
+                    self.parent.start_ready(self.starts[1].unwrap()).unwrap();
+                }
+                OwnerEvent::Actor {
+                    event: TextEvent::Removed,
+                    handle,
+                } => {
+                    assert_eq!(Some(handle), self.text);
+                    self.text_removed = true;
+                    self.events.push("text-removed");
+                    self.parent.end_ready(self.ends[1].unwrap()).unwrap();
+                }
+                _ => {}
+            }
+            self.parent_events();
+        }
+    }
+    // Genuine ordinary win data comes from a paid native reveal, not a forced
+    // grid. This covers the parent and its two actual owners, not the still
+    // unfinished whole live scene/registration-selection/Game Award bridge.
+    let (app, award) = (1..=64)
+        .find_map(|seed| {
+            let (a, r) = captured(seed, Mode::Base);
+            (a.game.last_win > 0 && a.game.pending == Mode::Base && r.vs_columns == 0)
+                .then_some((a, r))
+        })
+        .unwrap();
+    let before = app.clone();
+    let mut run = Run::ordinary(93, award, context(Mode::Base, false, false)).unwrap();
+    let win = loop {
+        let step = run.next_step().unwrap().unwrap();
+        match step.command {
+            Command::Show {
+                phase: wanted_round::win_sequence::Phase::Wins,
+                selection: Selection::Win(_),
+                ..
+            } => break step.win.unwrap(),
+            Command::Show { token, .. } | Command::After { token, .. } => {
+                run.resolve(token).unwrap()
+            }
+            Command::HalfColor { .. } => {}
+            other => panic!("missing actual individual win {other:?}"),
+        }
+    };
+    let key = win.presentation_key::<192>(None, Some(&[])).unwrap();
+    let mut arena = Box::<Layer>::new_uninit();
+    let layer = Layer::initialize(&mut arena).unwrap();
+    let mut rig = Rig {
+        parent: Invocation::new(
+            94,
+            ParentPhase::Idle,
+            Summary::None,
+            false,
+            false,
+            &[Registration(7), Registration(8)],
+        )
+        .unwrap(),
+        line: None,
+        layer,
+        win,
+        key,
+        text: None,
+        starts: [None; 2],
+        ends: [None; 2],
+        line_removed: false,
+        text_removed: false,
+        held: false,
+        events: Vec::new(),
+    };
+    rig.parent_events();
+    assert!(!rig.parent.signalled());
+    let money = Money {
+        decimal_digits: 2,
+        decimal_separator: Some("."),
+        thousand_separator: None,
+    };
+    let camera = Bounds {
+        min: [-2., -2., -10.],
+        max: [2., 2., 10.],
+    };
+    // Declared owner traversal for this bridge test. Original whole-scene
+    // traversal/engine-delta smoothing and physical render timing are separate.
+    for _ in 0..400 {
+        for path in 0..15 {
+            for segment in 0..4 {
+                let line = rig.line.as_mut().unwrap();
+                if line.state().removed || line.paths() & (1 << path) == 0 {
+                    continue;
+                }
+                line.begin_material_update(path, segment, 0.016).unwrap();
+                rig.line_events();
+            }
+        }
+        rig.layer
+            .begin_registration_update(TextVariant::IdleNormal, 0.016)
+            .unwrap();
+        while let Some(e) = rig
+            .layer
+            .next_registration_event(Affine::IDENTITY, money, |_| Some(camera))
+            .unwrap()
+        {
+            rig.text_event(e);
+        }
+        if let Some(handle) = rig.text.filter(|&h| rig.layer.view(h).is_some()) {
+            rig.layer.begin_owner_update(handle, 0.016).unwrap();
+            while let Some(e) = rig
+                .layer
+                .next_owner_event(Affine::IDENTITY, money, |_| Some(camera))
+                .unwrap()
+            {
+                rig.text_event(e);
+            }
+        }
+        if rig.ends.iter().all(Option::is_some) && !(rig.line_removed && rig.text_removed) {
+            rig.held = true;
+            assert!(!rig.parent.completed());
+        }
+        assert_eq!(app.game, before.game);
+        assert_eq!((app.screen, app.auto), (before.screen, before.auto));
+        if rig.parent.completed() {
+            break;
+        }
+    }
+    assert!(rig.parent.completed() && rig.line_removed && rig.text_removed && rig.held);
+    assert_eq!(rig.layer.occupied(), 0);
+    assert_eq!(rig.layer.key_count(), 0);
+    let pos = |name| rig.events.iter().position(|&e| e == name).unwrap();
+    assert!(pos("end-line") < pos("end-text"));
+    assert!(pos("end-text") < pos("show"));
+    assert!(pos("show") < pos("complete"));
+    assert!(pos("line-removed") < pos("complete") && pos("text-removed") < pos("complete"));
+}
+
+#[test]
+fn bound_shows_preserve_frozen_win_data_and_only_resolve_the_actual_subscribed_sequence() {
+    use wanted_round::show_win::Event as E;
+    let (app, award) = (1..=32)
+        .find_map(|seed| {
+            let (a, r) = captured(seed, Mode::Base);
+            (a.game.last_win > 0 && r.vs_columns == 0).then_some((a, r))
+        })
+        .unwrap();
+    let ctx = context(Mode::Base, false, false);
+    let mut run = Run::ordinary(801, award, ctx).unwrap();
+    let mut other = Run::ordinary(802, award, ctx).unwrap();
+    let mut timer = None;
+    let step = loop {
+        let step = run.next_step().unwrap().unwrap();
+        match step.command {
+            Command::Show { .. } => break step,
+            Command::After { token, .. } => {
+                timer = Some(step);
+                run.resolve(token).unwrap();
+            }
+            Command::HalfColor { .. } => {}
+            other => panic!("missing Show {other:?}"),
+        }
+    };
+    assert!(timer.unwrap().show::<1>(0, false, &[]).is_err());
+    assert!(
+        wanted_round::win_run::Step { win: None, ..step }
+            .show::<1>(0, false, &[])
+            .is_err()
+    );
+    let original = step.win.unwrap();
+    // Explicit argument-adaptation diagnostic, not an invented native GridInit
+    // event: the ordinary sequencer currently emits that phase as an After.
+    let Command::Show {
+        token,
+        selection,
+        summary,
+        ..
+    } = step.command
+    else {
+        panic!()
+    };
+    let grid_step = wanted_round::win_run::Step {
+        command: Command::Show {
+            token,
+            phase: wanted_round::win_sequence::Phase::GridInit,
+            selection,
+            summary,
+            wait_for_end_effects: false,
+            emit_line_win: false,
+        },
+        win: Some(original),
+    };
+    let grid = grid_step.show::<1>(803, false, &[]).unwrap();
+    let mut expected = original;
+    expected.mask = (1 << 25) - 1;
+    expected.symbol = None;
+    assert_eq!(grid.win(), original);
+    assert_eq!(grid.start_win(), expected);
+    let mut show = step.show::<1>(804, false, &[]).unwrap();
+    assert_eq!(show.win(), original);
+    assert_eq!(show.start_win(), original);
+    assert!(show.resolve(&mut run).is_err());
+    assert_eq!(show.parent.next_event(), Some(E::Signal));
+    assert!(show.resolve(&mut run).is_err());
+    assert_eq!(show.parent.next_event(), Some(E::Returned));
+    assert!(show.resolve(&mut run).is_err());
+    show.parent.begin_observe().unwrap();
+    assert!(show.resolve(&mut run).is_err());
+    assert_eq!(show.parent.next_event(), Some(E::Complete));
+    assert!(show.resolve(&mut other).is_err());
+    show.resolve(&mut run).unwrap();
+    assert!(show.resolve(&mut run).is_err());
+    assert!(show.parent.next_event().is_none());
+    assert_eq!(run.award(), &award);
+    assert_eq!(app.game.last_win, award.total);
 }

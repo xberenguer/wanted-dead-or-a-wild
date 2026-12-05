@@ -13,6 +13,7 @@ pub enum Error {
     Input,
     Events(win_events::Error),
     Sequence(sequence::Error),
+    Parent(crate::show_win::Error),
 }
 impl From<win_events::Error> for Error {
     fn from(e: win_events::Error) -> Self {
@@ -114,6 +115,79 @@ pub struct Step {
     /// Some only for Show. Summary is the original full-grid/null-symbol
     /// object, not one of the paying lines or their winning-mask midpoint.
     pub win: Option<Win>,
+}
+/// One real selected Show command, its frozen win and renderer parent future.
+/// Several Shows can coexist during summarized phases; none borrows Game or
+/// another Show. The selected actors still supply every actual start/end gate.
+pub struct Show<const N: usize> {
+    token: Token,
+    win: Win,
+    pub parent: crate::show_win::Invocation<N>,
+    resolved: bool,
+}
+impl Step {
+    pub fn show<const N: usize>(
+        self,
+        invocation_id: u64,
+        stick: bool,
+        registrations: &[crate::show_win::Actor],
+    ) -> Result<Show<N>, Error> {
+        let Command::Show {
+            token,
+            phase,
+            summary,
+            wait_for_end_effects,
+            ..
+        } = self.command
+        else {
+            return Err(Error::Input);
+        };
+        let phase = crate::show_win::Phase::ordinary(phase).ok_or(Error::Input)?;
+        if wait_for_end_effects != (phase == crate::show_win::Phase::Idle) {
+            return Err(Error::Input);
+        }
+        Ok(Show {
+            token,
+            win: self.win.ok_or(Error::Input)?,
+            parent: crate::show_win::Invocation::new(
+                invocation_id,
+                phase,
+                summary.into(),
+                false,
+                stick,
+                registrations,
+            )
+            .map_err(Error::Parent)?,
+            resolved: false,
+        })
+    }
+}
+impl<const N: usize> Show<N> {
+    pub fn win(&self) -> Win {
+        self.win
+    }
+    /// Only the source start arguments for grid phases are cloned/rewritten.
+    /// Hide/show masks, publication area and the captured financial win remain
+    /// the original object, including count, amount, factor and multipliers.
+    pub fn start_win(&self) -> Win {
+        let mut win = self.win;
+        if self.parent.phase().whole_grid() {
+            win.mask = (1 << 25) - 1;
+            win.symbol = None;
+        }
+        win
+    }
+    /// Invoke at Event::Complete, after the real caller subscription fires.
+    /// Signal alone, a wall age, a discarded round or an unrelated callback
+    /// cannot resolve this sequencer token. Visual tails are deliberately kept.
+    pub fn resolve(&mut self, run: &mut Run) -> Result<(), Error> {
+        if self.resolved || !self.parent.completed() {
+            return Err(Error::Input);
+        }
+        run.resolve(self.token)?;
+        self.resolved = true;
+        Ok(())
+    }
 }
 pub struct Run {
     award: Award,

@@ -356,6 +356,8 @@ impl LineLifecycle {
 }
 /// One ReelGridRenderer.showWin invocation, not an entire serial/summarized
 /// round. Call complete_start(i) for each non-null selected start future.
+/// This is only a bit-set gate primitive. Use show_win::Invocation for the
+/// source construction/return/subscription boundaries and side-effect order.
 #[derive(Clone, Copy, Debug)]
 pub struct ShowWinGate {
     required: u32,
