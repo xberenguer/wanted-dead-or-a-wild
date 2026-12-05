@@ -1,0 +1,566 @@
+//! Diagnostic full Kc.start/body/end integration with actual property players.
+//! Traversal and target identities are explicit host inputs, not native scenes.
+use wanted_round::{
+    animation_starts as ast, presentation_instances as pi,
+    presentation_marks::Marks,
+    presentation_timers::{Cursor, TimerPool},
+    renderer_admission as ra,
+    symbol_animation::Symbol,
+    symbol_tween as st,
+    text_tween::{Object, State},
+    tween_ends as te, tween_presentation as tp,
+    win_key::Key,
+    win_sequence::SummaryBehavior,
+};
+type Owner = pi::Instances<16, 8, 16, 24, 192, 147, 8>;
+type Flow = tp::Presentations<64, 24>;
+type Ends = te::Ends<16, 24>;
+type Starts = ast::Starts<8, 32, 24, tp::Cell, ra::Registration>;
+#[derive(Clone, Copy)]
+enum Timer {
+    Body(tp::Cell),
+    Start(ast::Callback),
+}
+#[derive(Clone, Copy)]
+enum Role {
+    Start,
+    End(te::End),
+}
+struct Cell {
+    id: tp::Cell,
+    role: Role,
+    symbol: Symbol,
+    group: Option<u32>,
+    listening: bool,
+    ready: bool,
+}
+struct Runtime {
+    owner: Box<Owner>,
+    flow: Box<Flow>,
+    ends: Box<Ends>,
+    starts: Box<Starts>,
+    marks: Box<Marks<2>>,
+    timers: TimerPool<128, 147>,
+    callbacks: Vec<Timer>,
+    objects: [Object; 2],
+    cells: Vec<Cell>,
+    handles: Vec<pi::Handle>,
+    groups: Vec<ast::Group>,
+    endings: Vec<te::End>,
+    refs: [i32; 2],
+    regs: Vec<ra::Registration>,
+    events: Vec<(&'static str, u32)>,
+    delays: Vec<(te::End, [Option<f64>; 25])>,
+    dispatcher: ra::Dispatcher,
+    mask: u32,
+    grid: [Option<Symbol>; 25],
+    early_gate: bool,
+}
+impl Runtime {
+    fn new() -> Self {
+        let mut o = Box::<Owner>::new_uninit();
+        Owner::initialize(&mut o).unwrap();
+        let mut f = Box::<Flow>::new_uninit();
+        Flow::initialize(&mut f).unwrap();
+        let mut e = Box::<Ends>::new_uninit();
+        Ends::initialize(&mut e).unwrap();
+        let mut a = Box::<Starts>::new_uninit();
+        Starts::initialize(&mut a).unwrap();
+        let mut m = Box::<Marks<2>>::new_uninit();
+        Marks::initialize(&mut m).unwrap();
+        Self {
+            owner: unsafe { o.assume_init() },
+            flow: unsafe { f.assume_init() },
+            ends: unsafe { e.assume_init() },
+            starts: unsafe { a.assume_init() },
+            marks: unsafe { m.assume_init() },
+            timers: TimerPool::new(),
+            callbacks: vec![],
+            objects: core::array::from_fn(|_| {
+                Object::with_state(State {
+                    scale: [0.8, 1.2, 1., 1.],
+                    color: [0.2, 0.5, 0.7, 0.9],
+                })
+                .unwrap()
+            }),
+            cells: vec![],
+            handles: vec![],
+            groups: vec![],
+            endings: vec![],
+            refs: [0; 2],
+            regs: vec![],
+            events: vec![],
+            delays: vec![],
+            dispatcher: ra::Dispatcher::new(ra::Catalog {
+                wild: 1,
+                scatter: 15 << 11,
+            })
+            .unwrap(),
+            mask: 23,
+            grid: core::array::from_fn(|i| {
+                if i < 2 {
+                    Some(Symbol(1))
+                } else if i == 2 || i == 4 {
+                    Some(Symbol(2))
+                } else {
+                    None
+                }
+            }),
+            early_gate: false,
+        }
+    }
+    fn key(&self) -> Key<192> {
+        Key::native(Some(1), self.mask, 3, 100, None, None, None).unwrap()
+    }
+    fn start(&mut self, index: u8) {
+        let reg = ra::Registration::from_index(index).unwrap();
+        let duration = match st::registration(reg).unwrap().duration {
+            st::Duration::Seconds(v) => Some(v),
+            _ => None,
+        };
+        self.owner
+            .register(
+                index,
+                pi::Config {
+                    duration,
+                    has_end_duration: true,
+                    indefinite: false,
+                },
+            )
+            .unwrap();
+        self.regs.push(reg);
+        let key = self.key();
+        let (g, s) = self
+            .starts
+            .begin_start(&mut *self.owner, index, &key, pi::Win(9001), Some(4), reg)
+            .unwrap();
+        self.groups.push(g);
+        self.drain_start(s)
+    }
+    fn owner_event(&mut self, event: pi::Event) {
+        match event {
+            pi::Event::Created(h) => {
+                self.handles.push(h);
+                self.events.push(("created", h.value()))
+            }
+            pi::Event::Gate(h) => {
+                let v = self.owner.view(h).unwrap();
+                if !v.shown && self.owner.config(v.reg).unwrap().duration.is_some() {
+                    assert!(self.refs.iter().any(|&n| n > 0));
+                    self.early_gate = true
+                }
+                self.events.push(("gate", h.value()));
+                let s = self.owner.begin_custom_end(v.reg, &self.key()).unwrap();
+                self.drain_owner(s)
+            }
+            pi::Event::Show(h) => self.events.push(("show", h.value())),
+            pi::Event::Complete(h) => self.events.push(("complete", h.value())),
+            pi::Event::EndBody(h) => {
+                let r = ra::Registration::from_index(self.owner.view(h).unwrap().reg).unwrap();
+                let (id, s) = self
+                    .ends
+                    .begin_body(&mut *self.owner, h, r, pi::Win(9001), self.mask)
+                    .unwrap();
+                self.endings.push(id);
+                self.drain_end(s)
+            }
+            pi::Event::EndResult(Some(h)) => {
+                assert!(!self.owner.view(h).unwrap().mapped)
+            }
+            other => panic!("{other:?}"),
+        }
+    }
+    fn drain_owner(&mut self, s: pi::Scope) {
+        while let Some(event) = self.owner.next_event(s).unwrap() {
+            self.owner_event(event)
+        }
+    }
+    fn schedule(&mut self, r: u8, seconds: f64, callback: Timer) {
+        let tag = self.callbacks.len() as u32;
+        self.callbacks.push(callback);
+        self.timers.schedule(r, seconds, tag).unwrap()
+    }
+    fn drain_start(&mut self, s: ast::Scope) {
+        while let Some(event) = self
+            .starts
+            .next_event(s, &mut *self.owner, &mut *self.marks)
+            .unwrap()
+        {
+            match event {
+                ast::Event::Instance(e) => self.owner_event(e),
+                ast::Event::Select { instance, .. } => {
+                    let reg = ra::Registration::from_index(self.owner.view(instance).unwrap().reg)
+                        .unwrap();
+                    let cells = self.grid.map(|s| {
+                        s.map(|s| ra::Cell {
+                            object: s.0,
+                            symbol: 1,
+                        })
+                    });
+                    let grids = ra::Grids {
+                        visible: &cells,
+                        stickied: None,
+                        sticky_present: 0,
+                        result_present: None,
+                    };
+                    let cursor = self
+                        .dispatcher
+                        .begin(
+                            ra::Phase::Wins,
+                            SummaryBehavior::Individual,
+                            ra::Win {
+                                symbol: Some(1),
+                                mask: self.mask,
+                                count: 3,
+                                cents: 100,
+                                position: None,
+                            },
+                        )
+                        .unwrap();
+                    let context = ra::Context {
+                        turbo: !matches!(reg.index(), 119 | 122),
+                        autoplay: false,
+                        super_turbo: matches!(reg.index(), 121 | 124),
+                        state: ra::State::Other,
+                        reveal: if reg.spec().column_delay > 0. || reg.index() % 7 == 6 {
+                            ra::Reveal::FullDuel
+                        } else {
+                            ra::Reveal::Other
+                        },
+                        large_win: false,
+                        total_factor: 1.,
+                        tier_offset: 0.,
+                    };
+                    let selected =
+                        ast::select(&self.dispatcher, reg, &cursor, context, &grids, || 0.75)
+                            .unwrap();
+                    assert_eq!(
+                        selected.as_slice().len(),
+                        2,
+                        "start deduplicates actual aliases"
+                    );
+                    self.starts.select_result(s, selected.as_slice()).unwrap();
+                }
+                ast::Event::SymbolWin { .. } => {}
+                ast::Event::Schedule {
+                    callback,
+                    reg,
+                    seconds,
+                } => self.schedule(reg, seconds, Timer::Start(callback)),
+                ast::Event::Present {
+                    instance,
+                    selected,
+                    config,
+                    ..
+                } => {
+                    let (cell, body) = self
+                        .flow
+                        .begin_present(
+                            &mut *self.owner,
+                            instance,
+                            config,
+                            pi::Win(9001),
+                            selected.symbol,
+                            selected.position,
+                            selected.delay,
+                            true,
+                        )
+                        .unwrap();
+                    self.cells.push(Cell {
+                        id: cell,
+                        role: Role::Start,
+                        symbol: selected.symbol,
+                        group: None,
+                        listening: false,
+                        ready: false,
+                    });
+                    self.drain_body(body);
+                    self.starts.presented_result(s, cell).unwrap()
+                }
+                ast::Event::Observe { cell, .. } => {
+                    let body = self.flow.begin_observe(cell).unwrap();
+                    self.drain_body(body)
+                }
+                ast::Event::Returned { gate, .. } => assert!(gate.is_some()),
+            }
+        }
+    }
+    fn drain_completions(&mut self, target: usize) {
+        while let Some(done) = self.objects[target].next_completion() {
+            let i = self
+                .cells
+                .iter()
+                .position(|c| c.symbol.0 as usize == target + 1 && c.group == Some(done.group))
+                .unwrap();
+            self.cells[i].ready = true;
+            if self.cells[i].listening {
+                if let Some(s) = self.flow.begin_tween_done(self.cells[i].id).unwrap() {
+                    self.drain_body(s)
+                }
+            }
+        }
+    }
+    fn drain_body(&mut self, s: tp::Scope) {
+        while let Some(event) = self.flow.next_event(s, &mut *self.owner).unwrap() {
+            match event {
+                tp::Event::Schedule {
+                    cell,
+                    registration,
+                    seconds,
+                } => self.schedule(registration, seconds, Timer::Body(cell)),
+                tp::Event::Publish { cell, .. } => self.events.push(("publish", cell.value())),
+                tp::Event::Activate { symbol, .. } => self.refs[symbol.0 as usize - 1] += 1,
+                tp::Event::ResolveTarget { cell, symbol, .. } => self
+                    .flow
+                    .target_result(cell, Some(tp::Target(u32::from(symbol.0))))
+                    .unwrap(),
+                tp::Event::Tween {
+                    cell,
+                    target,
+                    batch,
+                } => {
+                    let index = target.0 as usize - 1;
+                    let group = self.objects[index].begin(batch.as_slice()).unwrap();
+                    self.cells[cell.value() as usize - 1].group = Some(group);
+                    self.drain_completions(index);
+                    let playback = if self.cells[cell.value() as usize - 1].ready {
+                        tp::Playback::Ready
+                    } else {
+                        tp::Playback::Pending
+                    };
+                    self.flow.play_return(cell, playback).unwrap()
+                }
+                tp::Event::Subscribe(cell) => {
+                    self.cells[cell.value() as usize - 1].listening = true;
+                    if self.cells[cell.value() as usize - 1].ready {
+                        if let Some(s) = self.flow.begin_tween_done(cell).unwrap() {
+                            self.drain_body(s)
+                        }
+                    }
+                }
+                tp::Event::Deactivate { symbol, .. } => self.refs[symbol.0 as usize - 1] -= 1,
+                tp::Event::Returned { .. } => {}
+                tp::Event::Complete(cell) => match self.cells[cell.value() as usize - 1].role {
+                    Role::Start => {
+                        if let Some(s) = self.starts.begin_cell_done(cell).unwrap() {
+                            self.drain_start(s)
+                        }
+                    }
+                    Role::End(end) => {
+                        if let Some(s) = self.ends.begin_done(end, cell).unwrap() {
+                            self.drain_end(s)
+                        }
+                    }
+                },
+            }
+        }
+    }
+    fn drain_end(&mut self, s: te::Scope) {
+        while let Some(event) = self.ends.next_event(s, &mut *self.owner).unwrap() {
+            match event {
+                te::Event::Select {
+                    end,
+                    registration,
+                    phase,
+                    mask,
+                    ..
+                } => {
+                    assert_eq!(phase, Some(4));
+                    let delays =
+                        wanted_round::presentation_grid::Timing::registration(registration)
+                            .unwrap()
+                            .delays(mask, || 0.75)
+                            .unwrap();
+                    self.delays.push((end, delays));
+                    self.ends.grid_result(end, te::Grid(1)).unwrap()
+                }
+                te::Event::Read { end, position, .. } => {
+                    let delay = self.delays.iter().find(|v| v.0 == end).unwrap().1
+                        [position as usize]
+                        .unwrap();
+                    self.ends
+                        .read_result(
+                            end,
+                            self.grid[position as usize].map(|symbol| (symbol, delay)),
+                        )
+                        .unwrap()
+                }
+                te::Event::Present {
+                    end,
+                    instance,
+                    registration,
+                    win,
+                    symbol,
+                    position,
+                    delay,
+                } => {
+                    let (cell, body) = self
+                        .flow
+                        .begin_end_cell(
+                            &mut *self.owner,
+                            instance,
+                            registration,
+                            win,
+                            symbol,
+                            position,
+                            delay,
+                        )
+                        .unwrap();
+                    self.cells.push(Cell {
+                        id: cell,
+                        role: Role::End(end),
+                        symbol,
+                        group: None,
+                        listening: false,
+                        ready: false,
+                    });
+                    self.drain_body(body);
+                    self.ends.cell_return(end, cell).unwrap()
+                }
+                te::Event::Observe { cell, .. } => {
+                    let body = self.flow.begin_observe(cell).unwrap();
+                    self.drain_body(body)
+                }
+                te::Event::Instance(e) => self.owner_event(e),
+            }
+        }
+    }
+    fn tick(&mut self, dt: f64) {
+        for reg in self.regs.clone() {
+            let mut cur = Cursor::new(reg.index(), dt).unwrap();
+            while let Some(tag) = self.timers.next_expired(&mut cur) {
+                match self.callbacks[tag as usize] {
+                    Timer::Body(cell) => {
+                        if let Some(s) = self.flow.begin_timer(cell).unwrap() {
+                            self.drain_body(s)
+                        }
+                    }
+                    Timer::Start(callback) => {
+                        if let Some(s) = self.starts.begin_timer(callback).unwrap() {
+                            self.drain_start(s)
+                        }
+                    }
+                }
+            }
+        }
+        for target in 0..self.objects.len() {
+            self.objects[target].advance(dt).unwrap();
+            self.drain_completions(target)
+        }
+    }
+    fn verify_release(&mut self) {
+        assert_eq!(self.refs, [0; 2]);
+        for cell in &self.cells {
+            self.flow.release(cell.id, &mut *self.owner).unwrap()
+        }
+        for end in &self.endings {
+            assert!(self.ends.finished(*end).unwrap());
+            self.ends.release(*end, &mut *self.owner).unwrap()
+        }
+        for group in &self.groups {
+            self.starts.release(*group, &mut *self.owner).unwrap()
+        }
+        while let Some(h) = self.owner.next_releasable() {
+            self.owner.release(h).unwrap()
+        }
+        assert_eq!(self.owner.active_after(0), None);
+        assert_eq!(self.marks.busy_columns(), 0);
+    }
+}
+#[test]
+fn pulse_override_opens_gate_before_show_but_empty_end_waits_for_actual_updates() {
+    let mut r = Runtime::new();
+    r.start(11);
+    let h = r.handles[0];
+    assert!(!r.owner.view(h).unwrap().shown);
+    // Both frozen selections share their real targets with the four end visits.
+    assert_eq!(r.cells.len(), 2);
+    for _ in 0..8 {
+        r.tick(0.016)
+    }
+    assert!(r.early_gate);
+    let v = r.owner.view(h).unwrap();
+    assert!(v.gate && !v.gate_alive && v.end_waiting && !v.shown && !v.complete);
+    assert!(r.objects.iter().any(Object::active));
+    let mut saw_end_wait = false;
+    for _ in 0..80 {
+        r.tick(0.016);
+        let v = r.owner.view(h).unwrap();
+        if v.shown && !v.complete {
+            saw_end_wait = true;
+            assert!(r.refs.iter().any(|&n| n > 0));
+            r.tick(0.);
+        }
+    }
+    assert!(
+        saw_end_wait,
+        "empty end waits for an actual subsequent object update"
+    );
+    assert!(r.owner.view(h).unwrap().complete);
+    assert_eq!(
+        r.cells.len(),
+        6,
+        "end visits aliases without start deduplication"
+    );
+    for o in &r.objects {
+        let s = o.state();
+        assert_eq!(s.scale, [0.8, 1.2, 1., 1.]);
+        assert_eq!(s.color, [1., 1., 1., 0.9]);
+        assert!(!o.active())
+    }
+    r.verify_release();
+}
+#[test]
+fn overlapping_full_duel_classes_share_real_targets_and_keep_independent_tails() {
+    let mut r = Runtime::new();
+    r.start(12);
+    r.start(13);
+    assert_eq!(r.cells.len(), 4);
+    assert_eq!(r.objects.len(), 2);
+    let h = r.handles.clone();
+    for _ in 0..50 {
+        r.tick(0.016)
+    }
+    assert!(r.owner.view(h[0]).unwrap().complete);
+    assert!(
+        !r.owner.view(h[1]).unwrap().complete,
+        "late glow has its own actual property future"
+    );
+    assert!(r.objects.iter().any(Object::active));
+    for _ in 0..130 {
+        r.tick(0.016)
+    }
+    assert!(h.iter().all(|&h| r.owner.view(h).unwrap().complete));
+    assert_eq!(r.cells.len(), 12);
+    for o in &r.objects {
+        assert_eq!(o.state().color, [1., 1., 1., 0.9]);
+        assert!(!o.active())
+    }
+    r.verify_release();
+}
+
+#[test]
+fn every_global_color_tween_uses_real_selection_properties_and_null_end() {
+    for reg in 119..=125 {
+        let mut r = Runtime::new();
+        r.start(reg);
+        let h = r.handles[0];
+        assert!(
+            !r.owner.view(h).unwrap().gate,
+            "even duration-zero tweens await an object update"
+        );
+        assert_eq!(r.cells.len(), 2);
+        for _ in 0..50 {
+            r.tick(0.016)
+        }
+        assert!(r.owner.view(h).unwrap().complete);
+        assert_eq!(r.cells.len(), 2, "null end has no cell traversal");
+        let rgb = if (122..=124).contains(&reg) { 0.3 } else { 1. };
+        for o in &r.objects {
+            assert_eq!(o.state().color, [rgb, rgb, rgb, 0.9]);
+            assert_eq!(o.state().scale, [0.8, 1.2, 1., 1.]);
+            assert!(!o.active())
+        }
+        r.verify_release();
+    }
+}

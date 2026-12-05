@@ -82,3 +82,6 @@ pub mod show_win;
 pub mod win_dispatch;
 
 pub mod symbol_tween;
+
+pub mod tween_presentation;
+pub mod tween_ends;

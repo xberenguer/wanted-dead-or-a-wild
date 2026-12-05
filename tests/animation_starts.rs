@@ -214,7 +214,7 @@ impl Runtime<'_> {
                 self.action("complete", Some(h))
             }
             p::Event::EndResult(_) | p::Event::ClearBody(_) => {}
-            p::Event::EndDelay { .. } => unreachable!(),
+            p::Event::EndDelay { .. } | p::Event::EndBody(_) => unreachable!(),
         }
     }
     fn drain_owner(&mut self, s: p::Scope) {

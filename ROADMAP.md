@@ -25,8 +25,8 @@ This is a provisional work order, not a promise of completion in a specific patc
 |v0.2.23 — local source integration|Original win-parent joins and captured sequence bridge; normal Game integration pending.|
 |v0.2.24 — local source integration|Complete live phase-list traversal and renderer admission bridge; target code generation checked.|
 |v0.2.25 — local source integration|Original symbol/global scale and color recipes, pulse, per-cell delays and actual property-future comparison. Live body/scene binding pending.|
-|v0.2.26|Continue exact symbol-tween start/end bodies, shared targets and live-grid ownership; admit memory before normal Game activation. Remaining choreography/audio may require further patches.|
-|v0.2.27|Match source background lighting, anticipation and focus effects.|
+|v0.2.26 — local source integration|Original tween bodies, custom after-Show live-grid endings and shared Kc.start joins. Source callbacks and real property-player diagnostics pass; native scene/clock wiring and memory admission remain pending.|
+|v0.2.27|Bind shared target transforms/materials and source scene traversal/clocks; admit the complete active memory/lifetime plan before normal Game activation. Background lighting, anticipation and focus remain in scope.|
 |v0.2.28|Improve remaining info/paytable/history presentation and round-screen readability without inventing unavailable source details.|
 |v0.2.29|Extend original-source rules/math/accounting research; never present a local probability retune as the original model.|
 |**v0.2.30**|**Publish the next regular source/firmware/documentation/media checkpoint and its actual evidence.**|

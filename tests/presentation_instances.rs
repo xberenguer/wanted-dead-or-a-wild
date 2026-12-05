@@ -137,6 +137,7 @@ fn drain(scope: Scope, o: &mut Owner, c: &mut Context) {
                     exec("n,0,2,2001,9", o, c)
                 }
             }
+            Event::EndBody(_) => panic!("base end must not dispatch a custom body"),
             Event::EndDelay { handle, seconds } => {
                 let reg = o.view(handle).unwrap().reg;
                 c.timers.schedule(reg, seconds, handle.value()).unwrap()

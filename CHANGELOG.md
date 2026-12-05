@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.2.26 — original tween bodies and shared start joins (local source integration)
+
+- Port xd.presentSymbol over the actual keyed instance owner: current-map lookup, original metrics, delayed publication, activation/target lookup, actual tween-return readiness and independent deactivation/completion. Preserve late publications and original Win arguments after equal-key replacement.
+- Add the original custom end boundary: detach the mapped instance immediately, then wait for actual Show. Select the phase grid at that callback, read its masked cells live in row-major order, preserve aliases without deduplication and join actual end-cell futures. Null end skips traversal; empty end waits on real object updates. Ignore cancellation booleans and base indefinite/timer shortcuts as the source does.
+- Admit all seven global color registrations to the same selector and mask-delay path; preserve their actual normal/turbo/super-turbo predicates. A zero-duration color change still awaits an object update, while null ends skip cell traversal.
+- Reuse the existing Kc.start selector/marker/timer/join controller with typed body configs and cell tokens. Animation defaults remain compatible; tween starts carry actual registrations rather than invented animation names. Retain real gate/Show order and ending tails.
+- Keep mapped-future readiness pending during raw deactivation and expose it only at its own completion. Consume timer/raw triggers once before callback dispatch; retain a pending custom completion if the common owner stack is temporarily full.
+- Match600 executed original cases/22,063 ordered events, including target lookup, missing targets, null/ready/pending futures, delayed observation, silent publication timers, reentrant replacement/end/update, live-grid mutation and model-grid replacement. Pin five newly captured original methods and retain older source corpora.
+- Connect the real property player to the shared start/body/end pipeline in host diagnostics. Prove early pulse gates retain their visual tails, empty ends need subsequent updates, repeated end assets share targets, and overlapping full-Duel classes preserve separate completion futures. Add capacity, scope/readiness and lease checks.
+- Pass728 Rust tests/129 executables and actual no_std S3 code generation with warnings denied. The stated probe measures body3888/end3184bytes; typed start13200 versus animation-start13776bytes at equal capacities. These are layouts, not complete memory admission or stack peaks.
+- Normal Game scene/clock/renderer activation remains unfinished; its legacy award timeout/highlight cycle stays. No26 flash, physical animation/audio/FPS acceptance, new motion recording or publication. Payout/entropy source unchanged; next regular GitHub checkpoint30.
+
 ## v0.2.25 — original symbol property recipes (local source integration)
 
 - Add the ten original symbol/global scale and color recipes shared by58 registrations, including the short pulse. Capture from the retained1.75.1 setup and generate Rust definitions; reject unsupported authored options instead of inventing behavior.

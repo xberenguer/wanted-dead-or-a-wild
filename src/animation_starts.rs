@@ -48,7 +48,10 @@ pub fn select(
     sample: impl FnMut() -> f64,
 ) -> Result<Selection, Error> {
     use crate::renderer_admission::{Admission, Kind};
-    if !matches!(r.spec().kind, Kind::Animation { .. } | Kind::Tween { .. }) {
+    if !matches!(
+        r.spec().kind,
+        Kind::Animation { .. } | Kind::Tween { .. } | Kind::GlobalTween(_)
+    ) {
         return Err(Error::Input);
     }
     if c.summary == crate::win_sequence::SummaryBehavior::Summary {
@@ -91,7 +94,7 @@ pub enum Callback {
     Gate(Group),
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum Event {
+pub enum Event<X = cell::Cell, F = cell::Config> {
     /// Created is an operation return, not an extra original callback boundary.
     Instance(pi::Event),
     Select {
@@ -113,11 +116,11 @@ pub enum Event {
         group: Group,
         instance: pi::Handle,
         selected: Selected,
-        config: cell::Config,
+        config: F,
     },
     Observe {
         group: Group,
-        cell: cell::Cell,
+        cell: X,
     },
     /// Capture this returned gate identity after all inline join callbacks.
     Returned {
@@ -192,6 +195,31 @@ impl<
         self.max_duration(r)
     }
 }
+/// Concrete body configuration; shared Kc.start never invents animation names
+/// for Tween classes. Cell identity and body dispatch remain strongly typed.
+pub trait StartBody: Copy {
+    fn duration(self) -> Result<cell::Duration, Error>;
+}
+impl StartBody for cell::Config {
+    fn duration(self) -> Result<cell::Duration, Error> {
+        Ok(self.duration)
+    }
+}
+impl StartBody for crate::renderer_admission::Registration {
+    fn duration(self) -> Result<cell::Duration, Error> {
+        use crate::symbol_tween::Duration;
+        Ok(
+            match crate::symbol_tween::registration(self)
+                .map_err(|_| Error::Input)?
+                .duration
+            {
+                Duration::Undefined => cell::Duration::Undefined,
+                Duration::Null => cell::Duration::Null,
+                Duration::Seconds(v) => cell::Duration::Seconds(v),
+            },
+        )
+    }
+}
 const JOIN: u8 = 1;
 const FINISHING: u8 = 2;
 const FINISHED: u8 = 4;
@@ -207,26 +235,26 @@ struct State {
     override_duration: Option<f64>,
 }
 #[derive(Clone, Copy)]
-struct Child {
+struct Child<X> {
     group: Group,
-    cell: Option<cell::Cell>,
+    cell: Option<X>,
     done: bool,
 }
 #[derive(Clone, Copy)]
-enum Op {
+enum Op<X> {
     Start,
-    Done(cell::Cell),
+    Done(X),
     GateTimer,
     Cleanup(u8),
 }
 #[derive(Clone, Copy)]
-struct Call {
+struct Call<X, F> {
     scope: Scope,
     group: Group,
-    op: Op,
+    op: Op<X>,
     stage: u8,
     owner: Option<pi::Scope>,
-    config: cell::Config,
+    config: Option<F>,
     phase: Option<u8>,
 }
 // Large frozen selections stay in their arena slot across resumptions. Timer
@@ -247,16 +275,24 @@ pub struct View {
     pub returned: bool,
     pub gate_pending: bool,
 }
-pub struct Starts<const G: usize, const D: usize, const C: usize = 16> {
+pub struct Starts<
+    const G: usize,
+    const D: usize,
+    const C: usize = 16,
+    X = cell::Cell,
+    F = cell::Config,
+> {
     groups: [Option<State>; G],
-    children: [Option<Child>; D],
-    calls: [Option<Call>; C],
+    children: [Option<Child<X>>; D],
+    calls: [Option<Call<X, F>>; C],
     selections: [Option<SelectionFrame>; C],
     len: usize,
     next_group: u32,
     next_scope: u32,
 }
-impl<const G: usize, const D: usize, const C: usize> Starts<G, D, C> {
+impl<const G: usize, const D: usize, const C: usize, X: Copy + Eq, F: StartBody>
+    Starts<G, D, C, X, F>
+{
     pub fn initialize(s: &mut MaybeUninit<Self>) -> Result<&mut Self, Error> {
         if G == 0 || D > u16::MAX as usize || C < 2 {
             return Err(Error::Capacity);
@@ -277,13 +313,13 @@ impl<const G: usize, const D: usize, const C: usize> Starts<G, D, C> {
             }
             for i in 0..D {
                 core::ptr::addr_of_mut!((*p).children)
-                    .cast::<Option<Child>>()
+                    .cast::<Option<Child<X>>>()
                     .add(i)
                     .write(None)
             }
             for i in 0..C {
                 core::ptr::addr_of_mut!((*p).calls)
-                    .cast::<Option<Call>>()
+                    .cast::<Option<Call<X, F>>>()
                     .add(i)
                     .write(None)
             }
@@ -306,7 +342,7 @@ impl<const G: usize, const D: usize, const C: usize> Starts<G, D, C> {
             .position(|e| e.is_some_and(|e| e.id == g))
             .ok_or(Error::State)
     }
-    fn push(&mut self, g: Group, op: Op) -> Scope {
+    fn push(&mut self, g: Group, op: Op<X>) -> Scope {
         let s = Scope(self.next_scope);
         self.next_scope += 1;
         self.calls[self.len] = Some(Call {
@@ -315,11 +351,7 @@ impl<const G: usize, const D: usize, const C: usize> Starts<G, D, C> {
             op,
             stage: 0,
             owner: None,
-            config: cell::Config {
-                duration: cell::Duration::Undefined,
-                name: crate::symbol_animation::Name(0),
-                bring_to_front: false,
-            },
+            config: None,
             phase: None,
         });
         self.len += 1;
@@ -332,7 +364,7 @@ impl<const G: usize, const D: usize, const C: usize> Starts<G, D, C> {
         k: &Key<B>,
         w: pi::Win,
         p: Option<u8>,
-        config: cell::Config,
+        config: F,
     ) -> Result<(Group, Scope), Error> {
         self.reserve()?;
         if self.next_group == u32::MAX {
@@ -343,7 +375,7 @@ impl<const G: usize, const D: usize, const C: usize> Starts<G, D, C> {
             .iter()
             .position(Option::is_none)
             .ok_or(Error::Capacity)?;
-        let d = match config.duration {
+        let d = match config.duration()? {
             cell::Duration::Seconds(v) if v.is_finite() && v >= 0. => Some(v),
             cell::Duration::Undefined | cell::Duration::Null => None,
             _ => return Err(Error::Input),
@@ -365,7 +397,7 @@ impl<const G: usize, const D: usize, const C: usize> Starts<G, D, C> {
         let s = self.push(g, Op::Start);
         let c = self.calls[self.len - 1].as_mut().unwrap();
         c.owner = Some(owner);
-        c.config = config;
+        c.config = Some(config);
         c.phase = p;
         self.selections[self.len - 1] = Some(SelectionFrame {
             selected: [EMPTY; 25],
@@ -426,7 +458,7 @@ impl<const G: usize, const D: usize, const C: usize> Starts<G, D, C> {
         self.groups[gi].as_mut().unwrap().remaining = cells.len() as u8;
         Ok(())
     }
-    pub fn presented_result(&mut self, s: Scope, cell: cell::Cell) -> Result<(), Error> {
+    pub fn presented_result(&mut self, s: Scope, cell: X) -> Result<(), Error> {
         if self.current_call() != Some(s) {
             return Err(Error::Scope);
         }
@@ -449,7 +481,7 @@ impl<const G: usize, const D: usize, const C: usize> Starts<G, D, C> {
         v.receipt = true;
         Ok(())
     }
-    pub fn begin_cell_done(&mut self, cell: cell::Cell) -> Result<Option<Scope>, Error> {
+    pub fn begin_cell_done(&mut self, cell: X) -> Result<Option<Scope>, Error> {
         let Some(g) = self
             .children
             .iter()
@@ -496,7 +528,7 @@ impl<const G: usize, const D: usize, const C: usize> Starts<G, D, C> {
         s: Scope,
         o: &mut impl Owner<B>,
         marks: &mut Marks<O, T>,
-    ) -> Result<Option<Event>, Error> {
+    ) -> Result<Option<Event<X, F>>, Error> {
         if self.current_call() != Some(s) {
             return Err(Error::Scope);
         }
@@ -628,7 +660,7 @@ impl<const G: usize, const D: usize, const C: usize> Starts<G, D, C> {
                                 group: c.group,
                                 instance: h,
                                 selected: self.selections[at].as_ref().unwrap().selected[index],
-                                config: c.config,
+                                config: c.config.ok_or(Error::State)?,
                             }));
                         }
                         5 => {

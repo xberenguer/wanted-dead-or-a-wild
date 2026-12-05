@@ -18,7 +18,10 @@ pub struct Timing {
 impl Timing {
     pub fn registration(r: crate::renderer_admission::Registration) -> Result<Self, Error> {
         use crate::renderer_admission::Kind;
-        if !matches!(r.spec().kind, Kind::Animation { .. } | Kind::Tween { .. }) {
+        if !matches!(
+            r.spec().kind,
+            Kind::Animation { .. } | Kind::Tween { .. } | Kind::GlobalTween(_)
+        ) {
             return Err(Error::Unsupported);
         }
         Ok(Self {

@@ -33,6 +33,7 @@ const COMPLETE: u8 = 8;
 const ACTIVE: u8 = 16;
 const END_WAIT: u8 = 32;
 const END_DELAY: u8 = 64;
+const CUSTOM_END: u8 = 128;
 const NO_RUN: u16 = u16::MAX;
 #[derive(Clone, Copy)]
 struct Header {
@@ -90,6 +91,9 @@ pub enum Event {
     EndResult(Option<Handle>),
     /// Invoke the subclass's actual clear() body before dictionary replacement.
     ClearBody(u8),
+    /// ReelPresentationTween overrides end: after Show, run its actual body,
+    /// then trigger Complete from its real joined end futures. No base delay.
+    EndBody(Handle),
     /// Schedule the actual Component.after future. Keep the handle until its
     /// callback calls begin_finish_end; no guessed wall-clock completion.
     EndDelay {
@@ -121,7 +125,7 @@ enum Signal {
 #[derive(Clone, Copy)]
 enum Op {
     Create { win: Win, phase: Option<u8> },
-    End,
+    End { custom: bool },
     Clear,
     Signal(Signal),
     FinishEnd,
@@ -434,7 +438,15 @@ impl<
         self.registration(r)?;
         self.reserve()?;
         let id = self.keys.intern(key)?;
-        Ok(self.push(r, Op::End, Some(id), None))
+        Ok(self.push(r, Op::End { custom: false }, Some(id), None))
+    }
+    /// Same source lookup/null-trigger/detach boundary as base end, but its
+    /// subclass continuation receives EndBody after Show instead of a timer.
+    pub fn begin_custom_end(&mut self, r: u8, key: &Key<B>) -> Result<Scope, Error> {
+        self.registration(r)?;
+        self.reserve()?;
+        let id = self.keys.intern(key)?;
+        Ok(self.push(r, Op::End { custom: true }, Some(id), None))
     }
     pub fn begin_clear(&mut self, r: u8) -> Result<Scope, Error> {
         self.registration(r)?;
@@ -501,6 +513,10 @@ impl<
     fn finish_entry(&mut self, parent: Call<Q>, h: Handle) -> Result<Option<Event>, Error> {
         let i = self.slot(h)?;
         let e = self.entries[i].unwrap();
+        if e.flags & CUSTOM_END != 0 {
+            self.entries[i].as_mut().unwrap().flags &= !CUSTOM_END;
+            return Ok(Some(Event::EndBody(h)));
+        }
         let reg = self.registration(e.reg)?;
         let end = self.metrics(h)?.end.unwrap_or(0.);
         if reg.config.has_end_duration && end > 0. {
@@ -575,7 +591,7 @@ impl<
                     }
                     _ => finished = true,
                 },
-                Op::End => match c.stage {
+                Op::End { custom } => match c.stage {
                     0 => {
                         let h =
                             self.lookup_id(c.reg, self.registration(c.reg)?.map, c.key.unwrap());
@@ -586,6 +602,9 @@ impl<
                             let i = self.slot(h)?;
                             let e = self.entries[i].as_mut().unwrap();
                             e.flags &= !GATE_ALIVE;
+                            if custom {
+                                e.flags |= CUSTOM_END;
+                            }
                             e.map = 0;
                             if e.flags & SHOW != 0 {
                                 if let Some(event) = self.finish_entry(c, h)? {

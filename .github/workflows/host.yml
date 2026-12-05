@@ -114,6 +114,8 @@ jobs:
           node tests/fixtures/symbol_tween/capture.cjs
           python3 tests/fixtures/symbol_tween/generate.py
           node tests/fixtures/symbol_tween/replay.cjs
+      - name: Compare original tween body ownership and live grid endings
+        run: node tests/fixtures/tween_bodies/probe.cjs
       - name: Test engine, assets, animation, audio, and rendering
         env:
           # Optimize the CPU image workloads; retain test-profile assertions.
