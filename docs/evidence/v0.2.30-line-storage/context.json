@@ -1,0 +1,11 @@
+{
+  "phase": "Preparing0.2.30; not a released or compiled normal version",
+  "source": {
+    "commit": "5ad4ecc84d69056172b12b45edfdd1f48b676295"
+  },
+  "last_normal_firmware": {
+    "version": "0.2.29",
+    "source_commit": "3c782a5",
+    "status": "Compiled only; no new flash"
+  }
+}

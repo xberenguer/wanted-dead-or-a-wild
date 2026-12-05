@@ -88,3 +88,22 @@ output and Game continuation remain integration work. The existing visible win
 timeout/highlight cycle is unchanged. Payout and entropy code are unchanged.
 The30 GitHub checkpoint, README/media/flasher update and compiled firmware are
 still pending; this source step does not replace that promised checkpoint.
+
+## Frozen source-checkpoint validation and storage
+
+Source commit `5ad4ecc`. All750 tests across137 executables pass, including
+all earlier feature/session and renderer checks. [Full manifest](checks.json).
+The complete private executable archive was re-read and hash-verified, SHA256
+`16e2ab7714fb46726d2b1e7d6f7b36888baa353d5db2ee58ed74ea4ceb69eb0b`.
+Both old/new original-source replay commands pass without changing old goldens.
+The unchanged115M paid-round math audit still validates current payout sources;
+this is not a new probability experiment or original server math claim.
+[Math source check](math-source-check.json).
+
+Stopped own host/codegen caches and the exact superseded29 host-only archive
+were cleared only after the replacement, native probe artifacts and matched29/
+rollback17 firmware pairs were verified. Their manifests remain. All firmware,
+source, reference assets, goldens, backups and journals are preserved. Final
+measured free space: 5.26GiB. No other project's cache was deleted;
+the10GiB preference is not met because uncertain files were retained.
+[Disk report](disk-bounded-checks.json) · [Protected firmware](protected-firmware-check.json).

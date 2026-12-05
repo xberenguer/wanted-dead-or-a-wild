@@ -1,0 +1,241 @@
+{
+  "phase": "Preparing0.2.30 source checkpoint; no new normal firmware or flash",
+  "free_after_bytes": 5649428480,
+  "scope": "Own stopped regenerable caches cleared after archive/codegen and29/rollback17 hash verification. Only exact superseded host-only29 archive removed; firmware, source, reference assets, goldens, logs, backups, journals and manifests retained. No other project or personal files deleted.",
+  "host": {
+    "passed": true,
+    "exit_code": 0,
+    "stopped_for_disk": false,
+    "incremental": false,
+    "jobs": 2,
+    "command": [
+      "cargo",
+      "+stable",
+      "test",
+      "--offline",
+      "--locked",
+      "--all-targets",
+      "--features",
+      "rng-self-test",
+      "--no-fail-fast",
+      "-j",
+      "2"
+    ],
+    "minimum_free_bytes": 4607406080,
+    "free_after_bytes": 4617904128,
+    "disk_samples": [
+      {
+        "time": 1796485440.243058,
+        "free_bytes": 4622729216
+      },
+      {
+        "time": 1796485441.2481852,
+        "free_bytes": 4622532608
+      },
+      {
+        "time": 1796485442.25328,
+        "free_bytes": 4622524416
+      },
+      {
+        "time": 1796485443.256117,
+        "free_bytes": 4607406080
+      },
+      {
+        "time": 1796485444.261187,
+        "free_bytes": 4618719232
+      },
+      {
+        "time": 1796485445.26315,
+        "free_bytes": 4618620928
+      },
+      {
+        "time": 1796485446.268301,
+        "free_bytes": 4618682368
+      },
+      {
+        "time": 1796485447.27349,
+        "free_bytes": 4618661888
+      },
+      {
+        "time": 1796485448.2786381,
+        "free_bytes": 4618592256
+      },
+      {
+        "time": 1796485449.279888,
+        "free_bytes": 4618539008
+      },
+      {
+        "time": 1796485450.283544,
+        "free_bytes": 4618592256
+      },
+      {
+        "time": 1796485451.288645,
+        "free_bytes": 4618584064
+      },
+      {
+        "time": 1796485452.293752,
+        "free_bytes": 4618543104
+      },
+      {
+        "time": 1796485453.298871,
+        "free_bytes": 4618579968
+      },
+      {
+        "time": 1796485454.30396,
+        "free_bytes": 4618543104
+      },
+      {
+        "time": 1796485455.309094,
+        "free_bytes": 4618420224
+      },
+      {
+        "time": 1796485456.314255,
+        "free_bytes": 4618530816
+      },
+      {
+        "time": 1796485457.319394,
+        "free_bytes": 4618526720
+      },
+      {
+        "time": 1796485458.32453,
+        "free_bytes": 4618534912
+      },
+      {
+        "time": 1796485459.3297439,
+        "free_bytes": 4618530816
+      },
+      {
+        "time": 1796485460.334868,
+        "free_bytes": 4618485760
+      },
+      {
+        "time": 1796485461.340014,
+        "free_bytes": 4618235904
+      },
+      {
+        "time": 1796485462.34516,
+        "free_bytes": 4618211328
+      },
+      {
+        "time": 1796485463.346205,
+        "free_bytes": 4618211328
+      },
+      {
+        "time": 1796485464.346355,
+        "free_bytes": 4618235904
+      },
+      {
+        "time": 1796485465.351498,
+        "free_bytes": 4618186752
+      },
+      {
+        "time": 1796485466.356641,
+        "free_bytes": 4618129408
+      },
+      {
+        "time": 1796485467.361717,
+        "free_bytes": 4618113024
+      },
+      {
+        "time": 1796485468.363013,
+        "free_bytes": 4618129408
+      },
+      {
+        "time": 1796485469.368177,
+        "free_bytes": 4618121216
+      },
+      {
+        "time": 1796485470.373298,
+        "free_bytes": 4618080256
+      },
+      {
+        "time": 1796485471.378339,
+        "free_bytes": 4618027008
+      },
+      {
+        "time": 1796485472.38343,
+        "free_bytes": 4618051584
+      },
+      {
+        "time": 1796485473.388577,
+        "free_bytes": 4618051584
+      },
+      {
+        "time": 1796485474.393855,
+        "free_bytes": 4618006528
+      },
+      {
+        "time": 1796485475.396384,
+        "free_bytes": 4617998336
+      },
+      {
+        "time": 1796485476.401491,
+        "free_bytes": 4618018816
+      },
+      {
+        "time": 1796485477.4065988,
+        "free_bytes": 4617961472
+      },
+      {
+        "time": 1796485478.411701,
+        "free_bytes": 4617986048
+      }
+    ]
+  },
+  "codegen_cache": {
+    "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/line-storage/codegen-target",
+    "execute": true,
+    "minimum_age_hours": 0.0,
+    "free_before_bytes": 4183134208,
+    "eligible": [
+      {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/line-storage/codegen-target",
+        "logical_bytes": 149340359,
+        "last_modified": 1796485441.7474837
+      }
+    ],
+    "removed": [
+      {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/line-storage/codegen-target",
+        "logical_bytes": 149340359,
+        "last_modified": 1796485441.7474837
+      }
+    ],
+    "skipped": [],
+    "free_after_bytes": 4331024384,
+    "reclaimed_bytes": 147890176
+  },
+  "host_cache": {
+    "root": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/line-storage/host-target",
+    "execute": true,
+    "minimum_age_hours": 0.0,
+    "free_before_bytes": 4725030912,
+    "eligible": [
+      {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/line-storage/host-target",
+        "logical_bytes": 928187522,
+        "last_modified": 1796485443.6918075
+      }
+    ],
+    "removed": [
+      {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/line-storage/host-target",
+        "logical_bytes": 928187522,
+        "last_modified": 1796485443.6918075
+      }
+    ],
+    "skipped": [],
+    "free_after_bytes": 5649506304,
+    "reclaimed_bytes": 924475392
+  },
+  "superseded_archive": {
+    "removed": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/win-actors/host-executables.tar.gz",
+    "bytes": 394382732,
+    "sha256": "170a534c2d81361861c3bd05145e0ab57541d772b219a6aa4e110e6614791c1f",
+    "replacement": "16e2ab7714fb46726d2b1e7d6f7b36888baa353d5db2ee58ed74ea4ceb69eb0b",
+    "replacement_tests": 750,
+    "scope": "Latest complete source-checkpoint executable archive replaces superseded host-only29 archive. All current/rollback firmware and manifests retained.",
+    "protected_current_and_rollback_verified": true
+  },
+  "free_after_gib": 5.26
+}
