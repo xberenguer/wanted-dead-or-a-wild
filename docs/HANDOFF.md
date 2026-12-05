@@ -4,7 +4,9 @@ The user resumed the full-fidelity goal on December4 and explicitly requested co
 
 ## Latest local development
 
-v0.2.19 implements original result text entrance/flicker, background dim timing, a shorter zero-result autoplay presentation and bounded entry/number redraws with per-canvas admission. It compiles as normal Waveshare firmware, without flashing. The source replay executes original1.75.1 function bodies and checks113 observations. Original random sequences/GPU pixels, reel-actor fades, exit/scene transitions, physical sound and sustained30FPS remain unverified or unfinished.
+v0.2.19 implements original result text entrance/flicker, background dim timing, a shorter zero-result autoplay presentation and bounded entry/number redraws with per-canvas admission. It compiles as normal Waveshare firmware, without flashing. The source replay executes original1.75.1 function bodies and checks 113 observations. Original random sequences/GPU pixels, reel-actor fades, exit/scene transitions, physical sound and sustained30FPS remain unverified or unfinished.
+
+689 host Rust tests across 121 executables, 14 changed-worker/metrics tests and 113 original-source observations pass. Native app 2,367,360 bytes, SHA256 `e95503c1940bc968b9980d373bf2a28d3a75c34a03587891a8eac6e36c99a652`. [v0.2.19 evidence](evidence/v0.2.19-result-entry/README.md).
 
 The published version and last verified Wanted installation remain v0.2.18. Keep its release/media facts unchanged until the next requested publication checkpoint. The user says the device will be unplugged; do not operate an unrelated USB board.
 
@@ -39,6 +41,8 @@ Twelve fresh native framebuffer captures show the completed prefix. Duel/Dead re
 
 Keep the exact current18 binary/ELF/build receipt and normal17 rollback pair. Generic `wanted-waveshare.bin` remains historical4 recovery. Preserve flash/journal backups, original assets and the pinned journal inspector. An ordinary update must extend the verified normal v0.2.18 programming envelope; the18 installation adapter expects17 and must not be rerun blindly.
 
-Private work is in `work/menu-fix/`: firmware pair, install/QA scripts, failed native raw attempt, bounded test logs, source replays, media logs and the latest complete host executable archive. Its archive SHA256 is `0806076da1a1c5c5c8c52f1d3499fd19513d16f35cc51dc5e46549003e4aa022`. SDK and full host build caches have been removed after preserving artifacts. Do not rebuild unnecessarily. Current v0.2.19 artifacts and checks are under `work/result-entry/`; preserve their matched binary/ELF before cleaning its caches. Retain at least10GiB free when safe cache cleanup can achieve it; the last reading was approximately6.9GiB. Leave no task-scoped build or device trial running during the break.
+Current private work is in `work/result-entry/`: matched19 firmware binary/ELF/receipt, the verified121-executable archive, native/host build logs, source replay, disk inventories and safe-cleanup records. Its archive SHA256 is `a2e242fbb24465f3c2690383044cf8cc7144cc783c13d812c394b58a00efd907`. SDK and host Cargo caches were removed after preserving and verifying artifacts. Historical18 raw device checks and reports remain in `work/menu-fix/`; its superseded host-only archive was removed after validating19. Current18 and rollback17 firmware pairs, all original assets and the pinned inspector remain preserved.
+
+Keep at least10GiB free when safe cleanup can achieve it; observed free space still fluctuates below that target. Do not rebuild completed checks merely for documentation edits. Build monitors stop their own process groups before the configured disk floor.
 
 Normal upload cadence remains 0.2.20, 0.2.30 and every tenth patch;17/18 are explicit extra checkpoints. Update source, firmware facts, README, controls, native captures and genuine GIFs together, with pending checks clearly recorded.

@@ -1,0 +1,31 @@
+{
+  "version": "0.2.19",
+  "source_commit": "afdb3926b4ef73c7f8a1c9a3f750bad87aa758b4",
+  "compiled": true,
+  "flashed": false,
+  "published": false,
+  "app_bytes": 2367360,
+  "app_sha256": "e95503c1940bc968b9980d373bf2a28d3a75c34a03587891a8eac6e36c99a652",
+  "elf_sha256": "fdbf18c79922492a892a269d69e251fbce6ca0162462ec302d8b7b09aa8d14f9",
+  "host_tests": 689,
+  "host_executables": 121,
+  "changed_worker_host_tests": 14,
+  "original_source_observations": 113,
+  "external_asset_fingerprints_unchanged": true,
+  "payout_and_entropy_sources_unchanged": true,
+  "math_evidence_gate_passed": true,
+  "native_acceptance_pending": true,
+  "hardware_fps_claim": false,
+  "private_archive_sha256": "a2e242fbb24465f3c2690383044cf8cc7144cc783c13d812c394b58a00efd907",
+  "evidence_sha256": {
+    "panel-worker-tests.log": "163802afc837a2d709382d81a29a3f61a8249d9f2050267c1dc152447484b516",
+    "disk-bounded-checks.json": "2db04206e8ff894faf37e2ff190a6565136874f4c426edf6943b001661832621",
+    "host-checks.json": "97e9b5fef6796a4026ce54404aa4d0522e512a3ce2ea118f06b02c7f7a20162d",
+    "host-tests.log": "1144c6b24b8ca0f359b048e948f49ac3baf9def1840cc93e4819aac43cb160f1",
+    "native-build-checks.json": "535f9f62607327b559056965be4f171089226d1d6fd6bf897f2d927418e89c29",
+    "production-source.json": "5d6302316481d6116c88e03015084724a400bf4808976e04ed8c607507baed76",
+    "original-source-check.log": "3583a348fb52a0507ad518f237967396c8a146f5fbdd0de5a2687da522640fbf",
+    "native-build.log": "39fd25779fe74c5c91f047f8b456700e588c54fe9f49a3bff2dc1e56905d2167",
+    "math-source-check.json": "93cb8533c76fedd1c706d224a216830fee3376723afe4ede1e4bbeec245bff37"
+  }
+}

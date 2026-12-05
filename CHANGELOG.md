@@ -3,10 +3,10 @@
 ## v0.2.19 — original result entry animation (local development)
 
 - Animate the result title, rounds-played footer and continue prompt with the original 500 ms entrance and flickering easing curve. Keep the numeric display independently opaque, as in the original object hierarchy.
-- Dim the background from 100% to65% over the original 250 ms feature-exit interval before showing the result number.
-- Skip the nonexistent two-second number count on zero-win results. Infinite autoplay's zero-result presentation budget is now1,750 ms; nonzero results retain3,250 ms. Neither path adds the original idle click timeout.
-- Redraw only the426×312 result content while text enters, then the426×118 number field. Each retained canvas must first contain the settled background and fully visible text before using the smaller update. Keep panel ownership and the128KiB stack reservation.
-- Add113 observations from executing unchanged original1.75.1 functions, plus source-curve, zero/nonzero continuation and alternating-buffer pixel checks. Preserve older snapshots; separately identify the intentionally changed700 ms result diagnostic.
+- Dim the background from 100% to 65% over the original 250 ms feature-exit interval before showing the result number.
+- Skip the nonexistent two-second number count on zero-win results. Infinite autoplay's zero-result presentation budget is now 1,750 ms; nonzero results retain 3,250 ms. Neither path adds the original idle click timeout.
+- Redraw only the 426×312 result content while text enters, then the 426×118 number field. Each retained canvas must first contain the settled background and fully visible text before using the smaller update. Keep panel ownership and the128KiB stack reservation.
+- Add 113 observations from executing unchanged original1.75.1 functions, plus source-curve, zero/nonzero continuation and alternating-buffer pixel checks. Preserve older snapshots; separately identify the intentionally changed 700 ms result diagnostic.
 - Native firmware compiles successfully. Device/optical/audio/FPS checks remain pending; no flash or publication for this intermediate version. Exact browser random samples are unavailable; cosmetic clock hashing stays separate from outcome entropy. Reel-actor fading and complete exit/scene/audio choreography remain unfinished.
 
 ## v0.2.18 — menu and bonus-result corrections

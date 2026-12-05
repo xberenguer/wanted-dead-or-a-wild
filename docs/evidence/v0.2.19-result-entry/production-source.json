@@ -1,0 +1,10 @@
+{
+  "version": "0.2.19",
+  "source_commit": "afdb3926b4ef73c7f8a1c9a3f750bad87aa758b4",
+  "fingerprints": "release/wanted-waveshare-v0.2.19.build.json",
+  "all_compiler_inputs_match_committed_source": true,
+  "app_sha256": "e95503c1940bc968b9980d373bf2a28d3a75c34a03587891a8eac6e36c99a652",
+  "elf_sha256": "fdbf18c79922492a892a269d69e251fbce6ca0162462ec302d8b7b09aa8d14f9",
+  "flashed": false,
+  "published": false
+}
