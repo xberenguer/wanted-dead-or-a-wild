@@ -41,6 +41,7 @@ pub enum Update {
     Game { bonus_header: bool },
     Reels,
     ReelsVs,
+    FeatureResultEntry,
     FeatureResultNumbers,
 }
 #[derive(Clone, Copy)]
@@ -368,8 +369,12 @@ pub fn run(mut panel: crate::panel::Panel) -> ! {
             let pixels = frame.pixels();
             match frame.job.update {
                 Update::Full => panel.present(pixels, false, || {}),
-                Update::FeatureResultNumbers => {
-                    let (x, y, w, h) = wanted_round::feature_result::AMOUNT_RECT;
+                Update::FeatureResultEntry | Update::FeatureResultNumbers => {
+                    let (x, y, w, h) = if matches!(frame.job.update, Update::FeatureResultEntry) {
+                        wanted_round::feature_result::ENTRY_RECT
+                    } else {
+                        wanted_round::feature_result::AMOUNT_RECT
+                    };
                     panel.present_logical_rect(
                         pixels,
                         false,

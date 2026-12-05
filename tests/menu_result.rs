@@ -149,7 +149,8 @@ fn partial_countup_restoration_matches_a_whole_frame_and_never_changes_the_ledge
             sprites: None,
         }
         .draw(&a, 0);
-        for now in [250, 500, 1250, 2250, 3000] {
+        let mut stable = false;
+        for now in [100, 250, 500, 750, 1250, 2250, 3000] {
             Canvas {
                 pixels: &mut full,
                 data,
@@ -161,7 +162,8 @@ fn partial_countup_restoration_matches_a_whole_frame_and_never_changes_the_ledge
                 data,
                 sprites: None,
             }
-            .draw_feature_result(&a, now, true, || {});
+            .draw_feature_result(&a, now, feature_result::numbers_only(now, stable), || {});
+            stable = now >= feature_result::ENTRY_COMPLETE_MS;
             assert_eq!(full, partial, "{mode:?} {now}");
             assert_eq!(wanted_round::save::encode(&a), saved);
         }

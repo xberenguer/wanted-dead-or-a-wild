@@ -1,5 +1,8 @@
 # Historical full-screen fidelity matrix
 
+Current development note: v0.2.18 replaced the generic bonus-complete panel with the shared original-source result layout. Local v0.2.19 adds original text-entry/flicker and background timing, zero-result count duration and bounded redraws. It compiles without flashing; hardware acceptance is pending. The previous/installed hash columns below retain their historical snapshot identities. Their generic-result descriptions are historical, not the current implementation. [Changelog](../../CHANGELOG.md) · [Active handoff](../HANDOFF.md).
+
+
 Reference inventory against original client 1.75.1. The scope is the entire game and its evidenced common UI, with no cap at 25 versions. No production code, device or original resource was modified by this audit.
 
 This is the historical title/card checkpoint, not the current installed-build record. Since this snapshot, the corrected literal CameraFit Duel plate was installed and matched every native framebuffer pixel; infinite bonus continuation was also verified. The user subsequently requested fresh-zero boot with saved preferences. See [current release data](../../release/current.json), [Duel evidence](../../release/development-duel-source-fit-v0.2.5.json) and [current coverage](../REFERENCE_COVERAGE.md). The tables below retain their checkpoint-specific findings.

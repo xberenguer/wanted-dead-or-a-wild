@@ -20,7 +20,45 @@ struct Glyph {
 include!("feature_result_glyphs.rs");
 pub const COUNT_START_MS: u32 = 250;
 pub const COUNT_DURATION_MS: u32 = 2000;
+/// Wc's DialogConfig enterTween lasts .5s, concurrent with the number count.
+pub const TEXT_ENTER_MS: u32 = 500;
+pub const ENTRY_COMPLETE_MS: u32 = COUNT_START_MS + TEXT_ENTER_MS;
 pub const AMOUNT_RECT: (i32, i32, i32, i32) = (20, 174, 426, 118);
+pub const ENTRY_RECT: (i32, i32, i32, i32) = (20, 112, 426, 312);
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Update {
+    Full,
+    Entry,
+    Numbers,
+}
+/// Admission is per retained canvas, not just per scene or current clock.
+pub const fn update_for(elapsed: u32, previous: Option<u32>) -> Update {
+    match previous {
+        Some(age) if numbers_only(elapsed, age >= ENTRY_COMPLETE_MS) => Update::Numbers,
+        Some(age) if elapsed >= COUNT_START_MS && age >= COUNT_START_MS => Update::Entry,
+        _ => Update::Full,
+    }
+}
+/// The original easing takes an independent Math.random() sample. Keeping that
+/// sample explicit lets unchanged original-code fixtures verify the curve.
+pub fn enter_opacity(elapsed: u32, random: u16) -> f64 {
+    let t = f64::from(elapsed.min(TEXT_ENTER_MS)) / f64::from(TEXT_ENTER_MS);
+    f64::from(random) / 65536. * t * (1. - t) + t
+}
+/// Cosmetic samples are deliberately separate from outcome entropy. The exact
+/// browser random sequence is unavailable; this clock hash is reproducible.
+fn cosmetic_sample(mut x: u32) -> u16 {
+    x ^= x >> 16;
+    x = x.wrapping_mul(0x7feb352d);
+    x ^= x >> 15;
+    x = x.wrapping_mul(0x846ca68b);
+    ((x ^ (x >> 16)) >> 16) as u16
+}
+/// Each retained canvas must first contain a fully opaque text frame. Merely
+/// reaching the fade deadline does not make its older pixels safe to retain.
+pub const fn numbers_only(elapsed: u32, canvas_stable: bool) -> bool {
+    elapsed >= ENTRY_COMPLETE_MS && canvas_stable
+}
 fn glyph(font: u8, ch: u8) -> Option<Glyph> {
     GLYPHS
         .iter()
@@ -40,7 +78,18 @@ fn sample(g: Glyph, x: i32, y: i32, c: usize) -> u32 {
         u32::from(DATA[g.offset + (y as usize * g.width + x as usize) * 4 + c])
     }
 }
-fn sprite(p: &mut [u16; PIXELS], g: Glyph, x: f64, y: f64, q: f64, poll: &mut dyn FnMut()) {
+fn sprite(
+    p: &mut [u16; PIXELS],
+    g: Glyph,
+    x: f64,
+    y: f64,
+    q: f64,
+    opacity: u8,
+    poll: &mut dyn FnMut(),
+) {
+    if opacity == 0 {
+        return;
+    }
     let width = libm::ceil(g.width as f64 * q + 1.) as i32;
     let height = libm::ceil(g.height as f64 * q + 1.) as i32;
     let x0 = libm::floor(x) as i32;
@@ -74,7 +123,7 @@ fn sprite(p: &mut [u16; PIXELS], g: Glyph, x: f64, y: f64, q: f64, poll: &mut dy
                 let b = sample(g, ix, iy + 1, c) * (256 - fx) + sample(g, ix + 1, iy + 1, c) * fx;
                 (a * (256 - fy) + b * fy + 32768) >> 16
             });
-            let a = rgba[3];
+            let a = (rgba[3] * u32::from(opacity) + 127) / 255;
             if a == 0 {
                 continue;
             }
@@ -91,7 +140,7 @@ fn sprite(p: &mut [u16; PIXELS], g: Glyph, x: f64, y: f64, q: f64, poll: &mut dy
         }
     }
 }
-fn text(p: &mut [u16; PIXELS], s: &str, font: u8, y: f64, poll: &mut dyn FnMut()) {
+fn text(p: &mut [u16; PIXELS], s: &str, font: u8, y: f64, opacity: u8, poll: &mut dyn FnMut()) {
     let mut width = 0.;
     let mut lo = f64::INFINITY;
     let mut hi = f64::NEG_INFINITY;
@@ -128,18 +177,31 @@ fn text(p: &mut [u16; PIXELS], s: &str, font: u8, y: f64, poll: &mut dyn FnMut()
                     .find(|&&(u, v, _)| u == a && v == ch)
                     .map_or(0., |&(_, _, v)| v)
             }
-            sprite(p, g, x + g.bx * q, top + g.by * q, q, poll);
+            sprite(p, g, x + g.bx * q, top + g.by * q, q, opacity, poll);
             x += g.advance * q;
             prev = Some(ch)
         }
     }
 }
 pub fn amount(p: &mut [u16; PIXELS], app: &App, now: u32, poll: &mut dyn FnMut()) {
-    let v = displayed_total(app.game.round_win, now.wrapping_sub(app.game.since));
+    let elapsed = now.wrapping_sub(app.game.since);
+    if elapsed < COUNT_START_MS {
+        return;
+    }
+    let v = displayed_total(app.game.round_win, elapsed);
     let s = crate::render::money(v);
-    text(p, s.str(), 0, AMOUNT_Y, poll);
+    // Wc attaches this number view beside the dialog, with alpha1 -> alpha1;
+    // it must not inherit the title/footer's flickering fade.
+    text(p, s.str(), 0, AMOUNT_Y, 255, poll);
 }
 pub fn draw(p: &mut [u16; PIXELS], app: &App, now: u32, poll: &mut dyn FnMut()) {
+    let elapsed = now.wrapping_sub(app.game.since);
+    let opacity = (255.
+        * enter_opacity(
+            elapsed.saturating_sub(COUNT_START_MS),
+            cosmetic_sample(elapsed),
+        )
+        + 0.5) as u8;
     let title = glyph(2, 128).unwrap();
     sprite(
         p,
@@ -147,13 +209,14 @@ pub fn draw(p: &mut [u16; PIXELS], app: &App, now: u32, poll: &mut dyn FnMut()) 
         233. - title.width as f64 / 2.,
         TITLE_Y - title.height as f64 / 2.,
         1.,
+        opacity,
         poll,
     );
     amount(p, app, now, poll);
     use core::fmt::Write;
     let mut footer = crate::render::Text::new();
     let _ = write!(footer, "{} free spins played", app.feature_rounds);
-    text(p, footer.str(), 1, ROUNDS_Y, poll);
+    text(p, footer.str(), 1, ROUNDS_Y, opacity, poll);
     let g = glyph(2, 129).unwrap();
     sprite(
         p,
@@ -161,6 +224,7 @@ pub fn draw(p: &mut [u16; PIXELS], app: &App, now: u32, poll: &mut dyn FnMut()) 
         233. - g.width as f64 / 2.,
         CONTINUE_Y - g.height as f64 / 2.,
         1.,
+        opacity,
         poll,
     );
 }

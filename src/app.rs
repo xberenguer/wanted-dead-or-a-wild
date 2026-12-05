@@ -8,6 +8,14 @@ pub const AUTO_ROUND_DELAY_MS: u32 = 150;
 /// Do not add the original 25-second fallback wait for a click to this policy.
 pub const AUTO_DIALOG_WAIT_MS: u32 = 0;
 
+/// Original Wc uses countTo(total, total != 0 ? 2 : 0). Its .5s text entrance
+/// runs concurrently, so a zero return must not add a fictitious two-second
+/// number count. Keep the existing feature-exit and scene-swap time budgets.
+pub const fn autoplay_result_ms(round_win: u64) -> u32 {
+    let presentation = if round_win == 0 { 500 } else { 2_000 };
+    250 + presentation + AUTO_DIALOG_WAIT_MS + 500 + 500
+}
+
 /// The offline engine folds the reference's presentation/scene gates into
 /// Intro and Summary. Keep those durations, while omitting the 25-second idle
 /// click timeout at the user's request. Reel, VS and award timings are unchanged.
@@ -20,7 +28,7 @@ pub const fn autoplay_presentation_ms(mode: Mode, phase: Phase) -> Option<u32> {
             Mode::Base => return None,
         }),
         // Exit fade, result dialog, and the complete black/swap/restore fades.
-        Phase::Summary => Some(250 + 2_000 + AUTO_DIALOG_WAIT_MS + 500 + 500),
+        Phase::Summary => Some(autoplay_result_ms(1)),
         _ => None,
     }
 }
@@ -686,7 +694,12 @@ impl App {
         }
         let changed = self.game.tick_words_inner(now, words)?;
         if self.auto > 0 || self.auto_finishing_round {
-            if let Some(wait) = autoplay_presentation_ms(self.game.mode, self.game.phase) {
+            let wait = if self.game.phase == Phase::Summary {
+                Some(autoplay_result_ms(self.game.round_win))
+            } else {
+                autoplay_presentation_ms(self.game.mode, self.game.phase)
+            };
+            if let Some(wait) = wait {
                 if now.wrapping_sub(self.game.since) >= wait {
                     return Ok(self.game.activate_words_inner(now, words)? || changed);
                 }

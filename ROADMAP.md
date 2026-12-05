@@ -1,10 +1,10 @@
 # Development roadmap
 
-Latest corrective build: **v0.2.18**, compiled, installed and complete app readback verified. The Menu now has the three games plus Settings and always opens on the first game. Shared original-source result screens replace the three generic bonus-complete panels. The main README contains original-game links, the15-payline diagram and a clearly identified local paytable.
+Latest local build: **v0.2.19**, compiled without flashing. It adds original result-entry text/flicker and background timing, shorter zero-result continuation and bounded redraws. The published and last verified installed build remains **v0.2.18**, with complete app readback verified. The Menu now has the three games plus Settings and always opens on the first game. Shared original-source result screens replace the three generic bonus-complete panels. The main README contains original-game links, the15-payline diagram and a clearly identified local paytable.
 
 686 host tests/120 executables, 40 standalone tests and 27 source/tool steps pass. Native menu and Train result/continuation checks passed. The following Duel run stopped after autoplay became inactive; its cause is unresolved, and Duel/Dead results still need a clean native check. Full optical/audio acceptance and sustained 30 FPS remain open. [Correction evidence](docs/evidence/v0.2.18-menu-results/README.md) · [Break handoff](docs/HANDOFF.md).
 
-The full-fidelity goal is paused for the user’s break. Version numbers do not establish feature completion; the remaining work can extend well beyond 0.2.35. The source renderer remains experimental and outside live Game. Retained historical comparisons are linked from the README and changelog, not current gameplay-FPS claims.
+The user resumed the full-fidelity goal on December4 and requested progress without the device, plus bullet-point changelogs for each update. Version numbers do not establish feature completion; the remaining work can extend well beyond 0.2.35. The source renderer remains experimental and outside live Game. Retained historical comparisons are linked from the README and changelog, not current gameplay-FPS claims.
 
 ## Work order through v0.2.35
 
@@ -20,7 +20,7 @@ This is a provisional work order, not a promise of completion in a specific patc
 |v0.2.16 — historical|Original autoplay/stop icon beside WIN on the existing HUD row; retain readable money values and controls. Complete Duel choreography remains open.|
 |v0.2.17 — published break checkpoint|Source/firmware/showcase checkpoint; source renderer remains experimental.|
 |v0.2.18 — corrections|Four-item Menu with first selection; shared source-derived bonus results; original-game/payline/paytable documentation.|
-|v0.2.19 — provisional|Complete pending native checks, then resume scene integration and measured full-game performance work when requested.|
+|v0.2.19 — local development|Original result-entry text/flicker and background timing; shorter zero-result autoplay; bounded entry/number redraws. Native acceptance remains pending.|
 |**v0.2.20**|**Publish the regular checkpoint with matching README, firmware, guides, native captures and genuine animation previews; unfinished items remain labelled.**|
 |v0.2.21|Implement the original Dead Man's Hand introduction and collection actors.|
 |v0.2.22|Complete collection/respins/cards/counters presentation from source.|

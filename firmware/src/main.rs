@@ -551,6 +551,7 @@ fn main() -> ! {
         u32,
     )>; 2] = [None, None];
     let mut message_visible = [false; 2];
+    let mut result_elapsed = [None; 2];
     // The blocking SPI2/DMA0 driver is moved exclusively to core1. Main keeps
     // I2S/DMA1, rendering, controls and USB on core0. The guard remains alive
     // for the lifetime of this non-returning function.
@@ -897,11 +898,17 @@ fn main() -> ! {
                 let index = frame.index();
                 let start = Instant::now();
                 let frame_us = start.duration_since_epoch().as_micros();
-                let result_partial = app.screen == wanted_round::app::Screen::Game
+                let result_retained = app.screen == wanted_round::app::Screen::Game
                     && app.game.phase == wanted_round::game::Phase::Summary
                     && last_scene[index] == Some(scene)
                     && !visible
                     && !message_visible[index];
+                let result_update = wanted_round::feature_result::update_for(
+                    now.wrapping_sub(app.game.since),
+                    if result_retained { result_elapsed[index] } else { None },
+                );
+                let result_partial = result_retained
+                    && result_update != wanted_round::feature_result::Update::Full;
                 let partial = animated
                     && !matches!(
                         app.game.phase,
@@ -948,7 +955,9 @@ fn main() -> ! {
                     };
                     let mut draw = |effects: &mut dyn wanted_round::render::ReelEffects| {
                         if result_partial {
-                            canvas.draw_feature_result(&app, now, true, || effects.poll());
+                            canvas.draw_feature_result_update(&app, now, result_update, || {
+                                effects.poll()
+                            });
                         } else if partial {
                             canvas.draw_reels_layers_with_effects(
                                 &app, now, occluded, uncovered, effects,
@@ -994,7 +1003,11 @@ fn main() -> ! {
                     render_us = start.elapsed().as_micros();
                     sound.pump();
                     let update = if result_partial {
-                        panel_worker::Update::FeatureResultNumbers
+                        if result_update == wanted_round::feature_result::Update::Entry {
+                            panel_worker::Update::FeatureResultEntry
+                        } else {
+                            panel_worker::Update::FeatureResultNumbers
+                        }
                     } else if partial {
                         if app.game.phase == wanted_round::game::Phase::Duel {
                             panel_worker::Update::ReelsVs
@@ -1020,6 +1033,14 @@ fn main() -> ! {
                     dirty = false;
                     last_scene[index] = Some(scene);
                     message_visible[index] = visible;
+                    result_elapsed[index] =
+                        if app.screen == wanted_round::app::Screen::Game
+                            && app.game.phase == wanted_round::game::Phase::Summary
+                        {
+                            Some(now.wrapping_sub(app.game.since))
+                        } else {
+                            None
+                        };
                     let elapsed = start.elapsed().as_millis();
                     if elapsed > 100 && frame_at.is_none() {
                         esp_println::println!("WANTED slow render {elapsed}ms");

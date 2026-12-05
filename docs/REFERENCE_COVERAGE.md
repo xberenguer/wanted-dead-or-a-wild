@@ -1,6 +1,8 @@
 # Reference coverage
 
-Current source is **v0.2.5 development**. [Current build, installation and acceptance](../release/current.json) is authoritative; this document does not turn a compiled prototype into an installed feature. The full-fidelity goal remains unfinished.
+Current local source is **v0.2.19 development**; published and last verified Wanted device build is **v0.2.18**. [Published build and installation facts](../release/current.json) remain authoritative for that release. v0.2.19 compiles but is not flashed or published. The goal is active and incomplete. The historical per-area notes below are not blanket acceptance of current code.
+
+Result entry now uses the original500ms text entrance/flicker,250ms background dim and independent numeric view. Zero-win results skip the original countTo's zero-duration count, while retaining presentation/scene budgets. [Executed original timing/curve fixture](../tests/fixtures/feature_result/source.json) · [Current local changelog](../CHANGELOG.md). The cosmetic sample sequence is a deterministic host/native clock hash, not the unavailable original browser sequence; GPU filtering, reel-actor fades, complete exits/audio and hardware acceptance remain open.
 
 Reference material comes from the official [Wanted Dead or a Wild](https://www.hacksawgaming.com/games/wanted-dead-or-a-wild) demo, version1.75.1. The recorded client SHA256 is `2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d`. [Attribution and resource records](ATTRIBUTION.md)
 

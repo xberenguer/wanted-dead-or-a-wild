@@ -799,6 +799,24 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
         app: &App,
         now: u32,
         amount_only: bool,
+        poll: impl FnMut(),
+    ) {
+        self.draw_feature_result_update(
+            app,
+            now,
+            if amount_only {
+                crate::feature_result::Update::Numbers
+            } else {
+                crate::feature_result::Update::Full
+            },
+            poll,
+        );
+    }
+    pub fn draw_feature_result_update(
+        &mut self,
+        app: &App,
+        now: u32,
+        update: crate::feature_result::Update,
         mut poll: impl FnMut(),
     ) {
         let bg = match app.game.mode {
@@ -806,24 +824,30 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             Mode::Duel => 2,
             _ => 3,
         };
-        let rect = if amount_only {
-            crate::feature_result::AMOUNT_RECT
-        } else {
-            (0, 0, W as i32, W as i32)
+        let rect = match update {
+            crate::feature_result::Update::Numbers => crate::feature_result::AMOUNT_RECT,
+            crate::feature_result::Update::Entry => crate::feature_result::ENTRY_RECT,
+            crate::feature_result::Update::Full => (0, 0, W as i32, W as i32),
         };
         self.image_clipped(bg, 0, 0, W, W, rect.0, rect.1, rect.2, rect.3);
+        // Original featureExitSceneTransition dims the scene to .65 over .25s
+        // before Wc creates the result dialog. Symbol/reel-actor fading and the
+        // later scene swap are separate work; this is the background layer.
+        let elapsed = now.wrapping_sub(app.game.since);
+        let dim = 100 - 35 * elapsed.min(crate::feature_result::COUNT_START_MS)
+            / crate::feature_result::COUNT_START_MS;
         for y in rect.1..rect.1 + rect.3 {
             if y % 8 == 0 {
                 poll()
             }
             for x in rect.0..rect.0 + rect.2 {
                 let p = &mut self.pixels[y as usize * W as usize + x as usize];
-                *p = (((u32::from(*p >> 11) * 65 / 100) << 11)
-                    | ((u32::from((*p >> 5) & 63) * 65 / 100) << 5)
-                    | (u32::from(*p & 31) * 65 / 100)) as u16;
+                *p = (((u32::from(*p >> 11) * dim / 100) << 11)
+                    | ((u32::from((*p >> 5) & 63) * dim / 100) << 5)
+                    | (u32::from(*p & 31) * dim / 100)) as u16;
             }
         }
-        if amount_only {
+        if update == crate::feature_result::Update::Numbers {
             crate::feature_result::amount(self.pixels, app, now, &mut poll)
         } else {
             crate::feature_result::draw(self.pixels, app, now, &mut poll)
