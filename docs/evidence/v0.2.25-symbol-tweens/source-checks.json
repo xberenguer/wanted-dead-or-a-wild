@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "original_source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "original_methods": {
+    "end": {
+      "sha256": "b607c00dedcf005e4a315d73c423ebe188ca582355ff034b9b40045bab9c4545",
+      "utf8_offset": 1449912,
+      "verified": true
+    },
+    "calculateTweenData": {
+      "sha256": "bbbdea89d8cb56a0f3ce12c8d43b4af0e931d3ce6484eb9eeeddecb7515d3fbf",
+      "utf8_offset": 1450984,
+      "verified": true
+    },
+    "presentSymbol": {
+      "sha256": "9ec806fb31032f7cd4b0ee660ea6642ebc02406209e39c399ae1ed5ab9fea3f5",
+      "utf8_offset": 1451659,
+      "verified": true
+    }
+  },
+  "recipes_sha256": "d586ab5f77ee5ceeacf504ce4005dc40a3b31fbc1c139d32de46545241d5a6e8",
+  "replay": {
+    "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+    "scope": "Actual10 authored recipes; literal Nt and calculateTweenData, eager update(0), completion joins and next object update; controlled scale/color targets, future/signal adapters, no draw/owner/physical claim",
+    "cases": 120,
+    "frames": 21720,
+    "completions": 180,
+    "sha256": "ebb985551d13ee0b58773e0601218d1b4174928cee2c6753b887c11a59cbc44f"
+  },
+  "files": {
+    "src/text_tween.rs": "ad0d66a683497f67c4f9e6df052a0981bc5b1fad2b8700fe14364433faf61fe9",
+    "src/symbol_tween.rs": "f5573bf82d12c3756c56e90bde9b781fec287f0d33ea05be5c45d8b63059c623",
+    "src/symbol_tween/recipes.rs": "6af8e536656731e8c517300d664e43a0c39565ba3ed6ed6cbfba725bcc6087b1",
+    "tests/symbol_tween.rs": "8dcbcb1fcabb6234d6fed828964eae8b9b6871796be1c2c5777319c930b9cab5"
+  },
+  "scope": "Source-only property/future port. Complete body/scene wiring not implemented; no flash/native or parity claim."
+}

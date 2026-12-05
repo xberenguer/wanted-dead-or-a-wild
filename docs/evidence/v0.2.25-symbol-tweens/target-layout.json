@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "warnings_denied": true,
+  "target": "xtensa-esp32s3-none-elf",
+  "source_commit": "bb360b4aa04fa0a676f5be37d51d0cff1340aad9",
+  "object_bytes": 3472,
+  "object_alignment": 8,
+  "batch_bytes": 624,
+  "25_objects_bytes": 86800,
+  "entry_frames_bytes": {
+    "wanted_tween_batch_bytes": 32,
+    "wanted_tween_begin": 32,
+    "wanted_tween_calculate": 80,
+    "wanted_tween_complete": 32,
+    "wanted_tween_new": 32,
+    "wanted_tween_object_alignment": 32,
+    "wanted_tween_object_bytes": 32,
+    "wanted_tween_state": 32,
+    "wanted_tween_sync": 32,
+    "wanted_tween_update": 32
+  },
+  "artifacts": {
+    "wanted_symbol_tween_codegen-36ba8165b27ac606.s": {
+      "sha256": "9eb03ecf4f5c8d619d3fd7c55e9b6dffa6be0032e9f488b4476fc190fa87945a",
+      "bytes": 6262
+    },
+    "libwanted_symbol_tween_codegen-36ba8165b27ac606.rlib": {
+      "sha256": "685d627ff7b5f082e798dff812d3fe8422fd10420beaf21472feb63bedb8e0c7",
+      "bytes": 10948
+    },
+    "libwanted_round-ad09b9391bdcfc02.rlib": {
+      "bytes": 28947568,
+      "sha256": "437c666c0dd9884187aa0a1566e3fc01f6cc843b274b129d13879f2997c2d457"
+    }
+  },
+  "limits": "Compile/codegen only, not execution or full stack peak. Full reference Object per symbol would exceed the old4888byte headroom; compact/shared memory and measured current lifetime admission still required. No normal firmware allocation."
+}

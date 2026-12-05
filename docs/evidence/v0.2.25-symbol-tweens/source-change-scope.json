@@ -1,0 +1,14 @@
+{
+  "compiled_fingerprints_changed_from24": [
+    "Cargo.lock",
+    "Cargo.toml",
+    "firmware/Cargo.lock",
+    "firmware/Cargo.toml",
+    "src/lib.rs",
+    "src/symbol_tween.rs",
+    "src/symbol_tween/recipes.rs",
+    "src/text_tween.rs"
+  ],
+  "financial_and_entropy_source_changed": false,
+  "normal_game_wiring_changed": false
+}

@@ -8,7 +8,21 @@ New source replay executes actual captured recipes, literal Nt and xd.calculateT
 
 Next finish complete xd.presentSymbol/end continuations, bridge real callback futures/instance metrics and live grid selection after Show, then bind shared target vectors and admit their memory. Empty end[] traverses cells and waits for actual object updates; null skips the grid. End does not deduplicate repeated assets. Missing targets still activate/deactivate. Preserve late publication timers and aliased-target/reentrant completion. Do not replace individual symbol effects with background dimming or fixed elapsed age. No per-symbol allocation of the large reference Object before compact/shared storage admission.
 
-Private `work/symbol-tweens/next-tween-presentation.rs` and `next-presentation-instances.rs` preserve an **uncompiled, unadopted** continuation draft. It has no live-grid End coordinator or source comparison; do not treat it as completed. Production instance owner was restored unchanged. Source-only Rust, fixtures and CI are the actual25 scope. Validation/build evidence will be appended after completion.
+Private `work/symbol-tweens/next-tween-presentation.rs` and `next-presentation-instances.rs` preserve an **uncompiled, unadopted** continuation draft. It has no live-grid End coordinator or source comparison; do not treat it as completed. Production instance owner was restored unchanged. Source-only Rust, fixtures and CI are the actual25 scope. Final verification:721 Rust tests/127 executables pass; complete archive SHA256
+`c8d8cef5d3fcdd3cf2560ade4d1767e307af037309f94bd52fb3be9a30bb4e36`.
+Source `bb360b4aa04fa0a676f5be37d51d0cff1340aad9`; normal25 firmware 5,087,600bytes,
+app SHA256 `1706966d87f4a8d696fc494b8ab676e122269b015af6dab548e20cfa0cc982aa`, ELF
+`f85ce4d0d1a556124b25d211e2d8b1ab512f60c6d7927551bbe528e982060f9c`. OTA0 spare 614,032bytes;
+normal data/BSS/text/rodata unchanged because the path is unused. S3 no_std
+codegen passes with warnings denied: Object3472/alignment8, Batch624bytes.
+25 reference Objects would cost86,800bytes; compact/shared memory remains a
+required next step. [Current25 evidence](evidence/v0.2.25-symbol-tweens/README.md).
+
+All matched firmware, codegen outputs, complete test archive and raw reports
+are retained privately. Stopped host/codegen/SDK caches were cleared after
+verification; superseded24 host-only archive removed by exact hash. Current25,
+prior24/23 and rollback17 artifacts remain. Final measured free 4.85GiB.
+No other project caches or source/assets/goldens/reports/backups/journals removed.
 
 ## Previous local development — v0.2.24 full source phase-list bridge
 

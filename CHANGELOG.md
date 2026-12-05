@@ -7,6 +7,7 @@
 - Initialize targets from actual nonunit/nonwhite vectors and synchronize external property writes without changing active tweens' cached start values. Retain real object-update completion and cancellation order; drawing does not advance effects.
 - Compare120 literal-original cases,21,720 property states and180 completion results, including three clock schedules, staggered starts, overlapping fades, external writes and empty batches. Retain existing text recipe goldens and add compare-only CI checks.
 - These are tested property/future primitives, not activated ordinary-win graphics. Full presentSymbol/end instance ownership, live-grid end traversal, shared target memory and renderer/clock binding remain next. Existing Game award timeouts/highlight cycle and financial/entropy code are unchanged.
+- Pass721 Rust tests/127 executables and actual no_std S3 codegen with warnings denied. Compile normal5,087,600byte firmware, preserve matched app/ELF/receipts and complete test archive, then clear stopped build caches. Target Object3472bytes requires compact/shared admission before per-symbol use.
 - Keep this local until checkpoint30. No25 flash, new gameplay GIF, device FPS/audio or optical acceptance claim; public20 and the last verified18 device record stay separate.
 
 ## v0.2.24 — full source phase-list bridge (local source integration)

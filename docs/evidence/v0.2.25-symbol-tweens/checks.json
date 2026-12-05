@@ -1,0 +1,32 @@
+{
+  "version": "0.2.25",
+  "source_commit": "bb360b4aa04fa0a676f5be37d51d0cff1340aad9",
+  "passed": true,
+  "tests": 721,
+  "test_executables": 127,
+  "host_archive_bytes": 377106310,
+  "host_archive_sha256": "c8d8cef5d3fcdd3cf2560ade4d1767e307af037309f94bd52fb3be9a30bb4e36",
+  "source_replay": {
+    "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+    "scope": "Actual10 authored recipes; literal Nt and calculateTweenData, eager update(0), completion joins and next object update; controlled scale/color targets, future/signal adapters, no draw/owner/physical claim",
+    "cases": 120,
+    "frames": 21720,
+    "completions": 180,
+    "sha256": "ebb985551d13ee0b58773e0601218d1b4174928cee2c6753b887c11a59cbc44f"
+  },
+  "target_layout": "target-layout.json",
+  "math_changed": false,
+  "normal_game_body_activated": false,
+  "device_checked": false,
+  "flashed": false,
+  "published": false,
+  "scope": "Full Rust regression plus original source property/future comparisons and no_std S3 codegen; no normal-game or physical animation acceptance.",
+  "firmware": {
+    "sha256": "1706966d87f4a8d696fc494b8ab676e122269b015af6dab548e20cfa0cc982aa",
+    "elf_sha256": "f85ce4d0d1a556124b25d211e2d8b1ab512f60c6d7927551bbe528e982060f9c",
+    "bytes": 5087600,
+    "maximum_app_bytes": 5701632,
+    "spare_app_bytes": 614032
+  },
+  "firmware_receipt": "../../../release/wanted-waveshare-v0.2.25.build.json"
+}
