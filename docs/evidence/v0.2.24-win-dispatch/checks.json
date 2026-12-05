@@ -1,0 +1,43 @@
+{
+  "version": "0.2.24",
+  "source": {
+    "commit": "414232d7e61c5683a7c9844df692ce9e91e59989",
+    "fingerprints": "release/wanted-waveshare-v0.2.24.build.json"
+  },
+  "firmware": {
+    "sha256": "9d696c082b1fdf338a29a13808edb8855ceaa1c9ce34e11349d528640470470b",
+    "bytes": 5087600,
+    "elf_sha256": "030feb5b6d7636ba64fad9f63ecfef7e5de403e4b9fba0ade45492157cc09c5a"
+  },
+  "compiled": true,
+  "installed": false,
+  "native_status": "not_run",
+  "bridge_called_by_normal_firmware": false,
+  "live_award_timeout_and_highlight_cycle_changed": false,
+  "host_tests": 717,
+  "test_executables": 126,
+  "host_test_log_sha256": "ff7dd893f17416eca1d3b16e36f6f52f171ae7424bf92894b954480afbd61cec",
+  "host_archive_sha256": "38374fb8f89b8a8a30cc13156f6f98f299a428798e0e00a2fe1f1c0d12400ea9",
+  "combined_source_replay": {
+    "cases": 3200,
+    "events": 183688,
+    "maxCalls": 66,
+    "sha256": "00f10869167ca4aaa89a390f6ec7cbe264bf38e5280005e711ccabf0a774dd13"
+  },
+  "historical_admission_replayed": {
+    "cases": 2384,
+    "catalogs": 4,
+    "sha256": "21d73e0e94b9edc767ba0a87dd8e23e748504e11153ed8e8c780199ee1299f21",
+    "scope": "Original dispatch/start/filter execution; controlled graphics/grid/future leaves; no renderer/timing/server metadata parity claim"
+  },
+  "historical_parent_replayed": {
+    "cases": 672,
+    "events": 11104,
+    "sha256": "6e71625bfbe9fa3a2b271f4ad8ac44fbd3b621795ea5108d7621408f805677fc"
+  },
+  "s3_no_std_codegen": "passed with warnings denied; exported methods instantiated, not just unused declarations",
+  "s3_codegen_log_sha256": "07465abf17447200d0c24a145178134ced4e12fa59215a8e6c9c3df15f7eda4a",
+  "math_evidence": "Fresh validation of unchanged historical115M audit/source fingerprints. No new Monte Carlo simulation, original-odds or certification claim.",
+  "other_checks": "Standalone40, other source/tool groups and release-verifier18 remain historical; not newly rerun24. No24 remote CI, publication, flash, optical/audio or FPS pass.",
+  "goal": "active; actual body/scene/Game-continuation wiring and full requested fidelity still incomplete"
+}

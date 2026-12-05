@@ -1,0 +1,21 @@
+{
+  "scope": "compiled normal ELF accounting; new bridge not allocated/called yet; no physical memory acceptance",
+  "sections": {
+    ".data": {
+      "v23": 9588,
+      "v24": 9588
+    },
+    ".bss": {
+      "v23": 189644,
+      "v24": 189644
+    },
+    ".text": {
+      "v23": 500005,
+      "v24": 500005
+    },
+    ".rodata": {
+      "v23": 4560188,
+      "v24": 4560188
+    }
+  }
+}

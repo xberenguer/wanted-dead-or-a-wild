@@ -7,6 +7,7 @@
 - Evaluate symbol/tween eligibility after actual construction/replacement callbacks with current flags/grids. Keep text/line/action pre-construction filtering. Preserve non-null empty selections, null futures, real callback gates, natural ending tails and subscribed sequence continuation.
 - Match3,200 combined original cases/183,688 events, including constructor-time flag changes and nested calls from starts, sticks and completion. Preserve all historical2,384 admission and672 parent cases. The real paid-summary test now traverses its full63-entry list and uses the actual keyed text callback.
 - Add no_std S3 code generation with warnings denied for construction, dispatch, selection, callback returns and sequence resolution. Add compare-only CI replay and source/capacity/arena checks. Normal Game wiring and symbol/global-tween bodies remain unfinished; this source bridge is not yet called by normal firmware.
+- Pass717 Rust tests/126 executables, replay unchanged source corpora and validate the unchanged historical math audit. Compile normal5,087,600byte firmware; preserve app/ELF, target-probe outputs and full verified test archive, then clear stopped caches.
 - No24 flash or publication. Keep device/optical/audio/FPS acceptance pending and the next GitHub checkpoint at30. Payout/entropy code and the current live award timeout/highlight cycle are unchanged.
 
 ## v0.2.23 — original win-future bridge (local source integration)

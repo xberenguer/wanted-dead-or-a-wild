@@ -1,0 +1,46 @@
+{
+  "target": "xtensa-esp32s3-none-elf",
+  "profile": "no_std opt3 panic-abort codegen-units1 -Dwarnings",
+  "values": {
+    "wanted_dispatcher_bytes": 944,
+    "wanted_typed_parent_bytes": 176,
+    "wanted_wide_parent_bytes": 736,
+    "wanted_typed_show_bytes": 416,
+    "wanted_bound_show_bytes": 304,
+    "wanted_wide_bound_show_bytes": 864,
+    "wanted_dispatch_alignment": 16
+  },
+  "individual_exported_entry_frames": {
+    "wanted_dispatch_admit": 32,
+    "wanted_dispatch_alignment": 32,
+    "wanted_dispatch_begin": 112,
+    "wanted_dispatch_end": 64,
+    "wanted_dispatch_end_ready": 64,
+    "wanted_dispatch_new": 32,
+    "wanted_dispatch_next": 288,
+    "wanted_dispatch_observe": 32,
+    "wanted_dispatch_resolve": 48,
+    "wanted_dispatch_select": 2128,
+    "wanted_dispatch_start": 64,
+    "wanted_dispatch_start_ready": 64
+  },
+  "typed_registration_pool_saving_for_16_shows": 8960,
+  "dispatcher_plus_16_typed_shows": 7600,
+  "note": "Actual target layout and emitted functions. Not complete scene/owner memory admission, call-stack peak, physical execution or FPS. Normal firmware does not allocate/call this bridge yet.",
+  "files": {
+    "win-dispatch.s": {
+      "bytes": 81783,
+      "sha256": "364b696893e2f2b5591d2e91890c6c921b13bee341af5159493fad64b32c4ba1"
+    },
+    "libwanted_win_dispatch_codegen-881ee057baabb9c8.rlib": {
+      "bytes": 35090,
+      "sha256": "4c76d91664c3f10e68c8f167c019ec9dca2a8a4405b46056cb4123c02599b498"
+    }
+  },
+  "probe_files_sha256": {
+    "xtensa/Cargo.toml": "1547211e4f94c009f6de448b04618210d921ea8def961b535d26dba2935a42a2",
+    "xtensa/lib.rs": "b44f7f0629184378488f8160ce1f59be52fa71be642762b7f97377559129a9b7",
+    "xtensa/Cargo.lock": "e7096f458fac79cf997560d7e8a31d65640ff7171d9e07e81b58ba88fd4fd65b",
+    "xtensa/.cargo/config.toml": "1bd61981f4816fc84f2567f90a32c57c7982f8290ac76f9742358262a76b9821"
+  }
+}
