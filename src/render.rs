@@ -921,29 +921,39 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             return;
         };
         if opacity < 50_000 {
+            let dim = crate::scene_rgb::Dim::new(opacity, 50_000).expect("bounded scene dim");
             for (y, row) in self.pixels.chunks_exact_mut(W).enumerate() {
                 if y % 8 == 0 {
                     poll();
                 }
-                for (x, pixel) in row.iter_mut().enumerate() {
-                    let inside = |r: (i32, i32, i32, i32)| {
-                        x as i32 >= r.0
-                            && (x as i32) < r.0 + r.2
-                            && y as i32 >= r.1
-                            && (y as i32) < r.1 + r.3
-                    };
-                    if inside(HUD_RECT) || (app.game.mode != Mode::Base && inside(FREE_SPINS_RECT))
-                    {
-                        continue;
-                    }
-                    let v = u32::from(*pixel);
-                    *pixel = ((((v >> 11) * opacity / 50_000) << 11)
-                        | ((((v >> 5) & 63) * opacity / 50_000) << 5)
-                        | ((v & 31) * opacity / 50_000)) as u16;
+                let [left, right] = ROUND_SPANS[y];
+                let (left, right) = (usize::from(left), usize::from(right));
+                // Fuse the final circular mask with this pass. Clearing exactly
+                // the old outside spans also handles any external VS overflow.
+                row[..left].fill(0);
+                row[right..].fill(0);
+                let protected = if (HUD_RECT.1..HUD_RECT.1 + HUD_RECT.3).contains(&(y as i32)) {
+                    Some((HUD_RECT.0, HUD_RECT.2))
+                } else if app.game.mode != Mode::Base
+                    && (FREE_SPINS_RECT.1..FREE_SPINS_RECT.1 + FREE_SPINS_RECT.3)
+                        .contains(&(y as i32))
+                {
+                    Some((FREE_SPINS_RECT.0, FREE_SPINS_RECT.2))
+                } else {
+                    None
+                };
+                if let Some((x, width)) = protected {
+                    let a = (x as usize).clamp(left, right);
+                    let b = ((x + width) as usize).clamp(left, right);
+                    dim.apply(&mut row[left..a]);
+                    dim.apply(&mut row[b..right]);
+                } else {
+                    dim.apply(&mut row[left..right]);
                 }
             }
+        } else {
+            self.mask_round_panel();
         }
-        self.mask_round_panel();
     }
     fn draw_result_reel_fade(&mut self, app: &App, now: u32, effects: &mut dyn ReelEffects) {
         let alpha = crate::feature_result::reel_alpha(now.wrapping_sub(app.game.since));
@@ -1004,17 +1014,14 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
         // scenery, never the old precomposed cabinet behind the dialog.
         crate::result_layers::Layers::for_mode(app.game.mode).draw(self.pixels, 0, rect, &mut poll);
         let elapsed = now.wrapping_sub(app.game.since);
-        let dim = crate::feature_result::scene_dim_25k(elapsed);
+        let dim = crate::scene_rgb::Dim::new(crate::feature_result::scene_dim_25k(elapsed), 25_000)
+            .expect("bounded result dim");
         for y in rect.1..rect.1 + rect.3 {
             if y % 8 == 0 {
-                poll()
+                poll();
             }
-            for x in rect.0..rect.0 + rect.2 {
-                let p = &mut self.pixels[y as usize * W as usize + x as usize];
-                *p = (((u32::from(*p >> 11) * dim / 25_000) << 11)
-                    | ((u32::from((*p >> 5) & 63) * dim / 25_000) << 5)
-                    | (u32::from(*p & 31) * dim / 25_000)) as u16;
-            }
+            let at = y as usize * W + rect.0 as usize;
+            dim.apply(&mut self.pixels[at..at + rect.2 as usize]);
         }
         if update == crate::feature_result::Update::Numbers {
             crate::feature_result::amount(self.pixels, app, now, &mut poll)

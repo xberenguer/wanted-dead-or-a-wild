@@ -1,0 +1,67 @@
+{
+  "version": "0.2.22",
+  "baseline_commit": "a51152e47cb2ea92b57d193a58043ed95d17fba2",
+  "baseline_version": "0.2.21",
+  "kind": "host CPU microbenchmark; not native or panel FPS",
+  "matched_complete_frames": 48,
+  "production_assets_unchanged": true,
+  "alternating_batches": 8,
+  "fresh_colorful_kernel_input": true,
+  "countup_noise_included": true,
+  "samples": [
+    {
+      "stage": 0,
+      "name": "scene dim and circle mask",
+      "iterations": 1280,
+      "current_total_ns": 159457932,
+      "prior_total_ns": 496726488,
+      "current_mean_us": 124.576509375,
+      "prior_mean_us": 388.06756874999996,
+      "cpu_reduction_percent": 67.89824262401727
+    },
+    {
+      "stage": 1,
+      "name": "result number update",
+      "iterations": 1280,
+      "current_total_ns": 1362687141,
+      "prior_total_ns": 1319027514,
+      "current_mean_us": 1064.5993289062499,
+      "prior_mean_us": 1030.4902453125,
+      "cpu_reduction_percent": -3.309986072057014
+    },
+    {
+      "stage": 2,
+      "name": "complete result exit",
+      "iterations": 256,
+      "current_total_ns": 92048921,
+      "prior_total_ns": 157944731,
+      "current_mean_us": 359.56609765625,
+      "prior_mean_us": 616.97160546875,
+      "cpu_reduction_percent": 41.72080295606696
+    },
+    {
+      "stage": 3,
+      "name": "complete pre-result actor fade",
+      "iterations": 256,
+      "current_total_ns": 399932091,
+      "prior_total_ns": 465149032,
+      "current_mean_us": 1562.23473046875,
+      "prior_mean_us": 1816.98840625,
+      "cpu_reduction_percent": 14.020654997299875
+    },
+    {
+      "stage": 4,
+      "name": "complete Base restoration",
+      "iterations": 256,
+      "current_total_ns": 102233498,
+      "prior_total_ns": 167515445,
+      "current_mean_us": 399.3496015625,
+      "prior_mean_us": 654.35720703125,
+      "cpu_reduction_percent": 38.97070326858517
+    }
+  ],
+  "raw_log_sha256": "b5876b8b4c56aa541b007a9e425151f2f614c7e8cbd04089061495ad8dc43eed",
+  "harness_sha256": "a8569fdee1aa21829da8962208ee98421565263d3ca935e332762e6843798317",
+  "toolchain": "rustc 1.93.0 (254b59607 2026-01-19)\nbinary: rustc\ncommit-hash: 254b59607d4417e9dffbc307138ae5c86280fe4c\ncommit-date: 2026-01-19\nhost: aarch64-apple-darwin\nrelease: 1.93.0\nLLVM version: 21.1.8\n",
+  "limits": "Host static Canvas/App scenes, not physical panel/audio/VS owner throughput. Complete reference frame comparisons exclude the version label. Stages 2-4 render source artwork every call. Stage0 resets colorful input outside timing; each timed call is measured individually. Countup stage shows no material improvement."
+}
