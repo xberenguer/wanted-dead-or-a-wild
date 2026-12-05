@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "target": "xtensa-esp32s3-none-elf",
+  "warnings_denied": true,
+  "sizes": {
+    "wanted_legacy_arena_bytes": 77544,
+    "wanted_native_arena_alignment": 8,
+    "wanted_native_arena_bytes": 323224,
+    "wanted_native_resources_bytes": 245680
+  },
+  "individual_entry_frames_bytes": {
+    "wanted_eager_target": 48,
+    "wanted_legacy_arena_bytes": 32,
+    "wanted_native_arena_alignment": 32,
+    "wanted_native_arena_bytes": 32,
+    "wanted_native_initialize": 48,
+    "wanted_native_observe": 48,
+    "wanted_native_resources_bytes": 32,
+    "wanted_native_update": 32,
+    "wanted_target_reset": 48
+  },
+  "artifacts": {
+    "libwanted_native_targets_codegen-408002d96e9f2007.rlib": {
+      "bytes": 169332,
+      "sha256": "8badcded84123fc6e194000bfe4850cca45c9900e1dafec42a1ce3a12fd78492"
+    },
+    "libwanted_round-b16d3288ed061114.rlib": {
+      "bytes": 30108376,
+      "sha256": "de7a522ef56639ec21f5b75ffeb1c8c6bafc025ab09e5c2ca1b2c308405951bd"
+    },
+    "wanted_native_targets_codegen-408002d96e9f2007.s": {
+      "bytes": 525802,
+      "sha256": "f2656a9b15ab5d954799d2cdc913075fc3ff6e5f8a7d878cc9c4f6f803d70f55"
+    }
+  },
+  "planning_normal_psram_remainder_bytes": 646048,
+  "planning_scope": "Historical normal free891728 minus actual compiled arena delta; other source bank/frame regions unchanged. Not physical runtime or complete source presentation admission.",
+  "limits": "Actual normal owner type/init/observe/update codegen, not execution, stack peak or native FPS.",
+  "source_commit": "8e9389f843123318d75ad706c2b442051c44270d"
+}

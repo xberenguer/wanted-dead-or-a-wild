@@ -2,11 +2,11 @@
 
 Published checkpoint: **v0.2.20 compiled preview**, with source-timed result entry and return, an independent Base restore fade, transactional continuation and bounded retained-buffer updates.698 Rust tests/122 executables,40 standalone checks,27 source workflow steps and18 verifier tests pass. It has not been installed or tested on hardware; the last verified Wanted device build is18. [Current facts](release/current.json) · [Checkpoint evidence](docs/evidence/v0.2.20-bonus-return/README.md).
 
-The goal is active. Continue source scene/win integration while disconnected. Local v0.2.21 now separates the original result-entry cabinet/actors from scenery; 705 Rust tests,40 standalone checks, original-source/pixel replays and native compilation/capacity pass. Hardware acceptance remains pending. Ordinary win lines/countups, big-win tiers, full bonus/scenery/audio presentation and sustained30FPS remain open. No fixed final version or date is imposed.
+The goal is active. Continue source scene/win integration while disconnected. Local v0.2.28 now connects retained symbol resources to normal firmware lifecycle/engine updates, including real pool reuse, zero-time callbacks and source cancellation/reset. The full win-actor consumers, attachments/Spine material binding, renderer takeover and ordinary sequence continuation remain pending. The legacy award timeout/highlight cycle is still active. Physical acceptance and sustained30FPS remain unproven. No fixed final version or date is imposed. [Latest local integration evidence](docs/evidence/v0.2.28-native-targets/README.md).
 
 ## Work order through v0.2.35
 
-This is a provisional work order, not a promise of completion in a specific patch. Source findings, dependencies and actual device results may split or move tasks. Performance work continues throughout. All evidenced screens/transitions remain in scope; unavailable server configuration stays explicit.
+This is a provisional work order, not a promise of completion in a specific patch. Source findings, dependencies and actual device results may split or move tasks. Performance work continues throughout. All evidenced screens/transitions remain in scope; unavailable server configuration stays explicit. Info/paytable/history readability, background lighting/anticipation/focus and further original rules/math/accounting research remain open alongside the binding work; tasks shifted by dependencies are not dropped.
 
 | Version | Planned work |
 |---|---|
@@ -26,9 +26,9 @@ This is a provisional work order, not a promise of completion in a specific patc
 |v0.2.24 — local source integration|Complete live phase-list traversal and renderer admission bridge; target code generation checked.|
 |v0.2.25 — local source integration|Original symbol/global scale and color recipes, pulse, per-cell delays and actual property-future comparison. Live body/scene binding pending.|
 |v0.2.26 — local source integration|Original tween bodies, custom after-Show live-grid endings and shared Kc.start joins. Source callbacks and real property-player diagnostics pass; native scene/clock wiring and memory admission remain pending.|
-|v0.2.27|Bind shared target transforms/materials and source scene traversal/clocks; admit the complete active memory/lifetime plan before normal Game activation. Background lighting, anticipation and focus remain in scope.|
-|v0.2.28|Improve remaining info/paytable/history presentation and round-screen readability without inventing unavailable source details.|
-|v0.2.29|Extend original-source rules/math/accounting research; never present a local probability retune as the original model.|
+|v0.2.27 — local source integration|Shared target transforms/materials and bounded active players; original binding corpus and labelled rendered host diagnostic. Full native win playback remains pending.|
+|v0.2.28 — local development|Normal firmware target allocation/lifetimes, live parent mirrors, zero-time/engine update boundaries, source cancellation/home-cache reset and reentrant eager callback order. Win-actor consumers/renderer takeover remain pending.|
+|v0.2.29|Continue binding actual win actors/registration futures, scene attachments, clocks and renderer output to the now-live target resources. Admit the complete shared memory/lifetime/stack plan; retain original joins before replacing legacy continuation. This work may span further versions.|
 |**v0.2.30**|**Publish the next regular source/firmware/documentation/media checkpoint and its actual evidence.**|
 |v0.2.31|Run extended autoplay/control/fresh-reset/audio checks over complete feature loads.|
 |v0.2.32|Optimize the measured slow phases toward30FPS+ while retaining worst-interval and audio evidence.|

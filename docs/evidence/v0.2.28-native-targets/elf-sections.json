@@ -1,0 +1,25 @@
+{
+  "sections": {
+    ".data": {
+      "current_bytes": 9604,
+      "previous_bytes": 9588,
+      "delta_bytes": 16
+    },
+    ".bss": {
+      "current_bytes": 189644,
+      "previous_bytes": 189644,
+      "delta_bytes": 0
+    },
+    ".text": {
+      "current_bytes": 518657,
+      "previous_bytes": 500005,
+      "delta_bytes": 18652
+    },
+    ".rodata": {
+      "current_bytes": 4561260,
+      "previous_bytes": 4560188,
+      "delta_bytes": 1072
+    }
+  },
+  "scope": "Compiled sizes. Normal firmware calls resource/lifetime path; win actor consumers and renderer takeover remain unconnected. Not physical measurements."
+}
