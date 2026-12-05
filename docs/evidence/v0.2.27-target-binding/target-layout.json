@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "target": "xtensa-esp32s3-none-elf",
+  "warnings_denied": true,
+  "individual_entry_frames_bytes": {
+    "wanted_bound_holder": 32,
+    "wanted_player_bytes": 32,
+    "wanted_players_advance": 48,
+    "wanted_players_alignment": 32,
+    "wanted_players_begin": 7120,
+    "wanted_players_bytes": 32,
+    "wanted_players_completion": 32,
+    "wanted_players_epoch": 32,
+    "wanted_players_initialize": 32,
+    "wanted_players_park": 112,
+    "wanted_players_register": 32,
+    "wanted_players_state": 96,
+    "wanted_players_unregister": 32,
+    "wanted_scene_bytes": 32
+  },
+  "artifacts": {
+    "libwanted_target_binding_codegen-83a43211c9584985.rlib": {
+      "bytes": 30430,
+      "sha256": "c3c65fa1e5d4bf36e2b5afa030beb67ed35bc1a769bed9f359ae265ea9807985"
+    },
+    "wanted_target_binding_codegen-83a43211c9584985.s": {
+      "bytes": 65053,
+      "sha256": "be8c2e723758fe8945826f1c86372e5f1eb1364b3e6354143e7b836d83c491b4"
+    },
+    "libwanted_round-efe24bee028ece37.rlib": {
+      "bytes": 29929104,
+      "sha256": "e8d9cf0fa6502cf6e0d91bff9f77b94e4cd4d4f615e0553d887e67e36dc40954"
+    }
+  },
+  "limits": "Actual no_std compilation, not device execution, complete arena admission or total call stack peak. Scene768/0/128/256; player pool768/32.",
+  "sizes": {
+    "wanted_player_bytes": 3472,
+    "wanted_players_alignment": 8,
+    "wanted_players_bytes": 169600,
+    "wanted_scene_bytes": 71448
+  },
+  "source_commit": "61876796ff390f2737a9dbb53dc7ecaf202678d2"
+}

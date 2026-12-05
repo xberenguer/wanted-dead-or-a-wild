@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "methods_checked": [
+    "init",
+    "update",
+    "tween",
+    "irreversible",
+    "set_x",
+    "set_y",
+    "set_z"
+  ],
+  "goldens_unchanged": true,
+  "replays": {
+    "binding": "{\"cases\":120,\"frames\":21720,\"events\":150,\"sha256\":\"1f69cebe265a4f2a45f532b551b6cbcfe1f586884c1f0de19750192079c37fe7\",\"source_sha256\":\"2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d\",\"scope\":\"Literal z.init/update/tween and Nt; original recipes, scale setters and G joins; controlled fields/material list and signal/future adapters; no GPU/physical/game clock claim\"}",
+    "bodies": "{\"cases\":600,\"events\":22063,\"sha256\":\"5bbf4f04dedde5ebe0ed2b8b201ac33811b5e3a0ad393a08e772d12de6462174\"}"
+  },
+  "source_commit": "61876796ff390f2737a9dbb53dc7ecaf202678d2"
+}

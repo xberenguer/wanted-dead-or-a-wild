@@ -8,6 +8,8 @@
 - Match120 original cases/21,720 states/150 callback snapshots on both graph backends with direct and pooled players. Exercise capacity exhaustion, zero-duration update waits, idle cache pulls and reused group IDs across wrapper reconstruction. Keep old text/symbol goldens unchanged.
 - Connect the existing common start/body/end integration tests to actual retained scene targets and pooled property players, including overlapping full-Duel tails, aliased end visits and all seven global colour classes.
 - Add a reproducible host rendering diagnostic over a genuine paid-round snapshot using its local union win mask. Prove geometry, material and pixel changes, exact restored frames and draw-only behavior without changing money/RNG. Its explicitly dispatched recipes/clock are not normal Game or original phase sequencing.
+- Pass735 tests/133 executables; compile actual no_std ESP32-S3 bindings with warnings denied. Compile normal5,087,600-byte firmware with614,032bytes of app-slot space left. Preserve matched app/ELF/receipt, original-source checks, rendered diagnostic and complete hash-verified executable archive. Clear stopped caches and the exact superseded26 host-only archive after current/rollback checks.
+- Record detailed [source, rendering, memory and build evidence](docs/evidence/v0.2.27-target-binding/README.md).
 - Normal Game still does not call this source presentation pipeline; legacy award timeout/highlight sequencing remains. No27 flash, device FPS/audio acceptance or publication; public20 remains historical and the next regular GitHub checkpoint is30. Payout/entropy sources are unchanged.
 
 ## v0.2.26 — original tween bodies and shared start joins (local source integration)

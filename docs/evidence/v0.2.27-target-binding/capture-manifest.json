@@ -1,0 +1,241 @@
+{
+  "scope": "Host diagnostic over a genuine local paid-round snapshot; literal target-bound symbol recipes, explicitly dispatched clock and union win mask; not normal Game activation, original phase timing, GPU pixels or device FPS",
+  "seed": 1,
+  "game_now_ms": 2410,
+  "win_mask": 5184,
+  "round_win_minor": 20,
+  "credits_minor": 499820,
+  "dt_seconds": 0.016,
+  "capture_every_updates": 2,
+  "updates": 100,
+  "completion_count": 50,
+  "pending_players": 0,
+  "files": {
+    "baseline.png": {
+      "bytes": 171681,
+      "sha256": "0660be843f81adaf4ff83fe15b0219cff759f7cfbee6a7c900de09a1103b631a"
+    },
+    "baseline.ppm": {
+      "bytes": 651483,
+      "sha256": "fb554bdd73fa2ded297828c03ee778ddf248e7cd26791586a1e1ba3a9b64ed3c"
+    },
+    "bound-symbol-diagnostic.gif": {
+      "bytes": 1559662,
+      "sha256": "fd6658bf606f52884fcc4c67da9f34f14012e1e4b49a91b688db8c28a720410c"
+    },
+    "bound-symbols.png": {
+      "bytes": 147982,
+      "sha256": "8e1d555257099a77660c37061928cc61f1e5ac442d2cd5a405f3ad3899404e0f"
+    },
+    "frame-000.ppm": {
+      "bytes": 651483,
+      "sha256": "fb554bdd73fa2ded297828c03ee778ddf248e7cd26791586a1e1ba3a9b64ed3c"
+    },
+    "frame-002.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-004.ppm": {
+      "bytes": 651483,
+      "sha256": "e8d2d9150d381ceb00e6fc7ca6c58f6050ff4f138c09fa34939b082580c3a397"
+    },
+    "frame-006.ppm": {
+      "bytes": 651483,
+      "sha256": "2d218f1673d20d91ecb80291207b7a706914b35431de5a45523f11362068ff53"
+    },
+    "frame-008.ppm": {
+      "bytes": 651483,
+      "sha256": "729ea44da11d01458e21758f8c7ad9047288b0aa8328cb6a4a9b1c768da1533f"
+    },
+    "frame-010.ppm": {
+      "bytes": 651483,
+      "sha256": "51845a636d33d77a3a894ef949eff22ca16e85ae1068f117fe1b051c5e9d5e96"
+    },
+    "frame-012.ppm": {
+      "bytes": 651483,
+      "sha256": "532fb135e5a0341a019deee1071e8111359fb52f1ab03cd0c2517600b7a67867"
+    },
+    "frame-014.ppm": {
+      "bytes": 651483,
+      "sha256": "a7e2eadf820613dd4accc11e25d4535ca1656a3f596c7b04dfb8fb8873f316c3"
+    },
+    "frame-016.ppm": {
+      "bytes": 651483,
+      "sha256": "606f568326d655dcbbb1e2c841e1bd8c847b3a58687ebac825f47b16f7ee4e5f"
+    },
+    "frame-018.ppm": {
+      "bytes": 651483,
+      "sha256": "f6918c682a2218b6f2be4584fa73816535ca17b6b11fbc2db45921b549019cb5"
+    },
+    "frame-020.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-022.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-024.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-026.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-028.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-030.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-032.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-034.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-036.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-038.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-040.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-042.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-044.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-046.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-048.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-050.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-052.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-054.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-056.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-058.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-060.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-062.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-064.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-066.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-068.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-070.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-072.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-074.ppm": {
+      "bytes": 651483,
+      "sha256": "acbaa8d623bf28e0ea04dc9cdc2555f4c5af1d56a19cc1ff4530443518767ab9"
+    },
+    "frame-076.ppm": {
+      "bytes": 651483,
+      "sha256": "024383979e990334520ee47e595a17c7166003a5afdfc3f41dad6024272b8fbe"
+    },
+    "frame-078.ppm": {
+      "bytes": 651483,
+      "sha256": "d28cef3fa2981eedbcff7c3e826970186e5079cf3f6e9af694b76b442f18936b"
+    },
+    "frame-080.ppm": {
+      "bytes": 651483,
+      "sha256": "df4c85533c721b380f27d38d08991d959ff67290641e4f57c55c4b37a87aa756"
+    },
+    "frame-082.ppm": {
+      "bytes": 651483,
+      "sha256": "93e1b96767219114d4a6faef9d3467a45a3360a96ae60eff1344b382e9474f1c"
+    },
+    "frame-084.ppm": {
+      "bytes": 651483,
+      "sha256": "fb554bdd73fa2ded297828c03ee778ddf248e7cd26791586a1e1ba3a9b64ed3c"
+    },
+    "frame-086.ppm": {
+      "bytes": 651483,
+      "sha256": "fb554bdd73fa2ded297828c03ee778ddf248e7cd26791586a1e1ba3a9b64ed3c"
+    },
+    "frame-088.ppm": {
+      "bytes": 651483,
+      "sha256": "fb554bdd73fa2ded297828c03ee778ddf248e7cd26791586a1e1ba3a9b64ed3c"
+    },
+    "frame-090.ppm": {
+      "bytes": 651483,
+      "sha256": "fb554bdd73fa2ded297828c03ee778ddf248e7cd26791586a1e1ba3a9b64ed3c"
+    },
+    "frame-092.ppm": {
+      "bytes": 651483,
+      "sha256": "fb554bdd73fa2ded297828c03ee778ddf248e7cd26791586a1e1ba3a9b64ed3c"
+    },
+    "frame-094.ppm": {
+      "bytes": 651483,
+      "sha256": "fb554bdd73fa2ded297828c03ee778ddf248e7cd26791586a1e1ba3a9b64ed3c"
+    },
+    "frame-096.ppm": {
+      "bytes": 651483,
+      "sha256": "fb554bdd73fa2ded297828c03ee778ddf248e7cd26791586a1e1ba3a9b64ed3c"
+    },
+    "frame-098.ppm": {
+      "bytes": 651483,
+      "sha256": "fb554bdd73fa2ded297828c03ee778ddf248e7cd26791586a1e1ba3a9b64ed3c"
+    },
+    "frame-100.ppm": {
+      "bytes": 651483,
+      "sha256": "fb554bdd73fa2ded297828c03ee778ddf248e7cd26791586a1e1ba3a9b64ed3c"
+    }
+  },
+  "source_commit": "61876796ff390f2737a9dbb53dc7ecaf202678d2",
+  "generator": {
+    "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/target-binding/artifacts/bound-symbol-frame-host",
+    "sha256": "12e8485c1bf83d35b23271b574853330a620a22f99e3705107252b69b905e8e2",
+    "bytes": 16461744
+  }
+}
