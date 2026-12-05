@@ -1,7 +1,10 @@
 //! Shared original G_ instance lookup, override timers and material snapshots.
 //! Native material ranks preserve relative insertion order of uniquely created
 //! materials; they are not alleged Haxe UID numbers or server event identities.
-use super::{Actor, Error as ActorError, Event as ActorEvent, State};
+use super::{
+    ActorView, Core, Error as ActorError, Event as ActorEvent, Runner, State,
+    storage::{Dense, ReadMap, Shared, Storage, WriteMap},
+};
 use crate::{
     presentation_timers::{Cursor, TimerPool},
     win_key::Key,
@@ -65,7 +68,8 @@ struct Entry<const B: usize> {
 struct Slot<const B: usize> {
     entry: Option<Entry<B>>,
     generation: u32,
-    actor: MaybeUninit<Actor>,
+    actor: MaybeUninit<Core>,
+    materials: [u16; MATERIALS],
 }
 #[derive(Clone, Copy)]
 enum Command {
@@ -91,8 +95,8 @@ struct Update<const N: usize> {
     snapshot: [Option<Snapshot>; N],
     material: Option<Material>,
 }
-pub struct View<'a, const B: usize> {
-    pub actor: &'a Actor,
+pub struct View<'a, const B: usize, P: Storage> {
+    pub actor: ActorView<'a, ReadMap<'a, P>>,
     pub key: &'a Key<B>,
     pub variant: LineVariant,
     pub state: State,
@@ -108,7 +112,18 @@ pub struct View<'a, const B: usize> {
 /// semantic-key bytes. No capacity failure evicts an existing visual/future.
 /// Initialize in renderer-owned PSRAM. Callers drive registrations in the actual
 /// scene component order and drain nested commands before returning callbacks.
-pub struct Owners<const N: usize, const T: usize, const C: usize, const B: usize> {
+/// Dense compatibility policy and explicitly sized shared-material policy.
+pub type Owners<const N: usize, const T: usize, const C: usize, const B: usize> =
+    OwnerStore<N, T, C, B, Dense<N>>;
+pub type SharedOwners<
+    const N: usize,
+    const T: usize,
+    const C: usize,
+    const B: usize,
+    const M: usize,
+> = OwnerStore<N, T, C, B, Shared<M>>;
+pub struct OwnerStore<const N: usize, const T: usize, const C: usize, const B: usize, P: Storage> {
+    materials: P,
     slots: [Slot<B>; N],
     timers: TimerPool<T>,
     commands: [Option<Command>; C],
@@ -142,17 +157,22 @@ fn untag(t: u32) -> Handle {
         generation: t >> 8,
     }
 }
-impl<const N: usize, const T: usize, const C: usize, const B: usize> Owners<N, T, C, B> {
+impl<const N: usize, const T: usize, const C: usize, const B: usize, P: Storage>
+    OwnerStore<N, T, C, B, P>
+{
     pub fn initialize(storage: &mut MaybeUninit<Self>) -> Result<&mut Self, Error> {
         if N == 0 || N > 256 || T < N || T > u16::MAX as usize || C == 0 || B == 0 {
             return Err(Error::Input);
         }
         let p = storage.as_mut_ptr();
         unsafe {
+            P::initialize(&mut *core::ptr::addr_of_mut!((*p).materials).cast::<MaybeUninit<P>>())
+                .map_err(|_| Error::Input)?;
             for i in 0..N {
                 let slot = core::ptr::addr_of_mut!((*p).slots).cast::<Slot<B>>().add(i);
                 core::ptr::addr_of_mut!((*slot).entry).write(None);
                 core::ptr::addr_of_mut!((*slot).generation).write(0);
+                core::ptr::addr_of_mut!((*slot).materials).write([u16::MAX; MATERIALS]);
             }
             TimerPool::initialize(
                 &mut *core::ptr::addr_of_mut!((*p).timers).cast::<MaybeUninit<TimerPool<T>>>(),
@@ -194,11 +214,26 @@ impl<const N: usize, const T: usize, const C: usize, const B: usize> Owners<N, T
             .filter(|s| s.entry.is_some_and(|e| e.handle == h))
             .ok_or(Error::State)
     }
-    fn actor(&self, h: Handle) -> Result<&Actor, Error> {
-        Ok(unsafe { self.slot(h)?.actor.assume_init_ref() })
+    fn actor(&self, h: Handle) -> Result<ActorView<'_, ReadMap<'_, P>>, Error> {
+        let slot = self.slot(h)?;
+        Ok(ActorView {
+            core: unsafe { slot.actor.assume_init_ref() },
+            shaders: ReadMap {
+                pool: &self.materials,
+                ids: &slot.materials,
+            },
+        })
     }
-    fn actor_mut(&mut self, h: Handle) -> Result<&mut Actor, Error> {
-        Ok(unsafe { self.slot_mut(h)?.actor.assume_init_mut() })
+    fn actor_mut(&mut self, h: Handle) -> Result<Runner<'_, WriteMap<'_, P>>, Error> {
+        self.slot(h)?;
+        let slot = &mut self.slots[h.slot as usize];
+        Ok(Runner {
+            core: unsafe { slot.actor.assume_init_mut() },
+            shaders: WriteMap {
+                pool: &mut self.materials,
+                ids: &slot.materials,
+            },
+        })
     }
     fn entry(&self, h: Handle) -> Result<&Entry<B>, Error> {
         self.slot(h)?.entry.as_ref().ok_or(Error::State)
@@ -206,7 +241,7 @@ impl<const N: usize, const T: usize, const C: usize, const B: usize> Owners<N, T
     fn entry_mut(&mut self, h: Handle) -> Result<&mut Entry<B>, Error> {
         self.slot_mut(h)?.entry.as_mut().ok_or(Error::State)
     }
-    pub fn view(&self, h: Handle) -> Option<View<'_, B>> {
+    pub fn view(&self, h: Handle) -> Option<View<'_, B, P>> {
         let e = self.entry(h).ok()?;
         if !e.created {
             return None;
@@ -214,6 +249,11 @@ impl<const N: usize, const T: usize, const C: usize, const B: usize> Owners<N, T
         let actor = self.actor(h).ok()?;
         let mut state = actor.state();
         state.attached = e.attached != 0;
+        let run_duration = if e.creating {
+            e.construction_duration
+        } else {
+            actor.run_duration()
+        };
         Some(View {
             actor,
             key: &e.key,
@@ -225,11 +265,7 @@ impl<const N: usize, const T: usize, const C: usize, const B: usize> Owners<N, T
             members: e.members,
             attached: e.attached,
             creation_rank: e.creation_rank,
-            run_duration: if e.creating {
-                e.construction_duration
-            } else {
-                actor.run_duration()
-            },
+            run_duration,
         })
     }
     pub fn lookup(&self, variant: LineVariant, key: &Key<B>) -> Option<Handle> {
@@ -241,6 +277,17 @@ impl<const N: usize, const T: usize, const C: usize, const B: usize> Owners<N, T
     }
     pub fn retained(&self) -> usize {
         self.slots.iter().filter(|s| s.entry.is_some()).count()
+    }
+    /// Actual retained material leases, including detached/replaced tails.
+    pub fn material_leases(&self) -> usize {
+        self.slots
+            .iter()
+            .filter(|s| s.entry.is_some())
+            .map(|s| s.materials.iter().filter(|&&id| id != u16::MAX).count())
+            .sum()
+    }
+    pub fn material_capacity(&self) -> usize {
+        P::CAPACITY
     }
     pub fn scheduled(&self) -> usize {
         self.timers.live()
@@ -275,9 +322,10 @@ impl<const N: usize, const T: usize, const C: usize, const B: usize> Owners<N, T
             .checked_add(1)
             .filter(|&g| g < 1 << 24)
             .ok_or(Error::Capacity)?;
-        let actor = Actor::initialize(&mut self.slots[slot].actor, variant, mask, count, rows)
+        let actor = Core::initialize(&mut self.slots[slot].actor, variant, mask, count, rows)
             .map_err(Error::Actor)?;
-        let added = actor.paths().count_ones() as u64 * 4;
+        let paths = actor.paths;
+        let added = paths.count_ones() as u64 * 4;
         let pending = self
             .slots
             .iter()
@@ -301,13 +349,31 @@ impl<const N: usize, const T: usize, const C: usize, const B: usize> Owners<N, T
             )
             .and_then(|v| v.checked_add(1))
             .ok_or(Error::Capacity)?;
+        let ids = self
+            .materials
+            .reserve(slot, paths)
+            .map_err(|_| Error::Capacity)?;
+        let result = Runner {
+            core: unsafe { self.slots[slot].actor.assume_init_mut() },
+            shaders: WriteMap {
+                pool: &mut self.materials,
+                ids: &ids,
+            },
+        }
+        .seed();
+        if let Err(e) = result {
+            self.materials.release(&ids);
+            return Err(Error::Actor(e));
+        }
         let old = self.lookup(variant, key);
         if let Some(old) = old {
-            self.actor_mut(old)?
-                .remove_when_shown()
-                .map_err(Error::Actor)?;
+            if let Err(e) = self.actor_mut(old)?.remove_when_shown() {
+                self.materials.release(&ids);
+                return Err(Error::Actor(e));
+            }
             self.entry_mut(old)?.mapped = false;
         }
+        self.slots[slot].materials = ids;
         let handle = Handle {
             slot: slot as u8,
             generation,
@@ -367,7 +433,7 @@ impl<const N: usize, const T: usize, const C: usize, const B: usize> Owners<N, T
         for s in &mut self.slots {
             if let Some(e) = s.entry.as_mut().filter(|e| e.variant == variant) {
                 if e.mapped {
-                    unsafe { s.actor.assume_init_mut() }.clear();
+                    unsafe { s.actor.assume_init_mut() }.state.attached = false;
                     e.attached = 0
                 }
                 e.mapped = false;
@@ -402,7 +468,7 @@ impl<const N: usize, const T: usize, const C: usize, const B: usize> Owners<N, T
         Ok(())
     }
     fn advance(&mut self, h: Handle, command: bool) -> Result<Option<Event>, Error> {
-        let actor = self.actor_mut(h)?;
+        let mut actor = self.actor_mut(h)?;
         let event = if command {
             actor.next_command_event()
         } else {
@@ -723,6 +789,8 @@ impl<const N: usize, const T: usize, const C: usize, const B: usize> Owners<N, T
         if self.fault || !self.releasable(h) {
             return Err(Error::State);
         }
+        self.materials
+            .release(&self.slots[h.slot as usize].materials);
         self.slot_mut(h)?.entry = None;
         Ok(())
     }
@@ -746,7 +814,7 @@ impl<const N: usize, const T: usize, const C: usize, const B: usize> Owners<N, T
                 let d = if e.creating {
                     e.construction_duration
                 } else {
-                    self.actor(e.handle).ok().and_then(Actor::run_duration)
+                    self.actor(e.handle).ok().and_then(|a| a.run_duration())
                 };
                 m.max(d.unwrap_or(0.))
             })

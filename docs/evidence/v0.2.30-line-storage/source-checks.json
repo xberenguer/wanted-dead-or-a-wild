@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "command": "python3 tests/fixtures/line_material_pool/replay.py ../../work/line-storage/replay-full-final",
+  "cases": 21,
+  "frames": 1680,
+  "callbacks": 1253,
+  "fixture_sha256": "574c90ab54acf38fc49f6fcd27c662874dd0f07b93fa493a832418c9d8448cb8",
+  "bytes": 3712508,
+  "old_goldens_unchanged": true,
+  "scope": "Literal ObjectMap, Type and TilePlane -> TileElement -> fresh TileMaterial creation. Graphics/component roots, matrix/grid leaves and shader storage are controlled; not full Heaps/GPU identity. Full-grid extension: declared native15-path table, all25 cells selected, one16ms cadence, replacement/reentrant policies0,2,5."
+}

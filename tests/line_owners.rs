@@ -1,12 +1,13 @@
 use wanted_round::{
     line_presentation::{
         Event as ActorEvent,
-        owners::{Event, Handle, Material, Owners},
+        owners::{Event, Handle, Material, OwnerStore, Owners, SharedOwners},
+        storage::{Dense, Shared, Storage},
     },
     win_key::Key,
     win_presentation::LineVariant,
 };
-type Owner = Owners<16, 16, 32, 192>;
+type Owner<P> = OwnerStore<16, 16, 32, 192, P>;
 const VARIANTS: [LineVariant; 7] = [
     LineVariant::Normal,
     LineVariant::SuperTurbo,
@@ -113,8 +114,10 @@ struct Record {
     handle: Handle,
     cache: (u8, u64, u64, Option<f64>),
 }
-struct Harness {
-    owners: Box<Owner>,
+struct Harness<P: Storage> {
+    owners: Box<Owner<P>>,
+    peak_materials: usize,
+    full_grid: bool,
     variants: [LineVariant; 2],
     paths: usize,
     policy: u8,
@@ -128,13 +131,15 @@ struct Harness {
     nested: bool,
     label: String,
 }
-impl Harness {
+impl<P: Storage> Harness<P> {
     fn new(v: usize, paths: usize, policy: u8) -> Self {
-        let mut storage = Box::<Owner>::new_uninit();
-        Owner::initialize(&mut storage).unwrap();
+        let mut storage = Box::<Owner<P>>::new_uninit();
+        Owner::<P>::initialize(&mut storage).unwrap();
         let owners = unsafe { storage.assume_init() };
         Self {
             owners,
+            peak_materials: 0,
+            full_grid: false,
             variants: [VARIANTS[v], VARIANTS[(v + 1) % 7]],
             paths,
             policy,
@@ -152,7 +157,7 @@ impl Harness {
     fn key(&self, bank: usize, role: u8) -> Key<192> {
         Key::native(
             Some(3),
-            31,
+            if self.full_grid { (1 << 25) - 1 } else { 31 },
             if bank == 0 && role == 0 {
                 match self.policy {
                     7 => 0,
@@ -334,6 +339,9 @@ impl Harness {
         let key = self.key(bank, role);
         let mut rows = [[4; 5]; 15];
         rows[..self.paths].fill([0; 5]);
+        if self.full_grid {
+            rows = wanted_round::game::LINES.map(|r| r.map(|v| v as u8));
+        }
         let count = if bank == 0 && role == 0 {
             match self.policy {
                 7 => 0,
@@ -345,8 +353,15 @@ impl Harness {
         };
         let h = self
             .owners
-            .start(self.variants[bank], &key, 31, count, rows)
+            .start(
+                self.variants[bank],
+                &key,
+                if self.full_grid { (1 << 25) - 1 } else { 31 },
+                count,
+                rows,
+            )
             .unwrap();
+        self.peak_materials = self.peak_materials.max(self.owners.material_leases());
         self.ledger.push(Record {
             handle: h,
             cache: (0, 0, 0, None),
@@ -402,13 +417,29 @@ impl Harness {
 }
 #[test]
 fn literal_shared_registration_replacements_clears_timers_nested_factories_and_snapshots() {
-    let bytes = include_bytes!("fixtures/line_owners/source-owners.bin");
+    original_fixture::<Dense<16>>(false);
+}
+#[test]
+fn shared_material_pool_matches_the_same_378_original_owner_cases() {
+    original_fixture::<Shared<512>>(false);
+}
+#[test]
+fn shared_pool_full_grid_matches_21_original_cases_with_all60_real_materials_per_actor() {
+    original_fixture::<Shared<256>>(true);
+}
+fn original_fixture<P: Storage>(full_grid: bool) {
+    let bytes: &[u8] = if full_grid {
+        include_bytes!("fixtures/line_material_pool/source-owners.bin")
+    } else {
+        include_bytes!("fixtures/line_owners/source-owners.bin")
+    };
     assert_eq!(&bytes[..8], b"WLOWN002");
     let mut r = Reader(&bytes[8..]);
     let cases = r.short();
-    assert_eq!(cases, 378);
+    assert_eq!(cases, if full_grid { 21 } else { 378 });
     let mut frames = 0;
     let mut callbacks = 0;
+    let mut peak = 0;
     for case in 0..cases {
         let v = r.byte() as usize;
         assert_eq!(r.byte() as usize, (v + 1) % 7);
@@ -417,7 +448,8 @@ fn literal_shared_registration_replacements_clears_timers_nested_factories_and_s
         let cadlen = r.byte();
         let count = r.short();
         let cadence: Vec<_> = (0..cadlen).map(|_| r.float()).collect();
-        let mut h = Harness::new(v, paths, policy);
+        let mut h = Harness::<P>::new(v, paths, policy);
+        h.full_grid = full_grid;
         let initial = r.frame();
         let state = initial.state.clone();
         let updates = initial.updates.clone();
@@ -452,9 +484,21 @@ fn literal_shared_registration_replacements_clears_timers_nested_factories_and_s
             h.finish(&state, &updates);
             frames += 1;
         }
+        peak = peak.max(h.peak_materials);
     }
     assert!(r.0.is_empty());
-    assert_eq!((frames, callbacks), (30240, 3752));
+    assert_eq!(
+        (frames, callbacks),
+        if full_grid {
+            (1680, 1253)
+        } else {
+            (30240, 3752)
+        }
+    );
+    eprintln!(
+        "original line-owner cases{cases} frames{frames} callbacks{callbacks} retained-material-peak{peak} policy-capacity{}",
+        P::CAPACITY
+    );
 }
 
 fn owner<const N: usize, const T: usize, const C: usize>() -> Box<Owners<N, T, C, 192>> {
@@ -470,8 +514,8 @@ fn rows() -> [[u8; 5]; 15] {
     rows[0] = [0; 5];
     rows
 }
-fn drain<const N: usize, const T: usize, const C: usize>(
-    o: &mut Owners<N, T, C, 192>,
+fn drain<const N: usize, const T: usize, const C: usize, P: Storage>(
+    o: &mut OwnerStore<N, T, C, 192, P>,
 ) -> Vec<Event> {
     let Some(scope) = o.current_call() else {
         return vec![];
@@ -482,8 +526,8 @@ fn drain<const N: usize, const T: usize, const C: usize>(
     }
     events
 }
-fn tick<const N: usize, const T: usize, const C: usize>(
-    o: &mut Owners<N, T, C, 192>,
+fn tick<const N: usize, const T: usize, const C: usize, P: Storage>(
+    o: &mut OwnerStore<N, T, C, 192, P>,
     v: LineVariant,
     dt: f64,
 ) -> Vec<Event> {
@@ -707,4 +751,122 @@ fn captured_material_copy_keeps_a_timerless_removed_owner_until_the_whole_pass_r
     o.release(old).unwrap();
     assert!(o.view(old).is_none());
     assert!(o.view(replacement).unwrap().active);
+}
+
+fn shared<const M: usize>() -> Box<SharedOwners<8, 8, 16, 192, M>> {
+    let mut s = Box::<SharedOwners<8, 8, 16, 192, M>>::new_uninit();
+    SharedOwners::initialize(&mut s).unwrap();
+    unsafe { s.assume_init() }
+}
+#[test]
+fn shared_capacity_refuses_before_old_mapping_or_end_join_changes_and_empty_lines_need_no_materials()
+ {
+    use wanted_round::line_presentation::{Error as ActorError, owners::Error};
+    let mut o = shared::<4>();
+    let v = LineVariant::Normal;
+    let k = key();
+    let h = o.start(v, &k, 31, 5, rows()).unwrap();
+    drain(&mut o);
+    assert_eq!((o.material_leases(), o.material_capacity()), (4, 4));
+    let old = o
+        .view(h)
+        .map(|v| (v.state, v.members, v.attached, v.run_duration));
+    for _ in 0..3 {
+        assert_eq!(o.start(v, &k, 31, 5, rows()), Err(Error::Capacity));
+    }
+    assert_eq!(o.lookup(v, &k), Some(h));
+    assert_eq!(
+        o.view(h)
+            .map(|v| (v.state, v.members, v.attached, v.run_duration)),
+        old
+    );
+    assert!(o.current_call().is_none());
+    assert_eq!(o.material_leases(), 4);
+    assert!(o.usable());
+    let empty = o
+        .start(LineVariant::NormalMultiplier, &k, 31, 75, rows())
+        .unwrap();
+    drain(&mut o);
+    assert_eq!(o.material_leases(), 4);
+    assert_eq!(o.view(empty).unwrap().actor.paths(), 0);
+    o.clear(v).unwrap();
+    assert_eq!(o.material_leases(), 4);
+    assert_eq!(o.release(h), Err(Error::State));
+    // Force a different boundary: a new material reservation fits, but the old
+    // actor's eight pending source end joins are full. Roll back ONLY new slots.
+    let mut o = shared::<8>();
+    let h = o.start(v, &k, 31, 5, rows()).unwrap();
+    drain(&mut o);
+    for _ in 0..8 {
+        o.end_key(v, &k).unwrap();
+        drain(&mut o);
+    }
+    let before = o.view(h).unwrap().state;
+    assert_eq!(
+        o.start(v, &k, 31, 5, rows()),
+        Err(Error::Actor(ActorError::Capacity))
+    );
+    assert_eq!(o.lookup(v, &k), Some(h));
+    assert_eq!(o.view(h).unwrap().state, before);
+    assert_eq!(o.material_leases(), 4);
+    assert!(o.current_call().is_none());
+    let other = Key::native(Some(3), 31, 5, 101, None, None, Some(&[])).unwrap();
+    o.start(v, &other, 31, 5, rows()).unwrap();
+    drain(&mut o);
+    assert_eq!(o.material_leases(), 8);
+}
+#[test]
+fn shared_materials_survive_actual_removal_snapshot_and_timer_then_recycle_after_release() {
+    use wanted_round::line_presentation::owners::Error;
+    let mut o = shared::<8>();
+    let v = LineVariant::SuperTurbo;
+    let k = key();
+    let old = o.start(v, &k, 31, 5, rows()).unwrap();
+    drain(&mut o);
+    tick(&mut o, v, 0.);
+    let replacement = o.start(v, &k, 31, 5, rows()).unwrap();
+    drain(&mut o);
+    tick(&mut o, v, 0.);
+    assert_eq!(o.material_leases(), 8);
+    o.begin_update(v, 0.).unwrap();
+    let mut removed = false;
+    while let Some(e) = o.next_event().unwrap() {
+        if e == (Event::Actor {
+            handle: old,
+            event: ActorEvent::Removed,
+        }) {
+            removed = true;
+            assert_eq!(o.release(old), Err(Error::State));
+            o.clear(v).unwrap();
+            assert_eq!(o.material_leases(), 8);
+        }
+    }
+    assert!(removed);
+    assert!(o.next_releasable().is_none());
+    assert_eq!(o.scheduled(), 2);
+    o.begin_update(v, 0.2).unwrap();
+    let mut gate = false;
+    while let Some(e) = o.next_event().unwrap() {
+        if e == (Event::Actor {
+            handle: old,
+            event: ActorEvent::GateReady,
+        }) {
+            gate = true;
+            assert_eq!(o.release(old), Err(Error::State));
+            assert_eq!(o.material_leases(), 8);
+        }
+    }
+    assert!(gate);
+    assert_eq!(o.next_releasable(), Some(old));
+    o.release(old).unwrap();
+    assert_eq!(o.material_leases(), 4);
+    assert!(o.view(old).is_none());
+    assert!(o.view(replacement).is_some());
+    let next = o.start(v, &k, 31, 5, rows()).unwrap();
+    drain(&mut o);
+    assert_ne!(old, next);
+    assert_eq!(o.material_leases(), 8);
+    assert_eq!(o.lookup(v, &k), Some(next));
+    assert_eq!(o.release(old), Err(Error::State));
+    assert_eq!(o.material_leases(), 8);
 }

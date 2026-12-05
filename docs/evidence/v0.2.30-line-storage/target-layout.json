@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "target": "xtensa-esp32s3-none-elf",
+  "warnings_denied": true,
+  "sizes": {
+    "wanted_dense_line_bytes": 725152,
+    "wanted_shared_line_256_bytes": 152736,
+    "wanted_shared_line_512_bytes": 240800
+  },
+  "previous_line_arena_bytes": 721312,
+  "bytes_saved_against_previous_512": 480512,
+  "bytes_saved_against_previous_256": 568576,
+  "individual_entry_frames_bytes": {
+    "wanted_dense_line_bytes": 32,
+    "wanted_shared_line_256_bytes": 32,
+    "wanted_shared_line_512_bytes": 32,
+    "wanted_shared_line_begin_update": 32,
+    "wanted_shared_line_command": 64,
+    "wanted_shared_line_initialize": 32,
+    "wanted_shared_line_pose": 32,
+    "wanted_shared_line_release": 32,
+    "wanted_shared_line_start": 480,
+    "wanted_shared_line_update": 1088
+  },
+  "artifacts": {
+    "wanted_shared_lines_codegen-e36e5da4c93821b6.s": {
+      "bytes": 181347,
+      "sha256": "823bf05ad9a262b0673bd9d0b334d85dca0fd0b6db31721a17b136ade413c3ff"
+    },
+    "libwanted_shared_lines_codegen-e36e5da4c93821b6.rlib": {
+      "bytes": 61830,
+      "sha256": "01cf5925bec8f62f78ae628517470aacd5f9ef4f5452493c464ed0969ec8e17e"
+    },
+    "libwanted_round-b339617b6dfc2af1.rlib": {
+      "bytes": 30502990,
+      "sha256": "8bbd5b38a82d06d585d59413d508d1d256b075b2829618bbf8409863a0ac280f"
+    }
+  },
+  "proposed_additional_runtime_bytes_with_512": 643824,
+  "proposed_additional_runtime_bytes_with_256": 555760,
+  "historical_arithmetic_remainder_bytes": 533016,
+  "scope": "Target code generation instantiates shared initialize/start/command/update/pose/release. No normal firmware allocation or full runtime, stack peak, physical memory or FPS admission. Full-grid source cases peak240 material leases; this is not a global runtime bound."
+}

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — preparing v0.2.30
+
+- Add a shared payline-material arena while keeping the same actor/tween state machine, source callbacks, queues, eight simultaneous end joins and actual update snapshots. Reserve selected materials only; retain detached and removed tails until explicit release.
+- Reject capacity exhaustion before replacing the old mapping. Roll back only a new reservation if an old actor cannot accept another removal join. Preserve timer/snapshot leases and reject stale release handles.
+- Match the unchanged378-case original ownership corpus in both dense and shared storage. Add21 independently exported original-JavaScript full-grid stress cases with1680 frames and1253 callback snapshots, covering all60 materials per actor and240 retained material leases. The15-path table is a declared native input, not proof of original server gameInfo identity.
+- Reduce the target32-actor line arena from721312bytes to240800bytes with512 shared materials, or152736bytes with256. Both keep32 actor slots; full game lifetime/capacity admission remains open. No normal firmware renderer takeover is claimed.
+- Pass750 tests across137 executables, original-source replay and warnings-denied no_std code generation. [Source checkpoint and limits](docs/evidence/v0.2.30-line-storage/README.md). Text storage, full runtime memory/stack admission, live win consumers,30 firmware/media/documentation packaging and GitHub publication remain in progress. No new flash or physical FPS evidence.
+
 ## v0.2.29 — shared named-animation and tween bodies (local development)
 
 - Dispatch real named-animation and property-tween bodies through the same typed start/instance controller. Preserve their different duration, end and completion rules; native blank has no invented animation.

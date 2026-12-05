@@ -56,6 +56,8 @@ jobs:
         run: python3 tests/fixtures/line_presentation/replay.py target/line-presentation-source
       - name: Compare original shared payline ownership and material snapshots
         run: python3 tests/fixtures/line_owners/replay.py target/line-owner-source
+      - name: Compare full-grid original line material ownership
+        run: python3 tests/fixtures/line_material_pool/replay.py target/line-material-pool-source
       - name: Compare original semantic presentation keys
         run: python3 tests/fixtures/win_keys/replay.py target/win-key-source
       - name: Install stable Rust

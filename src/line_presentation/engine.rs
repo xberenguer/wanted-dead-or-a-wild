@@ -74,15 +74,15 @@ pub(super) struct Prepare {
     at: u8,
 }
 #[derive(Clone, Copy, Debug)]
-pub(super) struct Shader {
-    pub value: [f64; 2],
-    pub committed: [f64; 2],
+pub struct Shader {
+    pub(super) value: [f64; 2],
+    pub(super) committed: [f64; 2],
     nodes: [Node; CAP],
     pending: Queue,
     active: Queue,
 }
 impl Shader {
-    pub const EMPTY: Self = Self {
+    pub(super) const EMPTY: Self = Self {
         value: [0., 1.],
         committed: [0., 1.],
         nodes: [Node::EMPTY; CAP],
@@ -95,17 +95,17 @@ impl Shader {
             .position(|n| n.id == id && id != 0)
             .ok_or(())
     }
-    pub fn pending_at(&self, index: usize) -> Option<u32> {
+    pub(super) fn pending_at(&self, index: usize) -> Option<u32> {
         self.pending
             .at(index)
             .map(|slot| self.nodes[usize::from(slot)].id)
     }
-    pub fn active_at(&self, index: usize) -> Option<u32> {
+    pub(super) fn active_at(&self, index: usize) -> Option<u32> {
         self.active
             .at(index)
             .map(|slot| self.nodes[usize::from(slot)].id)
     }
-    pub fn add(&mut self, id: u32, kind: Kind, group: u8, delay: f64) -> Result<(), ()> {
+    pub(super) fn add(&mut self, id: u32, kind: Kind, group: u8, delay: f64) -> Result<(), ()> {
         if id == 0 || self.nodes.iter().any(|n| n.id == id) {
             return Err(());
         }
@@ -119,10 +119,10 @@ impl Shader {
         };
         Ok(())
     }
-    pub fn schedule(&mut self, id: u32) -> Result<(), ()> {
+    pub(super) fn schedule(&mut self, id: u32) -> Result<(), ()> {
         self.pending.push(self.index(id)? as u8)
     }
-    pub fn decrement_delay(&mut self, id: u32, dt: f64) -> Result<bool, ()> {
+    pub(super) fn decrement_delay(&mut self, id: u32, dt: f64) -> Result<bool, ()> {
         let slot = self.index(id)?;
         let n = &mut self.nodes[slot];
         n.clock -= dt;
@@ -134,7 +134,7 @@ impl Shader {
             Ok(false)
         }
     }
-    pub fn prepare(&mut self, id: u32) -> Result<Prepare, ()> {
+    pub(super) fn prepare(&mut self, id: u32) -> Result<Prepare, ()> {
         let axes = self.nodes[self.index(id)?].axes;
         let mut out = Prepare {
             id,
@@ -161,7 +161,7 @@ impl Shader {
     /// Nt.tween's own future handler removes the old tween before the caller's
     /// joins run. A reentrant prepare may already have removed a captured ID.
     /// Stable, never-reused IDs prevent a newly allocated node being removed.
-    pub fn next_cancel(&mut self, p: &mut Prepare) -> Option<Node> {
+    pub(super) fn next_cancel(&mut self, p: &mut Prepare) -> Option<Node> {
         while p.at < p.len {
             let id = p.cancel[usize::from(p.at)];
             p.at += 1;
@@ -174,12 +174,18 @@ impl Shader {
         }
         None
     }
-    pub fn finish_prepare(&mut self, p: Prepare) -> Result<(), ()> {
+    pub(super) fn finish_prepare(&mut self, p: Prepare) -> Result<(), ()> {
         let slot = self.index(p.id)?;
         self.nodes[slot].clock = 0.;
         self.active.push(slot as u8)
     }
-    pub fn step(&mut self, id: u32, dt: f64, reveal: f64, erase: f64) -> Result<Option<Node>, ()> {
+    pub(super) fn step(
+        &mut self,
+        id: u32,
+        dt: f64,
+        reveal: f64,
+        erase: f64,
+    ) -> Result<Option<Node>, ()> {
         let slot = self.index(id)?;
         let n = &mut self.nodes[slot];
         n.clock += dt;

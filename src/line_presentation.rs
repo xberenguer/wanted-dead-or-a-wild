@@ -42,8 +42,11 @@ pub struct State {
 }
 mod engine;
 pub mod owners;
+pub mod storage;
 use core::mem::MaybeUninit;
-use engine::{END_CAP, Kind, Node, Prepare, Shader};
+#[doc(hidden)]
+pub use engine::Shader;
+use engine::{END_CAP, Kind, Node, Prepare};
 #[derive(Clone, Copy, Debug)]
 enum Part {
     Scheduled,
@@ -85,12 +88,11 @@ impl EndGroup {
         stage: 0,
     };
 }
-#[derive(Clone, Debug)]
-pub struct Actor {
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct Core {
     variant: LineVariant,
     paths: u16,
     rows: [[u8; 5]; PATHS],
-    shaders: [Shader; MATERIALS],
     start_left: u8,
     groups: [EndGroup; END_CAP],
     jobs: [u8; END_CAP],
@@ -107,29 +109,14 @@ pub struct Actor {
     show_pending: bool,
     update: Option<Update>,
 }
-impl Actor {
-    /// Simultaneous admitted removal joins. A full arena returns Capacity
-    /// before changing the old presentation; no request or future is dropped.
-    pub const END_CAPACITY: usize = END_CAP;
-    pub fn new(
-        variant: LineVariant,
-        mask: u32,
-        count: u8,
-        rows: [[u8; 5]; PATHS],
-    ) -> Result<Self, Error> {
-        let mut out = MaybeUninit::uninit();
-        Self::initialize(&mut out, variant, mask, count, rows)?;
-        Ok(unsafe { out.assume_init() })
-    }
-    /// Initialize a renderer-owned PSRAM slot without a whole-Actor temporary.
-    /// End capacity bounds simultaneous source removal joins, never timing.
+impl Core {
     pub fn initialize(
-        storage: &mut MaybeUninit<Self>,
+        storage: &mut MaybeUninit<Core>,
         variant: LineVariant,
         mask: u32,
         count: u8,
         rows: [[u8; 5]; PATHS],
-    ) -> Result<&mut Self, Error> {
+    ) -> Result<&mut Core, Error> {
         if mask & !((1 << 25) - 1) != 0 {
             return Err(Error::Mask);
         }
@@ -155,12 +142,6 @@ impl Actor {
             core::ptr::addr_of_mut!((*p).variant).write(variant);
             core::ptr::addr_of_mut!((*p).paths).write(paths);
             core::ptr::addr_of_mut!((*p).rows).write(rows);
-            for i in 0..MATERIALS {
-                core::ptr::addr_of_mut!((*p).shaders)
-                    .cast::<Shader>()
-                    .add(i)
-                    .write(Shader::EMPTY);
-            }
             core::ptr::addr_of_mut!((*p).start_left).write(paths.count_ones() as u8 * 4);
             core::ptr::addr_of_mut!((*p).groups).write([EndGroup::EMPTY; END_CAP]);
             core::ptr::addr_of_mut!((*p).jobs).write([0; END_CAP]);
@@ -168,9 +149,17 @@ impl Actor {
             core::ptr::addr_of_mut!((*p).waiting).write([0; END_CAP]);
             core::ptr::addr_of_mut!((*p).waiting_len).write(0);
             core::ptr::addr_of_mut!((*p).next_id).write(1);
-            let duration = if paths == 0 { None } else {
+            let duration = if paths == 0 {
+                None
+            } else {
                 let config = variant.config();
-                Some((0..4).map(|segment| config.reveal_seconds + segment as f64 * config.start_column_delay).fold(0., f64::max))
+                Some(
+                    (0..4)
+                        .map(|segment| {
+                            config.reveal_seconds + segment as f64 * config.start_column_delay
+                        })
+                        .fold(0., f64::max),
+                )
             };
             core::ptr::addr_of_mut!((*p).run_duration).write(duration);
             core::ptr::addr_of_mut!((*p).state).write(State {
@@ -188,49 +177,50 @@ impl Actor {
             core::ptr::addr_of_mut!((*p).show_pending).write(false);
             core::ptr::addr_of_mut!((*p).update).write(None);
             let out = &mut *p;
-            for material in 0..MATERIALS {
-                if out.selected(material) {
-                    let id = out.next_id;
-                    out.next_id += 1;
-                    let delay = (material % 4) as f64 * variant.config().start_column_delay;
-                    let shader = &mut out.shaders[material];
-                    shader
-                        .add(id, Kind::Reveal, 0, delay)
-                        .map_err(|_| Error::State)?;
-                    if delay > 0. {
-                        shader.schedule(id).map_err(|_| Error::State)?;
-                    } else {
-                        let prep = shader.prepare(id).map_err(|_| Error::State)?;
-                        shader.finish_prepare(prep).map_err(|_| Error::State)?;
-                    }
-                }
-            }
             if paths == 0 && variant.config().completion_override.is_none() {
-                out.ready();
+                out.state.gate_ready = true;
+                out.pending_gate = true;
             }
             Ok(out)
         }
     }
-    fn selected(&self, material: usize) -> bool {
-        self.paths & (1 << (material / 4)) != 0
+}
+/// Read-only actor/material projection. Drawing never advances playback.
+#[doc(hidden)]
+pub struct Slice<S>(S);
+impl<S: AsRef<[Shader]>> core::ops::Index<usize> for Slice<S> {
+    type Output = Shader;
+    fn index(&self, i: usize) -> &Shader {
+        &self.0.as_ref()[i]
     }
+}
+impl<S: AsRef<[Shader]> + AsMut<[Shader]>> core::ops::IndexMut<usize> for Slice<S> {
+    fn index_mut(&mut self, i: usize) -> &mut Shader {
+        &mut self.0.as_mut()[i]
+    }
+}
+pub struct ActorView<'a, S> {
+    core: &'a Core,
+    shaders: S,
+}
+impl<S: core::ops::Index<usize, Output = Shader>> ActorView<'_, S> {
     pub fn state(&self) -> State {
-        self.state
+        self.core.state
     }
     pub fn variant(&self) -> LineVariant {
-        self.variant
+        self.core.variant
     }
     pub fn run_duration(&self) -> Option<f64> {
-        self.run_duration
+        self.core.run_duration
     }
     pub fn paths(&self) -> u16 {
-        self.paths
+        self.core.paths
     }
     pub fn rows(&self, path: usize) -> Option<[u8; 5]> {
-        (path < PATHS && self.paths & (1 << path) != 0).then(|| self.rows[path])
+        (path < PATHS && self.core.paths & (1 << path) != 0).then(|| self.core.rows[path])
     }
     fn material(&self, path: usize, segment: usize) -> Result<usize, Error> {
-        if path >= PATHS || segment >= SEGMENTS || self.paths & (1 << path) == 0 {
+        if path >= PATHS || segment >= SEGMENTS || self.core.paths & (1 << path) == 0 {
             return Err(Error::Material);
         }
         Ok(path * SEGMENTS + segment)
@@ -268,7 +258,7 @@ impl Actor {
         let p = self
             .pose(path, segment)
             .ok_or(DrawError::Material(Error::Material))?;
-        if !self.state.attached {
+        if !self.core.state.attached {
             return Ok(0);
         }
         player
@@ -287,36 +277,71 @@ impl Actor {
             )
             .map_err(DrawError::Asset)
     }
+}
+pub(crate) struct Runner<'a, S> {
+    core: &'a mut Core,
+    shaders: S,
+}
+impl<S: core::ops::IndexMut<usize, Output = Shader>> Runner<'_, S> {
+    fn selected(&self, material: usize) -> bool {
+        self.core.paths & (1 << (material / 4)) != 0
+    }
+    fn material(&self, path: usize, segment: usize) -> Result<usize, Error> {
+        if path >= PATHS || segment >= SEGMENTS || self.core.paths & (1 << path) == 0 {
+            return Err(Error::Material);
+        }
+        Ok(path * SEGMENTS + segment)
+    }
+    pub(crate) fn seed(&mut self) -> Result<(), Error> {
+        for material in 0..MATERIALS {
+            if self.selected(material) {
+                let id = self.core.next_id;
+                self.core.next_id += 1;
+                let delay = (material % 4) as f64 * self.core.variant.config().start_column_delay;
+                let shader = &mut self.shaders[material];
+                shader
+                    .add(id, Kind::Reveal, 0, delay)
+                    .map_err(|_| Error::State)?;
+                if delay > 0. {
+                    shader.schedule(id).map_err(|_| Error::State)?;
+                } else {
+                    let prep = shader.prepare(id).map_err(|_| Error::State)?;
+                    shader.finish_prepare(prep).map_err(|_| Error::State)?;
+                }
+            }
+        }
+        Ok(())
+    }
     fn ready(&mut self) {
-        if self.trigger_present && !self.state.gate_ready {
-            self.state.gate_ready = true;
-            self.pending_gate = true;
+        if self.core.trigger_present && !self.core.state.gate_ready {
+            self.core.state.gate_ready = true;
+            self.core.pending_gate = true;
         }
     }
     /// Invoke only from this registration's actual configured Component.after
     /// callback. No private Award-age or guessed line-duration timer is used.
     pub fn override_fired(&mut self) -> Result<(), Error> {
-        if self.variant.config().completion_override.is_none() {
+        if self.core.variant.config().completion_override.is_none() {
             return Err(Error::State);
         }
         self.ready();
         Ok(())
     }
     fn removed(&mut self) {
-        if !self.state.removed {
-            self.state.removed = true;
-            self.state.attached = false;
-            self.pending_removed = true;
+        if !self.core.state.removed {
+            self.core.state.removed = true;
+            self.core.state.attached = false;
+            self.core.pending_removed = true;
         }
     }
     fn complete_group(&mut self, group: usize) {
-        if self.groups[group].armed && self.groups[group].left == 0 {
-            if !self.groups[group].cleaned {
-                self.groups[group].cleaned = true;
-                self.pending_cleanups += 1;
+        if self.core.groups[group].armed && self.core.groups[group].left == 0 {
+            if !self.core.groups[group].cleaned {
+                self.core.groups[group].cleaned = true;
+                self.core.pending_cleanups += 1;
             }
-            if !self.groups[group].constructing {
-                self.groups[group].live = false;
+            if !self.core.groups[group].constructing {
+                self.core.groups[group].live = false;
             }
             self.removed();
         }
@@ -325,21 +350,21 @@ impl Actor {
     /// one-shot completeTrigger was resolved by an earlier removal. The owner
     /// consumes these before delivering the next external callback.
     pub(crate) fn take_cleanups(&mut self) -> u8 {
-        core::mem::replace(&mut self.pending_cleanups, 0)
+        core::mem::replace(&mut self.core.pending_cleanups, 0)
     }
     fn resolved(&mut self, node: Node) -> Result<(), Error> {
         // Both true and false tween resolutions complete source inParallel.
         if node.group == 0 {
-            self.start_left = self.start_left.checked_sub(1).ok_or(Error::State)?;
-            if self.start_left == 0 {
-                self.show_pending = true;
-                if self.variant.config().completion_override.is_none() {
+            self.core.start_left = self.core.start_left.checked_sub(1).ok_or(Error::State)?;
+            if self.core.start_left == 0 {
+                self.core.show_pending = true;
+                if self.core.variant.config().completion_override.is_none() {
                     self.ready();
                 }
             }
         } else {
             let i = usize::from(node.group - 1);
-            let g = &mut self.groups[i];
+            let g = &mut self.core.groups[i];
             if !g.live {
                 return Err(Error::State);
             }
@@ -362,37 +387,42 @@ impl Actor {
         self.queue_removal(false)
     }
     fn queue_removal(&mut self, cancel_gate: bool) -> Result<(), Error> {
-        if self.state.removed {
+        if self.core.state.removed {
             if cancel_gate {
-                self.trigger_present = false;
+                self.core.trigger_present = false;
             }
             return Ok(());
         }
         let group = self
+            .core
             .groups
             .iter()
             .position(|g| !g.live)
             .ok_or(Error::Capacity)?;
-        let amount = self.paths.count_ones() * 8;
-        let next = self.next_id.checked_add(amount).ok_or(Error::Capacity)?;
-        self.groups[group] = EndGroup {
+        let amount = self.core.paths.count_ones() * 8;
+        let next = self
+            .core
+            .next_id
+            .checked_add(amount)
+            .ok_or(Error::Capacity)?;
+        self.core.groups[group] = EndGroup {
             live: true,
             left: amount as u8,
             constructing: true,
-            first_id: self.next_id,
+            first_id: self.core.next_id,
             ..EndGroup::EMPTY
         };
-        self.next_id = next;
+        self.core.next_id = next;
         if cancel_gate {
-            self.trigger_present = false;
+            self.core.trigger_present = false;
         }
-        self.state.ending = true;
-        if self.state.shown {
-            self.jobs[self.job_len] = group as u8;
-            self.job_len += 1;
+        self.core.state.ending = true;
+        if self.core.state.shown {
+            self.core.jobs[self.core.job_len] = group as u8;
+            self.core.job_len += 1;
         } else {
-            self.waiting[self.waiting_len] = group as u8;
-            self.waiting_len += 1;
+            self.core.waiting[self.core.waiting_len] = group as u8;
+            self.core.waiting_len += 1;
         }
         Ok(())
     }
@@ -402,32 +432,32 @@ impl Actor {
     /// callback, while a shown end still delivers cancellation synchronously.
     pub fn next_command_event(&mut self) -> Result<Option<Event>, Error> {
         loop {
-            if self.pending_removed {
-                self.pending_removed = false;
+            if self.core.pending_removed {
+                self.core.pending_removed = false;
                 return Ok(Some(Event::Removed));
             }
-            if self.job_len == 0 {
+            if self.core.job_len == 0 {
                 return Ok(None);
             }
             self.end_job_step()?;
         }
     }
     fn end_job_step(&mut self) -> Result<(), Error> {
-        let slot = self.jobs[self.job_len - 1] as usize;
-        if self.groups[slot].stage == 2 {
-            self.job_len -= 1;
-            self.groups[slot].constructing = false;
-            if self.groups[slot].armed && self.groups[slot].left == 0 {
-                self.groups[slot].live = false;
+        let slot = self.core.jobs[self.core.job_len - 1] as usize;
+        if self.core.groups[slot].stage == 2 {
+            self.core.job_len -= 1;
+            self.core.groups[slot].constructing = false;
+            if self.core.groups[slot].armed && self.core.groups[slot].left == 0 {
+                self.core.groups[slot].live = false;
             }
             return Ok(());
         }
-        self.state.erasing = true;
-        let mut g = self.groups[slot];
+        self.core.state.erasing = true;
+        let mut g = self.core.groups[slot];
         if let Some(mut prep) = g.prepare.take() {
             if let Some(node) = self.shaders[g.material].next_cancel(&mut prep) {
                 g.prepare = Some(prep);
-                self.groups[slot] = g;
+                self.core.groups[slot] = g;
                 self.resolved(node)?;
                 return Ok(());
             }
@@ -439,7 +469,7 @@ impl Actor {
                 g.axis = 0;
                 g.material += 1;
             }
-            self.groups[slot] = g;
+            self.core.groups[slot] = g;
             return Ok(());
         }
         while g.material < MATERIALS && !self.selected(g.material) {
@@ -448,7 +478,7 @@ impl Actor {
         if g.material == MATERIALS {
             g.stage = 2;
             g.armed = true;
-            self.groups[slot] = g;
+            self.core.groups[slot] = g;
             self.complete_group(slot);
             return Ok(());
         }
@@ -459,13 +489,13 @@ impl Actor {
         } else {
             Kind::Erase
         };
-        let delay = (g.material % 4) as f64 * self.variant.config().end_column_delay;
+        let delay = (g.material % 4) as f64 * self.core.variant.config().end_column_delay;
         let shader = &mut self.shaders[g.material];
         if g.axis == 0 {
             // tweenWinlineShader clones BOTH end tweens and extends the
             // instance duration before either tween can cancel an old join.
-            let duration = self.variant.config().erase_seconds + delay;
-            self.run_duration = Some(self.run_duration.unwrap_or(0.).max(duration));
+            let duration = self.core.variant.config().erase_seconds + delay;
+            self.core.run_duration = Some(self.core.run_duration.unwrap_or(0.).max(duration));
         }
         shader
             .add(id, kind, (slot + 1) as u8, delay)
@@ -480,14 +510,14 @@ impl Actor {
         } else {
             g.prepare = Some(shader.prepare(id).map_err(|_| Error::State)?);
         }
-        self.groups[slot] = g;
+        self.core.groups[slot] = g;
         Ok(())
     }
     /// Original clear detaches/mutes material membership; it does NOT resolve
     /// start/end futures. The containing owner retains any live snapshot or
     /// timer leases; it must not convert clear into a successful Removed gate.
     pub fn clear(&mut self) {
-        self.state.attached = false
+        self.core.state.attached = false
     }
     /// Call in the actual registration's captured material order, once per
     /// material per traversal. New materials added after snapshot creation
@@ -498,14 +528,14 @@ impl Actor {
         segment: usize,
         delta: f64,
     ) -> Result<(), Error> {
-        if self.update.is_some() {
+        if self.core.update.is_some() {
             return Err(Error::Updating);
         }
         if !delta.is_finite() || delta < 0. {
             return Err(Error::Delta);
         }
         let material = self.material(path, segment)?;
-        self.update = Some(Update {
+        self.core.update = Some(Update {
             material,
             delta,
             index: 0,
@@ -519,44 +549,44 @@ impl Actor {
     /// inside the current shader's live active-array iteration.
     pub fn next_event(&mut self) -> Result<Option<Event>, Error> {
         loop {
-            if self.pending_gate {
-                self.pending_gate = false;
+            if self.core.pending_gate {
+                self.core.pending_gate = false;
                 return Ok(Some(Event::GateReady));
             }
-            if self.pending_removed {
-                self.pending_removed = false;
+            if self.core.pending_removed {
+                self.core.pending_removed = false;
                 return Ok(Some(Event::Removed));
             }
-            if self.show_pending {
-                self.show_pending = false;
-                self.state.shown = true;
+            if self.core.show_pending {
+                self.core.show_pending = false;
+                self.core.state.shown = true;
             }
-            if self.job_len > 0 {
+            if self.core.job_len > 0 {
                 self.end_job_step()?;
                 continue;
             }
-            if self.state.shown && self.waiting_len > 0 {
-                let group = self.waiting[0];
-                self.waiting.copy_within(1..self.waiting_len, 0);
-                self.waiting_len -= 1;
-                self.jobs[0] = group;
-                self.job_len = 1;
+            if self.core.state.shown && self.core.waiting_len > 0 {
+                let group = self.core.waiting[0];
+                self.core.waiting.copy_within(1..self.core.waiting_len, 0);
+                self.core.waiting_len -= 1;
+                self.core.jobs[0] = group;
+                self.core.job_len = 1;
                 continue;
             }
-            let Some(mut u) = self.update.take() else {
+            let Some(mut u) = self.core.update.take() else {
                 return Ok(None);
             };
             if let Some(mut prep) = u.prepare.take() {
                 if let Some(node) = self.shaders[u.material].next_cancel(&mut prep) {
                     u.prepare = Some(prep);
-                    self.update = Some(u);
+                    self.core.update = Some(u);
                     self.resolved(node)?;
                     continue;
                 }
                 self.shaders[u.material]
                     .finish_prepare(prep)
                     .map_err(|_| Error::State)?;
-                self.update = Some(u);
+                self.core.update = Some(u);
                 continue;
             }
             match u.part {
@@ -577,20 +607,20 @@ impl Actor {
                         u.part = Part::Active;
                         u.index = 0;
                     }
-                    self.update = Some(u);
+                    self.core.update = Some(u);
                 }
                 Part::Active => {
                     let Some(id) = self.shaders[u.material].active_at(u.index) else {
                         u.part = Part::Commit;
-                        self.update = Some(u);
+                        self.core.update = Some(u);
                         continue;
                     };
                     u.index += 1;
-                    let cfg = self.variant.config();
+                    let cfg = self.core.variant.config();
                     let result = self.shaders[u.material]
                         .step(id, u.delta, cfg.reveal_seconds, cfg.erase_seconds)
                         .map_err(|_| Error::State)?;
-                    self.update = Some(u);
+                    self.core.update = Some(u);
                     if let Some(node) = result {
                         self.resolved(node)?;
                     }
@@ -601,5 +631,126 @@ impl Actor {
                 }
             }
         }
+    }
+}
+#[derive(Clone, Debug)]
+pub struct Actor {
+    core: Core,
+    shaders: [Shader; MATERIALS],
+}
+impl Actor {
+    pub const END_CAPACITY: usize = END_CAP;
+    pub fn new(
+        variant: LineVariant,
+        mask: u32,
+        count: u8,
+        rows: [[u8; 5]; PATHS],
+    ) -> Result<Self, Error> {
+        let mut s = MaybeUninit::uninit();
+        Self::initialize(&mut s, variant, mask, count, rows)?;
+        Ok(unsafe { s.assume_init() })
+    }
+    pub fn initialize(
+        storage: &mut MaybeUninit<Self>,
+        variant: LineVariant,
+        mask: u32,
+        count: u8,
+        rows: [[u8; 5]; PATHS],
+    ) -> Result<&mut Self, Error> {
+        let p = storage.as_mut_ptr();
+        unsafe {
+            Core::initialize(
+                &mut *core::ptr::addr_of_mut!((*p).core).cast::<MaybeUninit<Core>>(),
+                variant,
+                mask,
+                count,
+                rows,
+            )?;
+            for i in 0..MATERIALS {
+                core::ptr::addr_of_mut!((*p).shaders)
+                    .cast::<Shader>()
+                    .add(i)
+                    .write(Shader::EMPTY);
+            }
+            let out = &mut *p;
+            out.runner().seed()?;
+            Ok(out)
+        }
+    }
+    fn runner(&mut self) -> Runner<'_, Slice<&mut [Shader]>> {
+        Runner {
+            core: &mut self.core,
+            shaders: Slice(&mut self.shaders[..]),
+        }
+    }
+    fn view(&self) -> ActorView<'_, Slice<&[Shader]>> {
+        ActorView {
+            core: &self.core,
+            shaders: Slice(&self.shaders[..]),
+        }
+    }
+    pub fn state(&self) -> State {
+        self.view().state()
+    }
+    pub fn variant(&self) -> LineVariant {
+        self.view().variant()
+    }
+    pub fn run_duration(&self) -> Option<f64> {
+        self.view().run_duration()
+    }
+    pub fn paths(&self) -> u16 {
+        self.view().paths()
+    }
+    pub fn rows(&self, path: usize) -> Option<[u8; 5]> {
+        self.view().rows(path)
+    }
+    pub fn pose(&self, path: usize, segment: usize) -> Option<Pose> {
+        self.view().pose(path, segment)
+    }
+    pub fn tween_values(&self, path: usize, segment: usize) -> Option<[f64; 2]> {
+        self.view().tween_values(path, segment)
+    }
+    pub fn draw_material<R: crate::body_player::ReadAt>(
+        &self,
+        path: usize,
+        segment: usize,
+        quad: crate::win_assets::Quad,
+        player: &mut crate::win_assets::Player<'_, R>,
+        dst: &mut [u16],
+        stride: usize,
+        height: usize,
+        clip: crate::win_assets::Rect,
+        compressed: &mut [u8],
+        cache: &mut crate::win_assets::RowCache<'_>,
+    ) -> Result<usize, DrawError<R::Error>> {
+        self.view().draw_material(
+            path, segment, quad, player, dst, stride, height, clip, compressed, cache,
+        )
+    }
+    pub fn override_fired(&mut self) -> Result<(), Error> {
+        self.runner().override_fired()
+    }
+    pub fn request_end(&mut self) -> Result<(), Error> {
+        self.runner().request_end()
+    }
+    pub fn remove_when_shown(&mut self) -> Result<(), Error> {
+        self.runner().remove_when_shown()
+    }
+    pub fn next_command_event(&mut self) -> Result<Option<Event>, Error> {
+        self.runner().next_command_event()
+    }
+    pub fn clear(&mut self) {
+        self.runner().clear()
+    }
+    pub fn begin_material_update(
+        &mut self,
+        path: usize,
+        segment: usize,
+        delta: f64,
+    ) -> Result<(), Error> {
+        self.runner().begin_material_update(path, segment, delta)
+    }
+    pub fn next_event(&mut self) -> Result<Option<Event>, Error> {
+        self.runner().next_event()
     }
 }
