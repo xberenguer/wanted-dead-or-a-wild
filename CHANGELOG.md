@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.2.25 — original symbol property recipes (local source integration)
+
+- Add the ten original symbol/global scale and color recipes shared by58 registrations, including the short pulse. Capture from the retained1.75.1 setup and generate Rust definitions; reject unsupported authored options instead of inventing behavior.
+- Clone each cell's delays without mutating templates. Preserve original floating-point operation order, null versus empty end batches, omitted versus explicitly null configuration durations and JavaScript NaN/signed-zero maximum behavior.
+- Initialize targets from actual nonunit/nonwhite vectors and synchronize external property writes without changing active tweens' cached start values. Retain real object-update completion and cancellation order; drawing does not advance effects.
+- Compare120 literal-original cases,21,720 property states and180 completion results, including three clock schedules, staggered starts, overlapping fades, external writes and empty batches. Retain existing text recipe goldens and add compare-only CI checks.
+- These are tested property/future primitives, not activated ordinary-win graphics. Full presentSymbol/end instance ownership, live-grid end traversal, shared target memory and renderer/clock binding remain next. Existing Game award timeouts/highlight cycle and financial/entropy code are unchanged.
+- Keep this local until checkpoint30. No25 flash, new gameplay GIF, device FPS/audio or optical acceptance claim; public20 and the last verified18 device record stay separate.
+
 ## v0.2.24 — full source phase-list bridge (local source integration)
 
 - Connect the existing original registration selector to the parent-future protocol. Traverse each live phase list at the actual call boundary, preserving nested in-place sort changes, repeated class calls and the actual returned/end order. Sort after optional stick work; keep original hide/show masks separate from grid-phase start arguments.

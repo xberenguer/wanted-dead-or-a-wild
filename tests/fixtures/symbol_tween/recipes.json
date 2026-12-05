@@ -1,0 +1,277 @@
+{
+  "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "recipes": [
+    {
+      "id": 4,
+      "start": [
+        {
+          "channel": "Color",
+          "to": [
+            2.5,
+            2.5,
+            2.5,
+            null
+          ],
+          "from": null,
+          "delay": 0.1,
+          "duration": 0.1,
+          "curve": "OutQuad"
+        },
+        {
+          "channel": "Color",
+          "to": [
+            1,
+            1,
+            1,
+            null
+          ],
+          "from": null,
+          "delay": 0.2,
+          "duration": 0.1,
+          "curve": "OutQuad"
+        },
+        {
+          "channel": "Scale",
+          "to": [
+            1.05,
+            1.05,
+            null,
+            null
+          ],
+          "from": null,
+          "delay": 0,
+          "duration": 0.2,
+          "curve": "PulseInOutQuad"
+        }
+      ],
+      "end": [],
+      "duration": 0.1,
+      "target": 0,
+      "front": true
+    },
+    {
+      "id": 5,
+      "start": [
+        {
+          "channel": "Color",
+          "to": [
+            2.5,
+            2.5,
+            2.5,
+            null
+          ],
+          "from": null,
+          "delay": 0.1,
+          "duration": 0.25,
+          "curve": "OutQuad"
+        },
+        {
+          "channel": "Color",
+          "to": [
+            1,
+            1,
+            1,
+            null
+          ],
+          "from": null,
+          "delay": 0.25,
+          "duration": 0.15,
+          "curve": "OutQuad"
+        }
+      ],
+      "end": [],
+      "duration": "undefined",
+      "target": 0,
+      "front": true
+    },
+    {
+      "id": 6,
+      "start": [
+        {
+          "channel": "Color",
+          "to": [
+            2.5,
+            2.5,
+            2.5,
+            null
+          ],
+          "from": null,
+          "delay": 0.95,
+          "duration": 0.2,
+          "curve": "OutQuad"
+        },
+        {
+          "channel": "Color",
+          "to": [
+            1,
+            1,
+            1,
+            null
+          ],
+          "from": null,
+          "delay": 1.05,
+          "duration": 0.2,
+          "curve": "InQuad"
+        }
+      ],
+      "end": [],
+      "duration": "undefined",
+      "target": 0,
+      "front": true
+    },
+    {
+      "id": 119,
+      "start": [
+        {
+          "channel": "Color",
+          "to": [
+            1,
+            1,
+            1,
+            null
+          ],
+          "from": null,
+          "delay": 0,
+          "duration": 0.15,
+          "curve": "Linear"
+        }
+      ],
+      "end": null,
+      "duration": "undefined",
+      "target": 0,
+      "front": true
+    },
+    {
+      "id": 120,
+      "start": [
+        {
+          "channel": "Color",
+          "to": [
+            1,
+            1,
+            1,
+            null
+          ],
+          "from": null,
+          "delay": 0,
+          "duration": 0.1,
+          "curve": "Linear"
+        }
+      ],
+      "end": null,
+      "duration": "undefined",
+      "target": 0,
+      "front": true
+    },
+    {
+      "id": 121,
+      "start": [
+        {
+          "channel": "Color",
+          "to": [
+            1,
+            1,
+            1,
+            null
+          ],
+          "from": null,
+          "delay": 0,
+          "duration": 0,
+          "curve": "Linear"
+        }
+      ],
+      "end": null,
+      "duration": "undefined",
+      "target": 0,
+      "front": true
+    },
+    {
+      "id": 122,
+      "start": [
+        {
+          "channel": "Color",
+          "to": [
+            0.3,
+            0.3,
+            0.3,
+            null
+          ],
+          "from": null,
+          "delay": 0,
+          "duration": 0.25,
+          "curve": "Linear"
+        }
+      ],
+      "end": null,
+      "duration": "undefined",
+      "target": 0,
+      "front": true
+    },
+    {
+      "id": 123,
+      "start": [
+        {
+          "channel": "Color",
+          "to": [
+            0.3,
+            0.3,
+            0.3,
+            null
+          ],
+          "from": null,
+          "delay": 0,
+          "duration": 0.01,
+          "curve": "Linear"
+        }
+      ],
+      "end": null,
+      "duration": "undefined",
+      "target": 0,
+      "front": true
+    },
+    {
+      "id": 124,
+      "start": [
+        {
+          "channel": "Color",
+          "to": [
+            0.3,
+            0.3,
+            0.3,
+            null
+          ],
+          "from": null,
+          "delay": 0,
+          "duration": 0.01,
+          "curve": "Linear"
+        }
+      ],
+      "end": null,
+      "duration": "undefined",
+      "target": 0,
+      "front": true
+    },
+    {
+      "id": 125,
+      "start": [
+        {
+          "channel": "Color",
+          "to": [
+            1,
+            1,
+            1,
+            null
+          ],
+          "from": null,
+          "delay": 0,
+          "duration": 0.1,
+          "curve": "Linear"
+        }
+      ],
+      "end": null,
+      "duration": "null",
+      "target": 0,
+      "front": true
+    }
+  ]
+}

@@ -109,6 +109,11 @@ jobs:
         run: |
           node tests/fixtures/renderer_admission/replay.cjs
           python3 tests/fixtures/renderer_admission/generate.py
+      - name: Compare original symbol recipes and target property futures
+        run: |
+          node tests/fixtures/symbol_tween/capture.cjs
+          python3 tests/fixtures/symbol_tween/generate.py
+          node tests/fixtures/symbol_tween/replay.cjs
       - name: Test engine, assets, animation, audio, and rendering
         env:
           # Optimize the CPU image workloads; retain test-profile assertions.

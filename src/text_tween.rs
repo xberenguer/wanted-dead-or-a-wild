@@ -1,4 +1,4 @@
-//! Authored countup outer scale/color vectors and their completion futures.
+//! Authored countup and symbol scale/color vectors and completion futures.
 //! Mirrors the original Nt queues, including full-delta scheduled activation,
 //! axis cancellation and shifted-entry skips. No draw, game or payment clock.
 use crate::win_sequence::TextVariant;
@@ -14,6 +14,7 @@ pub enum Curve {
     OutQuad,
     InQuad,
     OutExpo,
+    PulseInOutQuad,
 }
 impl Curve {
     fn value(self, p: f64) -> f64 {
@@ -26,6 +27,15 @@ impl Curve {
                     1.
                 } else {
                     1. - libm::exp(-6.931471805599453 * p)
+                }
+            }
+            Self::PulseInOutQuad => {
+                let mut p = 2. * if p < 0.5 { p } else { 1. - p };
+                if p < 0.5 {
+                    2. * p * p
+                } else {
+                    p -= 1.;
+                    p * p * -2. + 1.
                 }
             }
         }
@@ -239,6 +249,29 @@ impl Default for Object {
     }
 }
 impl Object {
+    /// Initialize from the actual target's live vectors, rather than assuming
+    /// white/unit values. Does not change the authored tween semantics.
+    pub fn with_state(state: State) -> Result<Self, Error> {
+        let mut out = Self::new();
+        out.sync_state(state)?;
+        Ok(out)
+    }
+    /// External target writes preserve cached from-values of existing tweens.
+    /// Bindings synchronize the real target before begin/advance and write its
+    /// resulting vectors back; draw calls never advance this object.
+    pub fn sync_state(&mut self, state: State) -> Result<(), Error> {
+        if state
+            .scale
+            .iter()
+            .chain(state.color.iter())
+            .any(|v| !v.is_finite())
+        {
+            return Err(Error::Input);
+        }
+        self.scale.values = state.scale;
+        self.color.values = state.color;
+        Ok(())
+    }
     pub const fn new() -> Self {
         Self {
             scale: Vector::NEW,

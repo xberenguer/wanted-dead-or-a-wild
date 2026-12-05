@@ -1,0 +1,8 @@
+{
+  "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "scope": "Actual10 authored recipes; literal Nt and calculateTweenData, eager update(0), completion joins and next object update; controlled scale/color targets, future/signal adapters, no draw/owner/physical claim",
+  "cases": 120,
+  "frames": 21720,
+  "completions": 180,
+  "sha256": "ebb985551d13ee0b58773e0601218d1b4174928cee2c6753b887c11a59cbc44f"
+}

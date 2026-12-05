@@ -1,4 +1,16 @@
-# Active local development — v0.2.24 full source phase-list bridge
+# Active local development — v0.2.25 original symbol property recipes
+
+Continue offline without waiting for USB and give bullet-point changelogs. Broad goal remains active/incomplete; next GitHub checkpoint30. Public20 and last verified installed18 remain historical separate records. This is a property/future port, **not activated ordinary-win graphics**. Existing2000/650ms Game award thresholds and500ms highlight rotation remain.
+
+`src/symbol_tween.rs` plus generated recipes preserve ten distinct definitions shared by58 registrations: symbol profiles4–6 and globals119–125. Original short PulseInOutQuad is now supported by the existing scale/color player. Per-cell clones retain original arithmetic order and templates; null and empty end lists remain distinct, as do raw undefined/null duration fields. JS maximum preserves NaN and signed zero. `Object::with_state`/`sync_state` support actual target vectors without replacing cached tween from-values.
+
+New source replay executes actual captured recipes, literal Nt and xd.calculateTweenData with declared future/signal adapters:120 cases,21,720 states,180 completion results. Nonwhite/nonunit targets, external writes, overlap cancellation and empty batches are included. Source methods/UTF-8 offsets/hashes match the retained official1.75.1 client. Full owner, target resolution, grid traversal, GPU and physical behavior are outside this proof.
+
+Next finish complete xd.presentSymbol/end continuations, bridge real callback futures/instance metrics and live grid selection after Show, then bind shared target vectors and admit their memory. Empty end[] traverses cells and waits for actual object updates; null skips the grid. End does not deduplicate repeated assets. Missing targets still activate/deactivate. Preserve late publication timers and aliased-target/reentrant completion. Do not replace individual symbol effects with background dimming or fixed elapsed age. No per-symbol allocation of the large reference Object before compact/shared storage admission.
+
+Private `work/symbol-tweens/next-tween-presentation.rs` and `next-presentation-instances.rs` preserve an **uncompiled, unadopted** continuation draft. It has no live-grid End coordinator or source comparison; do not treat it as completed. Production instance owner was restored unchanged. Source-only Rust, fixtures and CI are the actual25 scope. Validation/build evidence will be appended after completion.
+
+## Previous local development — v0.2.24 full source phase-list bridge
 
 Previous23 turn added real source protocol/owner evidence and compiled artifacts: progress. This turn connects the already-existing selector to the whole parent, fixes its real32-entry limit and stale-list hazard, verifies combined original behavior and actual S3 codegen, and compiles normal24: progress. Full goal remains active/incomplete. Continue offline without asking for USB; provide bullet-point changelogs. Next ordinary GitHub checkpoint30.
 

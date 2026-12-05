@@ -21,11 +21,11 @@ This is a provisional work order, not a promise of completion in a specific patc
 |v0.2.19 — local development|Original result-entry text/flicker and background timing; shorter zero-result autoplay; bounded entry/number redraws. Native acceptance remains pending.|
 |**v0.2.20 — checkpoint**|**Publish matching source/firmware, complete flasher package, player guide, five host recordings and current previews; physical acceptance explicitly pending.**|
 |v0.2.21 — local development|Original250ms cabinet/reel fade, separated scenery, retained sticky/VS opacity and independent RGB dim. Hardware acceptance pending.|
-|v0.2.22|Continue original ordinary-win presentation and remaining Train/Dead introduction/collection actors, splitting into further updates as needed.|
-|v0.2.23|Complete Showdown transition/gameplay/exit presentation.|
-|v0.2.24|Complete feature totals/results and return-to-Base while retaining infinite autoplay policy.|
-|v0.2.25|Implement original big-win tiers and their effects.|
-|v0.2.26|Complete music/SFX layers, ducking and timing with reference listening.|
+|v0.2.22 — local development|Exact RGB565 fade optimization; host CPU measurements and frozen-frame comparisons. Native acceptance pending.|
+|v0.2.23 — local source integration|Original win-parent joins and captured sequence bridge; normal Game integration pending.|
+|v0.2.24 — local source integration|Complete live phase-list traversal and renderer admission bridge; target code generation checked.|
+|v0.2.25 — local source integration|Original symbol/global scale and color recipes, pulse, per-cell delays and actual property-future comparison. Live body/scene binding pending.|
+|v0.2.26|Continue exact symbol-tween start/end bodies, shared targets and live-grid ownership; admit memory before normal Game activation. Remaining choreography/audio may require further patches.|
 |v0.2.27|Match source background lighting, anticipation and focus effects.|
 |v0.2.28|Improve remaining info/paytable/history presentation and round-screen readability without inventing unavailable source details.|
 |v0.2.29|Extend original-source rules/math/accounting research; never present a local probability retune as the original model.|

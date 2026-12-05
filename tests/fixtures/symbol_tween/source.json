@@ -1,0 +1,30 @@
+{
+  "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "class": "xd / ReelPresentationTween",
+  "functions": {
+    "end": {
+      "source": "function(c){var _=this,d=this.getInstance(c);if(null==d)return new S1(new k1(null));d.trigger=null;var e=this._instances,t=rl.id(c);return Object.prototype.hasOwnProperty.call(e.h,t)&&delete e.h[t],d.showTrigger.handle(function(){var s=[];if(null!=_._config.endTweens){for(var e=c.mask,t=_._model.get_width(),n=_._model.get_height(),i=e.split(\"\"),a=new Array(i.length),r=0,l=i.length;r<l;){var o=r++;a[o]=\"1\"==i[o]}var h=new el(t,n,a),e=h.mW,t=h.mH,n=_.getSymbolGrid(d.phase).getCenterResized(e,t,null),u=_._gridConf.getCellDelays(h);n.eachCells(function(e,t){var n,i;null!=(n=null!=h?h.mData[t.y*h.mW+t.x]:null)&&!n||null==e||(t=_.calculateTweenData(_._config.endTweens,u.mData[t.y*u.mW+t.x]),i=e.object,_._model.activateSymbolPresentation(e,_._config.bringToFront),(i=null!=(n=null!=(i=i.getTarget(_._config.target))?z.tween(i,t.tweens):null)?n:new S1(new k1(!1))).handle(function(){_._model.deactivateSymbolPresentation(e,_._config.bringToFront)}),s.push(i))})}G.inParallel(s).handle(function(){d.completeTrigger.trigger(null)})}),d.completeTrigger}",
+      "utf8_offset": 1449912,
+      "sha256": "b607c00dedcf005e4a315d73c423ebe188ca582355ff034b9b40045bab9c4545"
+    },
+    "calculateTweenData": {
+      "source": "function(e,t){null==t&&(t=0);var n,i=0,s=0;if(null!=e){for(var a=new Array(e.length),r=0,l=e.length;r<l;){var o,h=r++,u=e[h];switch(u._hx_index){case 0:var c=u.v,i=c.duration+c.delay,_=c.clone();_.delay=c.delay+t,o=we.Position(_);break;case 1:c=u.v,_=(i=c.duration+c.delay,c.clone());_.delay=c.delay+t,o=we.Rotate(_);break;case 2:var d=u.v,p=(i=d.duration+d.delay,d.clone());p.delay=d.delay+t,o=we.Scale(p);break;case 3:d=u.v,p=(i=d.duration+d.delay,d.clone());p.delay=d.delay+t,o=we.Color(p);break;case 4:throw nr.thrown(\"Custom tweens in presentation tweens is not supported.\")}s=Math.max(s,i+t),a[h]=o}n=a}else n=null;return{tweens:null!=n?n:[],duration:s}}",
+      "utf8_offset": 1450984,
+      "sha256": "bbbdea89d8cb56a0f3ce12c8d43b4af0e931d3ce6484eb9eeeddecb7515d3fbf"
+    },
+    "presentSymbol": {
+      "source": "function(e,t,n,i,s){null==i&&(i=0);var a,r,l=this,o=this.getInstance(t);return null==o?G.NOISE:(a=this.calculateTweenData(this._config.tweens,i),r=this.calculateTweenData(this._config.endTweens,0),o.runDuration=Math.max(o.runDuration,a.duration),o.endDuration=Math.max(o.endDuration,r.duration),o.maxDuration=Math.max(this._configDuration,o.runDuration)+i,this.after(i).handle(function(){null!=s&&s(jf.SymbolWin(t,\"presentWinTween\",n))}),r=e.object,this._model.activateSymbolPresentation(e,this._config.bringToFront),(r=null!=(i=null!=(o=r.getTarget(this._config.target))?z.tween(o,a.tweens):null)?i:new S1(new k1(!1))).handle(function(){l._model.deactivateSymbolPresentation(e,l._config.bringToFront)}),G.map(r,function(e){return null}))}",
+      "utf8_offset": 1451659,
+      "sha256": "9ec806fb31032f7cd4b0ee660ea6642ebc02406209e39c399ae1ed5ab9fea3f5"
+    }
+  },
+  "next_work": "Bind actual shared target vectors and these recipes to presentation instances, live-grid end traversal, renderer and sequence clocks. This milestone verifies properties and futures only.",
+  "reused_text_tween_sha256": {
+    "text_config_constructor": "0548a6a13325424374a41cdf95ccbb6106c7bb24102e1cd488a3afba26008361",
+    "vector_tween_ctor": "99268dabfa07d42c6d258923466a56d95b76db21889dea187d7c14159e3a9f89",
+    "nt_tween": "130a708f6dd78e9ae35d7f575734bb40948d567ba26549f220cb8859e48e99cc",
+    "nt_setupTween": "2cd5de4d70fe51983883f7bf769dc4bb7eafc787ab0bce9e1f115f42f16de5bb",
+    "nt_cancelUsedAxis": "c34dead7f8e4536fe75f15e8bbcfde9472aa83c5435e9fa281e4522fa332a2fa",
+    "nt_update": "79a5215fa729363de45c4f6664019d5e734893c27d865fafe8f7228bc9b48368"
+  }
+}
