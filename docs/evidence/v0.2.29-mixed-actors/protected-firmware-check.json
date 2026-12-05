@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "pairs": [
+    {
+      "version": "0.2.29",
+      "bin": {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/win-actors/artifacts/wanted-waveshare-v0.2.29.bin",
+        "sha256": "3c91dcea9b6c9a76ec4f8645ec797aa0b8b8aefff570db02738505c18c6e30b9",
+        "bytes": 5140576
+      },
+      "elf": {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/win-actors/artifacts/wanted-waveshare-v0.2.29.elf",
+        "sha256": "3b574231641228b8e832ea49590394cea0ba24b37cadc30567064ed2677e8bec",
+        "bytes": 13068120
+      }
+    },
+    {
+      "version": "0.2.28",
+      "bin": {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/native-targets/artifacts/wanted-waveshare-v0.2.28.bin",
+        "sha256": "d2b65197e683a0f69e8b0366bbd0e5bd1280792409117603e9a47a94834706b9",
+        "bytes": 5106256
+      },
+      "elf": {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/native-targets/artifacts/wanted-waveshare-v0.2.28.elf",
+        "sha256": "678f47f4705e4463d81be3445993c0b965d7ea89f1adf70fe62f7a4ed024f473",
+        "bytes": 12804312
+      }
+    },
+    {
+      "version": "0.2.17",
+      "bin": {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/wrap-up/artifacts/wanted-v0.2.17.bin",
+        "sha256": "3acaab7c6521ef63967810d2be123cebd4e238863ead8918af404459d8870db0",
+        "bytes": 1912432
+      },
+      "elf": {
+        "path": "/Users/xyz/Documents/Codex/2026-11-26/i-want-to-make-a-simulator/work/wrap-up/artifacts/wanted-v0.2.17.elf",
+        "sha256": "a3f3c254a6fa6444206876a1f2f21c3220ce5a29eea5905afc6dd4cec35863f6",
+        "bytes": 6189400
+      }
+    }
+  ],
+  "codegen_artifacts_verified": true
+}

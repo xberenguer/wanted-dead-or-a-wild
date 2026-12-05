@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "registrations": 68,
+  "native_requested_names": 17,
+  "independent_speed_snapshots": 7,
+  "registration_sha256": "558252efb4f805a3ae110cf9c4f5cda30f78a93ede608cb31cfd8bb039e35dee",
+  "speed_snapshot_sha256": "db65fff62f62a63f3829102cd8d89afc5cda2cafcfecffa333cc2dd33164f3ee",
+  "command": "node tests/fixtures/symbol_registrations/compare.cjs",
+  "scope": "Original registration constructor/setup and isolated per-object catalog getAnimations/setSpeed. Controlled Kc storage and mapped insertion/removal; not full game playback or GPU."
+}

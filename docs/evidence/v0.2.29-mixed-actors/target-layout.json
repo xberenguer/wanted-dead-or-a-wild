@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "source_commit": "3c782a5f5d55f67d4708b9ed0846cd16c7a4a260",
+  "target": "xtensa-esp32s3-none-elf",
+  "warnings_denied": true,
+  "sizes": {
+    "wanted_bodies_bytes": 11776,
+    "wanted_common_owner_bytes": 36472,
+    "wanted_ends_bytes": 5872,
+    "wanted_legacy_arena_bytes": 77544,
+    "wanted_line_owners_bytes": 721312,
+    "wanted_marks_bytes": 6376,
+    "wanted_mixed_starts_bytes": 17040,
+    "wanted_named_bytes": 113032,
+    "wanted_native_arena_alignment": 8,
+    "wanted_native_arena_bytes": 436256,
+    "wanted_native_resources_bytes": 245680,
+    "wanted_text_layer_bytes": 300320,
+    "wanted_timer_bytes": 25168
+  },
+  "individual_entry_frames_bytes": {
+    "wanted_bodies_bytes": 32,
+    "wanted_bodies_initialize": 32,
+    "wanted_body_begin": 224,
+    "wanted_body_next": 1456,
+    "wanted_common_owner_bytes": 32,
+    "wanted_eager_target": 48,
+    "wanted_ends_bytes": 32,
+    "wanted_legacy_arena_bytes": 32,
+    "wanted_line_owners_bytes": 32,
+    "wanted_marks_bytes": 32,
+    "wanted_mixed_duration": 32,
+    "wanted_mixed_starts_bytes": 32,
+    "wanted_named_bytes": 32,
+    "wanted_native_arena_alignment": 32,
+    "wanted_native_arena_bytes": 32,
+    "wanted_native_initialize": 48,
+    "wanted_native_observe": 32,
+    "wanted_native_resources_bytes": 32,
+    "wanted_native_update": 32,
+    "wanted_target_reset": 48,
+    "wanted_text_layer_bytes": 32,
+    "wanted_timer_bytes": 32
+  },
+  "artifacts": {
+    "wanted_win_actors_codegen-4e541fc610daa43f.s": {
+      "bytes": 1042058,
+      "sha256": "5e4d0e905b48eec48b7a6a141ebcf1ea689723955210d90947faed5bfb6675b0"
+    },
+    "libwanted_win_actors_codegen-4e541fc610daa43f.rlib": {
+      "bytes": 318626,
+      "sha256": "44b7489e0b991ed527e4553709da1492d37cc8cea6882d5fea41cb17acdf3373"
+    },
+    "libwanted_round-b339617b6dfc2af1.rlib": {
+      "bytes": 30307238,
+      "sha256": "9855c55e7d3846dc01b5fb06e25f25fa609d444e49c7240c0eff61ffbdcbfc00"
+    }
+  },
+  "planning_normal_psram_remainder_bytes": 533016,
+  "proposed_additional_runtime_bytes": 1124336,
+  "proposed_shortfall_bytes": 591320,
+  "planning_scope": "Historical free891728 minus compiled arena delta; no physical observation. Additional controller capacities are explicit planning inputs, not admitted normal firmware allocations. Entry frames are not total stack peaks.",
+  "next_work": "Compact shared payline/text storage and preserve actor, future and resource lifetimes before full parent/renderer integration."
+}

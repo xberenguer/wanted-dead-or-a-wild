@@ -1,0 +1,25 @@
+{
+  "sections": {
+    ".data": {
+      "current_bytes": 9772,
+      "previous_bytes": 9604,
+      "delta_bytes": 168
+    },
+    ".bss": {
+      "current_bytes": 189644,
+      "previous_bytes": 189644,
+      "delta_bytes": 0
+    },
+    ".text": {
+      "current_bytes": 548929,
+      "previous_bytes": 518657,
+      "delta_bytes": 30272
+    },
+    ".rodata": {
+      "current_bytes": 4570284,
+      "previous_bytes": 4561260,
+      "delta_bytes": 9024
+    }
+  },
+  "scope": "Normal compiled image; named update/cancel is connected. Parent/phase win starts and renderer takeover remain open. Not physical runtime evidence."
+}

@@ -8,6 +8,7 @@
 - Connect the actual named animator update/cancel path to the normal firmware's retained symbol scene, before All-target updates. Skip only proven empty animator updates. Parent/phase consumers and normal win starts remain unconnected; unexpected observed completions fail closed.
 - Check original per-object speed snapshots, real playback against separate full catalogs, interleaved callbacks, mixed animation/tween lifetimes and requested-name versus visual-override loop semantics. Preserve earlier source goldens, payout and entropy code.
 - Keep complete win-parent/renderer integration open. The compiled native arena now includes named players, but the proposed additional line/text runtime exceeds the remaining memory budget. Compact shared line/text storage before admitting the full pipeline; do not remove actors or callbacks to hide the deficit.
+- Pass746 tests across137 executables and compile normal5,140,576-byte firmware with561,056bytes of app-slot space remaining. Preserve matching app/ELF/receipt and verified test archive; clear stopped caches after checking current/rollback pairs. Final measured free space5.24GiB.
 - This is local source/native integration. Normal gameplay still uses the existing win timeout/highlight playback. No29 flash, physical FPS/audio acceptance, new ordinary-gameplay recording or publication; next regular GitHub checkpoint30. Final compiler/test/layout facts are recorded in [local evidence](docs/evidence/v0.2.29-mixed-actors/README.md).
 
 ## v0.2.28 — native target lifetimes and callback order (local development)

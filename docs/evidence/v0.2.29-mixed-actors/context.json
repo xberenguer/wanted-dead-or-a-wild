@@ -1,0 +1,14 @@
+{
+  "version": "0.2.29",
+  "source": {
+    "commit": "3c782a5f5d55f67d4708b9ed0846cd16c7a4a260",
+    "fingerprints": "release/wanted-waveshare-v0.2.29.build.json"
+  },
+  "firmware": {
+    "sha256": "3c91dcea9b6c9a76ec4f8645ec797aa0b8b8aefff570db02738505c18c6e30b9",
+    "elf_sha256": "3b574231641228b8e832ea49590394cea0ba24b37cadc30567064ed2677e8bec",
+    "bytes": 5140576,
+    "maximum_app_bytes": 5701632,
+    "spare_app_bytes": 561056
+  }
+}
