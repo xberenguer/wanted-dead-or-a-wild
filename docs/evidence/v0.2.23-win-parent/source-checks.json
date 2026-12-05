@@ -1,0 +1,63 @@
+{
+  "version": "0.2.23",
+  "whole_original_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "functions": {
+    "in_parallel": {
+      "sha256": "19fcf4fe74e93fabf22d5390d3ab9c3c1ab83e60b01c919ddf94dd3a042af749",
+      "original_bytes_present": true,
+      "stored_utf8_offset_checked": false
+    },
+    "many": {
+      "sha256": "60ffb7b0f62c80eb8e6b3e59b0837674d7f5cba98b6a6e31d2ecb3f321003504",
+      "original_bytes_present": true,
+      "stored_utf8_offset_checked": false
+    },
+    "process_many": {
+      "sha256": "18168ed16d33f6ccd47625cafc8012239e6a25b30b2edb8c49111c4e9320ac8a",
+      "original_bytes_present": true,
+      "stored_utf8_offset_checked": false
+    },
+    "noise": {
+      "sha256": "c147521644a821a30b90ebc273665c6ce43d2eb59b59b5ccb5a00bf64d0ab48b",
+      "original_bytes_present": true,
+      "stored_utf8_offset_checked": false
+    },
+    "map": {
+      "sha256": "0b8e4634060be1ef1d9a04a959961cb39dcf012b43800e0f01e21952e314ebe6",
+      "original_bytes_present": true,
+      "stored_utf8_offset_checked": false
+    },
+    "show_win": {
+      "sha256": "1c64b1d990a4ad9106db3c4bc26f15b6053849be12b71290ed71bb13ba7255b7",
+      "original_bytes_present": true,
+      "stored_utf8_offset_checked": true
+    },
+    "lazy_compute": {
+      "sha256": "fe208038f3e50abd9f2b0aad1f3060250d3b411ff09c774eb071a79ee561d41f",
+      "original_bytes_present": true,
+      "stored_utf8_offset_checked": true
+    },
+    "lazy_get": {
+      "sha256": "98e24d8ba2c3451672c567ccbf772f3a1dae5189921e04284932857e65052dba",
+      "original_bytes_present": true,
+      "stored_utf8_offset_checked": true
+    },
+    "lazy_underlying": {
+      "sha256": "242918ac99f1d0d0b775c7593699b80be33bc92d70ff8b1e54aee7f3c13003a5",
+      "original_bytes_present": true,
+      "stored_utf8_offset_checked": true
+    },
+    "lazy_is_computed": {
+      "sha256": "8c5e05a543345549705dfa738a99d11e93eae72f15b62f9146319ae26dcb6e8e",
+      "original_bytes_present": true,
+      "stored_utf8_offset_checked": true
+    }
+  },
+  "expected_trace_sha256": "6e71625bfbe9fa3a2b271f4ad8ac44fbd3b621795ea5108d7621408f805677fc",
+  "probe_sha256": "d31fc95c71c6d3c2eb77c7f753c90419bf98aa6c62dec251458c2bed3e97532a",
+  "source_replay": {
+    "cases": 672,
+    "events": 11104,
+    "sha256": "6e71625bfbe9fa3a2b271f4ad8ac44fbd3b621795ea5108d7621408f805677fc"
+  }
+}

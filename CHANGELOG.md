@@ -6,6 +6,7 @@
 - Separate the outer future's signal, function return and caller subscription. Preserve immediate completion and reentrant callbacks before the same invocation's final symbol restore. Reject unrelated callback generations; retain ending actors instead of replacing completion with a fixed duration.
 - Bind actual captured Win/sequence tokens to the parent. Permit sequence resolution only after its subscribed Complete event, with unchanged financial metadata and no payout/RNG calls. Test a genuine paid summary through the real keyed text owner and a genuine idle line/text pair through their independent original gates and natural disposal.
 - Match672 executed original cases/11,104 ordered events, including null/ready/pending starts, normal/idle ending waits, mixed end futures and reentrant calls. Add compare-only CI replay and capacity/callback/sequence-boundary checks.
+- Pass714 Rust tests/125 executables and compile normal5,087,600byte firmware. Preserve matching app/ELF/receipt and verified test archive; clear stopped caches after checking current/rollback pairs. No new motion/GPU/native acceptance claim.
 - This is source integration, not newly installed ordinary-win graphics. Live registration selection, renderer/clock ownership, ordinary Game Award continuation and replacement of the old two-second/500ms presentation are still pending. Device disconnection does not prevent this work. No23 flash or publication; the next regular GitHub checkpoint is30.
 
 ## v0.2.22 — less CPU work during scene fades (local development)

@@ -1,0 +1,21 @@
+{
+  "scope": "compiled section sizes, not physical memory acceptance; new bridge is not allocated/called by normal firmware yet",
+  "sections": {
+    ".data": {
+      "v22": 9588,
+      "v23": 9588
+    },
+    ".bss": {
+      "v22": 189644,
+      "v23": 189644
+    },
+    ".text": {
+      "v22": 500005,
+      "v23": 500005
+    },
+    ".rodata": {
+      "v22": 4560188,
+      "v23": 4560188
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "version": "0.2.23",
+  "source": {
+    "commit": "c717b57b07c25141c5ac7315a79e99dbdfea5cf2",
+    "fingerprints": "release/wanted-waveshare-v0.2.23.build.json"
+  },
+  "firmware": {
+    "sha256": "90cd5085547bdcea1ace27ed7e6131576f7dcba34c7197d7c4a82851a9263ad7",
+    "bytes": 5087600,
+    "elf_sha256": "233b2feb42b8acbc7195eae48373fec2ec6fcf961a7a08392b0c61982b8d00f1"
+  },
+  "compiled": true,
+  "installed": false,
+  "native_status": "not_run",
+  "bridge_called_by_normal_firmware": false,
+  "live_award_timeout_and_line_rotation_changed": false,
+  "host_tests": 714,
+  "test_executables": 125,
+  "test_log_sha256": "afa5079e43d157a28f87bbd069b66f11d80d670c14de79483567ba70cfca8aab",
+  "archive_sha256": "b44aa161fb546586732ba120dc55524ac2f174cfd7739b34efa0e4434deb6024",
+  "source_replay": {
+    "cases": 672,
+    "events": 11104,
+    "sha256": "6e71625bfbe9fa3a2b271f4ad8ac44fbd3b621795ea5108d7621408f805677fc"
+  },
+  "earlier_interrupted_pass": "Deliberately stopped own pass to expand null end-future coverage. Its raw log, report and initial source fixture are retained; not counted as a pass. Final full714/125 pass uses expanded fixture.",
+  "historical_checks": "Previous standalone40/tool workflows/release-verifier18 are not newly rerun23 results. Current local20 release metadata/images remain unchanged. No23 remote CI/publication/flash/native pass.",
+  "goal": "active; live registration/actor/clock/Game continuation integration and complete fidelity/physical acceptance remain unfinished"
+}

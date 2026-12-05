@@ -1,0 +1,12 @@
+{
+  "checked": true,
+  "endpoint": "release-list including prereleases",
+  "release": {
+    "tag_name": "v0.2.20",
+    "published_at": "2026-12-05T08:45:21Z",
+    "draft": false,
+    "prerelease": true,
+    "html_url": "https://github.com/xberenguer/wanted-dead-or-a-wild/releases/tag/v0.2.20"
+  },
+  "checked_at": "2026-12-05T10:40:44.571792+00:00"
+}

@@ -1,4 +1,20 @@
-# Active local development — v0.2.22 exact fade optimization
+# Active local development — v0.2.23 original win parent
+
+The last goal turn delivered actual22 rendering optimization, firmware and byte-identical host motion evidence: progress. This turn adds a missing original parent protocol, a captured-win/sequence adapter, source replay, actual line/text owner joins and target compilation: progress. The complete goal stays active/incomplete. Continue offline without asking for USB and give bullet-point changelogs per update. Next regular publication is30.
+
+Current23 is **source integration**, not an installed ordinary-win visual update. Normal Game still uses the existing2000ms winning/650ms zero-win award thresholds (scaled by its existing3x turbo multiplier) and500ms line rotation. Do not advertise those as fixed. No23 device/serial access, flash, native or optical acceptance occurred; public20 and installed18 pointers remain unchanged.
+
+Source `c717b57b07c25141c5ac7315a79e99dbdfea5cf2`; normal app5,087,600bytes SHA256 `90cd5085547bdcea1ace27ed7e6131576f7dcba34c7197d7c4a82851a9263ad7`, ELF `233b2feb42b8acbc7195eae48373fec2ec6fcf961a7a08392b0c61982b8d00f1`; OTA0 spare614,032bytes. The new bridge is not allocated/called by normal firmware, and `.data`9,588/`.bss`189,644/`.text`500,005/`.rodata`4,560,188bytes are unchanged from22. [23 evidence](evidence/v0.2.23-win-parent/README.md).
+
+All714 Rust tests/125 executables and672 independently executed original cases/11,104 parent events pass. All ten captured function strings/hashes match the retained official1.75.1 client; five newly recorded UTF-8 offsets were also checked. The first pass was deliberately interrupted to add missing null end-future coverage; raw reports/first fixture are retained, not counted as a pass. Final expanded suite and normal native compilation pass. Prior standalone/source-tool/release-verifier results remain historical, not new23 results. CI gained a compare-only parent replay; no23 remote CI/publication claim.
+
+`src/show_win.rs` preserves ordered non-null starts, source publication/mask adaptation, actual start/end joins, end suppression, all-null behavior and separate Signal/Returned/observe/Complete boundaries. Callback generations/kinds and call returns are validated. `win_run::Step::show` freezes the actual Win/token; `Show::resolve` accepts only subscribed completion and the matching active sequence. A genuine paid summary uses the real keyed text gate/parent; a genuine idle line+text pair retains both natural tails and joins actual removals. These tests use a declared owner traversal, not the complete original live scene.
+
+Next implement the selected/sorted registration policy and bind the source symbol/line/text/timer owners to the real native scene, with explicit memory admission and actual traversal/clock ownership. Drive ordinary Game continuation from actual completion before removing its old timeout/highlight cycle. Preserve normal ending tails and cancellation semantics. Full feature cinematics/scenery/audio, GPU/browser clock identity,30FPS and physical acceptance remain unfinished.
+
+Private `work/win-parent/` contains matched firmware/ELF/receipt, source/reference checks, complete125-executable archive, bounded logs and cleanup records. Latest archive SHA256 `b44aa161fb546586732ba120dc55524ac2f174cfd7739b34efa0e4434deb6024`. Stopped host/SDK caches were cleared after verification; superseded22 host-only archive removed by exact hash. All firmware/source/assets/goldens/reports/backups/journals remain. Measured free space after cleanup7.45GiB; keep guarded build floors and work toward10GiB only through verified regenerable caches.
+
+## Previous local development — v0.2.22 exact fade optimization
 
 Offline work continues under the user's request; give bullet-point changelogs per update. Do not wait for USB, mark the full goal complete, or claim hardware acceptance from host checks. Public20 and last installed18 remain separate historical states. Next publication is30.
 
