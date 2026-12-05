@@ -1,0 +1,16 @@
+{
+  "source": "Pillow projected original scenery; native RGB565 conversion then65% scene RGB dim. No Rust output.",
+  "modes": [
+    "train",
+    "duel",
+    "dead"
+  ],
+  "rect": [
+    150,
+    20,
+    166,
+    83
+  ],
+  "bytes": 82668,
+  "sha256": "56c417c8c3f2cf86c28ef6f71fb3acd2767d0c40bf42df993b4fa96979e6a936"
+}

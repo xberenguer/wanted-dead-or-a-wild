@@ -175,7 +175,7 @@ pub fn capture() -> Capture {
             fn handles_sticky_foreground(&self) -> bool {
                 true
             }
-            fn draw_backings(&mut self, pixels: &mut [u16; PIXELS], _: &game::Game) -> bool {
+            fn draw_backings(&mut self, pixels: &mut [u16; PIXELS], _: &game::Game, _opacity: u8) -> bool {
                 let mut target = raster::Rgb565::new(pixels, [466, 466]).unwrap();
                 for key in self.keys {
                     let (packet, name, stenciled) = self

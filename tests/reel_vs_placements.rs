@@ -243,3 +243,86 @@ fn hidden_owner_does_not_touch_pixels_and_zero_placement_preserves_cache_baselin
         "translated draw must not pollute canonical cache"
     );
 }
+
+#[test]
+fn result_fade_applies_alpha_to_body_and_numerals_without_reusing_an_opaque_final_cache() {
+    let action = Duel {
+        column: 2,
+        row: 2,
+        bottom_wins: false,
+        winner: 50,
+        loser: 2,
+    };
+    let seq = sequence(&[action], 1, 0);
+    let mut arena = Arenas::new();
+    let mut renderer = renderer_at(&mut arena, false);
+    // Prime the ordinary finished-frame cache before testing fractional opacity.
+    let mut g = Game::new(1);
+    g.phase = Phase::Award;
+    g.duels = seq;
+    let mut warm = framebuffer();
+    assert!(renderer.draw(&g, NOW, &mut warm));
+    for alpha in [255, 254, 128, 1, 0] {
+        let mut actual = framebuffer();
+        actual.fill(0x39e7);
+        let mut expected = actual.clone();
+        assert!(renderer.draw_result_fade_sequences(
+            &seq,
+            NOW,
+            &mut actual,
+            alpha,
+            || 0,
+            &mut Shift {
+                dx: 0,
+                dy: 0,
+                hide: false
+            }
+        ));
+        let mut dict = vec![0; body::DICTIONARY_BYTES];
+        let mut scratch = vec![0; body::MAX_COMPRESSED_BYTES];
+        let mut decoded = vec![0; body::MAX_RLE_BYTES];
+        let mut p = Player::open(SliceReader(BODY), &mut dict).unwrap();
+        let clip = p.clip_for(action.row, body::Winner::Top).unwrap();
+        let selection = p
+            .at_time(clip, DURATION_US as u64, body::Rate::NORMAL)
+            .unwrap();
+        let frame = p.decode(selection, &mut scratch, &mut decoded).unwrap();
+        let grid = body::RUNTIME_GRID;
+        let x = grid.left + 2 * wanted_round::render::REEL_PITCH_X;
+        frame
+            .blit_rgb565_alpha(
+                &mut expected[..],
+                W,
+                W,
+                x + body::BODY_X_OFFSET,
+                grid.top,
+                grid,
+                alpha,
+            )
+            .unwrap();
+        let mut numeric =
+            NumericPlayer::open(SliceReader(METADATA), SliceReader(GLYPHS), p.clips()).unwrap();
+        let mut data = vec![0; vs_renderer::GLYPH_CACHE_BYTES];
+        let mut cache = numeric::GlyphCache::<26>::new(&mut data).unwrap();
+        numeric
+            .draw(
+                selection,
+                numeric::DrawParams {
+                    winner_value: 50,
+                    opponent_value: 2,
+                    origin_x: x,
+                    origin_y: grid.top,
+                    opacity: alpha,
+                    clip: grid,
+                },
+                &mut expected[..],
+                W,
+                W,
+                &mut scratch,
+                &mut cache,
+            )
+            .unwrap();
+        assert_eq!(actual, expected, "result alpha{alpha}");
+    }
+    assert_eq!(renderer.errors, 0);
+}

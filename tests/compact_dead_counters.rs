@@ -171,10 +171,12 @@ fn counter_updates_are_bounded_and_preserve_the_complete_central_logo() {
         .draw(&app, 702);
         for y in 50..103 {
             for x in 150..316 {
-                let source=background_pixel(x,y);
-                let expected=if phase==Phase::Summary {
-                    ((((u32::from(source>>11)*65/100)<<11)|((u32::from((source>>5)&63)*65/100)<<5)|(u32::from(source&31)*65/100)))as u16
-                } else {source};
+                let source=if phase==Phase::Summary {
+                    let bytes=include_bytes!("fixtures/result_actors/header-scenery-only.rgb565");
+                    let at=(2*166*83+(y-20)*166+x-150)*2;
+                    u16::from_le_bytes([bytes[at],bytes[at+1]])
+                }else{background_pixel(x,y)};
+                let expected=source;
                 assert_eq!(output[y*W+x],expected,"counter integration covered the logo in {phase:?}");
             }
         }

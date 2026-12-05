@@ -985,21 +985,24 @@ fn main() -> ! {
                 }
                 if asset_status.good() {
                     producer_cadence.record(frame_us, partial);
+                    let result_fade = wanted_round::feature_result::preparing(&app, now);
                     if app.screen == wanted_round::app::Screen::Game
-                        && app.game.phase != wanted_round::game::Phase::Summary
+                        && (app.game.phase != wanted_round::game::Phase::Summary || result_fade)
                     {
+                        let opacity=wanted_round::feature_result::reel_alpha(now.wrapping_sub(app.game.since));
                         if let Some(owner) = reels.as_ref() {
                             let mut placements = owner.bodies(&app.game);
                             let (sequence, outgoing) = owner.sequences(&app.game);
-                            let _ = vs.draw_profiled_sequences(
-                                app.game.phase,
-                                sequence,
-                                outgoing,
-                                now,
-                                frame.pixels(),
-                                || Instant::now().duration_since_epoch().as_micros(),
-                                &mut placements,
-                            );
+                            if result_fade {
+                                let _=vs.draw_result_fade_sequences(sequence, now, frame.pixels(), opacity,
+                                    || Instant::now().duration_since_epoch().as_micros(), &mut placements);
+                            } else {
+                                let _ = vs.draw_profiled_sequences(app.game.phase, sequence, outgoing,
+                                    now, frame.pixels(), || Instant::now().duration_since_epoch().as_micros(), &mut placements);
+                            }
+                        } else if result_fade {
+                            let _=vs.draw_result_fade(&app.game, now, frame.pixels(), opacity,
+                                || Instant::now().duration_since_epoch().as_micros());
                         } else {
                             let _ = vs.draw_profiled(&app.game, now, frame.pixels(), || {
                                 Instant::now().duration_since_epoch().as_micros()

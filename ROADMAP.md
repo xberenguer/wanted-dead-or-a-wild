@@ -1,8 +1,8 @@
 # Development roadmap
 
-Current checkpoint: **v0.2.20 compiled preview**, with source-timed result entry and return, an independent Base restore fade, transactional continuation and bounded retained-buffer updates.698 Rust tests/122 executables,40 standalone checks,27 source workflow steps and18 verifier tests pass. It has not been installed or tested on hardware; the last verified Wanted device build is18. [Current facts](release/current.json) · [Checkpoint evidence](docs/evidence/v0.2.20-bonus-return/README.md).
+Published checkpoint: **v0.2.20 compiled preview**, with source-timed result entry and return, an independent Base restore fade, transactional continuation and bounded retained-buffer updates.698 Rust tests/122 executables,40 standalone checks,27 source workflow steps and18 verifier tests pass. It has not been installed or tested on hardware; the last verified Wanted device build is18. [Current facts](release/current.json) · [Checkpoint evidence](docs/evidence/v0.2.20-bonus-return/README.md).
 
-The goal is active. Continue source scene/win integration while disconnected. Original pre-result actor fading, ordinary win lines/countups, big-win tiers, full bonus/scenery/audio presentation and sustained30FPS remain open. No fixed final version or date is imposed.
+The goal is active. Continue source scene/win integration while disconnected. Local v0.2.21 now separates the original result-entry cabinet/actors from scenery; build and regression verification are in progress. Ordinary win lines/countups, big-win tiers, full bonus/scenery/audio presentation and sustained30FPS remain open. No fixed final version or date is imposed.
 
 ## Work order through v0.2.35
 
@@ -20,8 +20,8 @@ This is a provisional work order, not a promise of completion in a specific patc
 |v0.2.18 — corrections|Four-item Menu with first selection; shared source-derived bonus results; original-game/payline/paytable documentation.|
 |v0.2.19 — local development|Original result-entry text/flicker and background timing; shorter zero-result autoplay; bounded entry/number redraws. Native acceptance remains pending.|
 |**v0.2.20 — checkpoint**|**Publish matching source/firmware, complete flasher package, player guide, five host recordings and current previews; physical acceptance explicitly pending.**|
-|v0.2.21|Implement the original Dead Man's Hand introduction and collection actors.|
-|v0.2.22|Complete collection/respins/cards/counters presentation from source.|
+|v0.2.21 — local development|Original250ms cabinet/reel fade, separated scenery, retained sticky/VS opacity and independent RGB dim. Hardware acceptance pending.|
+|v0.2.22|Continue original ordinary-win presentation and remaining Train/Dead introduction/collection actors, splitting into further updates as needed.|
 |v0.2.23|Complete Showdown transition/gameplay/exit presentation.|
 |v0.2.24|Complete feature totals/results and return-to-Base while retaining infinite autoplay policy.|
 |v0.2.25|Implement original big-win tiers and their effects.|

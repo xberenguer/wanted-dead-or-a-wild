@@ -1,4 +1,12 @@
-# Active development — v0.2.20 bonus return
+# Active local development — v0.2.21 result-entry actors
+
+The user requests continued work without USB and bullet-point changelogs. Previous goal turn published20 and verified both CIs,20 release attachments,32 media files, the public binary download and the signed live14-payload web-flasher offer. Current goal turn adds actual production source, source/pixel evidence and native-build work; it is progress, not blocked by disconnected hardware. Do not mark the full-fidelity goal complete.
+
+Local21 separates the cabinet/reel alpha fade from scene RGB, using126 original observations and24 full-frame independent Pillow goldens. The lossless2,724,196byte embedded RGB888/paletted-RGBA pack requires no additional framebuffer/PSRAM. Ordinary rendering keeps the cached background route. Pending local verification and matched firmware artifacts live in `work/result-actors/`. Preserve the current20 release and its separate installed18 pointer; do not rewrite `release/current.json` as if21 were published or installed. The next regular upload is30.
+
+Full-suite first attempt found three old tests that required the cabinet logo to persist on Summary. Their ordinary-play protection is retained; a new independent source-scenery header golden covers the result phase. The failed attempt/log is preserved. Final full checks and native app capacity/compile are being completed. Physical motion, audio, tearing and sustained30FPS remain pending. Source-RGB8/565 conversion and native clock sampling are not original GPU/browser identity.
+
+## Published v0.2.20 bonus return
 
 The user resumed the goal and explicitly requested continued progress without USB, plus bullet-point changelogs for every update. Do not wait for a device to implement source-backed behavior or run host/build checks. The full-fidelity goal is active and incomplete.
 

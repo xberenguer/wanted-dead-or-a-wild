@@ -1,3 +1,5 @@
+Local v0.2.21 adds source-derived250ms cabinet/reel actor fading before the result, separately from ambient RGB dim. Its embedded lossless layer pack restores scenery rather than the old cabinet behind results. Original callbacks and independent PNG/Pillow pixels are checked; native compilation/capacity and full regression checks are in progress. This is local development, not a new published/installed record. See [new source/pixel fixture](../tests/fixtures/result_actors/README.md).
+
 # Reference coverage
 
 Current development checkpoint is **v0.2.20 compiled preview**; last verified Wanted device build is **v0.2.18**. [Published build and installation facts](../release/current.json) remain authoritative for that release. v0.2.20 compiles but is not flashed or device-tested. The goal is active and incomplete. The historical per-area notes below are not blanket acceptance of current code.

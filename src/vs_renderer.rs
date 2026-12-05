@@ -295,6 +295,68 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
         outgoing: &crate::duel::Fade,
         now: u32,
         pixels: &mut [u16; PIXELS],
+        clock: impl FnMut() -> u64,
+        placements: &mut impl Placements,
+    ) -> bool {
+        if phase == Phase::Summary {
+            self.body_us = 0;
+            self.numeric_us = 0;
+            self.select_us = 0;
+            self.numeric_pixels = 0;
+            return true;
+        }
+        self.draw_sequences_alpha(
+            phase, sequence, outgoing, now, pixels, 255, clock, placements,
+        )
+    }
+    pub fn draw_result_fade(
+        &mut self,
+        game: &Game,
+        now: u32,
+        pixels: &mut [u16; PIXELS],
+        opacity: u8,
+        clock: impl FnMut() -> u64,
+    ) -> bool {
+        self.draw_result_fade_sequences(
+            &game.duels,
+            now,
+            pixels,
+            opacity,
+            clock,
+            &mut LegacyPlacements,
+        )
+    }
+    /// Original result-entry alpha on each VS body and numeral layer. Kept
+    /// separate from ordinary draw admission: Summary is visible only while
+    /// the feature-exit owner explicitly admits the first250ms.
+    pub fn draw_result_fade_sequences(
+        &mut self,
+        sequence: &crate::duel::Sequence,
+        now: u32,
+        pixels: &mut [u16; PIXELS],
+        opacity: u8,
+        clock: impl FnMut() -> u64,
+        placements: &mut impl Placements,
+    ) -> bool {
+        self.draw_sequences_alpha(
+            Phase::Summary,
+            sequence,
+            &crate::duel::Fade::EMPTY,
+            now,
+            pixels,
+            opacity,
+            clock,
+            placements,
+        )
+    }
+    fn draw_sequences_alpha(
+        &mut self,
+        phase: Phase,
+        sequence: &crate::duel::Sequence,
+        outgoing: &crate::duel::Fade,
+        now: u32,
+        pixels: &mut [u16; PIXELS],
+        opacity: u8,
         mut clock: impl FnMut() -> u64,
         placements: &mut impl Placements,
     ) -> bool {
@@ -304,7 +366,7 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
         self.numeric_pixels = 0;
         if !matches!(
             phase,
-            Phase::Ready | Phase::Spin | Phase::Duel | Phase::Award
+            Phase::Ready | Phase::Spin | Phase::Duel | Phase::Award | Phase::Summary
         ) {
             return true;
         }
@@ -323,7 +385,9 @@ impl<'a, B: ReadAt, M: ReadAt, G: ReadAt> Renderer<'a, B, M, G> {
                 );
             }
         }
-        okay &= self.sequence(sequence, now, 255, pixels, &mut clock, false, placements);
+        okay &= self.sequence(
+            sequence, now, opacity, pixels, &mut clock, false, placements,
+        );
         self.frames = self.frames.wrapping_add(1);
         if !okay {
             self.errors = self.errors.saturating_add(1);

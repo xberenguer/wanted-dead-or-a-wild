@@ -19,6 +19,21 @@ struct Glyph {
 }
 include!("feature_result_glyphs.rs");
 pub const COUNT_START_MS: u32 = 250;
+/// Original featureExitSceneTransition: object alpha1 ->0 over250ms.
+/// Scene RGB1 ->.65 is a separate control (Oc writes xyz, never w).
+pub fn reel_alpha(elapsed: u32) -> u8 {
+    (((COUNT_START_MS - elapsed.min(COUNT_START_MS)) * 255 + COUNT_START_MS / 2) / COUNT_START_MS)
+        as u8
+}
+pub fn preparing(app: &App, now: u32) -> bool {
+    app.screen == crate::app::Screen::Game
+        && app.game.phase == crate::game::Phase::Summary
+        && !app.result_transition.active()
+        && now.wrapping_sub(app.game.since) < COUNT_START_MS
+}
+pub fn scene_dim_25k(elapsed: u32) -> u32 {
+    25_000 - 35 * elapsed.min(COUNT_START_MS)
+}
 pub const COUNT_DURATION_MS: u32 = 2000;
 /// Wc's DialogConfig enterTween lasts .5s, concurrent with the number count.
 pub const TEXT_ENTER_MS: u32 = 500;

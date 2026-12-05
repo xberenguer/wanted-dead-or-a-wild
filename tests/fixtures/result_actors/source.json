@@ -1,0 +1,58 @@
+{
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "scope": "Unchanged three feature-exit methods, TweenConfig, parallel group/options, future combinators and scene RGB coordinator. Controlled future/component adapters; no GPU identity claim.",
+  "functions": {
+    "feature_exit": {
+      "source": "function(){var n=this,i=[we.Color(new ye(ve.fromBacking(new be(null,null,null,0)),ve.fromBacking(new be(null,null,null,1)),null,.25,null,null,null,null,null,null,null))];return zc(this.gameModel,this.casinoModel.turbospin),Oc([this.backgroundScene,this.baseScene],.65,.25),Ot([function(e){var t=n.gameModel.reelBg._compMap,t=null!=t?t.h[Sa.BASE_NAME]:null;return G.noise(z.tween((t instanceof Sa?t:null).object,i))},function(e){var t=n.slotModel.reelActor.owner._compMap,t=null!=t?t.h[J_.BASE_NAME]:null;return G.noise(z.tween((t instanceof J_?t:null).object,i))}],null,new Se(null,!0,null))}",
+      "sha256": "f23a1c495d3d188fb938e3b19be12481b28f3e29f98926bb907ae9df875e978c"
+    },
+    "feature_exit_train": {
+      "source": "function(){var n=this,i=[we.Color(new ye(ve.fromBacking(new be(null,null,null,0)),ve.fromBacking(new be(null,null,null,1)),null,.25,null,null,null,null,null,null,null))],e=(Oc([this.backgroundScene,this.baseScene],.65,.25),Ot([function(e){var t=n.gameModel.reelBg._compMap,t=null!=t?t.h[Sa.BASE_NAME]:null;return G.noise(z.tween((t instanceof Sa?t:null).object,i))},function(e){var t=n.slotModel.reelActor.owner._compMap,t=null!=t?t.h[J_.BASE_NAME]:null;return G.noise(z.tween((t instanceof J_?t:null).object,i))}],null,new Se(null,!0,null)));return e.handle(function(e){n.gameModel.trainRobberyElements.trainSpeed.dispose()}),e}",
+      "sha256": "d7acc555633cc39dcd98390a19dce07908fa3dd35b743ae4b14ed1a980efc965"
+    },
+    "feature_exit_dead": {
+      "source": "function(){var t=this,e=[we.Color(new ye(ve.fromBacking(new be(null,null,null,0)),ve.fromBacking(new be(null,null,null,1)),null,.25,null,null,null,null,null,null,null))],n=this.gameModel.reelBg._compMap,i=null!=n?n.h[Sa.BASE_NAME]:null,s=G.noise(z.tween((i instanceof Sa?i:null).object,e)),i=null!=(n=this.slotModel.reelActor.owner._compMap)?n.h[J_.BASE_NAME]:null,a=G.noise(z.tween((i instanceof J_?i:null).object,e)),n=(Oc([this.backgroundScene,this.baseScene],.65,.25),Ot([function(e){return s},function(e){return a}],null,new Se(null,!0,null)));return n.handle(function(e){t.gameModel.deadHandElements.focusEffect.dispose()}),n}",
+      "sha256": "ac01ff2cc52767ab3a4216c84825903ebb00c2d9ace0c0db10f55d27fc63fb9e"
+    },
+    "tween_config": {
+      "source": "function(e,t,n,i,s,a,r,l,o,h,u){this.onRepeat=null,this.onUpdate=null,this.repeat=!1,this.curveDuration=null,this.relative=!1,this.curve=function(e){return e},this.time=0,this.duration=1,this.delay=0,this.from=null,(this.to=null)!=e&&(this.to=e),null!=t&&(this.from=t),null!=n&&(this.delay=n),null!=i&&(this.duration=i),null!=s&&(this.time=s),null!=a&&(this.curve=a),null!=r&&(this.relative=r),null!=l&&(this.curveDuration=l),null!=o&&(this.repeat=o),null!=h&&(this.onUpdate=h),null!=u&&(this.onRepeat=u)}",
+      "sha256": "99268dabfa07d42c6d258923466a56d95b76db21889dea187d7c14159e3a9f89"
+    },
+    "parallel_group": {
+      "source": "function Ot(s,t,a){function r(n,e){var t,i;c&&!u||_?_||l.trigger(e):(t=s[h=n],n==s.length?null!=a&&a.loop&&!u?r(h=0,e):(null!=a&&a.parallel||u?G.inParallel(o).handle(function(){l.trigger(e)}):l.trigger(e),_=!0):(t=null==t?null:t(e),sr.pushIf(o,null!=t,t),u||null!=a&&a.parallel&&(null==a||!a.loop)||null==t?(i=h+=1,r(i,e)):t.handle(function(e){var t=n+=1;r(t,e)})))}var e,l=new B1,o=[],h=0,u=!1,c=!1,_=!1;return l.handle(function(){_=!0}),r(0,t),null!=a&&null!=(e=a.cancel)&&e.handle(function(e){_||(e?(u=!0,e=h+=1,r(e,t)):c=!0)}),l}",
+      "sha256": "94abe2a65791658dd379b95d1c6a80fd57325e9e3b2680ff646c0f7ba992f416"
+    },
+    "group_options": {
+      "source": "function Se(e,t,n){this.loop=!1,this.parallel=!1,(this.cancel=null)!=e&&(this.cancel=e),null!=t&&(this.parallel=t),null!=n&&(this.loop=n)}",
+      "sha256": "a4c473366de1eb2d22c1d1fe44b31d470cd157d0e54fb2863c48a0e405e8c4c1"
+    },
+    "in_parallel": {
+      "source": "function(e,t){return G.many(e,t)}",
+      "sha256": "19fcf4fe74e93fabf22d5390d3ab9c3c1ab83e60b01c919ddf94dd3a042af749"
+    },
+    "many": {
+      "source": "function(e,t){return G.processMany(e,t,F1.Success,function(e){return R1.orNull(e)})}",
+      "sha256": "60ffb7b0f62c80eb8e6b3e59b0837674d7f5cba98b6a6e31d2ecb3f321003504"
+    },
+    "process_many": {
+      "source": "function(c,_,d,p){return 0==c.length?new S1(new k1(p(F1.Success([])))):new I1(function(a){for(var r=[],e=[],t=0;t<c.length;)++t,e.push(null);for(var n,l=e,i=0,s=0,o=!1,h=(n=null==_?c.length:_<1?1:_>c.length?c.length:_,function(){var e;return i==l.length&&0==s&&(e=p(F1.Success(l)),o=!0,a(e),!0)}),u=function(){if(!o&&!h())for(;i<l.length;){var e=[(i+=1)-1],t=c[e[0]],e=[(s=>function(e){switch((n=d(e))._hx_index){case 0:l[s[0]]=n.data,h();break;case 1:for(var t=n.failure,n=0;n<r.length;){var i=r[n];++n,null!=i&&i.cancel()}t=p(F1.Failure(t));o=!0,a(t)}})(e)],n=t.getStatus();if(3==n._hx_index){n=T1.get(n.result);if(e[0](n),!o)continue}else s+=1,r.push(t.handle((t=>function(e){--s,t[0](e),o||u()})(e)));break}},e=0,t=n;e<t;)++e,u();return v1.fromMany(r)})}",
+      "sha256": "18168ed16d33f6ccd47625cafc8012239e6a25b30b2edb8c49111c4e9320ac8a"
+    },
+    "noise": {
+      "source": "function(e){return 4==e.getStatus()._hx_index?G.never():G.map(e,function(e){return null})}",
+      "sha256": "c147521644a821a30b90ebc273665c6ce43d2eb59b59b5ccb5a00bf64d0ab48b"
+    },
+    "map": {
+      "source": "function(e,n,t){var i=e.getStatus();switch(i._hx_index){case 3:var s=i.result,a=n;return new S1(new E1(function(){return a(s.get())},s));case 4:return G.never();default:return new I1(function(t){return e.handle(function(e){t(n(e))})})}}",
+      "sha256": "0b8e4634060be1ef1d9a04a959961cb39dcf012b43800e0f01e21952e314ebe6"
+    },
+    "scene_rgb": {
+      "source": "function Oc(e,t,n){for(var i=ve.fromBacking(new be(t,t,t,null)),s=new Array(e.length),a=0,r=e.length;a<r;)s[l=a++]={scene:e[l],comp:new ih(new sh(i,n,null,null))};sr.each(s,function(e){e.scene.add(e.comp)});for(var l,o=new Array(s.length),a=0,r=s.length;a<r;)o[l=a++]=s[l].comp.tweenDone;G.noise(G.inParallel(o))}",
+      "sha256": "0682626908d0a47afd0c0ba4cba97a6ec41fb8f2be3a55c12e8b0265e6c654bc"
+    },
+    "ambient_config": {
+      "source": "function(e,t,n,i){this.delay=0,this.curve=null,this.duration=1,this.color=e,null!=t&&(this.duration=t),null!=n&&(this.curve=n),null!=i&&(this.delay=i)}",
+      "sha256": "3d785dc433908de635bc9f262622a46c1f47b6b1c9b6f39031c9909ccda8fe1b"
+    }
+  }
+}

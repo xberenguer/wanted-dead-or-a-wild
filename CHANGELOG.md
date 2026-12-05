@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.2.21 — separated result-entry actors (local development)
+
+- Fade the original cabinet and reel actors from alpha1 to0 over250ms before the result dialog. Dim scene RGB independently from1 to0.65, after external VS composition. Keep the existing250ms dialog/count start and source-timed return/autoplay policy.
+- Restore real feature scenery behind all result text/countups and the exit fade. The old precomposed cabinet no longer reappears behind the result. Dead counter glyphs inherit their cabinet's fade; ordinary play retains its original logo and counters.
+- Carry opacity through retained backings, native sticky foregrounds, VS bodies and numeric overlays. Fractional VS opacity bypasses the opaque final-frame cache. Keep source object attachments during natural Summary entry; drawing never advances the game/effect clocks or outcome entropy.
+- Store separate source RGB888/RGBA8888 layers with a lossless cabinet palette in2,724,196bytes of application ROM. Add no framebuffer or PSRAM arena. Ordinary spins retain the cached background path; native capacity/throughput and physical acceptance remain separate checks.
+- Add126 executed original callback/curve observations and24 independent Pillow full-frame references, plus protected scenery-only header references. Preserve historical goldens; one deliberately changed700ms simulator result diagnostic is separately versioned.
+- Remains local until the next regular v0.2.30 publication. Native/optical/audio/FPS acceptance is pending while disconnected. Full browser clock/gamma/filter equivalence, remaining feature cinematics, ordinary-win presentation and source scene integration remain unfinished.
+
 ## v0.2.20 — source-timed bonus return
 
 - Hold the small button on the bonus overview to set the volume to 100% on the first hold of each boot, then alternate between 10% and 100%. The overview stays open and briefly shows the new level, with a tick at the selected volume when sound is enabled.

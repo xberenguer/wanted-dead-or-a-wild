@@ -48,7 +48,7 @@ impl<'s, D: wanted_round::asset_view::RenderAssets + Copy> ReelEffects for Frame
     fn handles_sticky_foreground(&self) -> bool {
         true
     }
-    fn after_symbols(&mut self, pixels: &mut [u16; PIXELS], _game: &game::Game) {
+    fn after_symbols(&mut self, pixels: &mut [u16; PIXELS], _game: &game::Game, opacity: u8) {
         if !self.visible {
             return;
         }
@@ -75,7 +75,7 @@ impl<'s, D: wanted_round::asset_view::RenderAssets + Copy> ReelEffects for Frame
                     frame as usize,
                     column,
                     row,
-                    255,
+                    opacity,
                     pixels,
                     &mut staged,
                     wanted_round::win_assets::Rect {
@@ -95,16 +95,14 @@ impl<'s, D: wanted_round::asset_view::RenderAssets + Copy> ReelEffects for Frame
                     data: self.data,
                     sprites: self.sprites,
                 }
-                .image_clipped(
+                .sprite_clipped_alpha(
                     5 + game::WILD as usize,
                     render::REEL_X + i32::from(column) * render::REEL_PITCH_X + render::STATIC_DX,
                     render::REEL_Y + i32::from(row) * render::REEL_PITCH_Y + render::STATIC_DY,
                     render::SYMBOL_SIDE,
                     render::SYMBOL_SIDE,
-                    0,
-                    0,
-                    render::W as i32,
-                    render::W as i32,
+                    (0, 0, render::W as i32, render::W as i32),
+                    opacity,
                 );
             }
             if let Some(poll) = self.poll.as_deref_mut() {

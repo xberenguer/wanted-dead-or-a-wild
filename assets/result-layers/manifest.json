@@ -1,0 +1,59 @@
+{
+  "format": "WNRESBG1",
+  "bytes": 2724196,
+  "sha256": "cb854fd5645ce8f4018c0c33bed17ee8e2b8fd6cca10e8ceb43d37eb3fd78057",
+  "storage": "RGB888 scenery; lossless RGBA8888 palette indexed byu16. No quantization or extra runtime framebuffer.",
+  "entries": [
+    {
+      "mode": "train",
+      "background_offset": 128,
+      "indices_offset": 651596,
+      "palette_offset": 859128,
+      "colors": 5692,
+      "origin": [
+        80,
+        50
+      ],
+      "size": [
+        307,
+        338
+      ],
+      "background_sha256": "c6cd3264aa6687b565c6fadf84a6fb2441eb98a02d829017e578bf0228a4272f",
+      "cabinet_sha256": "27c8d3d927e2ff86515a8064d7bc75f98778ad6bc3255fbb40df5981c94fbc71"
+    },
+    {
+      "mode": "duel",
+      "background_offset": 881896,
+      "indices_offset": 1533364,
+      "palette_offset": 1771992,
+      "colors": 8401,
+      "origin": [
+        64,
+        46
+      ],
+      "size": [
+        338,
+        353
+      ],
+      "background_sha256": "a1cd5a9c8c62a0a81b6004457d4ce07d10fd5303904550b9ed7152f788871564",
+      "cabinet_sha256": "ed3e92f338948e6cae3f775b6e70c44226e71e9c05ca4949e5df64ae9cb3c450"
+    },
+    {
+      "mode": "dead",
+      "background_offset": 1805596,
+      "indices_offset": 2457064,
+      "palette_offset": 2694952,
+      "colors": 7311,
+      "origin": [
+        65,
+        46
+      ],
+      "size": [
+        336,
+        354
+      ],
+      "background_sha256": "20a19a95f980d6330082564e50aaea788c327e8ed98d41cd76f70ec921ba8f28",
+      "cabinet_sha256": "9dad7fbaf7516a7817277bf088c5311bb40b3c75c1e5696cda41e05ad1545533"
+    }
+  ]
+}

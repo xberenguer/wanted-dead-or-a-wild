@@ -576,3 +576,22 @@ fn missing_and_corrupt_optional_effects_preserve_the_static_wild_in_the_complete
     assert_eq!(assets.errors, 1);
     assert!(compact_status.good(), "{:?}", compact_status.error());
 }
+
+#[test]
+fn result_fade_keeps_native_sticky_foreground_opacity_order_and_engine_clocks(){
+ use wanted_round::{game::Phase,render::{self,Canvas,ReelEffects}};
+ let flash=FlashStorage::original();let mut arena=Arena::new();let mut native=win_assets::try_open(&flash,arena.data()).unwrap();
+ let mut app=sticky_app();app.game.phase=Phase::Summary;app.game.since=0;
+ let before=wanted_round::save::encode(&app);let clocks=app.sticky_clocks.compact_snapshot();
+ let mut dictionary=vec![0;fx::STICKY_DICTIONARY_BYTES];let mut packed=vec![0;fx::COMPRESSED_BYTES];let mut decoded=vec![0;fx::STICKY_DECODED_BYTES];let mut player=fx::Player::open(fx::SliceReader(STICKY),&mut dictionary).unwrap();
+ for opacity in[255,128,1,0]{
+  let mut actual=frame();actual.fill(0x39e7);let mut expected=actual.clone();
+  reel_effects::Frame::new(Some(&mut native),&app,BASE_DATA,None).after_symbols(&mut actual,&app.game,opacity);
+  for cell in(0..25).rev(){if app.sticky_clocks.mask()&(1<<cell)==0{continue}let(r,c)=(cell/5,cell%5);
+   if let Some(f)=app.sticky_clocks.frame(r,c){player.decode(f as usize,&mut packed,&mut decoded).unwrap().draw(&mut expected[..],W,W,fx::runtime_sticky_origin(c as u8,r as u8).unwrap(),fx::Rect{left:0,top:0,right:W as i32,bottom:W as i32},opacity);}
+   else{Canvas{pixels:&mut expected,data:BASE_DATA,sprites:None}.sprite_clipped_alpha(5+wanted_round::game::WILD as usize,render::REEL_X+c as i32*render::REEL_PITCH_X+render::STATIC_DX,render::REEL_Y+r as i32*render::REEL_PITCH_Y+render::STATIC_DY,64,64,(0,0,W as i32,W as i32),opacity);}
+  }
+  assert_eq!(actual,expected,"sticky result opacity{opacity}");assert_eq!(wanted_round::save::encode(&app),before);assert_eq!(app.sticky_clocks.compact_snapshot(),clocks);
+ }
+ assert_eq!(native.errors,0);
+}

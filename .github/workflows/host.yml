@@ -46,6 +46,8 @@ jobs:
           python3 tests/fixtures/win_run/replay.py target/win-run-source
           node tests/fixtures/feature_result/probe.cjs
           node tests/fixtures/feature_exit/probe.cjs
+          node tests/fixtures/result_actors/probe.cjs
+          python3 tests/fixtures/result_actors/verify.py
       - name: Compare original per-material payline callbacks and shader values
         run: python3 tests/fixtures/line_presentation/replay.py target/line-presentation-source
       - name: Compare original shared payline ownership and material snapshots

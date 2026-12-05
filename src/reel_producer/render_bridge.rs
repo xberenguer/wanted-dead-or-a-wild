@@ -38,13 +38,13 @@ impl<D: RenderAssets + Copy, const N: usize, const K: usize> ReelEffects for Fra
     fn handles_sticky_foreground(&self) -> bool {
         self.inner.handles_sticky_foreground()
     }
-    fn before_symbols(&mut self, p: &mut [u16; PIXELS], g: &Game) {
-        self.inner.before_symbols(p, g)
+    fn before_symbols(&mut self, p: &mut [u16; PIXELS], g: &Game, opacity: u8) {
+        self.inner.before_symbols(p, g, opacity)
     }
-    fn after_symbols(&mut self, p: &mut [u16; PIXELS], g: &Game) {
-        self.inner.after_symbols(p, g)
+    fn after_symbols(&mut self, p: &mut [u16; PIXELS], g: &Game, opacity: u8) {
+        self.inner.after_symbols(p, g, opacity)
     }
-    fn draw_backings(&mut self, pixels: &mut [u16; PIXELS], g: &Game) -> bool {
+    fn draw_backings(&mut self, pixels: &mut [u16; PIXELS], g: &Game, opacity: u8) -> bool {
         if !self.session.draw_coherent(g)
             || !matches!(g.mode, Mode::Base | Mode::Train)
             || g.phase == Phase::Duel
@@ -98,24 +98,24 @@ impl<D: RenderAssets + Copy, const N: usize, const K: usize> ReelEffects for Fra
             let x = (REEL_X + STATIC_DX) as f64 + (s.pose.x / 0.55 + 2.) * REEL_PITCH_X as f64;
             let y = (REEL_Y + STATIC_DY) as f64 + (2. - s.pose.y / 0.5) * REEL_PITCH_Y as f64;
             if s.stenciled == Some(true) {
-                c.image_clipped(
+                c.sprite_clipped_alpha(
                     5 + s.kind as usize,
                     x as i32,
                     y as i32,
                     SYMBOL_SIDE,
                     SYMBOL_SIDE,
-                    REEL_X,
-                    REEL_Y,
-                    REEL_WIDTH,
-                    REEL_HEIGHT,
+                    (REEL_X, REEL_Y, REEL_WIDTH, REEL_HEIGHT),
+                    opacity,
                 )
             } else {
-                c.image(
+                c.sprite_clipped_alpha(
                     5 + s.kind as usize,
                     x as i32,
                     y as i32,
                     SYMBOL_SIDE,
                     SYMBOL_SIDE,
+                    (0, 0, crate::render::W as i32, crate::render::W as i32),
+                    opacity,
                 )
             }
             self.inner.poll();

@@ -495,6 +495,13 @@ impl<const N: usize, const E: usize> Session<N, E> {
                     && self.completed == g.duels.completed
                     && self.vs.columns() == g.duels.mask()
             }
+            Phase::Summary => {
+                g.mode != Mode::Base
+                    && self.phase == Phase::Summary
+                    && !self.producer.running()
+                    && (self.run == 0 || self.producer.completed_token() == Some(self.run))
+                    && self.vs.pending_plays() == 0
+            }
             Phase::Award | Phase::Ready => {
                 !self.producer.running()
                     && (self.run == 0 || self.producer.completed_token() == Some(self.run))

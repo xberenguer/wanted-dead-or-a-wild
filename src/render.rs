@@ -1,6 +1,6 @@
 use crate::asset_view::RenderAssets;
 use crate::{
-    app::{App, BuyAction, Screen, MAIN_MENU, MENU, SETTINGS_ITEMS},
+    app::{App, BuyAction, MAIN_MENU, MENU, SETTINGS_ITEMS, Screen},
     assets::{self, Glyph},
     game::{self, Mode, Phase},
 };
@@ -28,11 +28,16 @@ pub trait ReelEffects {
     }
     /// Optional complete retained backing pass. false selects the full legacy
     /// backing path; a partial/incomplete object view must never return true.
-    fn draw_backings(&mut self, _pixels: &mut [u16; PIXELS], _game: &game::Game) -> bool {
+    fn draw_backings(
+        &mut self,
+        _pixels: &mut [u16; PIXELS],
+        _game: &game::Game,
+        _opacity: u8,
+    ) -> bool {
         false
     }
-    fn before_symbols(&mut self, _pixels: &mut [u16; PIXELS], _game: &game::Game) {}
-    fn after_symbols(&mut self, _pixels: &mut [u16; PIXELS], _game: &game::Game) {}
+    fn before_symbols(&mut self, _pixels: &mut [u16; PIXELS], _game: &game::Game, _opacity: u8) {}
+    fn after_symbols(&mut self, _pixels: &mut [u16; PIXELS], _game: &game::Game, _opacity: u8) {}
 }
 pub struct NoReelEffects;
 impl ReelEffects for NoReelEffects {}
@@ -119,6 +124,14 @@ fn strip_symbol(game: &game::Game, column: usize, index: i32, target: u32) -> u8
             ^ (column as u64 * 17);
         1 + ((x ^ (x >> 32)) % 10) as u8
     }
+}
+pub fn blend_rgb565(dst: u16, src: u16, opacity: u8) -> u16 {
+    let a = u32::from(opacity);
+    let mix = |s: u32, d: u32| (s * a + d * (255 - a) + 127) / 255;
+    let s = u32::from(src);
+    let d = u32::from(dst);
+    ((mix(s >> 11, d >> 11) << 11) | (mix((s >> 5) & 63, (d >> 5) & 63) << 5) | mix(s & 31, d & 31))
+        as u16
 }
 pub const fn rgb(r: u16, g: u16, b: u16) -> u16 {
     ((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3)
@@ -251,6 +264,53 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             if e > 0 {
                 x -= 1;
                 e -= 2 * x + 1
+            }
+        }
+    }
+    /// Native RGB565 source-over. Sprite alpha is independent of the scene's
+    /// RGB dim; fading each mesh preserves overlaps with the separate cabinet.
+    pub fn sprite_clipped_alpha(
+        &mut self,
+        id: usize,
+        x: i32,
+        y: i32,
+        w: usize,
+        h: usize,
+        clip: (i32, i32, i32, i32),
+        opacity: u8,
+    ) {
+        if opacity == 0 || w == 0 || h == 0 || w > W {
+            return;
+        }
+        let (cx, cy, cw, ch) = clip;
+        if opacity == 255 {
+            self.image_clipped(id, x, y, w, h, cx, cy, cw, ch);
+            return;
+        }
+        assert!(id >= 4, "only sprite images have per-object alpha");
+        let im = assets::IMAGES[id];
+        let n = im.w * im.h * 2;
+        let cached = if (5..=21).contains(&id) {
+            self.sprites.and_then(|p| {
+                let start = im.offset - assets::IMAGES[5].offset;
+                p.get(start..start + n)
+            })
+        } else {
+            None
+        };
+        let Some(bytes) = cached.or_else(|| self.data.range(im.offset, n)) else {
+            return;
+        };
+        for py in y.max(cy).max(0)..(y + h as i32).min(cy + ch).min(W as i32) {
+            let sy = (py - y) as usize * im.h / h;
+            for px in x.max(cx).max(0)..(x + w as i32).min(cx + cw).min(W as i32) {
+                let sx = (px - x) as usize * im.w / w;
+                let at = (sy * im.w + sx) * 2;
+                let color = u16::from_le_bytes([bytes[at], bytes[at + 1]]);
+                if color != 0xf81f {
+                    let p = &mut self.pixels[py as usize * W + px as usize];
+                    *p = blend_rgb565(*p, color, opacity);
+                }
             }
         }
     }
@@ -527,22 +587,20 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             }
         }
     }
-    fn counter_value(&mut self, text: &str, center: (i32, i32)) {
+    fn counter_value(&mut self, text: &str, center: (i32, i32), opacity: u8) {
         let mut x = center.0 - text_width(text, assets::COUNTER_VALUE) / 2;
         let (cx, cy, cw, ch) = DEAD_COUNTER_RECT;
         for c in text.bytes() {
             if let Some(glyph) = assets::COUNTER_VALUE.iter().find(|g| g.c == c) {
                 let im = assets::IMAGES[glyph.image];
-                self.image_clipped(
+                self.sprite_clipped_alpha(
                     glyph.image,
                     x,
                     center.1 - im.h as i32 / 2,
                     im.w,
                     im.h,
-                    cx,
-                    cy,
-                    cw,
-                    ch,
+                    (cx, cy, cw, ch),
+                    opacity,
                 );
                 x += glyph.advance;
             }
@@ -552,11 +610,16 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
     /// Restore the cabinet pixels before changing digits; never cover the logo
     /// with a substitute panel or tint the genuine atlas glyphs as plain text.
     pub fn draw_dead_counters(&mut self, g: &game::Game) {
+        self.draw_dead_counters_opacity(g, 255, true);
+    }
+    fn draw_dead_counters_opacity(&mut self, g: &game::Game, opacity: u8, restore: bool) {
         if !matches!(g.mode, Mode::Collect | Mode::Showdown) {
             return;
         }
         let (cx, cy, cw, ch) = DEAD_COUNTER_RECT;
-        self.image_clipped(3, 0, 0, W, W, cx, cy, cw, ch);
+        if restore {
+            self.image_clipped(3, 0, 0, W, W, cx, cy, cw, ch);
+        }
         for (id, (x, y)) in [
             (assets::DEAD_WILDS_LABEL, assets::DEAD_WILDS_LABEL_AT),
             (
@@ -565,14 +628,14 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             ),
         ] {
             let im = assets::IMAGES[id];
-            self.image_clipped(id, x, y, im.w, im.h, cx, cy, cw, ch);
+            self.sprite_clipped_alpha(id, x, y, im.w, im.h, (cx, cy, cw, ch), opacity);
         }
         let mut wilds = Text::new();
         let mut multiplier = Text::new();
         let _ = write!(wilds, "{}", g.collected);
         let _ = write!(multiplier, "{}x", g.multiplier);
-        self.counter_value(wilds.str(), assets::DEAD_WILDS_CENTER);
-        self.counter_value(multiplier.str(), assets::DEAD_MULTIPLIER_CENTER);
+        self.counter_value(wilds.str(), assets::DEAD_WILDS_CENTER, opacity);
+        self.counter_value(multiplier.str(), assets::DEAD_MULTIPLIER_CENTER, opacity);
     }
     /// Original HTML HUD grouping, moved inward to fit the round panel.
     /// FeatureCounterLabel remains FREE SPINS in the official client, even
@@ -666,7 +729,18 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
                 text,
                 (190, 438, 49, 12),
             );
-            self.hud_value(hud_money(if g.phase == Phase::Summary { g.round_win } else { g.bonus_win }).str(), win_x, 409, win_width, 21);
+            self.hud_value(
+                hud_money(if g.phase == Phase::Summary {
+                    g.round_win
+                } else {
+                    g.bonus_win
+                })
+                .str(),
+                win_x,
+                409,
+                win_width,
+                21,
+            );
             let mut remaining = Text::new();
             let _ = write!(remaining, "{}", g.remaining);
             self.hud_value(remaining.str(), 246, 433, 30, 20);
@@ -738,6 +812,10 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             return;
         }
         let g = &app.game;
+        if app.screen == Screen::Game && g.phase == Phase::Summary {
+            self.draw_game_raw_with_effects(app, now, effects);
+            return;
+        }
         let bg = match g.mode {
             Mode::Train => 1,
             Mode::Duel => 2,
@@ -766,16 +844,30 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
         self.draw_game_raw_with_effects(app, now, effects);
         self.finish_scene_transition(app, now, || effects.poll());
     }
-    pub fn draw_game_raw_with_effects(&mut self, app: &App, now: u32, effects: &mut dyn ReelEffects) {
+    pub fn draw_game_raw_with_effects(
+        &mut self,
+        app: &App,
+        now: u32,
+        effects: &mut dyn ReelEffects,
+    ) {
         let data = self.data;
         if app.screen != Screen::Game {
             return;
         }
         let g = &app.game;
         if g.phase == Phase::Summary {
-            if matches!(app.result_transition, crate::feature_result::Transition::Exiting { .. }) {
-                let bg = match g.mode { Mode::Train => 1, Mode::Duel => 2, _ => 3 };
-                self.image(bg, 0, 0, W, W);
+            if crate::feature_result::preparing(app, now) {
+                self.draw_result_reel_fade(app, now, effects);
+            } else if matches!(
+                app.result_transition,
+                crate::feature_result::Transition::Exiting { .. }
+            ) {
+                crate::result_layers::Layers::for_mode(g.mode).draw(
+                    self.pixels,
+                    0,
+                    (0, 0, W as i32, W as i32),
+                    || effects.poll(),
+                );
                 self.draw_hud(app);
                 self.mask_round_panel();
             } else {
@@ -818,17 +910,32 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
     /// Browser-side money controls are outside Uc's scene list; preserve their
     /// adapted native HUD rectangles instead of fading the user's balance.
     pub fn finish_scene_transition(&mut self, app: &App, now: u32, mut poll: impl FnMut()) {
-        if app.screen != Screen::Game || !app.result_transition.active() {
+        if app.screen != Screen::Game {
             return;
         }
-        let opacity = app.result_transition.opacity_50k(now);
+        let opacity = if crate::feature_result::preparing(app, now) {
+            2 * crate::feature_result::scene_dim_25k(now.wrapping_sub(app.game.since))
+        } else if app.result_transition.active() {
+            app.result_transition.opacity_50k(now)
+        } else {
+            return;
+        };
         if opacity < 50_000 {
             for (y, row) in self.pixels.chunks_exact_mut(W).enumerate() {
-                if y % 8 == 0 { poll(); }
+                if y % 8 == 0 {
+                    poll();
+                }
                 for (x, pixel) in row.iter_mut().enumerate() {
-                    let inside = |r: (i32,i32,i32,i32)| x as i32 >= r.0 && (x as i32) < r.0+r.2
-                        && y as i32 >= r.1 && (y as i32) < r.1+r.3;
-                    if inside(HUD_RECT) || (app.game.mode != Mode::Base && inside(FREE_SPINS_RECT)) { continue; }
+                    let inside = |r: (i32, i32, i32, i32)| {
+                        x as i32 >= r.0
+                            && (x as i32) < r.0 + r.2
+                            && y as i32 >= r.1
+                            && (y as i32) < r.1 + r.3
+                    };
+                    if inside(HUD_RECT) || (app.game.mode != Mode::Base && inside(FREE_SPINS_RECT))
+                    {
+                        continue;
+                    }
                     let v = u32::from(*pixel);
                     *pixel = ((((v >> 11) * opacity / 50_000) << 11)
                         | ((((v >> 5) & 63) * opacity / 50_000) << 5)
@@ -836,6 +943,18 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
                 }
             }
         }
+        self.mask_round_panel();
+    }
+    fn draw_result_reel_fade(&mut self, app: &App, now: u32, effects: &mut dyn ReelEffects) {
+        let alpha = crate::feature_result::reel_alpha(now.wrapping_sub(app.game.since));
+        crate::result_layers::Layers::for_mode(app.game.mode).draw(
+            self.pixels,
+            alpha,
+            (0, 0, W as i32, W as i32),
+            || effects.poll(),
+        );
+        self.draw_reel_actors_with_effects(app, now, 0, alpha, effects);
+        self.draw_hud(app);
         self.mask_round_panel();
     }
     /// Result scenes prime both canvases fully; subsequent countup frames
@@ -865,32 +984,36 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
         update: crate::feature_result::Update,
         mut poll: impl FnMut(),
     ) {
-        let bg = match app.game.mode {
-            Mode::Train => 1,
-            Mode::Duel => 2,
-            _ => 3,
-        };
+        if crate::feature_result::preparing(app, now) {
+            struct PollOnly<'a>(&'a mut dyn FnMut());
+            impl ReelEffects for PollOnly<'_> {
+                fn poll(&mut self) {
+                    (self.0)();
+                }
+            }
+            self.draw_result_reel_fade(app, now, &mut PollOnly(&mut poll));
+            self.finish_scene_transition(app, now, &mut poll);
+            return;
+        }
         let rect = match update {
             crate::feature_result::Update::Numbers => crate::feature_result::AMOUNT_RECT,
             crate::feature_result::Update::Entry => crate::feature_result::ENTRY_RECT,
             crate::feature_result::Update::Full => (0, 0, W as i32, W as i32),
         };
-        self.image_clipped(bg, 0, 0, W, W, rect.0, rect.1, rect.2, rect.3);
-        // Original featureExitSceneTransition dims the scene to .65 over .25s
-        // before Wc creates the result dialog. Symbol/reel-actor fading and the
-        // later scene swap are separate work; this is the background layer.
+        // The cabinet/reel actors are now fully transparent. Restore actual
+        // scenery, never the old precomposed cabinet behind the dialog.
+        crate::result_layers::Layers::for_mode(app.game.mode).draw(self.pixels, 0, rect, &mut poll);
         let elapsed = now.wrapping_sub(app.game.since);
-        let dim = 100 - 35 * elapsed.min(crate::feature_result::COUNT_START_MS)
-            / crate::feature_result::COUNT_START_MS;
+        let dim = crate::feature_result::scene_dim_25k(elapsed);
         for y in rect.1..rect.1 + rect.3 {
             if y % 8 == 0 {
                 poll()
             }
             for x in rect.0..rect.0 + rect.2 {
                 let p = &mut self.pixels[y as usize * W as usize + x as usize];
-                *p = (((u32::from(*p >> 11) * dim / 100) << 11)
-                    | ((u32::from((*p >> 5) & 63) * dim / 100) << 5)
-                    | (u32::from(*p & 31) * dim / 100)) as u16;
+                *p = (((u32::from(*p >> 11) * dim / 25_000) << 11)
+                    | ((u32::from((*p >> 5) & 63) * dim / 25_000) << 5)
+                    | (u32::from(*p & 31) * dim / 25_000)) as u16;
             }
         }
         if update == crate::feature_result::Update::Numbers {
@@ -1022,8 +1145,20 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             let (x, y, w, h) = REEL_EFFECTS_RECT;
             self.image_clipped(background, 0, 0, W, W, x, y, w, h);
         }
-        effects.before_symbols(self.pixels, g);
-        let retained_backings = effects.draw_backings(self.pixels, g);
+        self.draw_reel_actors_with_effects(app, now, occluded, 255, effects);
+    }
+    /// Draw-only actor pass over an already composed scenery/cabinet underlay.
+    pub fn draw_reel_actors_with_effects(
+        &mut self,
+        app: &App,
+        now: u32,
+        occluded: u32,
+        opacity: u8,
+        effects: &mut dyn ReelEffects,
+    ) {
+        let g = &app.game;
+        effects.before_symbols(self.pixels, g, opacity);
+        let retained_backings = effects.draw_backings(self.pixels, g, opacity);
         let replaced = effects.replaced_symbols();
         let external_wins = effects.handles_wins();
         for r in (0..5).rev() {
@@ -1050,12 +1185,14 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
                         && (!won || crate::animation::frame_count(symbol).is_none())
                     {
                         if occluded & mask == 0 {
-                            self.image(
+                            self.sprite_clipped_alpha(
                                 5 + symbol as usize,
                                 x + STATIC_DX,
                                 y + STATIC_DY,
                                 SYMBOL_SIDE,
                                 SYMBOL_SIDE,
+                                (0, 0, W as i32, W as i32),
+                                opacity,
                             );
                         } else {
                             // Cached VS coverage is GRID-only. The unclipped
@@ -1072,16 +1209,14 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
                                     REEL_HEIGHT,
                                 ),
                             ] {
-                                self.image_clipped(
+                                self.sprite_clipped_alpha(
                                     5 + symbol as usize,
                                     x + STATIC_DX,
                                     y + STATIC_DY,
                                     SYMBOL_SIDE,
                                     SYMBOL_SIDE,
-                                    cx,
-                                    cy,
-                                    cw,
-                                    ch,
+                                    (cx, cy, cw, ch),
+                                    opacity,
                                 );
                             }
                         }
@@ -1135,18 +1270,20 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             }
         }
 
-        effects.after_symbols(self.pixels, g);
+        effects.after_symbols(self.pixels, g, opacity);
         if g.mode == Mode::Train && !effects.handles_sticky_foreground() {
             // Art-only fallback for previews/absent optional animation packs.
             // It is a separate foreground, not a hole in the rolling backing.
             for cell in (0..25).rev() {
                 if g.sticky & (1 << cell) != 0 {
-                    self.image(
+                    self.sprite_clipped_alpha(
                         5 + game::WILD as usize,
                         REEL_X + (cell % 5) as i32 * REEL_PITCH_X + STATIC_DX,
                         REEL_Y + (cell / 5) as i32 * REEL_PITCH_Y + STATIC_DY,
                         SYMBOL_SIDE,
                         SYMBOL_SIDE,
+                        (0, 0, W as i32, W as i32),
+                        opacity,
                     );
                 }
             }
@@ -1164,7 +1301,7 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
                 .fill(0);
         }
 
-        self.draw_dead_counters(g);
+        self.draw_dead_counters_opacity(g, opacity, g.phase != Phase::Summary);
         if g.max_win && g.phase == Phase::Award && g.mode == Mode::Base {
             self.game_panel(200, 82);
             self.game_center("MAX WIN 12500x", 209, assets::SANCREEK, GOLD);

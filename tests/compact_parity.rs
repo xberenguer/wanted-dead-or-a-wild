@@ -265,11 +265,13 @@ fn frozen54_diagnostics_full_api_and_compact_are_pixel_identical() {
     let entry19: Vec<Vec<_>> = include_str!("fixtures/compact/result-entry-v0.2.19.tsv").lines().skip(1).map(|r| r.split('\t').collect()).collect();
     assert_eq!(entry19.len(), 1);
     assert_eq!(entry19[0][0], "47");
+    let result21:Vec<Vec<_>>=include_str!("fixtures/compact/cabinet-free-result-v0.2.21.tsv").lines().skip(1).map(|r|r.split('\t').collect()).collect();
+    assert_eq!(result21.len(),1);assert_eq!(result21[0][0],"47");
     let data = support::resident();
     for (id, name) in NAMES.iter().enumerate() {
         let old: Vec<_> = rows[id].split('\t').collect();
         let current_ui=ui18.iter().find(|row|row[0].parse::<usize>().unwrap()==id);
-        let fields = entry19.iter().find(|row|row[0].parse::<usize>().unwrap()==id).or(current_ui).or_else(||hud_row.iter().find(|row|row[0].parse::<usize>().unwrap()==id)).or_else(|| startup.iter().find(|row| row[0].parse::<usize>().unwrap() == id).or_else(|| focus
+        let fields = result21.iter().find(|row|row[0].parse::<usize>().unwrap()==id).or_else(||entry19.iter().find(|row|row[0].parse::<usize>().unwrap()==id)).or(current_ui).or_else(||hud_row.iter().find(|row|row[0].parse::<usize>().unwrap()==id)).or_else(|| startup.iter().find(|row| row[0].parse::<usize>().unwrap() == id).or_else(|| focus
             .iter()
             .find(|row| row[0].parse::<usize>().unwrap() == id)))
             .unwrap_or(&old);

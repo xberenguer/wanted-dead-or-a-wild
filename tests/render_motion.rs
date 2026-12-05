@@ -309,7 +309,7 @@ fn dynamic_area(x: usize, y: usize, mode: Mode) -> bool {
 }
 
 #[test]
-fn bonus_frames_preserve_the_original_wanted_logo_instead_of_overpainting_a_header() {
+fn bonus_frames_preserve_the_logo_during_play_and_use_scenery_after_the_original_result_fade() {
     for (mode, background) in [
         (Mode::Train, 1),
         (Mode::Duel, 2),
@@ -351,7 +351,11 @@ fn bonus_frames_preserve_the_original_wanted_logo_instead_of_overpainting_a_head
                     let expected = if (x as i32 - 233).pow(2) + (y as i32 - 233).pow(2) <= 233 * 233
                     {
                         let source=u16::from_le_bytes([DATA[at],DATA[at+1]]);
-                        if phase==Phase::Summary {((((u32::from(source>>11)*65/100)<<11)|((u32::from((source>>5)&63)*65/100)<<5)|(u32::from(source&31)*65/100)))as u16}else{source}
+                        if phase==Phase::Summary {
+                            let bytes=include_bytes!("fixtures/result_actors/header-scenery-only.rgb565");
+                            let at=((background-1)*166*83+(y-20)*166+x-150)*2;
+                            u16::from_le_bytes([bytes[at],bytes[at+1]])
+                        }else{source}
                     } else {
                         0
                     };
