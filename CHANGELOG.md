@@ -2,6 +2,7 @@
 
 ## v0.2.20 — source-timed bonus return
 
+- Hold the small button on the bonus overview to set the volume to 100% on the first hold of each boot, then alternate between 10% and 100%. The overview stays open and briefly shows the new level, with a tick at the selected volume when sound is enabled.
 - Remove the result dialog on continuation, fade the feature scene to black over500ms, restore Base at the original callback, and fade Base in independently over500ms. Keep the current grid and complete settled win.
 - Manual result presses are consumed during the pending swap. Stopping autoplay does not strand an already accepted exit or place another wager. The150ms paid-round gate remains active once Base is ready.
 - Apply the scene fade after native VS composition; preserve the adapted money/free-spin HUD. Both retained canvases require full redraws during transitions and a fresh prime before partial updates resume.

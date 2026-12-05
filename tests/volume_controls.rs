@@ -328,3 +328,91 @@ fn a_short_physical_chord_never_changes_volume_or_leaks_a_release_tap() {
     );
     assert_eq!(app.game.spins, 0);
 }
+
+#[test]
+fn overview_holds_start_at_full_volume_on_every_boot() {
+    for saved_level in 0..=100 {
+        let mut saved = App::new(51);
+        saved.volume = saved_level;
+        saved.sound = false;
+        let mut app = App::fresh_boot(53, Some(&saved));
+        assert_eq!(app.volume, saved_level);
+        let mut buttons = physical_buttons::Buttons::new();
+        for (at, expected) in [(0, 100), (1000, 10), (2000, 100)] {
+            for now in [at, at + 24, at + 724, at + 875] {
+                physical_update(&mut app, &mut buttons, [false, true], now);
+            }
+            for now in [at + 900, at + 924] {
+                physical_update(&mut app, &mut buttons, [false; 2], now);
+            }
+            assert_eq!((app.screen, app.volume), (Screen::Splash, expected));
+            assert!(!app.sound);
+            assert_eq!(app.game.take_cue(), None);
+            assert_eq!((app.game.credits, app.game.spins), (0, 0));
+        }
+        let restored = save::decode(&save::encode(&app), 3000).unwrap();
+        let mut rebooted = App::fresh_boot(59, Some(&restored));
+        rebooted.small_button(true, 724);
+        assert_eq!((rebooted.screen, rebooted.volume), (Screen::Splash, 100));
+    }
+}
+
+#[test]
+fn overview_hold_auditions_the_existing_button_tick_at_the_selected_volume() {
+    use wanted_round::{audio::Mixer, game::Cue};
+
+    let data = include_bytes!("../assets/wanted-assets.bin");
+    let mut app = App::fresh_boot(61, None);
+    let mut peaks = [0; 2];
+    for (i, (at, expected)) in [(200, 100), (1000, 10)].into_iter().enumerate() {
+        app.small_button(true, at);
+        assert_eq!(app.volume, expected);
+        assert_eq!(app.game.take_cue(), Some(Cue::Button));
+        assert_eq!(app.game.take_cue(), None);
+        let mut mixer = Mixer::new(data, assets::AUDIO);
+        mixer.music_on = false;
+        mixer.volume = app.volume;
+        mixer.cue(Cue::Button);
+        peaks[i] = (0..assets::AUDIO[17].1)
+            .map(|_| mixer.next_sample().unsigned_abs())
+            .max()
+            .unwrap();
+    }
+    assert!(peaks[1] > 0);
+    assert_eq!(peaks[1], peaks[0] / 10);
+}
+
+#[test]
+fn overview_volume_feedback_is_temporary_and_does_not_follow_either_continue_button() {
+    let data = include_bytes!("../assets/wanted-assets.bin");
+    let mut pixels: Box<[u16; PIXELS]> = vec![0; PIXELS].into_boxed_slice().try_into().unwrap();
+    let mut canvas = Canvas {
+        pixels: &mut pixels,
+        data,
+        sprites: None,
+    };
+    for continue_left in [false, true] {
+        let mut app = App::fresh_boot(61, None);
+        canvas.draw(&app, 199);
+        let before = canvas.pixels.to_vec();
+        app.small_button(true, 200);
+        assert_eq!(app.message, "VOLUME 100%");
+        canvas.draw(&app, 1399);
+        assert_eq!(canvas.pixels[391 * W + 143], before[391 * W + 143]);
+        assert!(canvas.pixels.iter().zip(&before).any(|(&pixel, &old)| {
+            pixel != old && pixel == rgb(242, 233, 199)
+        }));
+        canvas.draw(&app, 1400);
+        assert_eq!(canvas.pixels.as_slice(), before.as_slice());
+        app.small_button(true, 1500);
+        assert_eq!(app.message, "VOLUME 10%");
+        if continue_left {
+            app.large_button(false, 1600);
+        } else {
+            app.small_button(false, 1600);
+        }
+        assert_eq!((app.screen, app.volume, app.message_until), (Screen::Game, 10, 0));
+        app.small_button(true, 1700);
+        assert_eq!((app.screen, app.volume), (Screen::MainMenu, 10));
+    }
+}

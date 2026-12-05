@@ -22,7 +22,7 @@ fn every_new_menu_opening_starts_at_the_first_of_four_named_entries() {
             "SETTINGS"
         ]
     );
-    for screen in [Screen::Game, Screen::Splash, Screen::Startup] {
+    for screen in [Screen::Game, Screen::Startup] {
         for hold in [false, true] {
             if screen != Screen::Game && !hold {
                 continue;

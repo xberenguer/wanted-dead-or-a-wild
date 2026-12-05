@@ -129,6 +129,7 @@ pub struct App {
     pub sound: bool,
     pub music: bool,
     pub volume: u8,
+    startup_volume_high_next: bool,
     pub brightness: u8,
     pub exit: bool,
     pub message_until: u32,
@@ -175,6 +176,7 @@ impl App {
             sound: true,
             music: true,
             volume: 10,
+            startup_volume_high_next: true,
             brightness: 150,
             exit: false,
             message_until: 0,
@@ -375,6 +377,11 @@ impl App {
             ((current - 1) / 10) * 10
         };
     }
+    fn continue_from_splash(&mut self) {
+        self.screen = Screen::Game;
+        self.message = "";
+        self.message_until = 0;
+    }
     pub fn buy_price(&self) -> u64 {
         self.game.bet() as u64 * self.confirm.price() as u64
     }
@@ -430,9 +437,19 @@ impl App {
         match self.screen {
             Screen::Splash => {
                 if hold {
-                    self.open_main_menu();
+                    self.volume = if self.startup_volume_high_next { 100 } else { 10 };
+                    self.startup_volume_high_next = !self.startup_volume_high_next;
+                    self.message = if self.volume == 100 {
+                        "VOLUME 100%"
+                    } else {
+                        "VOLUME 10%"
+                    };
+                    self.message_until = now.wrapping_add(1200);
+                    if self.sound {
+                        self.game.emit_cue(crate::game::Cue::Button);
+                    }
                 } else {
-                    self.screen = Screen::Game;
+                    self.continue_from_splash();
                 }
             }
             Screen::Startup => {
@@ -530,7 +547,7 @@ impl App {
             Screen::Splash => {
                 // Consume this input once. Neither a spin, credit edit nor
                 // autoplay may inherit the continue press (including a hold).
-                self.screen = Screen::Game;
+                self.continue_from_splash();
             }
             Screen::Startup => {
                 if self.open_credits(now) {
