@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "source_commit": "e34edf282a9421c7ed1f2fa06bf24e504fa5cc9a",
+  "target": "xtensa-esp32s3-none-elf",
+  "warnings_denied": true,
+  "sizes": {
+    "wanted_flow_bytes": 3888,
+    "wanted_ends_bytes": 3184,
+    "wanted_starts_bytes": 13200,
+    "wanted_animation_starts_bytes": 13776,
+    "wanted_flow_alignment": 8
+  },
+  "individual_entry_frames_bytes": {
+    "wanted_animation_starts_bytes": 32,
+    "wanted_custom_end": 48,
+    "wanted_ends_begin": 160,
+    "wanted_ends_bytes": 32,
+    "wanted_ends_cell": 48,
+    "wanted_ends_done": 208,
+    "wanted_ends_grid": 48,
+    "wanted_ends_initialize": 32,
+    "wanted_ends_next": 400,
+    "wanted_ends_read": 48,
+    "wanted_ends_release": 48,
+    "wanted_flow_alignment": 32,
+    "wanted_flow_begin": 64,
+    "wanted_flow_bytes": 32,
+    "wanted_flow_done": 32,
+    "wanted_flow_end_cell": 64,
+    "wanted_flow_initialize": 32,
+    "wanted_flow_next": 784,
+    "wanted_flow_observe": 32,
+    "wanted_flow_play": 32,
+    "wanted_flow_release": 48,
+    "wanted_flow_target": 32,
+    "wanted_flow_timer": 32,
+    "wanted_start_select": 1312,
+    "wanted_starts_begin": 96,
+    "wanted_starts_bytes": 32,
+    "wanted_starts_done": 32,
+    "wanted_starts_next": 288,
+    "wanted_starts_presented": 32
+  },
+  "artifacts": {
+    "wanted_tween_body_codegen-0e8cf79e9547209c.s": {
+      "bytes": 384412,
+      "sha256": "069f072ff691b64ec959940a5d74ed02ba0c65c135cc1768e990a66453923ccd"
+    },
+    "libwanted_tween_body_codegen-0e8cf79e9547209c.rlib": {
+      "bytes": 127672,
+      "sha256": "74bdffb5802fb7aba50150776ddbdec9f60550b532937a52f8558f77321210cc"
+    },
+    "libwanted_round-3701a6dcc6c7c730.rlib": {
+      "bytes": 29282078,
+      "sha256": "7405f5df1a307abb4112c0d71bfa92bc57a2f73a5fcb380f1bd66743a3bb0eb0"
+    }
+  },
+  "limits": "Actual no_std compile/codegen, not execution, total stack peak or complete native admission. Capacities: body64/24, end16/24, start8/64/24. Do not allocate duplicate full animation/tween start arenas blindly."
+}

@@ -1,0 +1,28 @@
+{
+  "version": "0.2.26",
+  "source_commit": "e34edf282a9421c7ed1f2fa06bf24e504fa5cc9a",
+  "passed": true,
+  "rust_tests": 728,
+  "test_executables": 129,
+  "archive_bytes": 378207558,
+  "archive_sha256": "7795cce582473d90b0f73622ce589dfeb2deec72941ba72f87307aa7a1fda378",
+  "source_cases": 600,
+  "source_events": 22063,
+  "corpus_sha256": "5bbf4f04dedde5ebe0ed2b8b201ac33811b5e3a0ad393a08e772d12de6462174",
+  "no_std_s3_codegen": true,
+  "target_layout": "target-layout.json",
+  "normal_game_activated": false,
+  "flashed": false,
+  "native_motion_audio_fps_accepted": false,
+  "published": false,
+  "math_changed": false,
+  "scope": "Source/controller integration and declared host property-player traversal, not full normal native scene/clock/render integration.",
+  "firmware": {
+    "sha256": "53ce4bf2fa2b82cadd4a73e4dd68b45a509ab28f07a1dd687671f1325c8f20c4",
+    "elf_sha256": "a2905a05f850906d33cf84b46add5dc6453772506840d1c3d804401dad63f538",
+    "bytes": 5087600,
+    "maximum_app_bytes": 5701632,
+    "spare_app_bytes": 614032
+  },
+  "firmware_receipt": "../../../release/wanted-waveshare-v0.2.26.build.json"
+}

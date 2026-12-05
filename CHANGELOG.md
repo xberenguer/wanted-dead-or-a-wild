@@ -10,6 +10,7 @@
 - Match600 executed original cases/22,063 ordered events, including target lookup, missing targets, null/ready/pending futures, delayed observation, silent publication timers, reentrant replacement/end/update, live-grid mutation and model-grid replacement. Pin five newly captured original methods and retain older source corpora.
 - Connect the real property player to the shared start/body/end pipeline in host diagnostics. Prove early pulse gates retain their visual tails, empty ends need subsequent updates, repeated end assets share targets, and overlapping full-Duel classes preserve separate completion futures. Add capacity, scope/readiness and lease checks.
 - Pass728 Rust tests/129 executables and actual no_std S3 code generation with warnings denied. The stated probe measures body3888/end3184bytes; typed start13200 versus animation-start13776bytes at equal capacities. These are layouts, not complete memory admission or stack peaks.
+- Compile normal5,087,600byte firmware with614,032bytes of OTA0 space left. Preserve matched app/ELF, source/probe evidence and the complete verified test archive; clear stopped caches and replace the superseded25 host-only archive after firmware/rollback checks.
 - Normal Game scene/clock/renderer activation remains unfinished; its legacy award timeout/highlight cycle stays. No26 flash, physical animation/audio/FPS acceptance, new motion recording or publication. Payout/entropy source unchanged; next regular GitHub checkpoint30.
 
 ## v0.2.25 — original symbol property recipes (local source integration)

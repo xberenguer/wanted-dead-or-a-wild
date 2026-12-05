@@ -1,0 +1,16 @@
+{
+  "changed_build_inputs": [
+    "Cargo.lock",
+    "Cargo.toml",
+    "firmware/Cargo.lock",
+    "firmware/Cargo.toml",
+    "src/animation_starts.rs",
+    "src/lib.rs",
+    "src/presentation_grid.rs",
+    "src/presentation_instances.rs",
+    "src/tween_ends.rs",
+    "src/tween_presentation.rs"
+  ],
+  "financial_entropy_source_changed": false,
+  "normal_game_scene_activation_changed": false
+}

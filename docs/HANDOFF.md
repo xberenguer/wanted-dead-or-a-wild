@@ -16,7 +16,24 @@ Next implement/admit shared target-property storage and real native scene/transf
 
 Five newly captured method offsets/hashes match the retained official1.75.1 client. S3 codegen with warnings denied measures the declared 64-cell/24-call body3888bytes,16-end/24-call arena3184bytes, typed8-group/64-child/24-call start13200 versus animation default13776. Body next entry784/end next400/start next288bytes are individual entries, not total peaks. Appending body+end7072 to the old4888 planning remainder would exceed it before property storage; this is a conditional historical comparison, not current runtime admission. Measure the actual normal firmware budget and plan shared lifetimes before activating.
 
-The former25 continuation draft is now superseded by tested production modules; private copies remain historical. New source/probe/fixture reports and build work are in `work/tween-bodies/`. Final artifact/cleanup facts will follow after native compilation. Preserve all previous firmware and the latest complete25 host archive until its replacement and current/rollback firmware pairs are verified.
+The former25 continuation draft is now superseded by tested production modules; private copies remain historical. New source/probe/fixture reports and build work are in `work/tween-bodies/`. Final source `e34edf282a9421c7ed1f2fa06bf24e504fa5cc9a`; normal26 app 5,087,600bytes,
+SHA256 `53ce4bf2fa2b82cadd4a73e4dd68b45a509ab28f07a1dd687671f1325c8f20c4`; ELF
+`a2905a05f850906d33cf84b46add5dc6453772506840d1c3d804401dad63f538`. OTA0 spare 614,032bytes;
+normal data/BSS/text/rodata remain unchanged because the path is unused.
+[Current26 evidence](evidence/v0.2.26-tween-bodies/README.md).
+
+Final full pass:728 tests/129 executables; complete378,207,558byte archive
+SHA256 `7795cce582473d90b0f73622ce589dfeb2deec72941ba72f87307aa7a1fda378`.
+Source600 cases, old240 start/80 instance cases and unchanged historical math
+source validation pass. SDK and no_std S3 builds pass; no remote CI claim.
+Host/codegen/SDK caches were cleared after matched artifacts and raw evidence
+were preserved. Superseded25 host-only archive removed by exact manifest hash
+after replacement and current25/rollback17 firmware verification; all firmware,
+source, references, fixtures, reports, backups and journals remain. Free space
+4.47GiB. Next inspect actual normal allocation offsets in
+`firmware/src/main.rs` through used_psram, rather than treating the old proposed
+879,240byte full-source plan as already allocated. Continue offline source/
+build/host work; fresh physical acceptance remains separate.
 
 ## Previous local development — v0.2.25 original symbol property recipes
 

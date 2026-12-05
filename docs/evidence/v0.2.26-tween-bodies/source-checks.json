@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "source_commit": "e34edf282a9421c7ed1f2fa06bf24e504fa5cc9a",
+  "original_bundle_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "new_methods_verified": {
+    "grid_each": {
+      "utf8_offset": 1064533,
+      "sha256": "ef8501e303dbb6ed80f6821f5da9ae132743e34b5ce8933952f2de559ebce1d7"
+    },
+    "grid_resize": {
+      "utf8_offset": 1063220,
+      "sha256": "87ba9fd70181ef889302f617c7a5aa88d5f24abe4317ffb30919691d6ab5533b"
+    },
+    "grid_map": {
+      "utf8_offset": 1064006,
+      "sha256": "39578bb988e8726d90be59c65d36e0a6935ba4712626b4ae8df85fa1625976de"
+    },
+    "xd_ctor": {
+      "utf8_offset": 1449586,
+      "sha256": "02c0ed8c83196457b3a8d8d048a4b127bf8712c0a1c75b6e3dddc4b2d26f7c5d"
+    },
+    "get_target": {
+      "utf8_offset": 844692,
+      "sha256": "469797be83ae54e1d05a4aa003d938bff1103e4d5ac8eb0cb7d41af222d66a41"
+    }
+  },
+  "corpus_sha256": "5bbf4f04dedde5ebe0ed2b8b201ac33811b5e3a0ad393a08e772d12de6462174",
+  "cases": 600,
+  "events": 22063,
+  "files": {
+    "src/animation_starts.rs": "c4160f225c57e16b29dd5b7ec696081f4c07c09c645db9ac0237300afe73f088",
+    "src/presentation_grid.rs": "5fd5fd04d8f2384014287d3c8e4f50d26f7ba375714a6e48c1fb8569b24c3a8f",
+    "src/presentation_instances.rs": "53af6c23e16241c877eef69e0c9e4d59735a80eb9080ca28e3b699a961500282",
+    "src/tween_ends.rs": "9a7598135cf8f0a46c1801f23d582e3408c30ec8e36b04665ced5409345d33f4",
+    "src/tween_presentation.rs": "d3536761b959b028570ec1a61adff56e8e0ef5da05ab5b477c4834767a759306",
+    "tests/fixtures/tween_bodies/README.md": "9a47f25091ebb5a29738be5e7ce70a1ac69a1793817b6c3dbfc35527aa4813a4",
+    "tests/fixtures/tween_bodies/expected.txt": "5bbf4f04dedde5ebe0ed2b8b201ac33811b5e3a0ad393a08e772d12de6462174",
+    "tests/fixtures/tween_bodies/probe.cjs": "7c30625a8f0970937982994b5d5c5ffe490746ce8eac3379846db83f2fbe7137",
+    "tests/fixtures/tween_bodies/source.json": "c492d852dbf78d9c77ac78513df0936996ae359b8385abe5fd11dbd11038ed7f",
+    "tests/tween_bodies.rs": "01a46eda9cf80c864ada2a3d86830bf8515464d1084208d443e00bc47622bdc9",
+    "tests/tween_runtime.rs": "509e01570f4f7e45ccc469f8d68dd2d0f351e4e22f76fc490326cc6cdddc748f"
+  },
+  "scope": "Actual xd/Kc/G/getTarget/phase-grid bodies with controlled future/target leaves; separate host integration uses real Object vectors and actual selector, not a physical/game-scene proof."
+}

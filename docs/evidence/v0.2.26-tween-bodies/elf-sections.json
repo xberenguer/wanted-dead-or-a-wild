@@ -1,0 +1,25 @@
+{
+  "sections": {
+    ".data": {
+      "current_bytes": 9588,
+      "previous_bytes": 9588,
+      "delta_bytes": 0
+    },
+    ".bss": {
+      "current_bytes": 189644,
+      "previous_bytes": 189644,
+      "delta_bytes": 0
+    },
+    ".text": {
+      "current_bytes": 500005,
+      "previous_bytes": 500005,
+      "delta_bytes": 0
+    },
+    ".rodata": {
+      "current_bytes": 4560188,
+      "previous_bytes": 4560188,
+      "delta_bytes": 0
+    }
+  },
+  "scope": "Compiled section sizes, not a physical runtime/resource result. Controller path is unused by normal Game."
+}
