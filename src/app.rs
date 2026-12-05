@@ -10,10 +10,15 @@ pub const AUTO_DIALOG_WAIT_MS: u32 = 0;
 
 /// Original Wc uses countTo(total, total != 0 ? 2 : 0). Its .5s text entrance
 /// runs concurrently, so a zero return must not add a fictitious two-second
-/// number count. Keep the existing feature-exit and scene-swap time budgets.
-pub const fn autoplay_result_ms(round_win: u64) -> u32 {
+/// number count. This is when continuation starts; Base readiness and its
+/// independent restore fade are tracked separately.
+pub const fn autoplay_result_dialog_ms(round_win: u64) -> u32 {
     let presentation = if round_win == 0 { 500 } else { 2_000 };
-    250 + presentation + AUTO_DIALOG_WAIT_MS + 500 + 500
+    250 + presentation + AUTO_DIALOG_WAIT_MS
+}
+/// Uc resolves at the black/Base swap, not after its separate fade-in ends.
+pub const fn autoplay_result_ms(round_win: u64) -> u32 {
+    autoplay_result_dialog_ms(round_win) + crate::feature_result::SCENE_FADE_MS
 }
 
 /// The offline engine folds the reference's presentation/scene gates into
@@ -27,7 +32,7 @@ pub const fn autoplay_presentation_ms(mode: Mode, phase: Phase) -> Option<u32> {
             Mode::Showdown => 2_400 + 400 + 500,
             Mode::Base => return None,
         }),
-        // Exit fade, result dialog, and the complete black/swap/restore fades.
+        // Until the black/Base swap; the restore tween continues independently.
         Phase::Summary => Some(autoplay_result_ms(1)),
         _ => None,
     }
@@ -101,6 +106,8 @@ pub struct App {
     pub selected: usize,
     /// Transient, display-only count of actual free-spin starts in this feature.
     pub feature_rounds: u32,
+    /// Transient scene presentation; never stored in the preference/save ABI.
+    pub result_transition: crate::feature_result::Transition,
     pub info_page: usize,
     pub confirm: Mode,
     pub buy_action: BuyAction,
@@ -150,6 +157,7 @@ impl App {
             credit_cancel_screen: Screen::Game,
             selected: 0,
             feature_rounds: 0,
+            result_transition: crate::feature_result::Transition::Idle,
             info_page: 0,
             confirm: Mode::Train,
             buy_action: BuyAction::Buy,
@@ -264,6 +272,9 @@ impl App {
         Ok(result)
     }
     fn note_feature_round(&mut self, before: (Mode, Phase)) {
+        if before.0 == Mode::Base && self.game.mode != Mode::Base {
+            self.result_transition = crate::feature_result::Transition::Idle;
+        }
         if self.game.mode == Mode::Base || before.0 == Mode::Base {
             self.feature_rounds = 0;
         }
@@ -544,7 +555,15 @@ impl App {
                     }
                 } else {
                     self.stop_autoplay();
-                    if self.game.mode == Mode::Base
+                    if self.game.phase == Phase::Summary {
+                        // Consume result continuation once. A second press may
+                        // not turn the pending scene swap into a paid wager.
+                        if self.result_transition == crate::feature_result::Transition::Idle
+                            && now.wrapping_sub(self.game.since) >= crate::feature_result::COUNT_START_MS
+                        {
+                            self.result_transition = crate::feature_result::Transition::Exiting { since: now };
+                        }
+                    } else if self.game.mode == Mode::Base
                         && self.game.phase == Phase::Ready
                         && self.game.credits < self.game.bet() as u64
                     {
@@ -692,13 +711,37 @@ impl App {
         if self.screen != Screen::Game {
             return Ok(false);
         }
-        let changed = self.game.tick_words_inner(now, words)?;
+        use crate::feature_result::{Transition, SCENE_FADE_MS};
+        let mut changed = self.game.tick_words_inner(now, words)?;
+        if let Transition::Restoring { since } = self.result_transition {
+            if now.wrapping_sub(since) >= SCENE_FADE_MS {
+                self.result_transition = Transition::Idle;
+                changed = true;
+            }
+        }
+        if self.game.phase == Phase::Summary {
+            if self.result_transition == Transition::Idle
+                && (self.auto > 0 || self.auto_finishing_round)
+                && now.wrapping_sub(self.game.since) >= autoplay_result_dialog_ms(self.game.round_win)
+            {
+                self.result_transition = Transition::Exiting {
+                    since: self.game.since.wrapping_add(autoplay_result_dialog_ms(self.game.round_win)),
+                };
+                changed = true;
+            }
+            if let Transition::Exiting { since } = self.result_transition {
+                if now.wrapping_sub(since) >= SCENE_FADE_MS {
+                    let swap = since.wrapping_add(SCENE_FADE_MS);
+                    let activated = self.game.activate_words_inner(swap, words)?;
+                    self.result_transition = Transition::Restoring { since: swap };
+                    return Ok(activated || changed);
+                }
+                return Ok(changed);
+            }
+        }
         if self.auto > 0 || self.auto_finishing_round {
-            let wait = if self.game.phase == Phase::Summary {
-                Some(autoplay_result_ms(self.game.round_win))
-            } else {
-                autoplay_presentation_ms(self.game.mode, self.game.phase)
-            };
+            let wait = if self.game.phase == Phase::Summary { None }
+                else { autoplay_presentation_ms(self.game.mode, self.game.phase) };
             if let Some(wait) = wait {
                 if now.wrapping_sub(self.game.since) >= wait {
                     return Ok(self.game.activate_words_inner(now, words)? || changed);

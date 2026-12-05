@@ -666,7 +666,7 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
                 text,
                 (190, 438, 49, 12),
             );
-            self.hud_value(hud_money(g.bonus_win).str(), win_x, 409, win_width, 21);
+            self.hud_value(hud_money(if g.phase == Phase::Summary { g.round_win } else { g.bonus_win }).str(), win_x, 409, win_width, 21);
             let mut remaining = Text::new();
             let _ = write!(remaining, "{}", g.remaining);
             self.hud_value(remaining.str(), 246, 433, 30, 20);
@@ -707,6 +707,12 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
         self.draw_with_effects(app, now, &mut NoReelEffects);
     }
     pub fn draw_with_effects(&mut self, app: &App, now: u32, effects: &mut dyn ReelEffects) {
+        self.draw_raw_with_effects(app, now, effects);
+        self.finish_scene_transition(app, now, || effects.poll());
+    }
+    /// Native/recorder composition applies the scene fade after its separate VS
+    /// overlay, so body/numeral art cannot jump in front of the scene opacity.
+    pub fn draw_raw_with_effects(&mut self, app: &App, now: u32, effects: &mut dyn ReelEffects) {
         if app.screen == Screen::Splash {
             self.pixels.fill(0);
             crate::startup::draw_overview(self.pixels, || effects.poll())
@@ -744,7 +750,7 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             }
             return;
         }
-        self.draw_game_with_effects(app, now, effects);
+        self.draw_game_raw_with_effects(app, now, effects);
     }
     /// Redraw only dynamic game areas. The base-game top cap remains untouched;
     /// phase transitions therefore need no background/logo upload.
@@ -752,13 +758,24 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
         self.draw_game_with_effects(app, now, &mut NoReelEffects);
     }
     pub fn draw_game_with_effects(&mut self, app: &App, now: u32, effects: &mut dyn ReelEffects) {
+        self.draw_game_raw_with_effects(app, now, effects);
+        self.finish_scene_transition(app, now, || effects.poll());
+    }
+    pub fn draw_game_raw_with_effects(&mut self, app: &App, now: u32, effects: &mut dyn ReelEffects) {
         let data = self.data;
         if app.screen != Screen::Game {
             return;
         }
         let g = &app.game;
         if g.phase == Phase::Summary {
-            self.draw_feature_result(app, now, false, || effects.poll());
+            if matches!(app.result_transition, crate::feature_result::Transition::Exiting { .. }) {
+                let bg = match g.mode { Mode::Train => 1, Mode::Duel => 2, _ => 3 };
+                self.image(bg, 0, 0, W, W);
+                self.draw_hud(app);
+                self.mask_round_panel();
+            } else {
+                self.draw_feature_result(app, now, false, || effects.poll());
+            }
             return;
         }
         if g.mode == Mode::Duel
@@ -791,6 +808,30 @@ impl<'a, D: RenderAssets + Copy> Canvas<'a, D> {
             self.game_panel(217, 34);
             self.game_center(app.message, 223, assets::UI, IVORY)
         }
+    }
+    /// Fade the complete composed game scene, including external VS overlays.
+    /// Browser-side money controls are outside Uc's scene list; preserve their
+    /// adapted native HUD rectangles instead of fading the user's balance.
+    pub fn finish_scene_transition(&mut self, app: &App, now: u32, mut poll: impl FnMut()) {
+        if app.screen != Screen::Game || !app.result_transition.active() {
+            return;
+        }
+        let opacity = app.result_transition.opacity_50k(now);
+        if opacity < 50_000 {
+            for (y, row) in self.pixels.chunks_exact_mut(W).enumerate() {
+                if y % 8 == 0 { poll(); }
+                for (x, pixel) in row.iter_mut().enumerate() {
+                    let inside = |r: (i32,i32,i32,i32)| x as i32 >= r.0 && (x as i32) < r.0+r.2
+                        && y as i32 >= r.1 && (y as i32) < r.1+r.3;
+                    if inside(HUD_RECT) || (app.game.mode != Mode::Base && inside(FREE_SPINS_RECT)) { continue; }
+                    let v = u32::from(*pixel);
+                    *pixel = ((((v >> 11) * opacity / 50_000) << 11)
+                        | ((((v >> 5) & 63) * opacity / 50_000) << 5)
+                        | ((v & 31) * opacity / 50_000)) as u16;
+                }
+            }
+        }
+        self.mask_round_panel();
     }
     /// Result scenes prime both canvases fully; subsequent countup frames
     /// restore and transfer only the bounded original number field.

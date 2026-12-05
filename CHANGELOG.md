@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.2.20 — source-timed bonus return
+
+- Remove the result dialog on continuation, fade the feature scene to black over500ms, restore Base at the original callback, and fade Base in independently over500ms. Keep the current grid and complete settled win.
+- Manual result presses are consumed during the pending swap. Stopping autoplay does not strand an already accepted exit or place another wager. The150ms paid-round gate remains active once Base is ready.
+- Apply the scene fade after native VS composition; preserve the adapted money/free-spin HUD. Both retained canvases require full redraws during transitions and a fresh prime before partial updates resume.
+- Keep the v0.2.19 original result entry/flicker. Under the requested immediate-auto policy, zero/nonzero results reach Base readiness at1,250/2,750ms; their independent restore finishes at1,750/3,250ms.
+- Add an unchanged original Uc replay with12 callback events and9 opacity observations. Cover manual/automatic continuation, repeated presses, clock wrap, fault atomicity, untouched outcome words and full/compact composition.
+- Support explicitly compiled-only development publications without inventing flash/readback/native passes. Retain the separately verified last-device record; package the complete matching browser-flasher payload set at this checkpoint.
+- Native/optical/audio acceptance remains pending while disconnected. Complete ordinary-win presentation, original actor fades/cinematics and sustained30FPS remain unfinished.
+
 ## v0.2.19 — original result entry animation (local development)
 
 - Animate the result title, rounds-played footer and continue prompt with the original 500 ms entrance and flickering easing curve. Keep the numeric display independently opaque, as in the original object hierarchy.

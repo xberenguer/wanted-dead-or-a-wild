@@ -25,6 +25,29 @@ pub const TEXT_ENTER_MS: u32 = 500;
 pub const ENTRY_COMPLETE_MS: u32 = COUNT_START_MS + TEXT_ENTER_MS;
 pub const AMOUNT_RECT: (i32, i32, i32, i32) = (20, 174, 426, 118);
 pub const ENTRY_RECT: (i32, i32, i32, i32) = (20, 112, 426, 312);
+pub const SCENE_FADE_MS: u32 = 500;
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Transition {
+    Idle,
+    Exiting { since: u32 },
+    Restoring { since: u32 },
+}
+impl Transition {
+    pub const fn active(self) -> bool {
+        !matches!(self, Self::Idle)
+    }
+    /// Original Uc fades the .65 feature scene to black, swaps at .5s, then
+    /// starts its independent .5s Base fade. Integer RGB565 remains approximate.
+    pub fn opacity_50k(self, now: u32) -> u32 {
+        match self {
+            Self::Idle => 50_000,
+            Self::Exiting { since } => {
+                65 * (SCENE_FADE_MS - now.wrapping_sub(since).min(SCENE_FADE_MS))
+            }
+            Self::Restoring { since } => 100 * now.wrapping_sub(since).min(SCENE_FADE_MS),
+        }
+    }
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Update {
     Full,

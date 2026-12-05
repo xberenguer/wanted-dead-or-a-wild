@@ -549,6 +549,7 @@ fn main() -> ! {
         wanted_round::game::Mode,
         wanted_round::game::Phase,
         u32,
+        wanted_round::feature_result::Transition,
     )>; 2] = [None, None];
     let mut message_visible = [false; 2];
     let mut result_elapsed = [None; 2];
@@ -857,8 +858,9 @@ fn main() -> ! {
                     | wanted_round::game::Phase::Duel
                     | wanted_round::game::Phase::Award
                     | wanted_round::game::Phase::Summary
-            ) || (app.game.mode == wanted_round::game::Mode::Train && app.game.sticky != 0));
-        let scene = (app.screen, app.game.mode, app.game.phase, app.game.since);
+            ) || (app.game.mode == wanted_round::game::Mode::Train && app.game.sticky != 0)
+                || app.result_transition.active());
+        let scene = (app.screen, app.game.mode, app.game.phase, app.game.since, app.result_transition);
         let visible = now < app.message_until;
         dirty |= message_visible.iter().any(|&v| v != visible);
         // Each canvas retains its own caps. Prime both buffers on a scene
@@ -899,6 +901,7 @@ fn main() -> ! {
                 let start = Instant::now();
                 let frame_us = start.duration_since_epoch().as_micros();
                 let result_retained = app.screen == wanted_round::app::Screen::Game
+                    && !app.result_transition.active()
                     && app.game.phase == wanted_round::game::Phase::Summary
                     && last_scene[index] == Some(scene)
                     && !visible
@@ -910,6 +913,7 @@ fn main() -> ! {
                 let result_partial = result_retained
                     && result_update != wanted_round::feature_result::Update::Full;
                 let partial = animated
+                    && !app.result_transition.active()
                     && !matches!(
                         app.game.phase,
                         wanted_round::game::Phase::Intro | wanted_round::game::Phase::Summary
@@ -922,8 +926,10 @@ fn main() -> ! {
                 // Admission is recorded only after the typed asset routes
                 // succeed; rejected buffers are never producer frames.
                 let same_game = scene.0 == wanted_round::app::Screen::Game
+                    && !scene.4.active()
                     && last_scene[index].is_some_and(|p| {
                         p.0 == scene.0 && p.1 == scene.1 && p.2 != wanted_round::game::Phase::Intro
+                            && !p.4.active()
                     })
                     && scene.2 != wanted_round::game::Phase::Intro
                     && scene.2 != wanted_round::game::Phase::Summary
@@ -965,9 +971,9 @@ fn main() -> ! {
                             // Restore footer labels over source effect overflow.
                             canvas.draw_hud(&app);
                         } else if same_game {
-                            canvas.draw_game_with_effects(&app, now, effects)
+                            canvas.draw_game_raw_with_effects(&app, now, effects)
                         } else {
-                            canvas.draw_with_effects(&app, now, effects)
+                            canvas.draw_raw_with_effects(&app, now, effects)
                         }
                     };
                     if let Some(owner) = reels.as_mut() {
@@ -1000,6 +1006,8 @@ fn main() -> ! {
                             });
                         }
                     }
+                    Canvas { pixels: frame.pixels(), data: assets, sprites: Some(sprites) }
+                        .finish_scene_transition(&app, now, || sound.pump());
                     render_us = start.elapsed().as_micros();
                     sound.pump();
                     let update = if result_partial {

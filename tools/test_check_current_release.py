@@ -27,6 +27,57 @@ class Overlay(checker.Evidence):
 
 
 class ReleaseEvidenceTests(unittest.TestCase):
+    def compiled_preview(self):
+        current = copy.deepcopy(self.current)
+        app = current['firmware']['sha256']
+        install_path, native_path = 'test/compiled-install.json', 'test/compiled-native.json'
+        install = dict(compiled=True, installed=False, readback_verified=False,
+                       status='compiled_only', new_sha256=app)
+        native = dict(passed=False, status='not_run', app_sha256=app,
+                      reason='Device disconnected; user requested offline progress')
+        current['acceptance_profile'] = 'compiled-preview-v1'
+        current['installation'].update(installed=False, readback_verified=False, evidence=install_path)
+        current['checks']['native'].update(passed=False, status='not_run', evidence=native_path)
+        files = {install_path:json.dumps(install).encode(), native_path:json.dumps(native).encode()}
+        current['evidence_sha256'].update({p:hashlib.sha256(v).hexdigest() for p,v in files.items()})
+        return current, files
+
+    def test_compiled_preview_is_explicitly_uninstalled_and_has_no_native_pass(self):
+        current, files = self.compiled_preview()
+        result = self.check(Overlay(self.evidence, files), current)
+        self.assertFalse(result['matching_native_evidence'])
+        self.assertFalse(result['recorded_installation'])
+        self.assertEqual(result['recorded_device_version'], self.current['latest_device']['version'])
+
+    def test_compiled_preview_cannot_claim_readback_or_installation(self):
+        for key in ['installed','readback_verified']:
+            current, files = self.compiled_preview()
+            current['installation'][key] = True
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'installation claims mismatch'):
+                self.check(Overlay(self.evidence, files), current)
+
+    def test_compiled_preview_cannot_relabel_a_failed_native_run_as_not_run(self):
+        current, files = self.compiled_preview()
+        path = current['checks']['native']['evidence']
+        native = json.loads(files[path]); native['status'] = 'failed'
+        files[path] = json.dumps(native).encode()
+        current['evidence_sha256'][path] = hashlib.sha256(files[path]).hexdigest()
+        with self.assertRaisesRegex(ValueError, 'native claims mismatch'):
+            self.check(Overlay(self.evidence, files), current)
+
+    def test_compiled_preview_requires_exact_profile_and_matching_app(self):
+        for change in ['profile','app','native_pass']:
+            current, files = self.compiled_preview()
+            if change == 'profile': current['acceptance_profile'] = 'unknown-preview'
+            elif change == 'native_pass': current['checks']['native']['passed'] = True
+            else:
+                path = current['checks']['native']['evidence']
+                native = json.loads(files[path]); native['app_sha256'] = '0'*64
+                files[path] = json.dumps(native).encode()
+                current['evidence_sha256'][path] = hashlib.sha256(files[path]).hexdigest()
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.check(Overlay(self.evidence, files), current)
+
     @classmethod
     def setUpClass(cls):
         cls.evidence = checker.Evidence(checker.ROOT)

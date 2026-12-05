@@ -111,7 +111,7 @@ fn autoplay_keeps_presentation_gates_without_the_25_second_idle_click_wait() {
     app.game.round_win = 100;
     app.start_autoplay(AUTO_INFINITE);
     let wait = autoplay_presentation_ms(Mode::Train, Phase::Summary).unwrap();
-    assert_eq!(wait, 3_250);
+    assert_eq!(wait, 2_750);
     app.tick(wait - 1);
     assert_eq!(app.game.phase, Phase::Summary);
     app.tick(wait);

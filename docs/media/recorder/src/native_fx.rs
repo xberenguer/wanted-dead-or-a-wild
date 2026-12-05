@@ -140,5 +140,5 @@ pub fn draw_with_sticky(
         data,
         sprites: None,
     }
-    .draw_with_effects(app, now, &mut frame);
+    .draw_raw_with_effects(app, now, &mut frame);
 }

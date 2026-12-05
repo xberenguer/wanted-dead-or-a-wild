@@ -1,0 +1,14 @@
+{
+  "client_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "scope": "Unchanged original1.75.1 Uc scene-return body and TweenConfig; source callback/tween observations, not GPU or server outcomes",
+  "functions": {
+    "return_to_base": {
+      "source": "function Uc(e,s,a,r,l,t){return G.async(function(i){e.removeScene(\"featureSplash\"),Oc(l,0,.5),t(.5).handle(function(){hacksawCasino.PubSub.getChannel(\"game\").publish(\"enterMode\",{gameMode:\"base\"}),a.gameMode=\"base\",hacksawCasino.PubSub.getChannel(\"casino\").publish(\"gameRoundCompleted\");var e=r.reelActor.get_revealActions(),t=(r.reelActor.setRevealMode(\"default\"),r.reelActor.owner._compMap),n=null!=t?t.h[kd.BASE_NAME]:null;e.setReel(\"default\",null,(n instanceof kd?n:null).currentGrid),((n=null!=(t=s.reelBg._compMap)?t.h[Sa.BASE_NAME]:null)instanceof Sa?n:null).setTile(th.images.reel_bg,1.6),((n=null!=(t=s.background._compMap)?t.h[ha.BASE_NAME]:null)instanceof ha?n:null).swapBackground(th.images.bg_main);n=null!=(t=s.reelBg._compMap)?t.h[Sa.BASE_NAME]:null;z.colorTo((n instanceof Sa?n:null).object,new ye(ve.fromBacking(new be(null,null,null,1)),null,null,0,null,null,null,null,null,null,null));n=null!=(t=r.reelActor.owner._compMap)?t.h[J_.BASE_NAME]:null;z.colorTo((n instanceof J_?n:null).object,new ye(ve.fromBacking(new be(null,null,null,1)),null,null,0,null,null,null,null,null,null,null)),Oc(l,1,.5),i(null)})})}",
+      "sha256": "0830786825233726d9586c9023aae348b92bf042baf772bd377f5e15f8982675"
+    },
+    "tween_config": {
+      "source": "function(e,t,n,i,s,a,r,l,o,h,u){this.onRepeat=null,this.onUpdate=null,this.repeat=!1,this.curveDuration=null,this.relative=!1,this.curve=function(e){return e},this.time=0,this.duration=1,this.delay=0,this.from=null,(this.to=null)!=e&&(this.to=e),null!=t&&(this.from=t),null!=n&&(this.delay=n),null!=i&&(this.duration=i),null!=s&&(this.time=s),null!=a&&(this.curve=a),null!=r&&(this.relative=r),null!=l&&(this.curveDuration=l),null!=o&&(this.repeat=o),null!=h&&(this.onUpdate=h),null!=u&&(this.onRepeat=u)}",
+      "sha256": "99268dabfa07d42c6d258923466a56d95b76db21889dea187d7c14159e3a9f89"
+    }
+  }
+}

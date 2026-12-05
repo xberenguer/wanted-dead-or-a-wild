@@ -169,6 +169,41 @@ def check_record(evidence, current, match_source):
     return check_media_and_build(evidence, current, match_source)
 
 
+def check_acceptance(evidence, current):
+    """Validate the declared level; a compiled preview never becomes a device pass."""
+    app = current['firmware']['sha256']
+    install = evidence.json(current['installation']['evidence'])
+    native = evidence.json(current['checks']['native']['evidence'])
+    profile = current.get('acceptance_profile', 'installed-preview-v1')
+    if profile == 'compiled-preview-v1':
+        require(current['channel'] == 'development preview'
+                and current['installation']['installed'] is False
+                and current['installation']['readback_verified'] is False
+                and install.get('compiled') is True
+                and install.get('installed') is False
+                and install.get('readback_verified') is False
+                and install.get('status') == 'compiled_only'
+                and install.get('new_sha256') == app,
+                'Compiled preview installation claims mismatch')
+        require(current['checks']['native']['passed'] is False
+                and current['checks']['native'].get('status') == 'not_run'
+                and native.get('passed') is False
+                and native.get('status') == 'not_run'
+                and bool(native.get('reason'))
+                and native.get('app_sha256') == app,
+                'Compiled preview native claims mismatch')
+        return False
+    require(profile == 'installed-preview-v1', 'Unknown acceptance profile')
+    require(current['installation']['installed'] is True
+            and current['installation']['readback_verified'] is True
+            and install['installed'] is True and install['readback_verified'] is True
+            and install['new_sha256'] == app, 'Installed image mismatch')
+    require(current['checks']['native']['passed'] is True
+            and native['passed'] is True and native['app_sha256'] == app,
+            'Native evidence mismatch')
+    return True
+
+
 def check_media_and_build(evidence, current, match_source):
     version = current['version']
     firmware = current['firmware']
@@ -177,12 +212,7 @@ def check_media_and_build(evidence, current, match_source):
     require(re.fullmatch(r'[0-9a-f]{64}', firmware['sha256']) is not None,
             'Invalid firmware hash')
     require(0 < firmware['bytes'] <= firmware['app_limit_bytes'], 'Invalid app size')
-    install = evidence.json(current['installation']['evidence'])
-    require(install['installed'] and install['readback_verified']
-            and install['new_sha256'] == firmware['sha256'], 'Installed image mismatch')
-    native = evidence.json(current['checks']['native']['evidence'])
-    require(native['passed'] and native['app_sha256'] == firmware['sha256'],
-            'Native evidence mismatch')
+    native_passed = check_acceptance(evidence, current)
     require(current['checks']['host']['passed'] and current['checks']['standalone']['passed'],
             'Missing host checks')
     host = evidence.json(current['checks']['host']['evidence'])
@@ -257,7 +287,10 @@ def check_media_and_build(evidence, current, match_source):
                 and hashlib.sha256(payload).hexdigest() == firmware['sha256'], 'Local firmware mismatch')
     device_version = check_development(evidence, current['latest_device']) if 'latest_device' in current else None
     return {'version': version, 'firmware_sha256': firmware['sha256'],
-            'matching_native_evidence': True, 'capture_count': len(gallery['captures']),
+            'matching_native_evidence': native_passed,
+            'acceptance_profile': current.get('acceptance_profile', 'installed-preview-v1'),
+            'recorded_installation': current['installation']['installed'],
+            'capture_count': len(gallery['captures']),
             'host_animations': len(animations), 'local_firmware_checked': image.exists(),
             'recorded_source_checked': True, 'working_source_checked': match_source,
             'recorded_device_version': device_version, 'live_device_checked': False}

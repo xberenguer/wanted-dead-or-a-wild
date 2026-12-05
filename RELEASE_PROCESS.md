@@ -26,6 +26,9 @@ README and the gameplay guide link this pointer. Captures keep their own build/v
 
 Before publication, also run `python3 tools/check_current_release.py --match-source`. This requires both working Cargo versions and every recorded build source file to match the published record being prepared. It intentionally refuses a v0.2.7 working tree while `current.json` still publishes v0.2.5. Passing the default historical-evidence check is not publication admission. Refresh the showcase manifest and recordings for each publication checkpoint; no old GIF is relabelled as a newer build.
 
+
+A user-requested offline checkpoint may publish a **compiled-only development preview** using `acceptance_profile: compiled-preview-v1`. Its installation/readback flags must both be false. Its native record must explicitly say `passed:false`, `status:not_run`, the matching app hash and why no device checks ran. A failed hardware run cannot be relabelled not-run. Preserve the separate latest-device pointer and its historical acceptance. The release checker returns `matching_native_evidence:false` for this profile. This records an uninstalled candidate; it does not satisfy hardware or full-fidelity acceptance. Ordinary installed-preview records retain all existing readback/native requirements.
+
 `release/wanted-waveshare.bin` currently names the **frozen v0.2.4 rollback image**, SHA256 `12984dbad78d19526146ef2b7cec5b21670e8be51e2614e2064f9c0b00edccd8`. It is not the latest development image. Never select an upload merely by this generic filename. Release attachments need explicit version/build names, hashes and matching metadata.
 
 ## Before each publication

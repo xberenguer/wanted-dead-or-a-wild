@@ -58,7 +58,7 @@ fn zero_and_positive_results_leave_at_their_own_presentation_deadline() {
             app.game.since = u32::MAX - 1000;
             app.start_autoplay(AUTO_INFINITE);
             let deadline = autoplay_result_ms(amount);
-            assert_eq!(deadline, if amount == 0 { 1750 } else { 3250 });
+            assert_eq!(deadline, if amount == 0 { 1250 } else { 2750 });
             let balance = app.game.credits;
             app.tick(app.game.since.wrapping_add(deadline - 1));
             assert_eq!(app.game.phase, Phase::Summary);
