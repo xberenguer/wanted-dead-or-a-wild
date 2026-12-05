@@ -26,11 +26,22 @@ pub struct Capture {
     pub packets: Vec<(sampler::Packet, Name, bool)>,
     pub camera: sampler::Camera,
     pub keys: Vec<sampler::Key>,
+    pub holder_states: Vec<(Symbol, wanted_round::reel_objects::ObjectState)>,
+    pub ancestor: Affine,
 }
+#[allow(dead_code)]
 pub fn capture() -> Capture {
+    capture_where(false)
+}
+#[allow(dead_code)]
+pub fn capture_winning() -> Capture {
+    capture_where(true)
+}
+fn capture_where(require_win: bool) -> Capture {
     let data = include_bytes!("../../assets/wanted-assets.bin").as_slice();
     for seed in 1..=40 {
-        let mut app = App::fresh_boot(seed, None);assert!(app.open_credits(0));
+        let mut app = App::fresh_boot(seed, None);
+        assert!(app.open_credits(0));
         for _ in 0..5 {
             app.large_button(false, 0)
         }
@@ -84,6 +95,9 @@ pub fn capture() -> Capture {
             }
         }
         let Some(now) = chosen else { continue };
+        if require_win && app.game.last_win == 0 {
+            continue;
+        }
         let before = (
             app.game.rng,
             app.game.credits,
@@ -129,12 +143,14 @@ pub fn capture() -> Capture {
         ancestor.rows[0][3] = 0.01;
         ancestor.rows[1][3] = -0.07;
         let mut packets = Vec::new();
+        let mut holder_states = Vec::new();
         for handle in model.freeze_visible().cells.into_iter().flatten() {
             let s = model.state(handle).unwrap();
             let Some(name) = symbol_catalog::native(s.kind) else {
                 continue;
             };
             let symbol = Symbol(handle.key());
+            holder_states.push((symbol, s));
             scene
                 .bind(symbol, Construction::original(name).unwrap())
                 .unwrap();
@@ -175,7 +191,12 @@ pub fn capture() -> Capture {
             fn handles_sticky_foreground(&self) -> bool {
                 true
             }
-            fn draw_backings(&mut self, pixels: &mut [u16; PIXELS], _: &game::Game, _opacity: u8) -> bool {
+            fn draw_backings(
+                &mut self,
+                pixels: &mut [u16; PIXELS],
+                _: &game::Game,
+                _opacity: u8,
+            ) -> bool {
                 let mut target = raster::Rgb565::new(pixels, [466, 466]).unwrap();
                 for key in self.keys {
                     let (packet, name, stenciled) = self
@@ -381,6 +402,8 @@ pub fn capture() -> Capture {
             packets,
             camera,
             keys,
+            holder_states,
+            ancestor,
         };
     }
     panic!("No supported genuine paid snapshot");

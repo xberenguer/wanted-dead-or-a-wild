@@ -1,0 +1,52 @@
+{
+  "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "functions": {
+    "init": {
+      "source": "function(e,t){null==t&&(r=e.get_x(),i=e.get_y(),s=e.get_z(),a=ve.fromVector4(new Y(r=null==r?0:r,i=null==i?0:i,s=null==s?0:s,1)),n=e.getRotationQuat().toEuler(),r=e.get_scaleX(),i=e.get_scaleY(),s=e.get_scaleZ(),t=new Qt(a,ve.fromVector4(new Y(r=null==r?0:r,i=null==i?0:i,s=null==s?0:s,1)),ve.fromVector3(n),ve.fromVector4(new Y(1,1,1,1))));var n,i,s,a=e.position,r=ve.toVector4(t.pos),a=(a.x=r.x,a.y=r.y,a.z=r.z,a.w=r.w,e.rotation),r=ve.toVector4(t.rotation),a=(a.x=r.x,a.y=r.y,a.z=r.z,a.w=r.w,e.scaling),r=ve.toVector4(t.scale),a=(a.x=r.x,a.y=r.y,a.z=r.z,a.w=r.w,e.color),r=ve.toVector4(t.color);a.x=r.x,a.y=r.y,a.z=r.z,a.w=r.w,e.home=t}",
+      "utf8_offset": 189478,
+      "sha256": "c6e86fe71822cd3f5e33e014b2c0c743094b06bf710f23fa22b3930d6e5bd929"
+    },
+    "update": {
+      "source": "function(e,t){var n,i,s;if(Nt.update(e.position,t)?(e.set_x(e.position.x),e.set_y(e.position.y),e.set_z(e.position.z)):(n=e.position,o=e.get_x(),i=e.get_y(),s=e.get_z(),n.x=null!=o?o:n.x,n.y=null!=i?i:n.y,n.z=null!=s?s:n.z,n.w=n.w),Nt.update(e.rotation,t)?e.setRotation(e.rotation.x,e.rotation.y,e.rotation.z):(h=e.object.getRotationQuat().toEuler(),n=e.rotation,o=h.x,i=h.y,s=h.z,n.x=null!=o?o:n.x,n.y=null!=i?i:n.y,n.z=null!=s?s:n.z,n.w=n.w),Nt.update(e.scaling,t)?(e.set_scaleX(e.scaling.x),e.set_scaleY(e.scaling.y),e.set_scaleZ(e.scaling.z)):(n=e.scaling,o=e.get_scaleX(),i=e.get_scaleY(),s=e.get_scaleZ(),n.x=null!=o?o:n.x,n.y=null!=i?i:n.y,n.z=null!=s?s:n.z,n.w=n.w),Nt.update(e.color,t))for(var a=0,r=e.getMaterials();a<r.length;){var l=r[a];++a,l.mshader.color__.x=e.color.x,l.mshader.color__.y=e.color.y,l.mshader.color__.z=e.color.z,l.mshader.color__.w=e.color.w}else{var o,h=e.getMaterials();null!=(l=null==h?null:h[0])&&(e.color.x=(o=l).mshader.color__.x,e.color.y=o.mshader.color__.y,e.color.z=o.mshader.color__.z,e.color.w=o.mshader.color__.w)}Nt.update(e.custom,t),e.deltaTime=0<t?t:1,e.speedCalculatedThisFrame=!1,e.updateComplete.handlers.invoke(null)}",
+      "utf8_offset": 191379,
+      "sha256": "8c0e1b2c357eac71f0c93b3e49d26253a7aff3d9c91aa8437300dbc94beefeff"
+    },
+    "tween": {
+      "source": "function(a,r){var e;return null==r?new S1(new k1(!1)):((e=G.irreversible(function(t){for(var e=[],n=0;n<r.length;){var i,s=r[n];switch(++n,s._hx_index){case 0:i=Nt.tween(a.position,s.v);break;case 1:i=Nt.tween(a.rotation,s.v);break;case 2:i=Nt.tween(a.scaling,s.v);break;case 3:i=Nt.tween(a.color,s.v);break;case 4:i=Nt.tween(a.custom,s.v)}e.push(i)}z.update(a,0),G.inParallel(e).handle(function(e){z1.nextTime(a.updateComplete).handle(function(){t(-1==e.indexOf(!1))})})})).eager(),e)}",
+      "utf8_offset": 190484,
+      "sha256": "070adcedbfb3edb360c2e1d3f20431f22ed8f5da3b99d0e5b3e943f1f78fc019"
+    },
+    "irreversible": {
+      "source": "function(t){return new I1(function(e){return t(e),null})}",
+      "utf8_offset": 2386973,
+      "sha256": "04c24c607289d67d450d2326f5d584a561365bf68a00b3e4198b1e0c1ebf5dd4"
+    },
+    "set_x": {
+      "source": "function(e){var t=this.object;return t.scaleX!=e&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.scaleX=e}",
+      "utf8_offset": 188724,
+      "sha256": "fb79c2a86792c79053f7f188299754d24f8dcd53771b8e6e2e7685c4d9d6134e"
+    },
+    "set_y": {
+      "source": "function(e){var t=this.object;return t.scaleY!=e&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.scaleY=e}",
+      "utf8_offset": 188849,
+      "sha256": "9e10c393363f78f7522dd13c8d9ff1fc3373f59b28c8b6a4dbdda91ce058e8ff"
+    },
+    "set_z": {
+      "source": "function(e){var t=this.object;return t.scaleZ!=e&&(t.flags|=1,0!=(131072&t.flags))&&(t.flags|=262144),t.scaleZ=e}",
+      "utf8_offset": 188974,
+      "sha256": "127732b54af5381a351b86fc3fcb11117eb7d3f23c408ec129c9fd18fcc906a6"
+    }
+  },
+  "nt": {
+    "path": "../text_tween/source.json",
+    "sha256": "6e0ea69e2bbd0f61d0f0424c5892d342a89dfe41c84400f67ae8d15909ed82c0"
+  },
+  "xd": {
+    "path": "../symbol_tween/source.json",
+    "sha256": "4db37ef7a97fe94d5e8f55c3c9bcece4ea1618aa9fc055e3db84463168243203"
+  },
+  "futures": {
+    "path": "../show_win/source.json",
+    "sha256": "7492356efdfc5aa96d33bfee718156a3ed3194c2e58f44a227b855193f344be0"
+  }
+}

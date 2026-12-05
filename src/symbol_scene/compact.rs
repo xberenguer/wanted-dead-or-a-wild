@@ -27,7 +27,11 @@ impl Value for Node {
 }
 impl Value for Surface {
     fn same(&self, b: &Self) -> bool {
-        self.tiles == b.tiles
+        self.color
+            .iter()
+            .zip(b.color)
+            .all(|(a, b)| a.to_bits() == b.to_bits())
+            && self.tiles == b.tiles
             && self.present == b.present
             && self.stencil == b.stencil
             && self
@@ -145,6 +149,7 @@ struct Item {
 }
 #[derive(Clone, Copy)]
 struct Holder {
+    scale: [f64; 3],
     flags: u32,
     first: u32,
 }
@@ -189,7 +194,11 @@ impl<const N: usize, const E: usize, const NS: usize, const MS: usize> Graph<N, 
                 core::ptr::addr_of_mut!((*p).holders)
                     .cast::<Holder>()
                     .add(i)
-                    .write(Holder { flags: 0, first: 0 });
+                    .write(Holder {
+                        scale: [1.; 3],
+                        flags: 0,
+                        first: 0,
+                    });
             }
             for i in 0..E {
                 core::ptr::addr_of_mut!((*p).overlays)
@@ -493,6 +502,7 @@ impl<const N: usize, const E: usize, const NS: usize, const MS: usize> Graph<N, 
             next: 0,
         });
         self.holders[i] = Holder {
+            scale: [1.; 3],
             flags: HOLDER_FLAGS,
             first: id.0,
         };
@@ -830,5 +840,19 @@ impl<const N: usize, const E: usize, const NS: usize, const MS: usize> super::Re
     }
     fn holder_flags(&self, s: Symbol) -> Result<u32, Error> {
         Graph::holder_flags(self, s)
+    }
+}
+
+impl<const N: usize, const E: usize, const NS: usize, const MS: usize> super::targets::Scene
+    for Graph<N, E, NS, MS>
+{
+    fn scale(&self, s: Symbol) -> Result<[f64; 3], Error> {
+        Ok(self.holder(s)?.scale)
+    }
+    fn set_scale(&mut self, s: Symbol, v: [f64; 3]) -> Result<(), Error> {
+        super::targets::valid(v)?;
+        let h = self.holder_mut(s)?;
+        super::targets::update(&mut h.scale, &mut h.flags, v);
+        Ok(())
     }
 }

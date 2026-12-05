@@ -234,6 +234,42 @@ struct Group {
     armed: bool,
     ready: Option<u64>,
 }
+/// Source z.update's scale/color branches. `animated` is Nt.update's return:
+/// true if ANY active/scheduled vector existed at entry, including delays and
+/// the final completing frame. Getters/setters run before object completions.
+/// Implementations must preserve axis w during scale pulls, and keep cached
+/// color unchanged when no material exists. No draw or game clock runs here.
+pub trait Target {
+    type Error;
+    fn scale(&mut self, values: &mut [f64; 4], animated: bool) -> Result<(), Self::Error>;
+    fn color(&mut self, values: &mut [f64; 4], animated: bool) -> Result<(), Self::Error>;
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BoundError<E> {
+    Tween(Error),
+    Target(E),
+}
+impl<E> From<Error> for BoundError<E> {
+    fn from(e: Error) -> Self {
+        Self::Tween(e)
+    }
+}
+struct Unbound;
+impl Target for Unbound {
+    type Error = core::convert::Infallible;
+    fn scale(&mut self, _: &mut [f64; 4], _: bool) -> Result<(), Self::Error> {
+        Ok(())
+    }
+    fn color(&mut self, _: &mut [f64; 4], _: bool) -> Result<(), Self::Error> {
+        Ok(())
+    }
+}
+fn unbound_error(e: BoundError<core::convert::Infallible>) -> Error {
+    match e {
+        BoundError::Tween(e) => e,
+        BoundError::Target(e) => match e {},
+    }
+}
 pub struct Object {
     scale: Vector,
     color: Vector,
@@ -257,8 +293,9 @@ impl Object {
         Ok(out)
     }
     /// External target writes preserve cached from-values of existing tweens.
-    /// Bindings synchronize the real target before begin/advance and write its
-    /// resulting vectors back; draw calls never advance this object.
+    /// This writes the tween wrapper cache directly, not its underlying scene.
+    /// Real bindings must use begin_bound/advance_bound; blindly syncing before
+    /// every update would change delayed starts and inactive-material behavior.
     pub fn sync_state(&mut self, state: State) -> Result<(), Error> {
         if state
             .scale
@@ -310,13 +347,25 @@ impl Object {
         }
         Ok(())
     }
-    fn vectors(&mut self, dt: f64) -> Result<(), Error> {
+    fn vectors_bound<T: Target>(
+        &mut self,
+        dt: f64,
+        target: &mut T,
+    ) -> Result<(), BoundError<T::Error>> {
+        let animated = self.scale.active.len + self.scale.scheduled.len > 0;
         let mut r = Results::new();
         self.scale.update(dt, &mut r);
         self.record(r)?;
+        target
+            .scale(&mut self.scale.values, animated)
+            .map_err(BoundError::Target)?;
+        let animated = self.color.active.len + self.color.scheduled.len > 0;
         let mut r = Results::new();
         self.color.update(dt, &mut r);
         self.record(r)?;
+        target
+            .color(&mut self.color.values, animated)
+            .map_err(BoundError::Target)?;
         loop {
             let Some(i) = self
                 .groups
@@ -329,7 +378,7 @@ impl Object {
                 break;
             };
             if self.event_count == self.events.len() {
-                return Err(Error::Capacity);
+                return Err(Error::Capacity.into());
             }
             let g = self.groups[i].take().unwrap();
             self.events[self.event_count] = Some(Completion {
@@ -343,8 +392,19 @@ impl Object {
     /// Registers all vectors, performs original z.update(0), then arms the
     /// joined future's next updateComplete listener. A zero tween still waits.
     pub fn begin(&mut self, recipe: &[Tween]) -> Result<u32, Error> {
+        self.begin_bound(recipe, &mut Unbound)
+            .map_err(unbound_error)
+    }
+    /// Literal z.tween order: prepare/cancel/enqueue using existing cached
+    /// vectors, eager z.update(0), then arm the new group's update listener.
+    /// Do not pull live fields before enqueueing a new tween.
+    pub fn begin_bound<T: Target>(
+        &mut self,
+        recipe: &[Tween],
+        target: &mut T,
+    ) -> Result<u32, BoundError<T::Error>> {
         if recipe.len() > CAP || recipe.iter().any(|t| !t.valid()) {
-            return Err(Error::Input);
+            return Err(Error::Input.into());
         }
         for (channel, v) in [(Channel::Scale, &self.scale), (Channel::Color, &self.color)] {
             if v.active.len
@@ -352,7 +412,7 @@ impl Object {
                 + recipe.iter().filter(|t| t.channel == channel).count()
                 > CAP
             {
-                return Err(Error::Capacity);
+                return Err(Error::Capacity.into());
             }
         }
         let slot = self
@@ -386,7 +446,7 @@ impl Object {
             );
             self.record(r)?;
         }
-        self.vectors(0.)?;
+        self.vectors_bound(0., target)?;
         self.groups[slot].as_mut().unwrap().armed = true;
         if self.groups[slot].unwrap().remaining == 0 {
             self.ready(slot)?;
@@ -394,10 +454,21 @@ impl Object {
         Ok(id)
     }
     pub fn advance(&mut self, delta: f64) -> Result<(), Error> {
+        self.advance_bound(delta, &mut Unbound)
+            .map_err(unbound_error)
+    }
+    /// Sync live scale/materials in original channel order. Delayed work still
+    /// writes cached vectors; only an empty channel pulls underlying fields.
+    /// A backend error may follow partial writes; discard/repair that frame.
+    pub fn advance_bound<T: Target>(
+        &mut self,
+        delta: f64,
+        target: &mut T,
+    ) -> Result<(), BoundError<T::Error>> {
         if !delta.is_finite() || delta < 0. {
-            return Err(Error::Input);
+            return Err(Error::Input.into());
         }
-        self.vectors(delta)
+        self.vectors_bound(delta, target)
     }
     pub fn next_completion(&mut self) -> Option<Completion> {
         if self.event_count == 0 {
@@ -411,6 +482,9 @@ impl Object {
     }
     pub fn active(&self) -> bool {
         self.groups.iter().any(Option::is_some)
+    }
+    pub fn has_pending_completions(&self) -> bool {
+        self.event_count != 0
     }
 }
 mod recipes;

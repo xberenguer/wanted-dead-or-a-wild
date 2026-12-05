@@ -1,14 +1,21 @@
 //! Diagnostic full Kc.start/body/end integration with actual property players.
-//! Traversal and target identities are explicit host inputs, not native scenes.
+//! Actual retained target transforms/materials, shared players and completion tickets.
+//! Traversal/clock are explicit host inputs; not normal Game or native acceptance.
 use wanted_round::{
     animation_starts as ast, presentation_instances as pi,
     presentation_marks::Marks,
     presentation_timers::{Cursor, TimerPool},
     renderer_admission as ra,
     symbol_animation::Symbol,
-    symbol_tween as st,
-    text_tween::{Object, State},
-    tween_ends as te, tween_presentation as tp,
+    symbol_animation::{Name, Scene as _},
+    symbol_scene::{
+        self as ss, Construction,
+        targets::{
+            Scene as _,
+            pool::{Pool, Ticket},
+        },
+    },
+    symbol_tween as st, tween_ends as te, tween_presentation as tp,
     win_key::Key,
     win_sequence::SummaryBehavior,
 };
@@ -30,7 +37,7 @@ struct Cell {
     id: tp::Cell,
     role: Role,
     symbol: Symbol,
-    group: Option<u32>,
+    group: Option<Ticket>,
     listening: bool,
     ready: bool,
 }
@@ -42,7 +49,8 @@ struct Runtime {
     marks: Box<Marks<2>>,
     timers: TimerPool<128, 147>,
     callbacks: Vec<Timer>,
-    objects: [Object; 2],
+    scene: Box<ss::Graph<2, 0>>,
+    players: Box<Pool<2, 2>>,
     cells: Vec<Cell>,
     handles: Vec<pi::Handle>,
     groups: Vec<ast::Group>,
@@ -68,6 +76,23 @@ impl Runtime {
         Starts::initialize(&mut a).unwrap();
         let mut m = Box::<Marks<2>>::new_uninit();
         Marks::initialize(&mut m).unwrap();
+        let mut sm = Box::<ss::Graph<2, 0>>::new_uninit();
+        let scene = ss::Graph::initialize(&mut sm).unwrap();
+        let mut pm = Box::<Pool<2, 2>>::new_uninit();
+        let players = Pool::initialize(&mut pm).unwrap();
+        for symbol in [Symbol(1), Symbol(2)] {
+            let e = scene
+                .bind(symbol, Construction::original(Name(0)).unwrap())
+                .unwrap();
+            scene.set_scale(symbol, [0.8, 1.2, 1.]).unwrap();
+            scene
+                .material_mut(e)
+                .unwrap()
+                .set_color([0.2, 0.5, 0.7, 0.9])
+                .unwrap();
+            players.register(symbol, scene).unwrap();
+            players.advance(symbol, 0., scene).unwrap();
+        }
         Self {
             owner: unsafe { o.assume_init() },
             flow: unsafe { f.assume_init() },
@@ -76,13 +101,8 @@ impl Runtime {
             marks: unsafe { m.assume_init() },
             timers: TimerPool::new(),
             callbacks: vec![],
-            objects: core::array::from_fn(|_| {
-                Object::with_state(State {
-                    scale: [0.8, 1.2, 1., 1.],
-                    color: [0.2, 0.5, 0.7, 0.9],
-                })
-                .unwrap()
-            }),
+            scene: unsafe { sm.assume_init() },
+            players: unsafe { pm.assume_init() },
             cells: vec![],
             handles: vec![],
             groups: vec![],
@@ -286,11 +306,15 @@ impl Runtime {
         }
     }
     fn drain_completions(&mut self, target: usize) {
-        while let Some(done) = self.objects[target].next_completion() {
+        while let Some(done) = self
+            .players
+            .next_completion(Symbol(target as u16 + 1))
+            .unwrap()
+        {
             let i = self
                 .cells
                 .iter()
-                .position(|c| c.symbol.0 as usize == target + 1 && c.group == Some(done.group))
+                .position(|c| c.symbol.0 as usize == target + 1 && c.group == Some(done.ticket))
                 .unwrap();
             self.cells[i].ready = true;
             if self.cells[i].listening {
@@ -320,7 +344,10 @@ impl Runtime {
                     batch,
                 } => {
                     let index = target.0 as usize - 1;
-                    let group = self.objects[index].begin(batch.as_slice()).unwrap();
+                    let group = self
+                        .players
+                        .begin(Symbol(index as u16 + 1), batch.as_slice(), &mut *self.scene)
+                        .unwrap();
                     self.cells[cell.value() as usize - 1].group = Some(group);
                     self.drain_completions(index);
                     let playback = if self.cells[cell.value() as usize - 1].ready {
@@ -443,9 +470,12 @@ impl Runtime {
                 }
             }
         }
-        for target in 0..self.objects.len() {
-            self.objects[target].advance(dt).unwrap();
-            self.drain_completions(target)
+        for target in 0..2 {
+            self.players
+                .advance(Symbol(target as u16 + 1), dt, &mut *self.scene)
+                .unwrap();
+            self.drain_completions(target);
+            self.players.park(Symbol(target as u16 + 1)).unwrap();
         }
     }
     fn verify_release(&mut self) {
@@ -481,7 +511,7 @@ fn pulse_override_opens_gate_before_show_but_empty_end_waits_for_actual_updates(
     assert!(r.early_gate);
     let v = r.owner.view(h).unwrap();
     assert!(v.gate && !v.gate_alive && v.end_waiting && !v.shown && !v.complete);
-    assert!(r.objects.iter().any(Object::active));
+    assert!(r.players.active_players() > 0);
     let mut saw_end_wait = false;
     for _ in 0..80 {
         r.tick(0.016);
@@ -502,11 +532,11 @@ fn pulse_override_opens_gate_before_show_but_empty_end_waits_for_actual_updates(
         6,
         "end visits aliases without start deduplication"
     );
-    for o in &r.objects {
-        let s = o.state();
+    for symbol in [Symbol(1), Symbol(2)] {
+        let s = r.players.state(symbol).unwrap();
         assert_eq!(s.scale, [0.8, 1.2, 1., 1.]);
         assert_eq!(s.color, [1., 1., 1., 0.9]);
-        assert!(!o.active())
+        assert!(r.players.park(symbol).unwrap())
     }
     r.verify_release();
 }
@@ -516,7 +546,7 @@ fn overlapping_full_duel_classes_share_real_targets_and_keep_independent_tails()
     r.start(12);
     r.start(13);
     assert_eq!(r.cells.len(), 4);
-    assert_eq!(r.objects.len(), 2);
+    assert_eq!(r.players.active_players(), 2);
     let h = r.handles.clone();
     for _ in 0..50 {
         r.tick(0.016)
@@ -526,15 +556,15 @@ fn overlapping_full_duel_classes_share_real_targets_and_keep_independent_tails()
         !r.owner.view(h[1]).unwrap().complete,
         "late glow has its own actual property future"
     );
-    assert!(r.objects.iter().any(Object::active));
+    assert!(r.players.active_players() > 0);
     for _ in 0..130 {
         r.tick(0.016)
     }
     assert!(h.iter().all(|&h| r.owner.view(h).unwrap().complete));
     assert_eq!(r.cells.len(), 12);
-    for o in &r.objects {
-        assert_eq!(o.state().color, [1., 1., 1., 0.9]);
-        assert!(!o.active())
+    for symbol in [Symbol(1), Symbol(2)] {
+        assert_eq!(r.players.state(symbol).unwrap().color, [1., 1., 1., 0.9]);
+        assert!(r.players.park(symbol).unwrap())
     }
     r.verify_release();
 }
@@ -556,10 +586,10 @@ fn every_global_color_tween_uses_real_selection_properties_and_null_end() {
         assert!(r.owner.view(h).unwrap().complete);
         assert_eq!(r.cells.len(), 2, "null end has no cell traversal");
         let rgb = if (122..=124).contains(&reg) { 0.3 } else { 1. };
-        for o in &r.objects {
-            assert_eq!(o.state().color, [rgb, rgb, rgb, 0.9]);
-            assert_eq!(o.state().scale, [0.8, 1.2, 1., 1.]);
-            assert!(!o.active())
+        for symbol in [Symbol(1), Symbol(2)] {
+            assert_eq!(r.players.state(symbol).unwrap().color, [rgb, rgb, rgb, 0.9]);
+            assert_eq!(r.players.state(symbol).unwrap().scale, [0.8, 1.2, 1., 1.]);
+            assert!(r.players.park(symbol).unwrap())
         }
         r.verify_release();
     }

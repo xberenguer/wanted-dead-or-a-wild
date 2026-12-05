@@ -54,6 +54,28 @@ pub fn packet<E>(
 ) -> Result<raster::Stats, Error<E>> {
     packet_impl::<false, E>(packet, camera, inputs, globals, state, pixel, sink)
 }
+/// Bound static/tile material path with no preceding non-white color stage.
+/// Apply the actual current material Color uniform through the shader's
+/// incoming pixelColor; the texture stage performs its original RGBA multiply.
+/// This is not admission for additional unexecuted linked shaders/pass tests.
+pub fn packet_material<E>(
+    packet: &sampler::Packet,
+    camera: sampler::Camera,
+    inputs: &[Input<'_, '_>],
+    globals: shader::Globals,
+    state: raster::State,
+    sink: impl FnMut(&raster::Fragment, Color) -> Result<(), E>,
+) -> Result<raster::Stats, Error<E>> {
+    packet_impl::<false, E>(
+        packet,
+        camera,
+        inputs,
+        globals,
+        state,
+        |_| Ok(packet.surface.color()),
+        sink,
+    )
+}
 /// Experimental opt-in sampler. Native measurements show a gain on certified
 /// coordinates and substantial overhead at uncertain boundaries; use only with
 /// workload evidence. The ordinary packet entry retains reference sampling.
@@ -168,7 +190,8 @@ pub fn packet_white_regions<E>(
     mut sink: impl FnMut(usize, usize, art::Packed) -> Result<(), E>,
 ) -> Result<RegionStats, Error<E>> {
     use raster::{DrawError, mapping::Plan};
-    if !packet.pass.depth_always
+    if packet.surface.color() != [1.; 4]
+        || !packet.pass.depth_always
         || packet.surface.diffuse(0) != Some(input.mapping.tile)
         || packet.surface.diffuse(1).is_some()
         || input.image.tile() != input.mapping.tile
@@ -238,7 +261,8 @@ pub fn packet_blend_white_regions(
     mut poll: impl FnMut(),
 ) -> Result<RegionStats, Error<raster::Error>> {
     use raster::{DrawError, mapping::Plan};
-    if packet.pass != super::INITIAL_PASS
+    if packet.surface.color() != [1.; 4]
+        || packet.pass != super::INITIAL_PASS
         || packet.surface.stencil.is_some()
         || packet.surface.diffuse(0) != Some(input.mapping.tile)
         || packet.surface.diffuse(1).is_some()

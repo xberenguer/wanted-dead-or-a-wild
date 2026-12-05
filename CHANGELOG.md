@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.2.27 — live symbol transform/material binding (local source integration)
+
+- Bind original scale/color property updates to retained symbol transforms and current attached-child materials. Keep initialization white, delayed cached writes, idle first-material reads and real completion snapshots in source order; never blindly copy live properties before enqueueing.
+- Retain material colour per actual scene element in both dense and compact graphs. Draw bound scale through the existing source sampler and colour through the static/tile shader path. Reject tinted packets from white-only fast paths before any output.
+- Add a bounded shared active-player pool with persistent inactive caches, full symbol/epoch/group completion tickets and no active eviction. Keep completion-pending players pinned; poison failed material writes rather than reporting a partial frame as successful.
+- Match120 original cases/21,720 states/150 callback snapshots on both graph backends with direct and pooled players. Exercise capacity exhaustion, zero-duration update waits, idle cache pulls and reused group IDs across wrapper reconstruction. Keep old text/symbol goldens unchanged.
+- Connect the existing common start/body/end integration tests to actual retained scene targets and pooled property players, including overlapping full-Duel tails, aliased end visits and all seven global colour classes.
+- Add a reproducible host rendering diagnostic over a genuine paid-round snapshot using its local union win mask. Prove geometry, material and pixel changes, exact restored frames and draw-only behavior without changing money/RNG. Its explicitly dispatched recipes/clock are not normal Game or original phase sequencing.
+- Normal Game still does not call this source presentation pipeline; legacy award timeout/highlight sequencing remains. No27 flash, device FPS/audio acceptance or publication; public20 remains historical and the next regular GitHub checkpoint is30. Payout/entropy sources are unchanged.
+
 ## v0.2.26 — original tween bodies and shared start joins (local source integration)
 
 - Port xd.presentSymbol over the actual keyed instance owner: current-map lookup, original metrics, delayed publication, activation/target lookup, actual tween-return readiness and independent deactivation/completion. Preserve late publications and original Win arguments after equal-key replacement.

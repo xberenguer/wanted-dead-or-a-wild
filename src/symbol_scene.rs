@@ -60,8 +60,22 @@ pub struct Surface {
     heights: [f64; 2],
     present: u8,
     pub stencil: Option<u32>,
+    color: [f64; 4],
 }
 impl Surface {
+    /// Actual material Color uniform. It may exceed1 during original flashes;
+    /// retain precision until the linked shader/color conversion executes.
+    pub fn color(&self) -> [f64; 4] {
+        self.color
+    }
+    pub fn set_color(&mut self, color: [f64; 4]) -> Result<(), Error> {
+        if color.into_iter().any(|v| !v.is_finite()) {
+            return Err(Error::Input);
+        }
+        self.color = color;
+        Ok(())
+    }
+
     pub fn new(tile: Option<Tile>, width: Option<f64>, height: Option<f64>) -> Self {
         let mut s = Self {
             tiles: [tile, None],
@@ -69,6 +83,7 @@ impl Surface {
             heights: [0.; 2],
             present: 0,
             stencil: None,
+            color: [1.; 4],
         };
         s.set_width(0, width);
         s.set_height(0, height);
@@ -151,6 +166,7 @@ struct Item {
 }
 #[derive(Clone, Copy)]
 struct Holder {
+    scale: [f64; 3],
     flags: u32,
     first: u32,
     last: u32,
@@ -269,6 +285,7 @@ impl<const N: usize, const E: usize> Graph<N, E> {
             next: 0,
         });
         self.holders[i] = Some(Holder {
+            scale: [1.; 3],
             flags: HOLDER_FLAGS,
             first: 0,
             last: 0,
@@ -530,8 +547,10 @@ pub mod shader;
 
 pub mod art;
 
-pub mod raster;
 pub mod paint;
+pub mod raster;
 
 /// Experimental captured software-GPU arithmetic; not live Game rendering.
 pub mod gpu_profile;
+
+pub mod targets;
