@@ -5,6 +5,7 @@
 - Build128 RGB565 channel lookup entries once per frame, replacing repeated multiplication/division at each pixel. Fuse scene dimming and the circular mask while preserving protected money/free-spin HUD areas and audio-poll cadence. Add no framebuffer or persistent allocation.
 - Preserve the v0.2.21 fade artwork, actor ordering, clocks and pixels. Compare every RGB565 color at every reachable transition coefficient, full-frame transition boundaries and48 complete frames against frozen v0.2.21 production code. All708 Rust tests pass.
 - On this Mac, complete result-exit and Base-restoration frames use41.72% and38.97% less CPU time; pre-result actor fades use14.02% less. The number-count update shows no material improvement. These are host measurements, not device FPS or a30FPS claim. [Method and raw timings](docs/evidence/v0.2.22-fade-cost/host-timing.json).
+- Compile normal5,087,600byte firmware with614,032bytes of OTA0 space remaining. Preserve matching app/ELF/receipt and all124 verified test executables. A fresh continuous126-frame two-VS result/auto-return recording is byte-identical to21. Clear stopped caches only after verification.
 - Remains local until the regular v0.2.30 checkpoint. Hardware/optical/audio acceptance and full ordinary-win/feature presentation remain unfinished. Device disconnection does not block source, build or host-preview work.
 
 ## v0.2.21 — separated result-entry actors (local development)

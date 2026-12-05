@@ -1,0 +1,21 @@
+{
+  "scope": "compiled ELF section sizes; no native stack/PSRAM acceptance",
+  "sections": {
+    ".data": {
+      "v21": 9588,
+      "v22": 9588
+    },
+    ".bss": {
+      "v21": 189644,
+      "v22": 189644
+    },
+    ".rodata": {
+      "v21": 4560076,
+      "v22": 4560188
+    },
+    ".text": {
+      "v21": 498633,
+      "v22": 500005
+    }
+  }
+}

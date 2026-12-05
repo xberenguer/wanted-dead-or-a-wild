@@ -1,0 +1,28 @@
+{
+  "version": "0.2.22",
+  "source": {
+    "commit": "bf707dddb3d5820e4ffc3fdf99f1570992129fc3",
+    "fingerprints": "release/wanted-waveshare-v0.2.22.build.json"
+  },
+  "firmware": {
+    "sha256": "c467ff3a28ddc73da2f681314975716e709ef85e6b846fbd211f6923b3808003",
+    "bytes": 5087600,
+    "elf_sha256": "e6ba6c46902a63cd86247948bbb8ed6778dd0cef452143aef87911ee36882cdd"
+  },
+  "compiled": true,
+  "installed": false,
+  "native_status": "not_run",
+  "host_tests": 708,
+  "test_executables": 124,
+  "host_executable_archive_sha256": "f670a772726f1131618d2f977fdf05e8a8f97949c65d056cb1edc0249a734bfe",
+  "host_test_log_sha256": "48640f22a05ef017280c404bc27f619392b08966d481a6441bea59adcd72e94f",
+  "host_test_bound_checks": {
+    "passed": true,
+    "stopped_for_disk": false,
+    "minimum_free_bytes": 8341667840
+  },
+  "recording_matches_v21_byte_for_byte": true,
+  "recording_sha256": "6aa3f9cc0c8236be6b4c7b9e22717b4ff91c7bf69e77ac8aa67ab03feab64819",
+  "unchanged_prior_checks": "v21 standalone40/source-tool27/release-verifier18 are historical, not new22 runs",
+  "goal": "active; complete live source gameplay/graphics/audio/physical acceptance unfinished"
+}

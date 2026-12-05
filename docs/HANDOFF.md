@@ -1,4 +1,16 @@
-# Active local development — v0.2.21 result-entry actors
+# Active local development — v0.2.22 exact fade optimization
+
+Offline work continues under the user's request; give bullet-point changelogs per update. Do not wait for USB, mark the full goal complete, or claim hardware acceptance from host checks. Public20 and last installed18 remain separate historical states. Next publication is30.
+
+Local22 replaces repeated RGB565 arithmetic with128 channel lookup entries and fuses the circular mask into the fade pass. It preserves existing v21 pixels, artwork, source clock, protected HUD/free-spin regions, exact poll cadence and settings/financial state. All708 Rust tests/124 executables pass; exhaustive color/coefficient checks and48 frozen-production21 frames match. On this Mac complete result-exit/Base-restoration frames use41.72%/38.97% less CPU time, and pre-result actor fades use14.02% less. Number updates show no material improvement; all raw samples retained. These are host CPU figures, not device FPS.
+
+Normal22 source `bf707dddb3d5820e4ffc3fdf99f1570992129fc3`; app5,087,600bytes SHA256 `c467ff3a28ddc73da2f681314975716e709ef85e6b846fbd211f6923b3808003`, ELF `e6ba6c46902a63cd86247948bbb8ed6778dd0cef452143aef87911ee36882cdd`; OTA0 spare614,032bytes. `.data`9,588 and `.bss`189,644bytes unchanged. A fresh continuous4.2second natural two-VS Duel/auto-return host capture is byte-identical to21. [Current22 evidence](evidence/v0.2.22-fade-cost/README.md). No USB opened/flash attempted.
+
+Private `work/fade-cost/` contains matched app/ELF/receipt,124-executable archive, logs, frozen21 comparison source/harness, timing samples, current recorder trace/GIF and cleanup evidence. Latest executable archive SHA256 `f670a772726f1131618d2f977fdf05e8a8f97949c65d056cb1edc0249a734bfe`. Four stopped Cargo caches were cleared after verification. The superseded21 host-only archive was removed by exact manifest hash; its manifest/logs/source and all firmware pairs remain. Measured free space after cleanup8.46GiB, below the10GiB target but well above the guarded build floor. Keep cleanup scoped to verified regenerable artifacts.
+
+Next substantive fidelity work is complete ordinary win orchestration/lines/countups; existing source owners are not fully connected to live Game. Remaining Train/Dead cinematics/scenery/audio, source clock/GPU/live scene integration, native motion/tearing/audio and sustained30FPS still need work. No financial or entropy code changed in22, so prior math audits remain historical unchanged-source evidence, not a new probability claim.
+
+## Previous local development — v0.2.21 result-entry actors
 
 The user requests continued work without USB and bullet-point changelogs. Previous goal turn published20 and verified both CIs,20 release attachments,32 media files, the public binary download and the signed live14-payload web-flasher offer. Current goal turn adds actual production source, source/pixel evidence and native-build work; it is progress, not blocked by disconnected hardware. Do not mark the full-fidelity goal complete.
 
