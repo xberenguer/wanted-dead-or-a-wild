@@ -569,3 +569,5 @@ pub mod raster;
 pub mod gpu_profile;
 
 pub mod targets;
+
+pub mod animators;

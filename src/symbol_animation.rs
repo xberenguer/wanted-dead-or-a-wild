@@ -397,6 +397,14 @@ impl<const O: usize, const E: usize, const D: usize, const C: usize, const T: us
             .checked_sub(1)
             .and_then(|i| self.calls[i].map(|c| c.scope))
     }
+    /// The live call's actual owner, including a resumed outer call after
+    /// cross-object reentry. Catalog selection must follow this owner.
+    pub fn scope_symbol(&self, s: Scope) -> Result<Symbol, Error> {
+        if self.current_call() != Some(s) {
+            return Err(Error::Scope);
+        }
+        Ok(self.calls[self.len - 1].as_ref().unwrap().symbol)
+    }
     fn put_done(&mut self, s: Symbol, n: Name, f: Future) -> Result<(), Error> {
         let i = self
             .done

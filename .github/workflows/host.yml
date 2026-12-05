@@ -77,6 +77,7 @@ jobs:
       - name: Compare original named symbol catalog and generated bindings
         run: |
           node tests/fixtures/symbol_catalog/probe.cjs
+          node tests/fixtures/symbol_registrations/compare.cjs
           python3 tools/generate_symbol_catalog.py
       - name: Compare original named symbol maps, queues and overlays
         run: node tests/fixtures/symbol_owner/probe.cjs

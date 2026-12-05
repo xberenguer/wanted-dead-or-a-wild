@@ -6,6 +6,7 @@ use crate::{
     tile_animation::{Animation, Tile},
 };
 mod generated;
+pub mod instances;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Resolved {
     Tile(Name),
@@ -82,6 +83,14 @@ impl Catalog {
                     .write(generated::CLIPS[i]);
             }
             &mut *p
+        }
+    }
+    /// Restore the immutable captured prototype without a whole-catalog stack
+    /// temporary. Per-object changes are retained by instances::Catalogs.
+    pub fn reset(&mut self) {
+        for i in 0..22 {
+            self.definitions[i] = generated::DEFINITIONS[i];
+            self.clips[i] = generated::CLIPS[i];
         }
     }
     pub fn bank(&mut self) -> Bank<'_, 'static> {

@@ -2,7 +2,7 @@
 
 Published checkpoint: **v0.2.20 compiled preview**, with source-timed result entry and return, an independent Base restore fade, transactional continuation and bounded retained-buffer updates.698 Rust tests/122 executables,40 standalone checks,27 source workflow steps and18 verifier tests pass. It has not been installed or tested on hardware; the last verified Wanted device build is18. [Current facts](release/current.json) · [Checkpoint evidence](docs/evidence/v0.2.20-bonus-return/README.md).
 
-The goal is active. Continue source scene/win integration while disconnected. Local v0.2.28 now connects retained symbol resources to normal firmware lifecycle/engine updates, including real pool reuse, zero-time callbacks and source cancellation/reset. The full win-actor consumers, attachments/Spine material binding, renderer takeover and ordinary sequence continuation remain pending. The legacy award timeout/highlight cycle is still active. Physical acceptance and sustained30FPS remain unproven. No fixed final version or date is imposed. [Latest local integration evidence](docs/evidence/v0.2.28-native-targets/README.md).
+The goal is active. Continue source scene/win integration while disconnected. Local v0.2.29 adds shared typed named-animation/tween bodies, independent per-symbol mutable descriptors and the real normal-firmware named update/cancel path. Full win starts, parent/phase consumers, attachments/Spine material binding, renderer takeover and ordinary sequence continuation remain pending. The legacy award timeout/highlight cycle remains active. The proposed remaining line/text arenas exceed the current memory plan; shared storage must be compacted without dropping source actors or callbacks. Physical acceptance and sustained30FPS remain unproven. No fixed final version or date is imposed. [Latest local integration evidence](docs/evidence/v0.2.29-mixed-actors/README.md).
 
 ## Work order through v0.2.35
 
@@ -28,8 +28,8 @@ This is a provisional work order, not a promise of completion in a specific patc
 |v0.2.26 — local source integration|Original tween bodies, custom after-Show live-grid endings and shared Kc.start joins. Source callbacks and real property-player diagnostics pass; native scene/clock wiring and memory admission remain pending.|
 |v0.2.27 — local source integration|Shared target transforms/materials and bounded active players; original binding corpus and labelled rendered host diagnostic. Full native win playback remains pending.|
 |v0.2.28 — local development|Normal firmware target allocation/lifetimes, live parent mirrors, zero-time/engine update boundaries, source cancellation/home-cache reset and reentrant eager callback order. Win-actor consumers/renderer takeover remain pending.|
-|v0.2.29|Continue binding actual win actors/registration futures, scene attachments, clocks and renderer output to the now-live target resources. Admit the complete shared memory/lifetime/stack plan; retain original joins before replacing legacy continuation. This work may span further versions.|
-|**v0.2.30**|**Publish the next regular source/firmware/documentation/media checkpoint and its actual evidence.**|
+|v0.2.29 — local development|Shared named-animation/tween bodies,68 original registrations, independent per-symbol descriptor/speed storage, actual native named update/cancel. Complete line/text memory admission and full win consumers/renderer remain pending.|
+|**v0.2.30**|**Continue shared line/text storage and live win integration; publish the next regular source/firmware/documentation/media checkpoint and its actual evidence.**|
 |v0.2.31|Run extended autoplay/control/fresh-reset/audio checks over complete feature loads.|
 |v0.2.32|Optimize the measured slow phases toward30FPS+ while retaining worst-interval and audio evidence.|
 |v0.2.33|Audit the full54-surface inventory against the reference, including transitions and visible gaps.|

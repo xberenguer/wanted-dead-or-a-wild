@@ -85,3 +85,5 @@ pub mod symbol_tween;
 
 pub mod tween_presentation;
 pub mod tween_ends;
+
+pub mod cell_presentation;

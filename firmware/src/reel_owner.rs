@@ -7,10 +7,15 @@ use wanted_round::{
     reel_objects::{Handle, Provenance, Registration, Retained, depth},
     reel_vs::{Error, native::Session, render_bridge},
     render::ReelEffects,
-    symbol_scene::targets::retained::{Peer, Resources, no_actors},
+    symbol_animation::{Event as AnimationEvent, Symbol},
+    symbol_scene::{
+        animators::Animators,
+        targets::retained::{Error as TargetError, Event as TargetEvent, Peer, Resources},
+    },
 };
 pub const OBJECTS: usize = 768;
 pub type Targets = Resources<OBJECTS, 128, 128, 256, 32>;
+pub type Named = Animators<OBJECTS, 128, 256, 24, 8, 256>;
 /// SHA256 of assets/native-reel-policy.json; a declared native policy, not original metadata.
 pub const POLICY_SHA256: [u8; 32] = [
     0xc8, 0x34, 0x77, 0xb4, 0x65, 0x72, 0x05, 0x45, 0xa9, 0xa9, 0xae, 0xa1, 0xba, 0xf4, 0xaa, 0x3f,
@@ -22,12 +27,14 @@ pub const MEMORY_BYTES: usize = core::mem::size_of::<Arena>();
 pub struct Arena {
     model: MaybeUninit<Retained<OBJECTS, 17>>,
     targets: MaybeUninit<Targets>,
+    named: MaybeUninit<Named>,
     draws: [MaybeUninit<depth::Draw>; 35],
     scope: [MaybeUninit<Handle>; OBJECTS],
 }
 pub struct Owner<'a> {
     model: &'a mut Retained<OBJECTS, 17>,
     targets: &'a mut Targets,
+    named: &'a mut Named,
     last_update: u32,
     draws: &'a mut [depth::Draw; 35],
     scope: &'a mut [Handle; OBJECTS],
@@ -51,7 +58,7 @@ impl<'a> Owner<'a> {
         let p = storage.as_mut_ptr();
         // Every typed region is disjoint. Only fully initialized fields are exposed;
         // the outer Arena itself is never assumed_init or read as an aggregate.
-        let (model, targets, draws, scope) = unsafe {
+        let (model, targets, named, draws, scope) = unsafe {
             let model = Retained::initialize(
                 &mut *core::ptr::addr_of_mut!((*p).model),
                 registrations,
@@ -61,6 +68,15 @@ impl<'a> Owner<'a> {
             let targets = Targets::initialize(&mut *core::ptr::addr_of_mut!((*p).targets))
                 .map_err(|_| Error::Model)?;
             targets.preallocate(model).map_err(|_| Error::Model)?;
+            let named = Named::initialize(&mut *core::ptr::addr_of_mut!((*p).named))
+                .map_err(|_| Error::Model)?;
+            for i in 0..model.identity().len() {
+                named
+                    .register(Symbol::pooled(
+                        model.identity().allocated_at(i).ok_or(Error::Model)?,
+                    ))
+                    .map_err(|_| Error::Model)?;
+            }
             let seed = model.identity().first_handle().ok_or(Error::Input)?;
             let d = core::ptr::addr_of_mut!((*p).draws).cast::<MaybeUninit<depth::Draw>>();
             for i in 0..35 {
@@ -73,6 +89,7 @@ impl<'a> Owner<'a> {
             (
                 model,
                 targets,
+                named,
                 &mut *d.cast::<[depth::Draw; 35]>(),
                 &mut *h.cast::<[Handle; OBJECTS]>(),
             )
@@ -83,12 +100,15 @@ impl<'a> Owner<'a> {
             now,
             &mut Peer {
                 resources: targets,
-                emit: &mut no_actors,
+                emit: &mut |t: &mut Targets, m: &mut Retained<OBJECTS, 17>, e: TargetEvent| {
+                    target_event(named, t, m, e)
+                },
             },
         )?;
         Ok(Self {
             model,
             targets,
+            named,
             last_update: now,
             draws,
             scope,
@@ -120,7 +140,9 @@ impl<'a> Owner<'a> {
                 &app.game,
                 &mut Peer {
                     resources: self.targets,
-                    emit: &mut no_actors,
+                    emit: &mut |t: &mut Targets, m: &mut Retained<OBJECTS, 17>, e: TargetEvent| {
+                        target_event(self.named, t, m, e)
+                    },
                 },
             ) {
                 self.reject(e)
@@ -144,7 +166,9 @@ impl<'a> Owner<'a> {
             next,
             &mut Peer {
                 resources: self.targets,
-                emit: &mut no_actors,
+                emit: &mut |t: &mut Targets, m: &mut Retained<OBJECTS, 17>, e: TargetEvent| {
+                    target_event(self.named, t, m, e)
+                },
             },
         ) {
             self.reject(e);
@@ -154,7 +178,14 @@ impl<'a> Owner<'a> {
         self.last_update = now;
         if self
             .targets
-            .update(self.model, dt, self.scope, &mut no_actors)
+            .update(
+                self.model,
+                dt,
+                self.scope,
+                &mut |t: &mut Targets, m: &mut Retained<OBJECTS, 17>, e: TargetEvent| {
+                    target_event(self.named, t, m, e)
+                },
+            )
             .is_err()
         {
             self.reject(Error::Producer)
@@ -239,4 +270,48 @@ fn parent() -> depth::Parent {
         z_axis: [0., 0., 1.],
         translation: [0.01, -0.07, 0.],
     }
+}
+
+// Actual native er.update order: named animator first, then All wrapper in
+// Resources. Parent/phase consumers for observed futures remain to be bound.
+fn target_event(
+    named: &mut Named,
+    t: &mut Targets,
+    _m: &mut Retained<OBJECTS, 17>,
+    event: TargetEvent,
+) -> Result<(), TargetError> {
+    let (s, operation) = match event {
+        TargetEvent::Animator { object, dt } => (Symbol::pooled(object), Some(dt)),
+        TargetEvent::Boundary(wanted_round::reel_producer::Boundary::AnimatorCancel(object)) => {
+            (Symbol::pooled(object), None)
+        }
+        TargetEvent::Boundary(wanted_round::reel_producer::Boundary::Created(object)) => {
+            named
+                .ensure_registered(Symbol::pooled(object))
+                .map_err(TargetError::Scene)?;
+            return Ok(());
+        }
+        TargetEvent::Completion(_) => return Err(TargetError::Receiver),
+        _ => return Ok(()),
+    };
+    named.ensure_registered(s).map_err(TargetError::Scene)?;
+    // Empty SymbolAnimator.update has no queue, mapped entry, future or write.
+    // Do not rebuild descriptor windows for this proven no-op native case.
+    if operation.is_some() && !named.has_work(s).map_err(TargetError::Scene)? {
+        return Ok(());
+    }
+    let scope = if let Some(dt) = operation {
+        named.begin_update(s, dt)
+    } else {
+        named.begin_cancel(s)
+    }
+    .map_err(TargetError::Scene)?;
+    while let Some(AnimationEvent::Complete(_)) = named
+        .next_event(scope, &mut t.scene)
+        .map_err(TargetError::Scene)?
+    {
+        return Err(TargetError::Receiver);
+    }
+    named.release_releasable().map_err(TargetError::Scene)?;
+    Ok(())
 }

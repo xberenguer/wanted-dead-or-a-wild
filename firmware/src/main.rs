@@ -527,7 +527,7 @@ fn main() -> ! {
     );
     if let Some(owner) = &reels {
         esp_println::println!(
-            "WANTED TARGETS registered={} resources={} source_actor_consumers=false",
+            "WANTED TARGETS registered={} resources={} source_actor_consumers=named-update-only",
             owner.targets().registered_count(),
             core::mem::size_of::<reel_owner::Targets>()
         );

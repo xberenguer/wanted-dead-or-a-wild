@@ -207,6 +207,14 @@ impl StartBody for cell::Config {
 }
 impl StartBody for crate::renderer_admission::Registration {
     fn duration(self) -> Result<cell::Duration, Error> {
+        if matches!(
+            self.spec().kind,
+            crate::renderer_admission::Kind::Animation { .. }
+        ) {
+            return crate::cell_presentation::animation_config(self)
+                .map(|c| c.duration)
+                .map_err(|_| Error::Input);
+        }
         use crate::symbol_tween::Duration;
         Ok(
             match crate::symbol_tween::registration(self)

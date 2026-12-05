@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.2.29 — shared named-animation and tween bodies (local development)
+
+- Dispatch real named-animation and property-tween bodies through the same typed start/instance controller. Preserve their different duration, end and completion rules; native blank has no invented animation.
+- Reproduce all68 named-animation registrations from the original setup/constructor with declared native17-symbol inputs. Keep compare-only source replay and exact hashes alongside the fixture.
+- Share immutable atlas frame lists while retaining each real symbol's mutable animation descriptor, first-tile/name assignment and mapped-clip playback speed. Add a bounded sparse override store with explicit capacity failure and no eviction. WILD and MULTIPLIER can share frames without sharing playback speed.
+- Connect the actual named animator update/cancel path to the normal firmware's retained symbol scene, before All-target updates. Skip only proven empty animator updates. Parent/phase consumers and normal win starts remain unconnected; unexpected observed completions fail closed.
+- Check original per-object speed snapshots, real playback against separate full catalogs, interleaved callbacks, mixed animation/tween lifetimes and requested-name versus visual-override loop semantics. Preserve earlier source goldens, payout and entropy code.
+- Keep complete win-parent/renderer integration open. The compiled native arena now includes named players, but the proposed additional line/text runtime exceeds the remaining memory budget. Compact shared line/text storage before admitting the full pipeline; do not remove actors or callbacks to hide the deficit.
+- This is local source/native integration. Normal gameplay still uses the existing win timeout/highlight playback. No29 flash, physical FPS/audio acceptance, new ordinary-gameplay recording or publication; next regular GitHub checkpoint30. Final compiler/test/layout facts are recorded in [local evidence](docs/evidence/v0.2.29-mixed-actors/README.md).
+
 ## v0.2.28 — native target lifetimes and callback order (local development)
 
 - Allocate retained symbol scene/property resources in the real firmware reel arena and register all85 declared pooled prototypes before the first seed/checkouts. Reuse actual native object keys; native blanks get a real empty holder without a fabricated transparent sprite/material.

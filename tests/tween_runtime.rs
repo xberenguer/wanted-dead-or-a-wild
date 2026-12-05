@@ -2,7 +2,7 @@
 //! Actual retained target transforms/materials, shared players and completion tickets.
 //! Traversal/clock are explicit host inputs; not normal Game or native acceptance.
 use wanted_round::{
-    animation_starts as ast, presentation_instances as pi,
+    animation_starts as ast, cell_presentation as cp, presentation_instances as pi,
     presentation_marks::Marks,
     presentation_timers::{Cursor, TimerPool},
     renderer_admission as ra,
@@ -15,17 +15,17 @@ use wanted_round::{
             pool::{Pool, Ticket},
         },
     },
-    symbol_tween as st, tween_ends as te, tween_presentation as tp,
+    tween_ends as te, tween_presentation as tp,
     win_key::Key,
     win_sequence::SummaryBehavior,
 };
 type Owner = pi::Instances<16, 8, 16, 24, 192, 147, 8>;
-type Flow = tp::Presentations<64, 24>;
+type Flow = cp::Bodies<64, 64, 24>;
 type Ends = te::Ends<16, 24>;
-type Starts = ast::Starts<8, 32, 24, tp::Cell, ra::Registration>;
+type Starts = ast::Starts<8, 32, 24, cp::Cell, ra::Registration>;
 #[derive(Clone, Copy)]
 enum Timer {
-    Body(tp::Cell),
+    Body(cp::Callback),
     Start(ast::Callback),
 }
 #[derive(Clone, Copy)]
@@ -34,7 +34,7 @@ enum Role {
     End(te::End),
 }
 struct Cell {
-    id: tp::Cell,
+    id: cp::Cell,
     role: Role,
     symbol: Symbol,
     group: Option<Ticket>,
@@ -49,7 +49,8 @@ struct Runtime {
     marks: Box<Marks<2>>,
     timers: TimerPool<128, 147>,
     callbacks: Vec<Timer>,
-    scene: Box<ss::Graph<2, 0>>,
+    scene: Box<ss::Graph<2, 8>>,
+    named: Box<ss::animators::Animators<2, 16, 32, 24, 8, 8>>,
     players: Box<Pool<2, 2>>,
     cells: Vec<Cell>,
     handles: Vec<pi::Handle>,
@@ -76,7 +77,7 @@ impl Runtime {
         Starts::initialize(&mut a).unwrap();
         let mut m = Box::<Marks<2>>::new_uninit();
         Marks::initialize(&mut m).unwrap();
-        let mut sm = Box::<ss::Graph<2, 0>>::new_uninit();
+        let mut sm = Box::<ss::Graph<2, 8>>::new_uninit();
         let scene = ss::Graph::initialize(&mut sm).unwrap();
         let mut pm = Box::<Pool<2, 2>>::new_uninit();
         let players = Pool::initialize(&mut pm).unwrap();
@@ -93,6 +94,11 @@ impl Runtime {
             players.register(symbol, scene).unwrap();
             players.advance(symbol, 0., scene).unwrap();
         }
+        let mut nm = Box::<ss::animators::Animators<2, 16, 32, 24, 8, 8>>::new_uninit();
+        let named = ss::animators::Animators::initialize(&mut nm).unwrap();
+        for s in [Symbol(1), Symbol(2)] {
+            named.register(s).unwrap();
+        }
         Self {
             owner: unsafe { o.assume_init() },
             flow: unsafe { f.assume_init() },
@@ -103,6 +109,7 @@ impl Runtime {
             callbacks: vec![],
             scene: unsafe { sm.assume_init() },
             players: unsafe { pm.assume_init() },
+            named: unsafe { nm.assume_init() },
             cells: vec![],
             handles: vec![],
             groups: vec![],
@@ -134,19 +141,8 @@ impl Runtime {
     }
     fn start(&mut self, index: u8) {
         let reg = ra::Registration::from_index(index).unwrap();
-        let duration = match st::registration(reg).unwrap().duration {
-            st::Duration::Seconds(v) => Some(v),
-            _ => None,
-        };
         self.owner
-            .register(
-                index,
-                pi::Config {
-                    duration,
-                    has_end_duration: true,
-                    indefinite: false,
-                },
-            )
+            .register(index, cp::instance_config(reg).unwrap())
             .unwrap();
         self.regs.push(reg);
         let key = self.key();
@@ -170,7 +166,14 @@ impl Runtime {
                     self.early_gate = true
                 }
                 self.events.push(("gate", h.value()));
-                let s = self.owner.begin_custom_end(v.reg, &self.key()).unwrap();
+                let s = if matches!(
+                    ra::Registration::from_index(v.reg).unwrap().spec().kind,
+                    ra::Kind::Animation { .. }
+                ) {
+                    self.owner.begin_end(v.reg, &self.key()).unwrap()
+                } else {
+                    self.owner.begin_custom_end(v.reg, &self.key()).unwrap()
+                };
                 self.drain_owner(s)
             }
             pi::Event::Show(h) => self.events.push(("show", h.value())),
@@ -305,6 +308,19 @@ impl Runtime {
             }
         }
     }
+    fn cell_index(&self, c: cp::Cell) -> usize {
+        self.cells.iter().position(|v| v.id == c).unwrap()
+    }
+    fn drain_named(&mut self, scope: wanted_round::symbol_animation::Scope) {
+        while let Some(wanted_round::symbol_animation::Event::Complete(tag)) =
+            self.named.next_event(scope, &mut *self.scene).unwrap()
+        {
+            let c = self.cells[tag as usize - 1].id;
+            if let Some(s) = self.flow.begin_animation_done(c).unwrap() {
+                self.drain_body(s)
+            }
+        }
+    }
     fn drain_completions(&mut self, target: usize) {
         while let Some(done) = self
             .players
@@ -324,21 +340,44 @@ impl Runtime {
             }
         }
     }
-    fn drain_body(&mut self, s: tp::Scope) {
+    fn drain_body(&mut self, s: cp::Scope) {
         while let Some(event) = self.flow.next_event(s, &mut *self.owner).unwrap() {
             match event {
-                tp::Event::Schedule {
-                    cell,
-                    registration,
+                cp::Event::Schedule {
+                    callback,
+                    reg,
                     seconds,
-                } => self.schedule(registration, seconds, Timer::Body(cell)),
-                tp::Event::Publish { cell, .. } => self.events.push(("publish", cell.value())),
-                tp::Event::Activate { symbol, .. } => self.refs[symbol.0 as usize - 1] += 1,
-                tp::Event::ResolveTarget { cell, symbol, .. } => self
+                } => self.schedule(reg, seconds, Timer::Body(callback)),
+                cp::Event::Publish { cell, .. } => self
+                    .events
+                    .push(("publish", self.cell_index(cell) as u32 + 1)),
+                cp::Event::Activate { symbol, .. } => self.refs[symbol.0 as usize - 1] += 1,
+                cp::Event::Play {
+                    cell,
+                    symbol,
+                    name,
+                    delay,
+                } => {
+                    let tag = self.cell_index(cell) as u32 + 1;
+                    let call = self
+                        .named
+                        .begin_play(
+                            symbol,
+                            name,
+                            delay,
+                            wanted_round::tile_animation::Future::Observed(tag),
+                        )
+                        .unwrap();
+                    self.drain_named(call);
+                    let duration = self.named.symbols().state(symbol).unwrap().duration;
+                    let looping = self.named.requested_loop(symbol, name).unwrap();
+                    self.flow.animation_result(s, duration, looping).unwrap();
+                }
+                cp::Event::ResolveTarget { cell, symbol, .. } => self
                     .flow
                     .target_result(cell, Some(tp::Target(u32::from(symbol.0))))
                     .unwrap(),
-                tp::Event::Tween {
+                cp::Event::Tween {
                     cell,
                     target,
                     batch,
@@ -348,34 +387,46 @@ impl Runtime {
                         .players
                         .begin_unarmed(Symbol(index as u16 + 1), batch.as_slice(), &mut *self.scene)
                         .unwrap();
-                    self.cells[cell.value() as usize - 1].group = Some(group);
+                    let at = self.cell_index(cell);
+                    self.cells[at].group = Some(group);
                     self.drain_completions(index);
                     self.players.arm_begin(group).unwrap();
-                    let playback = if self.cells[cell.value() as usize - 1].ready {
+                    let playback = if self.cells[self.cell_index(cell)].ready {
                         tp::Playback::Ready
                     } else {
                         tp::Playback::Pending
                     };
                     self.flow.play_return(cell, playback).unwrap()
                 }
-                tp::Event::Subscribe(cell) => {
-                    self.cells[cell.value() as usize - 1].listening = true;
-                    if self.cells[cell.value() as usize - 1].ready {
+                cp::Event::Subscribe(cell) => {
+                    let at = self.cell_index(cell);
+                    self.cells[at].listening = true;
+                    if self.cells[self.cell_index(cell)].ready {
                         if let Some(s) = self.flow.begin_tween_done(cell).unwrap() {
                             self.drain_body(s)
                         }
                     }
                 }
-                tp::Event::Deactivate { symbol, .. } => self.refs[symbol.0 as usize - 1] -= 1,
-                tp::Event::Returned { .. } => {}
-                tp::Event::Complete(cell) => match self.cells[cell.value() as usize - 1].role {
+                cp::Event::Deactivate { symbol, .. } => self.refs[symbol.0 as usize - 1] -= 1,
+                cp::Event::Returned { .. } => {}
+                cp::Event::Complete(cell) => match self.cells[self.cell_index(cell)].role {
                     Role::Start => {
                         if let Some(s) = self.starts.begin_cell_done(cell).unwrap() {
                             self.drain_start(s)
                         }
                     }
                     Role::End(end) => {
-                        if let Some(s) = self.ends.begin_done(end, cell).unwrap() {
+                        if let Some(s) = self
+                            .ends
+                            .begin_done(
+                                end,
+                                match cell {
+                                    cp::Cell::Tween(c) => c,
+                                    _ => panic!(),
+                                },
+                            )
+                            .unwrap()
+                        {
                             self.drain_end(s)
                         }
                     }
@@ -424,6 +475,7 @@ impl Runtime {
                 } => {
                     let (cell, body) = self
                         .flow
+                        .tweens
                         .begin_end_cell(
                             &mut *self.owner,
                             instance,
@@ -434,6 +486,8 @@ impl Runtime {
                             delay,
                         )
                         .unwrap();
+                    let raw = cell;
+                    let cell = cp::Cell::Tween(raw);
                     self.cells.push(Cell {
                         id: cell,
                         role: Role::End(end),
@@ -442,11 +496,11 @@ impl Runtime {
                         listening: false,
                         ready: false,
                     });
-                    self.drain_body(body);
-                    self.ends.cell_return(end, cell).unwrap()
+                    self.drain_body(cp::Scope::Tween(body));
+                    self.ends.cell_return(end, raw).unwrap()
                 }
                 te::Event::Observe { cell, .. } => {
-                    let body = self.flow.begin_observe(cell).unwrap();
+                    let body = self.flow.begin_observe(cp::Cell::Tween(cell)).unwrap();
                     self.drain_body(body)
                 }
                 te::Event::Instance(e) => self.owner_event(e),
@@ -472,6 +526,11 @@ impl Runtime {
             }
         }
         for target in 0..2 {
+            let scope = self
+                .named
+                .begin_update(Symbol(target as u16 + 1), dt)
+                .unwrap();
+            self.drain_named(scope);
             self.players
                 .advance(Symbol(target as u16 + 1), dt, &mut *self.scene)
                 .unwrap();
@@ -594,4 +653,64 @@ fn every_global_color_tween_uses_real_selection_properties_and_null_end() {
         }
         r.verify_release();
     }
+}
+
+#[test]
+fn named_animation_and_tween_share_one_start_owner_but_keep_independent_real_futures() {
+    let mut r = Runtime::new();
+    r.start(7);
+    r.start(11);
+    let hs = r.handles.clone();
+    assert_eq!(r.cells.len(), 4);
+    assert!(
+        r.cells
+            .iter()
+            .any(|c| matches!(c.id, cp::Cell::Animation(_)))
+    );
+    assert!(r.cells.iter().any(|c| matches!(c.id, cp::Cell::Tween(_))));
+    for _ in 0..40 {
+        r.tick(0.016)
+    }
+    assert!(r.owner.view(hs[1]).unwrap().complete);
+    assert!(
+        !r.owner.view(hs[0]).unwrap().complete,
+        "actual42-frame35fps clip still running"
+    );
+    assert!(r.refs.iter().any(|&n| n > 0));
+    for _ in 0..100 {
+        r.tick(0.016)
+    }
+    assert!(hs.iter().all(|&h| r.owner.view(h).unwrap().complete));
+    r.verify_release();
+}
+
+#[test]
+fn requested_loop_policy_stays_independent_of_an_effective_looping_override() {
+    let mut r = Runtime::new();
+    r.named.set_override(Symbol(1), Some(Name(21))).unwrap();
+    r.start(7);
+    assert!(!r.named.requested_loop(Symbol(1), Name(1)).unwrap());
+    for _ in 0..100 {
+        r.tick(0.016)
+    }
+    assert!(r.owner.view(r.handles[0]).unwrap().complete);
+    assert_eq!(r.refs, [0, 0]);
+    let mut handles = [wanted_round::symbol_animation::Handle::EMPTY; 16];
+    let count = r
+        .named
+        .symbols()
+        .mapped_handles(Symbol(1), &mut handles)
+        .unwrap();
+    assert_eq!(count, 1);
+    let before = r.named.symbols().tile_snapshot(handles[0]).unwrap();
+    for _ in 0..10 {
+        r.tick(0.016)
+    }
+    let after = r.named.symbols().tile_snapshot(handles[0]).unwrap();
+    assert_ne!(
+        format!("{before:?}"),
+        format!("{after:?}"),
+        "actual looping artwork continues after the request's independent gate"
+    );
+    r.verify_release();
 }

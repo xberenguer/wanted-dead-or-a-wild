@@ -1,0 +1,481 @@
+{
+  "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "rows": [
+    {
+      "id": 0,
+      "name": "WILD",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 1,
+      "name": "WILD",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 2,
+      "name": "WILD",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 3,
+      "name": "WILD",
+      "front": true,
+      "duration": 0.8,
+      "has_end_duration": false
+    },
+    {
+      "id": 7,
+      "name": "LOW_1",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 8,
+      "name": "LOW_1",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 9,
+      "name": "LOW_1",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 10,
+      "name": "LOW_1",
+      "front": true,
+      "duration": 0.8,
+      "has_end_duration": false
+    },
+    {
+      "id": 14,
+      "name": "LOW_2",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 15,
+      "name": "LOW_2",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 16,
+      "name": "LOW_2",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 17,
+      "name": "LOW_2",
+      "front": true,
+      "duration": 0.8,
+      "has_end_duration": false
+    },
+    {
+      "id": 21,
+      "name": "LOW_3",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 22,
+      "name": "LOW_3",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 23,
+      "name": "LOW_3",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 24,
+      "name": "LOW_3",
+      "front": true,
+      "duration": 0.8,
+      "has_end_duration": false
+    },
+    {
+      "id": 28,
+      "name": "LOW_4",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 29,
+      "name": "LOW_4",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 30,
+      "name": "LOW_4",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 31,
+      "name": "LOW_4",
+      "front": true,
+      "duration": 0.8,
+      "has_end_duration": false
+    },
+    {
+      "id": 35,
+      "name": "LOW_5",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 36,
+      "name": "LOW_5",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 37,
+      "name": "LOW_5",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 38,
+      "name": "LOW_5",
+      "front": true,
+      "duration": 0.8,
+      "has_end_duration": false
+    },
+    {
+      "id": 42,
+      "name": "HIGH_1",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 43,
+      "name": "HIGH_1",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 44,
+      "name": "HIGH_1",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 45,
+      "name": "HIGH_1",
+      "front": true,
+      "duration": 0.8,
+      "has_end_duration": false
+    },
+    {
+      "id": 49,
+      "name": "HIGH_2",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 50,
+      "name": "HIGH_2",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 51,
+      "name": "HIGH_2",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 52,
+      "name": "HIGH_2",
+      "front": true,
+      "duration": 0.8,
+      "has_end_duration": false
+    },
+    {
+      "id": 56,
+      "name": "HIGH_3",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 57,
+      "name": "HIGH_3",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 58,
+      "name": "HIGH_3",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 59,
+      "name": "HIGH_3",
+      "front": true,
+      "duration": 0.8,
+      "has_end_duration": false
+    },
+    {
+      "id": 63,
+      "name": "HIGH_4",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 64,
+      "name": "HIGH_4",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 65,
+      "name": "HIGH_4",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 66,
+      "name": "HIGH_4",
+      "front": true,
+      "duration": 0.8,
+      "has_end_duration": false
+    },
+    {
+      "id": 70,
+      "name": "HIGH_5",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 71,
+      "name": "HIGH_5",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 72,
+      "name": "HIGH_5",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 73,
+      "name": "HIGH_5",
+      "front": true,
+      "duration": 0.8,
+      "has_end_duration": false
+    },
+    {
+      "id": 77,
+      "name": "DUEL",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 78,
+      "name": "DUEL",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 79,
+      "name": "DUEL",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 80,
+      "name": "DUEL",
+      "front": true,
+      "duration": 0.8,
+      "has_end_duration": false
+    },
+    {
+      "id": 84,
+      "name": "FS_TRAIN",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 85,
+      "name": "FS_TRAIN",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 86,
+      "name": "FS_TRAIN",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 87,
+      "name": "FS_TRAIN",
+      "front": true,
+      "duration": 0.8,
+      "has_end_duration": false
+    },
+    {
+      "id": 91,
+      "name": "FS_DUEL",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 92,
+      "name": "FS_DUEL",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 93,
+      "name": "FS_DUEL",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 94,
+      "name": "FS_DUEL",
+      "front": true,
+      "duration": 0.8,
+      "has_end_duration": false
+    },
+    {
+      "id": 98,
+      "name": "FS_DEAD",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 99,
+      "name": "FS_DEAD",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 100,
+      "name": "FS_DEAD",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 101,
+      "name": "FS_DEAD",
+      "front": true,
+      "duration": 0.8,
+      "has_end_duration": false
+    },
+    {
+      "id": 105,
+      "name": "MULTIPLIER",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 106,
+      "name": "MULTIPLIER",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 107,
+      "name": "MULTIPLIER",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 108,
+      "name": "MULTIPLIER",
+      "front": true,
+      "duration": 0.8,
+      "has_end_duration": false
+    },
+    {
+      "id": 112,
+      "name": "BLANK",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 113,
+      "name": "BLANK",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 114,
+      "name": "BLANK",
+      "front": true,
+      "duration": "undefined",
+      "has_end_duration": false
+    },
+    {
+      "id": 115,
+      "name": "BLANK",
+      "front": true,
+      "duration": 0.8,
+      "has_end_duration": false
+    }
+  ]
+}
