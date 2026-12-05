@@ -270,6 +270,21 @@ impl<const N: usize, const E: usize> Graph<N, E> {
     /// Bind an actual owner's initial material/element snapshot. `original`
     /// constructs the source prototype; cloning/reuse must supply their own
     /// source-backed snapshot rather than silently resetting a live object.
+    /// A real holder with no TileElement (native blank symbol). No fake
+    /// transparent sprite/material is created to supply a tween target.
+    pub fn bind_empty(&mut self, s: Symbol) -> Result<(), Error> {
+        let i = Self::index(s)?;
+        if self.holders[i].is_some() {
+            return Err(Error::State);
+        }
+        self.holders[i] = Some(Holder {
+            scale: [1.; 3],
+            flags: HOLDER_FLAGS,
+            first: 0,
+            last: 0,
+        });
+        Ok(())
+    }
     pub fn bind(&mut self, s: Symbol, c: Construction) -> Result<Element, Error> {
         let i = Self::index(s)?;
         if self.holders[i].is_some() {

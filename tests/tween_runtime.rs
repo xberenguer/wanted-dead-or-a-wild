@@ -346,10 +346,11 @@ impl Runtime {
                     let index = target.0 as usize - 1;
                     let group = self
                         .players
-                        .begin(Symbol(index as u16 + 1), batch.as_slice(), &mut *self.scene)
+                        .begin_unarmed(Symbol(index as u16 + 1), batch.as_slice(), &mut *self.scene)
                         .unwrap();
                     self.cells[cell.value() as usize - 1].group = Some(group);
                     self.drain_completions(index);
+                    self.players.arm_begin(group).unwrap();
                     let playback = if self.cells[cell.value() as usize - 1].ready {
                         tp::Playback::Ready
                     } else {

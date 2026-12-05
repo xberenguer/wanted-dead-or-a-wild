@@ -117,7 +117,9 @@ jobs:
       - name: Compare original tween body ownership and live grid endings
         run: node tests/fixtures/tween_bodies/probe.cjs
       - name: Compare original object transform and live material binding
-        run: node tests/fixtures/target_binding/replay.cjs
+        run: |
+          node tests/fixtures/target_binding/replay.cjs
+          node tests/fixtures/target_lifecycle/replay.cjs
       - name: Test engine, assets, animation, audio, and rendering
         env:
           # Optimize the CPU image workloads; retain test-profile assertions.

@@ -315,6 +315,15 @@ impl<const N: usize, const K: usize> Identity<N, K> {
         Ok(len)
     }
     /// A valid handle used only to initialize caller scratch arrays.
+    /// Construction-order key, including preallocated pooled objects. This
+    /// neither assigns an activation UID rank nor checks an object out.
+    pub fn allocated_at(&self, index: usize) -> Option<Handle> {
+        if index < self.len {
+            Some(Handle(index as u16))
+        } else {
+            None
+        }
+    }
     pub fn first_handle(&self) -> Option<Handle> {
         if self.len > 0 { Some(Handle(0)) } else { None }
     }

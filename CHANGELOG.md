@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.2.28 — native target lifetimes and callback order (local development)
+
+- Allocate retained symbol scene/property resources in the real firmware reel arena and register all85 declared pooled prototypes before the first seed/checkouts. Reuse actual native object keys; native blanks get a real empty holder without a fabricated transparent sprite/material.
+- Forward real lifecycle peers through native VS/session seed, observe, scene rebind, activation, reset and engine update. Mirror actual parent writes synchronously through a non-publishing hook; preserve the prior producer callback stream and the existing VS cancellation order.
+- Update All-target caches at actual parentless eager(0), end-reel update(0) and native engine traversals in frozen active-UID/visible/sticky order. Preserve object state across pool reuse; read-only observation/drawing does not age target resources.
+- Implement original wrapper cancellation, finish=true and cache-only home reset. Cancel active then scheduled entries in scale/color order; keep old raw property futures pending until their real next object update. Do not erase their identities or manufacture readiness at reset.
+- Split eager begin from next-update listener arming. Drain old eager callbacks before arming the new outer group, including nested zero-time updates. Use this boundary in the common start/body/end integration; preserve actual symbol/epoch/group tickets.
+- Match a new120-case original corpus with21,720 states and468 ordered observations for cancel, finish, reset and reentrant eager callbacks; direct and pooled players agree. Keep all earlier goldens. Add compare-only CI replay and source hashes/offsets.
+- Exercise five genuine paid native rounds against the unchanged session/game path; outcomes, balances and pooled grid identities agree. Check real parentless completion after reset/reuse and refuse unexpected raw completions without an actor consumer. Retain actual firmware ownership/feature integration checks.
+- Normal firmware now calls the target resource/lifecycle path. Full win-actor consumers, attachments/Spine material binding, renderer takeover and sequence continuation remain unfinished; existing award timeout/highlight playback remains. No28 flash, physical FPS/audio acceptance or publication. Payout/entropy unchanged; next regular GitHub checkpoint30.
+
 ## v0.2.27 — live symbol transform/material binding (local source integration)
 
 - Bind original scale/color property updates to retained symbol transforms and current attached-child materials. Keep initialization white, delayed cached writes, idle first-material reads and real completion snapshots in source order; never blindly copy live properties before enqueueing.

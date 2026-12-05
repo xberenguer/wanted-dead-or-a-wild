@@ -33,6 +33,9 @@ fn firmware_owner_keeps_base_vs_live_through_next_spin_and_falls_back_on_unknown
         },
     )
     .unwrap();
+    assert_eq!(reels.targets().registered_count(), 85);
+    assert!(reels.targets().eager_updates >= 25);
+    assert_eq!(reels.targets().last_error, None);
     app.large_button(false, 100);
     reels.observe(&app);
     let mut now = 100;

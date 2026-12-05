@@ -127,6 +127,15 @@ pub enum Boundary {
 /// the documented actual-object APIs at precisely the publication boundary.
 pub trait Hooks<const N: usize, const K: usize> {
     fn at(&mut self, event: Boundary, model: &mut Retained<N, K>) -> Result<(), Error>;
+    /// Mirror a completed actual parent write, without advancing a clock or
+    /// publishing a fabricated source event. Existing peers default to no-op.
+    fn parent_written(
+        &mut self,
+        _object: Handle,
+        _model: &mut Retained<N, K>,
+    ) -> Result<(), Error> {
+        Ok(())
+    }
 }
 pub struct NoHooks;
 impl<const N: usize, const K: usize> Hooks<N, K> for NoHooks {
@@ -236,6 +245,7 @@ impl Producer {
     ) -> Result<Handle, Error> {
         let h = m.checkout(kind, self.fresh())?;
         m.parent_write(h, true)?;
+        hooks.parent_written(h, m)?;
         hooks.at(Boundary::Created(h), m)?;
         Ok(h)
     }
@@ -334,8 +344,10 @@ impl Producer {
             if let Some(h) = h {
                 if m.state(h)?.pose.attached {
                     m.parent_write(h, false)?;
+                    hooks.parent_written(h, m)?;
                     hooks.at(Boundary::Eager(h), m)?;
                     m.parent_write(h, true)?;
+                    hooks.parent_written(h, m)?;
                 }
                 let kind = m.state(h)?.kind;
                 m.depth_event(depth::Event::GridSortWrite {
@@ -367,7 +379,8 @@ impl Producer {
         m.depth_event(depth::Event::ResetResting { object: h })?;
         hooks.at(Boundary::ResetFinished(h), m)?;
         if m.finish_remove(h)? {
-            m.parent_write(h, false)?
+            m.parent_write(h, false)?;
+            hooks.parent_written(h, m)?
         }
         Ok(())
     }
@@ -382,8 +395,10 @@ impl Producer {
         if bring_front {
             if m.state(object)?.pose.attached {
                 m.parent_write(object, false)?;
+                hooks.parent_written(object, m)?;
                 hooks.at(Boundary::Eager(object), m)?;
-                m.parent_write(object, true)?
+                m.parent_write(object, true)?;
+                hooks.parent_written(object, m)?
             }
             m.depth_event(depth::Event::BringFrontWrite {
                 object,
@@ -662,8 +677,10 @@ impl Producer {
                     let h = m.grid().at(c, r).unwrap();
                     if m.state(h)?.pose.attached {
                         m.parent_write(h, false)?;
+                        hooks.parent_written(h, m)?;
                         hooks.at(Boundary::Eager(h), m)?;
                         m.parent_write(h, true)?;
+                        hooks.parent_written(h, m)?;
                     }
                     m.depth_event(depth::Event::SortReel { object: h })?;
                 }

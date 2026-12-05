@@ -1,0 +1,8 @@
+{
+  "cases": 120,
+  "frames": 21720,
+  "events": 468,
+  "sha256": "8e5e485f86b6f920cee43ce42a38a9d49ef93531bdcbcaff947607c3c6dc4570",
+  "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "scope": "Literal zt.cancel, Nt.cancel/cancelTween, z.resetTween and target-bound z/Nt; includes reentrant update during old completion before new listener arming. Controlled source fields/future leaves; no Game or GPU claim."
+}

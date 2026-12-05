@@ -182,6 +182,20 @@ impl Vector {
             self.active.push(e)
         }
     }
+    fn cancel(&mut self, finish: bool, results: &mut Results) {
+        for queue in [&mut self.active, &mut self.scheduled] {
+            if finish {
+                for e in &mut queue.entries[..queue.len] {
+                    e.time = e.spec.duration + e.spec.delay + 1.;
+                }
+            } else {
+                while queue.len > 0 {
+                    let e = queue.remove(0);
+                    results.push(e.group, false)
+                }
+            }
+        }
+    }
     fn update(&mut self, dt: f64, results: &mut Results) {
         let mut i = 0;
         while i < self.scheduled.len {
@@ -403,6 +417,18 @@ impl Object {
         recipe: &[Tween],
         target: &mut T,
     ) -> Result<u32, BoundError<T::Error>> {
+        let id = self.begin_unarmed_bound(recipe, target)?;
+        self.arm_begin(id)?;
+        Ok(id)
+    }
+    /// Native continuation boundary: drain old updateComplete callbacks after
+    /// this eager update, THEN call arm_begin. Reentrant updates must not
+    /// complete the new outer tween before its listener actually exists.
+    pub fn begin_unarmed_bound<T: Target>(
+        &mut self,
+        recipe: &[Tween],
+        target: &mut T,
+    ) -> Result<u32, BoundError<T::Error>> {
         if recipe.len() > CAP || recipe.iter().any(|t| !t.valid()) {
             return Err(Error::Input.into());
         }
@@ -447,11 +473,23 @@ impl Object {
             self.record(r)?;
         }
         self.vectors_bound(0., target)?;
-        self.groups[slot].as_mut().unwrap().armed = true;
-        if self.groups[slot].unwrap().remaining == 0 {
+        Ok(id)
+    }
+    pub fn arm_begin(&mut self, id: u32) -> Result<(), Error> {
+        let slot = self
+            .groups
+            .iter()
+            .position(|g| g.is_some_and(|g| g.id == id))
+            .ok_or(Error::Sequence)?;
+        let g = self.groups[slot].as_mut().unwrap();
+        if g.armed {
+            return Err(Error::Sequence);
+        }
+        g.armed = true;
+        if g.remaining == 0 {
             self.ready(slot)?;
         }
-        Ok(id)
+        Ok(())
     }
     pub fn advance(&mut self, delta: f64) -> Result<(), Error> {
         self.advance_bound(delta, &mut Unbound)
@@ -469,6 +507,25 @@ impl Object {
             return Err(Error::Input.into());
         }
         self.vectors_bound(delta, target)
+    }
+    /// Literal zt.cancel for the supported scale/color channels. Finish marks
+    /// times, including scheduled entries whose eventual setup resets time.
+    /// Ordinary cancellation removes entries in active-then-scheduled order.
+    /// Joined raw futures still wait for the next actual object update.
+    pub fn cancel(&mut self, finish: bool) -> Result<(), Error> {
+        let mut r = Results::new();
+        self.scale.cancel(finish, &mut r);
+        self.record(r)?;
+        let mut r = Results::new();
+        self.color.cancel(finish, &mut r);
+        self.record(r)
+    }
+    /// Original z.resetTween: cancel first, then restore wrapper caches only.
+    /// This does not write underlying transforms/materials or complete futures.
+    pub fn reset(&mut self, home: State) -> Result<(), Error> {
+        Self::with_state(home)?;
+        self.cancel(false)?;
+        self.sync_state(home)
     }
     pub fn next_completion(&mut self) -> Option<Completion> {
         if self.event_count == 0 {

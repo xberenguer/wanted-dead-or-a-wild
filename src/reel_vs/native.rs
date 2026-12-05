@@ -66,6 +66,15 @@ pub struct Session<const N: usize, const E: usize> {
 }
 impl<const N: usize, const E: usize> Session<N, E> {
     pub fn seed(m: &mut Retained<N, 17>, g: &Game, now: u32) -> Result<Self, Error> {
+        Self::seed_with_hooks(m, g, now, &mut NoHooks)
+    }
+    /// Real synchronous producer peer; empty-hook API remains compatible.
+    pub fn seed_with_hooks<H: Hooks<N, 17>>(
+        m: &mut Retained<N, 17>,
+        g: &Game,
+        now: u32,
+        peer: &mut H,
+    ) -> Result<Self, Error> {
         if g.phase != Phase::Ready {
             return Err(Error::State);
         }
@@ -76,7 +85,7 @@ impl<const N: usize, const E: usize> Session<N, E> {
         let mut producer =
             Producer::new(producer::Config::wanted_backings()).map_err(|_| Error::Producer)?;
         producer
-            .seed(m, g.grid, &mut NoHooks)
+            .seed(m, g.grid, peer)
             .map_err(|_| Error::Producer)?;
         Ok(Self {
             producer,
@@ -132,17 +141,30 @@ impl<const N: usize, const E: usize> Session<N, E> {
     /// Dispatches actual source admissions/callbacks if bindings are ready, but
     /// never ages clocks, flushes after(0), or fabricates unobserved completions.
     pub fn observe(&mut self, m: &mut Retained<N, 17>, g: &Game) -> Result<(), Error> {
+        self.observe_with_hooks(m, g, &mut NoHooks)
+    }
+    pub fn observe_with_hooks<H: Hooks<N, 17>>(
+        &mut self,
+        m: &mut Retained<N, 17>,
+        g: &Game,
+        peer: &mut H,
+    ) -> Result<(), Error> {
         if !self.usable() {
             return Err(Error::State);
         }
-        let result = self.observe_inner(m, g);
+        let result = self.observe_inner(m, g, peer);
         if result.is_err() {
             self.valid = false
         }
         result
     }
-    fn observe_inner(&mut self, m: &mut Retained<N, 17>, g: &Game) -> Result<(), Error> {
-        self.observe_scene(m, g)?;
+    fn observe_inner<H: Hooks<N, 17>>(
+        &mut self,
+        m: &mut Retained<N, 17>,
+        g: &Game,
+        peer: &mut H,
+    ) -> Result<(), Error> {
+        self.observe_scene(m, g, peer)?;
         if g.phase == Phase::Award && (g.max_win || g.last_win != g.result.total) {
             return Err(Error::Unsupported);
         }
@@ -169,7 +191,7 @@ impl<const N: usize, const E: usize> Session<N, E> {
             self.vs.begin_result(self.run)?;
             let mut hooks = ResetHooks {
                 state: &mut self.vs,
-                peer: &mut NoHooks,
+                peer,
             };
             self.producer
                 .begin(m, producer::native::native_policy(g), self.run, &mut hooks)
@@ -247,22 +269,32 @@ impl<const N: usize, const E: usize> Session<N, E> {
         self.mode = g.mode;
         self.pending_mode = g.pending;
         self.remaining = g.remaining;
-        self.flush(m)?;
+        self.flush(m, peer)?;
         Ok(())
     }
-    fn rebind(&mut self, m: &mut Retained<N, 17>, g: &Game) -> Result<(), Error> {
+    fn rebind<H: Hooks<N, 17>>(
+        &mut self,
+        m: &mut Retained<N, 17>,
+        g: &Game,
+        peer: &mut H,
+    ) -> Result<(), Error> {
         if g.grid != self.landed || self.pending_len != 0 || self.vs.pending_plays() != 0 {
             return Err(Error::Missing);
         }
         let mut hooks = ResetHooks {
             state: &mut self.vs,
-            peer: &mut NoHooks,
+            peer,
         };
         self.producer
             .rebind_current(m, g.grid, &mut hooks)
             .map_err(|_| Error::Producer)
     }
-    fn observe_scene(&mut self, m: &mut Retained<N, 17>, g: &Game) -> Result<(), Error> {
+    fn observe_scene<H: Hooks<N, 17>>(
+        &mut self,
+        m: &mut Retained<N, 17>,
+        g: &Game,
+        peer: &mut H,
+    ) -> Result<(), Error> {
         if g.mode != self.mode {
             let entry = self.mode == Mode::Base
                 && matches!(g.mode, Mode::Train | Mode::Duel | Mode::Collect)
@@ -298,7 +330,7 @@ impl<const N: usize, const E: usize> Session<N, E> {
             } else if showdown || exit {
                 // Source Showdown rebinds at intro start; common exit rebinds after
                 // its black/swap future, folded into the native Summary boundary.
-                self.rebind(m, g)?;
+                self.rebind(m, g, peer)?;
                 self.held_sequence = true;
             }
         }
@@ -310,7 +342,7 @@ impl<const N: usize, const E: usize> Session<N, E> {
             if g.phase != Phase::Ready {
                 return Err(Error::Missing);
             }
-            self.rebind(m, g)?;
+            self.rebind(m, g, peer)?;
             self.entry_pending = false;
         }
         Ok(())
@@ -319,7 +351,11 @@ impl<const N: usize, const E: usize> Session<N, E> {
     pub fn sequences(&self) -> (&crate::duel::Sequence, &crate::duel::Fade) {
         (&self.sequence, &self.outgoing_sequence)
     }
-    fn flush(&mut self, m: &mut Retained<N, 17>) -> Result<(), Error> {
+    fn flush<H: Hooks<N, 17>>(
+        &mut self,
+        m: &mut Retained<N, 17>,
+        peer: &mut H,
+    ) -> Result<(), Error> {
         if self.producer.completed_token() != Some(self.run) || m.grid().height() != 5 {
             return Ok(());
         }
@@ -345,7 +381,7 @@ impl<const N: usize, const E: usize> Session<N, E> {
                     let owner = Vs::<N, E>::owner(plan);
                     let mut hooks = ResetHooks {
                         state: &mut self.vs,
-                        peer: &mut NoHooks,
+                        peer,
                     };
                     self.producer
                         .activate(m, owner, true, &mut hooks)
@@ -374,23 +410,39 @@ impl<const N: usize, const E: usize> Session<N, E> {
         now: u32,
         traversal: u64,
     ) -> Result<(), Error> {
+        self.update_with_hooks(m, g, now, traversal, &mut NoHooks)
+    }
+    pub fn update_with_hooks<H: Hooks<N, 17>>(
+        &mut self,
+        m: &mut Retained<N, 17>,
+        g: &Game,
+        now: u32,
+        traversal: u64,
+        peer: &mut H,
+    ) -> Result<(), Error> {
         if !self.usable() || traversal <= self.last_traversal {
             return Err(Error::State);
         }
         self.last_traversal = traversal;
-        let result = self.update_inner(m, g, now);
+        let result = self.update_inner(m, g, now, peer);
         if result.is_err() {
             self.valid = false
         }
         result
     }
-    fn update_inner(&mut self, m: &mut Retained<N, 17>, g: &Game, now: u32) -> Result<(), Error> {
-        self.observe_inner(m, g)?;
+    fn update_inner<H: Hooks<N, 17>>(
+        &mut self,
+        m: &mut Retained<N, 17>,
+        g: &Game,
+        now: u32,
+        peer: &mut H,
+    ) -> Result<(), Error> {
+        self.observe_inner(m, g, peer)?;
         let dt = now.wrapping_sub(self.last_now) as f64 / 1000.;
         self.last_now = now;
         let mut hooks = ResetHooks {
             state: &mut self.vs,
-            peer: &mut NoHooks,
+            peer,
         };
         if self.producer.running() {
             let age = now.wrapping_sub(self.since.ok_or(Error::State)?);
@@ -435,7 +487,7 @@ impl<const N: usize, const E: usize> Session<N, E> {
                 )
                 .map_err(|_| Error::Producer)?;
         }
-        self.flush(m)?;
+        self.flush(m, peer)?;
         // Explicit existing NativePolicy fade endpoint; this is not an inferred
         // original ECS/Tween future schedule. Pure reducer accepts supplied futures.
         if self.fade_pending && now.wrapping_sub(self.fade_since) >= self.fade_duration {

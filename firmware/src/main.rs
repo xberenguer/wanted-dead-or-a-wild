@@ -44,11 +44,11 @@ use esp_storage::FlashStorage;
 use wanted_round::{
     asset_bank::{self, ResidentBank, SourceOffset},
     asset_view::{
-        scene_background, AudioAssets, AudioSettings, BuyAssets, CompactAssets, IntroAssets, Status,
+        AudioAssets, AudioSettings, BuyAssets, CompactAssets, IntroAssets, Status, scene_background,
     },
     assets::ASSET_BYTES,
-    background::{Original565Cache, ACTIVE_565_BYTES},
-    crypto_outcomes::{controller::Controller, ContextStorage, EntropySlot},
+    background::{ACTIVE_565_BYTES, Original565Cache},
+    crypto_outcomes::{ContextStorage, EntropySlot, controller::Controller},
     preferences::{DurablePreferences, Error as PreferenceError, Update as PreferenceUpdate},
     render::{Canvas, PIXELS},
 };
@@ -525,6 +525,13 @@ fn main() -> ! {
         reel_owner::OBJECTS,
         len - used_psram
     );
+    if let Some(owner) = &reels {
+        esp_println::println!(
+            "WANTED TARGETS registered={} resources={} source_actor_consumers=false",
+            owner.targets().registered_count(),
+            core::mem::size_of::<reel_owner::Targets>()
+        );
+    }
     esp_println::println!(
         "WANTED VS ready body_bytes={} psram_arena={} spare_psram={} source_frames=164 clips=10",
         vs_assets::BODY_BYTES,
@@ -860,7 +867,13 @@ fn main() -> ! {
                     | wanted_round::game::Phase::Summary
             ) || (app.game.mode == wanted_round::game::Mode::Train && app.game.sticky != 0)
                 || app.result_transition.active());
-        let scene = (app.screen, app.game.mode, app.game.phase, app.game.since, app.result_transition);
+        let scene = (
+            app.screen,
+            app.game.mode,
+            app.game.phase,
+            app.game.since,
+            app.result_transition,
+        );
         let visible = now < app.message_until;
         dirty |= message_visible.iter().any(|&v| v != visible);
         // Each canvas retains its own caps. Prime both buffers on a scene
@@ -908,10 +921,14 @@ fn main() -> ! {
                     && !message_visible[index];
                 let result_update = wanted_round::feature_result::update_for(
                     now.wrapping_sub(app.game.since),
-                    if result_retained { result_elapsed[index] } else { None },
+                    if result_retained {
+                        result_elapsed[index]
+                    } else {
+                        None
+                    },
                 );
-                let result_partial = result_retained
-                    && result_update != wanted_round::feature_result::Update::Full;
+                let result_partial =
+                    result_retained && result_update != wanted_round::feature_result::Update::Full;
                 let partial = animated
                     && !app.result_transition.active()
                     && !matches!(
@@ -928,7 +945,9 @@ fn main() -> ! {
                 let same_game = scene.0 == wanted_round::app::Screen::Game
                     && !scene.4.active()
                     && last_scene[index].is_some_and(|p| {
-                        p.0 == scene.0 && p.1 == scene.1 && p.2 != wanted_round::game::Phase::Intro
+                        p.0 == scene.0
+                            && p.1 == scene.1
+                            && p.2 != wanted_round::game::Phase::Intro
                             && !p.4.active()
                     })
                     && scene.2 != wanted_round::game::Phase::Intro
@@ -989,28 +1008,52 @@ fn main() -> ! {
                     if app.screen == wanted_round::app::Screen::Game
                         && (app.game.phase != wanted_round::game::Phase::Summary || result_fade)
                     {
-                        let opacity=wanted_round::feature_result::reel_alpha(now.wrapping_sub(app.game.since));
+                        let opacity = wanted_round::feature_result::reel_alpha(
+                            now.wrapping_sub(app.game.since),
+                        );
                         if let Some(owner) = reels.as_ref() {
                             let mut placements = owner.bodies(&app.game);
                             let (sequence, outgoing) = owner.sequences(&app.game);
                             if result_fade {
-                                let _=vs.draw_result_fade_sequences(sequence, now, frame.pixels(), opacity,
-                                    || Instant::now().duration_since_epoch().as_micros(), &mut placements);
+                                let _ = vs.draw_result_fade_sequences(
+                                    sequence,
+                                    now,
+                                    frame.pixels(),
+                                    opacity,
+                                    || Instant::now().duration_since_epoch().as_micros(),
+                                    &mut placements,
+                                );
                             } else {
-                                let _ = vs.draw_profiled_sequences(app.game.phase, sequence, outgoing,
-                                    now, frame.pixels(), || Instant::now().duration_since_epoch().as_micros(), &mut placements);
+                                let _ = vs.draw_profiled_sequences(
+                                    app.game.phase,
+                                    sequence,
+                                    outgoing,
+                                    now,
+                                    frame.pixels(),
+                                    || Instant::now().duration_since_epoch().as_micros(),
+                                    &mut placements,
+                                );
                             }
                         } else if result_fade {
-                            let _=vs.draw_result_fade(&app.game, now, frame.pixels(), opacity,
-                                || Instant::now().duration_since_epoch().as_micros());
+                            let _ = vs.draw_result_fade(
+                                &app.game,
+                                now,
+                                frame.pixels(),
+                                opacity,
+                                || Instant::now().duration_since_epoch().as_micros(),
+                            );
                         } else {
                             let _ = vs.draw_profiled(&app.game, now, frame.pixels(), || {
                                 Instant::now().duration_since_epoch().as_micros()
                             });
                         }
                     }
-                    Canvas { pixels: frame.pixels(), data: assets, sprites: Some(sprites) }
-                        .finish_scene_transition(&app, now, || sound.pump());
+                    Canvas {
+                        pixels: frame.pixels(),
+                        data: assets,
+                        sprites: Some(sprites),
+                    }
+                    .finish_scene_transition(&app, now, || sound.pump());
                     render_us = start.elapsed().as_micros();
                     sound.pump();
                     let update = if result_partial {
@@ -1044,14 +1087,13 @@ fn main() -> ! {
                     dirty = false;
                     last_scene[index] = Some(scene);
                     message_visible[index] = visible;
-                    result_elapsed[index] =
-                        if app.screen == wanted_round::app::Screen::Game
-                            && app.game.phase == wanted_round::game::Phase::Summary
-                        {
-                            Some(now.wrapping_sub(app.game.since))
-                        } else {
-                            None
-                        };
+                    result_elapsed[index] = if app.screen == wanted_round::app::Screen::Game
+                        && app.game.phase == wanted_round::game::Phase::Summary
+                    {
+                        Some(now.wrapping_sub(app.game.since))
+                    } else {
+                        None
+                    };
                     let elapsed = start.elapsed().as_millis();
                     if elapsed > 100 && frame_at.is_none() {
                         esp_println::println!("WANTED slow render {elapsed}ms");
@@ -1218,8 +1260,12 @@ fn main() -> ! {
                 reels.as_ref().map_or(0, |owner| owner.faults),
                 reels.as_ref().and_then(|owner| owner.last_error)
             );
-            esp_println::println!("WANTED RNG algorithm=AES256-CTR-DRBG entropy_captures={} fault={:?} diagnostics={}",
-                outcomes.entropy_captures(), outcomes.fault(), cfg!(feature = "diagnostics"));
+            esp_println::println!(
+                "WANTED RNG algorithm=AES256-CTR-DRBG entropy_captures={} fault={:?} diagnostics={}",
+                outcomes.entropy_captures(),
+                outcomes.fault(),
+                cfg!(feature = "diagnostics")
+            );
             next_status = now;
         }
         Delay::new().delay_millis(1);

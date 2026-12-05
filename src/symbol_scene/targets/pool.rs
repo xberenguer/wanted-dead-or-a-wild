@@ -156,11 +156,21 @@ impl<const O: usize, const A: usize> Pool<O, A> {
         recipe: &[Tween],
         scene: &mut impl Scene,
     ) -> Result<Ticket, Error> {
+        let t = self.begin_unarmed(s, recipe, scene)?;
+        self.arm_begin(t)?;
+        Ok(t)
+    }
+    pub fn begin_unarmed(
+        &mut self,
+        s: Symbol,
+        recipe: &[Tween],
+        scene: &mut impl Scene,
+    ) -> Result<Ticket, Error> {
         self.allocate(s)?;
         let i = Self::index(s)?;
         match self
             .player(s)?
-            .begin_bound(recipe, &mut Binding { scene, symbol: s })
+            .begin_unarmed_bound(recipe, &mut Binding { scene, symbol: s })
         {
             Ok(group) => Ok(Ticket {
                 symbol: s,
@@ -173,6 +183,14 @@ impl<const O: usize, const A: usize> Pool<O, A> {
                 Err(Error::Scene(e))
             }
         }
+    }
+    pub fn arm_begin(&mut self, t: Ticket) -> Result<(), Error> {
+        if !self.same_epoch(t) {
+            return Err(Error::State);
+        }
+        self.player(t.symbol)?
+            .arm_begin(t.group)
+            .map_err(Error::Tween)
     }
     /// Once at the caller's actual source-object traversal boundary, including
     /// idle channels. Drawing/state lookup never updates a wrapper or a scene.
@@ -202,6 +220,23 @@ impl<const O: usize, const A: usize> Pool<O, A> {
                 self.caches[i].as_mut().unwrap().faulted = true;
                 return Err(Error::Scene(e));
             }
+        }
+        Ok(())
+    }
+    pub fn cancel(&mut self, s: Symbol, finish: bool) -> Result<(), Error> {
+        let (_, c) = self.cached(s)?;
+        if c.player != NONE {
+            self.player(s)?.cancel(finish).map_err(Error::Tween)?;
+        }
+        Ok(())
+    }
+    pub fn reset(&mut self, s: Symbol, home: State) -> Result<(), Error> {
+        Object::with_state(home).map_err(Error::Tween)?;
+        let (i, c) = self.cached(s)?;
+        if c.player == NONE {
+            self.caches[i].as_mut().unwrap().state = home;
+        } else {
+            self.player(s)?.reset(home).map_err(Error::Tween)?;
         }
         Ok(())
     }

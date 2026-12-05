@@ -493,6 +493,9 @@ pub struct ResetHooks<'a, H, const N: usize, const E: usize> {
 impl<const N: usize, const K: usize, const E: usize, H: Hooks<N, K>> Hooks<N, K>
     for ResetHooks<'_, H, N, E>
 {
+    fn parent_written(&mut self, h: Handle, m: &mut Retained<N, K>) -> Result<(), producer::Error> {
+        self.peer.parent_written(h, m)
+    }
     fn at(&mut self, e: Boundary, m: &mut Retained<N, K>) -> Result<(), producer::Error> {
         if let Boundary::AnimatorCancel(h) = e {
             self.state

@@ -7,8 +7,10 @@ use wanted_round::{
     reel_objects::{Handle, Provenance, Registration, Retained, depth},
     reel_vs::{Error, native::Session, render_bridge},
     render::ReelEffects,
+    symbol_scene::targets::retained::{Peer, Resources, no_actors},
 };
 pub const OBJECTS: usize = 768;
+pub type Targets = Resources<OBJECTS, 128, 128, 256, 32>;
 /// SHA256 of assets/native-reel-policy.json; a declared native policy, not original metadata.
 pub const POLICY_SHA256: [u8; 32] = [
     0xc8, 0x34, 0x77, 0xb4, 0x65, 0x72, 0x05, 0x45, 0xa9, 0xa9, 0xae, 0xa1, 0xba, 0xf4, 0xaa, 0x3f,
@@ -19,11 +21,14 @@ pub const MEMORY_BYTES: usize = core::mem::size_of::<Arena>();
 #[repr(C)]
 pub struct Arena {
     model: MaybeUninit<Retained<OBJECTS, 17>>,
+    targets: MaybeUninit<Targets>,
     draws: [MaybeUninit<depth::Draw>; 35],
     scope: [MaybeUninit<Handle>; OBJECTS],
 }
 pub struct Owner<'a> {
     model: &'a mut Retained<OBJECTS, 17>,
+    targets: &'a mut Targets,
+    last_update: u32,
     draws: &'a mut [depth::Draw; 35],
     scope: &'a mut [Handle; OBJECTS],
     session: Session<OBJECTS, 16>,
@@ -33,7 +38,7 @@ pub struct Owner<'a> {
 }
 impl<'a> Owner<'a> {
     /// Arena must be a new exclusive, suitably aligned PSRAM allocation. No whole
-    /// 77KB struct temporary is constructed on the firmware stack.
+    /// arena-sized struct temporary is constructed on the firmware stack.
     #[cold]
     #[inline(never)]
     pub fn initialize(
@@ -46,13 +51,16 @@ impl<'a> Owner<'a> {
         let p = storage.as_mut_ptr();
         // Every typed region is disjoint. Only fully initialized fields are exposed;
         // the outer Arena itself is never assumed_init or read as an aggregate.
-        let (model, draws, scope) = unsafe {
+        let (model, targets, draws, scope) = unsafe {
             let model = Retained::initialize(
                 &mut *core::ptr::addr_of_mut!((*p).model),
                 registrations,
                 provenance,
             )
             .map_err(|_| Error::Model)?;
+            let targets = Targets::initialize(&mut *core::ptr::addr_of_mut!((*p).targets))
+                .map_err(|_| Error::Model)?;
+            targets.preallocate(model).map_err(|_| Error::Model)?;
             let seed = model.identity().first_handle().ok_or(Error::Input)?;
             let d = core::ptr::addr_of_mut!((*p).draws).cast::<MaybeUninit<depth::Draw>>();
             for i in 0..35 {
@@ -64,13 +72,24 @@ impl<'a> Owner<'a> {
             }
             (
                 model,
+                targets,
                 &mut *d.cast::<[depth::Draw; 35]>(),
                 &mut *h.cast::<[Handle; OBJECTS]>(),
             )
         };
-        let session = Session::seed(model, &app.game, now)?;
+        let session = Session::seed_with_hooks(
+            model,
+            &app.game,
+            now,
+            &mut Peer {
+                resources: targets,
+                emit: &mut no_actors,
+            },
+        )?;
         Ok(Self {
             model,
+            targets,
+            last_update: now,
             draws,
             scope,
             session,
@@ -80,10 +99,10 @@ impl<'a> Owner<'a> {
         })
     }
     pub fn usable(&self) -> bool {
-        self.session.usable()
+        self.session.usable() && self.targets.last_error.is_none()
     }
     fn reject(&mut self, error: Error) {
-        if self.usable() {
+        if self.session.usable() {
             self.session.invalidate();
             self.faults = self.faults.saturating_add(1);
             self.last_error = Some(error)
@@ -96,7 +115,14 @@ impl<'a> Owner<'a> {
     /// App.tick; observe is admission-only and cannot advance deferred clocks.
     pub fn observe(&mut self, app: &App) {
         if self.usable() {
-            if let Err(e) = self.session.observe(self.model, &app.game) {
+            if let Err(e) = self.session.observe_with_hooks(
+                self.model,
+                &app.game,
+                &mut Peer {
+                    resources: self.targets,
+                    emit: &mut no_actors,
+                },
+            ) {
                 self.reject(e)
             }
         }
@@ -111,9 +137,32 @@ impl<'a> Owner<'a> {
             return;
         };
         self.traversal = next;
-        if let Err(e) = self.session.update(self.model, &app.game, now, next) {
-            self.reject(e)
+        if let Err(e) = self.session.update_with_hooks(
+            self.model,
+            &app.game,
+            now,
+            next,
+            &mut Peer {
+                resources: self.targets,
+                emit: &mut no_actors,
+            },
+        ) {
+            self.reject(e);
+            return;
         }
+        let dt = now.wrapping_sub(self.last_update) as f64 / 1000.;
+        self.last_update = now;
+        if self
+            .targets
+            .update(self.model, dt, self.scope, &mut no_actors)
+            .is_err()
+        {
+            self.reject(Error::Producer)
+        }
+    }
+    /// Read-only actual native resource state; inspecting/drawing never ticks it.
+    pub fn targets(&self) -> &Targets {
+        self.targets
     }
     /// Forced QA/direct model writes have no valid event history. Never infer
     /// their identity by grid matching, or silently reseed/cancel old callbacks.

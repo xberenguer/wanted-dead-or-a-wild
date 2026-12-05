@@ -379,9 +379,8 @@ impl<const N: usize, const E: usize, const NS: usize, const MS: usize> Graph<N, 
                 }
                 continue;
             }
-            if self.bases[i].is_none() {
-                return Err(Error::State);
-            }
+            // Explicitly constructed empty holders (e.g. native blanks) have
+            // no base. Their child links and any real overlays still audit.
             let mut at = h.first;
             let mut count = 0;
             while at != 0 {
@@ -473,6 +472,20 @@ impl<const N: usize, const E: usize, const NS: usize, const MS: usize> Graph<N, 
         if n.flags & 131072 != 0 {
             n.flags |= 262144;
         }
+    }
+    /// A real holder with no TileElement (native blank symbol). No fake
+    /// transparent sprite/material is created to supply a tween target.
+    pub fn bind_empty(&mut self, s: Symbol) -> Result<(), Error> {
+        let i = Self::index(s)?;
+        if self.holders[i].flags != 0 {
+            return Err(Error::State);
+        }
+        self.holders[i] = Holder {
+            scale: [1.; 3],
+            flags: HOLDER_FLAGS,
+            first: 0,
+        };
+        Ok(())
     }
     pub fn bind(&mut self, s: Symbol, c: Construction) -> Result<Element, Error> {
         let i = Self::index(s)?;
