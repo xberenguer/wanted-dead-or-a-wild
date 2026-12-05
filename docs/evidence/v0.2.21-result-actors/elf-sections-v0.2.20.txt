@@ -1,0 +1,38 @@
+../../work/feature-exit/artifacts/wanted-waveshare-v0.2.20.elf  :
+section                   size         addr
+.flash.appdesc             256   1006632992
+.rodata                1835468   1006633248
+.rodata.wifi                 0   1008468716
+.vectors                  1024   1077379072
+.rotext_dummy          1900544   1107296288
+.rwtext                  10200   1077380096
+.rwtext.wifi                 0   1077390296
+.rwdata_dummy            11224   1070104576
+.data                     9540   1070115800
+.data.wifi                   0   1070125340
+.bss                    189644   1070125344
+.noinit                      0   1070314988
+.rodata_merge                0   1006633248
+.text                   470381   1109196832
+.rtc_fast.text               0   1611653120
+.rtc_fast.data               0   1611653120
+.rtc_fast.bss                0   1611653120
+.rtc_fast.persistent         0   1611653120
+.rtc_slow.text               0   1342177280
+.rtc_slow.data               0   1342177280
+.rtc_slow.bss                0   1342177280
+.rtc_slow.persistent         0   1342177280
+.stack                  131348   1070314988
+.espressif.metadata         21            0
+.debug_abbrev             2170            0
+.debug_info             752845            0
+.debug_aranges            7624            0
+.debug_ranges           230936            0
+.debug_str             1194031            0
+.comment                   107            0
+.xtensa.info                56            0
+.debug_frame             19472            0
+.debug_line             497799            0
+Total                  7264690
+
+

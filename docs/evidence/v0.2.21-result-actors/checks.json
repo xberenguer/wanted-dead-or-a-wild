@@ -1,0 +1,32 @@
+{
+  "version": "0.2.21",
+  "source_commit": "a51152e47cb2ea92b57d193a58043ed95d17fba2",
+  "firmware": {
+    "sha256": "8fc198ee05030346b0d74a46ae6636d21a23fc5ca8016845fefb537a367af44c",
+    "bytes": 5086224,
+    "elf_sha256": "d5d51cf059184196685a9b17f610c55425405ea2ce9a66b801758cdc93a94f3a"
+  },
+  "compiled": true,
+  "installed": false,
+  "readback_verified": false,
+  "native_status": "not_run",
+  "native_reason": "User continues without USB; no serial port opened.",
+  "host_tests": 705,
+  "host_executables": 123,
+  "standalone_tests": 40,
+  "source_check_steps": 27,
+  "release_verifier_tests": 18,
+  "original_new_observations": 126,
+  "independent_layer_frames": 24,
+  "layer_pixel_comparisons": 5211744,
+  "header_fixture_bytes": 82668,
+  "app_partition_spare_bytes": 615408,
+  "extra_framebuffers": 0,
+  "extra_psram_arenas": 0,
+  "elf_bss_delta_bytes": 0,
+  "elf_data_delta_bytes": 48,
+  "host_recording_sha256": "6aa3f9cc0c8236be6b4c7b9e22717b4ff91c7bf69e77ac8aa67ab03feab64819",
+  "private_preview_location": "work/result-actors/preview/",
+  "published_checkpoint": "v0.2.20",
+  "last_verified_wanted_device": "v0.2.18"
+}

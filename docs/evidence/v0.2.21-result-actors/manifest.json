@@ -1,0 +1,21 @@
+{
+  "version": "0.2.21",
+  "files_sha256": {
+    "docs/evidence/v0.2.21-result-actors/README.md": "591b6c882319c13f3a3d90a63c4b5c74b1f188c93b6015a69ca98bfdf1f6d905",
+    "docs/evidence/v0.2.21-result-actors/checks.json": "6df6e19f1326e72f4f71c63d6590ed7d64e23339ff8adcb107d76829805595d7",
+    "docs/evidence/v0.2.21-result-actors/disk-bounded-checks.json": "395dd4496b2144e3811d39b579fe04e80b6f5d021562b808e7805c9d220d24cf",
+    "docs/evidence/v0.2.21-result-actors/elf-sections-v0.2.20.txt": "9a0a354ee82fb9198ff085a176c331116de6e1764c0452cecb3b6a770c6c9e52",
+    "docs/evidence/v0.2.21-result-actors/elf-sections.txt": "1a9586520422b2a56853f0498f63aaa81004762d5d1b4dd642afe0ac280f7e08",
+    "docs/evidence/v0.2.21-result-actors/host-checks.json": "279af538e7e426fa18791c9bd6bcf53751260ef8ad91cb74061b06d43ccb9b03",
+    "docs/evidence/v0.2.21-result-actors/host-recording.json": "02c861d47ab1fd827ef662ac2af29877110b00b250d28439ea73be8f57b8f95d",
+    "docs/evidence/v0.2.21-result-actors/host-tests.log": "1093572d81b498c67d82ef118a9f73bd46cdc2c335aabb5aee7766d3181d3879",
+    "docs/evidence/v0.2.21-result-actors/native-build-checks.json": "2be72c7355032db1bc188f987d175f314ff6db1e840664739168e6fac5359ce5",
+    "docs/evidence/v0.2.21-result-actors/native-build.log": "e2efe7018146349fd3b3653a1dab6252b180264e7535b15b8c9e2f97458af28d",
+    "docs/evidence/v0.2.21-result-actors/release-verifier-tests.log": "6db23bf1903365cd1d0c4ed0f3dad21f5d2e7e87e993e03ef20e1b713e9821f2",
+    "docs/evidence/v0.2.21-result-actors/source-callbacks.log": "98a69b9fbfab885c8089edf767cd4a39356eb36186761a66138fcf8b5e51a594",
+    "docs/evidence/v0.2.21-result-actors/source-checks.json": "48c31404c99c812a81e05de5de42d19440b58efbddafd7834d45990ce444f0b7",
+    "docs/evidence/v0.2.21-result-actors/source-pixel-verification.log": "9da12162652c28e1979811bc3083022edeb8a5d23217807fbb5b42ccc6fdbbb9",
+    "docs/evidence/v0.2.21-result-actors/standalone-checks.json": "61bd83cc16964ca05b08428c34fe180ade04f49ea6b3e691e571366235afd29b",
+    "release/wanted-waveshare-v0.2.21.build.json": "0884f158cf852f0248ba90f2648f91a89278c6c88d5c4656fcd0de5999823b18"
+  }
+}

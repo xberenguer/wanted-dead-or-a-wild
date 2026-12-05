@@ -7,6 +7,7 @@
 - Carry opacity through retained backings, native sticky foregrounds, VS bodies and numeric overlays. Fractional VS opacity bypasses the opaque final-frame cache. Keep source object attachments during natural Summary entry; drawing never advances the game/effect clocks or outcome entropy.
 - Store separate source RGB888/RGBA8888 layers with a lossless cabinet palette in2,724,196bytes of application ROM. Add no framebuffer or PSRAM arena. Ordinary spins retain the cached background path; native capacity/throughput and physical acceptance remain separate checks.
 - Add126 executed original callback/curve observations and24 independent Pillow full-frame references, plus protected scenery-only header references. Preserve historical goldens; one deliberately changed700ms simulator result diagnostic is separately versioned.
+- Compile normal5,086,224byte firmware within its5,701,632byte OTA0 capacity; pass705 Rust tests,40 standalone checks, source/pixel replays and18 release-verifier tests. Preserve matching artifacts and clean stopped caches.
 - Remains local until the next regular v0.2.30 publication. Native/optical/audio/FPS acceptance is pending while disconnected. Full browser clock/gamma/filter equivalence, remaining feature cinematics, ordinary-win presentation and source scene integration remain unfinished.
 
 ## v0.2.20 — source-timed bonus return

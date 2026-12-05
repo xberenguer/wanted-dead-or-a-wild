@@ -2,7 +2,7 @@
 
 Published checkpoint: **v0.2.20 compiled preview**, with source-timed result entry and return, an independent Base restore fade, transactional continuation and bounded retained-buffer updates.698 Rust tests/122 executables,40 standalone checks,27 source workflow steps and18 verifier tests pass. It has not been installed or tested on hardware; the last verified Wanted device build is18. [Current facts](release/current.json) · [Checkpoint evidence](docs/evidence/v0.2.20-bonus-return/README.md).
 
-The goal is active. Continue source scene/win integration while disconnected. Local v0.2.21 now separates the original result-entry cabinet/actors from scenery; build and regression verification are in progress. Ordinary win lines/countups, big-win tiers, full bonus/scenery/audio presentation and sustained30FPS remain open. No fixed final version or date is imposed.
+The goal is active. Continue source scene/win integration while disconnected. Local v0.2.21 now separates the original result-entry cabinet/actors from scenery; 705 Rust tests,40 standalone checks, original-source/pixel replays and native compilation/capacity pass. Hardware acceptance remains pending. Ordinary win lines/countups, big-win tiers, full bonus/scenery/audio presentation and sustained30FPS remain open. No fixed final version or date is imposed.
 
 ## Work order through v0.2.35
 
