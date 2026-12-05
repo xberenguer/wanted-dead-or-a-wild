@@ -68,7 +68,7 @@ impl From<crate::win_sequence::SummaryBehavior> for Summary {
     }
 }
 /// Opaque caller-owned registration identity; not a Haxe UID or inferred key.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Actor(pub u64);
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Kind {
@@ -93,14 +93,14 @@ pub enum Future {
     Ready,
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Event {
+pub enum Event<A = Actor> {
     /// Fire-and-forget showStickies before any registration selection work.
     Stick,
     PresentWin {
         summary: bool,
     },
     Start {
-        actor: Actor,
+        actor: A,
         callback: Callback,
         /// Clone the win with all25 mask bits and symbol=null for grid phases.
         whole_grid: bool,
@@ -109,7 +109,7 @@ pub enum Event {
     HideSymbols,
     ShowLine,
     End {
-        actor: Actor,
+        actor: A,
         callback: Callback,
     },
     /// The actual outer B1.trigger. This is distinct from its caller observing it.
@@ -145,26 +145,28 @@ enum Stage {
     WaitEnd,
     Done,
 }
-pub struct Invocation<const N: usize> {
+pub struct Invocation<const N: usize, A = Actor> {
     id: u64,
     phase: Phase,
     summary: Summary,
     suppress_end: bool,
     stick: bool,
-    actors: [Actor; N],
+    actors: [A; N],
     count: usize,
     index: usize,
-    required: u32,
-    started: u32,
-    ends: u32,
-    ended: u32,
+    required: u128,
+    started: u128,
+    ends: u128,
+    ended: u128,
+    streamed: bool,
+    actor_bound: bool,
     stage: Stage,
     returned: bool,
     subscribed: bool,
     signalled: bool,
     notified: bool,
 }
-impl<const N: usize> Invocation<N> {
+impl<const N: usize, A: Copy + Default> Invocation<N, A> {
     /// `id` is a unique caller-issued callback generation, separate from the
     /// captured native Award.token. Null actor starts do not join or receive end.
     pub fn new(
@@ -173,32 +175,48 @@ impl<const N: usize> Invocation<N> {
         summary: Summary,
         suppress_end: bool,
         stick: bool,
-        actors: &[Actor],
+        actors: &[A],
     ) -> Result<Self, Error> {
-        if N == 0 || N > 32 {
+        let mut out = Self::streamed(id, phase, summary, suppress_end, stick, actors.len())?;
+        out.actors[..actors.len()].copy_from_slice(actors);
+        out.streamed = false;
+        out.actor_bound = true;
+        Ok(out)
+    }
+    /// The containing live dispatcher supplies each actual registration only
+    /// when its Start call is reached. Nested calls may sort the shared list.
+    pub(crate) fn streamed(
+        id: u64,
+        phase: Phase,
+        summary: Summary,
+        suppress_end: bool,
+        stick: bool,
+        count: usize,
+    ) -> Result<Self, Error> {
+        if N == 0 || N > 128 {
             return Err(Error::Input);
         }
-        if matches!(phase, Phase::Reveal | Phase::React) && !actors.is_empty() {
+        if matches!(phase, Phase::Reveal | Phase::React) && count != 0 {
             return Err(Error::Input);
         }
-        if actors.len() > N {
+        if count > N {
             return Err(Error::Capacity);
         }
-        let mut selected = [Actor(0); N];
-        selected[..actors.len()].copy_from_slice(actors);
         Ok(Self {
             id,
             phase,
             summary,
             suppress_end,
             stick,
-            actors: selected,
-            count: actors.len(),
+            actors: [A::default(); N],
+            count,
             index: 0,
             required: 0,
             started: 0,
             ends: 0,
             ended: 0,
+            streamed: true,
+            actor_bound: false,
             stage: Stage::Stick,
             returned: false,
             subscribed: false,
@@ -213,15 +231,28 @@ impl<const N: usize> Invocation<N> {
             kind,
         }
     }
-    fn check(&self, c: Callback, kind: Kind) -> Result<u32, Error> {
+    fn check(&self, c: Callback, kind: Kind) -> Result<u128, Error> {
         if c.invocation != self.id || c.kind != kind || c.index() >= self.count {
             return Err(Error::Callback);
         }
         Ok(1 << c.index)
     }
+    pub(crate) fn bind_actor(&mut self, c: Callback, actor: A) -> Result<(), Error> {
+        self.check(c, Kind::Start)?;
+        if !self.streamed
+            || self.actor_bound
+            || self.stage != Stage::StartReturn
+            || c.index() != self.index
+        {
+            return Err(Error::State);
+        }
+        self.actors[self.index] = actor;
+        self.actor_bound = true;
+        Ok(())
+    }
     pub fn start_return(&mut self, c: Callback, future: Future) -> Result<(), Error> {
         let bit = self.check(c, Kind::Start)?;
-        if self.stage != Stage::StartReturn || c.index() != self.index {
+        if self.stage != Stage::StartReturn || c.index() != self.index || !self.actor_bound {
             return Err(Error::State);
         }
         if future != Future::Null {
@@ -288,7 +319,7 @@ impl<const N: usize> Invocation<N> {
     }
     /// The original returned array retains selected actor order, independent of
     /// callback completion order, and excludes only null start futures.
-    pub fn result_actor(&self, index: usize) -> Option<Actor> {
+    pub fn result_actor(&self, index: usize) -> Option<A> {
         if !self.signalled {
             return None;
         }
@@ -300,7 +331,7 @@ impl<const N: usize> Invocation<N> {
     /// Resume after each actual callback and after handling every yielded event.
     /// No event or draw invents a timer completion. Start/End return boundaries
     /// suspend this invocation until its matching actual call returns.
-    pub fn next_event(&mut self) -> Option<Event> {
+    pub fn next_event(&mut self) -> Option<Event<A>> {
         loop {
             if self.signalled && self.subscribed && !self.notified {
                 self.notified = true;
@@ -335,6 +366,7 @@ impl<const N: usize> Invocation<N> {
                         continue;
                     }
                     self.stage = Stage::StartReturn;
+                    self.actor_bound = !self.streamed;
                     return Some(Event::Start {
                         actor: self.actors[self.index],
                         callback: self.callback(Kind::Start),

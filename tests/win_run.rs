@@ -322,47 +322,113 @@ fn genuine_paid_summary_drives_real_retained_text_until_its_start_gate_and_natur
     // Explicit local event metadata: no source server position or payline IDs
     // are invented. Identity comes from the actual semantic win, not run 42.
     let key = win.presentation_key::<192>(None, Some(&[])).unwrap();
-    // The parent begins before subscribing to the actual delayed text future.
-    // Prefix drawing/publications are separate from this owner/continuation test.
-    use wanted_round::show_win::{Actor as Registration, Event as ParentEvent, Future};
-    let mut show = step.show::<1>(101, false, &[Registration(7)]).unwrap();
-    assert_eq!(show.win(), win);
-    assert_eq!(show.start_win(), win);
-    assert!(show.resolve(&mut run).is_err());
-    assert_eq!(
-        show.parent.next_event(),
-        Some(ParentEvent::PresentWin { summary: true })
-    );
-    let Some(ParentEvent::Start { callback, .. }) = show.parent.next_event() else {
-        panic!()
+    // Use the actual complete source phase list, not a one-text placeholder.
+    // The other sequence phases in this single-Summary owner test stay controlled.
+    use wanted_round::{
+        renderer_admission::{
+            Admission, Catalog, Cell, Context as RendererContext, Grids, Kind, Reveal, State,
+        },
+        show_win::{Event as ParentEvent, Future},
+        win_dispatch::{Event as DispatchEvent, Renderer},
     };
-    let handle = layer
-        .start(binding.variant, &key, win.text, position.position)
-        .unwrap();
-    show.parent.start_return(callback, Future::Pending).unwrap();
-    assert_eq!(show.parent.next_event(), Some(ParentEvent::HideSymbols));
-    assert_eq!(show.parent.next_event(), Some(ParentEvent::Returned));
-    show.parent.begin_observe().unwrap();
+    let mut renderer = Renderer::new(
+        200,
+        Catalog {
+            wild: 1,
+            scatter: 15 << 11,
+        },
+    )
+    .unwrap();
+    assert!(renderer.phase_len(wanted_round::renderer_admission::Phase::Wins) > 32);
+    let mut show = renderer.begin::<80>(101, step, None, false).unwrap();
+    assert_eq!(show.win(), win);
+    assert!(show.resolve(&mut run).is_err());
+    // The capture excludes VS. Actual bindings and original landed kinds match.
+    let visible = core::array::from_fn(|i| {
+        Some(Cell {
+            symbol: app.game.grid[i / 5][i % 5],
+            object: award.bindings.cells[i].unwrap().key(),
+        })
+    });
+    let grids = Grids {
+        visible: &visible,
+        stickied: None,
+        sticky_present: 0,
+        result_present: None,
+    };
+    let renderer_context = RendererContext {
+        turbo: false,
+        autoplay: false,
+        super_turbo: false,
+        state: State::Other,
+        reveal: Reveal::Other,
+        large_win: false,
+        total_factor: win.cents as f64 / f64::from(app.game.bet()),
+        tier_offset: 0.,
+    };
+    let mut text = None;
+    let mut starts = 0;
+    let mut registered = None;
+    while let Some(event) = renderer.next(&mut show).unwrap() {
+        match event {
+            DispatchEvent::Start {
+                registration,
+                callback,
+                win: input,
+                ..
+            } => {
+                starts += 1;
+                assert_eq!(input, win);
+                let future = match renderer.admit(&show, renderer_context, &grids).unwrap() {
+                    Admission::Skip => Future::Null,
+                    Admission::Start { .. } => {
+                        assert_eq!(registration.spec().kind, Kind::Text(binding.variant));
+                        assert!(text.is_none());
+                        let handle = layer
+                            .start(binding.variant, &key, input.text, position.position)
+                            .unwrap();
+                        text = Some((handle, callback));
+                        registered = Some(registration);
+                        Future::Pending
+                    }
+                };
+                show.start_return(callback, future).unwrap();
+            }
+            DispatchEvent::Parent(ParentEvent::PresentWin { summary }) => assert!(summary),
+            DispatchEvent::Parent(ParentEvent::HideSymbols) => {}
+            DispatchEvent::Parent(ParentEvent::Returned) => show.begin_observe().unwrap(),
+            other => panic!("unexpected constructing Summary event {other:?}"),
+        }
+    }
+    assert_eq!(
+        starts,
+        renderer.phase_len(wanted_round::renderer_admission::Phase::Wins)
+    );
+    let (handle, callback) = text.unwrap();
     let mut parent_gate = |layer: &mut KeyedLayer<4, 8, 8, 192>, run: &mut Run| {
-        show.parent.start_ready(callback).unwrap();
+        show.start_ready(callback).unwrap();
         let mut order = Vec::new();
-        while let Some(event) = show.parent.next_event() {
+        while let Some(event) = renderer.next(&mut show).unwrap() {
             match event {
-                ParentEvent::End { callback, .. } => {
+                DispatchEvent::End {
+                    registration,
+                    callback,
+                } => {
+                    assert_eq!(Some(registration), registered);
                     assert_eq!(layer.end_key(binding.variant, &key).unwrap(), Some(handle));
-                    show.parent.end_return(callback, Future::Pending).unwrap();
+                    show.end_return(callback, Future::Pending).unwrap();
                     order.push("end");
                 }
-                ParentEvent::Signal => {
+                DispatchEvent::Parent(ParentEvent::Signal) => {
                     assert!(show.resolve(run).is_err());
                     order.push("signal");
                 }
-                ParentEvent::Complete => {
+                DispatchEvent::Parent(ParentEvent::Complete) => {
                     show.resolve(run).unwrap();
                     assert!(show.resolve(run).is_err());
                     order.push("complete");
                 }
-                ParentEvent::ShowSymbols => order.push("show"),
+                DispatchEvent::Parent(ParentEvent::ShowSymbols) => order.push("show"),
                 other => panic!("unexpected parent event {other:?}"),
             }
         }

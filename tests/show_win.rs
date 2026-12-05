@@ -221,7 +221,7 @@ fn callback_generations_and_call_boundaries_reject_unrelated_futures_without_com
 #[test]
 fn source_phase_mapping_and_explicit_capacity_admission_do_not_guess_timer_or_actor_futures() {
     assert!(Invocation::<0>::new(0, Phase::Wins, Summary::None, false, false, &[]).is_err());
-    assert!(Invocation::<33>::new(0, Phase::Wins, Summary::None, false, false, &[]).is_err());
+    assert!(Invocation::<129>::new(0, Phase::Wins, Summary::None, false, false, &[]).is_err());
     assert!(
         Invocation::<1>::new(
             0,

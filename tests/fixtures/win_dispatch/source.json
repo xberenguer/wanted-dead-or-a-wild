@@ -1,0 +1,12 @@
+{
+  "source_sha256": "2969517f8f4272203d75409aacaca7a0cfd9a343416a0566f9a5e043d8c9907d",
+  "source_url": "https://static-live.hacksawgaming.com/1067/1.75.1/main.js",
+  "dependencies_sha256": {
+    "tests/fixtures/renderer_admission/probe.cjs": "1a7e30dc1d87a5db370eb4bb5fa914c8e0d640c01126cfc77ad461a2fac82643",
+    "tests/fixtures/renderer_admission/setup.cjs": "80799f719281597d634733362cd42898efa2c4efa13933b065a58d8d7e8def85",
+    "tests/fixtures/renderer_admission/source.json": "855fd02b3b2054ae5f0bc1f7cba1a70f3cb8fb7d082758852b51e473dc9cc9b3",
+    "assets/winfx/presentation-source-evidence.json": "aeb87b2669f883f75b992a04e6d37174ed5ba0555b280697f2a97322b4563402",
+    "tests/fixtures/win_sequence/source-evidence.json": "cac676b7e06e70230fc9007f3380f2b4e632c222a75cd7a0dfd7226a71371418",
+    "tests/fixtures/show_win/source.json": "7492356efdfc5aa96d33bfee718156a3ed3194c2e58f44a227b855193f344be0"
+  }
+}

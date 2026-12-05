@@ -9,7 +9,8 @@ mod generated;
 const ALL: u32 = (1 << 25) - 1;
 const SYMBOLS: u32 = (1 << 17) - 1;
 const LISTS: usize = 11;
-const CAP: usize = 80;
+pub const CAPACITY: usize = 80;
+const CAP: usize = CAPACITY;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Error {
     Catalog,
@@ -23,7 +24,7 @@ pub struct Catalog {
     pub wild: u32,
     pub scatter: u32,
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Registration(u8);
 impl Registration {
     pub fn index(self) -> u8 {
@@ -248,6 +249,25 @@ pub struct Dispatcher {
     lists: [List; LISTS],
 }
 impl Dispatcher {
+    fn list_index(phase: Phase) -> usize {
+        match phase {
+            Phase::Attention | Phase::Drop | Phase::GridInit => 0,
+            Phase::Init | Phase::IdleInit => 1,
+            Phase::Wins => 2,
+            Phase::Exit | Phase::IdleExit => 3,
+            Phase::GridExit => 4,
+            Phase::IdleGridInit => 5,
+            Phase::Idle => 6,
+            Phase::IdleGridExit => 7,
+            Phase::Special(Special::FullColor) => 8,
+            Phase::Special(Special::HalfColor) => 9,
+            Phase::Special(Special::Other) | Phase::Lock => 10,
+        }
+    }
+    /// Capacity preflight only; this does not sort/mutate the live phase list.
+    pub fn phase_len(&self, phase: Phase) -> usize {
+        self.lists[Self::list_index(phase)].len
+    }
     pub fn new(catalog: Catalog) -> Result<Self, Error> {
         if (catalog.wild | catalog.scatter) & !SYMBOLS != 0 {
             return Err(Error::Catalog);
@@ -301,19 +321,7 @@ impl Dispatcher {
         if win.mask & !ALL != 0 {
             return Err(Error::Mask);
         }
-        let list = match phase {
-            Phase::Attention | Phase::Drop | Phase::GridInit => 0,
-            Phase::Init | Phase::IdleInit => 1,
-            Phase::Wins => 2,
-            Phase::Exit | Phase::IdleExit => 3,
-            Phase::GridExit => 4,
-            Phase::IdleGridInit => 5,
-            Phase::Idle => 6,
-            Phase::IdleGridExit => 7,
-            Phase::Special(Special::FullColor) => 8,
-            Phase::Special(Special::HalfColor) => 9,
-            Phase::Special(Special::Other) | Phase::Lock => 10,
-        };
+        let list = Self::list_index(phase);
         let g = &mut self.lists[list];
         sort(&mut g.ids[..g.len]);
         if g.len != 0

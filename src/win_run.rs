@@ -119,10 +119,10 @@ pub struct Step {
 /// One real selected Show command, its frozen win and renderer parent future.
 /// Several Shows can coexist during summarized phases; none borrows Game or
 /// another Show. The selected actors still supply every actual start/end gate.
-pub struct Show<const N: usize> {
+pub struct Show<const N: usize, A = crate::show_win::Actor> {
     token: Token,
     win: Win,
-    pub parent: crate::show_win::Invocation<N>,
+    pub parent: crate::show_win::Invocation<N, A>,
     resolved: bool,
 }
 impl Step {
@@ -132,6 +132,55 @@ impl Step {
         stick: bool,
         registrations: &[crate::show_win::Actor],
     ) -> Result<Show<N>, Error> {
+        let (token, win, phase, summary) = self.show_parts()?;
+        Ok(Show {
+            token,
+            win,
+            resolved: false,
+            parent: crate::show_win::Invocation::new(
+                invocation_id,
+                phase,
+                summary.into(),
+                false,
+                stick,
+                registrations,
+            )
+            .map_err(Error::Parent)?,
+        })
+    }
+    pub(crate) fn show_streamed<const N: usize, A: Copy + Default>(
+        self,
+        invocation_id: u64,
+        stick: bool,
+        registrations: usize,
+    ) -> Result<Show<N, A>, Error> {
+        let (token, win, phase, summary) = self.show_parts()?;
+        Ok(Show {
+            token,
+            win,
+            resolved: false,
+            parent: crate::show_win::Invocation::streamed(
+                invocation_id,
+                phase,
+                summary.into(),
+                false,
+                stick,
+                registrations,
+            )
+            .map_err(Error::Parent)?,
+        })
+    }
+    fn show_parts(
+        self,
+    ) -> Result<
+        (
+            Token,
+            Win,
+            crate::show_win::Phase,
+            sequence::SummaryBehavior,
+        ),
+        Error,
+    > {
         let Command::Show {
             token,
             phase,
@@ -146,23 +195,10 @@ impl Step {
         if wait_for_end_effects != (phase == crate::show_win::Phase::Idle) {
             return Err(Error::Input);
         }
-        Ok(Show {
-            token,
-            win: self.win.ok_or(Error::Input)?,
-            parent: crate::show_win::Invocation::new(
-                invocation_id,
-                phase,
-                summary.into(),
-                false,
-                stick,
-                registrations,
-            )
-            .map_err(Error::Parent)?,
-            resolved: false,
-        })
+        Ok((token, self.win.ok_or(Error::Input)?, phase, summary))
     }
 }
-impl<const N: usize> Show<N> {
+impl<const N: usize, A: Copy + Default> Show<N, A> {
     pub fn win(&self) -> Win {
         self.win
     }

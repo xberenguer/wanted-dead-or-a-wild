@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.2.24 — full source phase-list bridge (local source integration)
+
+- Connect the existing original registration selector to the parent-future protocol. Traverse each live phase list at the actual call boundary, preserving nested in-place sort changes, repeated class calls and the actual returned/end order. Sort after optional stick work; keep original hide/show masks separate from grid-phase start arguments.
+- Support the complete50–66-entry Wins lists instead of the former32-entry limit. Use128 callback bits and typed one-byte registrations without narrowing object identities. On ESP32-S3, an80-entry parent is176bytes instead of736 with wide diagnostic IDs; a dispatcher plus16 typed Shows is7,600bytes. This is target layout, not full runtime admission.
+- Evaluate symbol/tween eligibility after actual construction/replacement callbacks with current flags/grids. Keep text/line/action pre-construction filtering. Preserve non-null empty selections, null futures, real callback gates, natural ending tails and subscribed sequence continuation.
+- Match3,200 combined original cases/183,688 events, including constructor-time flag changes and nested calls from starts, sticks and completion. Preserve all historical2,384 admission and672 parent cases. The real paid-summary test now traverses its full63-entry list and uses the actual keyed text callback.
+- Add no_std S3 code generation with warnings denied for construction, dispatch, selection, callback returns and sequence resolution. Add compare-only CI replay and source/capacity/arena checks. Normal Game wiring and symbol/global-tween bodies remain unfinished; this source bridge is not yet called by normal firmware.
+- No24 flash or publication. Keep device/optical/audio/FPS acceptance pending and the next GitHub checkpoint at30. Payout/entropy code and the current live award timeout/highlight cycle are unchanged.
+
 ## v0.2.23 — original win-future bridge (local source integration)
 
 - Port the original showWin parent join, preserving non-null actor order, summary/publication eligibility, grid-phase mask/symbol arguments, optional stick calls, hide/show and end suppression. Wait for actual selected start futures; ordinary wins start endings without waiting for them, while Idle joins their real end futures.

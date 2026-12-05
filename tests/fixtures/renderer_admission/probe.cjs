@@ -13,7 +13,7 @@ class Grid {
  getValArea(){const cells=this.mapCells((v,p)=>v?p:null).filter(Boolean);if(!cells.length)return{x:0,y:0,w:0,h:0};const xs=cells.map(p=>p.x),ys=cells.map(p=>p.y),x=Math.min(...xs),y=Math.min(...ys);return{x,y,w:Math.max(...xs)-x+1,h:Math.max(...ys)-y+1}}
 }
 const pending={handle(){return this},trigger(){},getStatus(){return{_hx_index:0}}};
-function make(catalog={wild:1,scatter:(1<<11)|(1<<12)|(1<<13)|(1<<14)},remap=false){
+function make(catalog={wild:1,scatter:(1<<11)|(1<<12)|(1<<13)|(1<<14)},remap=false,hooks=null){
  const supplied=symbols.map((s,i)=>({...s,id:remap?i*7+3:i,isWild:!!(catalog.wild&(1<<i)),isScatter:Number(!!(catalog.scatter&(1<<i)))}));
  const {specs,renderer,sandbox:S,fn}=capture(supplied);const accepted={};
  S.Gd={Idle:{_hx_index:9}};S.el=Grid;S.B1=function(){return pending};S.G={NOISE:pending,inParallel:()=>pending,map:()=>pending,noise:()=>pending};S.Kg={None:{_hx_index:1}};
@@ -30,9 +30,9 @@ function make(catalog={wild:1,scatter:(1<<11)|(1<<12)|(1<<13)|(1<<14)},remap=fal
  const starts={base:fn(E.base_presentation_start.source.slice(6)),text:fn(E.text_presentation_start.source.slice(6)),line:fn(E.winline_start.source.slice(6)),action:fn(P.action_start.source)};
  const instances=specs.map(spec=>{
   const kind=spec.captureKind,isCell=kind==='Tween'||kind==='Animation';
-  const self=Object.assign(Object.create(base),{type:spec.type,_filters:spec.filters,_model:model,_reelActor:actor,_casinoModel:casino,_slotModel:slot,_gridConf:{getCellDelays:m=>m.mapToGrid(()=>0)},_instances:{h:{}},_presentationIndex:spec.captureIndex,_configDuration:spec.duration,_config:spec.config,owner:{getFromParentsByName:()=>model},get_name:()=>kind,get_maxDuration:()=>0,after:()=>pending,_gameChannel:{publish(){}},presentSymbol:(_a,_w,p)=>{self.cells|=1<<(p.y*5+p.x);return pending},createInstance:()=>{self.didStart=true;if(!isCell)throw accepted;return{delay:0,trigger:pending,showTrigger:pending,completeTrigger:pending}}});
+  const self=Object.assign(Object.create(base),{type:spec.type,_filters:spec.filters,_model:model,_reelActor:actor,_casinoModel:casino,_slotModel:slot,_gridConf:{getCellDelays:m=>m.mapToGrid(()=>0)},_instances:{h:{}},_presentationIndex:spec.captureIndex,_configDuration:spec.duration,_config:spec.config,owner:{getFromParentsByName:()=>model},get_name:()=>kind,get_maxDuration:()=>0,after:()=>pending,_gameChannel:{publish(){}},presentSymbol:(_a,_w,p)=>{self.cells|=1<<(p.y*5+p.x);return pending},createInstance:(...args)=>{self.didStart=true;hooks?.created?.(spec,...args);if(!isCell)throw accepted;return{delay:0,trigger:pending,showTrigger:pending,completeTrigger:pending}}});
   if(kind==='Action')self._config={endAtQuickStop:false};
-  return{instance:{type:spec.type,start(win,h,phase,u,summary,callback){self.didStart=false;self.cells=0;let future;try{future=starts[isCell?'base':kind.toLowerCase()==='winline'?'line':kind.toLowerCase()].call(self,win,h,phase,u,summary,callback)}catch(error){if(error!==accepted)throw error;future=pending}attempts.push([spec.captureIndex,future!=null?self.cells:-1]);return future},end:()=>null}};
+  return{instance:{captureIndex:spec.captureIndex,type:spec.type,start(win,h,phase,u,summary,callback){hooks?.beforeStart?.(spec,win,phase,summary,callback);self.didStart=false;self.cells=0;let future;try{future=starts[isCell?'base':kind.toLowerCase()==='winline'?'line':kind.toLowerCase()].call(self,win,h,phase,u,summary,callback)}catch(error){if(error!==accepted)throw error;future=pending}attempts.push([spec.captureIndex,future!=null?self.cells:-1]);return hooks?.started?hooks.started(spec,win,future!=null?self.cells:-1):future},end:win=>hooks?.end?.(spec,win)??null}};
  });
  const map=list=>list?.map(s=>instances[s.captureIndex])??null;
  const rr={_reelModel:model,_reelActor:actor,_gameChannel:{publish(){}},hideSymbols(){},showSymbols(){},_specialLines:{h:{}},_lockPresentations:[]};
@@ -46,9 +46,9 @@ function make(catalog={wild:1,scatter:(1<<11)|(1<<12)|(1<<13)|(1<<14)},remap=fal
   model.eventGrid=result;model.visibleSymbols=visible;model.settledSymbols=visible;model.stickiedGrid=stickied;actor.currentEndRevealArgs=result?{passThroughConfig:{result}}:null;
   attempts=[];const win={mask:Array.from({length:25},(_,i)=>test.mask&(1<<i)?'1':'0').join(''),symbol:test.symbol==null?null:String(supplied[test.symbol].id),winAmount:String(test.cents),count:String(test.count),winFactor:input.total_factor,pos:test.position?{x:test.position[0],y:test.position[1]}:null};
   const phase={_hx_index:Math.min(test.phase,13),id:test.phase===14?'fullColor':test.phase===15?'halfColor':'unknown'};if(test.phase>=14)phase._hx_index=12;
-  const summary=test.summary===0?S.Kg.None:{_hx_index:0,v:test.summary===2};show.call(rr,win,phase,summary,false);return attempts;
+  const summary=test.summary===0?S.Kg.None:{_hx_index:0,v:test.summary===2};win.stick=!!test.stick;const future=show.call(rr,win,phase,summary,!!test.suppress_end);hooks?.returned?.(future);return attempts;
  }
- return{run,specs,renderer};
+ return{run,specs,renderer,sandbox:S,fn,instance:rr,model,change(values){Object.assign(input,values);casino.autoplay=input.autoplay;casino.winFactor=input.total_factor}};
 }
 module.exports={make};
 if(require.main===module){const t={turbo:false,super_turbo:false,autoplay:false,state:0,reveal:0,large_win:false,total_factor:1,tier_offset:0,phase:4,summary:0,symbol:1,cents:10,count:3,mask:31,visible:Array.from({length:25},(_,i)=>[1,i]),sticky_present:0};console.log(make().run(t))}
