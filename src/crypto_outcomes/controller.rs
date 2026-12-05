@@ -240,6 +240,10 @@ mod tests {
         let (mut controller, mut app) = Controller::boot(&mut context, &mut source, 7, None);
         assert_eq!(controller.entropy_captures(), 2);
         let replay = app.game.rng;
+        // Splash hold adjusts startup volume; continue into Game before
+        // opening the four-entry launcher and its Settings page.
+        controller.large_button(&mut app, false, 9);
+        assert_eq!(app.screen, Screen::Game);
         app.small_button(true, 10);
         for _ in 0..3 { app.small_button(false,10); }
         controller.large_button(&mut app,false,10);
